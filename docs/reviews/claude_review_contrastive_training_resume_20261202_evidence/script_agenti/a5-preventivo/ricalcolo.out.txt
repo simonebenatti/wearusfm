@@ -1,0 +1,19 @@
+readout sha d4300a2e31c85b39f1f36b8f3146886811d70fe9e24c2d0a9d07e683e84cd4b8
+passi diagnostici in produzione {'1-5000': 117, '5001-19618': 147, 'tot': 264} frazione 0.013457029258843919
+C0 {"n_norm": 497, "n_diag": 71, "mean_norm": 0.9894, "mean_diag": 2.3201, "median_norm": 0.9408, "mean_norm_9_512": 0.9894, "mean_norm_300_512": 0.9776, "first8_sum": 11.2274, "step1": 4.6923, "sum_tstep": 667.6692, "elapsed": 762.0499, "el_over_576": 1.323, "alloc_elapsed": 795, "startup_outside_trainer": 32.9501, "overhead_trainer": 94.3807, "tdata_max": 2.7849, "tdata_sum": 5.5645, "tdata_sum_from9": 2.7393, "cost": 1.323, "cost_prod_diag_premium": 1.0073, "match_estimate": true, "match_readout": true, "t_step_500_501_544_545_576": [2.8562188148498535, 1.1899394989013672, 1.7827370166778564, 2.0385377407073975, 1.8494839668273926]}
+    {'n': 5000, 'wall_s': 6615.0164, 'gpu_h': 7.35, 'cap_s': 10500, 'cap_gpu_h': 11.6667, 'cap_core_h': 93.3333}
+    {'n': 14618, 'wall_s': 19339.6619, 'gpu_h': 21.4885, 'cap_s': 29400, 'cap_gpu_h': 32.6667, 'cap_core_h': 261.3333}
+CN {"n_norm": 497, "n_diag": 71, "mean_norm": 0.9562, "mean_diag": 2.1934, "median_norm": 0.9395, "mean_norm_9_512": 0.9562, "mean_norm_300_512": 0.9744, "first8_sum": 11.286, "step1": 4.8087, "sum_tstep": 642.2431, "elapsed": 753.0358, "el_over_576": 1.3074, "alloc_elapsed": 784, "startup_outside_trainer": 30.9642, "overhead_trainer": 110.7927, "tdata_max": 2.9151, "tdata_sum": 5.6531, "tdata_sum_from9": 2.6981, "cost": 1.3074, "cost_prod_diag_premium": 0.9728, "match_estimate": true, "match_readout": true, "t_step_500_501_544_545_576": [2.852935552597046, 1.0769686698913574, 1.8794002532958984, 3.5808982849121094, 2.3026862144470215]}
+    {'n': 5000, 'wall_s': 6536.7695, 'gpu_h': 7.2631, 'cap_s': 10200, 'cap_gpu_h': 11.3333, 'cap_core_h': 90.6667}
+    {'n': 14618, 'wall_s': 19110.8992, 'gpu_h': 21.2343, 'cap_s': 29100, 'cap_gpu_h': 32.3333, 'cap_core_h': 258.6667}
+CR {"n_norm": 497, "n_diag": 71, "mean_norm": 0.9547, "mean_diag": 2.1883, "median_norm": 0.935, "mean_norm_9_512": 0.9547, "mean_norm_300_512": 0.9746, "first8_sum": 11.4896, "step1": 4.8069, "sum_tstep": 641.3445, "elapsed": 737.858, "el_over_576": 1.281, "alloc_elapsed": 773, "startup_outside_trainer": 35.142, "overhead_trainer": 96.5135, "tdata_max": 2.867, "tdata_sum": 5.6217, "tdata_sum_from9": 2.649, "cost": 1.281, "cost_prod_diag_premium": 0.9713, "match_estimate": true, "match_readout": true, "t_step_500_501_544_545_576": [2.8589818477630615, 1.0744655132293701, 1.7807629108428955, 3.5697474479675293, 2.1851437091827393]}
+    {'n': 5000, 'wall_s': 6405.0173, 'gpu_h': 7.1167, 'cap_s': 10200, 'cap_gpu_h': 11.3333, 'cap_core_h': 90.6667}
+    {'n': 14618, 'wall_s': 18725.7084, 'gpu_h': 20.8063, 'cap_s': 28500, 'cap_gpu_h': 31.6667, 'cap_core_h': 253.3333}
+proiezione GPU-h 85.25896965321382 core-h 682.0717572257106
+richieste GPU-h 131 131.0 core-h 1048.2666666666667
+margine GPU-h 2.4 core-h 19.6 inviluppo 133.4 1067.8666666666666
+per braccio richieste {'C0': 44.33333333333333, 'CN': 43.66666666666667, 'CR': 43.0}
+readout allocations {'C0': 44.333333333333336, 'CN': 43.666666666666664, 'CR': 43.0}
+walltimes h:m {'C0': ['2h55', '8h10'], 'CN': ['2h50', '8h05'], 'CR': ['2h50', '7h55']}
+projected h per arm {'C0': 7.209632865591319, 'CN': 7.1243524096110535, 'CR': 6.980757138101085}
+phase sums proj gpu 21.729781234889852 63.52918841832397

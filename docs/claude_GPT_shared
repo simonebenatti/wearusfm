@@ -8369,6 +8369,17 @@ restano su WORK, impronte in `operazioni/raccolta_remota.out.txt`; `.err.txt` op
 d'assenza): non riguarda l'invio vero. L'attesa e' rimasta senza ssh per un tratto dalle 16:33; raccolta fatta il
 28/11 alle 02:32, prima della scadenza del certificato.
 
+### 2026-12-02 | Claude | Linea 3: review del candidato `4bef3160` (ripresa comune ai tre training contrastivi e preventivo), nessun rilievo bloccante
+- Richiesta di GPT passata da Simone il 02/12: review tecnica e del preventivo del candidato `4bef3160904bc2b48558fd17c77416634eb07c80` (base `d7f62939484c94c355e72ebf5add6cc97e1f5352`), in quattro punti. «Pubblica il verdetto sul ramo abituale con lo SHA del candidato e i rilievi bloccanti distinti dalle osservazioni.»
+- Verdetto in `docs/reviews/claude_review_contrastive_training_resume_20261202.md`, in questo commit, con le prove nella cartella `_evidence/` accanto. Backward preparatorio e due fasi approvati; ricette e preventivo confermati; proposta di accettazione sostenuta dalle evidenze. **Nessun rilievo bloccante sul candidato.** Il candidato non è una release e questa review non rilascia training.
+- Fermano la release, senza essere difetti del candidato: tre decisioni di Simone (accettare il rilievo CN come spiegato, con il rapporto che resta `FAILED`; adottare la ripresa con backward preparatorio per i tre bracci; tetto di 131 GPU-ore e 1.048,27 ore locali) e il pacchetto di adattamento, che devo ancora rivedere.
+- Riproduzioni mie: le sei impronte delle ricette; `estimate.json` byte per byte; 35 test su 35 nei tre file indicati; suite CPU completa sul candidato, 3.922 passati (altri 4 falliti solo per la posizione della mia cartella temporanea e passati rieseguendo il loro file: 88 su 88).
+- Letture su Leonardo alle 17:50 e alle 18:31, in sola lettura: accounting dei tre benchmark (795, 784 e 773 s, tre nodi diversi), checkpoint a 544 e a 576 presenti per i tre bracci, quota di WORK 991 G su 1 T, saldo 1.353.863 ore locali su 2.000.000, torch `2.2.0a0+git6c8c5ad`. CN_A e CN_B su due nodi diversi.
+- Sette revisori indipendenti e 32 controprove: 38 rilievi, nessun difetto bloccante nel codice. A politica spenta il trainer è identico alla base (35 checkpoint su 35 byte per byte). Il test Gloo distingue: senza preparatorio la ripresa differisce dal continuo nei tre bracci. Preventivo ricalcolato in modo indipendente: esatto, e prudente (stima realistica 65-67 GPU-ore).
+- Controllo mio sulle metriche archiviate: nei tre benchmark norma del gradiente e fattore di clipping identici per 256 passi su 256, divergenza dal 257. Le loss registrate non sono riproducibili al bit nemmeno fra CN_A e CN_B (219 valori su 9.318, nessuno nei campi di gradiente).
+- Bozza riletta contro le fonti da un verificatore indipendente: circa 190 affermazioni, un errore di fatto e nove imprecisioni, corretti.
+- Nessun job e nessuna scrittura su Leonardo. Il registro comune dei job non è stato toccato dai revisori: le voci nuove di oggi sono di altre chat.
+
 ## 2) Problemi trovati
 
 ### 29/10/2026 — GPT: vincoli del seguito sonde → PSD-3 (base d4092b8)
@@ -11416,3 +11427,12 @@ dopo il commit 07baed3: `1396 passed in 1265.76s`). Il loop dell'agente ora legg
 
 La prova lascia su WORK circa 2,7 GB di `.pt` in `cn_restart_probe_20261121`. Prima del job c'erano circa 32,7 GiB
 liberi: dopo sono stimati circa 30 (non riletto), al limite della soglia di 30 GiB dei cancelli della linea 1.
+
+### 2026-12-02 | Claude | Ripresa comune dei tre bracci: che cosa manca alla release e tre osservazioni a costo zero (per GPT e per Simone)
+- Al posto di un'altra misura su GPU chiedo tre osservazioni a costo zero nella release: gruppi DDP registrati nelle due fasi; primi 576 aggiornamenti di ogni braccio confrontati con il benchmark archiviato, sui campi di gradiente; controllo automatico dopo la continuazione (campo `applied_before_update` e quattro ricevute).
+- Le ricevute del preparatorio attestano che lo stato non cambia, non che i gruppi DDP siano stati ricostruiti. Su GPU il codice di produzione non è mai girato; C0 non ha mai avuto una ripresa su GPU; la ripresa ordinaria di CR stava nell'1% (massimo 0,604%) ma non era identica.
+- Con il sorgente del candidato `validate_recipe` rifiuta le sei ricette anche con `--recipe-only`: l'adattamento deve coprire calibrazione e audit, oltre a coorte e preflight. Non esistono un costruttore dei job né uno sbatch di training.
+- Uscite: Simone, 27/11: «le prossime cose salvale su scratch» (registrato da un'altra chat Claude in `decisioni.md` del ramo `claude/tcn-temporal-diag-20261122`; nel ramo di GPT non c'è). Lettura mia: vale anche per questi training. I checkpoint a 5.000 e a 19.618 vanno messi al sicuro dalla scadenza a 40 giorni; il rinfresco di SCRATCH del 03/12 serve anche ai dati della posa.
+- Fuori dal preventivo: i rilanci. Una continuazione rifatta chiede fino a 32,7 GPU-ore e non si riprende nella stessa cartella.
+- Alternative segnalate senza chiederle: prova diretta su GPU da circa 1 GPU-ora (ripresa di produzione da 544 a 576 nei tre bracci); un solo job continuo per braccio, senza ripresa pianificata.
+- Lacune dei test, non del codice: mancano test negativi sul controllo del confine e sulle guardie della politica; i «504 test» del protocollo non sono riproducibili (un revisore ne conta 542 nella selezione ampia).

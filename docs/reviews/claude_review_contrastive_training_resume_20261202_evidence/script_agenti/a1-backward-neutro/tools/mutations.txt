@@ -1,0 +1,19 @@
+M01_no_cpu_rng_restore RILEVATA 1 failed in 6.86s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 2 terminated with the following error:
+M02_no_numpy_restore SOPRAVVIVE 1 passed in 15.74s | 
+M03_no_python_restore SOPRAVVIVE 1 passed in 16.05s | 
+M04_no_deepcopy RILEVATA 1 failed in 8.32s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 3 terminated with the following error:
+M05_no_zero_grad RILEVATA 1 failed in 7.37s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 1 terminated with the following error:
+M06_two_backwards RILEVATA 1 failed in 8.16s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 1 terminated with the following error:
+M07_no_gather RILEVATA 1 failed in 102.91s (0:01:42) | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 2 terminated with the following error:
+M08_no_buffer_restore SOPRAVVIVE 1 passed in 16.72s | 
+M09_no_boundary_check SOPRAVVIVE 1 passed in 19.93s | 
+M10_boundary_without_optimizer_runtime SOPRAVVIVE 1 passed in 17.77s | 
+M11_no_backward_at_all RILEVATA 1 failed in 7.11s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 2 terminated with the following error:
+M12_warmup_without_contrastive RILEVATA 1 failed in 6.82s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 2 terminated with the following error:
+M13_warmup_also_fresh RILEVATA 1 failed in 6.31s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 1 terminated with the following error:
+M14_warmup_every_step RILEVATA 1 failed in 8.01s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 3 terminated with the following error:
+M15_receipt_overwrite RILEVATA 1 failed in 15.03s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 3 terminated with the following error:
+M16_ignore_backward_failure SOPRAVVIVE 1 passed in 15.16s | 
+M17_warmup_grad_diag_false SOPRAVVIVE 1 passed in 14.58s | 
+M18_no_break_on_failure RILEVATA 1 failed in 11.32s | E       torch.multiprocessing.spawn.ProcessRaisedException:  E        E       -- Process 0 terminated with the following error:
+M19_warmup_uses_eval_mode SOPRAVVIVE 1 passed in 12.05s | 

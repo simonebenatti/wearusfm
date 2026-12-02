@@ -1,0 +1,296 @@
+[
+ {
+  "mutation": "D01 no python RNG restore",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 17.51s"
+ },
+ {
+  "mutation": "D02 no numpy RNG restore",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.57s"
+ },
+ {
+  "mutation": "D03 no torch CPU RNG restore",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.77s"
+ },
+ {
+  "mutation": "D04 no CUDA RNG restore",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.40s"
+ },
+ {
+  "mutation": "D05 no deepcopy of runtime",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.12s"
+ },
+ {
+  "mutation": "D06 no zero_grad",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.32s"
+ },
+ {
+  "mutation": "D07 zero_grad keeps zero tensors",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.73s"
+ },
+ {
+  "mutation": "D08 no buffer restore",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.84s"
+ },
+ {
+  "mutation": "D09 boundary comparison removed",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.83s"
+ },
+ {
+  "mutation": "D10 grad_none precondition removed",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 18.54s"
+ },
+ {
+  "mutation": "D11 boundary omits optimizer",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.25s"
+ },
+ {
+  "mutation": "D12 boundary omits contrastive state",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.05s"
+ },
+ {
+  "mutation": "D13 boundary omits RNG",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 17.82s"
+ },
+ {
+  "mutation": "D14 boundary omits buffers",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.68s"
+ },
+ {
+  "mutation": "D15 after uses saved rng not fresh",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.12s"
+ },
+ {
+  "mutation": "D16 no all-rank gather (local verdict)",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 99.78s (0:01:39)"
+ },
+ {
+  "mutation": "D17 receipt opened with w",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 10.63s"
+ },
+ {
+  "mutation": "D18 receipt write error swallowed",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 10.03s"
+ },
+ {
+  "mutation": "D19 receipt name without update",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 10.37s"
+ },
+ {
+  "mutation": "D20 update off by one",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 10.30s"
+ },
+ {
+  "mutation": "D21 backward skipped",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.24s"
+ },
+ {
+  "mutation": "D22 backward failure ignored",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 17.03s"
+ },
+ {
+  "mutation": "D23 receipt arm wrong",
+  "file": "src/wearusfm/training/ddp_resume.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.07s"
+ },
+ {
+  "mutation": "R01 never warm",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 7.63s"
+ },
+ {
+  "mutation": "R02 warm on every step",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 7.02s"
+ },
+ {
+  "mutation": "R03 warm also on fresh start",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 5.92s"
+ },
+ {
+  "mutation": "R04 warm uses live runtime",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.43s"
+ },
+ {
+  "mutation": "R05 warm failure ignored",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 15.94s"
+ },
+ {
+  "mutation": "R06 warmed_update not recorded",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 15.38s"
+ },
+ {
+  "mutation": "R07 resume policy check removed",
+  "file": "src/wearusfm/training/run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 17.21s"
+ },
+ {
+  "mutation": "R08 marker not written in checkpoint",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 9.79s"
+ },
+ {
+  "mutation": "R09 warm grad_diag forced False",
+  "file": "src/wearusfm/training/run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 17.59s"
+ },
+ {
+  "mutation": "R10 distributed guard removed",
+  "file": "src/wearusfm/training/run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 15.93s"
+ },
+ {
+  "mutation": "R11 restart_step always None",
+  "file": "src/wearusfm/training/run.py",
+  "status": "KILLED",
+  "pytest": "1 failed in 6.74s"
+ },
+ {
+  "mutation": "C01 validate_release policy check removed",
+  "file": "scripts/contrastive_run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 15.42s"
+ },
+ {
+  "mutation": "C02 validate_release accepts policy on benchmark",
+  "file": "scripts/contrastive_run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 15.97s"
+ },
+ {
+  "mutation": "C03 resume: release policy unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.06s"
+ },
+ {
+  "mutation": "C04 resume: checkpoint policy unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 14 passed in 15.85s"
+ },
+ {
+  "mutation": "C05 resume: summary warmup unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 18 passed in 15.95s"
+ },
+ {
+  "mutation": "C06 resume: summary world unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 16.44s"
+ },
+ {
+  "mutation": "C07 resume: checkpoint arm unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 15 passed in 15.91s"
+ },
+ {
+  "mutation": "C08 resume: queue arm unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 16 passed in 15.49s"
+ },
+ {
+  "mutation": "C09 resume: provenance unchecked",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 17 passed in 16.02s"
+ },
+ {
+  "mutation": "C10 resume: training block skipped",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 14 passed in 15.66s"
+ },
+ {
+  "mutation": "C11 resume: training block also on benchmark",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 11 passed in 15.31s"
+ },
+ {
+  "mutation": "C12 numeric profile same name both phases",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 19 passed in 15.37s"
+ },
+ {
+  "mutation": "C13 numeric profile distinct on initial",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 19 passed in 15.54s"
+ },
+ {
+  "mutation": "C14 main never enables warmup",
+  "file": "scripts/contrastive_run.py",
+  "status": "SURVIVED",
+  "pytest": "22 passed in 15.88s"
+ },
+ {
+  "mutation": "C15 provenance compares release inputs wrongly",
+  "file": "scripts/contrastive_run.py",
+  "status": "KILLED",
+  "pytest": "1 failed, 13 passed in 15.31s"
+ }
+]

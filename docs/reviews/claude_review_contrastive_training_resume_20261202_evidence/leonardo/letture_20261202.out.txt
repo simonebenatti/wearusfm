@@ -1,0 +1,54 @@
+02/12/2026 17:50:08
+login05.leonardo.local
+== accounting dei tre benchmark da 576 passi
+65017240|CONTRAST-BENCH-C0-targets-v3-20261118|COMPLETED|0:0|795|32|30|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|lrdn0113|2026-11-21T10:45:00|2026-11-21T10:58:15
+65017310|CONTRAST-BENCH-CN-targets-v3-20261118|COMPLETED|0:0|784|32|30|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|lrdn0389|2026-11-21T10:47:12|2026-11-21T11:00:16
+65020151|CONTRAST-BENCH-CR-targets-v3-20261118|COMPLETED|0:0|773|32|30|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|lrdn0292|2026-11-21T11:24:03|2026-11-21T11:36:56
+== checkpoint dei tre bracci (continuo a 576 e fork a 544)
+463190144 Nov 21 10:58 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/benchmark/C0/checkpoint.pt
+463142486 Nov 21 10:57 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/benchmark/C0/checkpoint_step0000544.pt
+463190144 Nov 21 11:00 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/benchmark/CN/checkpoint.pt
+463142486 Nov 21 10:58 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/benchmark/CN/checkpoint_step0000544.pt
+463190144 Nov 21 11:36 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/benchmark/CR/checkpoint.pt
+463142486 Nov 21 11:35 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/benchmark/CR/checkpoint_step0000544.pt
+== cartelle delle riprese storiche
+CN_A CN_B CR_A CR_B 
+== quota di WORK
+                   991G      1T      0k       - 1252241       0       0       -
+== SCRATCH: cartelle delle uscite e quota dell'utente
+drwxr-xr-x. Dec 2 15:59 /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs
+drwxr-xr-x. Dec 2 16:01 /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results
+/leonardo_scratch/large
+                 2.188T      0k      0k       -  950074       0       0       -
+== saldo del progetto
+IscrB_WearUsFM      20260107    20270107       2000000             1353863       1353863            67.7        164383                474
+== job dell'utente (senza quelli di un altro progetto)
+65935853|SCALING-49046-extract-300m-pose-20261118|RUNNING|None|boost_usr_prod|normal|2:30:00|1:39:09
+65935855|SCALING-49046-extract-300m-p2-20261118|RUNNING|None|boost_usr_prod|normal|2:30:00|1:39:09
+== limiti della partizione di produzione e della qos normal
+DefaultTime=00:30:00 MaxTime=1-00:00:00 State=UP 
+normal||||
+== prenotazioni (nome, inizio, fine; nodi, partizione, flag)
+ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365-00:00:00
+NodeCnt=8 CoreCnt=576 PartitionName=(null) Flags=MAINT,SPEC_NODES
+ReservationName=s_int_check_boost StartTime=2026-11-18T12:24:21 EndTime=2026-12-18T12:24:21 Duration=30-00:00:00
+NodeCnt=2 CoreCnt=64 PartitionName=boost_usr_prod Flags=IGNORE_JOBS,SPEC_NODES
+ReservationName=s_res_pasqal StartTime=2026-11-23T14:07:57 EndTime=2026-12-03T10:00:00 Duration=9-19:52:03
+NodeCnt=1 CoreCnt=112 PartitionName=dcgp_usr_prod Flags=OVERLAP,IGNORE_JOBS,SPEC_NODES
+ReservationName=s_int_check_dcgp StartTime=2026-11-27T10:40:05 EndTime=2026-12-12T10:40:05 Duration=15-00:00:00
+NodeCnt=1 CoreCnt=112 PartitionName=dcgp_usr_prod Flags=SPEC_NODES
+ReservationName=s_res_cmcc StartTime=2026-12-01T00:00:00 EndTime=2026-12-07T00:00:00 Duration=6-00:00:00
+NodeCnt=165 CoreCnt=18480 PartitionName=dcgp_usr_prod Flags=
+ReservationName=s_tra_hackath_3 StartTime=2026-12-03T09:00:00 EndTime=2026-12-12T09:00:00 Duration=9-00:00:00
+NodeCnt=12 CoreCnt=384 PartitionName=boost_usr_prod Flags=
+ReservationName=s_tra_hackath_15 StartTime=2026-12-15T09:00:00 EndTime=2026-12-24T09:00:00 Duration=9-00:00:00
+NodeCnt=12 CoreCnt=384 PartitionName=boost_usr_prod Flags=
+ReservationName=s_tra_hackath_16 StartTime=2026-12-16T09:00:00 EndTime=2026-12-25T09:00:00 Duration=9-00:00:00
+NodeCnt=12 CoreCnt=384 PartitionName=boost_usr_prod Flags=
+ReservationName=s_tra_hackath_17 StartTime=2026-12-17T09:00:00 EndTime=2026-12-26T09:00:00 Duration=9-00:00:00
+NodeCnt=12 CoreCnt=384 PartitionName=boost_usr_prod Flags=
+== torch del cluster
+python 3.11.6 | torch 2.2.0a0+git6c8c5ad
+== dati su SCRATCH: data di modifica di alcuni file della posa
+7377 2026-11-12 15:38 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+      1 2026-11-12

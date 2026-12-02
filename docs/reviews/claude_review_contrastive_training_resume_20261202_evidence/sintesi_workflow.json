@@ -1,0 +1,868 @@
+[
+ {
+  "key": "a1-backward-neutro",
+  "review": {
+   "sintesi": "Il backward preparatorio di produzione corrisponde riga per riga al diagnostico congelato. Confrontati: ddp_resume.prepare_reducer, _rng e _boundary e il punto di chiamata in run.py, contro null_backward e snapshot. Ripristino, deepcopy, zero_grad e le 14 chiavi dell'impronta sono gli stessi. Le chiavi le ho verificate sulle ricevute vere del 27/11 e su quelle prodotte dal candidato. Le differenze migliorano la produzione: niente comm hook, il fallimento va in ricevuta e diventa uno STOP collettivo prima dell'aggiornamento. Nessun rilievo bloccante. Il test CPU di produzione verifica la neutralità del passaggio, non il suo scopo. Ho però mostrato con un esperimento che sulla CPU la disposizione dei bucket si osserva. Primo backward dopo la ripresa: con il preparatorio ha gli stessi 5 gruppi del continuo, senza ne ha 2. Mutazioni provate: 19. Rilevate 11, sopravvissute 8: 4 equivalenti, 4 per lacune dei test. Rapporto completo: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/a1-backward-neutro.md; script e uscite in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/agents/a1-backward-neutro/tools/.",
+   "rilievi": [
+    {
+     "id": "I-1",
+     "gravita": "importante",
+     "titolo": "Il test CPU non verifica che il preparatorio cambi la disposizione dei bucket",
+     "dove": "tests/cpu/test_contrastive_training_warmup.py (tutto il test)",
+     "prova": "ESEGUITO tools/mutate.py, 19 mutazioni. M11 (nessun backward) è rilevata solo dal contatore dei backward. M19 (preparatorio in eval mode) sopravvive: il test non vede se il grafo del preparatorio è quello vero. ESEGUITO tools/exp_buckets_a1.py: quattro rank Gloo, CN, bucket_cap_mb=0.02, comm hook di sola registrazione. Bucket per backward: full [[98,8],[24,26,23,8,25]x3], warm [[98,8],[24,26,23,8,25]x2], cold [[98,8],[24,26,23,8,25]]. Layout del primo aggiornamento vero uguale al continuo: caldo True, freddo False.",
+     "correzione": "Nel wrapper DDP del test, con bucket_cap_mb piccolo, registrare con un comm hook i parametri per bucket. Asserire che il primo backward vero dopo la ripresa ha la disposizione del passo corrispondente del continuo. Aggiungere il controllo negativo senza preparatorio."
+    },
+    {
+     "id": "I-2",
+     "gravita": "importante",
+     "titolo": "Le ricevute non attestano su CUDA la ricostruzione dei bucket al 5.001",
+     "dove": "src/wearusfm/training/ddp_resume.py righe 65-69; docs/contrastive_training_resume_20261202.md riga 16",
+     "prova": "LETTO: la ricevuta contiene solo before/after e failure. Il documento dice che la prima applicazione su CUDA al confine 5.000 resta da osservare. ESEGUITO su un modello giocattolo: _get_ddp_logging_data espone has_rebuilt_buckets e rebuilt_bucket_sizes, ma con un'iterazione di ritardo (None/0 dopo il secondo backward, 1 dopo il terzo).",
+     "correzione": "Aggiungere al riepilogo o alla ricevuta un'attestazione a costo nullo del layout usato nell'aggiornamento 5.001. Per esempio il numero e la composizione dei bucket letti al passo seguente, tenendo conto del ritardo, oppure il conteggio dei bucket del primo backward vero. Così la lettura non dipende solo dall'analogia con il fork 544."
+    },
+    {
+     "id": "M-1",
+     "gravita": "minore",
+     "titolo": "Il motivo di fallimento del backward preparatorio può essere sovrascritto",
+     "dove": "src/wearusfm/training/ddp_resume.py righe 63-64",
+     "prova": "LETTO: se backward() restituisce un fallimento e anche il confine differisce, failure viene sostituito da 'neutral DDP backward changed the scientific boundary'. L'arresto avviene comunque.",
+     "correzione": "Concatenare i due motivi nella ricevuta e nello STOP."
+    },
+    {
+     "id": "M-2",
+     "gravita": "minore",
+     "titolo": "Mancano test negativi per il controllo del confine e per il fallimento nel preparatorio",
+     "dove": "tests/cpu/test_contrastive_training_warmup.py; ddp_resume.py righe 47-48 e 63-64",
+     "prova": "ESEGUITO: sopravvivono M09 (controllo before!=after disattivato), M10 (impronta senza optimizer e runtime) e M16 (fallimento del backward preparatorio ignorato). L'unico controllo negativo del test è la ricevuta preesistente sul rank 2.",
+     "correzione": "Aggiungere due test. Un forward che altera un buffer o consuma NumPy RNG: atteso STOP su tutti i rank, con il checkpoint invariato. Un _accumulate_terms che fallisce solo nel preparatorio: atteso STOP collettivo."
+    },
+    {
+     "id": "N-1",
+     "gravita": "nota",
+     "titolo": "Dopo un crash tecnico fra 5.001 e 5.500, la ripresa dallo stesso 5.000 si ferma come errore numerico",
+     "dove": "ddp_resume.py riga 68 (open('x')); run.py, break con numerical_failure e stop_file; contrastive_run.py validate_resume (STOP)",
+     "prova": "LETTO, e confermato dal test 'blocked': le ricevute esistenti producono failure, break con numerical_failure=True e la scrittura di STOP. Poi validate_resume rifiuta la cartella perché STOP esiste.",
+     "correzione": "Il comportamento è coerente con «nessun retry cieco». Scrivere nel protocollo la procedura di un retry rivisto: archiviare le 4 ricevute e lo STOP, con la relativa review."
+    },
+    {
+     "id": "N-2",
+     "gravita": "nota",
+     "titolo": "Un'eccezione su un solo rank dentro il preparatorio blocca gli altri fino al timeout NCCL",
+     "dove": "ddp_resume.py righe 47-59; scripts/contrastive_run.py riga 351 (init_process_group senza timeout)",
+     "prova": "LETTO: il finally ripristina lo stato, poi l'eccezione esce prima di all_gather_object. Gli altri rank attendono nelle collettive del backward o nella raccolta. Nessun save sui percorsi d'eccezione, quindi il checkpoint resta intatto. ESEGUITO: M07 (raccolta tolta) produce un blocco fino al timeout di 90 s del test.",
+     "correzione": "Nessuna richiesta: è lo stesso rischio di qualunque passo del trainer. Al massimo documentarlo."
+    },
+    {
+     "id": "N-3",
+     "gravita": "nota",
+     "titolo": "Contesto diverso fra diagnostico e produzione",
+     "dove": "scripts/diagnostics/contrastive_cn_restart_leg.py righe 149-158; ContrastiveConfig.wants_gradients; ricette",
+     "prova": "LETTO. Il diagnostico registrava ReductionObservation (comm hook con media propria) prima del preparatorio; la produzione usa la riduzione predefinita, come il continuo di riferimento. Al 545 la finestra densa 513-576 era attiva, quindi global_gradients con autograd.grad e all_reduce. Al 5.001 wants_gradients(5000) è falso (grad_every 100, grad_steps [256,512,1962,5000,19618]) e grad_diag è falso (pose_grad_every 500). Lo stesso vale per ogni ripresa a un multiplo di 500. Nella stessa cartella le ricevute hanno nomi per aggiornamento e il profilo numerico ha un nome distinto.",
+     "correzione": "Nessuna. Le differenze avvicinano la produzione al riferimento. Archiviare i file della prima fase come dice il documento alla riga 35."
+    }
+   ],
+   "verifiche_positive": [
+    "ESEGUITO: tests/cpu/test_contrastive_training_warmup.py sull'albero estratto dal candidato: 1 passed in 14,01 s.",
+    "ESEGUITO: 19 mutazioni di ddp_resume.py e run.py: 11 rilevate (M01, M04, M05, M06, M07 per timeout, M11, M12, M13, M14, M15, M18), 8 sopravvissute. Di queste 4 sono equivalenti (M02, M03, M08, e M17 al passo testato) e 4 dipendono da lacune dei test (M09, M10, M16, M19).",
+    "ESEGUITO: esperimento sulla disposizione dei bucket (quattro rank Gloo, CN). Con il preparatorio, il primo aggiornamento vero dopo la ripresa ha lo stesso layout del continuo (5 bucket); senza, ne ha 2. Riproduce sulla CPU il meccanismo 2 contro 7 visto su CUDA.",
+    "ESEGUITO: le 8 ricevute boundary.rank*.json del 27/11 (warm e ordinary, 4 rank) hanno before uguale ad after_warmup e grad_none vero. Le chiavi di before (14) coincidono con quelle della ricevuta di produzione ddp_resume_warmup.step0000003.rank0.json.",
+    "LETTO: corrispondenza riga per riga fra _rng e rng_states/restore_rng, fra _boundary e snapshot (stesse componenti, stessa esclusione di cfg, queue, expected_datasets, coverage e coverage_reports dal temporaneo) e fra prepare_reducer e null_backward (deepcopy, zero_grad(set_to_none), ripristino dei buffer con torch.equal, ripristino dei quattro RNG nel finally).",
+    "LETTO: un solo preparatorio (restart_step == step e step > 0), nessun opt.step, EMA, commit, before_update, incremento del passo o metrica nel suo percorso. Stessi micros e stesso batch, nessun fetch aggiuntivo. Lo stesso grad_diag del passo vero.",
+    "LETTO: un errore del preparatorio porta a break con numerical_failure, quindi nessun save: checkpoint.pt intatto. checkpoint_step0005000.pt è conservato a parte da keep_checkpoints [5000, 19618]. La guardia ddp_resume_policy impedisce di mescolare checkpoint storici e checkpoint di training.",
+    "LETTO: il dropout muscolare usa il generatore globale (generator=None), coperto dal ripristino. Il checkpointing di attivazione è use_reentrant=False. vars(runtime) non contiene riferimenti al modello o al gruppo di processi.",
+    "ESEGUITO: il clone condiviso è rimasto pulito (git status vuoto) e la copia di ddp_resume.py usata è identica a quella del candidato (cmp). Cartelle temporanee cancellate: restano 144 KB."
+   ],
+   "non_verificato": [
+    "Il ripristino dell'RNG CUDA del dispositivo: sulla CPU rng_torch_device è None, quindi le mutazioni di quel ramo non si possono provare.",
+    "La ricostruzione effettiva dei bucket al 5.001 sul modello 30M con quattro A100, NCCL e bf16, e se la ricostruzione rende il primo aggiornamento uguale a quello di un training continuo.",
+    "Il comportamento di deepcopy del runtime e di state_sha256 sul torch 2.2.0a0 del cluster: dedotto, non eseguito.",
+    "Se le diagnostiche di gradiente attive al 545 (autograd.grad e all_reduce) abbiano influito sull'ordine di prontezza dei gradienti del diagnostico.",
+    "Tempi e memoria del preparatorio e dei due hash dello stato (studente, teacher, ottimizzatore) su GPU.",
+    "Eventuale autotuning cuDNN e scelte di algoritmo spostate dal passo vero al preparatorio.",
+    "La durata del timeout NCCL predefinito sul cluster in caso di eccezione su un solo rank."
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "I-1",
+     "gravita": "importante",
+     "titolo": "Il test CPU non verifica che il preparatorio cambi la disposizione dei bucket",
+     "dove": "tests/cpu/test_contrastive_training_warmup.py (tutto il test)",
+     "prova": "ESEGUITO tools/mutate.py, 19 mutazioni. M11 (nessun backward) è rilevata solo dal contatore dei backward. M19 (preparatorio in eval mode) sopravvive: il test non vede se il grafo del preparatorio è quello vero. ESEGUITO tools/exp_buckets_a1.py: quattro rank Gloo, CN, bucket_cap_mb=0.02, comm hook di sola registrazione. Bucket per backward: full [[98,8],[24,26,23,8,25]x3], warm [[98,8],[24,26,23,8,25]x2], cold [[98,8],[24,26,23,8,25]]. Layout del primo aggiornamento vero uguale al continuo: caldo True, freddo False.",
+     "correzione": "Nel wrapper DDP del test, con bucket_cap_mb piccolo, registrare con un comm hook i parametri per bucket. Asserire che il primo backward vero dopo la ripresa ha la disposizione del passo corrispondente del continuo. Aggiungere il controllo negativo senza preparatorio."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il rilievo regge: non sono riuscito a confutarlo.\n\nChe cosa ho LETTO. Il test tests/cpu/test_contrastive_training_warmup.py (124 righe) avvolge il vero _ddp_wrap. Gli aggiunge solo un hook di gradiente su anchor_heads.rms.bias per contare i backward. Non usa né un comm hook né bucket_cap_mb, e nessuna asserzione riguarda i bucket. _ddp_wrap (run.py, righe 430-437) usa il cap predefinito di 25 MB. Sulla CPU la disposizione dei bucket non cambia i numeri, quindi le asserzioni d'uguaglianza passerebbero anche con un preparatorio inefficace. Nel rapporto di a1 (mutations.txt) M19 risulta sopravvissuta; non l'ho rieseguita.\n\nChe cosa ho ESEGUITO. Ho estratto un albero con git archive 4bef3160 e lanciato exp_buckets_a1.py: quattro rank Gloo, braccio CN, bucket_cap_mb=0.02. L'uscita coincide con quella del revisore:\n- continuo: [[98,8],[24,26,23,8,25]x3];\n- ripresa con preparatorio: [[98,8],[24,26,23,8,25]x2];\n- ripresa senza preparatorio: [[98,8],[24,26,23,8,25]].\nLa disposizione del primo aggiornamento vero è uguale a quella del continuo con il preparatorio (True) e diversa senza (False). Quindi il meccanismo si osserva sulla CPU e un controllo negativo distingue i due casi, ma il test non lo fa. Ho poi cancellato le cartelle temporanee; il clone è pulito.\n\nGravità corretta: importante. Non è bloccante, perché il codice attuale funziona e l'esito scientifico non cambia. È però una lacuna a basso costo sull'unico scopo della modifica. Nessuna ricevuta di produzione attesta la ricostruzione dei bucket (rilievo I-2). Una regressione silenziosa riporterebbe lo scarto oltre l'1% del 21/11 nei training da 85 GPU-ore.\n\nCorrezione: è quella proposta dal revisore.\n\nNon verificato: tutto ciò che richiede CUDA, NCCL o torch 2.2; M19 non rieseguita.\n\nRapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a1-backward-neutro-I-1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero. Il test non contiene asserzioni sui bucket e la mutazione M19 sopravvive (LETTO in mutations.txt, riga 19). La gravità però va abbassata a minore. 1) Per questo candidato la lacuna è già chiusa: l'esperimento di a1 usa trainer.train e la vera prepare_reducer del candidato e dà caldo True e freddo False. Resta solo una protezione contro regressioni future, mentre il codice viene congelato in un checkout. 2) Il test proposto non osserverebbe la configurazione di produzione. _ddp_wrap (run.py, righe 437-438) usa il bucket predefinito da 25 MB, quindi servirebbe sostituire il wrapper con bucket_cap_mb=0.02 e un comm hook. Il test dipenderebbe poi da dettagli interni di DDP che cambiano fra torch 2.14 e 2.2, e non direbbe nulla su CUDA/NCCL con bf16. 3) Se la ricostruzione mancasse, l'effetto sarebbe quello già misurato: scarti di arrotondamento nella riduzione, circa 1% su quattro momenti di Adam del proiettore. Non esiste un continuo fino a 19.618 con cui confrontarsi (documento, riga 16), e costo e rischio dei job non cambiano. 4) Il controllo che conta è l'attestazione CUDA al 5.001 (rilievo I-2), che il documento ammette ancora da osservare. Non ho rieseguito né l'esperimento né le mutazioni: mi baso sulle uscite di a1. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a1-backward-neutro-I-1-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "I-2",
+     "gravita": "importante",
+     "titolo": "Le ricevute non attestano su CUDA la ricostruzione dei bucket al 5.001",
+     "dove": "src/wearusfm/training/ddp_resume.py righe 65-69; docs/contrastive_training_resume_20261202.md riga 16",
+     "prova": "LETTO: la ricevuta contiene solo before/after e failure. Il documento dice che la prima applicazione su CUDA al confine 5.000 resta da osservare. ESEGUITO su un modello giocattolo: _get_ddp_logging_data espone has_rebuilt_buckets e rebuilt_bucket_sizes, ma con un'iterazione di ritardo (None/0 dopo il secondo backward, 1 dopo il terzo).",
+     "correzione": "Aggiungere al riepilogo o alla ricevuta un'attestazione a costo nullo del layout usato nell'aggiornamento 5.001. Per esempio il numero e la composizione dei bucket letti al passo seguente, tenendo conto del ritardo, oppure il conteggio dei bucket del primo backward vero. Così la lettura non dipende solo dall'analogia con il fork 544."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Ho LETTO ddp_resume.py, righe 65-66. La ricevuta contiene solo before e after, cioè impronte di pesi, ottimizzatore, runtime, buffer, RNG e batch, più grad_none e failure. Non registra nulla del reducer. Il riepilogo aggiunto in run.py contiene solo policy, checkpoint_step e applied_before_update. Nel codice di produzione nessun grep trova rebuilt, ddp_logging o bucket legati a DDP. Il documento, riga 16, dice che la prima applicazione su CUDA al confine 5.000 «rimane da osservare». Il diagnostico del 27/11 registrava i bucket (trace-*.ddp.jsonl, observation.rank*.json), ma solo per CN al fork 544. L'ho ESEGUITO su CPU con Gloo e torch 2.14. Dopo i backward 1-4, has_rebuilt_buckets vale None, 0, 1, 1 e rebuilt_bucket_sizes è valorizzato solo dal terzo: il ritardo di un'iterazione è confermato. Un backward neutro che non ricostruisse i bucket supererebbe comunque il controllo before==after. Non è bloccante, perché non cambia il risultato né fa fallire i job. È però una lacuna a costo quasi nullo, sul punto che regge l'accettazione: è importante. Non ho verificato CUDA, NCCL e torch 2.2. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a1-backward-neutro-I-2-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero. La ricevuta in ddp_resume.py, righe 65-66, contiene solo before, after e failure. Nel codice di produzione nessun dato riguarda bucket o reducer (grep eseguito). La gravità «importante» però non regge.\n(1) Il protocollo non afferma l'identità col continuo. Alla riga 16 del documento la ricevuta attesta solo la neutralità. Nessuna soglia o decisione dipende dalla ricostruzione al 5.001.\n(2) Nel caso peggiore il 5.001 usa il layout iniziale. Ne viene una differenza di arrotondamento nella riduzione di un solo passo su 19.618, cioè la condizione già nota del 545 storico.\n(3) Il percorso al confine è identico per C0, CN e CR, quindi la pari dose fra i bracci resta.\n(4) Il costo e il rischio di fallimento sono nulli: il passaggio è verificato su ogni rank e ha l'arresto collettivo.\n(5) L'analogia con il fork 544 è stretta. Il diagnostico importa il trainer di produzione (contrastive_cn_restart_leg.py, riga 22), che crea DDP con lo stesso costruttore (run.py, righe 435-438), sulla stessa torch 2.2 e con lo stesso modello. Il report del 27/11 dà SUPPORTED.\nResta una lacuna di osservabilità che si chiude a costo nullo, senza un nuovo giro di review. La lettura di _get_ddp_logging_data è un'API privata con un'iterazione di ritardo: va presa al 5.002 come dato descrittivo, non come cancello."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a2-ingresso-e-fasi",
+  "review": {
+   "sintesi": "Il percorso main -> validate_recipe -> validate_release -> validate_resume -> numeric_profile -> train è coerente e si ferma in modo sicuro. A flag spento train() è identico alla base: il diff lo mostra e un esperimento su CPU con base e candidato dà 35 checkpoint su 35 uguali byte per byte e 79 file su 79 equivalenti. La continuazione riconosce il proprio braccio: 13 controesempi su 16 sono rifiutati. Passano solo una coppia summary/checkpoint di due run con la stessa identità (i pesi non sono legati al summary) e due varianti del config: la prima la blocca train dopo, la seconda tocca solo un campo operativo. I controlli incrociati del marcatore funzionano in entrambi i sensi. Restano quattro rilievi importanti per la release. (1) Con il sorgente candidato, validate_recipe per lo stage training fallisce già alla riga 311 di main, anche con --recipe-only, su tutte e sei le ricette (sulla base passano tutte e sei). Il motivo è che la ricevuta di calibrazione e l'audit sono autenticati da una compatibilità che ammette solo la transizione del 18/11. Il protocollo non lo dice: l'adattamento deve coprire anche calibrazione e audit, non solo coorte e preflight. (2) contrastive_job.py non sa costruire job di training. (3) L'archiviazione della prima fase non è un controllo meccanico. (4) Il protocollo non dichiara il recupero di una continuazione interrotta, che fallisce in modo chiuso. Nessun rilievo bloccante per la mia parte. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/a2-ingresso-e-fasi.md",
+   "rilievi": [
+    {
+     "id": "A2-1",
+     "gravita": "importante",
+     "titolo": "Con il sorgente candidato l'ingresso rifiuta le sei ricette di training già in validate_recipe, e il protocollo non lo dice",
+     "dove": "scripts/contrastive_run.py r. 311 (validate_recipe) -> scripts/contrastive_prepare.py r. 383-385 (authenticate_calibration) -> scripts/contrastive_source_compat.py r. 162; docs/contrastive_training_resume_20261202.md, sezione «Dal verdetto tecnico al confronto scientifico»",
+     "prova": "ESEGUITO recipe_check.py. Candidato: source_digest 65b1e83e..., ricevuta di calibrazione con sorgente 40d39f56...; validate_recipe(stage training) FAIL su 6 ricette su 6 con «historical evidence compatibility: current execution source inventory/pins differ». Albero della base d7f62939: PASS su 6 su 6. ESEGUITO chain_check.py: authenticate_calibration FAIL e validate_cohort FAIL su 6 su 6, stesso messaggio; validate_historical_evidence('audit') sull'audit decompresso FAIL, stesso messaggio; authenticate_preflight e validate_measured_budget FAIL con «preflight receipt did not pass every frozen gate». Il protocollo cita solo la coorte con sorgente diverso e il rapporto storico fallito.",
+     "correzione": "Dichiarare nel protocollo che l'adattamento deve autenticare sotto il nuovo sorgente anche la ricevuta di calibrazione e l'audit: oggi contrastive_source_compat ammette solo la transizione del 18/11. Senza questo non funzionano né la validazione delle ricette dall'ingresso né --validate-only. Fino ad allora le sei ricette sono verificate solo da prepare_recipes.py."
+    },
+    {
+     "id": "A2-2",
+     "gravita": "importante",
+     "titolo": "Non esiste un costruttore di job per lo stage training",
+     "dove": "scripts/contrastive_job.py r. 129-161",
+     "prova": "LETTO: per le modalità non CUDA lo stage è fisso a 'calibration' o 'benchmark', expected_time 1770, comando con '--time-limit-s 1770'. Non vengono passati --measured-budget né --benchmark-summary e non ci sono fasi initial/resume. Il diff base..candidato non tocca questo file.",
+     "correzione": "Il pacchetto di release deve aggiungere e far rivedere una modalità training: stage training, time_limit della release, budget e summary dei benchmark, stessa cartella per la continuazione. In alternativa deve dichiarare quale launcher usare."
+    },
+    {
+     "id": "A2-3",
+     "gravita": "importante",
+     "titolo": "L'archiviazione della prima fase è solo una consegna a parole: la continuazione sovrascrive summary.json e config.json",
+     "dove": "src/wearusfm/training/run.py r. 1503 (config.json), r. 1888 (summary.json), r. 1813-1817 (checkpoint_step0005000.pt); docs/contrastive_training_resume_20261202.md, ultimo paragrafo della sezione 4",
+     "prova": "LETTO: summary.json e config.json vengono riscritti a ogni avvio o alla fine; metrics, fixed_eval e pose_panel vanno in append; checkpoint_step0005000.pt resta. ESEGUITO: in 10 run CPU su 10 il checkpoint.pt finale è uguale byte per byte alla copia fatta nel ciclo allo stesso passo. Su CUDA non è verificato. validate_resume (r. 227-257) non esige alcuna copia archiviata. Il summary della fase iniziale contiene hash finali, copertura, tempi e memoria, che senza archivio si perdono.",
+     "correzione": "Rendere meccanica l'archiviazione. Una possibilità: prima di train, contrastive_run copia summary.json e config.json con apertura esclusiva su nomi .initial5000 e verifica lo sha contro il pin della release. Un'altra: la release della continuazione fissa le copie archiviate e controlla che lo sha di checkpoint_step0005000.pt sia uguale a quello di checkpoint.pt."
+    },
+    {
+     "id": "A2-4",
+     "gravita": "importante",
+     "titolo": "Continuazione interrotta: si ferma in modo sicuro, ma il protocollo non dichiara il recupero",
+     "dove": "scripts/contrastive_run.py r. 230-247 e 378; src/wearusfm/training/ddp_resume.py (ricevuta con apertura 'x'); run.py r. 1647-1650 e 1829-1830",
+     "prova": "Dedotto dal codice e dai casi eseguiti in resume_cases.py. Se l'interruzione avviene dopo il salvataggio a 5500 o per time_limit, il pin del checkpoint cambia, oppure il checkpoint è a 5500 contro un summary a 5000: rifiuto (ckpt_step_5500, time_limit_stop). Se avviene prima di 5500, validate_resume passa, ma numeric_profile.resume19618.rank*.json esiste già e open('x') dà FileExistsError su tutti i rank, senza scrivere STOP. Se si cancellassero i profili, le ricevute ddp_resume_warmup già presenti farebbero fallire il passaggio preparatorio, e il ramo numerical_failure scriverebbe STOP (lo stesso esito che il test 'blocked' produce con una ricevuta già presente sul rank 2). La fase iniziale interrotta non si può riprendere (phase initial con cartella esistente: rifiutata).",
+     "correzione": "Scrivere nel protocollo che non c'è un retry nella stessa cartella. Il recupero passa da una release nuova, in una cartella nuova, dal checkpoint_step0005000.pt e dal summary archiviati. Va indicato anche il costo di una fase ripetuta (fino a 8 h 10 per braccio)."
+    },
+    {
+     "id": "A2-5",
+     "gravita": "minore",
+     "titolo": "validate_resume non lega i pesi del checkpoint al summary e controlla solo il braccio del config",
+     "dove": "scripts/contrastive_run.py r. 233-257",
+     "prova": "ESEGUITO resume_cases.py. Vengono accettati: different_student_same_identity (pesi diversi, stessa identità), config_lambda_changed (nce_weight 0,1 -> 0,5 nel checkpoint e nel summary) e ckpt_config_maxsteps_576. Il secondo caso lo blocca train._check_resume_recipe (LETTO run.py r. 840-845), ma dopo init_process_group e dopo l'apertura esclusiva di numeric_profile.resume19618, quindi la cartella resta sporca. max_steps è un campo operativo (r. 836).",
+     "correzione": "In validate_resume confrontare state_sha256(state['student']) e state_sha256(state['teacher']) con final_student_sha256 e final_teacher_sha256 del summary. Confrontare anche state['config'] con la ricetta a 5000 del braccio, a meno di max_steps."
+    },
+    {
+     "id": "A2-6",
+     "gravita": "minore",
+     "titolo": "Dopo train non si controlla che il passaggio preparatorio sia stato applicato davvero",
+     "dove": "scripts/contrastive_run.py r. 389-390",
+     "prova": "LETTO: main controlla solo steps e stopped. Il summary della continuazione contiene contrastive_resume_warmup = {policy, checkpoint_step: 5000, applied_before_update: 5001}, ma nessuno lo verifica. Le ricevute per rank non vengono rilette.",
+     "correzione": "Dopo train esigere, in base alla fase, contrastive_resume_warmup uguale al valore atteso e la presenza delle quattro ricevute ddp_resume_warmup.step0005001.rank*.json con before == after."
+    },
+    {
+     "id": "A2-7",
+     "gravita": "nota",
+     "titolo": "Parti non condizionate del diff di run.py: senza effetto con il flag spento",
+     "dove": "src/wearusfm/training/run.py r. 1323-1326, 1615-1616, 1640",
+     "prova": "LETTO: l'import di ddp_resume a ogni chiamata e il confronto del marcatore (con flag spento esige che la chiave manchi, e nei checkpoint storici manca). restart_step e warmed_update non vengono usati. grad_diag usa la stessa espressione. ESEGUITO exp.py equiv (base contro candidato, CN/C0 a un processo, posa, CN/CR con 2 rank Gloo, ciascuno con ripresa): 79 file su 79, 35 checkpoint su 35 uguali byte per byte, metrics diversi solo nei tempi. ESEGUITO: 98 test di regressione passati.",
+     "correzione": "Nessuna."
+    }
+   ],
+   "verifiche_positive": [
+    "Diff base..candidato in src: cambiano solo run.py e il nuovo ddp_resume.py (diff -r degli alberi estratti).",
+    "Equivalenza a flag spento ESEGUITA: con il codice della base e del candidato, 79 file su 79 equivalenti, 59 uguali byte per byte, 20 uguali a meno dei campi di tempo, 0 diversi. Tutti i 35 checkpoint .pt sono uguali byte per byte. Run coperti: CN e C0 a un processo, posa non contrastiva, CN e CR con 2 rank Gloo, ciascuno con ripresa dal passo intermedio.",
+    "Marcatore ESEGUITO: checkpoint storico + flag acceso con 2 rank, entrambi REFUSED; checkpoint con marcatore + flag spento, REFUSED con il checkpoint invariato byte per byte; flag acceso senza DDP, REFUSED.",
+    "validate_resume ESEGUITA su 17 casi: baseline accettato; 13 controesempi rifiutati (altro braccio, altra coorte, altra init, checkpoint senza marcatore, summary storico, summary già ripreso, checkpoint a 5500, summary a 4500, time_limit, STOP, world_size 2, altro sorgente, release senza politica); 3 accettati (A2-5).",
+    "Nomi delle ricevute: initial -> numeric_profile.rank{r}.json, resume -> numeric_profile.resume19618.rank{r}.json, benchmark invariato. Le release storiche non hanno ddp_resume_policy, quindi passano il nuovo vincolo per gli stage non di training.",
+    "Chiamanti censiti con grep: train() in 8 file sorgente e 30 file di test; contrastive_resume_warmup passato solo da contrastive_run.py e dai due test. validate_resume chiamata da contrastive_split_benchmark solo con stage benchmark.",
+    "Test di regressione ESEGUITI: 7 file (test_contrastive_run, historical_callsites, mmap_compatibility, resume_recipe, stream_resume, contrastive_target_resume, contrastive_job), 98 passati in 110,85 s.",
+    "source_digest del candidato 65b1e83e... uguale a candidate_source_sha256 del plan; sha del preflight decompresso d4300a2e... uguale al pin del plan.",
+    "checkpoint.pt finale uguale byte per byte alla copia fatta nel ciclo allo stesso passo in 10 run CPU su 10.",
+    "Clone lasciato pulito: git status --porcelain con 0 righe."
+   ],
+   "non_verificato": [
+    "Esecuzione su CUDA/NCCL con bf16, prefetch, 6 worker e 4 A100, incluso il passaggio preparatorio reale al 5.001.",
+    "Uguaglianza byte per byte fra checkpoint_step0005000.pt e checkpoint.pt finale su CUDA con prefetch: verificata solo su CPU.",
+    "main() per intero, che richiede 4 rank CUDA: i controlli sono stati eseguiti funzione per funzione.",
+    "validate_review_binding, validate_input_bindings e validate_audit_accounting con una release di training reale, che non esiste.",
+    "Neutralità numerica del passaggio preparatorio (ddp_resume.prepare_reducer) e diagnostico del 27/11: fuori dalla mia parte.",
+    "Preventivo e walltime rispetto a time_limit_s: fuori dalla mia parte."
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "A2-1",
+     "gravita": "importante",
+     "titolo": "Con il sorgente candidato l'ingresso rifiuta le sei ricette di training già in validate_recipe, e il protocollo non lo dice",
+     "dove": "scripts/contrastive_run.py r. 311 (validate_recipe) -> scripts/contrastive_prepare.py r. 383-385 (authenticate_calibration) -> scripts/contrastive_source_compat.py r. 162; docs/contrastive_training_resume_20261202.md, sezione «Dal verdetto tecnico al confronto scientifico»",
+     "prova": "ESEGUITO recipe_check.py. Candidato: source_digest 65b1e83e..., ricevuta di calibrazione con sorgente 40d39f56...; validate_recipe(stage training) FAIL su 6 ricette su 6 con «historical evidence compatibility: current execution source inventory/pins differ». Albero della base d7f62939: PASS su 6 su 6. ESEGUITO chain_check.py: authenticate_calibration FAIL e validate_cohort FAIL su 6 su 6, stesso messaggio; validate_historical_evidence('audit') sull'audit decompresso FAIL, stesso messaggio; authenticate_preflight e validate_measured_budget FAIL con «preflight receipt did not pass every frozen gate». Il protocollo cita solo la coorte con sorgente diverso e il rapporto storico fallito.",
+     "correzione": "Dichiarare nel protocollo che l'adattamento deve autenticare sotto il nuovo sorgente anche la ricevuta di calibrazione e l'audit: oggi contrastive_source_compat ammette solo la transizione del 18/11. Senza questo non funzionano né la validazione delle ricette dall'ingresso né --validate-only. Fino ad allora le sei ricette sono verificate solo da prepare_recipes.py."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto regge. Ho eseguito recipe_check.py sul candidato: source_digest è 65b1e83e e la ricevuta di calibrazione ha sorgente 40d39f56. validate_recipe(training) fallisce su 6 ricette su 6 con il messaggio \"current execution source inventory/pins differ\". Sulla base d7f62939, estratta con git archive, source_digest è 40d39f56 e le 6 ricette su 6 passano. Dal codice letto: contrastive_prepare.py r. 383-385 manda una ricevuta con sorgente diverso a contrastive_source_compat. Lì la r. 161-162 confronta l'inventario attuale con il manifest del 18/11 (46938f31), prima di distinguere il tipo di evidenza. Fallisce quindi anche per l'audit. validate_cohort chiama per prima authenticate_calibration, alla r. 60. Il rilievo però è minore, non importante. Il rifiuto è sicuro: nessun job parte e --validate-only lo mostra prima dell'invio. Inoltre il protocollo lo dichiara in parte: r. 18 «Il sorgente candidato viene rifiutato dal vecchio gate come previsto»; r. 35 chiede un vincolo fra il nuovo sorgente e «le ricevute storiche ammesse» e un futuro adattamento; il piano ha training_approved=false. Manca solo l'elenco esplicito di calibrazione e audit, e la nota che falliscono anche validate_recipe e --recipe-only. Conviene scriverlo, ma l'esito non cambia. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto regge. L'ho verificato solo leggendo il codice, senza rieseguire gli script del revisore. In contrastive_source_compat.py, a riga 162, validate_historical_evidence esige che l'inventario del sorgente coincida con il manifest della sola transizione del 18/11. In contrastive_prepare.py, alle righe 383-385, authenticate_calibration lo chiama quando il sorgente della ricevuta è diverso. In contrastive_run.py, a riga 311, validate_recipe viene prima di --recipe-only. Il diff non tocca né compat né prepare: il rifiuto è atteso, non è un difetto nuovo. La gravità però va abbassata da importante a minore, per quattro motivi. (1) Il controllo si chiude in modo sicuro al primo passo dell'ingresso, prima della release e di qualsiasi training. Non cambia risultati, non spreca GPU-ore e non viola regole. (2) Il protocollo lo dichiara in forma generica. Riga 18: «Il sorgente candidato viene rifiutato dal vecchio gate come previsto». Riga 35: serve un «vincolo verificabile fra il nuovo sorgente e le ricevute storiche ammesse» con un futuro adattamento, e il piano ha training_approved=false. (3) L'adattamento sarà un diff da rivedere. Una copertura mancante di calibrazione e audit emergerebbe subito con --validate-only su CPU. (4) Le sei ricette sono già verificate da prepare_recipes.py. Resta da correggere un'imprecisione nella specifica: elencare in modo esplicito calibrazione, audit, coorte e preflight fra le prove da autenticare. Nella review dell'adattamento va poi richiesto --validate-only verde sulle sei ricette. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-1-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "A2-2",
+     "gravita": "importante",
+     "titolo": "Non esiste un costruttore di job per lo stage training",
+     "dove": "scripts/contrastive_job.py r. 129-161",
+     "prova": "LETTO: per le modalità non CUDA lo stage è fisso a 'calibration' o 'benchmark', expected_time 1770, comando con '--time-limit-s 1770'. Non vengono passati --measured-budget né --benchmark-summary e non ci sono fasi initial/resume. Il diff base..candidato non tocca questo file.",
+     "correzione": "Il pacchetto di release deve aggiungere e far rivedere una modalità training: stage training, time_limit della release, budget e summary dei benchmark, stessa cartella per la continuazione. In alternativa deve dichiarare quale launcher usare."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il fatto è vero (LETTO). In scripts/contrastive_job.py la r. 1 dice «preflight cell». Le modalità GPU sono solo cuda/calibration/full/resume, con 1800 s fissi (r. 14-17). Alle r. 129-161 lo stage è solo calibration o benchmark, con expected_time 1770 e status APPROVED_FOR_PREPARATION. Il comando passa --time-limit-s 1770, senza --measured-budget né --benchmark-summary. ESEGUITO git diff --stat d7f62939..4bef3160: 13 file, contrastive_job.py non è fra questi. In scripts/slurm ci sono solo gli sbatch di preflight e di diagnostica. contrastive_run.py invece supporta --stage training, --measured-budget e --benchmark-summary (r. 291-301, 166-257). Non è bloccante: plan.json ha training_approved=false e submit_jobs=false, e il documento rimanda esplicitamente l'adattamento a una release futura. Il documento però non nomina il costruttore né il launcher dei training, i cui walltime vanno da 2 h 50 a 8 h 10. Va quindi chiuso e rivisto nel pacchetto di release. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-2-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "nota",
+      "motivo": "Il fatto regge. L'ho LETTO in scripts/contrastive_job.py, righe 129-159: lo stage è solo calibration o benchmark, expected_time vale 1770 e il comando passa --time-limit-s 1770. Ho ESEGUITO git diff --stat sul diff base..candidato: il file non è nel diff. Invece contrastive_run.py accetta già --stage training (righe 32, 169, 291).\n\nLa gravità «importante» però non regge, per tre motivi.\n(1) Il candidato non è una release. Il protocollo, alle righe 33-35, dice che il piano ha training_approved=false. Una release eseguibile richiede ancora il verdetto di Claude, la decisione di spesa di Simone e un «futuro adattamento» da rivedere. Checkout e lanci vengono dopo la release.\n(2) Il buco non può far partire un job sbagliato e non spreca risorse in silenzio. Il costruttore attuale respinge una release di training prima di execv, alle righe 134-140. Lo status richiesto è APPROVED_FOR_PREPARATION, mentre una release di training ha APPROVED_FOR_TRAINING. Anche lo stage (benchmark contro training) e time_limit_s (1770 contro i tetti di fase) non coincidono. Al massimo il job si ferma in pochi secondi.\n(3) Non cambia né il risultato scientifico né il preventivo da 85,26/131/133,4 GPU-ore.\n\nProposta: aggiungere una voce alla checklist della release, cioè il costruttore o il launcher di training dichiarato e rivisto insieme alla release. Non ho potuto eseguire il costruttore con una release di training, perché una release del genere non esiste ancora."
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "A2-3",
+     "gravita": "importante",
+     "titolo": "L'archiviazione della prima fase è solo una consegna a parole: la continuazione sovrascrive summary.json e config.json",
+     "dove": "src/wearusfm/training/run.py r. 1503 (config.json), r. 1888 (summary.json), r. 1813-1817 (checkpoint_step0005000.pt); docs/contrastive_training_resume_20261202.md, ultimo paragrafo della sezione 4",
+     "prova": "LETTO: summary.json e config.json vengono riscritti a ogni avvio o alla fine; metrics, fixed_eval e pose_panel vanno in append; checkpoint_step0005000.pt resta. ESEGUITO: in 10 run CPU su 10 il checkpoint.pt finale è uguale byte per byte alla copia fatta nel ciclo allo stesso passo. Su CUDA non è verificato. validate_resume (r. 227-257) non esige alcuna copia archiviata. Il summary della fase iniziale contiene hash finali, copertura, tempi e memoria, che senza archivio si perdono.",
+     "correzione": "Rendere meccanica l'archiviazione. Una possibilità: prima di train, contrastive_run copia summary.json e config.json con apertura esclusiva su nomi .initial5000 e verifica lo sha contro il pin della release. Un'altra: la release della continuazione fissa le copie archiviate e controlla che lo sha di checkpoint_step0005000.pt sia uguale a quello di checkpoint.pt."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il rilievo regge. Ho controllato riga per riga il clone 4bef3160, solo leggendo il codice: non ho eseguito né test né esperimenti. Alla ripresa run.py riscrive config.json (r. 1503, a ogni avvio, anche alla ripresa) con max_steps 19618. Alla fine riscrive summary.json (r. 1888). metrics, fixed_eval e pose_panel restano perché vanno in append (r. 1556-1558). checkpoint_step0005000.pt resta, perché 5000 è fra i keep_checkpoints delle ricette. validate_resume (contrastive_run.py r. 227-257) controlla lo sha di checkpoint.pt e summary.json contro i pin. Non esige però copie archiviate e non confronta checkpoint_step0005000.pt con checkpoint.pt. Nel runner non c'è alcuna archiviazione: l'obbligo compare solo a parole, nella r. 35 del documento. I pin fissano l'identità dei file ma non ne conservano il contenuto. Il summary della prima fase si perde quindi dopo la riscrittura. Non è bloccante: il training non cambia e i job non falliscono. Inoltre la release della continuazione è ancora da scrivere e lì si può chiudere la lacuna. Resta importante perché il rischio di perdere quell'evidenza è concreto. Non ho rifatto la prova CPU del revisore sull'identità dei checkpoint e nulla è verificato su CUDA. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-3-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero (LETTO). run.py r. 1503 riscrive config.json e r. 1888 riscrive summary.json: sono le uniche due scritture. validate_resume (contrastive_run.py r. 227-257) non chiede copie archiviate. La gravità «importante» però non regge. (1) Il risultato scientifico non cambia: checkpoint_step0005000.pt resta, i jsonl vanno in append e il summary e il config della prima fase non entrano nelle letture a 5.000 e a 19.618. (2) Il config si ricostruisce: prepare_recipes.py riproduce le impronte e il checkpoint contiene il config. (3) La release di continuazione deve fissare gli sha di checkpoint.pt e summary.json (r. 230-231), che esistono solo dopo la prima fase. Quindi niente catena afterok: fra le due fasi ci sono per forza una release nuova e la sua review, e lì l'operatore fa la raccolta. (4) plan.json ha training_approved=false e il validatore va ancora adattato: il vincolo può entrare nella checklist della release senza cambiare questo codice. (5) Nel caso peggiore si perdono il consuntivo e la via di recupero, con il costo di rifare una prima fase (circa 7 GPU-ore per braccio). Correzione: mettere nella release di continuazione la condizione «summary.json e config.json raccolti, committati e con sha uguale al pin, e sha di checkpoint_step0005000.pt uguale a quello di checkpoint.pt». Non verificato: uguaglianza dei checkpoint su CUDA. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-3-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "A2-4",
+     "gravita": "importante",
+     "titolo": "Continuazione interrotta: si ferma in modo sicuro, ma il protocollo non dichiara il recupero",
+     "dove": "scripts/contrastive_run.py r. 230-247 e 378; src/wearusfm/training/ddp_resume.py (ricevuta con apertura 'x'); run.py r. 1647-1650 e 1829-1830",
+     "prova": "Dedotto dal codice e dai casi eseguiti in resume_cases.py. Se l'interruzione avviene dopo il salvataggio a 5500 o per time_limit, il pin del checkpoint cambia, oppure il checkpoint è a 5500 contro un summary a 5000: rifiuto (ckpt_step_5500, time_limit_stop). Se avviene prima di 5500, validate_resume passa, ma numeric_profile.resume19618.rank*.json esiste già e open('x') dà FileExistsError su tutti i rank, senza scrivere STOP. Se si cancellassero i profili, le ricevute ddp_resume_warmup già presenti farebbero fallire il passaggio preparatorio, e il ramo numerical_failure scriverebbe STOP (lo stesso esito che il test 'blocked' produce con una ricevuta già presente sul rank 2). La fase iniziale interrotta non si può riprendere (phase initial con cartella esistente: rifiutata).",
+     "correzione": "Scrivere nel protocollo che non c'è un retry nella stessa cartella. Il recupero passa da una release nuova, in una cartella nuova, dal checkpoint_step0005000.pt e dal summary archiviati. Va indicato anche il costo di una fase ripetuta (fino a 8 h 10 per braccio)."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto regge, ma la gravità corretta è «minore». L'ho verificato solo leggendo il codice; non ho eseguito niente. Ecco i punti, nel candidato 4bef3160:\n1. Fase iniziale interrotta: una fase nuova con la cartella già esistente viene rifiutata (contrastive_run.py r. 340-345).\n2. Interruzione dopo il salvataggio a 5.500 o per time_limit: validate_resume (r. 228-232) rifiuta la ripresa. Il motivo è che checkpoint.pt viene riscritto (run.py r. 1815) oppure salvato con save() (r. 1829-1830), e il pin non corrisponde più.\n3. Interruzione prima di 5.500: open(\"x\") sul profilo numeric_profile.resume19618 (r. 379, nome alle r. 260-263) dà FileExistsError su tutti i rank, prima di R.train e senza scrivere STOP.\n4. Le ricevute di warm-up aperte anch'esse con 'x' (ddp_resume.py r. 68) farebbero fallire il passaggio preparatorio. Il trainer si fermerebbe come errore numerico e scriverebbe STOP (run.py r. 1647-1650 e 1838).\n5. Nel protocollo, in decisioni.md e in plan.json non c'è una procedura di recupero. Manca anche il costo di una fase ripetuta. C'è solo l'obbligo di archiviare con SHA i due file della fase 1.\nPerché «minore»: il codice si ferma in modo sicuro in tutti i casi, senza esiti sbagliati né sprechi oltre il job interrotto. CLAUDE.md vieta comunque i retry ciechi, quindi ogni ripetizione richiede una decisione di spesa nuova di Simone. Il prerequisito del recupero, cioè l'archiviazione dei file della fase 1, è già prescritto. Conviene comunque aggiungere la frase proposta al protocollo.\nRapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-4-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Ho solo letto il codice, senza eseguire nulla. Il fatto regge. validate_resume (scripts/contrastive_run.py r. 227-258) controlla i pin di checkpoint.pt e summary.json, il passo 5000 e l'assenza di STOP. Il profilo si apre con open('x') (r. 375). La cartella esistente viene rifiutata (r. 337-341). Il codice dice «do not silently retry» (r. 389-390). Il protocollo non descrive un recupero. La gravità però va abbassata a minore, per cinque ragioni. (1) Nessun effetto scientifico: ogni via di ripetizione finisce in un rifiuto o in STOP, e su errore numerico run.py r. 1829-1830 non sovrascrive il checkpoint. (2) Nessuno spreco in più: i rifiuti arrivano prima del training. (3) Il recupero richiede già una nuova decisione: CLAUDE.md vieta il retry cieco, e una fase ripetuta (fino a circa 32,7 GPU-ore per braccio) supererebbe il tetto di 131 GPU-ore, cosa che vuole una decisione registrata. (4) Il protocollo, r. 35, impone già di archiviare con SHA il checkpoint e il summary a 5000 prima della continuazione, cioè i file che servono a una release nuova. (5) La release eseguibile non esiste ancora (training_approved=false), quindi la frase si aggiunge lì senza un nuovo giro di review. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a2-ingresso-e-fasi-A2-4-2.md"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a3-test-gloo-e-mutazioni",
+  "review": {
+   "sintesi": "Ho eseguito i test, il controllo di discriminazione e le mutazioni. I tre file di GPT passano: 35 su 35. La selezione ampia passa: 542 su 542 (contrastivi 443, cn_restart 74, DDP 25). Il numero 504 non è dichiarato da nessuna parte e non è riproducibile in modo univoco. Il test Gloo discrimina davvero. A politica spenta la ripresa differisce dal continuo in tutti e tre i bracci: da 216 a 243 tensori scientifici al primo update, da 263 a 285 al secondo. Cambiano anche grad_norm e i momenti di Adam. A politica accesa le differenze sono 0. Il test prova quindi l'efficacia oltre alla neutralità. Su Gloo i gruppi passano da 2 a 2 ma con composizione diversa; con bucket_cap_mb=0.02 passano da 2 a 5, sempre con 0 differenze a politica accesa. Delle 49 mutazioni ne sono state uccise 28 e ne sono sopravvissute 21. Le più rilevanti fra le sopravvissute: il confronto prima/dopo del confine tolto o svuotato (D09-D15), il fallimento del backward preparatorio ignorato, la guardia della politica in run.py tolta, la politica non controllata in validate_release e main() che non attiva mai il riscaldamento. Ho verificato a parte che il controllo del confine funziona: 7 perturbazioni iniettate su 7 rilevate. Però nessun test del candidato lo protegge. Non trovo nulla di bloccante nella mia parte.",
+   "rilievi": [
+    {
+     "id": "A3-1",
+     "gravita": "importante",
+     "titolo": "Il controllo del confine e il fallimento del backward preparatorio non sono protetti da nessun test",
+     "dove": "src/wearusfm/training/ddp_resume.py righe 63-65 (before != after) e riga 51 (failure del backward); tests/cpu/test_contrastive_training_warmup.py (controllo negativo solo sulla ricevuta)",
+     "prova": "ESEGUITO mutazioni.py: sopravvivono D09 (confronto tolto), D10, D11 (ottimizzatore omesso dal confine), D12 (stato contrastivo omesso), D13 (RNG omessi), D14 (buffer omessi), D15 e D22 (fallimento del backward ignorato): ciascuna 22 passed. ESEGUITO iniezione_confine.py: il codice attuale rileva 7 perturbazioni su 7 (parametro, exp_avg, coda e scratch del runtime vivo, input, bersagli) e ripristina gli RNG Python, NumPy e Torch. Il codice quindi funziona, ma una regressione futura non verrebbe vista. Su CUDA questo controllo è l'unica difesa per l'RNG CUDA (D04 non si può osservare su CPU).",
+     "correzione": "Aggiungere un test unitario di prepare_reducer, in un processo Gloo, che inietti una perturbazione per ciascuna componente del confine e un backward che restituisce un fallimento, e verifichi il messaggio d'errore."
+    },
+    {
+     "id": "A3-2",
+     "gravita": "importante",
+     "titolo": "Le guardie della politica in run.py e in validate_release, e il collegamento in main(), non sono testate",
+     "dove": "src/wearusfm/training/run.py righe ~1314 e ~1324-1326; scripts/contrastive_run.py riga 172 (validate_release) e riga 388 (main, contrastive_resume_warmup=(a.stage == \"training\"))",
+     "prova": "ESEGUITO: sopravvivono R07 (guardia della politica alla ripresa tolta), R10 (guardia solo distribuito tolta), C01 e C02 (validate_release senza controllo della politica) e C14 (main passa sempre False). Con C14 la fase iniziale non scriverebbe il marcatore. validate_resume rifiuterebbe la continuazione (mutazione C04 uccisa), ma solo dopo le 21,73 GPU-ore della prima fase.",
+     "correzione": "Aggiungere casi di test: una ripresa di un checkpoint storico con la politica accesa, e il caso inverso, devono sollevare ValueError; validate_release deve rifiutare una politica assente o sbagliata. Per main(), almeno un test che legga il valore passato a train, oppure una ricevuta della prima fase da controllare prima del lancio della continuazione."
+    },
+    {
+     "id": "A3-3",
+     "gravita": "minore",
+     "titolo": "La selezione dei «504 test distinti» non è dichiarata e non è riproducibile",
+     "dove": "docs/contrastive_training_resume_20261202.md riga 18",
+     "prova": "LETTO: nessun elenco di file né comando nel protocollo, nel registro, in decisioni.md o in training_proposal_20261202/. ESEGUITO: test_contrastive_* (443) + test_cn_restart_* (74) + 4 file DDP (25) = 542 passed in 334.54s. 504 si ottiene per esempio con 443 + observe 30 + compare 18 + package 13, che però esclude i test DDP citati dalla frase (deduzione aritmetica).",
+     "correzione": "Scrivere nel protocollo il comando pytest esatto, oppure l'elenco dei file, con il conteggio."
+    },
+    {
+     "id": "A3-4",
+     "gravita": "minore",
+     "titolo": "Il test Gloo non usa le impostazioni di produzione prefetch e grad_checkpoint",
+     "dove": "tests/cpu/test_contrastive_training_warmup.py righe 55-57; ricette in training_proposal_20261202 (prefetch true, grad_checkpoint true, pose_grad_every 500)",
+     "prova": "ESEGUITO variante_gloo.py con PREFETCH=1 GC=1: accesa 0 differenze nei tre bracci, spenta 216/263, 243/285, 229/270 tensori diversi (gli stessi conteggi del default). L'esito è favorevole, ma il test del candidato non lo copre.",
+     "correzione": "Parametrizzare il test con prefetch=True (costa circa 15 s in più)."
+    },
+    {
+     "id": "A3-5",
+     "gravita": "nota",
+     "titolo": "Su Gloo il meccanismo è diverso da quello misurato su NCCL",
+     "dove": "test Gloo contro report.json del 27/11",
+     "prova": "ESEGUITO _get_ddp_logging_data: bucket_sizes iniziali 82140, 27008 byte; ricostruiti 27008, 82140. Sono 2 gruppi in entrambi i casi, con composizione e ordine diversi. Sul cluster erano 2 gruppi contro 7. Con bucket_cap_mb=0.02 si passa da 2 a 5 gruppi e la politica dà comunque 0 differenze.",
+     "correzione": "Nessuna correzione richiesta. Conviene però non presentare il test CPU come la riproduzione del caso 2→7."
+    }
+   ],
+   "verifiche_positive": [
+    "ESEGUITO: i tre file di test di GPT passano, 35 su 35 (20,6 s).",
+    "ESEGUITO: 542 test passati, nessun fallimento: tutti i test_contrastive_*, i test_cn_restart_* e i quattro file DDP.",
+    "ESEGUITO: senza il passaggio preparatorio la ripresa differisce dal continuo nei tre bracci. Al passo 3 i tensori diversi sono C0 216, CN 243, CR 229; al passo 4 sono 263, 285 e 270. Divergono anche grad_norm e grad_clip_factor. Con il passaggio le differenze sono 0 in tutte le chiavi scientifiche e in tutte le metriche, esclusi i tempi.",
+    "ESEGUITO: stesso risultato con bucket_cap_mb=0.02 (da 2 a 5 gruppi) e con prefetch e grad_checkpoint accesi.",
+    "ESEGUITO: backward contati 4 nel continuo, 3 nella ripresa con la politica e 2 senza. Nella ripresa con la politica DDP risulta ricostruito come nel continuo (has_rebuilt_buckets 1, gruppi 27008 e 82140 byte).",
+    "LETTO ed ESEGUITO: SCIENTIFIC_CHECKPOINT comprende 14 chiavi. Restano fuori soltanto config, cuda_rng (None su CPU) e il marcatore della politica.",
+    "ESEGUITO: 28 mutazioni su 49 uccise. Fra queste: nessun deepcopy, nessun ripristino dell'RNG Torch, nessun zero_grad, raccolta fra rank saltata, apertura in modalità w, nome della ricevuta senza passo, backward saltato, runtime vivo al posto della copia, marcatore assente. Uccisi anche i controlli della continuazione: braccio nel checkpoint e nella coda, provenienza, riepilogo, politica nel checkpoint e nomi dei profili numerici.",
+    "ESEGUITO: prepare_reducer rileva 7 perturbazioni iniettate su 7 e ripristina gli RNG Python, NumPy e Torch consumati durante il passaggio.",
+    "LETTO: report.json del 27/11, status SUPPORTED. Nella gamba warm nessun tensore floating differisce; differiscono solo cuda_rng.1-3.",
+    "ESEGUITO: il clone è rimasto pulito (git status vuoto, HEAD 4bef3160). L'albero estratto è stato riportato identico al candidato dopo ogni mutazione."
+   ],
+   "non_verificato": [
+    "Codice di produzione su CUDA/NCCL con bf16: non eseguibile sul Mac.",
+    "Ripristino dell'RNG CUDA dentro prepare_reducer: la mutazione D04 non si vede su CPU. Sul cluster la rileverebbe soltanto la ricevuta del confine, fermando il job.",
+    "C0 e CR su CUDA. Il diagnostico del 27/11 riguarda solo CN e usa il codice del diagnostico, non quello di produzione.",
+    "Fork a 5.000 con le ricette reali: muscle_dropout 0,4, modello 30M, pesi contrastivi pieni, 6 worker per rank.",
+    "Identità con un continuo fino a 19.618. Il protocollo stesso lo dichiara non provato.",
+    "Composizione esatta della selezione dei 504 test.",
+    "Origine dei file .pyc nelle cartelle __pycache__ del clone, ignorate da git. Un mio comando di analisi non aveva PYTHONDONTWRITEBYTECODE e potrebbe averne aggiunti. Non li ho cancellati."
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "A3-1",
+     "gravita": "importante",
+     "titolo": "Il controllo del confine e il fallimento del backward preparatorio non sono protetti da nessun test",
+     "dove": "src/wearusfm/training/ddp_resume.py righe 63-65 (before != after) e riga 51 (failure del backward); tests/cpu/test_contrastive_training_warmup.py (controllo negativo solo sulla ricevuta)",
+     "prova": "ESEGUITO mutazioni.py: sopravvivono D09 (confronto tolto), D10, D11 (ottimizzatore omesso dal confine), D12 (stato contrastivo omesso), D13 (RNG omessi), D14 (buffer omessi), D15 e D22 (fallimento del backward ignorato): ciascuna 22 passed. ESEGUITO iniezione_confine.py: il codice attuale rileva 7 perturbazioni su 7 (parametro, exp_avg, coda e scratch del runtime vivo, input, bersagli) e ripristina gli RNG Python, NumPy e Torch. Il codice quindi funziona, ma una regressione futura non verrebbe vista. Su CUDA questo controllo è l'unica difesa per l'RNG CUDA (D04 non si può osservare su CPU).",
+     "correzione": "Aggiungere un test unitario di prepare_reducer, in un processo Gloo, che inietti una perturbazione per ciascuna componente del confine e un backward che restituisce un fallimento, e verifichi il messaggio d'errore."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto regge. Nessun test di tests/cpu chiama i due rami di prepare_reducer: il fallimento del backward preparatorio (ddp_resume.py riga 48, non 51) e il confronto prima/dopo del confine (righe 63-64). L'unico caso negativo di test_contrastive_training_warmup.py è la ricevuta già esistente (righe 69-77). La riga 103 confronta before == after, uguali comunque se non c'è perturbazione. test_contrastive_run.py usa solo la stringa della politica. Ho letto mutazioni.py e mutazioni.json del revisore: D09-D15 e D22 sono sostituzioni corrette e risultano SURVIVED (22 passed). Non le ho rieseguite. La gravità scende a minore per tre motivi. Il codice attuale funziona: con l'iniezione eseguita dal revisore il controllo coglie 7 perturbazioni su 7. Il codice si congela alla release, quindi una regressione futura non tocca i job di questo preventivo. Un test CPU/Gloo non coprirebbe comunque il ripristino dell'RNG CUDA citato come unica difesa. Conviene aggiungere il test, ma non blocca la release. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a3-test-gloo-e-mutazioni-A3-1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero: nessun test fa scattare il confronto before != after (ddp_resume.py, righe 63-64) né il ramo di fallimento del backward preparatorio. L'unico controllo negativo riguarda la ricevuta già esistente (test_contrastive_training_warmup.py, righe 68-77). La gravità però scende a minore, per quattro ragioni. (1) Il codice congelato funziona: l'iniezione eseguita da A3 rileva 7 perturbazioni su 7. Il rilievo riguarda solo regressioni future, che passerebbero comunque da review; per i sei job non cambiano né il risultato né il costo. (2) La neutralità è già coperta end-to-end dal test Gloo, che confronta 14 chiavi scientifiche a 3 e a 4. Le mutazioni che la rompono davvero (D03, D05, D06/D07, R04) vengono uccise; D09-D14 tolgono solo il secondo strato di difesa. (3) D22 è coperto dal backward vero che segue subito (run.py, righe 1654-1660). Questo lavora sugli stessi micros e su parametri identici, e _accumulate_terms decide i motivi d'arresto collettivamente prima del backward (run.py, righe 731-816). Il fallimento si ripete e ferma il run prima di qualsiasi update. (4) La ricevuta conserva before e after per ogni rank, quindi un confronto rimosso (D09) resterebbe visibile alla raccolta. Per la difesa dell'RNG CUDA servirebbe una doppia regressione. Un test unitario di prepare_reducer resta utile, ma non è da richiedere prima della release. Ho solo letto il codice e il rapporto A3; non ho rieseguito nulla. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a3-test-gloo-e-mutazioni-A3-1-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "A3-2",
+     "gravita": "importante",
+     "titolo": "Le guardie della politica in run.py e in validate_release, e il collegamento in main(), non sono testate",
+     "dove": "src/wearusfm/training/run.py righe ~1314 e ~1324-1326; scripts/contrastive_run.py riga 172 (validate_release) e riga 388 (main, contrastive_resume_warmup=(a.stage == \"training\"))",
+     "prova": "ESEGUITO: sopravvivono R07 (guardia della politica alla ripresa tolta), R10 (guardia solo distribuito tolta), C01 e C02 (validate_release senza controllo della politica) e C14 (main passa sempre False). Con C14 la fase iniziale non scriverebbe il marcatore. validate_resume rifiuterebbe la continuazione (mutazione C04 uccisa), ma solo dopo le 21,73 GPU-ore della prima fase.",
+     "correzione": "Aggiungere casi di test: una ripresa di un checkpoint storico con la politica accesa, e il caso inverso, devono sollevare ValueError; validate_release deve rifiutare una politica assente o sbagliata. Per main(), almeno un test che legga il valore passato a train, oppure una ricevuta della prima fase da controllare prima del lancio della continuazione."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il rilievo regge: l'ho controllato leggendo il codice e i test, senza rieseguire pytest né le mutazioni. Nessun test esercita queste tre guardie.\n- Le guardie di run.py:1314-1315 e 1324-1326: i test le chiamano sempre con contrastive_resume_warmup=True, con Gloo attivo e checkpoint marcato (test_contrastive_training_warmup.py:61,67,76). Mancano i casi storico, inverso e non distribuito.\n- Il controllo della politica in validate_release (contrastive_run.py:172): validate_release è testata solo allo stadio calibration, con una fixture senza ddp_resume_policy (test_contrastive_run.py:31-112).\n- Il collegamento in main() (riga 388): main() è chiamato solo con --validate-only o --recipe-only (righe 123 e 130), che non arrivano a R.train.\nConfermato anche che con C14 il checkpoint resterebbe senza marcatore (run.py:1493). Lo fermerebbe la parte testata di validate_resume (righe 252-257, caso legacy), prima della continuazione.\nLa gravità corretta è minore, non importante:\n- Il codice di oggi è corretto. È una lacuna di protezione contro regressioni future.\n- La release fissa source_sha256 (contrastive_run.py:174). Una regressione richiederebbe quindi codice e release nuovi, con una nuova review.\n- C14 non darebbe un risultato scientifico sbagliato, perché alla partenza da zero il backward preparatorio non avviene comunque. Il costo di 21,73 GPU-ore vale solo per una regressione ipotetica; la cifra non l'ho verificata.\n- R07, R10, C01 e C02 sono guardie di difesa ridondanti con altri controlli.\nConviene aggiungere i test negativi proposti dal revisore e una prova di main() con R.train sostituito. Non è un motivo per bloccare la release.\nRapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a3-test-gloo-e-mutazioni-A3-2-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero. Il grep sui test (ESEGUITO) non trova test per la guardia di run.py:1325 né per il controllo della politica in validate_release (riga 172), e nessun test sul valore che main() passa a train (riga 388). Le conseguenze però sono piccole, e lo mostra il codice LETTO.\n(1) Il codice del candidato è corretto: riga 388 `a.stage == \"training\"`, riga 172 e righe 1314/1325 coerenti. La release fissa source_sha256, quindi ogni regressione futura richiede una nuova release.\n(2) R07 e C01/C02 sono coperti nel percorso di produzione da validate_resume. Viene chiamata prima di train (riga 340) e controlla la politica nella release, nel checkpoint e nel riepilogo (righe 252-256). Questo controllo è testato (test_contrastive_run.py:177-200, C04 uccisa). Una ripresa sbagliata si ferma quindi prima di qualunque passo GPU.\n(3) R10 non è raggiungibile: validate_release impone world_size 4 (riga 176) e l'ingresso apre sempre NCCL.\n(4) C14 non cambia la scienza della prima fase. In una fase da zero restart_step è None (run.py:1615) e il backward neutro non scatta (riga 1641). Cambierebbero solo i marcatori (righe 1493 e 1853), non pesi, momenti o metriche. Servirebbe una deroga o un rilancio, ma solo per un codice diverso dal candidato.\nÈ un buco di copertura dei test, da chiudere con due o tre test economici, non un rischio concreto per questa release. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a3-test-gloo-e-mutazioni-A3-2-2.md"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a4-ricette",
+  "review": {
+   "sintesi": "Le sei ricette sono corrette. Ho estratto il sorgente congelato della coorte da e05c0582 (source_digest 40d39f56…, uguale anche alla base d7f62939). Con quel sorgente validate_recipe(stage \"training\") accetta 6/6, calibrated_configs coincide 6/6 e validate_cohort (ramo split_expected) accetta 6/6. Ogni ricetta differisce dal benchmark dello stesso braccio solo per max_steps (576→5000/19618) e keep_checkpoints ([544,5000,19618]→[5000,19618]); fra le sei cambiano solo arm e max_steps. I pesi λ coincidono esattamente con calibration_report.json e i pin del piano sono corretti. Rilievo importante: con il sorgente del candidato (65b1e83e…) il primo controllo che respinge non è il pin del sorgente della coorte ma l'autenticazione della calibrazione (contrastive_source_compat: «current execution source inventory/pins differ»). Questo vale sia in validate_recipe sia in validate_cohort, quindi oggi anche --recipe-only rifiuta le sei ricette. Il documento cita solo la coorte e il rapporto fallito: il futuro adattamento deve coprire anche la calibrazione. Rapporto completo: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/a4-ricette.md",
+   "rilievi": [
+    {
+     "id": "R1",
+     "gravita": "importante",
+     "titolo": "Col sorgente del candidato la calibrazione non si autentica: validate_recipe e validate_cohort falliscono prima del pin del sorgente della coorte",
+     "dove": "scripts/contrastive_prepare.py:288-292 (calibration_report → validate_historical_evidence); scripts/contrastive_source_compat.py:161-162; scripts/contrastive_run.py:47 e :59-63; docs/contrastive_training_resume_20261202.md, sezione «Dal verdetto tecnico al confronto scientifico»",
+     "prova": "ESEGUITO check_recipes.py sul clone. source_digest = 65b1e83e…, coorte e calibrazione = 40d39f56…. Per tutte le ricette esce ValueError('historical evidence compatibility: current execution source inventory/pins differ'), sia da validate_recipe sia da validate_cohort. Il manifest di compatibilità riguarda la campagna contrastive_comparison_20261116 (current_source_sha256 46938f…). ESEGUITO check_candidate.py con la sola autenticazione saltata in memoria: validate_recipe OK 6/6 e validate_cohort 'cohort calibration/source pins differ' 6/6. Il pin del sorgente è quindi il secondo cancello. Nessun test del candidato prova i validatori sulle evidenze vere con il sorgente nuovo.",
+     "correzione": "Nel documento e nel futuro adattamento aggiungere l'autenticazione di calibration_run e calibration_receipt con il sorgente nuovo, oltre a coorte e rapporti di preflight. Aggiungere poi un test che faccia passare le sei ricette da validate_recipe('training') e validate_cohort con le evidenze archiviate."
+    },
+    {
+     "id": "R2",
+     "gravita": "minore",
+     "titolo": "Il rapporto del diagnostico pinnato dal piano non è nell'albero né nella storia del candidato",
+     "dove": "results/infra/contrastive_targets_20261118/training_proposal_20261202/plan.json, evidence.targeted_measurement",
+     "prova": "ESEGUITO: il file .../execution_20261127/run/report.json non esiste in 4bef3160 (0 voci in git ls-tree). 337f495f non è antenato di 4bef3160 e sta su origin/worktree-claude-training-engine. git show 337f495f:…/report.json | shasum = 9672c8ec…, uguale al file del worktree di Claude, con status SUPPORTED.",
+     "correzione": "Dichiarare che il percorso si risolve nel commit 337f495f, oppure integrare la raccolta nel ramo prima della release, così il validatore futuro può leggerlo."
+    },
+    {
+     "id": "R3",
+     "gravita": "nota",
+     "titolo": "Il confine 5000→5001 di produzione è fuori dalla finestra densa delle diagnostiche; il fork misurato 544→545 era dentro",
+     "dove": "ricette contrastive.grad_every/grad_steps/grad_dense_*; src/wearusfm/training/contrastive_objectives.py:107-111; run.py:1631 (pose_grad_every)",
+     "prova": "LETTO: all'aggiornamento 5001 wants_gradients è falso (non multiplo di 100, non in grad_steps, fuori da 513-576) e anche grad_diag della posa è falso (5001 % 500 ≠ 0). Al 545 del diagnostico la finestra densa era attiva, con autograd.grad e all_reduce in più. Il documento dice già che il confine 5.000 su CUDA è da osservare.",
+     "correzione": "Nella ricevuta del 5.001 registrare che in quel passo non c'erano diagnostiche di gradiente, e citare la differenza di regime nel documento."
+    },
+    {
+     "id": "R4",
+     "gravita": "nota",
+     "titolo": "pose_root, pose_stats e le uscite dei nuovi job dipendono da SCRATCH, ma il piano non cita le scadenze",
+     "dove": "ricette loader.pose_root=/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose; scripts/contrastive_run.py:330; releases/benchmark_20261121/benchmark_CN.job.json (roots)",
+     "prova": "LETTO: refresh_scratch.sbatch copre data/processed (riga 22). Il prossimo rinfresco, il 03/12, richiede l'autorizzazione di Simone. Senza, i file rinfrescati il 12/11 scadono intorno al 22/12. Dal 27/11 le uscite vanno su SCRATCH, compresi i checkpoint a 5.000 da cui riparte la continuazione.",
+     "correzione": "Una riga nel piano che leghi i lanci al rinfresco del 03/12 e all'archiviazione con SHA, fuori da SCRATCH, dei checkpoint a 5.000 e 19.618."
+    }
+   ],
+   "verifiche_positive": [
+    "ESEGUITO: SHA-256 delle 6 ricette materializzate = plan.json.config_sha256 (6/6)",
+    "ESEGUITO con il sorgente congelato e05c0582 (source_digest 40d39f56…, uguale a quello della base d7f62939): validate_recipe(raw,'training',calibration_report,calibration/) OK 6/6",
+    "ESEGUITO: raw == calibrated_configs(receipt, run_dir, max_steps)[arm], con l'autenticazione completa della calibrazione: True 6/6",
+    "ESEGUITO: validate_cohort(cohort.json, …, ricetta) OK 6/6 tramite split_expected; i 3 membri della coorte coincidono con calibrated_configs(576) e con i loro pin (3/3)",
+    "LETTO: contrastive_prepare.py identico a e05c0582; in contrastive_run.py il candidato non tocca validate_recipe né validate_cohort",
+    "ESEGUITO diff campo per campo (163 campi foglia): per ognuna delle 6 ricette esattamente 2 differenze dal benchmark dello stesso braccio, max_steps e schedule.keep_checkpoints; fra le 6 ricette variano solo contrastive.arm e max_steps",
+    "ESEGUITO: nce_weight 0.11847082160202581 e rnc_weight 0.32885281420266826 in 6/6 ricette, uguali (==) a calibration_report.json.weights; rapporto PASSED_FOR_REVIEW, failure_reasons []",
+    "LETTO nelle ricette: rms_window_ms 100, ms_fast_window_ms 125, target_version step1_psd_power_shape_energy_fast125_v3, window_ms 100, patch_ms 25 e tokenizer_activation gelu espliciti, jepa_weight 0, masked_loss_radius 0 esplicito, seed 0, batch 32, accum 1, wsd 49046/warmup 1962/decay 0.2 (decadimento da 39.237), cadenze eval/ckpt/fixed/panel/pose_grad 500, keep_checkpoints [5000,19618]; tutto coincide con plan.json.common della campagna",
+    "LETTO run.py: lr da _lr_at(step) indipendente da max_steps; a 5.000 la prima fase fa le stesse valutazioni e lo stesso checkpoint del continuo più un save() finale che riscrive lo stesso stato",
+    "ESEGUITO: con le 3 ricette il modello più il proiettore ha 270 parametri addestrabili (28.559.133 valori, 4 nel proiettore) in C0, CN e CR; weights(step) dà C0 sempre 0, CN e CR la rampa 256-511 e poi 0,11847 e 0,32885",
+    "LETTO: arm è letto solo in weights(); tutti e tre i bracci calcolano InfoNCE e RnC e aggiornano la stessa coda; la loss è sum(weight*num) con peso 0 dentro il grafo; find_unused_parameters falso",
+    "ESEGUITO shasum: plan campagna b03c0bc6, cohort 2e611964, calibration_report 20cb9005, estimate 0880c156, preflight decompresso d4300a2e (FAILED_REQUIRES_REVIEW), report diagnostico a 337f495f 9672c8ec (SUPPORTED), source_digest del candidato 65b1e83e: tutti uguali al piano",
+    "ESEGUITO: le input_sha256 della calibrazione coincidono con i pin del job storico CN e con plan.json.input_sha256 della campagna (4/4); pose_root uguale nel benchmark e nelle ricette"
+   ],
+   "non_verificato": [
+    "Tutto ciò che richiede CUDA/NCCL: il backward preparatorio a 5.001, la neutralità al confine, il costo aggiuntivo, bf16",
+    "Esistenza e date attuali dei file su SCRATCH/WORK (niente ssh); i pin degli ingressi sono confrontati solo con le ricevute archiviate",
+    "Se all'avvio della continuazione la preparazione di valutazione, pannello o loader consumi RNG in modo diverso dal continuo (codice di ripresa, parte di altri revisori)",
+    "Test del candidato non rieseguiti (Claude ne ha già fatti passare 35); il preventivo non rientra nella mia parte"
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "R1",
+     "gravita": "importante",
+     "titolo": "Col sorgente del candidato la calibrazione non si autentica: validate_recipe e validate_cohort falliscono prima del pin del sorgente della coorte",
+     "dove": "scripts/contrastive_prepare.py:288-292 (calibration_report → validate_historical_evidence); scripts/contrastive_source_compat.py:161-162; scripts/contrastive_run.py:47 e :59-63; docs/contrastive_training_resume_20261202.md, sezione «Dal verdetto tecnico al confronto scientifico»",
+     "prova": "ESEGUITO check_recipes.py sul clone. source_digest = 65b1e83e…, coorte e calibrazione = 40d39f56…. Per tutte le ricette esce ValueError('historical evidence compatibility: current execution source inventory/pins differ'), sia da validate_recipe sia da validate_cohort. Il manifest di compatibilità riguarda la campagna contrastive_comparison_20261116 (current_source_sha256 46938f…). ESEGUITO check_candidate.py con la sola autenticazione saltata in memoria: validate_recipe OK 6/6 e validate_cohort 'cohort calibration/source pins differ' 6/6. Il pin del sorgente è quindi il secondo cancello. Nessun test del candidato prova i validatori sulle evidenze vere con il sorgente nuovo.",
+     "correzione": "Nel documento e nel futuro adattamento aggiungere l'autenticazione di calibration_run e calibration_receipt con il sorgente nuovo, oltre a coorte e rapporti di preflight. Aggiungere poi un test che faccia passare le sei ricette da validate_recipe('training') e validate_cohort con le evidenze archiviate."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto regge. L'ho ESEGUITO sul clone col sorgente del candidato (source_digest 65b1e83e…, calibrazione 40d39f56…): validate_recipe('training') e validate_cohort falliscono in 12 chiamate su 12 con 'historical evidence compatibility: current execution source inventory/pins differ'. La pila e' sempre contrastive_prepare.py:381 → :292 (validate_historical_evidence 'calibration_run') → contrastive_source_compat.py:162. Quindi l'autenticazione della calibrazione respinge prima del pin source_sha256 della coorte (contrastive_run.py:62-63). Nel diff dei test nessuna riga usa validate_recipe, validate_cohort o source_compat. Il documento, alla riga 35, elenca come ostacoli solo il rapporto fallito e la coorte. Non e' pero' 'importante', perche' i validatori falliscono in modo chiuso: nessun job puo' partire da queste ricette e non ci sono rischi per il risultato o per il budget. Il piano e' REVIEW_REQUIRED con training_approved=false. Il documento chiede gia' un 'vincolo verificabile fra il nuovo sorgente e le ricevute storiche ammesse', e la calibrazione e' una di queste ricevute. Qualsiasi adattamento che chiami i validatori sulle evidenze vere se ne accorgerebbe subito. Resta un'imprecisione: l'elenco del documento e' incompleto, e il test proposto e' utile. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a4-ricette-R1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero. L'ho LETTO nel codice, senza eseguire nulla. In contrastive_prepare.py:288-292, con un sorgente diverso, si chiama validate_historical_evidence('calibration_run'). Questo controllo fallisce a contrastive_source_compat.py:161-162. In contrastive_run.py, validate_cohort autentica la calibrazione alla riga 59, prima del pin di riga 62-63. L'ordine dei cancelli è dunque quello descritto. La gravità però non è «importante». Primo, il candidato non è una release: plan.json ha status REVIEW_REQUIRED e training_approved=false. Il documento dice già, alla riga 18, che il vecchio gate rifiuta il sorgente candidato «come previsto». Alla riga 35 chiede un futuro vincolo fra il nuovo sorgente e le «ricevute storiche ammesse». Secondo, il guasto ferma tutto prima di qualunque job GPU, anche con --recipe-only: nessun costo sprecato e nessun effetto sul risultato scientifico. Resta una lacuna nell'elenco dei documenti: oltre ai rapporti di preflight e alla coorte, vanno nominate anche calibration_run e calibration_receipt. Il test proposto va chiesto per la release futura. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a4-ricette-R1-2.md"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a5-preventivo",
+  "review": {
+   "sintesi": "Il preventivo è corretto e prudente. Ho ricalcolato tutto con un mio script, a partire dalle evidenze archiviate (metrics, summary, sacct, readout decompresso con SHA d4300a2e…). Tornano esattamente: le sei allocazioni, 85,26 GPU-ore attese, 131 GPU-ore richieste (Fraction esatta), 1.048,27 core-ore col checkout, l'inviluppo di 133,40 GPU-ore e 1.067,87 core-ore, e il residuo del preflight di 12,84 GPU-ore e 118,88 core-ore. Lo stimatore coincide con measured_allocation registrato. In tutti e tre i bracci il termine che decide è elapsed/576 (1,28-1,32 s), gonfiato dall'avvio e dalle valutazioni di un benchmark corto. I passi normali costano 0,95-0,99 s e in produzione le diagnostiche sono l'1,35 %. Riscontro esterno: T100-G ha fatto 19.618 passi in 4,22 h. Per i bracci contrastivi la stima realistica è di circa 5,4-5,6 h, contro le 7,0-7,2 proiettate. Sul preventivo non ho rilievi bloccanti. Restano tre rilievi importanti, operativi, da chiudere nella release: dove vanno le uscite, cosa fare se una continuazione fallisce, e il legame fra il walltime SLURM e i tetti. Rapporto completo: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/a5-preventivo.md",
+   "rilievi": [
+    {
+     "id": "A5-1",
+     "gravita": "importante",
+     "titolo": "Il protocollo non dice dove vanno le uscite; l'unico wrapper impone WORK",
+     "dove": "docs/contrastive_training_resume_20261202.md (sezione preventivo, nessuna radice delle uscite); scripts/contrastive_job.py:83-86; scripts/slurm/contrastive_preflight_gpu.sbatch righe 12-13",
+     "prova": "LETTO: contrastive_job.py rifiuta qualunque uscita fuori da $WORK/wearusfm_runs ('fresh output below WORK/wearusfm_runs required'); lo sbatch scrive i log in /leonardo_work/.../wearusfm_runs/logs. Il 27/11 Simone ha chiesto di salvare su SCRATCH le uscite dei prossimi job (fonte: memoria di progetto, voce Storage). Precedente: i checkpoint di T100-G erano su /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/ (results/infra/tokenizer_execution_20261103/19618/T100-G/receipt.json). Stima ESEGUITA sulle evidenze: circa 1,70 GB per braccio (3 checkpoint da 463.190.144 byte, metrics circa 293 MB, pannelli circa 13 MB), 5,1 GB in tutto, con picco di 7-8 GB contando le copie d'archivio della fase 1 e i .tmp.",
+     "correzione": "La release deve fissare la radice delle uscite e dei log su $SCRATCH/wearusfm_runs, come chiesto il 27/11. Il wrapper di training va adattato di conseguenza. Va anche previsto di mettere al sicuro (o rinfrescare per la cancellazione a 40 giorni) i checkpoint 5.000 e 19.618, che servono alle valutazioni."
+    },
+    {
+     "id": "A5-2",
+     "gravita": "importante",
+     "titolo": "Una continuazione fallita non si riprende né si rilancia nella stessa cartella; il rilancio non è coperto",
+     "dove": "scripts/contrastive_run.py:227-258 (validate_resume), :378 (numeric_profile con open 'x'); src/wearusfm/training/ddp_resume.py:61; run.py:1648-1650, 1835-1836",
+     "prova": "LETTO: validate_resume fissa prior_step=5000 e vuole i pin del checkpoint e del summary a 5.000. checkpoint.pt viene sovrascritto ogni 500 passi, quindi una continuazione interrotta rompe i pin. Le ricevute numeric_profile.resume19618.rank*.json e ddp_resume_warmup.step0005001.rank*.json si aprono in modo esclusivo: un secondo tentativo nella stessa cartella fallisce. Se fallisce la ricevuta del warm-up, il trainer scrive STOP. Il rilancio di una continuazione costa fino a 32,3-32,7 GPU-ore ed è escluso dal preventivo (estimate.json, assumptions[4]). I 131 GPU-ore sono la somma dei tetti, senza riserva.",
+     "correzione": "Registrare prima dei lanci la procedura in caso di fallimento: nuova cartella ripristinata dalle copie archiviate a 5.000 (checkpoint, summary, config), nuova release e decisione di spesa. Dichiarare anche se un eventuale rilancio può usare la differenza fra il consumo atteso (circa 85) e il tetto (131)."
+    },
+    {
+     "id": "A5-3",
+     "gravita": "importante",
+     "titolo": "Nessun componente lega oggi il walltime SLURM ai sei tetti",
+     "dove": "scripts/contrastive_job.py:14-17 e 62-68; scripts/slurm/contrastive_preflight_gpu.sbatch (qos boost_qos_dbg, time 00:30:00); scripts/contrastive_run.py:158-160",
+     "prova": "LETTO: validate_measured_budget controlla solo time_limit_s del trainer (4·t/3600 ≤ tetto di fase). Il controllo dei secondi allocati SLURM esiste solo per i modi di preflight (ALLOCATED_SECONDS = 1800 per i modi GPU; non c'è un modo training). Lo sbatch ha qos dbg e 30 minuti fissi. ESEGUITO: con i tetti esatti e con tetto −30 s e −300 s il cancello non rifiuta per arrotondamento (somma 131,0 ≤ 131 vera). Non controlla però core-ore, checkout, né il numero di job già eseguiti con lo stesso budget.",
+     "correzione": "Il wrapper e lo sbatch di training della release devono imporre --time pari al tetto di fase (10500/29400, 10200/29100, 10200/28500 s), qos normal e un controllo dei secondi allocati, come fa già il preflight."
+    },
+    {
+     "id": "A5-4",
+     "gravita": "minore",
+     "titolo": "Il margine fra il limite del trainer e il limite SLURM non tiene conto dell'avvio misurato",
+     "dove": "src/wearusfm/training/run.py:1243 e 1618 (t_start e out_of_time); releases storiche time_limit_s 1770 su 1800",
+     "prova": "ESEGUITO: in ogni allocazione del benchmark passano 30,96-35,14 s fra l'inizio dell'allocazione e il t_start del trainer (sacct ElapsedRaw meno summary.elapsed_s). Con la regola storica (allocazione −30 s), lo stop ordinato del trainer scatterebbe dopo il limite SLURM. È rilevante solo in caso di timeout, che con la riserva del 50 % è improbabile.",
+     "correzione": "Nella release fissare time_limit_s pari all'allocazione meno almeno 300 s (avvio, valutazione e salvataggio finale). Il cancello lo accetta (verificato)."
+    },
+    {
+     "id": "A5-5",
+     "gravita": "nota",
+     "titolo": "La proiezione sovrastima di circa il 25-30 %; 85,26 è un limite prudente, non una previsione centrale",
+     "dove": "training_proposal_20261202/estimate.py:52-57; docs/contrastive_training_resume_20261202.md, tabella del preventivo",
+     "prova": "ESEGUITO: il costo usato (1,28-1,32 s) contiene 94-111 s di sovraccarico del trainer su soli 576 passi. I passi normali fra 300 e 512 sono stabili (0,974-0,978 s). In produzione i passi diagnostici sono 264 su 19.618 (1,35 %, contro il 2 % assunto). LETTO: T100-G 3.883 + 11.298 s = 4,22 h (0,77 s/passo in entrambe le fasi), T100-L e T25-L simili. Stima realistica circa 5,4-5,6 h per braccio, cioè circa 65-67 GPU-ore per i tre bracci.",
+     "correzione": "Nessuna correzione richiesta. Nel testo per Simone si può dire che 85,26 è una proiezione prudente e che il consumo atteso è più vicino a 65-70 GPU-ore."
+    },
+    {
+     "id": "A5-6",
+     "gravita": "nota",
+     "titolo": "Le GPU-ore attese escludono l'avvio fuori dal trainer e il backward neutro",
+     "dove": "estimate.json, training_only_point_estimate e assumptions[1]",
+     "prova": "ESEGUITO: il tempo fuori dal trainer è di 31-35 s per allocazione, cioè circa 0,23 GPU-ore sui sei job. La ripresa storica ha un sovraccarico di 62-124 s. Il costo del backward neutro e dei due hash di confine al 5.001 non è misurato. Tutto rientra largamente nella riserva di fase (oltre 9.000 s nella continuazione).",
+     "correzione": "Nessuna. Al primo confine 5.001 su CUDA conviene registrare il costo del warm-up."
+    }
+   ],
+   "verifiche_positive": [
+    "ESEGUITO uno script indipendente su metrics.jsonl, summary.json, allocation.sacct.tsv e readout decompresso (SHA d4300a2e… coincide). Per i tre bracci: 497 passi normali e 71 diagnostici dal nono passo; costi 1,3230 / 1,3074 / 1,2810 s; coincidono con estimate.json (match_estimate true) e con il readout congelato (match_readout true, rel_tol 1e-12).",
+    "ESEGUITO: proiezione 85,25897 GPU-h e 682,0718 core-h; richieste 131 GPU-h esatte e 1.048,2667 core-h col checkout (0,2667); margine 2,4 e 19,6; inviluppo 133,4 e 1.067,8667.",
+    "ESEGUITO: walltime 2h55+8h10 (C0), 2h50+8h05 (CN), 2h50+7h55 (CR); GPU-ore richieste per braccio 44,333 / 43,667 / 43,000, uguali a training_allocations_gpu_hours del readout; tabella del protocollo verificata in tutte le celle (28,84 / 28,50 / 27,92; 21,73 / 63,53 / 85,26).",
+    "ESEGUITO: consumo storico delle 17 allocazioni del preflight, 4,7400 GPU-h e 47,3322 core-h. Più il diagnostico 0,4211 GPU-h e 3,3889 core-h (raccolta_remota.out.txt righe 111-112, 379 s e 18 s). Residuo 12,8389 / 118,8789, coincide con 12,84 / 118,88.",
+    "LETTO: la formula di estimate.py coincide con contrastive_benchmark_readout.py::measured_allocation (righe 65-92): stesso massimo, premio 2 %, riserva 1,5 × + 300 s, arrotondamento a 300 s.",
+    "ESEGUITO: con il predicato wants_gradients sulla ricetta di produzione i passi diagnostici sono 264 su 19.618 (117 + 147); il 2 % assunto è prudente.",
+    "ESEGUITO: il cancello validate_measured_budget accetta i sei tetti esatti e i tetti −30 e −300 s senza rifiuti per arrotondamento; la somma 131,0 ≤ 131 è vera.",
+    "LETTO: riscontro esterno T100-G 3.883 + 11.298 s, T100-L 3.895 + 11.295 s, T25-L 3.795 + 11.017 s, logsquare 19618 11.311 s; il tempo per passo è stabile fra le due fasi.",
+    "ESEGUITO: dimensioni delle uscite stimate dalle evidenze: checkpoint 463.190.144 byte, metrics 14,9-15,8 KB per passo (circa 293 MB per braccio), pannello circa 0,32 MB per evento."
+   ],
+   "non_verificato": [
+    "Tutto ciò che richiede CUDA/NCCL: costo reale del backward neutro e degli hash di confine (_boundary) al passo 5.001; tempo per passo dei bracci su 19.618 passi reali.",
+    "Scomposizione del sovraccarico per evento (valutazione, pannelli, salvataggio da 463 MB): i log del benchmark non hanno orari per passo.",
+    "Stato attuale delle quote WORK/SCRATCH e saldo del progetto su Leonardo (richiederebbe ssh, vietato).",
+    "Regola di fatturazione SLURM corrente (core-ore = ore locali) e margine contabile di 360 s per allocazione: presi come dichiarati.",
+    "Uguaglianza byte per byte fra checkpoint_step0005000.pt e il checkpoint.pt finale a 5.000 (il salvataggio finale riscrive il file): da controllare sulla prima fase vera prima della release della continuazione."
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "A5-1",
+     "gravita": "importante",
+     "titolo": "Il protocollo non dice dove vanno le uscite; l'unico wrapper impone WORK",
+     "dove": "docs/contrastive_training_resume_20261202.md (sezione preventivo, nessuna radice delle uscite); scripts/contrastive_job.py:83-86; scripts/slurm/contrastive_preflight_gpu.sbatch righe 12-13",
+     "prova": "LETTO: contrastive_job.py rifiuta qualunque uscita fuori da $WORK/wearusfm_runs ('fresh output below WORK/wearusfm_runs required'); lo sbatch scrive i log in /leonardo_work/.../wearusfm_runs/logs. Il 27/11 Simone ha chiesto di salvare su SCRATCH le uscite dei prossimi job (fonte: memoria di progetto, voce Storage). Precedente: i checkpoint di T100-G erano su /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/ (results/infra/tokenizer_execution_20261103/19618/T100-G/receipt.json). Stima ESEGUITA sulle evidenze: circa 1,70 GB per braccio (3 checkpoint da 463.190.144 byte, metrics circa 293 MB, pannelli circa 13 MB), 5,1 GB in tutto, con picco di 7-8 GB contando le copie d'archivio della fase 1 e i .tmp.",
+     "correzione": "La release deve fissare la radice delle uscite e dei log su $SCRATCH/wearusfm_runs, come chiesto il 27/11. Il wrapper di training va adattato di conseguenza. Va anche previsto di mettere al sicuro (o rinfrescare per la cancellazione a 40 giorni) i checkpoint 5.000 e 19.618, che servono alle valutazioni."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il rilievo regge. Ho controllato le fonti. Il protocollo docs/contrastive_training_resume_20261202.md non fissa nessuna radice per uscite e log. Non nomina né SCRATCH né WORK. Anche plan.json non ha un campo per la radice. contrastive_job.py:82-85 rifiuta le uscite fuori da WORK/wearusfm_runs e da fresh_root (preflight_plan.json:303, su /leonardo_work). Lo sbatch GPU, righe 12-13, scrive i log su /leonardo_work. I checkpoint di T100-G erano invece su SCRATCH (receipt.json righe 6 e 10). L'istruzione di Simone del 27/11 («le prossime cose salvale su scratch», valida per tutte le linee, con WORK a circa 30 GiB dalla quota) è nella memoria di progetto. Con git grep (ESEGUITO) non l'ho trovata né nel ramo di GPT né in decisioni.md. Una precisazione: quel wrapper serve solo al preflight (APPROVED_FOR_PREFLIGHT, 1800 s, qos dbg) e non può lanciare i training. Quindi non «impone» WORK ai training, ma è l'unico modello esistente e il candidato non ne propone un altro. Non è bloccante: training_approved=false e il documento rimanda la release eseguibile a un adattamento futuro. È però una lacuna concreta da chiudere prima della release: radice su $SCRATCH/wearusfm_runs/{results,logs} e protezione dei checkpoint 5.000 e 19.618 dalla cancellazione a 40 giorni. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a5-preventivo-A5-1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "nota",
+      "motivo": "Il fatto è vero. Il protocollo e plan.json non fissano una radice per le uscite, e contrastive_job.py:82-86 accetta solo $WORK/wearusfm_runs. La gravità «importante» però non regge. Quel wrapper è solo del preflight: alle righe 75-79 accetta soltanto una cella fissa del PREFLIGHT, con id, braccio e secondi esatti, e lo sbatch usa boost_qos_dbg per 30 minuti. Non può quindi lanciare i training da 3 h o 8 h, che richiedono comunque un wrapper nuovo. Il candidato non tocca né lo script né lo sbatch: comando eseguito, 0 file nel diff. Inoltre non è una release: plan.json ha training_approved=false e submit_jobs=false, e il protocollo rinvia a una release distinta che lancerà Claude. Claude, come operatore, applica la regola del 27/11 sulle uscite su SCRATCH. I circa 5 GB non cambiano né il risultato scientifico né il preventivo GPU. Resta una nota per la release: radice di uscite e log su $SCRATCH/wearusfm_runs, e messa al sicuro dei checkpoint 5.000 e 19.618 contro la cancellazione a 40 giorni. Rapporto in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a5-preventivo-A5-1-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "A5-2",
+     "gravita": "importante",
+     "titolo": "Una continuazione fallita non si riprende né si rilancia nella stessa cartella; il rilancio non è coperto",
+     "dove": "scripts/contrastive_run.py:227-258 (validate_resume), :378 (numeric_profile con open 'x'); src/wearusfm/training/ddp_resume.py:61; run.py:1648-1650, 1835-1836",
+     "prova": "LETTO: validate_resume fissa prior_step=5000 e vuole i pin del checkpoint e del summary a 5.000. checkpoint.pt viene sovrascritto ogni 500 passi, quindi una continuazione interrotta rompe i pin. Le ricevute numeric_profile.resume19618.rank*.json e ddp_resume_warmup.step0005001.rank*.json si aprono in modo esclusivo: un secondo tentativo nella stessa cartella fallisce. Se fallisce la ricevuta del warm-up, il trainer scrive STOP. Il rilancio di una continuazione costa fino a 32,3-32,7 GPU-ore ed è escluso dal preventivo (estimate.json, assumptions[4]). I 131 GPU-ore sono la somma dei tetti, senza riserva.",
+     "correzione": "Registrare prima dei lanci la procedura in caso di fallimento: nuova cartella ripristinata dalle copie archiviate a 5.000 (checkpoint, summary, config), nuova release e decisione di spesa. Dichiarare anche se un eventuale rilancio può usare la differenza fra il consumo atteso (circa 85) e il tetto (131)."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Ho solo letto il codice, senza esperimenti: i fatti reggono. validate_resume (contrastive_run.py:227-258) vuole i pin di checkpoint.pt e summary.json a 5000 e nessuno STOP. Il profilo numerico (riga 378) e la ricevuta del warm-up (ddp_resume.py:61) si aprono in modo esclusivo (\"x\"). Con un errore numerico il trainer scrive STOP (run.py:1835-1836). summary.json si riscrive a ogni uscita (run.py:1888). estimate.json, assumptions[4], esclude i rilanci. Rafforzamento: le ricette hanno keep_checkpoints [5000, 19618]. Al primo giro della continuazione save() riscrive già checkpoint.pt, prima del warm-up, quindi il pin si rompe anche con un fallimento al 5001. La gravità scende a minore per tre motivi. Il blocco è voluto e prudente («never an implicit retry»): un secondo tentativo si ferma prima di spendere GPU, senza rischio per il risultato. Le regole registrate (niente retry ciechi, decisione registrata oltre il budget) impongono già una nuova decisione per ogni rilancio. Il protocollo (riga 35) chiede già di archiviare con SHA i due file della fase iniziale. Resta utile una frase nel protocollo sulla procedura in nuova cartella e sull'uso del margine fra 85 e 131 GPU-ore, ma non è una lacuna che metta a rischio la release. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a5-preventivo-A5-2-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "I fatti reggono (solo LETTI nel clone, nessun test eseguito). validate_resume (contrastive_run.py:227-258) vincola checkpoint e summary al passo 5.000. Le ricevute numeric_profile (riga 378) e ddp_resume_warmup (ddp_resume.py:61-66) si aprono con \"x\". Il preventivo esclude i retry (assumptions[4]). La gravità però va abbassata a minore. (1) È un blocco sicuro che non spreca risorse. I pin e le aperture esclusive scattano all'avvio, prima del training: un rilancio nella stessa cartella fallisce in pochi minuti, non dopo GPU-ore. Il risultato scientifico non può cambiare. (2) È il comportamento voluto. CLAUDE.md vieta i retry ciechi e chiede una decisione registrata per superare il budget. Il codice ripete \"never an implicit retry\" e \"do not silently retry\". Un rilancio richiede comunque nuova release e decisione di spesa. (3) Il materiale per il ripristino è già previsto. docs/contrastive_training_resume_20261202.md:35 impone di archiviare con SHA checkpoint e summary a 5.000 prima della continuazione. La config si rigenera con prepare_recipes.py. (4) L'esclusione dei retry dal tetto di 131 è dichiarata, non nascosta. (5) Riprendere da un checkpoint intermedio sarebbe un nuovo punto di ripresa, da rivedere comunque. Resta utile, come chiarezza procedurale e non come prerequisito della release: aggiungere al protocollo la procedura di rilancio (nuova cartella dalle copie a 5.000, config compresa, nuova release, decisione di Simone) e dire se il margine fra 85,26 e 131 GPU-ore può coprirla. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a5-preventivo-A5-2-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "A5-3",
+     "gravita": "importante",
+     "titolo": "Nessun componente lega oggi il walltime SLURM ai sei tetti",
+     "dove": "scripts/contrastive_job.py:14-17 e 62-68; scripts/slurm/contrastive_preflight_gpu.sbatch (qos boost_qos_dbg, time 00:30:00); scripts/contrastive_run.py:158-160",
+     "prova": "LETTO: validate_measured_budget controlla solo time_limit_s del trainer (4·t/3600 ≤ tetto di fase). Il controllo dei secondi allocati SLURM esiste solo per i modi di preflight (ALLOCATED_SECONDS = 1800 per i modi GPU; non c'è un modo training). Lo sbatch ha qos dbg e 30 minuti fissi. ESEGUITO: con i tetti esatti e con tetto −30 s e −300 s il cancello non rifiuta per arrotondamento (somma 131,0 ≤ 131 vera). Non controlla però core-ore, checkout, né il numero di job già eseguiti con lo stesso budget.",
+     "correzione": "Il wrapper e lo sbatch di training della release devono imporre --time pari al tetto di fase (10500/29400, 10200/29100, 10200/28500 s), qos normal e un controllo dei secondi allocati, come fa già il preflight."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il fatto è vero e non sono riuscito a confutarlo. Ho eseguito git diff --stat d7f62939..4bef3160 su scripts/contrastive_job.py, scripts/slurm e scripts/contrastive_release.py: l'uscita è vuota, quindi il candidato non tocca né il wrapper né gli sbatch.\n\nIl resto l'ho letto nel codice:\n- contrastive_job.py:14-17 conosce solo i modi di preflight. ALLOCATED_SECONDS vale 1800 per i modi GPU e non c'è un modo di training. build_command accetta soltanto APPROVED_FOR_PREFLIGHT con una cella del preflight.\n- Gli unici sbatch contrastivi sono preflight_cpu, preflight_gpu e diagnose_contrastive_common. Lo sbatch GPU ha qos boost_qos_dbg e 00:30:00 fissi.\n- contrastive_run.py:158-160 e 188-190 controllano solo time_limit_s del trainer contro il tetto di fase. Non leggono mai il TimeLimit di SLURM.\n- estimate.json chiede qos normal e 10500/29400 s (C0) e 10200/29100 s (CN): il wrapper attuale non può allocarli.\n\nTentativi di confutazione falliti:\n- Il time_limit del trainer (run.py:1618) limita la spesa nel caso normale. Non copre però un blocco (NCCL appeso, avvio): lì conta solo il --time di SLURM, oggi non legato ai tetti.\n- Il documento del protocollo rimanda a un «futuro adattamento» e il piano ha training_approved=false e submit_jobs=false. Questo spiega la lacuna ma non la smentisce.\n\nPer questo la gravità giusta è importante, non bloccante: oggi non parte nessun job di training, quindi niente spreco immediato. La release però deve aggiungere un modo di training con --time pari al tetto di fase, qos normal e il controllo dei secondi allocati, come già fa il preflight.\n\nRapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a5-preventivo-A5-3-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "nota",
+      "motivo": "Il fatto è vero. Nel candidato 4bef3160 non c'è uno sbatch di training contrastivo. Ho eseguito git ls-tree su scripts/slurm: ci sono solo preflight_cpu, preflight_gpu e diagnose_contrastive_common. Inoltre contrastive_job.py:14-17 conosce solo i modi di preflight. Però non è un difetto di questo diff, per quattro motivi. (1) Il candidato è solo da rivedere: il piano ha training_approved=false, e il protocollo e decisioni.md rinviano release, checkout e lanci a fasi successive con una loro review. (2) Oggi nessun percorso avvia un training sotto qos dbg: build_command rifiuta i modi fuori da MODES e validate_release esige APPROVED_FOR_TRAINING. (3) Il cancello 4·time_limit_s/3600 ≤ tetto di fase esiste già alla base d7f62939 (riga 158) e il diff non lo cambia. (4) Il trainer si ferma da solo: in run.py:1618 i quattro rank concordano lo stop oltre time_limit_s, che è legato alla release (contrastive_run.py:188-189). Leonardo addebita il tempo trascorso, quindi un --time più largo costa solo se il processo si blocca. Il margine di 6 minuti per allocazione copre la chiusura. Resta un requisito valido per la futura release: --time pari al tetto di fase, qos di produzione e controllo dei secondi allocati. Va messo nella checklist della release, non blocca questo candidato. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a5-preventivo-A5-3-2.md"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a6-accettazione-critico",
+  "review": {
+   "sintesi": "Il diff non abilita alcun training. L'ho verificato eseguendo i controlli: il candidato rifiuta la coorte per identità di sorgente e rifiuta il preflight perché FAILED. Inoltre `plan.json` ha `training_approved=false` e `submit_jobs=false`. Il preventivo coincide con le allocazioni del lettore storico (44,33 + 43,67 + 43,00 = 131 GPU-ore). Il rapporto storico ha un solo fallimento, la voce CN, e nessuna voce inconclusiva. Le voci descrittive sono nei limiti, salvo i rapporti ipotetici di loss non attive. L'accettazione proposta però non discende dalle regole firmate. La proposta faa4a8d7 e la voce firmata del 20/11 chiedevano di localizzare lo scarto prima di promuovere il profilo, mentre «una violazione mantiene il blocco». Il 21/11 si è aggiunto: «nessun esito rilascia automaticamente i training». Dire «spiegato, quindi si procede» è una regola nuova, scritta dopo i dati: serve una firma esplicita di Simone come deroga, distinta dalla decisione di spesa. Per le evidenze: il 27/11 copre solo CN, a metà run, col codice del diagnostico. C0 non ha mai avuto una ripresa CUDA. CR ordinario passa (0,604%) ma non è identico al continuo. Un mio esperimento CPU/Gloo riproduce il percorso di produzione (checkpoint di fine job, prefetch): con riscaldamento la ripresa è identica al continuo per CN e C0, quella ordinaria no. Su GPU mancano ancora l'efficacia e la registrazione dei gruppi DDP. Il vincolo per l'adattamento futuro va reso puntuale (R3). Rapporto completo: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/a6-accettazione-critico.md",
+   "rilievi": [
+    {
+     "id": "R1",
+     "gravita": "bloccante",
+     "titolo": "L'accettazione del rilievo CN è una deroga post hoc al gate firmato: serve la firma esplicita di Simone, non solo la decisione di spesa",
+     "dove": "docs/contrastive_training_resume_20261202.md righe 33-35; docs/decisioni.md voce 02/12 «candidato di produzione»",
+     "prova": "LETTO. faa4a8d7 (firmata il 20/11), punto 2: «Una violazione mantiene il blocco. Un eccesso ripetibile continuo/reload, con reload concordi, richiede localizzazione prima di promuovere il profilo»; punto 3: release dei training solo «con ricevute complete e favorevoli». decisioni.md riga 8320 (20/11): «Se i due reload concordano e il continuo eccede il limite, la fase si ferma. Localizzare…». Riga 8405 (21/11): «nessun esito rilascia automaticamente i training». Riga 8401: la domanda era «Prova mirata o deroga firmata prima dei training lunghi?». Il protocollo del candidato (riga 35) chiede solo il verdetto di Claude e la decisione di spesa di Simone. La localizzazione era necessaria, non sufficiente: la regola «spiegato quindi si procede» nasce dopo il risultato del 27/11.",
+     "correzione": "Porre a Simone una domanda separata, marcata come deroga post hoc: il rilievo CN del job 65035852 resta FAILED ma è spiegato dal job 65366639, e i tre training usano neutral_backward_v1. Registrarla in decisioni.md prima della release, insieme alla spesa."
+    },
+    {
+     "id": "R2",
+     "gravita": "importante",
+     "titolo": "Il percorso di produzione non ha prove su CUDA: C0 non ha mai avuto una ripresa CUDA e la produzione non registra i gruppi DDP",
+     "dove": "protocollo, sezione «Che cosa coprono le evidenze» (riga 16); scripts/contrastive_run.py righe 369-373; src/wearusfm/training/ddp_resume.py",
+     "prova": "ESEGUITO sul preflight decompresso (SHA d4300a2e verificato). C0 non ha la voce resume. CR continuo/A: 1.472 tensori su 6.520 diversi, massimo 0,604%, checkpoint c57f9437 contro 89e88059. CN: massimo 1,3165%, una chiave della coda a 0,919%. Il 27/11 usava null_backward del diagnostico, su CN, con fork alla copia tenuta a 544 e passo 545 nella finestra densa. La produzione riparte invece da checkpoint.pt di fine job a 5.000, dopo eval e pannelli. trace_resume_updates è attivo solo nello stadio benchmark, quindi la ricevuta del 5.001 prova la neutralità e non l'efficacia. Mio esperimento CPU/Gloo a 4 rank col codice del candidato, prefetch acceso, job iniziale max_steps=2 e poi continuazione: con riscaldamento identico al continuo per CN e C0 in 8 chiavi su 8; con ripresa ordinaria studente, teacher e Adam diversi.",
+     "correzione": "Prima del lancio scegliere e congelare una delle due vie. (A) Circa 1 GPU-ora dal residuo del preflight: ripresa riscaldata 544→576 col codice di produzione per C0, CN e CR (fork 31a12505, aa5952f0, a9a5b1de) contro i continui (6813728a, 4743abaf, c57f9437), con la regola d'identità del 22/11. (B) A costo zero: passi 1-576 della fase iniziale identici ai metrics.jsonl dei benchmark (le ricette differiscono solo per max_steps e keep_checkpoints; per C0 dichiarare l'osservatore a peso zero dopo il 128); registrare rebuilt_bucket_sizes per rank ai passi 1-2 e al 5.001; fermarsi se non coincidono."
+    },
+    {
+     "id": "R3",
+     "gravita": "importante",
+     "titolo": "Il vincolo per il futuro adattamento resta generico: mancano pin e condizioni puntuali",
+     "dove": "protocollo riga 35; scripts/contrastive_source_compat.py righe 16-24 e 145-203; scripts/contrastive_benchmark_readout.py righe 494 e 529-540",
+     "prova": "ESEGUITO. Inventario da git: 12e215a9, e0ddbac8, b58a66f6 e d7f62939 danno 40d39f56 (125 file); 4bef3160 dà 65b1e83e (126 file). Cambiano solo scripts/contrastive_run.py e src/wearusfm/training/run.py; si aggiunge ddp_resume.py. Col candidato validate_cohort fallisce dentro il vecchio helper, legato a un'altra transizione (HISTORICAL_SOURCE ab2d6460). authenticate_preflight rifiuta il rapporto FAILED e ricalcola dai dati grezzi. Il motivo in testa al rapporto («bounds or invariants failed») è generico.",
+     "correzione": "Un protocollo nuovo e monouso. Fissare entrambi i digest (40d39f56 e 65b1e83e) e gli insiemi esatti dei file cambiati e aggiunti. Fissare il rapporto d4300a2e, conservando il ricalcolo col lettore invariato. Ammettere solo l'esito archiviato: unica voce CN, exp_avg 266-269 in continuo/A e continuo/B, A/B passato, CR PASSED, nessuna voce inconclusiva, contesto numerico e parità PASSED. Fissare anche 9672c8ec SUPPORTED, il fork aa5952f0, l'endpoint bb39f339, la firma di Simone e il budget. Aggiungere un test che provi il diff neutro a politica spenta negli stadi calibrazione e benchmark."
+    },
+    {
+     "id": "R4",
+     "gravita": "minore",
+     "titolo": "Il piano fissa solo lo SHA del rapporto decompresso, mentre nel repository c'è il .gz",
+     "dove": "results/infra/contrastive_targets_20261118/training_proposal_20261202/plan.json, historical_preflight_uncompressed_sha256",
+     "prova": "ESEGUITO: gunzip -c preflight_readout.json.gz | shasum -a 256 dà d4300a2e, coincide; il .gz non è fissato.",
+     "correzione": "Fissare anche lo SHA del .gz e dire quali byte autentica l'adattamento."
+    },
+    {
+     "id": "R5",
+     "gravita": "nota",
+     "titolo": "Il protocollo non dice che CR ordinario non era identico e che per C0 non c'è alcuna ripresa CUDA",
+     "dove": "protocollo, «Che cosa coprono le evidenze»",
+     "prova": "ESEGUITO. CR continuo/A: massimo 0,604%, 64 tensori sopra 0,5%. Fuori soglia solo i rapporti ipotetici delle loss non attive: RnC in C0 con mediana 0,707 e p95 1,46; RnC in CN con 0,719 e 1,45; il lettore li marca come descrittivi. Rapporti attivi nei limiti: CN nce 0,215 e 0,366; CR rnc 0,083 e 0,211. CN/CR 2,60. Deriva 256 su 256 nella tolleranza.",
+     "correzione": "Riportare questi fatti nella domanda di firma a Simone."
+    },
+    {
+     "id": "R6",
+     "gravita": "nota",
+     "titolo": "Il test CPU del candidato riparte da una copia tenuta a metà run, non da un checkpoint di fine job",
+     "dove": "tests/cpu/test_contrastive_training_warmup.py righe 62-66",
+     "prova": "ESEGUITO: il mio esperimento copre il caso di fine job con prefetch. Il riscaldamento dà il risultato esatto, la ripresa ordinaria no: il controllo CPU distingue l'effetto.",
+     "correzione": "Facoltativo: aggiungere al test il caso di fine job."
+    }
+   ],
+   "verifiche_positive": [
+    "Rapporto storico decompresso: SHA-256 d4300a2e, 3.081.874 byte. failure_reasons contiene solo la voce CN; inconclusive_reasons è vuoto; numeric_context PASSED (28 ricevute, 7 run); parità a peso zero PASSED in 2 punti su 2.",
+    "CN: 4 tensori exp_avg 266-269 sopra l'1% (da 1,0342% a 1,3165%) in continuo/A e continuo/B. A/B identico, con 0 tensori diversi. CR: 3 coppie passate su 3.",
+    "Deriva descrittiva: 256 su 256 passi nella tolleranza, per total e grad_norm, in CN e in CR.",
+    "Allocazioni del lettore storico uguali al preventivo: 44,33 + 43,67 + 43,00 = 131,00 GPU-ore, con le stesse suddivisioni per fase. estimate.json è identico byte per byte a estimate_ricalcolato.json (cmp).",
+    "Digest dei sorgenti riprodotti da git: storico 40d39f56 (125 file), candidato 65b1e83e (126 file), uguale a candidate_source_sha256 del piano. Cambiano esattamente 2 file e se ne aggiunge 1.",
+    "Le ricette a 5.000 differiscono dai config dei benchmark solo per max_steps e keep_checkpoints, in tutti e 3 i bracci.",
+    "Nessuna scorciatoia verso un training. Eseguito: validate_cohort rifiuta la ricetta a 5.000 e quella della coorte; authenticate_preflight rifiuta il rapporto FAILED. Letto: restano obbligatori APPROVED_FOR_TRAINING e PASSED_FOR_REVIEW, e nessun codice legge training_proposal_20261202.",
+    "validate_resume impone lo stesso sorgente nelle due fasi e un riepilogo iniziale con la politica e senza ripresa precedente (letto).",
+    "Esperimento CPU/Gloo a 4 processi (CN e C0, ripresa da checkpoint di fine job, prefetch acceso): la gamba riscaldata coincide col continuo in 8 chiavi su 8 e scrive 4 ricevute; la gamba ordinaria differisce in studente, teacher e Adam.",
+    "Ruoli coerenti con la disposizione del 27/11: i lanci spettano alla chat Claude «0- leggi le tabelline». I costi sono dichiarati in GPU-ore e core-ore, con un budget separato dalle 18 GPU-ore del preflight.",
+    "Clone invariato: git status vuoto, HEAD 4bef3160. Le uscite temporanee dell'esperimento (19 MB) sono state cancellate."
+   ],
+   "non_verificato": [
+    "Efficacia del riscaldamento di produzione su A100/NCCL e gruppi DDP effettivi al 5.001, per tutti e tre i bracci.",
+    "Memoria e tempo del deepcopy dello stato contrastivo e del backward aggiuntivo su GPU (stima: circa 1 s, trascurabile rispetto ai margini).",
+    "Ricalcolo di read_preflight dai dati grezzi su Leonardo.",
+    "Determinismo dei passi 1-576 dal passo 1 fra allocazioni diverse: plausibile per i reload A/B identici e per la riproduzione di CN_A, ma non provato.",
+    "Comportamento in caso di eccezione su un solo rank durante il riscaldamento (possibile attesa fino al timeout NCCL): non provato."
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "R1",
+     "gravita": "bloccante",
+     "titolo": "L'accettazione del rilievo CN è una deroga post hoc al gate firmato: serve la firma esplicita di Simone, non solo la decisione di spesa",
+     "dove": "docs/contrastive_training_resume_20261202.md righe 33-35; docs/decisioni.md voce 02/12 «candidato di produzione»",
+     "prova": "LETTO. faa4a8d7 (firmata il 20/11), punto 2: «Una violazione mantiene il blocco. Un eccesso ripetibile continuo/reload, con reload concordi, richiede localizzazione prima di promuovere il profilo»; punto 3: release dei training solo «con ricevute complete e favorevoli». decisioni.md riga 8320 (20/11): «Se i due reload concordano e il continuo eccede il limite, la fase si ferma. Localizzare…». Riga 8405 (21/11): «nessun esito rilascia automaticamente i training». Riga 8401: la domanda era «Prova mirata o deroga firmata prima dei training lunghi?». Il protocollo del candidato (riga 35) chiede solo il verdetto di Claude e la decisione di spesa di Simone. La localizzazione era necessaria, non sufficiente: la regola «spiegato quindi si procede» nasce dopo il risultato del 27/11.",
+     "correzione": "Porre a Simone una domanda separata, marcata come deroga post hoc: il rilievo CN del job 65035852 resta FAILED ma è spiegato dal job 65366639, e i tre training usano neutral_backward_v1. Registrarla in decisioni.md prima della release, insieme alla spesa."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il nucleo regge, ma la gravità va abbassata da «bloccante» a «importante». Ho controllato le citazioni sulle fonti e sono esatte: faa4a8d7 alle righe 49-50 del documento del 19/11, poi le voci di decisioni.md del 20/11 e del 21/11, compresa la domanda «Prova mirata o deroga firmata». Il rapporto 65035852 resta FAILED_REQUIRES_REVIEW, quindi la condizione del punto 3 («ricevute complete e favorevoli») non è soddisfatta alla lettera. Il candidato chiede solo il verdetto di Claude e la «decisione di spesa» di Simone, alla riga ~35 del protocollo e nella voce 02/12. Simone non riceve una domanda esplicita sull'accettazione del rilievo. È confutata invece l'etichetta di «deroga post hoc». Nella review di Claude del 21/11 (righe 437-446) la prova mirata era l'alternativa alla deroga («Si attua il limite»). Simone l'ha scelta. I criteri di SUPPORTED erano fissati prima della misura («Esiti discriminanti» del 21/11). Il candidato non rilascia nulla: training_approved=false. Resta nuovo, e non coperto da firme, solo il passaggio da «sufficiente per questo fork» a una regola di produzione per i tre bracci a 5.000, con il rapporto storico ancora FAILED. La correzione è semplice: la domanda a Simone nomina in modo esplicito l'accettazione, distinta dalla spesa, e la si registra in decisioni.md prima della release. Tutto LETTO, niente eseguito. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a6-accettazione-critico-R1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Il rilievo regge solo in parte. Le citazioni sono esatte: faa4a8d7, punto 3, chiede «ricevute complete e favorevoli». Il rapporto 65035852 resta FAILED_REQUIRES_REVIEW. Il 21/11 decisioni.md dice che «nessun esito rilascia automaticamente i training». La riga 35 del protocollo chiede solo il verdetto di Claude e la decisione di spesa. Però non è vero che la regola «spiegato, quindi si procede» sia nata tutta dopo i dati. Il 21/11 Claude aveva offerto a Simone due strade alternative, «Deroga dichiarata» o «Prova mirata» (review del 21/11, righe 438-446). Aveva anche fissato prima della misura il risultato «che giustifica tornare a discutere dei training lunghi». Simone ha scelto la prova mirata e il job 65366639 soddisfa quei criteri. Nulla parte senza Simone (training_approved=false). Quindi non cambia il risultato scientifico, il costo né il rischio dei job: la questione riguarda solo che cosa Simone firma. Resta post hoc estendere la conclusione a C0 e CR, al confine dei 5.000 passi e a neutral_backward_v1 di produzione. Resta anche che il punto 3 di faa4a8d7 non è letteralmente soddisfatto. Per questo la parte di deroga va dichiarata a Simone e registrata in decisioni.md prima della release. Basta la stessa domanda della spesa, se nomina la deroga. Va corretta la riga 35. La gravità giusta è importante, non bloccante. Ho fatto solo letture, senza eseguire comandi. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a6-accettazione-critico-R1-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "R2",
+     "gravita": "importante",
+     "titolo": "Il percorso di produzione non ha prove su CUDA: C0 non ha mai avuto una ripresa CUDA e la produzione non registra i gruppi DDP",
+     "dove": "protocollo, sezione «Che cosa coprono le evidenze» (riga 16); scripts/contrastive_run.py righe 369-373; src/wearusfm/training/ddp_resume.py",
+     "prova": "ESEGUITO sul preflight decompresso (SHA d4300a2e verificato). C0 non ha la voce resume. CR continuo/A: 1.472 tensori su 6.520 diversi, massimo 0,604%, checkpoint c57f9437 contro 89e88059. CN: massimo 1,3165%, una chiave della coda a 0,919%. Il 27/11 usava null_backward del diagnostico, su CN, con fork alla copia tenuta a 544 e passo 545 nella finestra densa. La produzione riparte invece da checkpoint.pt di fine job a 5.000, dopo eval e pannelli. trace_resume_updates è attivo solo nello stadio benchmark, quindi la ricevuta del 5.001 prova la neutralità e non l'efficacia. Mio esperimento CPU/Gloo a 4 rank col codice del candidato, prefetch acceso, job iniziale max_steps=2 e poi continuazione: con riscaldamento identico al continuo per CN e C0 in 8 chiavi su 8; con ripresa ordinaria studente, teacher e Adam diversi.",
+     "correzione": "Prima del lancio scegliere e congelare una delle due vie. (A) Circa 1 GPU-ora dal residuo del preflight: ripresa riscaldata 544→576 col codice di produzione per C0, CN e CR (fork 31a12505, aa5952f0, a9a5b1de) contro i continui (6813728a, 4743abaf, c57f9437), con la regola d'identità del 22/11. (B) A costo zero: passi 1-576 della fase iniziale identici ai metrics.jsonl dei benchmark (le ricette differiscono solo per max_steps e keep_checkpoints; per C0 dichiarare l'osservatore a peso zero dopo il 128); registrare rebuilt_bucket_sizes per rank ai passi 1-2 e al 5.001; fermarsi se non coincidono."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Ho controllato le fonti in sola lettura e i fatti principali reggono. Nel preflight_readout decompresso (letto con python -I), arms.C0 non ha la chiave resume, mentre CN e CR ce l'hanno. Anche reloads_execution_20261121 contiene solo CN_A/B e CR_A/B: C0 non ha mai avuto una ripresa CUDA. In scripts/contrastive_run.py, righe 369-373, trace_resume_updates si attiva solo con lo stadio benchmark e un braccio CN/CR. In ddp_resume.py, righe 40-78, la ricevuta registra soltanto le impronte before/after e il campo failure, senza informazioni su bucket o gruppi DDP: prova la neutralità, non l'efficacia. Il protocollo stesso, a riga 16, ammette che l'applicazione CUDA al confine 5.000 «rimane da osservare». Però non dichiara che a C0 manca una ripresa CUDA e non prevede alcun controllo di efficacia. Non ho rifatto l'esperimento CPU/Gloo né i numeri CR/CN. La gravità è importante e non bloccante: il riscaldamento è neutrale per costruzione, quindi nel caso peggiore la continuazione equivale alla ripresa ordinaria già misurata. Conviene comunque scegliere la via A o la via B prima della release. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a6-accettazione-critico-R2-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto è vero, ma la gravità va abbassata. ESEGUITO: in preflight.json la voce 'resume' è None, e reloads_execution_20261121 contiene solo CN_A, CN_B, CR_A e CR_B. Quindi C0 non ha mai avuto una ripresa CUDA. LETTO: trace_resume_updates è attivo solo nello stadio benchmark (contrastive_run.py 369-373). Nessuna delle due cose cambia però il risultato o il costo. 1) prepare_reducer (ddp_resume.py 40-75) riproduce null_backward del diagnostico già provato su A100 (leg.py 76-93). Aggiunge solo impronte, ricevuta e all_gather_object. La ricostruzione dei bucket DDP avviene al primo backward dopo la costruzione del wrapper: non dipende dal passo né dal braccio. Il test Gloo del revisore lo conferma anche per C0 e per la ripresa a fine job. 2) Se il riscaldamento fallisse su CUDA si tornerebbe alla ripresa ordinaria. Lo scarto sarebbe in un solo aggiornamento su 19.618: al massimo 1,3% sui primi momenti di Adam, uguale nei tre bracci, con CR già PASSED allo 0,6%. Il confronto a pari dose fra C0, CN e CR non usa un continuo, e nessuna regola registrata chiede l'identità per i training. Il protocollo (riga 16) dichiara già che l'applicazione al confine 5.000 resta da osservare. 3) La ricevuta di neutralità ferma tutti i rank prima dell'update. Un guasto CUDA farebbe fallire presto la continuazione, sprecando minuti: il preventivo non cambia. Conviene registrare rebuilt_bucket_sizes al 5.001, perché costa poco, ma la misura GPU (A) non è necessaria prima del lancio. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a6-accettazione-critico-R2-2.md"
+     }
+    ]
+   },
+   {
+    "finding": {
+     "id": "R3",
+     "gravita": "importante",
+     "titolo": "Il vincolo per il futuro adattamento resta generico: mancano pin e condizioni puntuali",
+     "dove": "protocollo riga 35; scripts/contrastive_source_compat.py righe 16-24 e 145-203; scripts/contrastive_benchmark_readout.py righe 494 e 529-540",
+     "prova": "ESEGUITO. Inventario da git: 12e215a9, e0ddbac8, b58a66f6 e d7f62939 danno 40d39f56 (125 file); 4bef3160 dà 65b1e83e (126 file). Cambiano solo scripts/contrastive_run.py e src/wearusfm/training/run.py; si aggiunge ddp_resume.py. Col candidato validate_cohort fallisce dentro il vecchio helper, legato a un'altra transizione (HISTORICAL_SOURCE ab2d6460). authenticate_preflight rifiuta il rapporto FAILED e ricalcola dai dati grezzi. Il motivo in testa al rapporto («bounds or invariants failed») è generico.",
+     "correzione": "Un protocollo nuovo e monouso. Fissare entrambi i digest (40d39f56 e 65b1e83e) e gli insiemi esatti dei file cambiati e aggiunti. Fissare il rapporto d4300a2e, conservando il ricalcolo col lettore invariato. Ammettere solo l'esito archiviato: unica voce CN, exp_avg 266-269 in continuo/A e continuo/B, A/B passato, CR PASSED, nessuna voce inconclusiva, contesto numerico e parità PASSED. Fissare anche 9672c8ec SUPPORTED, il fork aa5952f0, l'endpoint bb39f339, la firma di Simone e il budget. Aggiungere un test che provi il diff neutro a politica spenta negli stadi calibrazione e benchmark."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il rilievo regge solo in parte. Ho controllato riga per riga le fonti citate, e i fatti che riporta tornano. Il protocollo, alla riga 35, descrive il futuro adattamento solo per categorie. Il vecchio helper contrastive_source_compat.py è legato a ab2d6460 e a cinque file cambiati: per lettura del codice rifiuta il candidato, ma non l'ho rieseguito. Il motivo del fallimento alla riga 494 del lettore è generico. authenticate_preflight, alle righe 529-540, chiede PASSED_FOR_REVIEW e ricalcola il rapporto. Ho eseguito git diff --stat ristretto a scripts e src: tre file, cioè i due modificati più ddp_resume.py. Manca anche il test di neutralità a politica spenta per calibrazione e benchmark.\n\nÈ invece in gran parte falso che manchino i pin. plan.json fissa già diversi digest:\n- il sorgente del candidato 65b1e83e;\n- il rapporto d4300a2e, con stato FAILED_REQUIRES_REVIEW;\n- il rapporto 9672c8ec SUPPORTED;\n- cohort.json, che contiene source_sha256 40d39f56;\n- estimate.json.\nFork aa5952f0 ed endpoint bb39f339 sono fissati nel piano del diagnostico; non ho verificato che il rapporto 9672c8ec li citi al suo interno. Manca solo la firma di Simone, che non esiste ancora.\n\nIl candidato non è eseguibile: REVIEW_REQUIRED, training_approved=false, submit_jobs=false. Il protocollo stesso dice che serve un adattamento nuovo, da rivedere prima della release. La lacuna vera è il predicato esatto dell'esito ammesso (unica voce CN, exp_avg 266-269, CR PASSED, nessuna voce inconclusiva), insieme agli insiemi di file. Si chiude nella review di quell'adattamento e oggi non cambia esito né job. Per questo la gravità corretta è minore, non importante. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a6-accettazione-critico-R3-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "minore",
+      "motivo": "Il fatto regge. Il protocollo (riga 35 circa) descrive l'adattamento futuro solo in prosa: non fissa il digest storico 40d39f56, il fork aa5952f0, l'endpoint bb39f339 né il commit della firma. Le conseguenze però sono minime, quindi «importante» è troppo.\n1) Il candidato non è eseguibile. plan.json ha REVIEW_REQUIRED, training_approved=false e submit_jobs=false. Rilascio, adattamento e lanci sono fasi successive dichiarate (decisioni.md, riga 8433).\n2) Oggi il sistema si blocca da solo, come mostra la prova ESEGUITA dal revisore stesso: validate_cohort e authenticate_preflight rifiutano. Un vincolo troppo largo non può lanciare job, perché il vincolo non esiste ancora.\n3) plan.json fissa già (LETTO) d4300a2e, 9672c8ec SUPPORTED, 65b1e83e, il budget 0880c156, la coorte, la calibrazione e le sei impronte delle ricette.\n4) L'adattamento è codice nuovo e avrà una propria review prima del deploy: l'elenco di R3 va usato come lista di controllo lì.\n5) A una lettura del diff, a politica spenta il codice si comporta come prima. In run.py grad_diag è la stessa espressione; i checkpoint storici non hanno la chiave e il confronto con None passa; non ci sono chiavi nuove. In contrastive_run.py, riga 172, calibrazione e benchmark richiedono politica None, e il riscaldamento si attiva solo con stage training. Un test esplicito manca, ma è una lacuna minore.\nRapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a6-accettazione-critico-R3-2.md"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "a8-gruppi-ddp",
+  "review": {
+   "sintesi": "Dalla mia parte (gruppi DDP) nessun rilievo bloccante. Sul modello vero, con quattro A100, l'ordine dei gruppi ricostruiti è identico fra continuo (batch del passo 1) e riprese (batch del 545). Vale per CN e CR e per tutti i rank: un solo ordine, hash 6b7e9a804d, 7 gruppi, in 9 run con traccia. Fra quei due batch il rank 0 cambiava posa (assente contro presente), pesi contrastivi (0 contro pieni), coda (vuota contro 32 idonee) e diagnostiche di gradiente. L'insieme dei parametri è costante (find_unused_parameters spento). backward_loss tiene nel grafo i termini con peso 0, quindi i tre bracci hanno la stessa struttura. Su CPU/Gloo, nei tre bracci, i gruppi dopo il backward preparatorio coincidono con il continuo. Senza backward preparatorio i checkpoint divergono, anche con il cap predefinito: il test del candidato distingue. Hook di riferimento e percorso nativo danno gli stessi byte su NCCL. Lacuna importante: la produzione non registra i gruppi usati. L'ordine al 5.001 e tutto C0 non sono mai stati osservati. Propongo di registrare _get_ddp_logging_data() in entrambe le fasi, a costo zero. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/a8-gruppi-ddp.md",
+   "rilievi": [
+    {
+     "id": "I-1",
+     "gravita": "importante",
+     "titolo": "I gruppi DDP usati non sono registrati in produzione: l'ordine al 5.001 e il braccio C0 non sono mai stati osservati",
+     "dove": "src/wearusfm/training/ddp_resume.py:43-75 (ricevuta con sole impronte di stato, batch e RNG); src/wearusfm/training/run.py, summary['contrastive_resume_warmup'] solo {policy, checkpoint_step, applied_before_update}; nessun _get_ddp_logging_data in run.py, ddp_resume.py, contrastive_run.py",
+     "prova": "LETTO: diff base..candidato e grep di _get_ddp_logging_data (compare solo in scripts/contrastive_target_resume.py e scripts/diagnostics/contrastive_common_checkpoint.py). ESEGUITO: tracce.py sulle tracce storiche; benchmark C0 senza trace-*.ddp.jsonl ('NO TRACE' per 4 rank). L'ordine ricostruito alla ripresa nasce dal batch del 5.001 sul rank 0 (reducer.hpp:126-152 e 302-304 del torch 2.14: ricostruzione una sola volta, in base a quando i gradienti diventano pronti, e trasmessa dal rank 0). Ramo non coperto dalle evidenze: RnC senza finestre (rank_contrast.py:154-164, 1 passo su 576 nel benchmark). Rischio basso: le variazioni strutturali osservate (posa assente o presente sul rank 0, pesi 0 o pieni, coda vuota, autograd.grad diagnostico) non hanno cambiato l'ordine. L'effetto sarebbe solo di arrotondamento (6,62e-8 relativo al 545).",
+     "correzione": "In entrambe le fasi, dopo almeno due forward con gradiente (per esempio al primo checkpoint o a fine fase, per il ritardo del log in _pre_forward, distributed.py:1758 contro 1776), scrivere nel summary rebuilt_bucket_sizes e rebuilt_per_bucket_param_indices di model._get_ddp_logging_data(). Criterio descrittivo: la continuazione deve ridare i valori della prima fase dello stesso braccio, e per CN e CR l'ordine storico 6b7e9a804d. Una differenza si registra e non ferma il run."
+    },
+    {
+     "id": "N-1",
+     "gravita": "nota",
+     "titolo": "Il documento non dice da quale batch nascono i gruppi ricostruiti alla ripresa",
+     "dove": "docs/contrastive_training_resume_20261202.md:10-16",
+     "prova": "LETTO: la riga 16 esclude correttamente l'identità con un continuo fino a 19.618, ma non dice che alla ripresa l'ordine viene dal batch del 5.001 e non da quello del passo 1. Le evidenze dell'invarianza (passo 1 contro 545, CN e CR) non sono citate.",
+     "correzione": "Aggiungere una frase con l'evidenza: ordine identico fra passo 1 e 545 in 9 run, su 4 rank ciascuno. Indicare che la registrazione proposta in I-1 lo verificherà per il 5.001."
+    },
+    {
+     "id": "N-2",
+     "gravita": "nota",
+     "titolo": "Per C0 l'uguaglianza dei gruppi è dedotta, non misurata su CUDA",
+     "dove": "results/infra/contrastive_targets_20261118/benchmark_execution_20261121/C0/ (nessuna trace-*.ddp.jsonl)",
+     "prova": "ESEGUITO: al passo 1 i tre bracci hanno la stessa origine dei batch e pesi contrastivi 0 (metrics.jsonl). Le ricette coincidono con quelle del benchmark tranne max_steps e keep_checkpoints. Su CPU/Gloo l'ordine ricostruito di C0 è uguale a quello di CN e CR (esperimento_run1/run2). LETTO: attach calcola InfoNCE e RnC in tutti i bracci (contrastive_objectives.py:227-299). backward_loss non salta i termini con peso 0 (jepa.py:270-275).",
+     "correzione": "Nessuna correzione separata: la registrazione di I-1 copre anche C0."
+    }
+   ],
+   "verifiche_positive": [
+    "ESEGUITO tracce.py su 9 run con traccia (benchmark CN e CR, reload CN_A, CN_B, CR_A e CR_B, diagnostico ordinary e warm), 4 rank ciascuno, 32 update (545-576). Un solo ordine ricostruito, hash 6b7e9a804d, 270 indici. Gruppi di costruzione 114.202.292 + 68.480 byte; ricostruiti 7 gruppi (3.241.700, 26.631.168, 27.800.064, 28.399.104, 27.912.144, 68.480, 218.112). Rank sempre uguali.",
+    "ESEGUITO: i gruppi effettivi al 545 nella gamba warm (observation.rank0-3.json) coincidono per ordine e dimensioni con i ricostruiti del continuo CN (4 rank su 4). La gamba ordinary non coincide (2 gruppi), come atteso. Anche actual_bucket_order.warm di report.json coincide con il continuo.",
+    "ESEGUITO: sul rank 0 il passo 1 non aveva finestre emg2pose (ramo pred.sum()*0), il 545 ne aveva 4. Il rank 0 ha emg2pose in 481 passi su 576. Al passo 1: nce_eligible 0 e pesi 0. Al 545: 32 idonee, pesi pieni e diagnostiche autograd.grad accese. Ordine invariato.",
+    "ESEGUITO: le sei ricette coincidono con i config.json del benchmark tranne max_steps (576 contro 5000) e keep_checkpoints. 2 differenze per braccio.",
+    "LETTO: find_unused_parameters spento con queste ricette (rvq_codes None, keep_readout False; run.py:430-438). accum_steps 1. backward_loss tiene nel grafo i termini con peso 0. attach calcola entrambi i termini in tutti i bracci. Al 5.001 le diagnostiche di posa e contrastive sono spente, come al passo 1.",
+    "LETTO torch 2.14: reducer.hpp:126-152 (ricostruzione una sola volta con find_unused spento, in base all'ordine dei gradienti pronti). reducer.hpp:302-304 (trasmissione dal rank 0). distributed.py:1758 contro 1776 (log in ritardo di un'iterazione), coerente con il 2.2 del cluster e con le tracce (warm 546, reload 547).",
+    "ESEGUITO esperimento CPU/Gloo, 4 rank, tre bracci, due prove (cap 0,002 MB con 22 gruppi; cap 25 MB come produzione). Ordine dopo il backward preparatorio uguale al continuo in 3 bracci su 3 e in entrambe le prove. Tre bracci con ordine uguale. Checkpoint 3 e 4 della ripresa riscaldata uguali al continuo in studente, teacher, ottimizzatore, stato contrastivo e RNG (12 confronti su 12).",
+    "ESEGUITO controllo negativo, prepare_reducer sostituito da una funzione vuota: studente, teacher e ottimizzatore diversi dal continuo ai checkpoint 3 e 4 in 3 bracci su 3, anche con il cap predefinito. Il test del candidato è quindi in grado di fallire.",
+    "ESEGUITO sui risultati del 27/11: hook di riferimento e percorso nativo equivalenti su NCCL. Gamba ordinaria con hook uguale byte per byte a CN_A nativo (bb39f339, exact_payload true, 32 update). Gamba warm con hook: tensori scientifici uguali al continuo nativo 4743abaf (exact_scientific_payload true). Differiscono solo cuda_rng.1-3, uguali alla gamba ordinaria. Stesso ordine ricostruito nelle tracce con hook e native."
+   ],
+   "non_verificato": [
+    "Ordine dei gruppi ricostruiti sul batch reale del 5.001 su CUDA/NCCL, per tutti e tre i bracci (serve il job vero, o la registrazione proposta in I-1).",
+    "Gruppi DDP di C0 su CUDA: nessuna traccia storica. Solo deduzione e prova CPU.",
+    "Ramo RnC senza finestre valide (rank_contrast.py:163) al passo di ripresa: mai osservato al confine.",
+    "Eventuale dipendenza dell'ordine dal tempo dei thread dell'autograd su CUDA: le evidenze su 28 tracce di rank non la mostrano, ma non la escludono in teoria.",
+    "Percorso nativo del backward preparatorio del candidato su CUDA/NCCL: il diagnostico usava l'hook di riferimento. L'equivalenza è dimostrata per la riduzione e l'ordine, non con il codice di produzione su GPU.",
+    "Sorgente C++ del reducer del torch 2.2.0a0 del cluster: ho letto solo l'header del 2.14 della venv e le note del 21/11 sul distributed.py del 2.2.",
+    "Non ho rieseguito i tre file di test del candidato: lo ha già fatto Claude (35 passati). Ho eseguito solo la mia variante sperimentale."
+   ]
+  },
+  "verified": [
+   {
+    "finding": {
+     "id": "I-1",
+     "gravita": "importante",
+     "titolo": "I gruppi DDP usati non sono registrati in produzione: l'ordine al 5.001 e il braccio C0 non sono mai stati osservati",
+     "dove": "src/wearusfm/training/ddp_resume.py:43-75 (ricevuta con sole impronte di stato, batch e RNG); src/wearusfm/training/run.py, summary['contrastive_resume_warmup'] solo {policy, checkpoint_step, applied_before_update}; nessun _get_ddp_logging_data in run.py, ddp_resume.py, contrastive_run.py",
+     "prova": "LETTO: diff base..candidato e grep di _get_ddp_logging_data (compare solo in scripts/contrastive_target_resume.py e scripts/diagnostics/contrastive_common_checkpoint.py). ESEGUITO: tracce.py sulle tracce storiche; benchmark C0 senza trace-*.ddp.jsonl ('NO TRACE' per 4 rank). L'ordine ricostruito alla ripresa nasce dal batch del 5.001 sul rank 0 (reducer.hpp:126-152 e 302-304 del torch 2.14: ricostruzione una sola volta, in base a quando i gradienti diventano pronti, e trasmessa dal rank 0). Ramo non coperto dalle evidenze: RnC senza finestre (rank_contrast.py:154-164, 1 passo su 576 nel benchmark). Rischio basso: le variazioni strutturali osservate (posa assente o presente sul rank 0, pesi 0 o pieni, coda vuota, autograd.grad diagnostico) non hanno cambiato l'ordine. L'effetto sarebbe solo di arrotondamento (6,62e-8 relativo al 545).",
+     "correzione": "In entrambe le fasi, dopo almeno due forward con gradiente (per esempio al primo checkpoint o a fine fase, per il ritardo del log in _pre_forward, distributed.py:1758 contro 1776), scrivere nel summary rebuilt_bucket_sizes e rebuilt_per_bucket_param_indices di model._get_ddp_logging_data(). Criterio descrittivo: la continuazione deve ridare i valori della prima fase dello stesso braccio, e per CN e CR l'ordine storico 6b7e9a804d. Una differenza si registra e non ferma il run."
+    },
+    "votes": [
+     {
+      "regge": true,
+      "gravita_corretta": "importante",
+      "motivo": "Ho controllato le fonti nel clone. Comandi eseguiti: grep e find, più la lettura di codice e diff. Il rilievo regge.\n\n1. `_get_ddp_logging_data` compare solo in due script diagnostici: `scripts/contrastive_target_resume.py` e `scripts/diagnostics/contrastive_common_checkpoint.py`. Non compare in `run.py`, `ddp_resume.py` né `contrastive_run.py`.\n2. I file `trace-*.ddp.jsonl` li scrivono solo strumenti diagnostici: `contrastive_target_resume.py:204`, `contrastive_common_checkpoint.py:141` e `contrastive_cn_restart_compare.py:355`.\n3. La ricevuta di `prepare_reducer` contiene solo impronte di stato, buffer, RNG e ingresso, più `grad_none`. Il summary contiene solo `{policy, checkpoint_step, applied_before_update}`.\n4. `benchmark_execution_20261121/C0` non ha nessun file `*ddp*`, mentre CN e CR ne hanno 4 ciascuno. Quindi per C0 l'ordine dei gruppi non è mai stato osservato.\n5. Al 5.001 l'ordine nasce dal batch del rank 0 e non è osservato. La ricevuta prova solo che il backward preparatorio è neutro, non quali gruppi userà l'update vero.\n\nGravità: importante, non bloccante. L'effetto possibile è solo di arrotondamento, e il documento non afferma l'identità con il continuo. Però il backward preparatorio serve proprio a fissare i gruppi, e il dato non si può recuperare dopo il lancio. La correzione costa quasi nulla e va fatta prima della release.\n\nNon verificato: niente su CUDA/NCCL, e non ho rieseguito l'esperimento Gloo del revisore.\n\nRapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a8-gruppi-ddp-I-1-1.md"
+     },
+     {
+      "regge": true,
+      "gravita_corretta": "nota",
+      "motivo": "Il fatto è vero, ma la gravità va abbassata a «nota». Il grep eseguito su src e scripts, escluso diagnostics, trova _get_ddp_logging_data una sola volta: in scripts/contrastive_target_resume.py:194-197, fuori dal percorso di produzione. ddp_resume.py:_boundary e il summary di run.py non registrano i gruppi DDP. Le conseguenze però sono nulle. (1) Nessun criterio dipende dall'ordine dei gruppi: il protocollo (docs/contrastive_training_resume_20261202.md:16) non asserisce l'identità con un continuo fino a 19.618, e decisioni.md non contiene regole sull'ordine per la ripresa a 5.000. (2) Il confronto scientifico è fra bracci a pari dose e la regola di ripresa è la stessa per tutti e tre. Un ordine diverso cambierebbe solo l'arrotondamento della somma fra GPU (6,62e-8 relativo), cioè rumore numerico senza un termine di confronto. (3) Non cambia costo né rischio. Con find_unused_parameters=False l'insieme dei parametri è fisso. Lo stesso revisore dice che una differenza si registra e non ferma il run, quindi l'osservazione non attiva nessuna decisione. (4) Le sue evidenze coprono già il caso: un solo ordine in 28 tracce su 7 run, anche quando il rank 0 cambiava struttura, e su CPU l'ordine coincide nei tre bracci. Per C0 l'ordine è dedotto, non misurato, ma il grafo è identico (pesi 0 ma termini presenti). Aggiungere il log richiederebbe codice su un'API privata e un altro giro di review per un dato solo descrittivo: è facoltativo, non una condizione della release. Rapporto: /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_resume/reports/controprova-a8-gruppi-ddp-I-1-2.md"
+     }
+    ]
+   }
+  ]
+ }
+]
