@@ -6435,6 +6435,13 @@ Tre benchmark posa (65957740/58/60) e 15 benchmark di classificazione (4+4+4+3 j
 (`pose_budget.json`, `probe_resources.json`, `probe_packing_audit.json`); budget CPU 347,8 core-ore con margine, tetto 400, entro i tetti di stadio. Il cancello della tranche successiva
 rifiuta se un job gia' inviato non e' concluso (`jobs already submitted are COMPLETED`): le tranche si inviano a ondate. Prossimo: checkout-budgets, ridge e 15 fit.
 
+### 2026-12-02 | Claude | Linea 1: checkout dei budget, ridge posa e prime quattro fit inviate
+
+Ramo di rilascio `claude/scaling-49046-budgets-release-20261202` commit `8702d44e` (94 file aggiunti, SHA remoto verificato); gate checkout-budgets PASS; checkout 65970932 COMPLETED 0:0.
+Ridge posa 65971095 COMPLETED 0:0 in 4 min 34 s, raccolto. `gate probe-fit` PASS (liberi 31,3 GiB, margine stretto sui 30 richiesti); prima tranche di 4 fit su 15 inviata:
+65971842 (fit-01), 65971851 (02), 65971852 (03), 65971853 (04), 8 CPU / 30 GB ciascuna: in `lrd_all_serial` ne gira una per volta.
+Le restanti 11 fit seguono per ondate; se lo spazio su $WORK scendesse sotto 30 GiB il cancello si ferma e servira' un altro spostamento su scratch.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
