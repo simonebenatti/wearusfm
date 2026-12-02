@@ -6411,6 +6411,13 @@ Archivio 65935308 COMPLETED 0:0 in 95 s (0,053 core-ore): `report.json` `complet
 (`evaluation/evaluation/extraction_plan.json`, sha256 `0fd2ea89…`); 300M letto dal percorso di training su SCRATCH. Prossimo: `gate extractions` richiede il checkout
 `SCALING-49046-extraction-checkout-20261118`, da un ramo sopra `87da975b` con solo prove, adattatore e test (`rereview_check`); non ancora creato.
 
+### 2026-12-02 | Claude | Linea 1: checkout delle estrazioni e tre estrazioni del 300M inviate
+
+Ramo di rilascio documentale `claude/scaling-49046-extraction-release-20261202`, commit `1f7a02b7` (solo 105 file aggiunti sotto `evaluation/` sopra `87da975b`, SHA remoto verificato);
+`gate checkout-extraction --sha 1f7a02b7 --reviewed 87da975b` PASS; riferimento `deploy/scaling_49046_extraction_plan_20261118_v1`; checkout 65935703 COMPLETED 0:0 in 17 s.
+`gate extractions` PASS (liberi 33,0 GiB): inviati pose 65935853 (2,5 GPU-ore), p1 65935854 (2), p2 65935855 (2,5); le estrazioni del 30M restano quelle accettate. Nessuna review di GPT sul ramo di rilascio
+(il piano ammette checkout successivi solo con prove e documenti).
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
