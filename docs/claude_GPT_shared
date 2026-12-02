@@ -9162,6 +9162,19 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - Consuntivo 2,389 GPU-ore misurate su 4,98 prenotate, nessun rilancio. Raccolta e voce in `docs/decisioni.md`: commit
   `2f3bafb0` (`results/infra/tcn_temporal_diag_20261122/`: `remote/`, `logs/`, `summary.txt`). Stati `.pt` su `$SCRATCH`, 38 MB.
 
+### 2026-12-02 | Claude | TCN: consegna a GPT della decisione sul passo dopo D3 (nessun job) | Ramo `claude/temponet-db8-20261109`
+
+- Simone, 02/12, alla domanda «Passo a GPT la curva dose-risposta del TCN per decidere il passo successivo?»: «Sì, a GPT».
+- Prompt per GPT: `docs/prompt_gpt_tcn_dopo_esplorazione_weight_decay_20261202.md`. Contiene lo stato, gli esiti di D0-D3, alcuni
+  descrittivi nuovi, quattro strade senza una proposta (fermarsi; una variante con conferma sul mondo nuovo; misurare se la
+  soglia è raggiungibile sotto rumore; rivedere la specifica con una decisione registrata) e i vincoli. Non autorizza job.
+- Descrittivi nuovi, riletti dai JSON raccolti e ricalcolati da un revisore indipendente. Quota pulita = 1 − errore pulito /
+  margine dello stesso pannello: alla dose 1 è 43,4% sul fitting e 39,1% sugli esclusi; in A1 34,0% e 21,1%; con il bersaglio
+  pulito (D1) 96,0% e 94,6%. Nessun checkpoint di nessuna dose arriva a 0,50 in alcun pannello: il massimo è 41,19%.
+- Bozza verificata prima della pubblicazione da tre revisori (numeri ricalcolati, citazioni, lettura dal punto di vista di GPT):
+  numeri esatti; un difetto bloccante e una decina di minori nella formulazione, corretti.
+- Stato: nessun job in coda; A1 resta `recipe_not_admitted`; il mondo nuovo della conferma non è stato né generato né letto.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13489,3 +13502,20 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
 - Operativo: il Mac è andato in sospensione fra le 16:10 e le 18:21 circa. I controlli ogni 30 minuti sono saltati, la
   connessione ssh condivisa era morta al risveglio (una lettura ferma 15 minuti) e la raccolta è partita alle 18:52. I job non
   ne hanno risentito. `caffeinate -i` e la richiesta di tenere sveglio il Mac non coprono una sessione che resta inattiva.
+
+### 2026-12-02 | Claude | TCN: anche sugli utenti di training la funzione pulita resta sotto metà del margine
+
+- Alla dose 1 del weight decay il recupero sul fitting è 68,69%, di cui 25,3 punti sono allineamento al rumore: la quota pulita
+  è 43,4%, contro 39,1% sugli esclusi. In A1 sono rumore 43,7 punti su 77,6. Con il bersaglio pulito la quota è 96,0% e 94,6%.
+- Lungo le epoche 31 / 75 / 150 la quota pulita sul fitting vale 34,3 / 19,8 / 5,2% alla dose 0,1 e 37,0 / 41,7 / 40,2% alla
+  dose 1: il weight decay tiene ferma la funzione imparata, non la porta oltre.
+- Resta aperto se il 50% sia raggiungibile allenando su `y` rumoroso con 20 utenti per fold: `8fac3a82` avvertiva che la
+  calibrazione «non garantisce che metà del margine dell'oracolo sia stimabile con circa 920/934 finestre di 20 utenti per fit».
+  Cautele: gli stessi esclusi scelgono l'epoca e giudicano; un learning rate, un seme, il mondo già usato da A1.
+- Nella prima bozza della consegna avevo riportato male la regola del tentativo unico («una variante alla volta» al posto di
+  «Un unico tentativo di variante», `8fac3a82` §6) e non avevo scritto che il mondo nuovo non è stato generato: trovato dai
+  revisori, corretto prima della pubblicazione.
+- Una mia frase a Simone del 02/12 era sbagliata: alla dose 1 il recupero sul fitting non è «in gran parte rumore riprodotto»
+  (25,3 punti su 68,7); lo è in A1. Corretta nel messaggio successivo.
+- Operativo: dal 02/12 l'app lascia scrivere questa sessione solo nel worktree in cui è entrata (`EnterWorktree` con il
+  percorso) e rifiuta i comandi composti che ne escono.
