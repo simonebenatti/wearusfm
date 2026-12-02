@@ -6396,6 +6396,14 @@ Job 65361388 (`SCALING-49046-train-49046-r2-20261126`) COMPLETED 0:0, 8:01:15, 3
 Prove in `results/infra/scaling_49046_20261118/evaluation/evidence/train-final/`. Prossimo: spazio su $WORK (cancello archivio >=30 GiB liberi),
 poi archivio. Nessuna review di GPT sul cambio d'ID, come registrato il 26/11.
 
+### 2026-12-02 | Claude | Linea 1: $WORK liberato (16,9 GB sullo scratch) e archivio inviato
+
+Simone, «Sì, sposta»: job 65934853 (`COPY-WORK-SCRATCH-20261202`, CPU, 2 min, 0:0) ha copiato su `$SCRATCH/wearusfm_runs/results/` cinque cartelle
+(`contrastive_targets_20261118`, `contrastive_common_diagnostics_20261118`, `contrastive_preflight_20261118_bf16`, `..._mmap`, `finetune15_20261105`) con
+indice sha256 di tutti i file identico (275/129/76/19/110 file). Simone ha poi eseguito lui la rimozione degli originali lasciando un link sullo stesso
+percorso: quota 984 G, liberi 46,2 GiB. Le cartelle dipendono ora dai rinfreschi dello scratch (03/12, 24/12). Script `scripts/slurm/copy_results_work_to_scratch_20261202.sbatch`.
+Cancello `archive` PASS (`gates/archive_20261202T150323Z.json`); inviato `SCALING-49046-archive-20261118`, job 65935308.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
