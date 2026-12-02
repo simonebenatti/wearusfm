@@ -13463,7 +13463,10 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
 ### 2026-11-27 | Claude | `$WORK` a 991 GB su 1 TB di quota soft
 
 - Letto il 27/11 alle 14:40 con `lfs quota -hp 20147512 /leonardo_work/IscrB_WearUsFM`: 991G usati, quota 1T, nessun limite
-  rigido, nessun periodo di grazia in corso. Restano circa 9 GB sotto la quota, condivisi fra tutti gli utenti del progetto.
+  rigido, nessun periodo di grazia in corso. Restano circa 33 GiB sotto la quota, condivisi fra tutti gli utenti del progetto.
+  **Correzione del 02/12:** avevo scritto «circa 9 GB». `lfs quota -h` usa unità binarie: la quota è 1 TiB = 1.024 GiB e i 991
+  GiB usati lasciavano circa 33 GiB. Lettura del 02/12 alle 15:52, in kB: usati 1.042.801.060 (994,5 GiB) su 1.073.741.824,
+  liberi 29,5 GiB, sotto i 30 GiB del cancello d'archivio della linea 1.
 - Per i diagnostici TCN bastano: D3 scrive circa 0,1-0,2 GB, la fase B circa 0,6 GB. Vale però per tutte le linee: un training
   che salva checkpoint grandi su `$WORK` può superarla.
 
