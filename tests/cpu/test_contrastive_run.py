@@ -172,6 +172,59 @@ def test_training_resource_gate_cannot_be_bypassed_without_measurements():
         runner.validate_measured_budget(None, {}, {}, None)
 
 
+@pytest.mark.parametrize("change", ["none", "legacy", "checkpoint_arm", "queue_arm", "provenance", "already_warmed"])
+def test_long_continuation_checks_its_own_first_phase_even_with_matching_file_pins(tmp_path, change):
+    policy = runner.RESUME_POLICY
+    cohort = {"initial_state_sha256": "a" * 64, "calibration_sha256": "b" * 64}
+    inputs = {"manifest": "c" * 64}
+    provenance = {"source_sha256": "d" * 64, "cohort_sha256": "e" * 64,
+                  "calibration_sha256": cohort["calibration_sha256"], "input_sha256": inputs}
+    release = {"stage": "training", "phase": "resume", "arm": "CN", "ddp_resume_policy": policy,
+               "inputs": inputs, **{key: provenance[key] for key in ("source_sha256", "cohort_sha256", "calibration_sha256")}}
+    summary = {"steps": 5000, "stopped": "max_steps", "world_size": 4,
+               "contrastive": {"initial_sha256": cohort["initial_state_sha256"], "config": {"arm": "CN"},
+                               "provenance": provenance},
+               "contrastive_resume_warmup": {"policy": policy, "checkpoint_step": None, "applied_before_update": None}}
+    state = {"step": 5000, "world_size": 4, "ddp_resume_policy": policy, "rank_rng": [{}] * 4,
+             "contrastive_initial_sha256": cohort["initial_state_sha256"], "contrastive_provenance": provenance,
+             "config": {"contrastive": {"arm": "CN"}}, "contrastive_state": {"config": {"arm": "CN"}, "queue": {"last_step": 4999}}}
+    if change == "legacy":
+        del state["ddp_resume_policy"]
+    elif change == "checkpoint_arm":
+        state["config"]["contrastive"]["arm"] = "CR"
+    elif change == "queue_arm":
+        state["contrastive_state"]["config"]["arm"] = "CR"
+    elif change == "provenance":
+        release["source_sha256"] = "f" * 64
+    elif change == "already_warmed":
+        summary["contrastive_resume_warmup"]["applied_before_update"] = 545
+
+    checkpoint = tmp_path / "checkpoint.pt"
+    summary_path = tmp_path / "summary.json"
+    runner.torch.save(state, checkpoint)
+    summary_path.write_text(json.dumps(summary))
+    release.update(resume_checkpoint_sha256=runner.sha(checkpoint), resume_summary_sha256=runner.sha(summary_path))
+    if change == "none":
+        runner.validate_resume(release, tmp_path, cohort)
+    else:
+        with pytest.raises(ValueError, match="matched first phase"):
+            runner.validate_resume(release, tmp_path, cohort)
+
+
+def test_continuation_preserves_exclusive_initial_numeric_profile_names(tmp_path):
+    for rank in range(4):
+        initial = runner.numeric_profile_path(tmp_path, "training", "initial", rank)
+        resume = runner.numeric_profile_path(tmp_path, "training", "resume", rank)
+        assert initial == runner.numeric_profile_path(tmp_path, "benchmark", "full", rank)
+        with initial.open("x") as stream:
+            stream.write("initial")
+        with resume.open("x") as stream:
+            stream.write("resume")
+        assert initial.read_text() == "initial"
+        with pytest.raises(FileExistsError):
+            resume.open("x")
+
+
 def test_split_controller_derives_only_reviewed_bounded_continuation(tmp_path):
     import contrastive_split_benchmark as split
     before = {"max_steps": 544, "recipe": "unchanged"}

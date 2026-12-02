@@ -1,0 +1,148 @@
+{
+  "status": "PROPOSED_FOR_REVIEW",
+  "training_approved": false,
+  "evidence_commit": "f23b7cca706e0541e9e4f540f78e043abd724fb4",
+  "historical_readout_status": "FAILED_REQUIRES_REVIEW",
+  "readout_original_sha256": "d4300a2e31c85b39f1f36b8f3146886811d70fe9e24c2d0a9d07e683e84cd4b8",
+  "benchmark_sacct_sha256": "6e832bb0b76740a04a6418dd22b9041b2102d58161cdeb5428ce9203fdf624ca",
+  "method": "scripts/contrastive_benchmark_readout.py::measured_allocation",
+  "training_job": {
+    "nodes": 1,
+    "gpus": 4,
+    "cpus": 32,
+    "mem_gib": 240,
+    "partition": "boost_usr_prod",
+    "qos": "normal"
+  },
+  "shared_checkout": {
+    "jobs": 1,
+    "cpus": 4,
+    "mem_gib": 2,
+    "wall_s": 240
+  },
+  "arms": {
+    "C0": {
+      "job_id": "65017240",
+      "benchmark_allocation_elapsed_s": 795,
+      "benchmark_trainer_elapsed_s": 762.0498883724213,
+      "update_s": 1.3230032784243424,
+      "peak_gpu_gib": 19.20900535583496,
+      "summary_sha256": "f07a87de9ae09200cfff0cc5f7ce54e1e7fa86af0f5bdcaa68d203594d1caff7",
+      "metrics_sha256": "51a8494bdf1c157cfbb2d65b0258a4e233c2d5936c1ffc7e39e93053b963924d",
+      "phases": [
+        {
+          "start_step": 0,
+          "end_step": 5000,
+          "additional_updates": 5000,
+          "projected_wall_s": 6615.016,
+          "projected_gpu_h": 7.350018,
+          "projected_core_h": 58.800146,
+          "requested_wall_s": 10500,
+          "requested_gpu_h": 11.666667,
+          "requested_core_h": 93.333333
+        },
+        {
+          "start_step": 5000,
+          "end_step": 19618,
+          "additional_updates": 14618,
+          "projected_wall_s": 19339.662,
+          "projected_gpu_h": 21.488513,
+          "projected_core_h": 171.908106,
+          "requested_wall_s": 29400,
+          "requested_gpu_h": 32.666667,
+          "requested_core_h": 261.333333
+        }
+      ]
+    },
+    "CN": {
+      "job_id": "65017310",
+      "benchmark_allocation_elapsed_s": 784,
+      "benchmark_trainer_elapsed_s": 753.0358424186707,
+      "update_s": 1.3073538930879698,
+      "peak_gpu_gib": 19.20900535583496,
+      "summary_sha256": "e7bc701dab54ca1b5d3fae8d6a0fb1393234933ebde083b35cc94b10a1c49d17",
+      "metrics_sha256": "e3b7536b0b9d07c32f34248ac495906248dc5d2bb5a32cef44134876cb66a119",
+      "phases": [
+        {
+          "start_step": 0,
+          "end_step": 5000,
+          "additional_updates": 5000,
+          "projected_wall_s": 6536.769,
+          "projected_gpu_h": 7.263077,
+          "projected_core_h": 58.104617,
+          "requested_wall_s": 10200,
+          "requested_gpu_h": 11.333333,
+          "requested_core_h": 90.666667
+        },
+        {
+          "start_step": 5000,
+          "end_step": 19618,
+          "additional_updates": 14618,
+          "projected_wall_s": 19110.899,
+          "projected_gpu_h": 21.234332,
+          "projected_core_h": 169.87466,
+          "requested_wall_s": 29100,
+          "requested_gpu_h": 32.333333,
+          "requested_core_h": 258.666667
+        }
+      ]
+    },
+    "CR": {
+      "job_id": "65020151",
+      "benchmark_allocation_elapsed_s": 773,
+      "benchmark_trainer_elapsed_s": 737.8579876422882,
+      "update_s": 1.2810034507678614,
+      "peak_gpu_gib": 19.20900535583496,
+      "summary_sha256": "69dc27315497faec486122af1fd24bf492889014bfe172c17ab76bbc420dadaa",
+      "metrics_sha256": "1d86859f04c09f883377bc52e2f4fa620c72a1ee985e4ac885a755ecac1c6eaa",
+      "phases": [
+        {
+          "start_step": 0,
+          "end_step": 5000,
+          "additional_updates": 5000,
+          "projected_wall_s": 6405.017,
+          "projected_gpu_h": 7.116686,
+          "projected_core_h": 56.933487,
+          "requested_wall_s": 10200,
+          "requested_gpu_h": 11.333333,
+          "requested_core_h": 90.666667
+        },
+        {
+          "start_step": 5000,
+          "end_step": 19618,
+          "additional_updates": 14618,
+          "projected_wall_s": 18725.708,
+          "projected_gpu_h": 20.806343,
+          "projected_core_h": 166.450742,
+          "requested_wall_s": 28500,
+          "requested_gpu_h": 31.666667,
+          "requested_core_h": 253.333333
+        }
+      ]
+    }
+  },
+  "training_only_point_estimate": {
+    "gpu_h": 85.25897,
+    "core_h": 682.071757
+  },
+  "requested_including_checkout": {
+    "gpu_h": 131.0,
+    "core_h": 1048.266667
+  },
+  "accounting_margin": {
+    "seconds_each_of_seven_jobs": 360,
+    "gpu_h": 2.4,
+    "core_h": 19.6
+  },
+  "accounting_envelope": {
+    "gpu_h": 133.4,
+    "core_h": 1067.866667
+  },
+  "assumptions": [
+    "One frozen checkout shared by the six allocations. Each second leg resumes its own pinned 5000 checkpoint.",
+    "One neutral DDP backward per planned resume uses the per-phase reserve. Its isolated cost was not measured.",
+    "32 CPU per GPU job, 4 per checkout. Local hours equal core hours if the observed billing rule still applies.",
+    "360 s per allocation is an external accounting margin from the historical SLURM policy, outside requested runtime.",
+    "Excludes queueing, retries, extra checkouts or qualification jobs, downstream extraction, probes and readouts."
+  ]
+}

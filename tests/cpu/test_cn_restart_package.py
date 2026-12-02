@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 import pytest
 
@@ -11,18 +12,54 @@ spec = importlib.util.spec_from_file_location("cn_restart_gate", ROOT / "scripts
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
+REVIEWED = "8c72655c3d894c82fd4918ed523baf0ac9c69e23"
 
-def test_history_review_and_unbound_package_rejected(monkeypatch, tmp_path):
-    plan, pins = gate.package()
+
+@pytest.fixture(scope="module")
+def historical_package(tmp_path_factory):
+    # package() verifies source bytes AND runs git diff against the original evidence.
+    # A private Git checkout keeps both checks real without changing the shared index.
+    checkout = tmp_path_factory.mktemp("cn_restart") / "reviewed"
+    subprocess.run(["git", "clone", "--quiet", "--shared", "--no-checkout", str(ROOT), str(checkout)], check=True)
+    evidence = "/results/infra/contrastive_targets_20261118"
+    subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "/scripts/", "/src/",
+                    "/docs/contrastive_cn_restart_probe_20261121.md",
+                    f"{evidence}/cn_restart_probe_20261121/plan.json",
+                    f"{evidence}/reloads_execution_20261121/CN_A/",
+                    f"{evidence}/benchmark_execution_20261121/CN/",
+                    f"{evidence}/readout_execution_20261121/preflight_readout.json.gz"],
+                   cwd=checkout, check=True)
+    subprocess.run(["git", "checkout", "--quiet", "--detach", REVIEWED], cwd=checkout, check=True)
+    command = [sys.executable, "-I", str(checkout / "scripts/diagnostics/contrastive_cn_restart.py")]
+    pins = json.loads(subprocess.check_output([*command, "--package"], cwd=checkout))
+    # Match the two fingerprints issued by Claude for the reviewed, unbound commit.
+    binding = json.loads(gate.BINDING.read_bytes())
+    block, = gate.BLOCK.findall(binding["review_text"])
+    reviewed = json.loads(block)
+    assert reviewed["reviewed_commit"] == REVIEWED
+    assert pins == {key: reviewed[key] for key in ("package_sha256", "plan_sha256")}
+    plan = json.loads((checkout / gate.PLAN.relative_to(ROOT)).read_bytes())
+    return plan, pins, command
+
+
+def test_current_sources_rejected_by_historical_diagnostic():
+    plan = json.loads(gate.PLAN.read_bytes())
+    assert gate.source_digest() != plan["production_source_sha256"]
+    with pytest.raises(ValueError, match="Wrong scientific baseline"):
+        gate.require_binding()
+
+
+def test_history_review_and_unbound_package_rejected(historical_package):
+    plan, pins, command = historical_package
     assert plan["legs"] == ["ordinary", "warm"]
     assert (plan["fork_step"], plan["trace_update"], plan["final_step"]) == (544, 545, 576)
     old = ROOT / "results/infra/contrastive_targets_20261118/releases/audit_20261120/review_binding.json"
     with pytest.raises(ValueError, match="precisely one"):
         review = json.loads(old.read_text())
         gate.review_fields((ROOT / review["review"]["path"]).read_text(), pins)
-    monkeypatch.setattr(gate, "BINDING", tmp_path / "not_released.json")
-    with pytest.raises(ValueError, match="New Claude review"):
-        gate.require_binding()
+    result = subprocess.run([*command, "--validate-only"], capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "New Claude review and published release_binding.json required" in result.stderr
 
 
 @pytest.mark.parametrize("field", ["plan_sha256", "package_sha256", "status", "reviewed_commit"])
@@ -53,8 +90,8 @@ def test_new_binding_checks_reviewed_git_bytes(tmp_path, monkeypatch):
         gate.review_fields(body, pins)
 
 
-def test_layout_cost_and_immutable_endpoints():
-    plan, pins = gate.package()
+def test_layout_cost_and_immutable_endpoints(historical_package):
+    plan, pins, _ = historical_package
     historical = json.loads(gate.checked_pin(plan["historical_job"], repository=True).read_text())
     assert plan["fork"] == historical["fork_checkpoint"]
     assert len(pins["plan_sha256"]) == len(pins["package_sha256"]) == 64
@@ -69,11 +106,11 @@ def test_layout_cost_and_immutable_endpoints():
     subprocess.run(["bash", "-n", gate.LAUNCHER], check=True)
 
 
-def test_plan_matches_worker_and_readout(monkeypatch):
+def test_plan_matches_worker_and_readout(monkeypatch, historical_package):
     monkeypatch.syspath_prepend(str(gate.HERE))
     import contrastive_cn_restart_compare as reader
     import contrastive_cn_restart_leg as leg
-    plan, _ = gate.package()
+    plan, _, _ = historical_package
     assert plan["fork_step"] == leg.FORK_STEP == reader.FORK
     assert plan["trace_update"] == reader.FORK + 1
     assert plan["final_step"] == reader.END

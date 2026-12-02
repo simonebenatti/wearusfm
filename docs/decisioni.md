@@ -8427,3 +8427,7 @@ Lo SHA di esecuzione resta `b58a66f695c8744dfa5fe633829cafe13a5a1fc4`. La chat C
 ### 02/12/2026 — Linea 3, chiusa la localizzazione dello scarto nella ripresa InfoNCE
 
 Il job 65366639 soddisfa i criteri prospettici per `SUPPORTED`. Al 545 coincidono tutti i gradienti locali delle quattro GPU. Cambia il raggruppamento DDP e il massimo scarto relativo fra gradienti ridotti è 6,62 × 10⁻⁸. A 576 la ripresa ordinaria riproduce CN_A byte per byte e quella con riscaldamento neutro recupera tutti i tensori scientifici del continuo. Questo soddisfa la richiesta del 21 novembre per il fork misurato. Il rapporto storico resta `FAILED_REQUIRES_REVIEW`. La proposta per i training a 19.618 è una regola di ripresa comune ai tre bracci con review e preventivo dedicati. I training restano da approvare. [Lettura scientifica e fonti](reviews/contrastive_cn_restart_science_20261202.md)
+
+### 02/12/2026 — Linea 3, candidato di produzione per la review di Claude
+
+Preparata la stessa politica di ripresa per C0, CN e CR. La fase iniziale la registra e la continuazione esegue un solo backward neutro sul batch già pronto per il passo 5.001. Le sei ricette si ricostruiscono dalla coorte calibrata storica. Preventivo misurato dei training 85,26 GPU-ore, tetto proposto 131 GPU-ore e 1.048,27 core-ore con un checkout. La consegna è in review. Il rilascio del budget, la pubblicazione dell’adattamento delle ricevute e i lanci sono fasi successive. [Protocollo, limiti e preventivo](contrastive_training_resume_20261202.md)

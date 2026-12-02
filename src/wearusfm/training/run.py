@@ -1233,7 +1233,7 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
           num_workers: int = 0, time_limit_s: float | None = None, log=print, window_s: dict | None = None,
           init_from: Path | None = None, dist: DistContext | None = None, branch_from: Path | None = None,
           branch_state_from: Path | None = None, expected_contrastive_initial_sha256: str | None = None,
-          contrastive_provenance: dict | None = None) -> dict:
+          contrastive_provenance: dict | None = None, contrastive_resume_warmup: bool = False) -> dict:
     """Allena fino a `max_steps`, al limite di tempo o a un allarme; riprende da `out_dir/checkpoint.pt` se c'e'. Scrive `metrics.jsonl`,
     `checkpoint.pt` e `summary.json` in `out_dir` (fuori dal repo). Uno stop numerico preserva l'ultimo checkpoint gia' salvato;
     il passo difettoso non aggiorna optimizer/EMA e non viene contato.
@@ -1311,6 +1311,8 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
         if init_from is not None or branch_from is not None or branch_state_from is not None:
             raise ValueError("contrastive experiment starts fresh or resumes its own run; no warm-start/branch")
         contrastive = ContrastiveRuntime(cfg.contrastive)
+    if contrastive_resume_warmup and (not ctx.active or contrastive is None or contrastive.cfg.calibration_only):
+        raise ValueError("the neutral resume backward requires distributed contrastive training")
     use_terms = ctx.active or cfg.accum_steps > 1 or contrastive is not None
     ckpt = out_dir / "checkpoint.pt"
     if cfg.pairing_audit and (out_dir.exists() or init_from is not None):
@@ -1318,6 +1320,10 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
     if cfg.schedule.kind == "wsd":
         _check_wsd(cfg)
     resume_state = torch.load(ckpt, map_location="cpu", weights_only=False) if ckpt.exists() else None
+    # The policy is fixed when the run starts. Historical checkpoints do not carry the new marker.
+    from wearusfm.training.ddp_resume import POLICY as resume_policy
+    if resume_state is not None and resume_state.get("ddp_resume_policy") != (resume_policy if contrastive_resume_warmup else None):
+        raise ValueError("DDP resume policy differs from the original training checkpoint")
     if contrastive is not None and contrastive.cfg.calibration_only and resume_state is not None:
         raise ValueError("train-only calibration must start fresh; never resume a calibration as training")
     default_schedule = json.loads(json.dumps(asdict(Schedule()), default=list))  # i checkpoint di prima del WSD: schedule costante
@@ -1483,7 +1489,8 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
                 "stream": stream, "data_signature": data_signature, "pose_stats_sha256": pose_sha,
                 **({"contrastive_state": contrastive.state_dict(), "contrastive_initial_sha256": contrastive_initial_sha,
                     "contrastive_provenance": contrastive_provenance}
-                   if contrastive is not None else {}), **extra}
+                   if contrastive is not None else {}),
+                **({"ddp_resume_policy": resume_policy} if contrastive_resume_warmup else {}), **extra}
 
     init_sha = None
     if cfg.freeze_encoder and resume_state is None:  # un processo solo (controllato sopra)
@@ -1605,6 +1612,8 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
         if ctx.active:
             torch.distributed.barrier()
 
+    restart_step = step if resume_state is not None else None
+    warmed_update = None
     while step < cfg.max_steps:
         out_of_time, = _any_flag(ctx, device, time_limit_s is not None and time.time() - t_start > time_limit_s)
         if out_of_time:
@@ -1628,8 +1637,22 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
         if contrastive is not None:
             contrastive.prepare(batch, step)
         if use_terms:  # DDP e/o accumulo: il contratto delle loss distribuite
+            grad_diag = bool(cfg.pose_grad_every and cfg.jepa.pose_weight > 0 and (step + 1) % cfg.pose_grad_every == 0)
+            if contrastive_resume_warmup and restart_step == step and step > 0:
+                from wearusfm.training.ddp_resume import prepare_reducer
+
+                def backward(isolated):
+                    return _accumulate_terms(model, student, teacher, micros, cfg, ctx, device, amp,
+                                             grad_diag=grad_diag, contrastive=isolated)
+
+                failure = prepare_reducer(backward, student, teacher, opt, contrastive, micros, _micro_digest,
+                                          device, ctx, out_dir)
+                if failure is not None:
+                    reason, numerical_failure = f"DDP resume warm-up failed: {failure}", True
+                    break
+                warmed_update = step + 1
             failure, loss_values = _accumulate_terms(model, student, teacher, micros, cfg, ctx, device, amp,
-                                                      grad_diag=bool(cfg.pose_grad_every and cfg.jepa.pose_weight > 0 and (step + 1) % cfg.pose_grad_every == 0),
+                                                      grad_diag=grad_diag,
                                                       contrastive=contrastive)
             if failure is not None:  # deciso insieme da tutti i processi, prima del backward che l'avrebbe usato
                 reason = f"{failure} al passo {step}"
@@ -1827,6 +1850,9 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
                "environment": _environment(out_dir), "pose_stats_sha256": pose_sha}
     if ctx.active:
         summary.update({"world_size": ctx.world_size, "batch_per_process": per_process})
+    if contrastive_resume_warmup:
+        summary["contrastive_resume_warmup"] = {"policy": resume_policy, "checkpoint_step": restart_step,
+                                                "applied_before_update": warmed_update}
     if cfg.prefetch or cfg.prefetch_audit:
         summary.update({"prefetch": cfg.prefetch, "prefetch_audit_steps": audited if cfg.prefetch_audit else None})
     if use_terms:

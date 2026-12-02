@@ -1,0 +1,80 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "training_approved": false,
+  "submit_jobs": false,
+  "evidence": {
+    "evaluation_and_targets": {
+      "path": "results/infra/contrastive_targets_20261118/plan.json",
+      "sha256": "b03c0bc679f7247d703635d7065c9fc7bda4a292f2c8c106e29004e0527e021a"
+    },
+    "historical_cohort": {
+      "path": "results/infra/contrastive_targets_20261118/releases/benchmark_20261121/cohort/cohort.json",
+      "sha256": "2e611964c76c6f8e7622a89ecb407c1175ec31502e77b2a64d66efb5236b9c3a"
+    },
+    "calibration": {
+      "path": "results/infra/contrastive_targets_20261118/calibration_execution_20261121/calibration_report.json",
+      "sha256": "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532"
+    },
+    "historical_preflight_uncompressed_sha256": "d4300a2e31c85b39f1f36b8f3146886811d70fe9e24c2d0a9d07e683e84cd4b8",
+    "historical_status": "FAILED_REQUIRES_REVIEW",
+    "targeted_measurement": {
+      "commit": "337f495f00602da4e76a15f05e5cf62be2371e49",
+      "path": "results/infra/contrastive_targets_20261118/cn_restart_probe_20261121/execution_20261127/run/report.json",
+      "sha256": "9672c8ecb83b5590e4ce14e577aebda322ac6754b7f52670ab8719e395795ccb",
+      "status": "SUPPORTED"
+    },
+    "scientific_readout": "d7f62939484c94c355e72ebf5add6cc97e1f5352"
+  },
+  "execution_policy": {
+    "ddp_resume_policy": "neutral_backward_v1",
+    "arms": [
+      "C0",
+      "CN",
+      "CR"
+    ],
+    "phases": [
+      {
+        "start_checkpoint_step": null,
+        "end_step": 5000,
+        "real_updates": 5000,
+        "null_backwards": 0
+      },
+      {
+        "start_checkpoint_step": 5000,
+        "end_step": 19618,
+        "real_updates": 14618,
+        "null_backwards": 1,
+        "first_real_update": 5001
+      }
+    ],
+    "numeric_profile": "bf16_math_tf32_off",
+    "seed": 0,
+    "workers_per_rank": 6,
+    "ranks": 4,
+    "global_batch": 32
+  },
+  "config_sha256": {
+    "C0.5000.config.json": "00d7dbcbd8569e66c3b7419eb04d7922c6e86ea3cdcc1202ccdf8357c27b4609",
+    "C0.19618.config.json": "67678e1cd1f1770880f63aa439b6db2e7f41fb8e62999a6da607eb0b89827c3a",
+    "CN.5000.config.json": "81bf1be016c84ff5d82abc547d23972aadc19dde22bbd90ac3feb19bdca30f75",
+    "CN.19618.config.json": "9f9484e48098e2262f1ba80faa95a6e53347d53bf95796d72e56d81e08e3744e",
+    "CR.5000.config.json": "6fc5de58bbcde78a70867639b14396520617020816ea7601aad1cf7e2cfc1043",
+    "CR.19618.config.json": "09008e8c77797409778c199d99f81ed4a784858ea0f9f28a9f800c1624ffe126"
+  },
+  "training_budget": {
+    "path": "results/infra/contrastive_targets_20261118/training_proposal_20261202/estimate.json",
+    "sha256": "0880c156947e2e364a9604d37a556af1c3df2364b5140b125748e611fce04b46"
+  },
+  "post_training": {
+    "use_evaluation_section_from": "evaluation_and_targets",
+    "pose_checkpoints": [
+      5000,
+      19618
+    ],
+    "classification_checkpoints": [
+      19618
+    ],
+    "costed_here": false
+  },
+  "candidate_source_sha256": "65b1e83eeaaf7e00a8cf569085525ac8611d0c6f33c26847e12a407d0c339f8b"
+}

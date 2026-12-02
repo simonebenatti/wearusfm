@@ -21,6 +21,7 @@ from contrastive_prepare import (config_from_dict, build_review_configs, BASELIN
     source_digest, _read, _pin, authenticate_calibration, calibrated_configs, _coverage, validate_input_bindings)
 from wearusfm.training import run as R
 from wearusfm.training.contrastive_objectives import ContrastiveConfig
+from wearusfm.training.ddp_resume import POLICY as RESUME_POLICY
 
 
 def sha(path):
@@ -168,6 +169,8 @@ def validate_release(release, stage, config_path, input_paths, calibration_path=
     required = "APPROVED_FOR_TRAINING" if stage == "training" else "APPROVED_FOR_PREPARATION"
     if release.get("status") != required or release.get("stage") != stage:
         raise ValueError("review-only plan is not an execution release")
+    if release.get("ddp_resume_policy") != (RESUME_POLICY if stage == "training" else None):
+        raise ValueError("release DDP resume policy differs from the stage")
     if release.get("source_sha256") != source_digest() or release.get("config_sha256") != sha(config_path):
         raise ValueError("release source/config pins differ")
     if type(release.get("world_size")) is not int or release["world_size"] != 4 or type(release.get("workers_per_rank")) is not int or release["workers_per_rank"] != 6:
@@ -242,6 +245,22 @@ def validate_resume(release, out_dir, cohort):
             state.get("contrastive_state", {}).get("queue", {}).get("last_step") != prior_step - 1 or
             len(state.get("rank_rng", [])) != 4):
         raise ValueError("resume checkpoint state disagrees with the successful four-rank split")
+    if release["stage"] == "training":
+        initial = {"policy": RESUME_POLICY, "checkpoint_step": None, "applied_before_update": None}
+        provenance = {"source_sha256": release["source_sha256"], "cohort_sha256": release["cohort_sha256"],
+                      "calibration_sha256": release["calibration_sha256"], "input_sha256": release["inputs"]}
+        if (release.get("ddp_resume_policy") != RESUME_POLICY or state.get("ddp_resume_policy") != RESUME_POLICY
+                or summary.get("contrastive_resume_warmup") != initial or summary.get("world_size") != 4
+                or state.get("config", {}).get("contrastive", {}).get("arm") != release["arm"]
+                or state.get("contrastive_state", {}).get("config", {}).get("arm") != release["arm"]
+                or c.get("provenance") != provenance):
+            raise ValueError("training continuation requires its own matched first phase and DDP resume policy")
+
+
+def numeric_profile_path(out_dir, stage, phase, rank):
+    # Both phases use the same run directory. Preserve the fresh phase's authenticated profile.
+    prefix = "numeric_profile.resume19618" if stage == "training" and phase == "resume" else "numeric_profile"
+    return out_dir / f"{prefix}.rank{rank}.json"
 
 
 def validate_target_fork(release, cfg, cohort):
@@ -356,7 +375,7 @@ def main():
                 from contrastive_target_parity import observe_control
                 stack.enter_context(observe_control(a.out_dir))
             a.out_dir.mkdir(parents=True, exist_ok=True)
-            with (a.out_dir / f"numeric_profile.rank{ctx.rank}.json").open("x") as stream:
+            with numeric_profile_path(a.out_dir, a.stage, release.get("phase"), ctx.rank).open("x") as stream:
                 json.dump({"flags": flags, "source_sha256": provenance["source_sha256"],
                            "config_sha256": sha(a.config),
                            "config_canonical_sha256": hashlib.sha256(json.dumps(R.config_to_dict(cfg), sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
@@ -366,7 +385,7 @@ def main():
                 window_s=_read(a.window_seconds)["window_s"], device=f"cuda:{ctx.local_rank}",
                 num_workers=6, time_limit_s=a.time_limit_s, dist=ctx, log=lambda m: print(m, flush=True),
                 expected_contrastive_initial_sha256=cohort["initial_state_sha256"] if cohort else None,
-                contrastive_provenance=provenance)
+                contrastive_provenance=provenance, contrastive_resume_warmup=(a.stage == "training"))
         if summary.get("steps") != cfg.max_steps or summary.get("stopped") != "max_steps":
             raise RuntimeError("phase incomplete: inspect summary/STOP, do not silently retry")
     finally:
