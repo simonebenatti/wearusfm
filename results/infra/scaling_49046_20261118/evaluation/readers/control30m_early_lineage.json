@@ -1,0 +1,92 @@
+{
+  "protocol": "scaling-control30m-join-20261121-v1",
+  "step": 49046,
+  "reader_code_sha": "87da975bc0fd4824684e166659bb996e118ff107",
+  "numerical_sources": {
+    "scripts/tokenizer_pose_readout.py": "18a15436e48045447661d3aaab6a8770819527b4ff97a2837d9be3930bad7fb3",
+    "scripts/pose_temporal_readout.py": "b0adaaacde63151519f6a50aaf9d60aa9a2acabc13b59c8b37582dadb292a815",
+    "scripts/pose_e3_b.py": "859dc19b7867a9597fe7fe868cde8833471a1db7da018113809e6a6fda831782",
+    "scripts/pose_dynamics.py": "5e5ff2c8b27d5692a064534f793924ddf5463c7bab13ccf75356c0950d9dd5b8",
+    "scripts/scaling_pose_readout49046.py": "ae197b5f85988779f0020bf965324d64825a38a6c9981c0e8fc524a948bd7a95",
+    "scripts/scaling_projection.py": "a8c0f7880095df02186e465a1ce86030b8b2fe5ee1beb8a965b349ff205ee88d",
+    "scripts/scaling_evaluation49046.py": "3720836c6a01d3239ba0af2d513eb2f3a1830f6307cb026ec5ca1010fe476890",
+    "scripts/scaling_train.py": "d641c375cbeeb80bf275afef185dfb4f695938b22d908626cb9b829ddc8440ac",
+    "scripts/calibration_probe.py": "197d19d061aa188a5a6c87305e60087f25b346e1966ad949c1a6ab7f8522aac3",
+    "scripts/channel_readout.py": "746e2ce9d81da27bc089d1ec8b62f270d8b70c9f5c42a2420370f4b7f113c20a",
+    "scripts/scaling_preflight.py": "0a3224190957986425cd17e24001a3b8bcc7ba98fa1c190d45bbcc1e48531e04",
+    "scripts/scaling_probe49046.py": "5c572bdee1c76e39ebcf4a0b07fdd60eae11dcc6c4085fa6e5bcb426ae250217",
+    "scripts/tokenizer_evaluation.py": "00d5f42583bc3203df5041558486647dd05f66f59df8adf3ae7728cf3e6c127b",
+    "scripts/tokenizer_probe.py": "0bdf7ab248fb7a5b48bffd2e3dc805259e9b5282d0907de0f00718fe4fc0f0fd",
+    "src/wearusfm/harness/downstream_ab.py": "ea3b91423fe6c12743acb9679e4a3e9e214d84e4135769aeb4bbd82ed97b3164",
+    "src/wearusfm/harness/p1_cross_subject.py": "7045b947920d314e7b25e85dc41e42de6bc5dc42aef0812c485b247bda31c4ce",
+    "src/wearusfm/harness/psd3_inputs.py": "c50c94bc9bd5c40fcc2ebe36abd2576c85591476de885e3d182d4f90248e159d"
+  },
+  "producers": {
+    "T100-G-30M": {
+      "checkpoint": {
+        "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt",
+        "sha256": "bfa6141fc2ed6505d2f582a46f0c04f36fd35f867e8cff2b11555b241947a490",
+        "bytes": 454381728,
+        "receipt_path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_49046_code_20261118_v1/results/infra/scaling_49046_20261118/launcher/control_line2_evidence/continuation/49046/receipt.json",
+        "receipt_sha256": "c0245ccf3a201fb4ab111c8ade106d54063e6123a503379c347c82c22336ccc3"
+      },
+      "code_sha": "abfaf64e28827793720097254ff2d0271d744a1d",
+      "plan_sha256": "d7b24bfad92025c60ff1c3324f2a693d375a93ccc9d0631b433541c215052f94"
+    },
+    "T100-G-300M": {
+      "checkpoint": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/scaling_49046_20261118/T100-G-300M-49046/checkpoint_postdecay.pt",
+        "sha256": "97da1369991bbc4fbc4396602d48abe1098e3098b8fd561291bc075549b0c3a5",
+        "bytes": 4673783740,
+        "config_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/training/49046/config.json",
+        "config_sha256": "5a2b04815e68391592522d8a19b068c58bc204d5caa3dcdb538dd137c03c195f",
+        "receipt_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/training/49046/receipt.json",
+        "receipt_sha256": "891007b2eef67a350f01cd48ff956df334e139aa425ef84e90cb86f4bb27baf9",
+        "summary_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/training/49046/summary.json",
+        "summary_sha256": "be20821aae98b54d61707f8882de897ac8e68107bcc5f03d00a5aa1656c6d3d6"
+      },
+      "code_sha": "87da975bc0fd4824684e166659bb996e118ff107",
+      "plan_sha256": "0fd2ea89b459855f5be9fc4dab1a7ad55e3738e12067769066a6d71be6990735"
+    }
+  },
+  "receipts": {
+    "T100-G-30M": {
+      "pose": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-30M/pose/receipt.json",
+        "sha256": "ac58411fe4a468224caa808570bb3078d380c1772b85a5403a4c978ae061fe7e",
+        "bytes": 3772776
+      },
+      "p1": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-30M/p1/receipt.json",
+        "sha256": "2e4fe38fb594a3322c730d4208665682443d4e171c28bd0301d4031236ae7cd0",
+        "bytes": 173607
+      },
+      "p2": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-30M/p2/receipt.json",
+        "sha256": "492b84b6fe4b88f945d3a11501f8d34a90821631b0bfe399e40afd5dd6b29c19",
+        "bytes": 247264
+      }
+    },
+    "T100-G-300M": {
+      "pose": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/pose/receipt.json",
+        "sha256": "52cc0666d5237e950653a7ecefc953cf71b2289c1efeceb3e989d22c6af1f79f",
+        "bytes": 3773521
+      },
+      "p1": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p1/receipt.json",
+        "sha256": "af7213a4c9a6574fc810292dbb0e05e9c399667627d7e48718ecf142c32b3613",
+        "bytes": 174399
+      },
+      "p2": {
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p2/receipt.json",
+        "sha256": "0380a4339c21781a0704c33cb27eedaa3baa7f37f1a0f919eac2e3161326c87e",
+        "bytes": 248009
+      }
+    }
+  },
+  "collection_sha256": "ed05ef05f1ccbf1a0e24c3517c55b5127d6ef8e6c471522b9e9f65e7fccf52d9",
+  "common_extraction_inputs_identical": true,
+  "caches_rewritten": false,
+  "control_extracted_again": false
+}
