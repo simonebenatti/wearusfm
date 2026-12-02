@@ -178,6 +178,8 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+**02/12/2026 · GPT linea 2.** Preparato per Claude 2 il protocollo appaiato sulla posa reale, `docs/real_pose_paired_protocol_20261202.md`, stato `REVIEW_REQUIRED`. Confronta la PoseHead storica del teacher T100-G 49.046 e TEMPONet standalone L1 seme 0 sui 15 utenti val. Sono prespecificati supporto, dinamica primaria, MAE in gradi, bootstrap e figure. Solo proposta documentale.
+
 ### 2026-11-21 | GPT chat 2 | TCN: conferma finale Claude ricevuta, rilettura favorevole e attesa chiusa
 
 Simone ha trasmesso la conclusione dei quattro revisori di Claude, senza blocchi né cambi dei sorgenti.
@@ -6263,6 +6265,8 @@ Eseguita prova costruttiva CPU, zero fit, generatori produttivi e head produttiv
 Nota docs/reviews/pose_temponet_temporal_diagnosis_20261122.md separa fatti da ipotesi (ottimizzazione/statistica/rumore, nessun bug dimostrato). Seguito proposto per review: diagnostici sui checkpoint esistenti, eventuale controllo pulito a dose fissata, poi un solo candidato motivato; prima opzione condizionata base ridge fitting-only congelata e TCN residuale con LN fissa. Non elimina rumore, cambia ricetta, deve riqualificare ai gate originali. Prompt docs/prompt_claude_tcn_temporal_diagnosis_20261122.md. Nessun invio, preventivo rilasciato o modifica a src/scripts; A1 resta ferma. Review di Claude da trasmettere tramite Simone.
 
 ## 2) Problemi trovati
+
+**02/12/2026 · GPT linea 2.** Le finestre ufficiali TEMPONet e quelle del FM coprono istanti diversi. Nel nuovo confronto ogni finestra EMG di 256 campioni termina a 10j+9, mentre il centro 10j+5 assegna il blocco alla patch FM. La primaria usa l’uscita grezza. La EMA calibrata su questi 15 utenti è una sensibilità etichettata. Prima del punteggio sono richieste parità storica e ricostruzione delle maschere. Vedi `docs/real_pose_paired_protocol_20261202.md`.
 
 ### 2026-11-22 | GPT TCN | Diagnosi del gate temporale e proposta per review, nessun nuovo job
 

@@ -7019,3 +7019,7 @@ Previsioni scritte prima: (1) massimo a una dose interna: giusta, il massimo e' 
 Descrittivi alla dose 1: recupero sul fitting 68,69% contro 39,59% sugli esclusi (in A1 77,64% contro 21,71%); a 150 epoche il recupero sugli esclusi e' ancora 34,33% (in A1 -22,62%). Alla dose 3 la testa non impara piu' la parte temporale: 13,57% sul fitting.
 Consuntivo: 2,389 GPU-ore misurate (54:50 + 54:49 + 33:40), cioe' 19,1 ore locali, su 4,98 prenotate; checkout 0,008 core-ore. Nessun rilancio. Raccolta: JSON, ricevute, indicatori di avvio e log in results/infra/tcn_temporal_diag_20261122/ (remote/, logs/, summary.txt); gli stati .pt restano su SCRATCH (38 MB in tutto), soggetti alla cancellazione a 40 giorni.
 Nota operativa: il Mac e' andato in sospensione fra le 16:10 e le 18:21 circa; i controlli ogni 30 minuti sono saltati e la raccolta e' partita alle 18:52. Nessun effetto sui job, finiti alle 16:38 e alle 16:59.
+
+### 2026-12-02 | GPT linea 2 — proposta di confronto sulla posa reale, da rivedere
+
+Simone ha chiesto «prepara il protocollo per confrontare WearUsFM e TEMPONet sulla posa reale, sulle stesse finestre, e scrivimi il prompt per farlo rivedere a Claude prima del lancio». Disegno in `docs/real_pose_paired_protocol_20261202.md`. Il contrasto primario riguarda la dinamica sui 15 utenti di sviluppo, con MAE assoluto in gradi riportato a parte. Si riusano le predizioni FM e il checkpoint TEMPONet firmato. Stato `REVIEW_REQUIRED`, nessun invio o costo di campagna. Il prossimo passaggio è la review scientifica di Claude 2.
