@@ -8526,6 +8526,12 @@ Correzione del downloader (`scripts/seeds_download.py`, ramo `claude/seeds-ratel
 raffreddamento comune a tutti i lavoratori, intervallo minimo fra richieste (`--min-interval`), fino a 8 ripetizioni; hash, manifest, fonte e verifiche invariati. Test: 74 SEEDS passati (4 nuovi).
 sbatch: 2 lavoratori, intervallo 1 s, 6 ripetizioni. Tetto 8 core-ore CPU, 0 GPU-ore (consuntivo precedente 0,669 su 12,456). Nessun audit MAT e nessun fit in questa ripresa.
 
+### 2026-12-02 | Claude | SEEDS: download COMPLETO
+
+Job 65947835 (`SEEDS-download-20261202`, checkout 65947795 su `22b210ea`) COMPLETED 0:0 in 1 h 34: ricevuta `status` complete, 5.880/5.880 file verificati col manifest congelato
+(1.256 gia' integri + 4.624 scaricati, 47.003.404.927 byte di rete), nessun file `.part`, nessun 429 fatale. Dati in `$SCRATCH/data/external_benchmarks/seeds` (56 GB, soggetti 01-25), soggetto a purge a 40 giorni:
+includerli nei rinfreschi. Ricevuta in `results/infra/seeds_20261118/recovery_20261119/download_65947835.json`. Nessun audit MAT e nessun fit lanciati; l'audit (`SEEDS-audit`) resta da decidere.
+
 ## 2) Problemi trovati
 
 ### 2026-11-19 — GPT SEEDS: acquisizione incompleta, fonte ora verificata
