@@ -6404,6 +6404,13 @@ indice sha256 di tutti i file identico (275/129/76/19/110 file). Simone ha poi e
 percorso: quota 984 G, liberi 46,2 GiB. Le cartelle dipendono ora dai rinfreschi dello scratch (03/12, 24/12). Script `scripts/slurm/copy_results_work_to_scratch_20261202.sbatch`.
 Cancello `archive` PASS (`gates/archive_20261202T150323Z.json`); inviato `SCALING-49046-archive-20261118`, job 65935308.
 
+### 2026-12-02 | Claude | Linea 1: archivio raccolto, piano delle estrazioni scritto
+
+Archivio 65935308 COMPLETED 0:0 in 95 s (0,053 core-ore): `report.json` `complete` true, `sources_unchanged` true, tre checkpoint (19.618, 39.237, 49.046) da 4.673.783.740 byte su
+`$WORK/wearusfm_runs/results/scaling_49046_20261118/archive`; sha256 del 49.046 = quello della ricevuta del segmento 2 (`97da1369…`). `extraction-plan` dalle ricevute scritto
+(`evaluation/evaluation/extraction_plan.json`, sha256 `0fd2ea89…`); 300M letto dal percorso di training su SCRATCH. Prossimo: `gate extractions` richiede il checkout
+`SCALING-49046-extraction-checkout-20261118`, da un ramo sopra `87da975b` con solo prove, adattatore e test (`rereview_check`); non ancora creato.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
