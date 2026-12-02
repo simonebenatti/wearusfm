@@ -1,0 +1,58 @@
+{
+  "protocol": "scaling-pose-resources-49046-20261118-v1",
+  "complete": true,
+  "code_sha": "87da975bc0fd4824684e166659bb996e118ff107",
+  "plan_sha256": "f7b86e1c3a0eecc521ad4c9cb264b79b119fa269176764231c1a00d30f5180fb",
+  "allocation": {
+    "cpus": 8,
+    "memory_gib": 30,
+    "walltime_seconds": 3600
+  },
+  "validation_report": {
+    "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_49046_20261118/evaluation49046_v1/cpu/pose_validate/report.json",
+    "sha256": "0f404de158bc2e610d258a6fd8dd37bf13a289237380d4bf9a9021c75d30f225",
+    "bytes": 18617
+  },
+  "validation_accounting": {
+    "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_budgets49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/evidence/pose-validate/accounting.json",
+    "sha256": "16c5e51d2a4f74ff6966730c9371a6dd9abc747cbcd0f4012eb0e90a0d6fcfd8",
+    "bytes": 656
+  },
+  "benchmarks": {
+    "T100-G-30M-natural": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_49046_20261118/evaluation49046_v1/cpu/pose_benchmark/T100-G-30M-natural/report.json",
+      "sha256": "6062065ba0db9c1356b7d1d87252274f8aa15f5f6c060cae4e7bde06c630a3b0",
+      "bytes": 12677
+    },
+    "T100-G-300M-natural": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_49046_20261118/evaluation49046_v1/cpu/pose_benchmark/T100-G-300M-natural/report.json",
+      "sha256": "b08e49a1899f80e909d4059da8da86b16584fe5113db1e9b274aad7c66fa91b8",
+      "bytes": 12682
+    },
+    "T100-G-300M-matched": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_49046_20261118/evaluation49046_v1/cpu/pose_benchmark/T100-G-300M-matched/report.json",
+      "sha256": "0566c3a3670c07434a994a39502337d375b441a0fb85de41b703191808f499c7",
+      "bytes": 12684
+    }
+  },
+  "benchmark_accounting": {
+    "T100-G-30M-natural": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_budgets49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/evidence/pose-benchmark/T100-G-30M-natural/accounting.json",
+      "sha256": "152ae314fd982477ba095e7a4f5ad772ba14b3df309ddabf95a67930d10ddc9c",
+      "bytes": 656
+    },
+    "T100-G-300M-natural": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_budgets49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/evidence/pose-benchmark/T100-G-300M-natural/accounting.json",
+      "sha256": "c140a686797c7cc04614e05347d629327dfd7dc899f06c2a4bcff714c30c00f8",
+      "bytes": 671
+    },
+    "T100-G-300M-matched": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_budgets49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/evidence/pose-benchmark/T100-G-300M-matched/accounting.json",
+      "sha256": "092b7242662bec8114c329842a75775ec67aef78fcb32c40be96325af7d82fff",
+      "bytes": 671
+    }
+  },
+  "derived_seconds": 600,
+  "full_live_runtime_gate_pending": true,
+  "release_note": "Measured budget only. The dispatcher repeats every check with the live runtime; no job is submitted by this JSON."
+}

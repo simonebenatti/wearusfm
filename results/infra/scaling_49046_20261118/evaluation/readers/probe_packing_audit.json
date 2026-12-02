@@ -1,0 +1,65 @@
+{
+  "protocol": "scaling-probe-packing-audit-49046-20261118-v1",
+  "complete": true,
+  "method": "Exact-cover dynamic programming separately per cell/task; minimum shards, then minimum sum of rounded seconds, then lexicographic rectangle indices",
+  "formula": "120 + 1.5 * sum_dataset((sum(C_times) + max(C_times)) * sum_fold(max(1,n_train_fold/n_train_fold0)))",
+  "allocation_rounding_seconds": 60,
+  "benchmarks_complete": 15,
+  "covered_cells_dataset_folds": 60,
+  "groups": [
+    {
+      "cell": "T100-G-30M-natural",
+      "task": "p1",
+      "candidate_rectangles": 105,
+      "dynamic_program_states": 381,
+      "minimum_shards": 1,
+      "rounded_seconds": 9060
+    },
+    {
+      "cell": "T100-G-30M-natural",
+      "task": "p2",
+      "candidate_rectangles": 45,
+      "dynamic_program_states": 43,
+      "minimum_shards": 1,
+      "rounded_seconds": 2100
+    },
+    {
+      "cell": "T100-G-300M-natural",
+      "task": "p1",
+      "candidate_rectangles": 94,
+      "dynamic_program_states": 379,
+      "minimum_shards": 2,
+      "rounded_seconds": 18240
+    },
+    {
+      "cell": "T100-G-300M-natural",
+      "task": "p2",
+      "candidate_rectangles": 43,
+      "dynamic_program_states": 43,
+      "minimum_shards": 2,
+      "rounded_seconds": 12180
+    },
+    {
+      "cell": "T100-G-300M-matched",
+      "task": "p1",
+      "candidate_rectangles": 105,
+      "dynamic_program_states": 381,
+      "minimum_shards": 1,
+      "rounded_seconds": 10140
+    },
+    {
+      "cell": "T100-G-300M-matched",
+      "task": "p2",
+      "candidate_rectangles": 45,
+      "dynamic_program_states": 43,
+      "minimum_shards": 1,
+      "rounded_seconds": 2400
+    }
+  ],
+  "minimum_shards": 8,
+  "total_requested_seconds": 54120,
+  "requested_core_hours": 120.26666666666667,
+  "core_hours_with_scheduler_allowance": 123.46666666666667,
+  "remaining_to_cap_requested_core_hours": 119.73333333333333,
+  "no_scientific_scores_computed": true
+}

@@ -6429,6 +6429,12 @@ Checkout `SCALING-49046-extraction-checkout-20261118` (65935703) COMPLETED 0:0; 
 `gate checkout-plans --sha df71a812 --reviewed 87da975b` PASS; checkout 65949811 COMPLETED 0:0 (19 s); `SCALING-49046-pose-validate-20261118` 65949855 COMPLETED 0:0 in 41 s (rimasto in coda dietro il download SEEDS
 per `QOSMaxMemoryPerUser`), raccolto. Prossimo: tre benchmark posa e 15 benchmark di classificazione.
 
+### 2026-12-02 | Claude | Linea 1: benchmark posa e classificazione raccolti, budget calcolati
+
+Tre benchmark posa (65957740/58/60) e 15 benchmark di classificazione (4+4+4+3 job, ultimi 65969835/51/52) tutti COMPLETED 0:0, raccolti. `budgets` scritto in `evaluation/readers/`
+(`pose_budget.json`, `probe_resources.json`, `probe_packing_audit.json`); budget CPU 347,8 core-ore con margine, tetto 400, entro i tetti di stadio. Il cancello della tranche successiva
+rifiuta se un job gia' inviato non e' concluso (`jobs already submitted are COMPLETED`): le tranche si inviano a ondate. Prossimo: checkout-budgets, ridge e 15 fit.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
