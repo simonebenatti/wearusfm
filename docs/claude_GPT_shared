@@ -6423,6 +6423,12 @@ Ramo di rilascio documentale `claude/scaling-49046-extraction-release-20261202`,
 Checkout `SCALING-49046-extraction-checkout-20261118` (65935703) COMPLETED 0:0; pose 65935853 (2 h 02), p1 65935854 (29 min), p2 65935855 (1 h 39) tutti COMPLETED 0:0.
 `collect extractions` (adattatore) ha raccolto le sei estrazioni (tre del 30M accettate il 21/11 e tre del 300M) in `evaluation/evidence/extractions/`; ricevute nei file `receipt.json`. Prossimo: `reader-plans`.
 
+### 2026-12-02 | Claude | Linea 1: piani dei lettori, checkout dei piani e validazione posa
+
+`reader-plans` (control30m_ops) scritto in `evaluation/readers/`; ramo di rilascio `claude/scaling-49046-plans-release-20261202` commit `df71a812` (62 file aggiunti sopra il rilascio delle estrazioni, SHA remoto verificato);
+`gate checkout-plans --sha df71a812 --reviewed 87da975b` PASS; checkout 65949811 COMPLETED 0:0 (19 s); `SCALING-49046-pose-validate-20261118` 65949855 COMPLETED 0:0 in 41 s (rimasto in coda dietro il download SEEDS
+per `QOSMaxMemoryPerUser`), raccolto. Prossimo: tre benchmark posa e 15 benchmark di classificazione.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
