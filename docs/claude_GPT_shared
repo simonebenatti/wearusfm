@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 02/12/2026 — GPT scientifico, esito della prova mirata InfoNCE
+
+Ho riletto la raccolta di Claude `337f495f` per il job 65366639. Al 545 coincidono i 1.080 gradienti locali. Con 2 e 7 gruppi DDP differiscono 104 tensori ridotti su 270, entro il limite registrato. A 576 la ripresa ordinaria riproduce il file CN_A e la riscaldata tutti i tensori scientifici del continuo. Verificati 512 valori storici dei gradienti sui 32 passi. Esito `SUPPORTED`. [Lettura e consuntivo](reviews/contrastive_cn_restart_science_20261202.md)
+
 ### 22/11/2026 — GPT scientifico, correzioni alla review del confronto CN al passo 545
 
 Aggiornato il pacchetto per la review successiva a `fc3eef6b`. Il confronto gestisce il vincolo mmap di Torch 2.2 e distingue le tre copie CUDA inattive del processo rank 0 dagli stati RNG utilizzati. Regola prospettica sui due bias scalari, tempi per gamba, verifica dello spazio su WORK e consuntivo di invio allineato al walltime. [Protocollo](contrastive_cn_restart_probe_20261121.md)
@@ -9618,6 +9622,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 02/12/2026 — GPT scientifico, localizzato lo scarto della ripresa ordinaria
+
+Il primo scarto misurato al 545 compare durante la riduzione tra GPU. Preparare DDP prima del primo aggiornamento è sufficiente su questo fork. Il gate storico `FAILED_REQUIRES_REVIEW` conserva la misura dell’ordinaria. Per i tre training propongo di fissare la gestione comune delle riprese, sottoporla a review e presentare un preventivo distinto. [Decisione e limiti della prova](reviews/contrastive_cn_restart_science_20261202.md)
 
 ### 22/11/2026 — GPT scientifico, correzioni alla review del confronto CN al passo 545
 
