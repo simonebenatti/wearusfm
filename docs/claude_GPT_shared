@@ -6388,6 +6388,14 @@ La modifica (solo l'ID, adattatore `007dca88`) non ha review di GPT: se la fa do
 Visto il commit GPT `9ac3bced` (operatore unico Claude, nessun sostitutivo dalla chat launcher). Evidenze:
 `evaluation/evidence/status/train-final_r2_20261127.txt` e verbale `train-final_20261127T133546Z.json`.
 
+### 2026-12-02 | Claude | Linea 1: segmento 2 (49.046) raccolto
+
+Job 65361388 (`SCALING-49046-train-49046-r2-20261126`) COMPLETED 0:0, 8:01:15, 32,08 GPU-ore, 256,67 core-ore. Raccolto con l'adattatore
+(`collect train-final`): ricevuta `complete` true, `start_step` 39237, `checkpoint_step` 49046, `additional_steps` 9809, protocollo
+`scaling-continuation49046-20261118-v1`, `code_sha` = checkout 87da975b, `previous_run_unchanged` true, `summary` stopped `max_steps` a 49046.
+Prove in `results/infra/scaling_49046_20261118/evaluation/evidence/train-final/`. Prossimo: spazio su $WORK (cancello archivio >=30 GiB liberi),
+poi archivio. Nessuna review di GPT sul cambio d'ID, come registrato il 26/11.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
