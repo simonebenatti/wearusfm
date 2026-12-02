@@ -26,5 +26,5 @@ python scripts/seeds_download.py \
   --manifest results/infra/seeds_20261118/source_manifest.json \
   --destination "$SCRATCH/data/external_benchmarks/seeds" \
   --receipt "$RESULT/download_${SLURM_JOB_ID}.json" \
-  --max-bytes 59737275276 --workers 4 --timeout 120 --retries 2 \
+  --max-bytes 59737275276 --workers 2 --min-interval 1.0 --timeout 120 --retries 6 \
   --free-margin-bytes 5368709120

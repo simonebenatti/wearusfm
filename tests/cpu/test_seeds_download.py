@@ -206,3 +206,56 @@ def test_parallel_workers_record_all_completed_files(tmp_path, monkeypatch):
     report = invoke(tmp_path, files, workers=4)
     assert report["verified_files"] == 8 and report["status"] == "complete"
     assert len({x["path"] for x in report["files"]}) == 8
+
+
+def _too_many(retry_after=None):
+    headers = {"Retry-After": retry_after} if retry_after is not None else {}
+    return urllib.error.HTTPError("https://osf.io/download/abc12/", 429, "Too Many Requests", headers, None)
+
+
+def test_429_waits_for_retry_after_and_growing_minimum_then_succeeds(tmp_path, monkeypatch):
+    sleeps, calls = [], []
+    monkeypatch.setattr(seeds.time, "sleep", sleeps.append)
+
+    def flaky(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise _too_many("90")
+        if len(calls) == 2:
+            raise _too_many()
+        return Response(b"mat-data")
+
+    monkeypatch.setattr(seeds.urllib.request, "urlopen", flaky)
+    report = invoke(tmp_path, [entry()], retries=4)
+    assert report["status"] == "complete" and len(calls) == 3
+    assert 90 in sleeps and 60 in sleeps  # Retry-After 90 beats 30; no header uses the 30*2^attempt minimum
+
+
+def test_retry_after_is_capped_and_http_date_is_read():
+    assert seeds._wait_before_retry(_too_many("100000"), 0) == seeds.RATE_LIMIT_CAP
+    assert seeds._retry_after(_too_many("2")) == 2.0
+    assert seeds._retry_after(_too_many("Wed, 21 Oct 2015 07:28:00 GMT")) == 0.0
+    assert seeds._retry_after(_too_many("not a date")) is None
+    assert seeds._retry_after(urllib.error.URLError("x")) is None
+
+
+def test_429_cooldown_is_shared_by_all_workers(monkeypatch):
+    sleeps, clock = [], [1000.0]
+    monkeypatch.setattr(seeds.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(seeds.time, "sleep", lambda s: (sleeps.append(s), clock.__setitem__(0, clock[0] + s)))
+    throttle = seeds.Throttle(2.0)
+    monkeypatch.setattr(seeds, "THROTTLE", throttle)
+    throttle.wait()
+    throttle.wait()
+    assert sleeps == [2.0]  # minimum gap between request starts
+    seeds._wait_before_retry(_too_many("40"), 0)
+    sleeps.clear()
+    throttle.wait()
+    assert sleeps and sleeps[0] >= 29.9  # another worker now waits out the 429 cool-down
+
+
+def test_pacing_and_retry_limits_are_validated(tmp_path):
+    with pytest.raises(ValueError):
+        invoke(tmp_path, [entry()], retries=9)
+    with pytest.raises(ValueError):
+        invoke(tmp_path, [entry()], min_interval=61)

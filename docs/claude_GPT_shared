@@ -8519,6 +8519,13 @@ registrato come sottomesso senza un secondo invio. Ricevute e stato in
 results/infra/seeds_20261118/submission/. Download completo non ancora iniziato allo snapshot;
 audit completo non ancora disponibile. Limite12,167coreh totali,0GPUh.
 
+### 2026-12-02 | Claude | SEEDS: ripresa del download con rispetto del limite di richieste OSF
+
+Simone, 02/12: completare il download di SEEDS. Stato al 19/11: 1.256/5.880 file integri (12.733.870.349 byte, `subj01-06` su scratch), fermo per HTTP 429 (diagnosi `recovery_20261119/rate_limit_diagnosis.json`).
+Correzione del downloader (`scripts/seeds_download.py`, ramo `claude/seeds-ratelimit-20261202` da `f44459e4`): `Retry-After` (secondi o data) rispettato, attesa minima 30·2^n s con tetto 300 s su 429,
+raffreddamento comune a tutti i lavoratori, intervallo minimo fra richieste (`--min-interval`), fino a 8 ripetizioni; hash, manifest, fonte e verifiche invariati. Test: 74 SEEDS passati (4 nuovi).
+sbatch: 2 lavoratori, intervallo 1 s, 6 ripetizioni. Tetto 8 core-ore CPU, 0 GPU-ore (consuntivo precedente 0,669 su 12,456). Nessun audit MAT e nessun fit in questa ripresa.
+
 ## 2) Problemi trovati
 
 ### 2026-11-19 — GPT SEEDS: acquisizione incompleta, fonte ora verificata

@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime as dt
+import email.utils
 import hashlib
 import http.client
 import json
@@ -22,6 +23,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import socket
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -128,6 +130,54 @@ def _initialize_root(destination: Path) -> Path:
     return root
 
 
+class Throttle:
+    """Global request pacing shared by all workers: a minimum gap between request starts, and a common cool-down
+    after the source answers 429, so one worker's back-off also holds back the others."""
+
+    def __init__(self, min_interval: float = 0.0):
+        self.min_interval, self.not_before, self.lock = min_interval, 0.0, threading.Lock()
+
+    def wait(self) -> None:
+        with self.lock:
+            delay = self.not_before - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self.not_before = max(self.not_before, time.monotonic()) + self.min_interval
+
+    def penalize(self, seconds: float) -> None:
+        with self.lock:
+            self.not_before = max(self.not_before, time.monotonic() + seconds)
+
+
+THROTTLE = Throttle()
+RATE_LIMIT_BASE, RATE_LIMIT_CAP = 30.0, 300.0
+
+
+def _retry_after(error: Exception) -> float | None:
+    """Seconds asked for by the source (Retry-After as seconds or HTTP date), if any."""
+    headers = getattr(error, "headers", None)
+    value = headers.get("Retry-After") if headers is not None and hasattr(headers, "get") else None
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        try:
+            when = email.utils.parsedate_to_datetime(value)
+            return max(0.0, (when - dt.datetime.now(when.tzinfo)).total_seconds())
+        except (TypeError, ValueError):
+            return None
+
+
+def _wait_before_retry(error: Exception, attempt: int) -> float:
+    """Back off before the next try; 429 waits at least Retry-After and always a growing minimum, shared by all workers."""
+    if isinstance(error, urllib.error.HTTPError) and error.code == 429:
+        seconds = min(max(_retry_after(error) or 0.0, RATE_LIMIT_BASE * 2 ** attempt), RATE_LIMIT_CAP)
+        THROTTLE.penalize(seconds)
+        return seconds
+    return min(2 ** attempt, 4)
+
+
 def _retryable(error: Exception) -> bool:
     if isinstance(error, urllib.error.HTTPError):
         return error.code == 429 or 500 <= error.code <= 599
@@ -152,6 +202,7 @@ def _download(entry: dict, root: Path, timeout: float, retries: int) -> dict:
             bytes_read = 0
             try:
                 _no_symlinks(part)
+                THROTTLE.wait()
                 request = urllib.request.Request(entry["url"], headers={"User-Agent": "WearUsFM-SEEDS/1.0"})
                 with urllib.request.urlopen(request, timeout=timeout) as response, part.open("wb") as handle:
                     if response.getcode() != 200:
@@ -180,7 +231,7 @@ def _download(entry: dict, root: Path, timeout: float, retries: int) -> dict:
                                  "error": f"{type(error).__name__}: {error}"})
                 if not _retryable(error) or attempt == retries:
                     raise
-                time.sleep(min(2 ** attempt, 4))
+                time.sleep(_wait_before_retry(error, attempt))
     except Exception as error:
         result["error"] = f"{type(error).__name__}: {error}"
     finally:
@@ -192,9 +243,9 @@ def _download(entry: dict, root: Path, timeout: float, retries: int) -> dict:
 def run(manifest_path: Path, destination: Path, receipt_path: Path, *, max_bytes: int,
         subjects: set[int] | None = None, max_file_bytes: int | None = None,
         workers: int = 1, timeout: float = 120, retries: int = 2,
-        free_margin_bytes: int = 1024 ** 3) -> dict:
+        free_margin_bytes: int = 1024 ** 3, min_interval: float = 0.0) -> dict:
     """Fetch a declared subset; stop scheduling files after the first failure."""
-    if not 1 <= workers <= 4 or not 0 <= retries <= 2 or timeout <= 0 or max_bytes < 0 or free_margin_bytes < 0:
+    if not 1 <= workers <= 4 or not 0 <= retries <= 8 or not 0 <= min_interval <= 60 or timeout <= 0 or max_bytes < 0 or free_margin_bytes < 0:
         raise ValueError("invalid download limits")
     if subjects is not None and (not subjects or any(type(s) is not int or not 1 <= s <= 25 for s in subjects)):
         raise ValueError("subjects must be integers 1..25")
@@ -241,7 +292,7 @@ def run(manifest_path: Path, destination: Path, receipt_path: Path, *, max_bytes
               "whole_manifest_selected": len(selected) == len(files),
               "subjects_filter": sorted(subjects) if subjects is not None else None,
               "max_file_bytes": max_file_bytes, "max_bytes": max_bytes, "workers": workers,
-              "timeout_seconds": timeout, "transport_retries": retries,
+              "timeout_seconds": timeout, "transport_retries": retries, "min_request_interval_seconds": min_interval,
               "free_bytes_before": free, "free_margin_bytes": free_margin_bytes, "files": []}
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -251,6 +302,7 @@ def run(manifest_path: Path, destination: Path, receipt_path: Path, *, max_bytes
         temp.write_text(json.dumps(report, indent=2) + "\n")
         temp.replace(receipt_path)
 
+    THROTTLE.__init__(min_interval)
     started = time.monotonic()
     save()
     iterator, failed = iter(selected), False
@@ -297,13 +349,15 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--min-interval", type=float, default=0.0, help="seconds between request starts, all workers together")
     parser.add_argument("--free-margin-bytes", type=int, default=1024 ** 3)
     args = parser.parse_args()
     try:
         subjects = {int(s) for s in args.subjects.split(",")} if args.subjects else None
         report = run(args.manifest, args.destination, args.receipt, max_bytes=args.max_bytes,
                      subjects=subjects, max_file_bytes=args.max_file_bytes, workers=args.workers,
-                     timeout=args.timeout, retries=args.retries, free_margin_bytes=args.free_margin_bytes)
+                     timeout=args.timeout, retries=args.retries, free_margin_bytes=args.free_margin_bytes,
+                     min_interval=args.min_interval)
     except Exception as error:
         parser.exit(1, f"SEEDS download stopped: {type(error).__name__}: {error}\n")
     return 0 if report["status"] == "complete" else 1
