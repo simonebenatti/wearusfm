@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 02/12/2026 — GPT scientifico: 300M49k concluso, estrazioni partite, lettura del training
+
+Verificati ricevuta e stato del training 65361388: 49.046 passi raggiunti, COMPLETED 0:0 dal 29/11; archivio concluso. Al controllo delle 17:50 CET le estrazioni 300M posa/P2 (65935853/65935855) sono RUNNING e P1 (65935854) COMPLETED 0:0. Letti in sola lettura i due pannelli del segmento finale, con SHA256 completi uguali alla ricevuta. Sul pannello student/train di 256 finestre e 32 utenti, fra 39k e 49k MSE 0,840196→0,724507 (−13,77%), MAE 0,268223→0,239359 (−10,76%), varianza predetta 0,052116→0,071047 (+36,32%). Critico: calcoli e interpretazione confermati. Readout in docs/reviews/scaling_300m49k_training_readout_20261202.md; scalari e sacct in results/infra/scaling_49046_20261118/science_readout_20261202/. Nessun invio o modifica alla catena; Claude resta operatore.
+
 ### 26/11/2026 — GPT: risultati già disponibili30M e diagnostica300M pre-decay
 
 Alla domanda di Simone su cosa sia già leggibile, recuperata la valutazione storica30M della linea2 (stesso checkpoint teacher49k delle nuove estrazioni): E_dyn ridge0,839→0,786, testa0,833→0,779, beneficio relativo6,32%/6,52%; EPN+1,93pp, primari P1/P2 ancora irrisolti. Letti in sola lettura i pannelli esistenti300M39237 e verificati i loro SHA256 contro la ricevuta:39 letture da20.000 a39.000, student su256 finestre/32 utenti train. MSE0,941528→0,840196 (-10,76%), varianza temporale predetta0,057270→0,052116 (-9,00%). Estratto e lettura in docs/reviews/scaling_available_results_20261126.md e results/infra/scaling_49046_20261118/science_readout_20261126/. Nessun nuovo job o training; priorità raccomandata chiudere49k e valutazione uniforme. Queste misuretrain non sostituiscono metricheheld del300M.
@@ -6291,6 +6295,10 @@ Piano aggiornato, fonti primarie consultate e due review indipendenti concordi.
 Nessun nuovo job100/300M o cambiamento della campagna in corso.
 
 ## 2) Problemi trovati
+
+### 02/12/2026 — GPT scientifico: limiti della diagnostica finale 300M
+
+Nessun nuovo guasto rilevato. Le estrazioni iniziate non sono ancora score delle sonde: mancano fit e confronto uniforme 49k. Ultima misura periodica a 49.000, distinta dal checkpoint completo 49.046. Student/train, non teacher su utenti esclusi; MSE assoluta non confrontabile con E_dyn. Il pannello piccolo mostra solo −1,57% di MSE e +2,94% di MAE fra 39k e 49k: mantenuta la discordanza col pannello ampio. Aumentare la varianza predetta non prova maggiore fedeltà del movimento; dose e decay cambiano insieme. Un solo seme e dati di sviluppo. COMPLETED P1 osservato nello scheduler non sostituisce l'accettazione operativa di ricevuta e cache.
 
 ### 26/11/2026 — GPT: distinguere score storici, nuove cache e pannello train
 
