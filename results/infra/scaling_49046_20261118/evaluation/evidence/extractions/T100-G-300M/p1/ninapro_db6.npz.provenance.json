@@ -1,0 +1,213 @@
+{
+  "protocol": "scaling-evaluation-49046-20261106-v1",
+  "arm": "T100-G-300M",
+  "which": "teacher",
+  "checkpoint_step": 49046,
+  "checkpoint_sha256": "97da1369991bbc4fbc4396602d48abe1098e3098b8fd561291bc075549b0c3a5",
+  "code_sha": "87da975bc0fd4824684e166659bb996e118ff107",
+  "plan_sha256": "0fd2ea89b459855f5be9fc4dab1a7ad55e3738e12067769066a6d71be6990735",
+  "postload_recipe_passed": true,
+  "model_config": {
+    "dim": 896,
+    "n_heads": 14,
+    "k_latents": 64,
+    "local_layers": 3,
+    "backbone_layers": 18,
+    "decoder_layers": 2,
+    "muscle_dropout": 0.4,
+    "patch_ms": 25.0,
+    "window_ms": 100.0,
+    "n_bands": 5,
+    "rvq_codes": null,
+    "grad_checkpoint": true,
+    "multiscale_anchor": true,
+    "keep_readout": false,
+    "spectral_branches": [],
+    "branch_dim": 128,
+    "branch_hidden": 48,
+    "wavelet_learnable": false,
+    "branch_alpha": 0.5,
+    "branch_objective": "readout",
+    "branch_freeze_output": false,
+    "pose_head": true,
+    "tokenizer_activation": "gelu"
+  },
+  "stats_sha256": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+  "training_source_contract_sha256": "14b044de1df7be3e55c836685342d94ae48f9d072dc6784b33cca197dab47df1",
+  "dataset": "ninapro_db6",
+  "task": "p1",
+  "n_windows": 33961,
+  "n_users": 8,
+  "input_sha256": "a255f6e4e4017ca11b9905a450367f0b321c59479249b75b240c9456d4f7f6fa",
+  "splits_sha256": "a18e7565157d5dbba8870ffa67c2342ff90de479da480dccb456922b6f6f4ed7",
+  "extraction_recipe": {
+    "base": {
+      "encoder": "teacher",
+      "extractor": "probe_p1.dataset_features",
+      "feature_set": "model",
+      "input_audit": "downstream_ab.fingerprint-v1",
+      "window_s": 1.0
+    },
+    "channel_mean": "media sulle patch valide per canale; canali scartati dal QC o senza patch a 0",
+    "crop_s": 4.0,
+    "dtype": "float16 per canale, float32 pool",
+    "edge_guard_s": 0.1,
+    "encoder": "teacher",
+    "extractor": "harness.channel_readout.extract_channel_readouts",
+    "k_neighbors": 8,
+    "layers": [
+      "pool",
+      "local",
+      "dec"
+    ]
+  },
+  "ordered_rows_sha256": "ecac92ceffba17ea535633a1378118bc9a76ea6f2ea5b816b29cd368afac2da1",
+  "fold_roles_sha256": "364fd21a55587c8eca4d00a8d3ac110be6922ad43627ff659fa21ba41a23a368",
+  "reference_cache_sha256": "b8c05d7a88e2b05dad87eeb08bf199faedabf62dd3631630e98e1e6b3caa1cfd",
+  "pool_shape": [
+    33961,
+    1792
+  ],
+  "pool_dtype": "<f4",
+  "cache": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p1/ninapro_db6.npz",
+  "cache_sha256": "7a4e0dd9cbd7cbb1cac5b2f8a95d2986eb5774074987c52564d00d378c65981b",
+  "cache_bytes": 2191580598,
+  "output_identity_audit": {
+    "policy": "scaling-output-identity-20261116-v1",
+    "observations": [
+      {
+        "kind": "descriptor",
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p1/ninapro_db6.npz",
+        "started_utc": "2026-12-02T15:40:19.254648+00:00",
+        "started_monotonic": 627079.882103126,
+        "sha256": "7a4e0dd9cbd7cbb1cac5b2f8a95d2986eb5774074987c52564d00d378c65981b",
+        "byte_count": 2191580598,
+        "stat_before": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226009000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "stat_after": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226021000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "path_before": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226009000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "path_after": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226021000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "canonical_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p1/ninapro_db6.npz",
+        "error": null,
+        "finished_monotonic": 627081.846182869,
+        "finished_utc": "2026-12-02T15:40:21.218740+00:00",
+        "duration_seconds": 1.9640797430183738,
+        "changed_fields": [
+          "atime_ns"
+        ]
+      },
+      {
+        "kind": "descriptor",
+        "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p1/ninapro_db6.npz",
+        "started_utc": "2026-12-02T15:40:23.352016+00:00",
+        "started_monotonic": 627083.979477912,
+        "sha256": "7a4e0dd9cbd7cbb1cac5b2f8a95d2986eb5774074987c52564d00d378c65981b",
+        "byte_count": 2191580598,
+        "stat_before": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226022000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "stat_after": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226025000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "path_before": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226022000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "path_after": {
+          "dev": 2267999710,
+          "ino": 252210444297568958,
+          "size": 2191580598,
+          "mode": 33188,
+          "uid": 127686,
+          "gid": 25200,
+          "nlink": 1,
+          "atime_ns": 1796226025000000000,
+          "mtime_ns": 1796226011000000000,
+          "ctime_ns": 1796226011000000000
+        },
+        "canonical_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_49046_20261118/evaluation/T100-G-300M/p1/ninapro_db6.npz",
+        "error": null,
+        "finished_monotonic": 627086.006080479,
+        "finished_utc": "2026-12-02T15:40:25.378640+00:00",
+        "duration_seconds": 2.0266025670571253,
+        "changed_fields": [
+          "atime_ns"
+        ]
+      }
+    ],
+    "extra_reads": 0,
+    "timestamp_transition": false,
+    "validator_started": true,
+    "validator_completed": true,
+    "complete": true
+  }
+}
