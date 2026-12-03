@@ -8431,3 +8431,13 @@ Il job 65366639 soddisfa i criteri prospettici per `SUPPORTED`. Al 545 coincidon
 ### 02/12/2026 — Linea 3, candidato di produzione per la review di Claude
 
 Preparata la stessa politica di ripresa per C0, CN e CR. La fase iniziale la registra e la continuazione esegue un solo backward neutro sul batch già pronto per il passo 5.001. Le sei ricette si ricostruiscono dalla coorte calibrata storica. Preventivo misurato dei training 85,26 GPU-ore, tetto proposto 131 GPU-ore e 1.048,27 core-ore con un checkout. La consegna è in review. Il rilascio del budget, la pubblicazione dell’adattamento delle ricevute e i lanci sono fasi successive. [Protocollo, limiti e preventivo](contrastive_training_resume_20261202.md)
+
+### 03/12/2026 — Linea 3, firma di Simone per i training contrastivi RMS100/fast125
+
+Alle **09:24** Claude ha chiesto «Firmi le tre decisioni D-1, D-2 e D-3?». Simone ha risposto **«Sì, firmo»**. Il registro del revisore è al commit `40ae6e3d5e41a6710966533957047b5111fc9fa6`, dopo la review `7393463b2ea9ea9e10e3d6956ae727c456907ca8` del candidato `4bef3160904bc2b48558fd17c77416634eb07c80`. Il documento di decisione e il preventivo sono identificati con SHA-256 nel controllo di esecuzione. [Decisione firmata e riferimenti](../results/infra/contrastive_targets_20261118/training_release_20261203/decisions.json)
+
+- **D-1.** Si accetta come spiegato il solo rilievo CN sui primi momenti di Adam dei parametri 266–269. Il diagnostico 65366639 ha esito `SUPPORTED`. Il rapporto del 21 novembre conserva `FAILED_REQUIRES_REVIEW` e la soglia originaria.
+- **D-2.** C0, InfoNCE e Rank-N-Contrast ripartono ciascuno dal proprio checkpoint a 5.000 con `neutral_backward_v1`. Le fasi terminano a 5.000 e 19.618. Si applicano i confronti dei gruppi DDP, dei gradienti al benchmark e delle quattro ricevute al passo 5.001 descritti nel protocollo.
+- **D-3.** Un checkout e sei job. Attese 85,26 GPU-ore di training, richieste al massimo 131 GPU-ore e 1.048,27 ore locali, inviluppo contabile 133,40 e 1.067,87. Un nuovo tentativo o una valutazione a valle richiedono una decisione distinta. Le alternative del collaudo aggiuntivo e del training a job unico restano proposte. [Preventivo originale](../results/infra/contrastive_targets_20261118/training_proposal_20261202/estimate.json)
+
+La review indipendente del pacchetto completo precede il deploy. Dopo esito favorevole, la chat Claude «0- leggi le tabelline» prende in carico il checkout, i sei invii ammessi dai controlli e la raccolta con il via già firmato. Le uscite sono su SCRATCH e ogni checkpoint di fase viene archiviato con verifica su WORK. [Regole di confronto, archiviazione e recupero](contrastive_long_release_20261203.md)

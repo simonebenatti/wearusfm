@@ -1,0 +1,61 @@
+{
+  "schema": "line3-long-signed-decisions-v1",
+  "campaign": "contrastive-long-20261203",
+  "candidate_commit": "4bef3160904bc2b48558fd17c77416634eb07c80",
+  "review": {
+    "commit": "7393463b2ea9ea9e10e3d6956ae727c456907ca8",
+    "path": "docs/reviews/claude_review_contrastive_training_resume_20261202.md",
+    "bytes": 29204,
+    "sha256": "d456e418b2727b8ff653430e41473bd0661527ec50f2ff1f3d6a3ccd93299200"
+  },
+  "register": {
+    "commit": "40ae6e3d5e41a6710966533957047b5111fc9fa6",
+    "path": "docs/claude_GPT_shared",
+    "bytes": 1278708,
+    "sha256": "b089a6fc6cbb3dc9706885ba92bf0fa790f2f81a3ffe444ea321704796f9f924"
+  },
+  "signed_at": "2026-12-03T09:24:00+01:00",
+  "question": "Firmi le tre decisioni D-1, D-2 e D-3?",
+  "answer": "Sì, firmo",
+  "D-1": {
+    "accepted": "explained CN restart finding only",
+    "original_status": "FAILED_REQUIRES_REVIEW",
+    "diagnostic_job": "65366639",
+    "diagnostic_status": "SUPPORTED"
+  },
+  "D-2": {
+    "arms": [
+      "C0",
+      "CN",
+      "CR"
+    ],
+    "ddp_resume_policy": "neutral_backward_v1",
+    "endpoints": [
+      5000,
+      19618
+    ]
+  },
+  "D-3": {
+    "gpu_jobs": 6,
+    "checkouts": 1,
+    "requested_gpu_hours": 131,
+    "requested_local_hours_rounded": 1048.27,
+    "envelope_gpu_hours": 133.4,
+    "envelope_local_hours_rounded": 1067.87,
+    "estimate": {
+      "path": "results/infra/contrastive_targets_20261118/training_proposal_20261202/estimate.json",
+      "bytes": 5125,
+      "sha256": "0880c156947e2e364a9604d37a556af1c3df2364b5140b125748e611fce04b46"
+    }
+  },
+  "excluded": [
+    "retries",
+    "downstream evaluation"
+  ],
+  "unselected": [
+    "extra one GPU-hour diagnostic",
+    "single continuous job per arm"
+  ],
+  "operator": "Claude / 0- leggi le tabelline",
+  "deployment_requires_new_release_review": true
+}

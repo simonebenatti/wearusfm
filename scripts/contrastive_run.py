@@ -45,7 +45,11 @@ def validate_recipe(raw, stage, calibration=None, calibration_run_dir=None):
             raise ValueError("technical benchmark requires full 576 or frozen split at 544")
         if stage == "training" and endpoint not in (5000, 19618):
             raise ValueError("scientific dose must be 5000 or 19618")
-        expected = calibrated_configs(calibration, calibration_run_dir, endpoint)[arm]
+        from release import contrastive_long_evidence as long_evidence
+        if stage == "training" and isinstance(calibration, dict) and calibration.get("source_sha256") == long_evidence.sources.OLD_SOURCE:
+            expected = long_evidence.training_recipe(arm, endpoint, calibration, calibration_run_dir)
+        else:
+            expected = calibrated_configs(calibration, calibration_run_dir, endpoint)[arm]
     cfg = config_from_dict(raw)
     ContrastiveConfig(**cfg.contrastive)
     if R.config_to_dict(cfg) != expected:
@@ -181,6 +185,12 @@ def validate_release(release, stage, config_path, input_paths, calibration_path=
     validate_input_bindings(pins)
     if not release.get("review_pin"):
         raise ValueError("release must identify the converged review")
+    if stage == "training":
+        from release import contrastive_long_evidence as long_evidence
+        if release.get("campaign") == long_evidence.CAMPAIGN:
+            return long_evidence.validate_training(release, config_path, input_paths, calibration_path, time_limit_s,
+                audit_path=audit_path, cohort_path=cohort_path, calibration_run_dir=calibration_run_dir,
+                budget_path=budget_path, benchmark_paths=benchmark_paths)
     from contrastive_release import validate_review_binding
     validate_review_binding(release.get("package_review"))
     if release["review_pin"] != release["package_review"]["review_commit"]:

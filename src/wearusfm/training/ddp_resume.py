@@ -45,7 +45,7 @@ def prepare_reducer(backward, student, teacher, opt, runtime, micros, input_dige
     # attach() stages keys and coverage even for C0. The real update must see precisely the prepared runtime.
     isolated = copy.deepcopy(runtime)
     try:
-        failure, _ = backward(isolated)
+        backward_failure, _ = backward(isolated)
     finally:
         opt.zero_grad(set_to_none=True)
         with torch.no_grad():
@@ -60,15 +60,18 @@ def prepare_reducer(backward, student, teacher, opt, runtime, micros, input_dige
 
     update = runtime.step + 1
     after = _boundary(student, teacher, opt, runtime, micros, input_digest, _rng(device))
-    if not before["grad_none"] or before != after:
-        failure = "neutral DDP backward changed the scientific boundary"
+    boundary_failure = ("neutral DDP backward changed the scientific boundary"
+                        if not before["grad_none"] or before != after else None)
+    failures = [reason for reason in (backward_failure, boundary_failure) if reason is not None]
+    failure = " | ".join(failures) or None
     receipt = {"schema": POLICY, "arm": runtime.cfg.arm, "world_size": ctx.world_size, "rank": ctx.rank,
-               "update": update, "before": before, "after": after, "failure": failure}
+               "update": update, "before": before, "after": after, "failure": failure,
+               "backward_failure": backward_failure, "boundary_failure": boundary_failure}
     try:
         with (out_dir / f"ddp_resume_warmup.step{update:07d}.rank{ctx.rank}.json").open("x") as stream:
             json.dump(receipt, stream, indent=2, allow_nan=False)
     except OSError as exc:
-        failure = f"neutral DDP backward receipt: {exc}"
+        failure = " | ".join([*failures, f"neutral DDP backward receipt: {exc}"])
     # A bad boundary or an unwritable receipt on a single rank must stop all ranks before the real forward.
     errors = [None] * ctx.world_size
     torch.distributed.all_gather_object(errors, failure)

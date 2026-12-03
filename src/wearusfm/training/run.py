@@ -1658,6 +1658,15 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
                 reason = f"{failure} al passo {step}"
                 numerical_failure = True
                 break
+            if contrastive_resume_warmup and (
+                (restart_step is None and step + 1 in cfg.schedule.keep_checkpoints) or warmed_update == step + 1
+            ):
+                from wearusfm.training.ddp_layout import record_layout
+
+                failure = record_layout(model, student, ctx, out_dir, contrastive.cfg.arm, step + 1, restart_step)
+                if failure is not None:
+                    reason, numerical_failure = f"DDP layout observation failed: {failure}", True
+                    break
         else:  # un processo senza accumulo: il percorso di sempre, sul micro-batch unico (il batch intero)
             m = micros[0]
             with amp:
