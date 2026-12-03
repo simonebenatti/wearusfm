@@ -1,0 +1,70 @@
+commit del clone: d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545
+== sacct, sacctmgr, sstat, sreport nel codice (src e scripts; esclusi submitter e attesa, che girano sul Mac)
+scripts/contrastive_job.py:93:                            '--cpu-audit-sacct', str(checked_file(job['audit_sacct'])),
+scripts/psd3_jobs.py:34:SERIAL_MAX_CPUS = 8  # QoS lrd_all_serial: MaxTRESPerJob cpu=8, mem=30800M (sacctmgr, 27/10/2026; decisioni.md)
+scripts/psd3_jobs.py:134:                       "note": "tetti di allocazione, non consumi; il consuntivo reale si legge dal ledger e da sacct"},
+scripts/contrastive_release.py:174:    sacct = checked_pin(accounting["sacct"])
+scripts/contrastive_release.py:175:    records = list(csv.DictReader(io.StringIO(sacct.read_text()), delimiter="|"))
+scripts/contrastive_release.py:178:        raise ValueError("audit sacct requires unambiguous allocation fields")
+scripts/contrastive_release.py:181:        raise ValueError("audit sacct requires one exact allocation row")
+scripts/contrastive_release.py:186:        raise ValueError("audit sacct elapsed/allocation is not integral") from error
+scripts/contrastive_release.py:190:    return {"accounting_sha256": file_sha(accounting_path), "sacct_sha256": file_sha(sacct),
+scripts/calibration_select.py:70:# o un'evidenza da sacct coi soli stati qui sotto); in corso, in coda, TIMEOUT (riprendibile dalla catena), COMPLETED o ignoto: nessuna decisione
+scripts/calibration_select.py:213:    """Un'evidenza da sacct del fallimento terminale di un run (scritta da `failure-evidence`): protocollo, run, ID logici dei job uguali a
+scripts/calibration_select.py:229:    return {"kind": "sacct", "path": str(path), "sha256": _sha256(path), "jobs": jobs, "read_at": doc.get("read_at")}
+scripts/calibration_select.py:234:    """Scrive l'evidenza da sacct del fallimento terminale di un run (sul Mac, via leonardo-ops): gli ID SLURM dal registro del submitter,
+scripts/calibration_select.py:235:    gli stati da sacct. Scrive solo se la regola di `check_failure_evidence` e' soddisfatta; altrimenti errore e nessun file."""
+scripts/calibration_select.py:248:    code, text, err = S.run_remote(shlex.split(ssh), f"sacct -X -n -P --format=JobID,State,ExitCode -j {','.join(j['job_id'] for j in jobs)}",
+scripts/calibration_select.py:251:        raise RuntimeError(f"sacct non leggibile (uscita {code}): {err.strip()[-300:]}")
+scripts/calibration_select.py:259:            raise ValueError(f"{j['logical_id']} ({j['job_id']}): sconosciuto a sacct")
+scripts/calibration_select.py:261:    doc = {"protocol": EVIDENCE_PROTOCOL, "run_id": run_id, "jobs": jobs, "source": "sacct",
+scripts/calibration_select.py:274:    numerico, definitivo per la catena) oppure un'evidenza da sacct (`check_failure_evidence`). Senza: errore, nessuna decisione (un run in
+scripts/calibration_select.py:281:    raise ValueError(f"{Path(run_dir).name}: senza sonda e senza prova di fallimento terminale (STOP del trainer o evidenza da sacct): "
+scripts/calibration_select.py:504:        evidence_path = extra[0] if extra else None  # «failed:<percorso>» nella CLI: evidenza da sacct di un candidato senza sonda
+scripts/calibration_select.py:587:                        "provato da sacct (sottocomando failure-evidence); PASSI uguali a quelli del piano")
+scripts/calibration_select.py:591:    f = sub.add_parser("failure-evidence", help="evidenza da sacct del fallimento terminale di un run (sul Mac, via leonardo-ops)")
+scripts/calibration_plan.py:188:    ricontrolla) o il percorso di un'evidenza da sacct (`calibration_select.py failure-evidence`, relativo al repo e nel checkout della
+scripts/calibration_plan.py:204:            if proof != "STOP":  # evidenza da sacct: la stessa regola della selezione, gia' qui
+scripts/calibration_plan.py:344:                         "sacct, relativa al repo> (calibration_select.py failure-evidence); entrano nella selezione come inammissibili")
+scripts/contrastive_benchmark_readout.py:553:    ap.add_argument('--cpu-audit-sacct', type=Path, required=True, help='authenticated audit accounting JSON with pinned sacct TSV')
+scripts/account_node_usage.py:1:"""Nodi GPU in uso dall'account IscrB_WearUsFM nel tempo, da un'uscita di sacct (letta il 15/10/2026 per il 14/10): massimo contemporaneo,
+scripts/account_node_usage.py:8:# uso: python scripts/account_node_usage.py <sacct -A ... --allusers -X -P --format=JobID,User,Partition,QOS,Submit,Start,End,NNodes,AllocTRES,State> [fine ISO]
+scripts/release/contrastive_long_jobs.py:86:    """Match a fresh sacct snapshot to the immutable common ledger before rendering."""
+scripts/release/contrastive_long_jobs.py:95:        raise ValueError("a current sacct -X -n -P -j ID -o JobIDRaw,JobName,State,ExitCode snapshot is required")
+scripts/release/contrastive_long_jobs.py:102:        raise ValueError("refresh prerequisite sacct snapshot (last five minutes)")
+scripts/release/contrastive_long_jobs.py:105:        raise ValueError("sacct must contain exactly the expected prerequisite allocation row")
+scripts/release/contrastive_long_jobs.py:164:    row = subprocess.check_output(["sacct", "-X", "-n", "-P", "-j", slurm_id, "-o", "JobIDRaw,JobName,State,ExitCode"],
+scripts/release/contrastive_long_jobs.py:334:    command.add_argument("--prerequisite-sacct", type=Path,
+scripts/release/contrastive_long_jobs.py:335:                         help="fresh sacct -X -n -P -j ID -o JobIDRaw,JobName,State,ExitCode from launcher")
+scripts/release/contrastive_long_evidence.py:222:            and estimate["benchmark_sacct_sha256"] == digest((BASE / "benchmark_execution_20261121/allocation.sacct.tsv").read_bytes()),
+scripts/evaluation_chain.py:28:- Con `--submit` lo stato SLURM dei predecessori gia' sottomessi si legge con `sacct`: finito bene -> nessun afterok (SLURM puo' aver gia'
+scripts/evaluation_chain.py:31:- Con `--submit` i nodi si sottomettono uno alla volta e prima di ciascuno lo stato si rilegge con `sacct`, compresi i predecessori
+scripts/evaluation_chain.py:34:  Un predecessore della stessa chiamata che sacct non vede ancora e' appena stato accettato da sbatch: afterok.
+scripts/evaluation_chain.py:69:# QoS che SLURM assegna a un job senza --qos, per partizione: nei limiti conta come quella esplicita (squeue la riporta). sacct del
+scripts/evaluation_chain.py:289:                    why = f"senza afterok su {done}: gia' finiti bene secondo sacct"
+scripts/evaluation_chain.py:308:    """Stato SLURM dei job gia' sottomessi `ids` (ID logici) da `sacct`. Errore se sacct non risponde in modo leggibile."""
+scripts/evaluation_chain.py:312:    code, out, err = S.run_remote(ssh, f"sacct -X -n -P --format=JobID,State,ExitCode -j {','.join(sorted(set(slurm.values())))}", timeout)
+scripts/evaluation_chain.py:314:        raise RuntimeError(f"sacct non leggibile (uscita {code}): {err.strip()[-300:]}")
+scripts/evaluation_chain.py:319:            raise RuntimeError(f"riga di sacct illeggibile: {line!r}")
+scripts/evaluation_chain.py:383:        def slurm_state(i):  # sconosciuto a sacct ma appena accettato da sbatch in questa chiamata: in coda, afterok
+== righe in src/: 0
+== righe che ESEGUONO sacct (subprocess o run_remote) nei file della release e nel launcher dei training
+scripts/release/contrastive_long_jobs.py:164:    row = subprocess.check_output(["sacct", "-X", "-n", "-P", "-j", slurm_id, "-o", "JobIDRaw,JobName,State,ExitCode"],
+== modifiche dell'ambiente (PATH, LD_LIBRARY_PATH, os.environ scritto) negli stessi file
+(fine)
+== ricerca piu' larga: scritture di os.environ (assegnazione, update, setdefault, pop, clear, putenv, unsetenv, del) nel codice
+   Python che gira nello stesso processo del controllore prima della lettura: scripts/release, scripts/contrastive_prepare.py, src/
+== righe trovate: 0
+== che cosa cambia l'ambiente nel launcher e in lib_code_dir.sh (module, source, export, cd)
+scripts/slurm/contrastive_long_training.sbatch:17:source "$CODE_DIR/scripts/slurm/lib_code_dir.sh"
+scripts/slurm/contrastive_long_training.sbatch:19:module purge
+scripts/slurm/contrastive_long_training.sbatch:20:module load profile/deeplrn
+scripts/slurm/contrastive_long_training.sbatch:21:module load cineca-ai/4.3.0
+scripts/slurm/contrastive_long_training.sbatch:22:source "$WORK/venv_wearusfm/bin/activate"
+scripts/slurm/contrastive_long_training.sbatch:23:export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+scripts/slurm/contrastive_long_training.sbatch:24:exec python3 scripts/release/contrastive_long_jobs.py run "$1"
+scripts/slurm/lib_code_dir.sh:60:  cd "$CODE_DIR" || return 2
+scripts/slurm/lib_code_dir.sh:61:  export PYTHONPATH="$CODE_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+scripts/slurm/lib_code_dir.sh:62:  export PYTHONDONTWRITEBYTECODE=1
+scripts/slurm/lib_code_dir.sh:63:  export WEARUSFM_CODE_DIR="$CODE_DIR" WEARUSFM_CODE_SHA="$head"
+(fine)

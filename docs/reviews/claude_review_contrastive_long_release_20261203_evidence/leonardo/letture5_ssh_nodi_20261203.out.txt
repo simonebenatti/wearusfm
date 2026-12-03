@@ -1,0 +1,75 @@
+03/12/2026 20:36:19
+login05.leonardo.local
+== configurazione ssh di sito sul login
+EnableSSHKeysign yes
+Host login??.leonardo.local data.m100.cineca.it data.g100.cineca.it data.marconi.cineca.it data.leonardo.cineca.it dmover1-mov.leonardost.cineca.it dmover2-mov.leonardost.cineca.it dmover3-mov.leonardost.cineca.it dmover4-mov.leonardost.cineca.it data.pitagora.cineca.it dmover?.g100.cineca.it dmover?.leonardo.cineca.it
+        HostbasedAuthentication yes
+        PreferredAuthentications hostbased,publickey,password
+== configurazione effettiva del client ssh verso un nodo di calcolo (ssh -G: nessuna connessione)
+hostname lrdn3000.leonardo.local
+batchmode no
+canonicalizehostname true
+enablesshkeysign yes
+forwardagent no
+gssapiauthentication yes
+hostbasedauthentication no
+kbdinteractiveauthentication yes
+passwordauthentication yes
+pubkeyauthentication yes
+stricthostkeychecking ask
+updatehostkeys false
+== chiavi note globali: solo tipo di riga, nomi e tipo di chiave
+@cert-authority *.leonardo.local ssh-rsa
+ 
+== cartella ~/.ssh su Leonardo (solo nomi)
+.
+..
+== SLURM: contenimento dei job e accounting
+AccountingStorageHost   = slurm-slurmdbd.userservices.svc.kube.local
+AccountingStoragePort   = 6819
+AccountingStorageType   = accounting_storage/slurmdbd
+AuthType                = auth/munge
+ProctrackType           = proctrack/cgroup
+PrologFlags             = Alloc,Contain,X11
+TaskPlugin              = task/cgroup,task/affinity
+== partizione boost_usr_prod
+AllowAccounts=ALL
+AllowQos=ALL
+QoS=boost_usr_prod
+DefaultTime=00:30:00
+MaxNodes=64
+MaxTime=1-00:00:00
+MinNodes=0
+State=UP
+DefMemPerCPU=15400
+boost_usr_prod|up|1-00:00:00|3254|32|514000|gpu:a100:4
+== QOS: nome, priorita', durata massima, minimi, massimi, massimi per utente, job inviati per utente, job in esecuzione per utente, flag
+boost_qos_dbg|80|00:30:00||cpu=256,gres/gpu=32,mem=3952000M,node=8|cpu=256,gres/gpu=32,mem=3952000M,node=8|4|2|DenyOnLimit,OverPartQOS
+boost_usr_prod|0||||node=256|1000||DenyOnLimit
+normal|40|||||||
+== nostri job su boost_usr_prod RICHIESTI senza GPU dal 01/09 (ReqTRES: vale anche per i job in attesa): conteggio per stato
+uscita di sacct: 0; righe lette: 1308; su boost_usr_prod, esclusi i job di altri progetti (mona_, evalf_, evalb_, t1_, t2_): 450
+nessuno
+== riga di riferimento letta dal login (job concluso della linea 3, 27/11)
+65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0
+uscita sacct: 0
+== lo stesso job: partizione, QOS, risorse, invio, inizio e fine
+65366639|boost_usr_prod|boost_qos_dbg|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|2026-11-27T16:18:03|2026-11-27T16:18:03|2026-11-27T16:24:22
+== cio' che il job di prova leggera'
+drwxr-xr-x. /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs
+-rw-r--r--. /leonardo_work/IscrB_WearUsFM/venv_wearusfm/bin/activate
+Python 3.11.6
+python3 di sistema: /usr/bin/python3 Python 3.6.8
+module is a function
+/usr/bin/timeout
+/usr/bin/sacct
+/usr/bin/scontrol
+/usr/bin/getent
+/usr/bin/mktemp
+== nostra coda: job della campagna e job di debug
+66101801|CONTRAST-LONG-CR-5000-20261203|PENDING|0:00|
+66101777|CONTRAST-LONG-CN-5000-20261203|PENDING|0:00|
+66101775|CONTRAST-LONG-C0-5000-20261203|PENDING|0:00|
+(fine coda)
+job nostri in boost_qos_dbg: 0
+20:36:24

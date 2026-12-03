@@ -1,0 +1,13 @@
+03/12/2026 20:36:24
+login05.leonardo.local
+== sul login, nell'ambiente del launcher dei training: l'import di torch cambia l'ambiente del processo Python?
+   (il controllore importa i moduli del progetto, e con loro torch, prima della lettura di sacct; sola lettura,
+    PYTHONDONTWRITEBYTECODE=1, cartella di lavoro /, nessun file del checkout di campagna toccato)
+torch 2.2.0a0+git6c8c5ad importato in 5.4 secondi
+variabili d'ambiente cambiate dall'import: 0 []
+PATH: uguale
+LD_LIBRARY_PATH: uguale
+SLURM_CONF: uguale
+lettura del controllore dopo l'import di torch: 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0
+uscita: 0
+20:36:31

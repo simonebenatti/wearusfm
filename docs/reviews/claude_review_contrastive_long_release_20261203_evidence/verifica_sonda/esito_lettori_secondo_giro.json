@@ -1,0 +1,234 @@
+[
+ {
+  "lente": "secondo-giro:correzioni_e_invio",
+  "esito": {
+   "verdetto": "La versione corretta regge e non ho trovato rilievi bloccanti. 27 dei 31 rilievi sono risolti nei file. Restano aperte quattro cose minori, tutte nella parte d'invio: il comando di ripiego non è scritto per intero, la regola per i casi ambigui segue i tempi del submitter solo a metà, non c'è un criterio scritto per dire quale rifiuto conta come \"rifiuto della forma senza GPU\", e manca `--ssh` nel comando di riconciliazione. Nessuna può creare due job per lo stesso ID, perché il submitter blocca prima di chiamare ssh.",
+   "rilievi": [
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md righe 98-100 (caso «Risposta ambigua»); scripts/submit_job.py righe 16-18 e 289-293",
+     "cosa": "La nota dice di lanciare `--riconcilia` «due volte a distanza di almeno 10 minuti» e di reinviare con `--dopo-assenza-verificata` «solo se entrambe trovano il job assente». Il submitter però conta un controllo vuoto solo se arriva almeno 10 minuti dopo il tentativo. Se la prima riconciliazione si fa subito dopo la risposta ambigua, dopo due controlli vuoti lo stato resta `ambiguo`. A quel punto il reinvio scritto nella nota viene rifiutato. Non si crea un secondo job, ma seguendo la nota alla lettera il reinvio si blocca, e la nota non prevede la terza riconciliazione che servirebbe.",
+     "prova": "submit_job.py riga 291: `valid = [t for t in times if t - attempt >= ABSENCE_DELAY]`; riga 292: `confirmed = len(valid) >= 2 and valid[-1] - valid[0] >= ABSENCE_DELAY`; riga 160: `\"ambiguo\": \"Non si risottomette: usare --riconcilia.\"`; nota riga 99: «`--riconcilia SONDA-SACCT-NODO-20261203` due volte a distanza di almeno 10 minuti».",
+     "correzione": "Nella nota: «la prima riconciliazione almeno 10 minuti dopo il tentativo, la seconda almeno 10 minuti dopo la prima; si reinvia con `--dopo-assenza-verificata` solo se `--stato` dà `assente`»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md riga 99; scripts/submit_job.py riga 317",
+     "cosa": "Il comando di riconciliazione nella nota non ha `--ssh`, quindi usa quello predefinito, `ssh leonardo`, senza `BatchMode=yes` e senza `ProxyCommand=none`. Secondo la memoria del progetto, per l'host `leonardo` la ProxyCommand lancia `step ssh login`. Proprio nel caso ambiguo dovuto a un certificato scaduto, la riconciliazione può quindi aprire un login interattivo, oppure restare ferma fino al timeout di 120 secondi e finire «non affidabile». Il comando d'invio invece passa le opzioni sicure.",
+     "prova": "submit_job.py riga 317: `ap.add_argument(\"--ssh\", default=\"ssh leonardo\", ...)`; nota riga 81: `--ssh \"ssh -o BatchMode=yes -o ProxyCommand=none -o ConnectTimeout=20 leonardo\"`; memoria reference_ssh_master_after_cert_expiry.md riga 9: «una `ProxyCommand` che lancia `step ssh login ...` (login interattivo nel browser se il certificato e' scaduto)». Non ho letto ~/.ssh/config.",
+     "correzione": "Scrivere per intero il comando di riconciliazione, con lo stesso `--ssh` dell'invio."
+    },
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md righe 93-97 (ripiego); correzioni.md, lente «nota» 3, «invio e fatti» 3 e «fedeltà» 6",
+     "cosa": "Risolto a metà. Tre lettori avevano chiesto di scrivere il comando di ripiego per intero. La correzione dichiara il ripiego «descritto per intero», ma nella nota è ancora a parole: «lo stesso comando con `--dopo-rifiuto`...». Non dice dove va `--dopo-rifiuto`. Se lo si aggiunge in fondo, dopo `--`, finisce fra gli argomenti di sbatch: `reserve()` gira senza `after_reject` e rifiuta l'ID. Non si crea nessun job, ma il ripiego si ferma. La prova a secco usa la forma giusta (prova_invio_sonda.sh riga 39), che però non è copiata nella nota.",
+     "prova": "nota righe 94-95: «lo stesso comando con `--dopo-rifiuto`, `--gpu-ore 0.084` al posto di `--gpu-ore 0` e `--gres=gpu:1` aggiunto dopo `--no-requeue`»; submit_job.py riga 319: `ap.add_argument(\"sbatch\", nargs=argparse.REMAINDER)`; riga 222: `reg.reserve(args.id, after_reject=args.dopo_rifiuto, ...)`.",
+     "correzione": "Copiare nella nota il comando completo della prova a secco: `... --gpu-ore 0.084 --dopo-rifiuto --script-stdin <...> -- --no-requeue --gres=gpu:1 --export=ALL,EXPECTED_SHA=<SHA>`."
+    },
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md righe 93 e 101; scripts/submit_job.py righe 181-187; prova_a_secco/ssh_finto_rifiuto.sh riga 4",
+     "cosa": "La regola dei tre casi distingue «sbatch rifiuta in modo esplicito la forma senza GPU», che porta al reinvio con GPU, da «qualunque altro rifiuto», che porta a fermarsi. Il submitter però classifica entrambi allo stesso modo, come `rifiutato`, e la nota non dice da quale testo di stderr si riconosce il primo. Per questo la scelta fra reinviare con GPU e fermarsi verrebbe presa dopo aver letto il messaggio, non prima. Inoltre il rifiuto simulato nella prova («Invalid generic resource (gres) specification») non è un messaggio realistico per un job che non chiede gres: la prova mostra solo come il submitter classifica la risposta.",
+     "prova": "submit_job.py riga 185-186: `if code not in (None, 0, 255) and \"sbatch: error\" in err ...: return \"rifiutato\", None`; ssh_finto_rifiuto.sh riga 4: `echo \"sbatch: error: Batch job submission failed: Invalid generic resource (gres) specification\"`.",
+     "correzione": "Prima dell'invio, scrivere nella nota quali messaggi valgono come rifiuto della forma senza GPU (per esempio un messaggio che chiede esplicitamente GPU o gres). Ogni altro messaggio va nel terzo caso."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 93-101",
+     "cosa": "Le regole del primo e del secondo caso, messe una dopo l'altra, si contraddicono. Il primo caso, dopo il reinvio con GPU, dice «Nessun altro tentativo». Il secondo caso permette un altro reinvio se la risposta è ambigua e il job risulta assente. Se il reinvio con GPU desse una risposta ambigua seguita da `assente`, la nota non dice quale regola vale.",
+     "prova": "nota riga 97: «Nessun altro tentativo.»; righe 99-100: «Solo se entrambe trovano il job assente, lo stesso ID si reinvia una volta con `--dopo-assenza-verificata`».",
+     "correzione": "Una frase: «al massimo un reinvio in tutto, per qualunque motivo», oppure la combinazione ammessa scritta per esteso."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 62-64 e 117-118",
+     "cosa": "La nota non dice che cosa fare se il job viene accettato (`sottomesso`) ma resta in coda senza mai partire, per esempio per un motivo di risorse legato alla mancanza di GPU. Per un job che non parte la regola dà N, ma non fissa né un termine dopo cui dichiararlo né un'eventuale cancellazione. Intanto il job occupa uno dei 4 posti d'invio in debug.",
+     "prova": "nota riga 117: «Se quella riga manca (job non partito, ucciso, log assente), l'esito è N»; nessun termine né `scancel` nella sezione «Invio».",
+     "correzione": "Aggiungere un termine (per esempio N se il job non è partito entro una certa ora) e decidere in anticipo se cancellarlo."
+    }
+   ],
+   "confermati": [
+    "Correzioni dei rilievi nella lente «nota»: 1 (la nota ora cita solo la stima delle 20:05:32, righe 105-106, che corrisponde a stima_scheduler_20261203.out.txt riga 4); 2 (motivo B nello script riga 98 e riga B della tabella); 4, 5, 6 (letture5 riga 51 «nessuno»); 8 (script riga 26, nota riga 61); 9 (letture5 riga 56: 16:18:03-16:24:22). Tutte presenti e corrette.",
+    "Correzioni dei rilievi nella lente «script»: 1 (script righe 70-76: 4 dà ERRORE, 10 dà AMBIENTE_NON_CARICATO, ogni altro codice dà NON_ESEGUITA; righe 97-100: ERRORE porta a B, il resto a N); 2 (`timeout -k 5` alle righe 83, 105, 106 e 108); 3 (19 scenari in prova_sonda_job.out.txt: A=3, B=7, N=9, come nella nota alla riga 143); 5 (`exec sleep 33` e `-k` gestito dal timeout finto, prova_sonda_job.sh righe 25 e 33); 6, 7, 8.",
+    "Correzioni dei rilievi nella lente «fedeltà»: Q2 viene prima di Q1 (script righe 39-77); l'esito è stampato prima della diagnostica (riga 102); la nota dice che senza la riga ESITO l'esito è N (righe 117-118); fra i limiti ci sono il falso B momentaneo e il ritardo coperto da C-1 (righe 128-135); srun --overlap è citato come alternativa scartata (righe 40-41).",
+    "Durata massima: Q2 30 s + Q1 35 s + diagnostica 3×25 s = 140 s, cioè i 2 minuti e 20 secondi della nota (riga 63).",
+    "Riga Python di Q2 (script righe 58-59 e 66) identica a contrastive_long_jobs.py righe 164-167; lettura solo per endpoint 19618 (riga 202); righe 284-285, 294, 307-312 e 320 citate nella nota corrispondono al clone.",
+    "Ambiente di Q2 uguale a contrastive_long_training.sbatch righe 19-23 (module purge, profile/deeplrn, cineca-ai/4.3.0, venv, quattro variabili d'ambiente).",
+    "Il comando d'invio usa solo opzioni che esistono in submit_job.py (--id, --agente claude, --campagna, --gpu-ore 0 ammesso, --ssh, --script-stdin, `--` tolto alla riga 200). Il submitter registra codice_sha da EXPECTED_SHA solo se ha 40 caratteri esadecimali minuscoli (riga 192) e script_stdin_sha256 dal file letto (riga 230).",
+    "Opzioni coerenti fra loro: lo script non ha --job-name, --comment né --gres; il submitter aggiunge --parsable, --job-name=ID e --comment=wearusfm:ID (riga 224); --no-requeue ed --export=ALL non sono in conflitto con le direttive #SBATCH. %x prende il nome del job, quindi il log è /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs/SONDA-SACCT-NODO-20261203_<jobid>.out, come nella nota alla riga 60. La cartella esiste (letture5 riga 58).",
+    "Classificazione delle risposte nel submitter: «rifiutato» richiede un codice diverso da None, 0 e 255 più «sbatch: error» in stderr; tutto il resto, compreso l'errore 255 di ssh, è «ambiguo» (righe 181-187). Da «rifiutato» si riparte solo con --dopo-rifiuto, da «assente» solo con --dopo-assenza-verificata, mai da «ambiguo» (righe 155-161). Nessuna strada della nota porta a due job per lo stesso ID.",
+    "La prova a secco dell'invio prova ciò che la nota dichiara. Invio accettato: job 990001, script ricevuto con 112 righe su 112, sha256 2cb207c5… uguale a quello della nota. Secondo invio rifiutato con 0 nuove chiamate a ssh: il conteggio è significativo, perché ssh_finto.sh scrive «=== chiamata N». Rifiuto seguito dal reinvio con --dopo-rifiuto, --gres=gpu:1 e gpu_ore 0.084 (job 990002); senza --dopo-rifiuto il reinvio è rifiutato. Registro comune invariato: 978 cartelle, ledger 6abb93cd21affbb9, 0 voci SONDA.",
+    "Commit in esecuzione 08f92811 con unico genitore d58b12f0; cambia solo release_binding.json; controllore, launcher e lib_code_dir sono uguali (commit_in_esecuzione.out.txt). sacct è eseguito solo alla riga 164 e non ci sono modifiche all'ambiente (cerca_sacct_nel_codice.out.txt righe 51-54).",
+    "Dati dalle letture su Leonardo citati nella nota: letture5 righe 15, 24-26, 47 (MaxSubmitPU 4), 51, 53-56 e 73 (0 job in debug); letture6: checkout 66101553 COMPLETED 0:0 e tre prime fasi PENDING per Priority; saldo della review alla riga 262."
+   ],
+   "non_verificabili": [
+    "Che il file attuale sonda_sacct_nodo_job.sbatch abbia davvero sha256 2cb207c5…: per calcolarlo dovrei eseguire un comando. Il numero di righe (112) e il contenuto letto corrispondono alla prova.",
+    "Che script e nota siano già committati e pubblicati: lo stato git di inizio sessione li mostra come non tracciati, e lo SHA da passare non esiste ancora.",
+    "Quale messaggio darebbe un rifiuto vero di sbatch per un job senza GPU su boost_usr_prod, e se il ripiego con --gres=gpu:1, 1 core e 2G sarebbe accettato: si saprebbe solo con un invio vero.",
+    "Il contenuto reale di ~/.ssh/config per l'host leonardo, cioè se la ProxyCommand lancia step: non l'ho letto per riservatezza. Ho usato la memoria del progetto, datata 10/11.",
+    "Se sul nodo di calcolo arrivano la funzione module e la variabile WORK tramite --export=ALL dalla sessione ssh non interattiva: si può verificare solo eseguendo. Se non arrivano, l'esito è N e lo script lo segnala.",
+    "Il tempo reale di caricamento dei moduli su un nodo di calcolo, rispetto al limite di 5 minuti."
+   ]
+  }
+ },
+ {
+  "lente": "secondo-giro:nota_contro_evidenze",
+  "esito": {
+   "verdetto": "Quasi tutto regge: numeri, orari, ID, righe del controllore, conteggi (19 scenari: 3 A, 7 B, 9 N; 31 rilievi: 2, 17, 12), sha256 e costi tornano con le evidenze. Prima di chiedere il via va corretta una frase che, così come è scritta, è falsa: quella sui file che «non modificano l'ambiente». Poi ci sono tre imprecisioni minori: posto di debug, certificati senza evidenza, condizione dei 10 minuti nella riconciliazione.",
+   "rilievi": [
+    {
+     "gravita": "bloccante",
+     "dove": "sonda_sacct_nodo_20261203.md righe 13-15",
+     "cosa": "La nota dice che il controllore, il launcher e lib_code_dir.sh «non modificano PATH, LD_LIBRARY_PATH né l'ambiente». Non è vero. Il launcher cambia l'ambiente con module purge/load, source activate ed export; lib_code_dir.sh esporta PYTHONPATH e altre variabili e fa cd. La ricerca in cerca_sacct_nel_codice.sh cerca solo os.environ[..]=, os.environ.update, os.putenv, LD_LIBRARY_PATH ed «export PATH»: non può trovare module load né source activate. Inoltre la sonda non riproduce code_dir_setup (cd e PYTHONPATH).",
+     "prova": "contrastive_long_training.sbatch righe 19-23: «module purge», «module load profile/deeplrn», «module load cineca-ai/4.3.0», «source \"$WORK/venv_wearusfm/bin/activate\"», «export OMP_NUM_THREADS=1 ...»; lib_code_dir.sh righe 60-63: «cd \"$CODE_DIR\"», «export PYTHONPATH=\"$CODE_DIR/src${PYTHONPATH:+:$PYTHONPATH}\"», «export WEARUSFM_CODE_DIR=...»; cerca_sacct_nel_codice.sh riga 15: il pattern è «os\\.environ\\[[^]]+\\] *=|os\\.environ\\.update|os\\.putenv|LD_LIBRARY_PATH|export PATH».",
+     "correzione": "Scrivere: «a parte moduli, venv ed export del launcher (riprodotti nella sonda) e cd e PYTHONPATH di lib_code_dir.sh (non riprodotti, irrilevanti per sacct: lettura mia), nel codice Python di quei file non c'è nessuna scrittura di os.environ, PATH o LD_LIBRARY_PATH (ricerca per pattern, cerca_sacct_nel_codice.out.txt)»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md righe 75-76",
+     "cosa": "La nota dice che la sonda «occupa uno dei 4 posti d'invio della QOS di debug (per utente) finché non parte». Il limite dei job inviati per utente conta i job in attesa e quelli in esecuzione, quindi il posto resta occupato finché il job finisce. Mentre gira, la sonda occupa anche uno dei 2 posti di esecuzione. La differenza è di pochi minuti, ma la frase è sbagliata.",
+     "prova": "letture5_ssh_nodi_20261203.out.txt riga 46: l'intestazione distingue «job inviati per utente» e «job in esecuzione per utente»; riga 47: «boost_qos_dbg|80|00:30:00||...|4|2|DenyOnLimit,OverPartQOS».",
+     "correzione": "«occupa uno dei 4 posti d'invio della QOS di debug finché non finisce e, mentre gira, uno dei 2 posti di esecuzione»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md righe 90-91",
+     "cosa": "«I certificati ssh del 03/12 scadono alle 21:26 e alle 21:58» è un dato senza evidenza: nessun file della cartella lo contiene. Non è marcato come lettura dell'autore.",
+     "prova": "Nessuno dei file letti (letture5, letture6, le due stime, controlli/, prova_a_secco/) contiene «21:26» o «21:58».",
+     "correzione": "Allegare la lettura (per esempio l'uscita di ssh-keygen -L, solo i campi di validità) oppure marcare la frase come «lettura mia, non allegata»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_20261203.md righe 98-100",
+     "cosa": "La regola dei casi ambigui dice «--riconcilia due volte a distanza di almeno 10 minuti». Al submitter serve anche che il primo controllo sia fatto almeno 10 minuti dopo il tentativo d'invio. Se il primo --riconcilia si fa subito, due controlli vuoti non bastano: lo stato resta «ambiguo» e il reinvio con --dopo-assenza-verificata viene rifiutato. Non c'è rischio di duplicato, ma la procedura scritta non porta dove dice. Inoltre il comando di riconciliazione non indica --ssh: senza, il submitter usa «ssh leonardo», non la forma con BatchMode e ProxyCommand=none usata per l'invio.",
+     "prova": "submit_job.py riga 291: «valid = [t for t in times if t - attempt >= ABSENCE_DELAY]»; riga 292: «confirmed = len(valid) >= 2 and valid[-1] - valid[0] >= ABSENCE_DELAY»; riga 160: «\"ambiguo\": \"Non si risottomette: usare --riconcilia.\"»; riga 317: «ap.add_argument(\"--ssh\", default=\"ssh leonardo\", ...)».",
+     "correzione": "«il primo --riconcilia almeno 10 minuti dopo l'invio, il secondo almeno 10 minuti dopo il primo, con la stessa opzione --ssh del comando d'invio; si reinvia solo se lo stato è diventato `assente`»."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 69-70; letture5_ssh_nodi_20261203.sh riga 18",
+     "cosa": "La frase «Dal 01/09 non abbiamo mai richiesto un job senza GPU su boost_usr_prod» si basa su un «nessuno» che lo script stampa anche quando sacct fallisce: lo stderr va su /dev/null e il codice d'uscita di sacct non viene stampato. Il filtro, inoltre, esclude i job mona_/evalf_/evalb_/t1_/t2_: la frase vale per i job rimasti dopo questo filtro, e la nota non lo dice.",
+     "prova": "letture5_ssh_nodi_20261203.sh riga 18: «sacct -X -n -P -S 2026-09-01 ... 2>/dev/null | awk ... $2 !~ /^(mona_|evalf_|evalb_|t1_|t2_)/ ... if (length(n)==0) print \"nessuno\"}»",
+     "correzione": "Aggiungere l'uscita di sacct nella lettura, oppure scrivere «nessuno, esclusi i job di altri progetti (mona_, evalf_, evalb_, t1_, t2_); uscita di sacct non registrata»."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 68-69 e 105",
+     "cosa": "Il --test-only delle 20:05:32 ha usato lo script com'era in quel momento, cioè la prima versione, prima delle correzioni: nel primo giro la prova d'invio contava 106 righe. Lo script corrente ha 112 righe. La convalida vale per lo script attuale solo se le direttive #SBATCH non sono cambiate, e la nota non lo dice.",
+     "prova": "stima_scheduler_20261203.sh riga 10: lo script è passato su stdin («< \"$JOB\"»); stima_scheduler_20261203.out.txt riga 2: «03/12/2026 20:05:32»; esito_lettori.json riga 175: «lo script arriva intero (106 righe su 106)»; prova_invio_sonda.out.txt riga 14: «112 (file: 112)».",
+     "correzione": "Scrivere che il --test-only è stato fatto sulla prima versione, con direttive uguali a quelle attuali (righe 2-11), oppure ripeterlo sulla versione congelata."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 93-101",
+     "cosa": "La nota separa un rifiuto «della forma senza GPU» (reinvio con una GPU) da «qualunque altro rifiuto» (stop), ma non dice in anticipo da quale messaggio di sbatch si riconosce il primo caso. Per il submitter sono tutti e due «rifiutato» (classify, riga 185), quindi la scelta la fa chi legge, dopo il fatto.",
+     "prova": "submit_job.py riga 185: «if code not in (None, 0, 255) and \"sbatch: error\" in err ...: return \"rifiutato\", None»; la nota non cita nessun testo d'errore.",
+     "correzione": "Fissare prima il criterio: per esempio, reinvio con GPU solo se lo stderr parla di GPU/gres o di risorse GPU obbligatorie; ogni altro messaggio porta allo stop."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 19-21",
+     "cosa": "«lo stesso ID non riparte finché quelle cartelle esistono (righe 284-285)» è impreciso. Il controllo delle righe 284-285 riguarda la cella (control/<cella> e archivio), non l'ID SLURM o logico. L'ID logico è monouso già nel submitter. Inoltre preserve() crea anche l'archivio <braccio>/19618 (riga 247), che la frase non nomina, ma «quelle cartelle» lo comprende.",
+     "prova": "contrastive_long_jobs.py riga 284: «if control.exists() or archive.exists() or (endpoint == 5000 and out.exists()):»; riga 247: «archive.mkdir(parents=True, exist_ok=False)».",
+     "correzione": "«la stessa cella non riparte finché esistono control/<cella> e l'archivio <braccio>/19618 creato da preserve() (righe 247 e 284-285)»."
+    }
+   ],
+   "confermati": [
+    "Controllore (clone d58b12f0): righe 164-165 sacct con timeout=30, righe 166-167 confronto con [slurm_id, job_id(initial_cell), \"COMPLETED\", \"0:0\"]; riga 202 «if endpoint == 19618:»; riga 294 control.mkdir; righe 307-312 eccezione raccolta; riga 320 preserve; righe 284-285 «inspect it; no implicit retry».",
+    "Q2 dello script (righe 58-59 e 66) è identica alle righe 164-167 del controllore; i moduli e il venv di Q2 sono quelli del launcher (contrastive_long_training.sbatch righe 19-23).",
+    "letture5: ora 20:22:33 (riga 1); hostbasedauthentication no per lrdn3000 (riga 15); ~/.ssh vuota (righe 24-26); riga di riferimento e uscita 0 (righe 53-54); invio e partenza 16:18:03, fine 16:24:22 il 27/11 in boost_qos_dbg (riga 56); «nessuno» (riga 51); QOS debug con 4 inviati e 2 in esecuzione per utente (riga 47); 0 job in debug (riga 73).",
+    "letture6: checkout 66101553 COMPLETED 0:0; 66101775 C0, 66101777 CN, 66101801 CR inviati alle 20:15:51, 20:15:53 e 20:15:56, PENDING per Priority; partenza stimata uguale all'ora della lettura, 20:21:05.",
+    "stima_scheduler: 20:05:32, debug 2026-12-04T05:04:32 (8 h 59 min dopo), normal 2026-12-10T21:32:33, 0 job in coda e 0 in accounting. stima_scheduler_training: 20:08:35, 2026-12-10T22:57:37; la forma (32 core, 4 GPU, 240G, 02:55:00, normal) corrisponde al .sh.",
+    "commit_in_esecuzione.out.txt: 08f92811 ha come unico genitore d58b12f0, cambia 1 file (release_binding.json, +13), i tre file sono «uguali», EXPECTED_SHA delle prime fasi nel ledger = 08f92811.",
+    "cerca_sacct_nel_codice.out.txt: in src/ 0 righe; l'unica riga che esegue sacct nei file della release e nel launcher è contrastive_long_jobs.py:164.",
+    "sha256 2cb207c5...a43a7a e 112 righe: coincidono con prova_invio_sonda.out.txt righe 8, 11 e 14; il Read dello script mostra 112 righe.",
+    "Prova a secco del job: 19 scenari; A=3 (risposta_giusta, mktemp_fallisce, diagnostica_muta), B=7, N=9; uscita 0 in tutti; ogni esito segue la regola.",
+    "Prova a secco dell'invio: 978 cartelle, impronta del ledger 6abb93cd21affbb9 prima e dopo, 0 voci SONDA; reinvio con --dopo-rifiuto, --gres=gpu:1 e gpu_ore 0.084.",
+    "esito_lettori.json: 9+8+7+7 = 31 rilievi; 2 bloccanti, 17 minori (5+3+5+4), 12 note (2+5+2+3).",
+    "Costi: 1/32 di nodo × 32 × 5/60 = 0,083 ore locali; 1 GPU = R 1/4 = 8 core equivalenti × 5/60 = 0,67; 5/60 = 0,0833, arrotondato a 0,084 GPU-ore. La regola di addebito CINECA (hpc_intro.html, Billing Policy) usa T·N·R·C con R = massimo delle frazioni allocate (CPU, GPU, memoria) e C = 32 sul Booster, secondo il riassunto di WebFetch. La memoria (2G su 514000 MB) non cambia R.",
+    "Saldo: review riga 262 «Saldo del progetto alle 18:24: 1.354.182 ore locali consumate su 2.000.000»; 2.000.000 - 1.354.182 = 645.818. Il tetto di 131 GPU-ore è nella review, riga 27.",
+    "Durata massima 2 min 20 s: 30 (Q2) + 35 (Q1 con -k 5) + 25 + 25 + 25 (diagnostica) = 140 s; marcata come stima dell'autore.",
+    "FAQ CINECA: secondo il riassunto di WebFetch, su Leonardo l'ssh verso un nodo può essere negato anche con un job in esecuzione, e serve una coppia di chiavi generata sul cluster con la chiave pubblica in ~/.ssh/authorized_keys. È coerente con la nota."
+   ],
+   "non_verificabili": [
+    "Citazione letterale della FAQ («now mandatory to have a pair of SSH keys generated inside Leonardo cluster») e titolo esatto «Billing policy»/«Billing Policy»: WebFetch si è rifiutato di riportare il testo alla lettera e ha dato solo un riassunto. Da riverificare sulla pagina.",
+    "Che lo sha256 del file attuale sia ancora 2cb207c5...: non posso calcolarlo senza eseguire nulla. Il numero di righe (112) torna con il Read.",
+    "La citazione di Simone «Sì, falla» e la domanda a cui risponde: non sono in nessun file di evidenza della cartella.",
+    "Le scadenze dei certificati ssh (21:26, 21:58): nessuna evidenza allegata.",
+    "Che le direttive #SBATCH della prima versione, convalidate con --test-only, siano identiche a quelle attuali: la prima versione non è nella cartella.",
+    "Il comportamento reale di module (Lmod) sotto set -u in un job batch, e se BASH_FUNC_module arriva con --export=ALL: serve un'esecuzione."
+   ]
+  }
+ },
+ {
+  "lente": "secondo-giro:script_e_regola",
+  "esito": {
+   "verdetto": "Lo script corretto regge. In nessun percorso che ho ricostruito stampa un esito diverso da quello che prevede la regola A/B/N, e la lettura di Q2 è identica alla riga 164-166 del controllore. Restano un rilievo minore, sul modo in cui la regola legge l'indizio «Q1 uguale», e alcune note su casi rari e sulla copertura del controllo dell'ambiente.",
+   "rilievi": [
+    {
+     "gravita": "minore",
+     "dove": "sonda_sacct_nodo_job.sbatch riga 98; sonda_sacct_nodo_20261203.md riga 123 (colonna B, «Indizi»)",
+     "cosa": "Q1 si esegue dopo Q2. Se Q2 fallisce per un rallentamento o un'interruzione breve dell'accounting (TimeoutExpired, oppure CalledProcessError con «Connection timed out») e il servizio torna prima di Q1, Q1 risulta UGUALE. Lo script e la nota leggono questo caso come «problema probabilmente nell'ambiente dei training», che in quel caso sarebbe falso. La regola non dice di guardare prima il tipo d'errore stampato da Q2.",
+     "prova": "Script riga 98: «Q1=$Q1 (UGUALE: indizio che il problema sia nell'ambiente dei training; ...)». Nota riga 123: «Q1 uguale = il problema è probabilmente nell'ambiente dei training». Nota righe 129-130: «Un'interruzione momentanea all'ora della sonda dà B anche se il servizio è normalmente raggiungibile».",
+     "correzione": "Nella riga B della nota, e nel motivo stampato dallo script, aggiungere: «Q1 uguale indica l'ambiente solo se l'errore di Q2 non è un timeout o un errore di connessione; con TimeoutExpired o un errore di rete vale come interruzione momentanea, che si chiarisce solo ripetendo la prova». Basta toccare il testo: l'esito B non cambia."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_job.sbatch righe 60-63 e 75; nota riga 124 (colonna N)",
+     "cosa": "Ci sono due classificazioni che la regola non nomina. (1) Ogni uscita del sottoshell diversa da 0, 3, 4 e 10 diventa NON_ESEGUITA, quindi N. Ma Python può essere ucciso da un segnale mentre la lettura è già partita (OOM nel limite di 2G, SIGTERM): in quel caso Q2 è stata eseguita, mentre la regola fa scattare N solo se Q2 non è stata eseguita. (2) Il ramo except Exception trasforma in 4, quindi B, anche errori che non vengono da sacct, per esempio un fork fallito (BlockingIOError) o il TypeError su text= se python3 fosse quello di sistema 3.6.8. Sono casi rari; il nome dell'eccezione stampato nel log li distingue.",
+     "prova": "Script riga 60: «except Exception as exc:  # sacct assente, uscita diversa da 0, nessuna risposta entro 30 secondi». Riga 75: «*) Q2=NON_ESEGUITA;;». letture5 riga 61: «python3 di sistema: /usr/bin/python3 Python 3.6.8».",
+     "correzione": "Una frase nella nota: «un'uscita da segnale (128+n) durante Q2 e le eccezioni di Python che non vengono da sacct si leggono dalla riga ‘errore:’ o dall'uscita, e si riferiscono come tali». Non serve cambiare lo script."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_job.sbatch riga 85",
+     "cosa": "La legenda dice che 124 significa «nessuna risposta entro 30 secondi». Con timeout -k 5 GNU, se sacct ignora SIGTERM e viene ucciso con KILL, l'uscita è 137 e non 124. L'esito non cambia (Q1 diventa comunque DIVERSA), ma chi legge il log potrebbe non riconoscere il silenzio di sacct.",
+     "prova": "Riga 83: «timeout -k 5 30 sacct ...». Riga 85: «(124 = nessuna risposta entro 30 secondi; 127 = sacct assente)».",
+     "correzione": "Legenda: «124 o 137 = nessuna risposta entro 30 secondi (137 se è servito il KILL)»."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md righe 13-15; controlli/cerca_sacct_nel_codice.sh riga 15",
+     "cosa": "La nota dice che quei file «non modificano PATH, LD_LIBRARY_PATH né l'ambiente». La regex usata per il controllo è più stretta di questa frase: non trova os.environ.setdefault, os.environ.pop né del os.environ. Inoltre non copre i moduli che il controllore importa nello stesso processo prima della riga 164: release.contrastive_long_readout (riga 150), contrastive_prepare (riga 181) e, tramite questo, wearusfm.training.run e gli altri moduli di src/. Per sacct contano solo questi; contrastive_run.py gira dopo, in un sottoprocesso.",
+     "prova": "cerca_sacct_nel_codice.sh riga 15: grep -n -E \"os\\.environ\\[[^]]+\\] *=|os\\.environ\\.update|os\\.putenv|LD_LIBRARY_PATH|export PATH\". contrastive_long_jobs.py riga 150: «from release.contrastive_long_readout import verify_phase»; riga 181: «from contrastive_prepare import source_digest». contrastive_prepare.py riga 21: «from wearusfm.training import run as R».",
+     "correzione": "Restringere la frase della nota a ciò che la regex controlla (assegnazioni dirette, update, putenv, PATH, LD_LIBRARY_PATH nei file elencati). In alternativa, allargare la regex a setdefault, pop e del e ai moduli di src/ importati prima della lettura."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_job.sbatch righe 40-68 contro contrastive_long_training.sbatch righe 13-24 e lib_code_dir.sh righe 60-63",
+     "cosa": "Le differenze di ambiente fra Q2 e il launcher sono queste. Nessuna dovrebbe cambiare la risposta di sacct, che ha argomenti espliciti e lo stesso PATH. (a) Il launcher usa set -e, il sottoshell della sonda no: un comando fallito dentro activate fermerebbe il launcher ma non la sonda. (b) La sonda non chiama code_dir_setup: la cartella di lavoro è quella da cui è stato fatto l'invio (probabilmente $HOME) invece di CODE_DIR, e non ci sono PYTHONPATH=CODE_DIR/src né WEARUSFM_CODE_*. Con «python3 -», sys.path[0] è la cartella corrente: un file subprocess.py o time.py in quella cartella vincerebbe sulla libreria standard. (c) Nel controllore la prima chiamata a SLURM è scontrol (riga 292), poi vengono gli import di torch e di src; nella sonda no. (d) La sonda ha 1 core e nessuna GPU, mentre il launcher ha 32 core, 4 GPU e --signal=B:USR1@180.",
+     "prova": "Launcher riga 13: «set -euo pipefail»; righe 17-18: lib_code_dir.sh e code_dir_setup. lib_code_dir.sh righe 60-61: «cd \"$CODE_DIR\"» e «export PYTHONPATH=\"$CODE_DIR/src...\"». Script riga 29: «set -uo pipefail»; riga 50: «python3 - \"$REF_ID\" \"$REF_NAME\" <<'PY'».",
+     "correzione": "Elencare queste differenze nella nota, fra le cose che la prova non dice. In alternativa, e senza toccare la logica, mettere «cd /» oppure usare «python3 -I -» per togliere la cartella corrente da sys.path. Attenzione: -I ignorerebbe anche PYTHONPATH, che però nella sonda non è impostato."
+    },
+    {
+     "gravita": "nota",
+     "dove": "sonda_sacct_nodo_20261203.md riga 122 (colonna A)",
+     "cosa": "La regola non dice come leggere il caso A con Q1=DIVERSA: lo script stampa A senza guardare Q1 (righe 95-96). È coerente con «Decide Q2», ma un A con Q1 diversa (accounting che cade fra le due letture, o un ambiente del job diverso da quello dei training) andrebbe riferito, non taciuto.",
+     "prova": "Script righe 95-96: «elif [ \"$Q2\" = UGUALE ]; then ESITO=A; ...»; il motivo stampato non riporta Q1.",
+     "correzione": "Aggiungere alla riga A della nota: «se Q1 è DIVERSA lo riferisco insieme all'esito»; facoltativo: includere Q1=$Q1 nel motivo di A."
+    }
+   ],
+   "confermati": [
+    "sonda_sacct_nodo_job.sbatch righe 58-59 contro contrastive_long_jobs.py righe 164-165: stessi argomenti di sacct (-X -n -P -j <id> -o JobIDRaw,JobName,State,ExitCode), text=True, timeout=30, .strip().split(\"|\"), stessa chiamata check_output.",
+    "Il confronto della riga 66 della sonda, row == [slurm_id, name, \"COMPLETED\", \"0:0\"], è equivalente a quello della riga 166 del controllore, con job_id(initial_cell) al posto di name; sys.argv[1] e [2] sono stringhe, come slurm_id nel controllore.",
+    "Moduli e venv di Q2 (module purge, profile/deeplrn, cineca-ai/4.3.0, $WORK/venv_wearusfm, export OMP/OPENBLAS/MKL/PYTHONDONTWRITEBYTECODE) sono gli stessi, nello stesso ordine, di contrastive_long_training.sbatch righe 19-23.",
+    "Tabella dei percorsi costruita dallo script. Riga corretta → A. Errore di sacct, sacct assente, timeout, riga diversa o vuota → B. Moduli o module assenti, WORK vuota o non definita, activate illeggibile → uscita 10 → N. Variabile non definita dentro activate (set -u) o python3 che non parte → altra uscita → N. Partizione diversa o hostname non lrdn* → N, con precedenza su Q2. mktemp che fallisce → /dev/null e nessun effetto sull'esito. scontrol o getent muti → diagnostica dopo l'esito, nessun effetto. Job ucciso prima della riga 102 → nessuna riga ESITO_SONDA → N per la regola. Tutti coerenti con la tabella A/B/N della nota (righe 117-124).",
+    "Costrutti per bash 4.4 e strumenti GNU: heredoc <<'PY' dentro ( ), con terminatore in colonna 0 alla riga 67; exit nel sottoshell che non chiude il job; Q1_OUT=$(...); Q1_RC=$? che prende l'uscita della sostituzione; date +%s%N e timeout -k supportati da GNU coreutils; nessuna espansione non protetta sotto set -u (WORK alle righe 45-46 con test prima; EXPECTED_SHA e SLURM_* con default); senza set -e, pipefail sulle righe 105-106 non ferma il job; module è una funzione anche nella shell d'invio (letture5 riga 62: «module is a function»); il launcher usa module sotto lo stesso set -u.",
+    "Durata massima prima della riga ESITO: circa 30 s (Python) + 35 s (Q1 con -k), più il caricamento dei moduli; diagnostica al massimo 3x25 s. In tutto 2 minuti e 20 secondi più i moduli, come scritto alla riga 63 della nota, sotto il limite --time=00:05:00.",
+    "prova_sonda_job.out.txt: 19 scenari («scenari eseguiti: 19»). Contati io: 3 A (risposta_giusta, mktemp_fallisce, diagnostica_muta), 7 B (errore_di_rete, riga_diversa, risposta_vuota, solo_ambiente_rotto, riga_diversa_solo_nel_venv, nessuna_risposta_in_30_secondi, sacct_assente), 9 N (moduli_non_caricati, module_purge_fallisce, partizione_sbagliata, nodo_non_di_calcolo, nodo_sbagliato_e_lettura_fallita, work_non_definita, activate_con_variabile_non_definita, python_non_parte, funzione_module_assente). «uscita del job: 0» in tutti e 19. Ogni esito è quello previsto dalla regola.",
+    "Nota riga 11 e controllore riga 202: la lettura c'è solo per endpoint == 19618. Nota righe 19-21: control.mkdir alla riga 294, errore raccolto alle righe 307-312, preserve alla riga 320, blocco «no implicit retry» alle righe 284-285: tutto verificato nel clone.",
+    "commit_in_esecuzione.out.txt: 08f92811 ha come unico genitore d58b12f0, cambia solo release_binding.json, e i tre file della lettura sono «uguali».",
+    "letture5: riga di riferimento 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0 (riga 53); Submit, Start ed End del 27/11 dalle 16:18:03 alle 16:24:22 (riga 56); 0 job in boost_qos_dbg (riga 73); cartella dei log presente (riga 58); /usr/bin/timeout, sacct, scontrol, getent, mktemp presenti (righe 63-67).",
+    "stima_scheduler_20261203.out.txt: richiesta in debug alle 20:05:32, partenza stimata 2026-12-04T05:04:32, cioè 8 ore e 59 minuti dopo; in normal 2026-12-10T21:32:33. Coincide con la nota, righe 105-106.",
+    "submit_job.py: --job-name e --comment imposti dal submitter (riga 224), quindi il log si chiama SONDA-SACCT-NODO-20261203_<jobid>.out; codice_sha preso da EXPECTED_SHA solo se fatto di 40 cifre esadecimali minuscole (riga 192), come richiede la nota alla riga 83."
+   ],
+   "non_verificabili": [
+    "sha256 e numero di righe dello script (la nota dice 112 righe e 2cb207c5...): non posso calcolarli senza eseguire comandi. La Read mostra una riga 113 vuota dopo «exit 0»: probabilmente è solo il ritorno a capo finale, ma va controllato con wc -l e shasum.",
+    "Se gli import fatti dal controllore prima della riga 164 (contrastive_long_readout, contrastive_prepare, wearusfm.training.run e torch) modificano os.environ: senza grep non ho potuto leggere tutti i moduli di src/.",
+    "Comportamento reale di Lmod e del venv sotto set -u su Leonardo, codice d'uscita di bash 4.4 per una variabile non definita (1 o 127: in tutti e due i casi l'esito è N) e formato di hostname sui nodi lrdn: richiedono il cluster.",
+    "Se dalla shell non interattiva di ssh partono le stesse variabili (WORK, LMOD_CMD, BASH_FUNC_module) per la sonda e per i training: lo indica letture5 riga 62, ma non l'ho visto nell'ambiente di un job.",
+    "Se sbatch accetta davvero un job senza GPU su boost_usr_prod: --test-only non dimostra che il plugin job_submit lo accetti. È fuori dalla mia lente e la nota prevede già il caso del rifiuto."
+   ]
+  }
+ }
+]

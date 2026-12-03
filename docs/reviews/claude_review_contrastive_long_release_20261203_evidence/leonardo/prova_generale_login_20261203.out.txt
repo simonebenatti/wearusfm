@@ -1,0 +1,37 @@
+impronta dello script eseguito: fdd27402e27306a9dead0c343b0766fe72b39eb519e76e345951c800d8e8a943
+login: login05.leonardo.local; bash 4.4.20(1)-release; WORK=/leonardo_work/IscrB_WearUsFM
+sonda sacct da un nodo di calcolo, sola lettura
+job ? nome ? partizione ? qos ? codice non dichiarato
+nodo login05.leonardo.local 03/12/2026 20:36:40
+riga attesa: 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0
+== Q2, per prima: ambiente del launcher dei training, stessa riga Python del controllore
+Loading cineca-ai/4.3.0
+  Loading requirement: cuda/12.1 nccl/2.19.1-1--gcc--12.2.0-cuda-12.1
+    cudnn/8.9.7.29-12--gcc--12.2.0-cuda-12.1 gcc/12.2.0-binut2.41
+    openmpi/4.1.6--gcc--12.2.0 bzip2/1.0.8-gp5wcz5 libmd/1.0.4-wja3f5q
+    libbsd/0.11.7-cgxjopl expat/2.5.0-bptl3xw ncurses/6.4-asx3jea
+    readline/8.2-nyw6mp6 gdbm/1.23-fs6otck libiconv/1.17-d7yvx2s
+    xz/5.4.1-hubmwr5 zlib-ng/2.1.4-6htiapk libxml2/2.10.3-5eeeokp
+    pigz/2.7-bopr5vp zstd/1.5.5-gawytfl tar/1.34-amqus5s gettext/0.22.3-2g7elif
+    libffi/3.4.4-6r7brdq libxcrypt/4.4.35-ss2rzin sqlite/3.43.2
+    util-linux-uuid/2.38.1-jkdi7kv python/3.11.6--gcc--8.5.0 cmake/3.27.7
+    openjdk/11.0.20.1_1
+moduli: Currently Loaded Modulefiles: profile/base profile/deeplrn cuda/12.1 nccl/2.19.1-1--gcc--12.2.0-cuda-12.1 cudnn/8.9.7.29-12--gcc--12.2.0-cuda-12.1 gcc/12.2.0-binut2.41 openmpi/4.1.6--gcc--12.2.0 bzip2/1.0.8-gp5wcz5 libmd/1.0.4-wja3f5q libbsd/0.11.7-cgxjopl expat/2.5.0-bptl3xw ncurses/6.4-asx3jea readline/8.2-nyw6mp6 gdbm/1.23-fs6otck libiconv/1.17-d7yvx2s xz/5.4.1-hubmwr5 zlib-ng/2.1.4-6htiapk libxml2/2.10.3-5eeeokp pigz/2.7-bopr5vp zstd/1.5.5-gawytfl tar/1.34-amqus5s gettext/0.22.3-2g7elif libffi/3.4.4-6r7brdq libxcrypt/4.4.35-ss2rzin sqlite/3.43.2 util-linux-uuid/2.38.1-jkdi7kv python/3.11.6--gcc--8.5.0 cmake/3.27.7 openjdk/11.0.20.1_1 cineca-ai/4.3.0 
+python3: /leonardo_work/IscrB_WearUsFM/venv_wearusfm/bin/python3 Python 3.11.6; sacct: /usr/bin/sacct
+riga letta: 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0
+secondi: 0.297
+Q2=UGUALE (uscita 0: 0 riga uguale; 3 riga diversa; 4 errore, assenza o silenzio di sacct; 10 moduli o venv non caricati; altro: la shell o Python si sono fermati prima della lettura)
+== Q1, dopo: ambiente del job cosi' com'e', da bash, un tentativo, limite 30 secondi
+sacct: /usr/bin/sacct
+uscita: 0 (124 o 137 = nessuna risposta entro 30 secondi, 137 se e' servito il KILL; 127 = sacct assente); millisecondi: 272
+stdout: 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0
+stderr: 
+Q1=UGUALE
+ESITO_SONDA=N (il job non e' su un nodo di calcolo di boost_usr_prod)
+== diagnostica, dopo l'esito
+  AccountingStorageHost   = slurm-slurmdbd.userservices.svc.kube.local
+  AccountingStoragePort   = 6819
+  AccountingStorageType   = accounting_storage/slurmdbd
+  slurm-slurmdbd.userservices.svc.kube.local visto dal nodo: nome risolto
+fine 03/12/2026 20:36:43
+uscita di ssh: 0
