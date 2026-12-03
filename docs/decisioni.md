@@ -7425,3 +7425,27 @@ Ricetta storica25/50 e schedule49046 invariati. Primari/soglie conservati; inter
 dose×taglia solo descrittiva, senzaIC. Nessun nuovo seme, loss, target, fine-tuning,
 selezione del checkpoint o proseguimento oltre49046. La review non modifica codice
 né invia job; l'operatore raccoglie gli esiti e li restituisce alla chat scientifica.
+
+## 03/12/2026 — Scaling49k: lettura finale, vantaggio contenuto del 300M
+
+Alla consegna operativa di Claude c006ef86, GPT legge il confronto 66041621
+concluso e applica i criteri prespecificati. EPN612 naturale: +0,9406 pp
+[0,4501; 1,4862]. E_dyn: −0,008714 [−0,011782; −0,005989], riduzione
+relativa 1,10877%. Entrambi i primari favoriscono il 300M; la posa non
+raggiunge il beneficio pratico del 2%. P1/P2 sostengono la non inferiorità
+con margine 1 pp. Proiezione secondaria: vantaggio EPN non più dimostrato,
+vantaggio dinamico quasi interamente conservato. L'interazione dose×taglia
+resta solo descrittiva, senza IC o decisione inferenziale.
+
+La lettura rivaluta favorevolmente il 300M rispetto all'esito irrisolto a
+19k, con effetto piccolo e dinamica ancora attenuata. Il 300M è il riferimento
+migliore fra i due sui primari naturali di questa prova; GPT raccomanda di
+conservare il 30M per esplorazioni meno costose e di verificare poi sul 300M
+le modifiche promettenti. È una raccomandazione scientifica da discutere,
+non l'approvazione di nuove campagne. Nessuna prosecuzione oltre 49.046,
+replica con nuovi semi o modifica di ricetta viene lanciata o autorizzata qui.
+
+Due verifiche indipendenti locali confermano risultati, lettura e provenienza.
+Readout: docs/reviews/scaling_49046_final_scientific_results_20261203.md;
+scalari e pin: results/infra/scaling_49046_20261118/science_readout_20261203/final_scientific_readout.json.
+Claude ha operato la catena; GPT ha svolto questa lettura in sola lettura.

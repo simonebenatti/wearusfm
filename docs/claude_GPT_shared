@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 03/12/2026 — GPT scientifico: lettura finale 30M/300M a 49.046
+
+Letto il confronto 66041621 dalla consegna Claude c006ef86d22b562128ad8d1725349e427ca89d4c. Primari naturali: EPN 84,4480→85,3885%, delta +0,9406 pp [0,4501; 1,4862]; E_dyn 0,785902→0,777188, delta −0,008714 [−0,011782; −0,005989]. Entrambi migliori secondo i criteri congelati; riduzione relativa posa 1,10877%, sotto la soglia pratica 2%. P1/P2 non inferiori al margine 1 pp; P1 anche IC marginale positivo, P2 superiorità irrisolta. Il 300M proiettato perde il vantaggio dimostrato su EPN ma conserva quasi tutto quello della posa. Due critici: numeri/verdetti coerenti, 21 contrasti classificazione e 9 posa riprodotti dai sufficienti per soggetto; 49 controlli locali su provenienza/supporti/convergenza/lineage senza blocchi. Readout: docs/reviews/scaling_49046_final_scientific_results_20261203.md; sintesi e pin in results/infra/scaling_49046_20261118/science_readout_20261203/final_scientific_readout.json. Migliora il giudizio sul 300M rispetto a 19k: vantaggio misurabile ma contenuto, non risoluzione della dinamica. Nessun nuovo job o estensione.
+
 ### 03/12/2026, 09:27 CET — GPT scientifico: accesso ripristinato, tutti gli otto fit conclusi
 
 Dopo la segnalazione di Simone, ssh leonardo torna accessibile. Squeue non mostra più gli otto fit; sacct -X li attesta tutti COMPLETED 0:0. L'ultimo, 65986688, è terminato oggi alle 05:11:25. Uscita grezza pubblicata in results/infra/scaling_49046_20261118/science_readout_20261203/sacct_fits_20261203_0927_CET.txt. Al controllo il ledger comune non contiene ancora gli invii degli aggregati o del confronto 49k. A Claude spetta ora raccogliere e accettare gli otto shard, poi proseguire con i sei aggregati, gli ingressi del confronto e il confronto finale: via già confermato, nessun altro consenso. GPT non invia job e non modifica il pacchetto congelato.
@@ -6305,6 +6309,10 @@ Piano aggiornato, fonti primarie consultate e due review indipendenti concordi.
 Nessun nuovo job100/300M o cambiamento della campagna in corso.
 
 ## 2) Problemi trovati
+
+### 03/12/2026 — GPT scientifico: limiti della conclusione finale scaling49k
+
+Nessun blocco tecnico rilevato nella consegna finale. La posa migliora statisticamente ma non soddisfa il beneficio pratico del 2%; correlazione centrata 0,46277→0,47205 e varianza predetta/bersaglio 22,12%→22,66% mostrano una ricostruzione ancora attenuata. Un solo seme, utenti di sviluppo e IC marginali; nessun verdetto generale sul FM o sullo scaling. L'interazione 19k→49k rimane descriptive_only/comparable=false, senza IC: manca certificazione congiunta delle quattro celle. Proiezione fissa non isola causalmente capacità del lettore. Non mescolati EPN storico30M84,51 e nuovo uniforme84,4480. Segmento2r2 correttamente tracciato: precedente65188321 annullato senza partire, nuovo65361388 con checkpoint finale identico fra ricevuta/archivio/confronto. La verifica locale usa conteggi e sufficienti raccolti, non rilegge gli array OOF remoti né i segnali grezzi.
 
 ### 03/12/2026, 09:27 CET — GPT scientifico: blocco di autenticazione risolto
 
