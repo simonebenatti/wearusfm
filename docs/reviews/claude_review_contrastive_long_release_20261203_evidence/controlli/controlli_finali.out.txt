@@ -1,0 +1,28 @@
+== 1. submitter comune del Mac contro quello del commit esaminato
+   commit : 814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82
+   comune : 814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82
+   uguali : True
+== 2. metriche dei benchmark e stima dell'archivio su WORK
+   C0: 576 righe, 8645448 byte, 15009 byte per riga
+   CN: 576 righe, 8656888 byte, 15029 byte per riga
+   CR: 576 righe, 8650634 byte, 15018 byte per riga
+   metriche stimate: 75 MB a 5.000 righe, 295 MB a 19.618 righe
+   archivio stimato: 1.30 GB per braccio, 3.89 GB per i tre bracci
+== 3. comando di lettura anticipata di O-B (stessa funzione del lettore di chiusura)
+   file completo piu' 24 righe (600 righe): ACCETTATO, valori confrontati 2086
+   file ancora corto (300 righe): ValueError: O-B: missing update 301
+   scarto di 1 ULP (ultimo bit del float) su grad_norm al passo 129: ValueError: O-B: update 129 grad_norm: historical 5.5954347717072155, observed 5.595434771707216
+== 4. limite del trainer (tempo richiesto meno 300 s) contro la proiezione
+   C0-5000: proiezione 6615 s, limite 10200 s, margine 54.2%, GPU-ore attese 7.35, richieste 11.67
+   C0-19618: proiezione 19340 s, limite 29100 s, margine 50.5%, GPU-ore attese 21.49, richieste 32.67
+   C0: 1.323 s per aggiornamento; 576 passi in 12.7 minuti, 5.000 in 110 minuti
+   CN-5000: proiezione 6537 s, limite 9900 s, margine 51.5%, GPU-ore attese 7.26, richieste 11.33
+   CN-19618: proiezione 19111 s, limite 28800 s, margine 50.7%, GPU-ore attese 21.23, richieste 32.33
+   CN: 1.307 s per aggiornamento; 576 passi in 12.6 minuti, 5.000 in 109 minuti
+   CR-5000: proiezione 6405 s, limite 9900 s, margine 54.6%, GPU-ore attese 7.12, richieste 11.33
+   CR-19618: proiezione 18726 s, limite 28200 s, margine 50.6%, GPU-ore attese 20.81, richieste 31.67
+   CR: 1.281 s per aggiornamento; 576 passi in 12.3 minuti, 5.000 in 107 minuti
+== 5. ingressi piccoli: impronte lette su Leonardo alle 18:24 contro quelle fissate nel pacchetto
+   C0: {'manifest': True, 'scales': True, 'window_seconds': True, 'pose_stats': True}
+   CN: {'manifest': True, 'scales': True, 'window_seconds': True, 'pose_stats': True}
+   CR: {'manifest': True, 'scales': True, 'window_seconds': True, 'pose_stats': True}

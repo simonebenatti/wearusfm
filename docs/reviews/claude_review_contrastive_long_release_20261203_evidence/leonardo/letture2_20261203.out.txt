@@ -1,0 +1,73 @@
+03/12/2026 18:46:01
+login05.leonardo.local
+== accounting e controller di SLURM (dove risponde sacct)
+AccountingStorageBackupHost = (null)
+AccountingStorageHost = slurm-slurmdbd.userservices.svc.kube.local
+AccountingStorageExternalHost = (null)
+AccountingStoragePort = 6819
+AccountingStorageType = accounting_storage/slurmdbd
+ClusterName = leonardo
+PrologFlags = Alloc,Contain,X11
+SlurmctldHost[0] = slurm-controller(10.128.255.x)
+SlurmctldParameters = enable_configless
+== dove stanno i comandi SLURM sul login
+/usr/bin/sacct
+/usr/bin/scontrol
+/usr/bin/sbatch
+/usr/bin/squeue
+/usr/bin/srun
+slurm-25.05.9-BullSequana.2.1.el8.x86_64
+== nostri job passati su boost_usr_prod con QOS normal (precedenti)
+65188321|SCALING-49046-train-49046-20261118|boost_usr_prod|normal|10:00:00|00:00:00||CANCELLED
+65361388|SCALING-49046-train-49046-r2-20261126|boost_usr_prod|normal|10:00:00|08:01:15|billing=32,cpu=32,gres/gpu=4,mem=480G,node=1|COMPLETED
+65365592|TCND-d3t-wd-20261123|boost_usr_prod|normal|01:51:00|00:54:50|billing=8,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED
+65365594|TCND-d3l-wd-20261123|boost_usr_prod|normal|01:50:00|00:54:49|billing=8,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED
+65365595|TCND-d3s-wd-20261123|boost_usr_prod|normal|01:09:00|00:33:40|billing=8,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED
+65935853|SCALING-49046-extract-300m-pose-20261118|boost_usr_prod|normal|02:30:00|02:01:48|billing=8,cpu=8,gres/gpu=1,mem=100G,node=1|COMPLETED
+65935854|SCALING-49046-extract-300m-p1-20261118|boost_usr_prod|normal|02:00:00|00:29:34|billing=8,cpu=8,gres/gpu=1,mem=100G,node=1|COMPLETED
+65935855|SCALING-49046-extract-300m-p2-20261118|boost_usr_prod|normal|02:30:00|01:39:11|billing=8,cpu=8,gres/gpu=1,mem=100G,node=1|COMPLETED
+-- conteggio per QOS dei nostri job su boost_usr_prod dal 20/10 (senza quelli di un altro progetto)
+     43 boost_qos_dbg
+    281 normal
+== associazione dell'utente al progetto: QOS ammesse
+iscrb_wearusfm||boost_qos_bprod,boost_qos_dbg,boost_qos_lprod,normal|
+== limiti della partizione
+AllowQos=ALL QoS=boost_usr_prod DefaultTime=00:30:00 MaxNodes=64 MaxTime=1-00:00:00 State=UP DefMemPerCPU=15400 
+== ambiente del launcher sul login: risoluzione dei moduli python 'release' e 'contrastive_prepare' e comandi di sistema
+release -> None
+contrastive_prepare -> None
+contrastive_run -> None
+/usr/bin/sacct
+/usr/bin/scontrol
+/usr/bin/git
+/leonardo_work/IscrB_WearUsFM/venv_wearusfm/bin/python3
+== quota di WORK adesso
+                   993G      1T      0k       - 1266263       0       0       -
+                1041271312  1073741824       0       - 1266263       0       0       -
+== nostri job in coda adesso (senza quelli di un altro progetto)
+(fine elenco)
+== checkout di campagna esistenti (nomi) e dimensione dell'ultimo contrastivo
+w1cal-eval-20261019
+w1cal-eval-20261020
+w1cal-eval-20261021
+w1cat-20261015
+w1gd-20261014
+w1pf-20261015
+w1sel-20261016
+w1val-20261015
+== rinfresco di SCRATCH: date della posa e delle radici dei dati (primo livello)
+      1 2026-11-12
+2026-11-12 15:49 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose
+2026-11-12 15:38 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose
+2026-11-12 15:52 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2qwerty
+2026-11-12 15:28 /leonardo_scratch/large/userexternal/sbenatti/data/processed/hyser
+2026-11-12 15:52 /leonardo_scratch/large/userexternal/sbenatti/data/processed/kaifosh
+2026-11-12 15:51 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db10
+2026-11-12 15:28 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db2
+2026-11-12 15:51 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db3
+2026-11-12 15:51 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db4
+2026-11-12 15:28 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db6
+2026-11-12 15:28 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db7
+2026-11-12 15:52 /leonardo_scratch/large/userexternal/sbenatti/data/processed/ninapro_db8
+2026-11-12 15:41 /leonardo_scratch/large/userexternal/sbenatti/data/processed/zhang2026
+18:46:05

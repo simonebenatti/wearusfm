@@ -1,0 +1,64 @@
+##### test_real_ddp_resumes_all_thre0
+chiavi della ricevuta vera: ['after', 'arm', 'backward_failure', 'before', 'boundary_failure', 'failure', 'rank', 'schema', 'update', 'world_size'] | voci di confine: 14 = insieme atteso: True
+tipi: {'schema': 'str', 'arm': 'str', 'rank': 'int', 'world_size': 'int', 'update': 'int', 'failure': 'NoneType'} | voci non esadecimali a 64 cifre: []
+ACCETTATO  C0: quattro ricevute vere del backward preparatorio: 4 ricevute
+   riepilogo vero della ripresa: contrastive_resume_warmup={'policy': 'neutral_backward_v1', 'checkpoint_step': 2, 'applied_before_update': 3} stopped='max_steps' steps=4 world_size=4 workers_per_rank=0 batch_per_process=1 optimizer_updates=4 chiavi contrastive=['config', 'coverage_completed_blocks', 'coverage_failed_block', 'coverage_partial_block', 'expected_datasets', 'final_student_sha256', 'final_teacher_sha256', 'initial_sha256']
+   ricevute vere dei gruppi DDP al passo 2 (initial): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   ricevute vere dei gruppi DDP al passo 3 (resume): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   gruppi dopo la ripresa = gruppi della fase iniziale, su tutti i rank: True
+ACCETTATO  CN: quattro ricevute vere del backward preparatorio: 4 ricevute
+   riepilogo vero della ripresa: contrastive_resume_warmup={'policy': 'neutral_backward_v1', 'checkpoint_step': 2, 'applied_before_update': 3} stopped='max_steps' steps=4 world_size=4 workers_per_rank=0 batch_per_process=1 optimizer_updates=4 chiavi contrastive=['config', 'coverage_completed_blocks', 'coverage_failed_block', 'coverage_partial_block', 'expected_datasets', 'final_student_sha256', 'final_teacher_sha256', 'initial_sha256']
+   ricevute vere dei gruppi DDP al passo 2 (initial): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   ricevute vere dei gruppi DDP al passo 3 (resume): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   gruppi dopo la ripresa = gruppi della fase iniziale, su tutti i rank: True
+ACCETTATO  CR: quattro ricevute vere del backward preparatorio: 4 ricevute
+   riepilogo vero della ripresa: contrastive_resume_warmup={'policy': 'neutral_backward_v1', 'checkpoint_step': 2, 'applied_before_update': 3} stopped='max_steps' steps=4 world_size=4 workers_per_rank=0 batch_per_process=1 optimizer_updates=4 chiavi contrastive=['config', 'coverage_completed_blocks', 'coverage_failed_block', 'coverage_partial_block', 'expected_datasets', 'final_student_sha256', 'final_teacher_sha256', 'initial_sha256']
+   ricevute vere dei gruppi DDP al passo 2 (initial): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   ricevute vere dei gruppi DDP al passo 3 (resume): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   gruppi dopo la ripresa = gruppi della fase iniziale, su tutti i rank: True
+RIFIUTATO  CN: manca la ricevuta del rank 3: ValueError: O-C: expected exactly four warm-up receipts at update 5001
+RIFIUTATO  CN: una quinta ricevuta a un altro passo: ValueError: O-C: expected exactly four warm-up receipts at update 5001
+RIFIUTATO  CN: ricevute lette come braccio CR: ValueError: O-C: mismatched warm-up receipt for rank 0
+RIFIUTATO  CN: 'failure' valorizzato sul rank 1: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: 'backward_failure' valorizzato sul rank 2: ValueError: O-C: warm-up failure on rank 2
+RIFIUTATO  CN: 'boundary_failure' assente sul rank 0: ValueError: O-C: warm-up failure on rank 0
+RIFIUTATO  CN: una voce di confine diversa dopo il preparatorio: ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: prima e dopo uguali ma con una voce in meno: ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: gradienti presenti prima del preparatorio (grad_none falso): ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: impronta non esadecimale: ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: rank scritto come booleano: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: world_size 2: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: passo 5002 nel campo: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: schema diverso: ValueError: O-C: mismatched warm-up receipt for rank 1
+##### test_real_ddp_resumes_all_thre1
+chiavi della ricevuta vera: ['after', 'arm', 'backward_failure', 'before', 'boundary_failure', 'failure', 'rank', 'schema', 'update', 'world_size'] | voci di confine: 14 = insieme atteso: True
+tipi: {'schema': 'str', 'arm': 'str', 'rank': 'int', 'world_size': 'int', 'update': 'int', 'failure': 'NoneType'} | voci non esadecimali a 64 cifre: []
+ACCETTATO  C0: quattro ricevute vere del backward preparatorio: 4 ricevute
+   riepilogo vero della ripresa: contrastive_resume_warmup={'policy': 'neutral_backward_v1', 'checkpoint_step': 2, 'applied_before_update': 3} stopped='max_steps' steps=4 world_size=4 workers_per_rank=0 batch_per_process=1 optimizer_updates=4 chiavi contrastive=['config', 'coverage_completed_blocks', 'coverage_failed_block', 'coverage_partial_block', 'expected_datasets', 'final_student_sha256', 'final_teacher_sha256', 'initial_sha256']
+   ricevute vere dei gruppi DDP al passo 2 (initial): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   ricevute vere dei gruppi DDP al passo 3 (resume): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   gruppi dopo la ripresa = gruppi della fase iniziale, su tutti i rank: True
+ACCETTATO  CN: quattro ricevute vere del backward preparatorio: 4 ricevute
+   riepilogo vero della ripresa: contrastive_resume_warmup={'policy': 'neutral_backward_v1', 'checkpoint_step': 2, 'applied_before_update': 3} stopped='max_steps' steps=4 world_size=4 workers_per_rank=0 batch_per_process=1 optimizer_updates=4 chiavi contrastive=['config', 'coverage_completed_blocks', 'coverage_failed_block', 'coverage_partial_block', 'expected_datasets', 'final_student_sha256', 'final_teacher_sha256', 'initial_sha256']
+   ricevute vere dei gruppi DDP al passo 2 (initial): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   ricevute vere dei gruppi DDP al passo 3 (resume): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   gruppi dopo la ripresa = gruppi della fase iniziale, su tutti i rank: True
+ACCETTATO  CR: quattro ricevute vere del backward preparatorio: 4 ricevute
+   riepilogo vero della ripresa: contrastive_resume_warmup={'policy': 'neutral_backward_v1', 'checkpoint_step': 2, 'applied_before_update': 3} stopped='max_steps' steps=4 world_size=4 workers_per_rank=0 batch_per_process=1 optimizer_updates=4 chiavi contrastive=['config', 'coverage_completed_blocks', 'coverage_failed_block', 'coverage_partial_block', 'expected_datasets', 'final_student_sha256', 'final_teacher_sha256', 'initial_sha256']
+   ricevute vere dei gruppi DDP al passo 2 (initial): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   ricevute vere dei gruppi DDP al passo 3 (resume): 4 lette dal lettore vero, uguali fra i rank: True; gruppi 2, parametri 106, device cpu
+   gruppi dopo la ripresa = gruppi della fase iniziale, su tutti i rank: True
+RIFIUTATO  CN: manca la ricevuta del rank 3: ValueError: O-C: expected exactly four warm-up receipts at update 5001
+RIFIUTATO  CN: una quinta ricevuta a un altro passo: ValueError: O-C: expected exactly four warm-up receipts at update 5001
+RIFIUTATO  CN: ricevute lette come braccio CR: ValueError: O-C: mismatched warm-up receipt for rank 0
+RIFIUTATO  CN: 'failure' valorizzato sul rank 1: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: 'backward_failure' valorizzato sul rank 2: ValueError: O-C: warm-up failure on rank 2
+RIFIUTATO  CN: 'boundary_failure' assente sul rank 0: ValueError: O-C: warm-up failure on rank 0
+RIFIUTATO  CN: una voce di confine diversa dopo il preparatorio: ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: prima e dopo uguali ma con una voce in meno: ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: gradienti presenti prima del preparatorio (grad_none falso): ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: impronta non esadecimale: ValueError: O-C: scientific boundary differs or is incomplete on rank 0
+RIFIUTATO  CN: rank scritto come booleano: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: world_size 2: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: passo 5002 nel campo: ValueError: O-C: mismatched warm-up receipt for rank 1
+RIFIUTATO  CN: schema diverso: ValueError: O-C: mismatched warm-up receipt for rank 1

@@ -1,0 +1,20 @@
+ACCETTATO  copia riscritta senza modifiche: valori confrontati 2086
+ACCETTATO  file originale contro se stesso: valori confrontati 2086
+ACCETTATO  file in crescita: 576 righe + 24 righe successive: valori confrontati 2086
+RIFIUTATO  1 ULP su grad_norm al passo 129 (primo dopo l'osservazione C0 a 128): ValueError: O-B: update 129 grad_norm: historical 5.5954347717072155, observed 5.595434771707216
+RIFIUTATO  1 ULP su grad_clip_factor al passo 257 (primo dopo l'osservazione C0 a 256): ValueError: O-B: update 257 grad_clip_factor: historical 0.16273924659713135, observed 0.16273924659713132
+RIFIUTATO  1 ULP su contrast_global_cos_rnc_base al passo 513: ValueError: O-B: update 513 contrast_global_cos_rnc_base: historical 0.08273304751582662, observed 0.08273304751582664
+RIFIUTATO  1 ULP su shared_grad_cos al passo 500: ValueError: O-B: update 500 shared_grad_cos: historical -0.6625522556787355, observed -0.6625522556787354
+RIFIUTATO  1 ULP su contrast_projector_grad_norm al passo 576 (ultimo): ValueError: O-B: update 576 contrast_projector_grad_norm: historical 0.0, observed 5e-324
+RIFIUTATO  campo mancante al passo 300: ValueError: O-B: update 300 missing or extra field contrast_projector_grad_norm
+RIFIUTATO  campo in piu' al passo 301: ValueError: O-B: update 301 missing or extra field contrast_global_grad_nce
+RIFIUTATO  NaN al passo 10: ValueError: O-B: update 10 invalid grad_clip_factor
+RIFIUTATO  valore intero invece di float al passo 11: ValueError: O-B: update 11 invalid grad_norm
+RIFIUTATO  file troncato a 575 righe: ValueError: O-B: missing update 576
+RIFIUTATO  righe 200 e 201 scambiate: ValueError: O-B: expected update 200
+RIFIUTATO  riga 200 duplicata (passo ripetuto): ValueError: O-B: expected update 201
+RIFIUTATO  zero negativo al posto di un valore: ValueError: O-B: update 40 grad_norm: historical 15.750410729863761, observed -0.0
+RIFIUTATO  hash del benchmark diverso da quello fissato: ValueError: O-B: historical benchmark metrics hash differs
+RIFIUTATO  riferimento di un altro braccio (CN) con il pin di C0: ValueError: O-B: update 257 grad_norm: historical 6.144799247323216, observed 6.145893502288672
+valori per campo: {'grad_norm': 576, 'grad_clip_factor': 576, 'contrast_projector_grad_norm': 576, 'contrast_global_grad_base': 71, 'contrast_global_grad_nce': 71, 'contrast_global_grad_rnc': 71, 'contrast_global_cos_nce_base': 71, 'contrast_global_cos_rnc_base': 71, 'shared_grad_pose': 1, 'shared_grad_anchors': 1, 'shared_grad_cos': 1} totale 2086
+tipi non float nei campi confrontati: 0

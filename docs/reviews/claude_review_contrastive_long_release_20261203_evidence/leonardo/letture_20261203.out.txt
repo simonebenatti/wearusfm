@@ -1,0 +1,120 @@
+03/12/2026 18:24:52
+login05.leonardo.local
+== variabili d'ambiente in una shell ssh non interattiva
+WORK=/leonardo_work/IscrB_WearUsFM | SCRATCH=/leonardo_scratch/large/userexternal/sbenatti | CINECA_SCRATCH=/leonardo_scratch/large/userexternal/sbenatti | FAST=/leonardo_scratch/fast/IscrB_WearUsFM
+== percorsi reali (link simbolici?)
+/leonardo_work/IscrB_WearUsFM
+/leonardo_scratch/large/userexternal/sbenatti
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns
+== cartelle della campagna: devono essere ASSENTI
+assente /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203
+assente /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/contrastive_targets_long_20261203
+assente /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203
+== cartelle che devono ESISTERE (uscite SLURM su SCRATCH, archivio su WORK)
+ls: access such file or directory
+drwxr-xr-x. sbenatti Nov 27 15:41 /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs
+drwxr-xr-x. sbenatti Dec 3 10:12 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns
+== ingressi congelati delle sei celle
+20275571 2026-11-20 13:16 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json
+1688959 2026-10-15 19:29 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz
+2234011 2026-10-07 15:21 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json
+2156652 2026-10-05 18:56 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json
+7377 2026-11-12 15:38 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+drwxr-xr-x. /leonardo_scratch/large/userexternal/sbenatti/data/processed
+drwxr-xr-x. /leonardo_work/IscrB_WearUsFM/data/processed
+== sha256 dei quattro ingressi piccoli
+6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz
+76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json
+e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json
+757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+== versione di SLURM
+slurm 25.05.9-BullSequana.2.1
+== nomi dei campi di 'scontrol show job -o' su un job in esecuzione nella partizione di produzione (solo nomi, nessun valore)
+JobId JobName UserId GroupId MCS_label Priority Nice Account QOS JobState Reason Dependency Requeue Restarts BatchFlag Reboot ExitCode RunTime TimeLimit TimeMin SubmitTime EligibleTime AccrueTime StartTime EndTime Deadline SuspendTime SecsPreSuspend LastSchedEval Scheduler Partition AllocNode:Sid ReqNodeList ExcNodeList NodeList BatchHost NumNodes NumCPUs NumTasks CPUs/Task ReqB:S:C:T ReqTRES AllocTRES Socks/Node NtasksPerN:B:S:C CoreSpec MinCPUsNode MinMemoryCPU MinTmpDiskNode Features DelayBoot OverSubscribe Contiguous Licenses LicensesAlloc Network Command WorkDir StdErr StdIn StdOut TresPerNode TresPerTask  
+== forma di AllocTRES e della memoria per un job a 4 GPU (solo la forma, dal nostro storico)
+65017240|CONTRAST-BENCH-C0-targets-v3-20261118|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|240G|boost_qos_dbg|boost_usr_prod|00:30:00|32|1
+65366639|CONTRAST-CN-RESTART545-20261121|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|240G|boost_qos_dbg|boost_usr_prod|00:15:00|32|1
+== forma di 'scontrol show job -o' per un NOSTRO job, se in coda o in esecuzione (campi che il controller confronta)
+nessun nostro job in coda
+== durata dei checkout di campagna passati
+64774804|TEMPONET-E2P-loss-checkout-20261118|lrd_all_serial|00:02:03|00:10:00|COMPLETED|1|2026-11-18T18:25:06
+64775502|CONTRAST-CHECKOUT-readout-20261118|lrd_all_serial|00:01:01|00:04:00|COMPLETED|4|2026-11-18T18:36:11
+64775531|TEMPONET-E2P-RES-checkout-20261118|lrd_all_serial|00:01:11|00:10:00|COMPLETED|1|2026-11-18T18:37:12
+64776444|SCALING-19618-inputs-checkout-20261106|lrd_all_serial|00:01:22|00:05:00|COMPLETED|2|2026-11-18T18:54:12
+64776710|TEMPONET-E2P-loss-checkout-20261118-v2|lrd_all_serial|00:00:40|00:10:00|COMPLETED|1|2026-11-18T19:00:16
+64789455|TEMPONET-E2P-seeds-checkout-20261118|lrd_all_serial|00:00:41|00:10:00|COMPLETED|1|2026-11-18T23:27:50
+64790540|TEMPONET-E2P-LONG-checkout-20261118|lrd_all_serial|00:00:19|00:10:00|COMPLETED|1|2026-11-18T23:56:03
+64835236|CONTRAST-CHECKOUT-common-20261118|lrd_all_serial|00:00:35|00:04:00|COMPLETED|4|2026-11-19T11:32:02
+64835246|SCALING-49046-code-checkout-20261118|lrd_all_serial|00:00:18|00:05:00|COMPLETED|2|2026-11-19T11:32:19
+64936161|CONTRAST-CHECKOUT-audit-targets-v3-20261118|lrd_all_serial|00:00:47|00:04:00|COMPLETED|4|2026-11-20T11:59:51
+65014846|CONTRAST-CHECKOUT-calibration-targets-v3-20261118|lrd_all_serial|00:00:39|00:04:00|COMPLETED|4|2026-11-21T09:37:12
+65016695|CONTRAST-CHECKOUT-cuda-targets-v3-20261118|lrd_all_serial|00:00:28|00:04:00|COMPLETED|4|2026-11-21T10:27:23
+65017186|CONTRAST-CHECKOUT-full-targets-v3-20261118|lrd_all_serial|00:00:19|00:04:00|COMPLETED|4|2026-11-21T10:43:22
+65023067|TCNH-checkout-A1-20261121|lrd_all_serial|00:00:30|00:12:00|COMPLETED|2|2026-11-21T12:11:55
+65023425|CONTRAST-CHECKOUT-reloads-targets-v3-20261118|lrd_all_serial|00:00:39|00:04:00|COMPLETED|4|2026-11-21T12:25:18
+65035600|CONTRAST-CHECKOUT-readout-targets-v3-20261118|lrd_all_serial|00:00:41|00:04:00|COMPLETED|4|2026-11-21T15:21:32
+65111647|SCALING-49046-control30m-checkout-20261121|lrd_all_serial|00:00:43|00:05:00|COMPLETED|2|2026-11-22T09:40:48
+65151649|TCND-checkout-20261122|lrd_all_serial|00:00:20|00:12:00|COMPLETED|2|2026-11-22T20:35:38
+65365585|TCND-checkout2-20261123|lrd_all_serial|00:00:14|00:12:00|COMPLETED|2|2026-11-27T16:04:32
+65366456|CONTRAST-CHECKOUT-CN-RESTART545-20261121|lrd_all_serial|00:00:18|00:04:00|COMPLETED|4|2026-11-27T16:15:53
+65935703|SCALING-49046-extraction-checkout-20261118|lrd_all_serial|00:00:17|00:05:00|COMPLETED|2|2026-12-02T16:08:39
+65947795|SEEDS-checkout-20261202|lrd_all_serial|00:00:16|00:05:00|COMPLETED|2|2026-12-02T17:52:18
+65949811|SCALING-49046-plans-checkout-20261118|lrd_all_serial|00:00:19|00:05:00|COMPLETED|2|2026-12-02T18:14:39
+65970932|SCALING-49046-budgets-checkout-20261118|lrd_all_serial|00:00:21|00:05:00|COMPLETED|2|2026-12-02T21:34:22
+66041493|SCALING-49046-inputs-checkout-20261118|lrd_all_serial|00:00:18|00:05:00|COMPLETED|2|2026-12-03T10:12:25
+== quota di WORK (progetto)
+                   993G      1T      0k       - 1266263       0       0       -
+== saldo del progetto
+IscrB_WearUsFM      20260107    20270107       2000000             1354182       1354182            67.7        164383                793
+== nostri job in coda (senza quelli di un altro progetto)
+== limiti della qos normal
+normal||||
+== prenotazioni
+[elenco omesso: contiene nomi di prenotazioni di altri progetti. Nessuna prenotazione di manutenzione sulla partizione boost_usr_prod nei giorni della campagna; due prenotazioni piccole (2 e 12 nodi) tolgono nodi senza fermare la coda]
+== python e torch del cluster: API del riduttore DDP (senza importare torch)
+home = /leonardo/prod/spack/5.2/install/0.21/linux-rhel8-icelake/gcc-8.5.0/python-3.11.6-i5k3c6ggftqkzgqyymfbkynpgm2lgjtd/bin
+include-system-site-packages = true
+version = 3.11.6
+executable = /leonardo/prod/spack/5.2/install/0.21/linux-rhel8-icelake/gcc-8.5.0/python-3.11.6-i5k3c6ggftqkzgqyymfbkynpgm2lgjtd/bin/python3.11
+command = /leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/bin/python -m venv --system-site-packages /leonardo_work/IscrB_WearUsFM/venv_wearusfm
+torch in: /leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/lib/python3.11/site-packages/torch
+__version__ = '2.2.0a0+git6c8c5ad'
+git_version = '6c8c5ad5eaf47a62fafbb4a2747198cbffbf1ff0'
+Python 3.11.6
+-- stub di GradBucket
+27:class GradBucket:
+28-    def index(self) -> int: ...
+29-    def buffer(self) -> Tensor: ...
+30-    def gradients(self) -> List[Tensor]: ...
+31-    def is_last(self) -> bool: ...
+32-    def set_buffer(self, tensor: Tensor) -> None: ...
+33-    def parameters(self) -> List[Tensor]: ...
+34-
+35-class Reducer:
+36-    def __init__(
+-- uso di _get_zeros_like_grad_buckets e firma di all_gather_object
+454:        `find_unused_parameters=True` to DDP). We currently do not support the
+631:        find_unused_parameters=False,
+1103:        self.reducer = dist.Reducer(
+1495:            # When find_unused_parameters=True, makes tensors which require grad
+1595:        grad_buckets = self.reducer._get_zeros_like_grad_buckets()
+2164:    def _get_ddp_logging_data(self):
+2220:                "You passed find_unused_parameters=true to DistributedDataParallel, "
+2222:                "you do not need to set find_unused_parameters=true, just be sure these "
+2127:def all_gather_object(object_list, obj, group=None):
+1
+== sacct e scontrol dentro un job: tracce nei log storici
+/leonardo_work/IscrB_WearUsFM/wearusfm/scripts/slurm/step1_ab_train.sbatch
+== rinfresco di SCRATCH: date di modifica dei file della posa
+      1 2026-11-12
+== dimensione dei checkpoint dei benchmark (per lo spazio d'archivio su WORK)
+463190144
+== ref di deploy e hook del canonico
+refs/heads/deploy/w1cat-20261015
+refs/heads/deploy/w1gd-20261014
+refs/heads/deploy/w1pf-20261015
+refs/heads/deploy/w1sel-20261016
+refs/heads/deploy/w1val-20261015
+updateInstead
+fatal: git cat-file: could not get object info
+18:25:02

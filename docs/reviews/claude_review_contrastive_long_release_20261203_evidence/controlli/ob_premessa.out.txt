@@ -1,0 +1,27 @@
+== 1. confronto di ogni benchmark con se stesso tramite prefix_gradients (la funzione vera di O-B)
+C0 righe: 576 passi: 1 - 576 | valori confrontati: 2086
+   per campo: {'grad_norm': 576, 'grad_clip_factor': 576, 'contrast_projector_grad_norm': 576, 'contrast_global_grad_base': 71, 'contrast_global_grad_nce': 71, 'contrast_global_grad_rnc': 71, 'contrast_global_cos_nce_base': 71, 'contrast_global_cos_rnc_base': 71, 'shared_grad_pose': 1, 'shared_grad_anchors': 1, 'shared_grad_cos': 1}
+CN righe: 576 passi: 1 - 576 | valori confrontati: 2086
+   per campo: {'grad_norm': 576, 'grad_clip_factor': 576, 'contrast_projector_grad_norm': 576, 'contrast_global_grad_base': 71, 'contrast_global_grad_nce': 71, 'contrast_global_grad_rnc': 71, 'contrast_global_cos_nce_base': 71, 'contrast_global_cos_rnc_base': 71, 'shared_grad_pose': 1, 'shared_grad_anchors': 1, 'shared_grad_cos': 1}
+CR righe: 576 passi: 1 - 576 | valori confrontati: 2086
+   per campo: {'grad_norm': 576, 'grad_clip_factor': 576, 'contrast_projector_grad_norm': 576, 'contrast_global_grad_base': 71, 'contrast_global_grad_nce': 71, 'contrast_global_grad_rnc': 71, 'contrast_global_cos_nce_base': 71, 'contrast_global_cos_rnc_base': 71, 'shared_grad_pose': 1, 'shared_grad_anchors': 1, 'shared_grad_cos': 1}
+== 2. a quali passi compaiono i campi non presenti a ogni passo (C0)
+   contrast_global_grad_base: 71 passi; primi [100, 200, 256, 300, 400, 500] ... ultimi [574, 575, 576]
+   contrast_global_grad_nce: 71 passi; primi [100, 200, 256, 300, 400, 500] ... ultimi [574, 575, 576]
+   contrast_global_grad_rnc: 71 passi; primi [100, 200, 256, 300, 400, 500] ... ultimi [574, 575, 576]
+   contrast_global_cos_nce_base: 71 passi; primi [100, 200, 256, 300, 400, 500] ... ultimi [574, 575, 576]
+   contrast_global_cos_rnc_base: 71 passi; primi [100, 200, 256, 300, 400, 500] ... ultimi [574, 575, 576]
+   shared_grad_pose: 1 passi; primi [500] ... ultimi [500]
+   shared_grad_anchors: 1 passi; primi [500] ... ultimi [500]
+   shared_grad_cos: 1 passi; primi [500] ... ultimi [500]
+== 3. uguaglianza bit a bit fra bracci sui campi comuni (prefisso prima della rampa)
+   C0 contro CN: passi con grad_norm e grad_clip_factor identici = 256; primo passo diverso = 257
+   C0 contro CR: passi con grad_norm e grad_clip_factor identici = 256; primo passo diverso = 257
+   CN contro CR: passi con grad_norm e grad_clip_factor identici = 256; primo passo diverso = 257
+== 4. diagnostico del 27/11 (altro job, sei giorni dopo, codice del diagnostico) contro il benchmark CN continuo, passi 545-576
+   warm: righe del diagnostico 32 (passi 545-576); valori di gradiente confrontati 256; diversi 0; primo scarto None
+   ordinary: righe del diagnostico 32 (passi 545-576); valori di gradiente confrontati 256; diversi 245; primo scarto (545, 'grad_norm')
+== 5. tipi: 'step' intero e campi float in tutte le righe dei tre benchmark
+   C0: step tutti int = True; campi non float = []
+   CN: step tutti int = True; campi non float = []
+   CR: step tutti int = True; campi non float = []

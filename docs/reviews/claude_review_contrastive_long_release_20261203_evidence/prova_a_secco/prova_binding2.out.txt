@@ -1,0 +1,25 @@
+ACCETTATO  review col blocco esatto, sul ramo del revisore
+RIFIUTATO  stessa review, ma non contenuta nel ramo del revisore: subprocess.CalledProcessError: Command '['git', '-C', '/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_relea
+RIFIUTATO  blocco che nomina un altro commit: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  verdetto diverso da APPROVED_FOR_DEPLOY: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  blocco presente due volte: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  review senza blocco: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  blocco vero piu' lo stesso blocco citato in un recinto piu' lungo: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  blocco rientrato di due spazi: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  blocco con fine riga CRLF: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  impronta delle decisioni alterata nel blocco: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  impronta del preventivo alterata nel blocco: ValueError: expected exactly one matching, favorable release review
+RIFIUTATO  blocco esatto ma in un altro file: subprocess.CalledProcessError: Command '['git', '-C', '/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_relea
+ACCETTATO  blocco esatto seguito subito da testo
+== check sul commit di deploy
+ACCETTATO  figlio del commit rivisto che aggiunge solo il binding
+ACCETTATO  stesso commit, senza il ramo del revisore nel clone (come su Leonardo)
+RIFIUTATO  stesso commit con un file non tracciato nel checkout: ValueError: the release checkout must be clean
+RIFIUTATO  commit di deploy che aggiunge anche un altro file: ValueError: binding commit may only add the release binding
+RIFIUTATO  commit di deploy che modifica anche il costruttore: ValueError: binding commit may only add the release binding
+RIFIUTATO  binding con uno SHA alterato: ValueError: review binding identifies another candidate or review
+RIFIUTATO  binding buono ma sopra un commit diverso da quello rivisto: python3: can't open file '/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_release/dry/clone/scripts/release/
+RIFIUTATO  commit rivisto senza binding: ValueError: final Claude release review binding missing
+RIFIUTATO  nipote del commit rivisto (un commit in piu' sopra il binding): ValueError: binding commit may only add the release binding
+stato finale: HEAD=bebca5c6, modifiche 0
+RIFIUTATO  binding buono sopra un commit intermedio (padre diverso dal commit rivisto): ValueError: review binding identifies another candidate or review

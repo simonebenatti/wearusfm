@@ -1,0 +1,53 @@
+== Q4a sei ricette
+C0.5000.config.json sha==plan True validate_recipe OK 5000 C0
+C0.19618.config.json sha==plan True validate_recipe OK 19618 C0
+CN.5000.config.json sha==plan True validate_recipe OK 5000 CN
+CN.19618.config.json sha==plan True validate_recipe OK 19618 CN
+CR.5000.config.json sha==plan True validate_recipe OK 5000 CR
+CR.19618.config.json sha==plan True validate_recipe OK 19618 CR
+== Q4b release costruite da cell_files, validate_release completo
+C0-5000 ACCETTATA 10200 initial
+C0-19618 ACCETTATA 29100 resume
+CN-5000 ACCETTATA 9900 initial
+CN-19618 ACCETTATA 28800 resume
+CR-5000 ACCETTATA 9900 initial
+CR-19618 ACCETTATA 28200 resume
+== Q4c mutazioni su CN-19618
+rifiutato  sorgente | ValueError release source/config pins differ
+rifiutato  audit sha | ValueError contrastive-long-20261203: completed CPU audit and accounting
+rifiutato  audit_sacct sha | ValueError contrastive-long-20261203: completed CPU audit and accounting
+rifiutato  audit_sacct path | ValueError contrastive-long-20261203: completed CPU audit and accounting
+rifiutato  calibrazione sha | ValueError contrastive-long-20261203: input, cohort or calibration identity
+rifiutato  coorte sha | ValueError contrastive-long-20261203: input, cohort or calibration identity
+rifiutato  braccio C0 | ValueError contrastive-long-20261203: phase recipe SHA
+rifiutato  braccio CR | ValueError contrastive-long-20261203: phase recipe SHA
+rifiutato  fase initial | ValueError contrastive-long-20261203: phase recipe SHA
+rifiutato  ddp policy None | ValueError release DDP resume policy differs from the stage
+rifiutato  ddp policy altra | ValueError release DDP resume policy differs from the stage
+rifiutato  budget sha | ValueError contrastive-long-20261203: signed decision/budget pin
+rifiutato  budget_decision_pin | ValueError contrastive-long-20261203: signed decision/budget pin
+rifiutato  tetto 132 | ValueError contrastive-long-20261203: signed three-arm resource allocation
+ACCETTATO  tetto 131.0 (float)
+rifiutato  firma pin | ValueError contrastive-long-20261203: signed decision/budget pin
+rifiutato  review_pin | ValueError contrastive-long-20261203: release review binding
+rifiutato  time release +1 | ValueError contrastive-long-20261203: phase allocation minus 300 s required
+rifiutato  time arg +1 | ValueError contrastive-long-20261203: phase allocation minus 300 s required
+rifiutato  time arg None | ValueError contrastive-long-20261203: phase allocation minus 300 s required
+rifiutato  world 2 | ValueError release must preserve four ranks and six workers per rank
+rifiutato  workers 5 | ValueError release must preserve four ranks and six workers per rank
+rifiutato  inputs scales | ValueError release data pins differ
+rifiutato  campaign assente | ValueError new cohort requires an authenticated package review binding
+rifiutato  campaign altra | ValueError new cohort requires an authenticated package review binding
+rifiutato  status | ValueError review-only plan is not an execution release
+rifiutato  config_sha | ValueError release source/config pins differ
+rifiutato  config path = CN.5000 | ValueError release source/config pins differ
+rifiutato  benchmark CN->CR | ValueError contrastive-long-20261203: CN benchmark config.json
+rifiutato  benchmark mancante | ValueError contrastive-long-20261203: all three measured benchmarks required
+rifiutato  audit altro file | ValueError contrastive-long-20261203: content differs: audit_accounting.json
+rifiutato  calibration_path altro | ValueError contrastive-long-20261203: content differs: cohort.json
+rifiutato  calibration_run_dir vuota | FileNotFoundError [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c
+rifiutato  budget_path altro | ValueError contrastive-long-20261203: content differs: decisions.json
+rifiutato  cohort_path altro | ValueError contrastive-long-20261203: content differs: calibration_report.json
+rifiutato  decisions.json modificato (rel con pin vecchio) | ValueError contrastive-long-20261203: content differs: decisions.json
+rifiutato  decisions.json modificato (rel ripinnato) | ValueError contrastive-long-20261203: content differs: decisions.json
+rifiutato  binding assente | ValueError final Claude release review binding missing

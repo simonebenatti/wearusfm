@@ -1,0 +1,31 @@
+=== chiamata 990001
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-checkout-20261203 --comment=wearusfm:CONTRAST-LONG-checkout-20261203 --no-requeue --cpus-per-task=4 --mem=2G --time=00:04:00 --output=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.out --error=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.err --export=ALL,CAMPAIGN=contrastive-long-20261203,CAMPAIGN_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac
+--- stdin (prime righe e conteggio)
+#!/bin/bash
+#SBATCH -A IscrB_WearUsFM
+#SBATCH -p lrd_all_serial
+      61
+=== chiamata 990002
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-C0-5000-20261203 --comment=wearusfm:CONTRAST-LONG-C0-5000-20261203 --no-requeue --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=02:55:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203/scripts/slurm/contrastive_long_training.sbatch C0-5000
+--- stdin (prime righe e conteggio)
+       0
+=== chiamata 990003
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-CN-5000-20261203 --comment=wearusfm:CONTRAST-LONG-CN-5000-20261203 --no-requeue --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=02:50:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203/scripts/slurm/contrastive_long_training.sbatch CN-5000
+--- stdin (prime righe e conteggio)
+       0
+=== chiamata 990004
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-CR-5000-20261203 --comment=wearusfm:CONTRAST-LONG-CR-5000-20261203 --no-requeue --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=02:50:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203/scripts/slurm/contrastive_long_training.sbatch CR-5000
+--- stdin (prime righe e conteggio)
+       0
+=== chiamata 990005
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-C0-19618-20261203 --comment=wearusfm:CONTRAST-LONG-C0-19618-20261203 --no-requeue --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=08:10:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203/scripts/slurm/contrastive_long_training.sbatch C0-19618
+--- stdin (prime righe e conteggio)
+       0
+=== chiamata 990006
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-CN-19618-20261203 --comment=wearusfm:CONTRAST-LONG-CN-19618-20261203 --no-requeue --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=08:05:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203/scripts/slurm/contrastive_long_training.sbatch CN-19618
+--- stdin (prime righe e conteggio)
+       0
+=== chiamata 990007
+ARG: sbatch --parsable --job-name=CONTRAST-LONG-CR-19618-20261203 --comment=wearusfm:CONTRAST-LONG-CR-19618-20261203 --no-requeue --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=07:55:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203,EXPECTED_SHA=930eaafcb3c5aea09c9b92169daadb37de6b07ac,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203/scripts/slurm/contrastive_long_training.sbatch CR-19618
+--- stdin (prime righe e conteggio)
+       0

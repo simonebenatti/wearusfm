@@ -1,0 +1,65 @@
+=== A. preserve della fase 1 (vero) ===
+stato: PASSED | file archiviati: ['CN.5000.config.json', 'checkpoint.pt', 'config.json', 'ddp_layout.step0005000.rank0.json', 'ddp_layout.step0005000.rank1.json', 'ddp_layout.step0005000.rank2.json', 'ddp_layout.step0005000.rank3.json', 'metrics.jsonl', 'numeric_profile.rank0.json', 'numeric_profile.rank1.json', 'numeric_profile.rank2.json', 'numeric_profile.rank3.json', 'release.json', 'summary.json']
+ricevuta su WORK = ricevuta di controllo su SCRATCH: True
+restano solo su SCRATCH: ['checkpoint_step0005000.pt', 'fixed_eval.jsonl', 'origin_sessions.json', 'pose_panel.jsonl', 'pose_provenance.json']
+=== B. first_phase_pins (vero): ammissione della continuazione ===
+ACCETTATO  fase 1 integra, sacct COMPLETED 0:0: ['resume_checkpoint_sha256', 'resume_summary_sha256']
+RIFIUTATO  ricevuta d'archivio assente: FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmp5xzsx5an/work/archive/CN/5000/phase_receipt.json'
+RIFIUTATO  ricevuta di controllo su SCRATCH assente: FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmps66ats3x/scratch/long/control/CN-5000/phase_receipt.json'
+RIFIUTATO  ricevuta di controllo diversa da quella d'archivio: ValueError: first phase receipt disagrees with scratch control or contains errors
+RIFIUTATO  un bit cambiato nel checkpoint su WORK: ValueError: first phase changed in archive or scratch: checkpoint.pt
+RIFIUTATO  un bit cambiato nel checkpoint su SCRATCH: ValueError: first phase changed in archive or scratch: checkpoint.pt
+RIFIUTATO  una riga aggiunta alle metriche su SCRATCH: ValueError: first phase changed in archive or scratch: metrics.jsonl
+RIFIUTATO  ricevuta del layout del rank 2 sparita da WORK: FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmpylulpbt0/work/archive/CN/5000/ddp_layout.step0005000.rank2.json'
+RIFIUTATO  sacct: fase 1 ancora RUNNING: ValueError: first phase allocation was not COMPLETED 0:0
+RIFIUTATO  sacct: fase 1 COMPLETING: ValueError: first phase allocation was not COMPLETED 0:0
+RIFIUTATO  sacct: fase 1 FAILED 1:0: ValueError: first phase allocation was not COMPLETED 0:0
+RIFIUTATO  sacct: riga di un altro job logico: ValueError: first phase allocation was not COMPLETED 0:0
+RIFIUTATO  sacct: nessuna riga: ValueError: first phase allocation was not COMPLETED 0:0
+RIFIUTATO  sacct: due righe: ValueError: first phase allocation was not COMPLETED 0:0
+RIFIUTATO  sacct assente sul nodo (comando non trovato): FileNotFoundError: [Errno 2] No such file or directory: 'sacct'
+RIFIUTATO  sacct senza risposta entro 30 s: TimeoutExpired: Command '['sacct', '-X', '-n', '-P', '-j', '70000001', '-o', 'JobIDRaw,JobName,State,ExitCode']' timed out after 30 seconds
+RIFIUTATO  sacct non raggiunge l'accounting (uscita 1): CalledProcessError: Command '['sacct', '-X', '-n', '-P', '-j', '70000001', '-o', 'JobIDRaw,JobName,State,ExitCode']' returned non-zero exit status 1.
+RIFIUTATO  ricevuta di un'altra release (binding diverso): ValueError: no successful first-phase receipt for this release
+RIFIUTATO  rilettura indipendente O-A/O-B diversa dalla ricevuta: ValueError: first phase archived observations differ on independent reread
+RIFIUTATO  ricevuta con errori registrati: ValueError: first phase receipt disagrees with scratch control or contains errors
+RIFIUTATO  ricevuta con stato FAILED_REQUIRES_REVIEW: ValueError: no successful first-phase receipt for this release
+RIFIUTATO  ricevuta di un altro braccio: ValueError: no successful first-phase receipt for this release
+RIFIUTATO  ricevuta senza il pin del checkpoint: KeyError: 'checkpoint.pt'
+RIFIUTATO  ricevuta senza numero di job SLURM: ValueError: first phase allocation ID missing
+=== C. preserve (vero) quando qualcosa va storto ===
+trainer fallito (errori gia' presenti): stato FAILED_REQUIRES_REVIEW; errori ['trainer/preparation: CalledProcessError']; ricevuta su WORK: True; ricevuta di controllo: True
+cartella d'archivio gia' esistente: stato FAILED_REQUIRES_REVIEW; errori ["archive: [Errno 17] File exists: '/var/folders/zw/jj8pygg907b679t38rl1"]; ricevuta su WORK: False; ricevuta di controllo: True
+checkpoint mancante: stato FAILED_REQUIRES_REVIEW; errori ['archive: missing checkpoint.pt']; ricevuta su WORK: True; ricevuta di controllo: True
+quota di WORK esaurita durante la copia del checkpoint: stato FAILED_REQUIRES_REVIEW; errori ["archive: [Errno 122] Disk quota exceeded: '/var/folders/zw/jj8pygg907b"]; ricevuta su WORK: False; ricevuta di controllo: True
+=== D. execute (vero) per CN-19618 ===
+-- continuazione interrotta a 7.000 (trainer ucciso)
+   esito: RuntimeError: ["trainer/preparation: CalledProcessError: Command '['/Users/simonebenatti/.venvs/wearusfm-tok/bin/python', '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=4', '/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_release/clone/scripts/contrastive_run.py',
+   chiamate: ['validate', 'trainer']; cartella di controllo creata: True; archivio 19618 creato: True
+   ricevuta 19618: stato FAILED_REQUIRES_REVIEW; file copiati ['CN.19618.config.json', 'checkpoint.pt', 'config.json', 'ddp_layout.step0005000.rank0.json']...; checkpoint archiviato di 15000 byte
+   archivio della fase 1 invariato: True; checkpoint su SCRATCH invariato: False
+   secondo tentativo: RIFIUTATO ValueError: existing phase, receipt or output: inspect it; no implicit retry
+   controllo d'ingresso dopo il fallimento: RIFIUTATO ValueError: existing phase, receipt or output: inspect it; no implicit retry
+-- sacct assente sul nodo di calcolo
+   esito: RuntimeError: ["trainer/preparation: FileNotFoundError: [Errno 2] No such file or directory: 'sacct'", "endpoint: ValueError: training output recipe differs from the planned arm and dose"]
+   chiamate: []; cartella di controllo creata: True; archivio 19618 creato: True
+   ricevuta 19618: stato FAILED_REQUIRES_REVIEW; file copiati ['CN.19618.config.json', 'checkpoint.pt', 'config.json', 'ddp_layout.step0005000.rank0.json']...; checkpoint archiviato di 300000 byte
+   archivio della fase 1 invariato: True; checkpoint su SCRATCH invariato: True
+   secondo tentativo: RIFIUTATO ValueError: existing phase, receipt or output: inspect it; no implicit retry
+   controllo d'ingresso dopo il fallimento: RIFIUTATO ValueError: existing phase, receipt or output: inspect it; no implicit retry
+-- fase 1 ancora RUNNING per l'accounting all'avvio (invio con afterok)
+   esito: RuntimeError: ["trainer/preparation: ValueError: first phase allocation was not COMPLETED 0:0", "endpoint: ValueError: training output recipe differs from the planned arm and dose"]
+   chiamate: []; cartella di controllo creata: True; archivio 19618 creato: True
+   ricevuta 19618: stato FAILED_REQUIRES_REVIEW; file copiati ['CN.19618.config.json', 'checkpoint.pt', 'config.json', 'ddp_layout.step0005000.rank0.json']...; checkpoint archiviato di 300000 byte
+   archivio della fase 1 invariato: True; checkpoint su SCRATCH invariato: True
+   secondo tentativo: RIFIUTATO ValueError: existing phase, receipt or output: inspect it; no implicit retry
+   controllo d'ingresso dopo il fallimento: RIFIUTATO ValueError: existing phase, receipt or output: inspect it; no implicit retry
+-- allocazione diversa dalla cella (TimeLimit 08:00:00)
+   esito: ValueError: actual SLURM allocation differs: expected {'JobId': '70000002', 'JobName': 'CONTRAST-LONG-CN-19618-20261203', 'NumNodes': '1', 'NumCPUs': '32', 'Partition': 'boost_usr_prod', 'QOS': 'normal', 'TimeLimit': '08:05:00'}
+   chiamate: []; cartella di controllo creata: False; archivio 19618 creato: False
+   archivio della fase 1 invariato: True; checkpoint su SCRATCH invariato: True
+   secondo tentativo: RIFIUTATO ValueError: actual SLURM allocation differs: expected {'JobId': '70000002', 'JobName': 'CONTRAST-LONG-
+   controllo d'ingresso dopo il fallimento: ACCETTATO
+=== E. execute (vero) per CN-5000 con uscita gia' presente ===
+RIFIUTATO  CN-5000 con cartelle gia' esistenti: ValueError: existing phase, receipt or output: inspect it; no implicit retry
+RIFIUTATO  CN-5000 con la sola uscita su SCRATCH gia' esistente: ValueError: existing phase, receipt or output: inspect it; no implicit retry

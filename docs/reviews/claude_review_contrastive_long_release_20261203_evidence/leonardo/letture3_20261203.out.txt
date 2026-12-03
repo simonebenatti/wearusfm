@@ -1,0 +1,31 @@
+03/12/2026 18:47:49
+login05.leonardo.local
+== come il login risolve il servizio di accounting e il controller
+slurmdbd -> 10.0.248.x
+voci kube.local in /etc/hosts: 0
+search region99.svc.kube.local svc.kube.local kube.local leonardo.local
+nameserver 127.0.0.1
+== rete del login (solo prefissi delle interfacce)
+lo 127.0.0.x/8
+ens4f1np1 10.137.0.x/26
+ib0 10.128.0.x/16
+ib0 10.128.255.x/16
+lag_alsw22 10.99.0.x/21
+== nodi di calcolo Booster: indirizzo di un nodo qualsiasi (prefisso di rete)
+nodo lrdn0001
+10.1.0.x
+NodeAddr=10.128.6.x NodeHostName=lrdn0001 Version=25.05.9-BullSequana.2.1 CfgTRES=cpu=32,mem=514000M,billing=32,gres/gpu=4 
+== checkout di campagna contrastivi (nomi) e dimensione dell'ultimo
+contrastive-v2-20261117-audit-mem30
+contrastive-v2-20261117-benchmarks
+contrastive-v2-20261117-calibration
+contrastive-v2-20261118-bf16
+contrastive-v2-20261118-mmap
+contrastive-v2-20261118-readout
+116M contrastive-v2-20261118-readout
+== ssh verso i nodi di calcolo: configurazione lato login (pam_slurm_adopt e' lato nodo, non verificabile da qui)
+/etc/ssh/ssh_config:1
+/etc/ssh/ssh_config.d/01-cineca.conf:2
+/etc/ssh/ssh_config.d/01-cineca.conf.md5:0
+/etc/ssh/ssh_config.d/05-redhat.conf:0
+18:47:55

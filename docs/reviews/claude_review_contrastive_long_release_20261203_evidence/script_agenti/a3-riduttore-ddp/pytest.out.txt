@@ -1,0 +1,37 @@
+.....................                                                    [100%]
+==================================== PASSES ====================================
+_ test_real_ddp_resumes_all_three_arms_without_mutating_the_training_trajectory[False] _
+----------------------------- Captured stdout call -----------------------------
+[18:33:59] capgmyo: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[18:33:59] emg2pose: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[18:33:59] ninapro_db2: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+_ test_real_ddp_resumes_all_three_arms_without_mutating_the_training_trajectory[True] _
+----------------------------- Captured stdout call -----------------------------
+[18:34:14] capgmyo: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[18:34:15] emg2pose: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[18:34:15] ninapro_db2: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+=========================== short test summary info ============================
+PASSED tests/cpu/test_contrastive_training_layout.py::test_layout_reconciles_every_rank_and_available_historical_reference[5000-C0]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_layout_reconciles_every_rank_and_available_historical_reference[5000-CN]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_layout_reconciles_every_rank_and_available_historical_reference[5000-CR]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_layout_reconciles_every_rank_and_available_historical_reference[19618-C0]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_layout_reconciles_every_rank_and_available_historical_reference[19618-CN]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_layout_reconciles_every_rank_and_available_historical_reference[19618-CR]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_even_self_consistently_hashed_layouts_require_complete_matching_inventory[one_resume]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_even_self_consistently_hashed_layouts_require_complete_matching_inventory[all_different_from_history]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_even_self_consistently_hashed_layouts_require_complete_matching_inventory[overlap]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_even_self_consistently_hashed_layouts_require_complete_matching_inventory[repeated]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_even_self_consistently_hashed_layouts_require_complete_matching_inventory[missing_rank]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_even_self_consistently_hashed_layouts_require_complete_matching_inventory[historic_pin]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_neutral_backward_reports_all_failure_reasons[True-False]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_neutral_backward_reports_all_failure_reasons[False-True]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_neutral_backward_reports_all_failure_reasons[True-True]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_release_guard_refuses_policy_for_wrong_stage[training-None]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_release_guard_refuses_policy_for_wrong_stage[training-bad]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_release_guard_refuses_policy_for_wrong_stage[benchmark-neutral_backward_v1]
+PASSED tests/cpu/test_contrastive_training_layout.py::test_release_guard_refuses_policy_for_wrong_stage[calibration-neutral_backward_v1]
+PASSED tests/cpu/test_contrastive_training_warmup.py::test_real_ddp_resumes_all_three_arms_without_mutating_the_training_trajectory[False]
+PASSED tests/cpu/test_contrastive_training_warmup.py::test_real_ddp_resumes_all_three_arms_without_mutating_the_training_trajectory[True]
+21 passed in 33.75s
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 =1 PYTHONPATH=  -m  76.53s user 13.12s system 255% cpu 35.081 total
+tail -40  0.00s user 0.00s system 0% cpu 35.080 total

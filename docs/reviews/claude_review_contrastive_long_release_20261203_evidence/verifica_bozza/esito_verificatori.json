@@ -1,0 +1,247 @@
+{
+  "summary": "Rilettura in sola lettura della bozza della review finale contro le fonti (cinque aree)",
+  "agentCount": 5,
+  "result": {
+    "risposte": [
+      {
+        "key": "v1-verdetto-e-punto-1",
+        "area": "AREA 1: intestazione, «Verdetto» con la tabella dei quattro punti, «Punto 1 — Evidenze ammesse»",
+        "affermazioni_controllate": 32,
+        "problemi": [
+          {
+            "citazione": "75 alterazioni rifiutate su 75; l'unica variante accettata scrive lo stesso tetto come `131.0`",
+            "problema": "Il conteggio non torna. Le alterazioni provate sono 76: 38 in mut1 (righe 2-39, tutte «rifiutato») e 38 in mut2 Q4c (righe 16-53, 37 «rifiutato» e 1 «ACCETTATO» alla riga 30). Le rifiutate sono 75 su 76. Scrivere «75 su 75» e subito dopo citare una variante accettata è contraddittorio. È anche incoerente con il «37 rifiutate su 38» del Punto 1.",
+            "fonte": "E/script_agenti/a1-evidenze/mut1.out.txt righe 2-39 (38 rifiutato); E/script_agenti/a1-evidenze/mut2.out.txt righe 16-53 (37 rifiutato, riga 30 «ACCETTATO  tetto 131.0 (float)»)",
+            "correzione": "«75 alterazioni rifiutate su 76; l'unica accettata scrive lo stesso tetto come `131.0`» (oppure «75 su 75, esclusa la variante equivalente che scrive il tetto come `131.0`»)",
+            "gravita": "errore_di_fatto"
+          },
+          {
+            "citazione": "Base del diff operativo\n`6aa43199594c4e6f035544985f2fc9548b053e45`: 26 file, 2.773 righe aggiunte e 10 tolte.",
+            "problema": "Lo SHA della base coincide con il prompt (riga 3). I numeri del diff (26 file, 2.773 aggiunte, 10 tolte) non compaiono in nessuna delle fonti date.",
+            "fonte": "prompt_claude_contrastive_long_release_20261203.md riga 3 (solo lo SHA); nessuna fonte dell'area riporta le statistiche del diff",
+            "correzione": "Allegare l'uscita di `git diff --stat 6aa43199..d58b12f0` alle evidenze oppure togliere i numeri",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "(punta riletta alle 19:03 e di nuovo prima di pubblicare: invariata)",
+            "problema": "Nelle fonti date non c'è nessuna lettura della punta del ramo alle 19:03.",
+            "fonte": "nessuna delle fonti dell'area",
+            "correzione": "Allegare la lettura `ls-remote` con l'ora alle evidenze, oppure togliere l'ora",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "Le sei release costruite dalla funzione vera del\n  controllore passano la validazione completa.",
+            "problema": "È vero che `validate_release` completo accetta tutte e sei le celle. Il rapporto però precisa che in memoria sono stati sostituiti require_binding, first_phase_pins e lo sha dei quattro ingressi remoti. «Validazione completa» senza questa riserva dice più di quanto la prova sostenga.",
+            "fonte": "E/rapporti/a1-evidenze.md riga 14 («Sostituzioni solo in memoria: require_binding, first_phase_pins e lo sha dei quattro ingressi remoti»); mut2.out.txt righe 8-14",
+            "correzione": "«... passano la validazione completa, con binding, pin della prima fase e impronte degli ingressi remoti sostituiti in memoria»",
+            "gravita": "imprecisione"
+          }
+        ],
+        "note": "Ho usato solo Read, in sola lettura. Ho trovato 4 problemi.\n\n**Confermati sulle fonti:**\n- **Blocco di `describe`:** identico a `blocco_finale.txt` e presente una sola volta nella bozza, righe 16-24.\n- **Frase di Simone:** corrisponde alla lettera a «Il mio via copre già il checkout e i sei training previsti.».\n- **Tetto:** 131 GPU-ore e 1.048,27 ore locali, da `estimate.json` (`requested_including_checkout` 131.0 / 1048.266667) e dal protocollo, riga 42.\n- **Conteggio mut1:** 38 rifiutate su 38.\n- **Conteggio mut2 Q4c:** 37 rifiutate su 38, con l'unica accettazione sul tetto `131.0`.\n- **Esempi di alterazioni:** quelli citati per mut1 e mut2 hanno tutti un riscontro nelle uscite.\n- **Percentuali di CN e massimi:** 1,222%, 1,034%, 1,316%, 1,108%, «0,919%» e «0,604%» coincidono con `a1-evidenze.md` riga 7. Lo 0,604% compare anche nel protocollo, riga 13.\n- **Sorgenti:** 45.663 byte e i cinque file cambiati coincidono con `a1-evidenze.md` riga 12.\n- **Ricette:** sei su sei uguali a `plan.json` (`mut2.out.txt` righe 2-7).\n- **Quattro impronte lette alle 18:24:52:** manifest 6d6d8167..., scales 76486d88..., window_seconds e660e324..., pose_stats 757f2aee... Coincidono con `benchmark_CN.job.json` righe 10, 14, 18 e 22.\n- **Rapporto storico:** resta `FAILED_REQUIRES_REVIEW` e il diff non lo tocca (`a1-evidenze.md` riga 10).\n- **Intestazione:** base del diff, ramo e assegnazione dei lanci a «0- leggi le tabelline» coincidono con prompt e protocollo.\n- **Tabella dei quattro punti:** la tabella del Verdetto segue i quattro punti del prompt. 270 parametri e 2.086 valori per braccio coincidono con il protocollo, riga 21 e riga 22. Le accortezze C-1...C-6 sono davvero sei.\n\n**Problemi:**\n- **Errore di fatto:** il «75 rifiutate su 75» nella tabella. Le alterazioni sono 76 e le rifiutate 75.\n- **Non verificabili con le fonti date:** le statistiche del diff (26 file, 2.773/10) e l'ora 19:03 della rilettura della punta.\n- **Imprecisione:** la «validazione completa» delle sei release va accompagnata dalle sostituzioni in memoria dichiarate dal revisore."
+      },
+      {
+        "key": "v2-punto-2",
+        "area": "AREA 2 – Punto 2: O-A, O-B, O-C, arresti e neutralità (righe 141-198 della bozza)",
+        "affermazioni_controllate": 42,
+        "problemi": [
+          {
+            "citazione": "15 alterazioni rifiutate su 15, sempre con passo e campo.",
+            "problema": "Non tutti i 15 rifiuti indicano passo e campo. Tre indicano solo il passo («O-B: missing update 576», «O-B: expected update 200», «O-B: expected update 201»). Uno non indica né passo né campo («O-B: historical benchmark metrics hash differs»). Il conteggio di 15 su 15 è invece corretto (righe 4-18).",
+            "fonte": "controlli/ob_mutazioni.out.txt, righe 13, 14, 15 e 17",
+            "correzione": "«15 alterazioni rifiutate su 15. Gli scarti di valore indicano passo e campo; il file troncato e l'ordine sbagliato indicano il passo; l'hash del benchmark diverso viene rifiutato prima del confronto.»",
+            "gravita": "errore_di_fatto"
+          },
+          {
+            "citazione": "In più, a politica accesa, su CPU con due processi: 932 valori di gradiente fra trainer storico e trainer della release, zero differenze.",
+            "problema": "I 932 valori sono la somma delle tre prove B1, B2 e B3: (52+129+52+52+52+129) × 2 bracci. Solo B3 confronta il trainer storico con quello della release: H8k4–R8, H8k4–R24 e H24–R24, cioè 52+52+129 = 233 valori per braccio, 466 in tutto. B1 e B2 confrontano release con release (R8–R24, R24–R24k4) e storico con storico (H8k4–H24). Inoltre, in B2 il confronto H8k4–H24 riguarda il solo codice storico, non la politica accesa.",
+            "fonte": "script_agenti/a4-prefisso-e-politica/run_all.out.txt, righe 11-22; rapporti/a4-prefisso-e-politica.md, righe 4 e 9-11",
+            "correzione": "«932 valori di gradiente in tre prove (dosi diverse, salvataggio intermedio, storico contro release), zero differenze; 466 di questi confrontano il trainer storico con quello della release a politica accesa.»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Lettore vero: 6 accettazioni attese (tre bracci, due endpoint) e 14 rifiuti su 14 alterazioni.",
+            "problema": "Le alterazioni provate sono 15, non 14. Quattordici sono rifiutate. La quindicesima (C0 con due parametri scambiati su tutti i rank) viene accettata, come atteso, e la bozza la cita nel punto successivo. Nell'uscita le righe ACCETTATO sono quindi 7, non 6. I conteggi 6 e 14 tornano solo escludendo quel caso.",
+            "fonte": "controlli/oa_mia.out.txt, righe 8-13 (6 ACCETTATO), riga 16 (ACCETTATO C0 scambiato), righe 14-15 e 17-28 (14 RIFIUTATO)",
+            "correzione": "«6 accettazioni attese (tre bracci, due endpoint); 15 alterazioni, 14 rifiutate e una accettata come atteso (C0, vedi sotto).»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Rifiuta un rank discordante, due fasi diverse, una ricevuta mancante,",
+            "problema": "La dicitura «due fasi diverse» non descrive il caso provato. Il caso provato sono gruppi a 5.001 diversi da quelli a 5.000, con fasi correttamente marcate, provato due volte (CR-19618 e C0-19618). La fase sbagliata è un caso a parte, citato più avanti nello stesso elenco. Le dodici voci coprono comunque tutti e 14 i rifiuti.",
+            "fonte": "controlli/oa_mia.out.txt, righe 17-18 («i gruppi a 5.001 differiscono da quelli a 5.000») e riga 25 («ricevuta a 5.001 marcata come fase iniziale»)",
+            "correzione": "«Rifiuta un rank discordante, gruppi diversi fra 5.000 e 5.001 (C0 e CR), una ricevuta mancante, ...»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Nel trainer: la lettura non cambia gradienti, pesi né generatori casuali (prova bit a bit di un revisore, due processi). L'errore di un solo rank diventa lo stesso verdetto su tutti i rank (tre casi provati a due processi).",
+            "problema": "Nessuna delle due prove passa dal trainer. bitwise_probe.py usa un modello DDP autonomo (AdamW, dropout, gruppo misto fp32/fp64, 6 passi). failure_probe.py chiama record_layout direttamente e, come scrive il revisore, «copre record_layout, non il break del trainer». I numeri sono invece corretti: due processi, tre casi.",
+            "fonte": "rapporti/a3-riduttore-ddp.md, riga 9 (Q1, failure_probe), riga 11 (Q2, bitwise_probe), riga 24",
+            "correzione": "«Lettura dei gruppi (record_layout), su DDP vero ma fuori dal trainer: non cambia gradienti, pesi né generatori casuali (prova bit a bit di un revisore, due processi); l'errore di un solo rank diventa lo stesso verdetto su tutti i rank (tre casi a due processi).»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Fra queste, un errore di un'unità sull'ultima cifra al passo 129",
+            "problema": "L'alterazione è di 1 ULP, cioè l'ultimo bit della mantissa binaria, non un'unità sull'ultima cifra decimale. Il valore stampato cambia anche in più cifre: 5.5954347717072155 diventa 5.595434771707216.",
+            "fonte": "controlli/ob_mutazioni.out.txt, riga 4 («1 ULP su grad_norm al passo 129») e riga 5",
+            "correzione": "«un errore di 1 ULP (l'ultimo bit del float) al passo 129 ... e al passo 257 ...»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "14 alterazioni rifiutate su 14 in ciascuna delle due esecuzioni: ricevuta mancante, ricevuta in più, altro braccio, errore valorizzato, voce di confine diversa o mancante, gradienti già presenti, rank o passo sbagliati.",
+            "problema": "Il conteggio 14 su 14 per esecuzione è corretto. L'elenco però omette tre dei casi rifiutati: impronta non esadecimale, world_size 2 e schema diverso. Il caso «'boundary_failure' assente» è un campo mancante della ricevuta, non una voce di confine.",
+            "fonte": "controlli/oc_ricevute_vere.out.txt, righe 19-32 e 51-64 (in particolare righe 24, 28, 30 e 32)",
+            "correzione": "Aggiungere all'elenco «impronta non esadecimale, world_size o schema diversi, campo boundary_failure assente», oppure introdurlo con «fra cui».",
+            "gravita": "imprecisione"
+          }
+        ],
+        "note": "Ho riletto la sezione del Punto 2 contro le fonti: c'è un errore di fatto e sei imprecisioni. Il resto della sezione è confermato.\n\n**Errore di fatto.** I 15 rifiuti di O-B non riportano «sempre passo e campo».\n- Tre indicano solo il passo (righe 13-15 di ob_mutazioni).\n- Uno non indica né passo né campo (riga 17, «historical benchmark metrics hash differs»).\n\n**Imprecisione da correggere per prima.** I 932 valori non sono tutti «fra trainer storico e trainer della release».\n- Sono la somma di B1, B2 e B3 su C0 e CN, cioè 466 per braccio.\n- Solo B3 confronta storico e release: 233 valori per braccio, 466 in tutto.\n\n**Confermato riga per riga.**\n- **O-A:** 270 parametri su 270, 28.559.133 elementi, ultimi quattro del proiettore. Tracce storiche a 7 gruppi, identiche su rank e bracci, byte coincidenti. Ci sono 14 righe RIFIUTATO e i 12 tipi dell'elenco le coprono tutte. C0 con lo scambio è accettato.\n- **Confronto con le tracce storiche:** è solo in `verify_layout` (ddp_layout.py:133-145). `record_layout` (righe 64-95) confronta solo le firme fra rank e, in ripresa, il layout del 5.000. La riga O-A del documento dice «anche alla chiusura» (docs/contrastive_long_release_20261203.md:21).\n- **O-B:** 2.086 = 3×576 + 5×71 + 3×1 nei tre bracci, passi 1-576. Ci sono 3 accettazioni, fra cui il file in crescita di 576+24 righe. Passi 129 e 257 confermati. Nei benchmark 256 valori identici fra i bracci, prima differenza a 257. Diagnostico: 256 su 256 con preparatorio, 245 su 256 senza.\n- **O-C:** 14 voci di confine, accettate per tre bracci in due esecuzioni (prefetch spento e acceso). Gruppi dopo la ripresa uguali su tutti i rank. 14 rifiuti in ciascuna esecuzione.\n- **Test:** 101 + 503 = 604 superati; `bash -n` e `matrix` danno uscita 0. Ci sono 2 test a quattro processi.\n- **Doppia causa:** test a un processo (world_size=1, all_gather_object sostituito), test_contrastive_training_layout.py:76-105.\n- **Ricevuta già presente sul rank 2:** è confermata in test_contrastive_training_warmup.py:114-123 e 171-176, solo per CN. Su ogni rank `steps == 2` e «rank 2» compare nel motivo di arresto; `metrics.jsonl` è vuoto e il checkpoint è invariato.\n- **Neutralità a politica spenta:** il test è nella suite da 101 (perimetro_nuovo). Il revisore a4 l'ha rieseguito con 1 e con 2 rank.\n- **C0 nel benchmark:** l'osservatore a 128 e 256 è nel documento, riga 25; il salvataggio a 544 è citato in a2, riga 10.\n\nNon ho trovato nulla che contraddica i passi 129 e 257, «2.086», «256 su 256», «245 su 256» o «604 (101 + 503)».\n\nPer il riepilogo nel Verdetto: «Ogni alterazione provata viene rifiutata» va letto escludendo il caso C0 di O-A, accettato come atteso. Non l'ho conteggiato fra i problemi perché è fuori dall'area."
+      },
+      {
+        "key": "v3-punto-3-e-accortezze",
+        "area": "AREA 3: «Sei accortezze per chi lancia» (C-1 ... C-6) e «Punto 3 — Costruttore, tempi, archivio»",
+        "affermazioni_controllate": 42,
+        "problemi": [
+          {
+            "citazione": "Serve la riga esatta `COMPLETED|0:0` del job giusto, letta da meno di cinque minuti.",
+            "problema": "Il codice non pretende solo COMPLETED|0:0. Con il prerequisito in RUNNING, PENDING, CONFIGURING o COMPLETING accetta l'estratto e rende il comando con «--dopo». Nella prova a secco lo stato RUNNING produce proprio un comando con «--dopo». La bozza descrive il caso giusto altrove (C-1, G-4), ma questa frase, così com'è, dice il contrario del codice.",
+            "fonte": "C: scripts/release/contrastive_long_jobs.py righe 106-110 (dependencies); E: prova_a_secco/prova_costruttore.out.txt righe 20-21",
+            "correzione": "«Senza `--dopo` serve la riga esatta `COMPLETED|0:0` del job giusto, letta da meno di cinque minuti. Con RUNNING, PENDING, CONFIGURING o COMPLETING il costruttore rende invece un comando con `--dopo` (vedi C-1).»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Il limite del trainer è il tempo SLURM meno 300 secondi. Supera la proiezione di circa il 50%.",
+            "problema": "Ho ricalcolato da estimate.json, con limite = requested_wall_s - 300 e proiezione = projected_wall_s. C0: 10.200/6.615,016 = +54,2% e 29.100/19.339,662 = +50,5%. CN: 9.900/6.536,769 = +51,5% e 28.800/19.110,899 = +50,7%. CR: 9.900/6.405,017 = +54,6% e 28.200/18.725,708 = +50,6%. Il margine va da +50,5% a +54,6%: «circa il 50%» è il minimo, non un valore tipico.",
+            "fonte": "C: results/infra/contrastive_targets_20261118/training_proposal_20261202/estimate.json righe 37, 40, 48, 51, 70, 73, 81, 84, 103, 106, 114, 117; contrastive_long_jobs.py riga 195",
+            "correzione": "«Supera la proiezione del 50-55% (da +50,5% a +54,6% secondo la cella).»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "L'archivio della fase 1 contiene 14 file, con ricevuta identica a quella di controllo.",
+            "problema": "I 14 nomi elencati nell'uscita sono i file registrati in record[\"files\"]. La ricevuta phase_receipt.json non è fra questi, perché preserve la scrive dopo, nella stessa cartella. Nella cartella d'archivio ci sono quindi 15 file: i 14 più la ricevuta.",
+            "fonte": "E: controlli/controller_sim.out.txt righe 2-3; C: contrastive_long_jobs.py righe 248-264 (preserve)",
+            "correzione": "«L'archivio della fase 1 contiene 14 file più la ricevuta `phase_receipt.json`, identica a quella di controllo.»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Ricevuta mancante: rifiutata (archivio, controllo, gruppi del rank 2, preparatorio del rank 3).",
+            "problema": "Nelle fonti indicate ci sono i rifiuti per la ricevuta d'archivio assente, per quella di controllo assente e per il layout del rank 2 sparito. Non c'è alcun caso con la ricevuta del preparatorio del rank 3.",
+            "fonte": "E: controlli/controller_sim.out.txt righe 7, 8 e 13; nessuna riga sul rank 3 in controller_sim.out.txt, prova_costruttore.out.txt, prova_binding2.out.txt o a5-job-e-binding.md",
+            "correzione": "Citare la prova che contiene il caso del preparatorio del rank 3 (forse in controlli/ob_* o in test/), oppure toglierlo dall'elenco del Punto 3.",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "Il submitter comune coincide byte per byte con quello del commit.",
+            "problema": "La prova a secco ha usato un submitter in una cartella utente finta (home_finta/...). A5 mette proprio questa coincidenza fra le cose «Non verificato». Nelle fonti date nessuna uscita confronta il submitter comune vero con scripts/submit_job.py del commit.",
+            "fonte": "E: prova_a_secco/prova_costruttore.out.txt riga 3 (percorso home_finta); rapporti/a5-job-e-binding.md riga 77",
+            "correzione": "Indicare il file d'evidenza con il confronto (sha256 o cmp) fra il submitter comune vero e `git show d58b12f0:scripts/submit_job.py`, oppure scrivere che la prova è stata fatta con una copia.",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "Il registro vero dei job non è stato toccato: zero voci `CONTRAST-LONG`.",
+            "problema": "Le uscite date mostrano solo il registro temporaneo della prova. Nessuna fonte riporta una lettura del ledger vero con zero voci CONTRAST-LONG.",
+            "fonte": "E: prova_a_secco/prova_costruttore.out.txt righe 31-38 (solo il registro temporaneo)",
+            "correzione": "Allegare la lettura del ledger vero (per esempio un grep di CONTRAST-LONG su ledger.tsv con uscita vuota) e citarla.",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "La campagna scrive su WORK circa 3,9 GB d'archivio e 0,12 GB di checkout.",
+            "problema": "I 3,9 GB tornano: per braccio 2 × 463.190.144 byte + metriche (15 KB × 5.000 ≈ 0,075 GB e 15 KB × 19.618 ≈ 0,294 GB), cioè circa 1,30 GB; per tre bracci circa 3,89 GB. Lo 0,12 GB del checkout invece non compare in nessuna delle fonti date. letture_20261203 e letture2 elencano i checkout, ma non ne riportano la dimensione.",
+            "fonte": "E: leonardo/letture_20261203.out.txt riga 111 (463190144); leonardo/letture2_20261203.out.txt righe 49-57 (solo nomi, nessuna dimensione)",
+            "correzione": "Citare la misura della dimensione di un checkout di campagna, oppure scrivere «un checkout (dimensione non misurata)».",
+            "gravita": "non_verificabile"
+          }
+        ],
+        "note": "Ho controllato tutto quello che la bozza afferma nelle due sezioni e ho risposto alle domande del compito. Ho trovato due imprecisioni da correggere nel Punto 3 (la riga «Serve la riga esatta COMPLETED|0:0» e il margine «circa il 50%»), un conteggio da precisare (14 file più la ricevuta) e quattro fatti che le fonti date non permettono di verificare. Le istruzioni operative di C-1, C-2 e C-4 corrispondono al codice: chi le segue non perde una cella per un'istruzione sbagliata.\n\n**a) C-1.** Sì: con il prerequisito RUNNING o PENDING, ma anche CONFIGURING o COMPLETING, dependencies() restituisce [\"--dopo\", logical] (righe 108-109). La prova a secco lo conferma (prova_costruttore riga 21). Lo script passato a sbatch è str(CHECKOUT / \"scripts/slurm/contrastive_long_training.sbatch\") (riga 125), con CHECKOUT = WORK/wearusfm_campaigns/contrastive-long-20261203: sta nel checkout. Il controllo pratico (niente «--dopo» nel campo cmd) funziona.\n\n**b) C-2.** In cell_files, first_phase_pins viene chiamato alla riga 203 e release.json scritto alla riga 205: dopo, quindi. sacct ha timeout=30 ed è chiamato una volta sola, senza ripetizioni (righe 164-165). Se sacct fallisce, l'eccezione nasce in cell_files dentro il try di execute (righe 306-312) e il trainer non parte: controller_sim D riporta «chiamate: []». preserve crea poi ARCHIVE/ARM/19618 e ci copia checkpoint.pt da out, cioè il checkpoint a 5.000 (righe 242-255; controller_sim righe 44-47). L'archivio 5000 resta invariato. Lo 0,46 GB corrisponde a 463.190.144 byte. Insieme al checkpoint vengono copiati anche metriche, config e layout, quindi su WORK finisce un po' più di 0,46 GB.\n\n**c) C-4.** Con --validate-only, execute lavora in un tempfile.TemporaryDirectory e non crea né control né out (righe 286-290). A5 riporta che anche contrastive_run.py esce prima di qualsiasi mkdir (righe 353-356 secondo a5; non l'ho riletto). Per una cella a 19.618, cell_files chiama first_phase_pins anche in validazione: rilegge l'archivio della fase 1 e interroga sacct. Moduli e venv di C-4 coincidono con lo sbatch (righe 19-22). release_valid/execution_started vengono dal passo 4 del protocollo (riga 60).\n\n**d) Punto 3.**\n- I tempi coincidono con duration(requested_wall_s) e con la tabella del protocollo.\n- 131,0: prova_costruttore riga 47.\n- «1 accettazione e 23 rifiuti»: controller_sim righe 6-29, 1 ACCETTATO e 23 RIFIUTATO ricontati riga per riga.\n- bind-review: prova_binding2 righe 1-13, 2 accettazioni e 11 rifiuti.\n- check: righe 15-25, 2 accettazioni e 8 rifiuti. Uno è il caso mal costruito «can't open file» (riga 21), quindi 7 utili: torna.\n- «14 file»: vedi il problema segnalato sopra.\n- Il margine del limite del trainer va da +50,5% a +54,6%.\n- «circa 3,9 GB»: circa 3,89 GB con le ipotesi date.\n- Quota di WORK alle 18:46: (1.073.741.824 - 1.041.271.312) KiB = 30,97 GiB liberi (letture2 riga 46).\n\n**Altri punti di C-1 ... C-6 confermati:**\n- La citazione «I bracci possono avanzare indipendentemente» è un prefisso esatto della riga 71 del protocollo.\n- Il blocco una volta sola e il fine riga LF: confermati dalla regex BLOCK e da prova_binding2 righe 5 e 9.\n- Le radici su SCRATCH: confermate da letture riga 15.\n\nNon ho verificato contro queste fonti l'affermazione di C-6 sulla firma D-3: non è fra le fonti indicate."
+      },
+      {
+        "key": "v4-leonardo-rischi-raccomandazioni",
+        "area": "AREA 4: «Due rischi che restano», «Raccomandazioni», «Letture su Leonardo»",
+        "affermazioni_controllate": 38,
+        "problemi": [
+          {
+            "citazione": "Dal login si risolve su un indirizzo 10.0.248.x; i nodi di calcolo stanno sulla rete 10.128.x.",
+            "problema": "La rete dei nodi è descritta solo in parte. Nella lettura, il nome lrdn0001 si risolve in 10.1.0.x, mentre NodeAddr per SLURM è 10.128.6.x. Inoltre anche il login ha un'interfaccia ib0 su 10.128.x. La frase fa pensare che i nodi abbiano una sola rete, la 10.128.x, e che il login non ci sia.",
+            "fonte": "leonardo/letture3_20261203.out.txt righe 11-12 (ib0 10.128.0.x/16 e 10.128.255.x/16 sul login), riga 16 (lrdn0001 -> 10.1.0.x), riga 17 (NodeAddr=10.128.6.x)",
+            "correzione": "«Dal login si risolve su 10.0.248.x. I nodi di calcolo hanno l'indirizzo SLURM 10.128.x, rete InfiniBand presente anche sul login, e il nome del nodo si risolve in 10.1.0.x. Nessuna lettura mostra una strada fra queste reti e 10.0.248.x.»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Se la lettura fallisse, la fase si fermerebbe prima dell'aggiornamento 5.000, senza checkpoint a 5.000: da 7,1 a 11,7 GPU-ore per braccio e la cella chiusa.",
+            "problema": "11,7 è il tetto richiesto (requested_gpu_h di C0-5000), non la spesa probabile. Se la lettura fallisce all'aggiornamento 5.000, il trainer esce con break (run.py:1661-1669, secondo a3) e il job finisce subito: la spesa è vicina alla proiezione fino a 5.000, cioè 7,12-7,35 GPU-ore più il tempo di chiusura. Il rapporto a6 riporta la stessa forbice «da 7 a 11,67», ma l'estremo superiore si raggiungerebbe solo consumando tutto il walltime.",
+            "fonte": "estimate.json righe 38/41, 71/74, 104/107 (projected_gpu_h 7,350018 / 7,263077 / 7,116686; requested_gpu_h 11,666667 / 11,333333 / 11,333333); rapporti/a3-riduttore-ddp.md riga 9",
+            "correzione": "«circa 7,1-7,4 GPU-ore per braccio secondo la proiezione (tetto richiesto 11,3-11,7), e la cella chiusa»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Provato sul Mac: con 600 righe stampa i conteggi; con 300 righe risponde `O-B: missing update 301`, cioè «file ancora corto», che non è uno scarto.",
+            "problema": "Fra le evidenze indicate non c'è un'uscita di questo comando. ob_mutazioni.out.txt prova la funzione prefix_gradients con 600 righe (576 + 24), non il comando in una riga con R.read e R.PROPOSAL. Il caso a 300 righe non compare: c'è solo il troncamento a 575 righe, che dà «O-B: missing update 576». Il messaggio a 300 righe è coerente con il codice (contrastive_long_readout.py:39-40), ma la prova sul Mac non è documentata.",
+            "fonte": "controlli/ob_mutazioni.out.txt righe 3 e 13; scripts/release/contrastive_long_readout.py righe 37-40",
+            "correzione": "Allegare l'uscita della prova del comando (600 e 300 righe) nella cartella delle evidenze, oppure scrivere: «La funzione accetta un file in crescita di 600 righe (ob_mutazioni); con un file più corto di 576 righe il codice risponde `O-B: missing update N+1`.»",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "Uno scarto vero ha la forma `O-B: update N campo: historical X, observed Y`.",
+            "problema": "Questa forma corrisponde solo alla differenza di valore. prefix_gradients rifiuta anche con altri messaggi che non indicano un file corto: «O-B: update N missing or extra field ...», «O-B: update N invalid ...», «O-B: expected update N» e «O-B: historical benchmark metrics hash differs». Sono anch'essi esiti negativi della regola, non letture premature. Il formato di «historical X, observed Y» corrisponde al codice.",
+            "fonte": "scripts/release/contrastive_long_readout.py righe 34, 43, 46, 50, 52; controlli/ob_mutazioni.out.txt righe 9-17",
+            "correzione": "«Solo `O-B: missing update N` vuol dire file ancora corto. Ogni altro messaggio `O-B:` (valore diverso nella forma `update N campo: historical X, observed Y`, campo mancante o in più, valore non valido, passo fuori ordine, hash del benchmark) è un esito da portare a Simone e GPT.»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "L'archivio su WORK non prende `pose_panel.jsonl`, `fixed_eval.jsonl`, `pose_provenance.json` e `origin_sessions.json`.",
+            "problema": "L'elenco è incompleto. La simulazione di preserve elenca cinque file che restano solo su SCRATCH: c'è anche checkpoint_step0005000.pt. Il rapporto a2 ne aggiunge altri due, fixed_eval_set.json e pose_panel_set.json. Il titolo «File che restano solo su SCRATCH» porta a leggere i quattro nomi come l'elenco completo.",
+            "fonte": "controlli/controller_sim.out.txt riga 4; rapporti/a2-falsi-allarmi.md riga 19; contrastive_long_jobs.py righe 242-249 (preserve: 4 nomi fissi + ddp_*.json + numeric_profile*.json + control/*.json)",
+            "correzione": "«L'archivio su WORK non prende, fra gli altri, `pose_panel.jsonl`, `fixed_eval.jsonl`, `pose_provenance.json`, `origin_sessions.json` (secondo a2 anche `fixed_eval_set.json` e `pose_panel_set.json`) e `checkpoint_step0005000.pt`.»",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "Alle 18:46 del 03/12 il giro previsto per oggi non risulta nel ledger",
+            "problema": "Le fonti indicate non contengono la lettura del ledger. letture2 (18:46) mostra solo le date dei file su SCRATCH (12/11). Il paragrafo del protocollo dice che l'operatore deve controllare il ledger, non che il giro manchi.",
+            "fonte": "leonardo/letture2_20261203.out.txt righe 58-72; docs/contrastive_long_release_20261203.md riga 46",
+            "correzione": "Allegare la lettura del ledger (ora e righe filtrate), oppure scrivere solo: «alle 18:46 le radici dei dati su SCRATCH portano ancora la data del 12/11».",
+            "gravita": "non_verificabile"
+          }
+        ],
+        "note": "Ho controllato i dati richiesti, e corrispondono alle fonti.\n- Servizio di accounting e rete: AccountingStorageHost = slurm-slurmdbd.userservices.svc.kube.local, porta 6819 (letture2 righe 5 e 7). slurmdbd si risolve in 10.0.248.x (letture3 riga 4).\n- Job e partizione: «281 nostri job» con QOS normal dal 20/10 (letture2 riga 31). Il training a 4 GPU di circa otto ore concluso bene è 65361388, 08:01:15, COMPLETED (letture2 riga 22). Limite di 24 ore: MaxTime=1-00:00:00 (letture2 riga 35). La QOS normal è ammessa (letture2 riga 33).\n- Saldo: 1.354.182 su 2.000.000 alle 18:24 (letture riga 68).\n- Quota: (1.073.741.824 - 1.041.271.312) KB = 32.470.512 KB; diviso 1.048.576 fa 30,966, quindi 30,97 GiB (letture2 riga 46).\n- Tempi: «circa un'ora e cinquanta» va bene, perché la proiezione fino a 5.000 è di 6.405-6.615 s, cioè 1 h 47 - 1 h 50 (estimate.json). «Circa un quarto d'ora» va bene, perché 576 × 1,28-1,32 s fa 738-762 s, circa 12-13 minuti più l'avvio.\n- Date: 12/11 più 40 giorni fa 22/12 (19 giorni a novembre più 21 a dicembre). Le radici dei dati hanno data 2026-11-12 (letture2 righe 60-72).\n- Finestra e stato: le letture vanno dalle 18:24:52 alle 18:48:50. Le cartelle della campagna sono assenti e non c'è nessun nostro job in coda (letture righe 9-12 e 38). Non risultano manutenzioni (letture riga 73).\n- scontrol e ambiente: nella riga scontrol ogni chiave compare una volta (letture4 riga 5). I moduli release, contrastive_prepare e contrastive_run risultano None; sacct, scontrol e git sono presenti (letture2 righe 37-42).\n- Comando di lettura anticipata: R.read, R.PROPOSAL, R.BENCHMARK, R.Path (importato da pathlib) e R.prefix_gradients(current, reference, expected_hash) esistono con questi nomi e argomenti in quest'ordine (contrastive_long_readout.py righe 7, 12-13, 24, 32). Il percorso del pin estimate.json[\"arms\"][arm][\"metrics_sha256\"] è lo stesso di verify_phase (riga 126).\n- Fallimento della lettura dei gruppi: record_layout cattura l'errore e lo rende comune a tutti i rank (ddp_layout.py righe 86-95). Il rapporto a3 conferma il break prima di opt.step e il salvataggio saltato. Le API sono presenti nel torch 2.2 del cluster (letture righe 84-104).\n- 300 secondi di riserva: time_limit_s = allocazione - 300 (contrastive_long_jobs.py riga 195).\n- Raccomandazione sul rinfresco: il protocollo affida il controllo all'operatore (riga 46).\n\nI due rilievi non verificabili riguardano prove che non sono fra le evidenze date: l'uscita del comando O-B con 300 righe e la lettura del ledger."
+      },
+      {
+        "key": "v5-non-verificato-gpt-metodo",
+        "area": "AREA 5: «Che cosa non è verificato», «Rilievi non bloccanti per GPT», «Come ho lavorato», «Evidenze», «Prompt per GPT» e coerenza interna della bozza",
+        "affermazioni_controllate": 46,
+        "problemi": [
+          {
+            "citazione": "I loro rilievi non bloccanti coincidono con le accortezze C-1, C-2 e C-3.",
+            "problema": "Questo vale solo per a5. I rilievi non bloccanti di a5 corrispondono a C-1 (R1, R2), C-2 (R3) e C-3 (R4). Gli altri rapporti hanno rilievi non bloccanti che non sono accortezze. In a6, R3 corrisponde a C-3, ma R1 (regola per un braccio fermato) è diventato G-1 e R2 (O-B letto solo a fine fase) la raccomandazione «Lettura anticipata di O-B». A1-1 di a1 (pose_stats e radice dati su SCRATCH in scadenza) è la raccomandazione «Rinfresco di SCRATCH». A2-1 di a2 (file scientifici solo su SCRATCH) è la raccomandazione «File che restano solo su SCRATCH» e parte di G-4.",
+            "fonte": "rapporti/a5-job-e-binding.md righe 26-52 (R1-R4 [non_bloccante]); rapporti/a6-regole-di-lettura.md righe 23, 30, 37 (R1, R2, R3 [non_bloccante]); rapporti/a1-evidenze.md riga 20 (A1-1 [non_bloccante]); rapporti/a2-falsi-allarmi.md riga 18 (A2-1 [non_bloccante])",
+            "correzione": "«I loro rilievi non bloccanti sono diventati le accortezze C-1, C-2 e C-3 (a5 e la quota di a6), il rilievo G-1 (a6) e le raccomandazioni su O-B anticipato, sui file che restano solo su SCRATCH e sul rinfresco (a6, a2, a1).»",
+            "gravita": "errore_di_fatto"
+          },
+          {
+            "citazione": "Ho passato i due SHA alla chat «0- leggi le tabelline», che fa binding, checkout e i sei invii.",
+            "problema": "Nel prompt questo è un fatto già avvenuto, ma il resto della bozza non lo dice e non indica quali siano i «due SHA». Nelle fonti date non c'è traccia di questo passaggio. Il prompt afferma quindi una cosa che la bozza non sostiene.",
+            "fonte": "Bozza, righe 1-296 (nessuna menzione del passaggio degli SHA all'operatore); docs/contrastive_long_release_20261203.md righe 52-53: l'operatore acquisisce il ramo del revisore e lancia bind-review con $REVIEW_SHA",
+            "correzione": "Togliere la frase, oppure scriverla come azione da fare («passerò alla chat “0- leggi le tabelline” lo SHA del commit esaminato e quello della review») e citarla anche nel corpo della bozza.",
+            "gravita": "non_verificabile"
+          },
+          {
+            "citazione": "Non serve una riconsegna. Ti chiedo una cosa con scadenza e ti lascio quattro note.",
+            "problema": "La sezione «Rilievi non bloccanti per GPT» ha cinque rilievi, G-1 ... G-5, e il prompt non li copre tutti. Le note 1, 2 e 3 corrispondono a G-1, G-2 e G-3; la nota 5 riprende solo una parte di G-4 e la nota 4 riguarda le accortezze C-1 e C-2. G-5 manca del tutto: il codice del cancello `scripts/release/*.py` è fuori dall'impronta dei sorgenti e il preparatore sul Mac è fuori dal commit. Mancano anche le due proposte di G-4 «Rifiutare `--dopo` nel costruttore» e «Portare il controllo `sacct` fuori dal job o renderlo tollerante al ritardo»: la nota 4 descrive le trappole ma non propone il rimedio.",
+            "fonte": "Bozza righe 264-270 (G-4, G-5) contro righe 317-324 (note 4 e 5 del prompt); rapporti/a1-evidenze.md righe 27-32 (A1-2, origine di G-5)",
+            "correzione": "Aggiungere al prompt una nota per G-5 (il codice del cancello è protetto dal binding git e non dall'impronta; il preparatore sul Mac è fuori dal commit, va dichiarato) e, nella nota 4 o 5, le due proposte di G-4 su `--dopo` e su `sacct`. In alternativa, dire nella bozza che il prompt riporta solo una parte dei rilievi.",
+            "gravita": "imprecisione"
+          },
+          {
+            "citazione": "75 alterazioni rifiutate su 75; l'unica variante accettata scrive lo stesso tetto come `131.0`",
+            "problema": "Le stesse prove compaiono con due conteggi diversi. Nel Punto 1 la variante `131.0` conta fra le alterazioni («37 rifiutate su 38»), per cui il totale è 75 rifiutate su 76. Nella tabella del verdetto la stessa variante è esclusa e il totale diventa «75 su 75». Le uscite contano 38 righe «rifiutato» in mut1 (righe 2-39) e, in mut2, 37 «rifiutato» più 1 «ACCETTATO» (righe 16-53, accettata la riga 30).",
+            "fonte": "script_agenti/a1-evidenze/mut1.out.txt righe 2-39; script_agenti/a1-evidenze/mut2.out.txt righe 16-53 (riga 30: «ACCETTATO  tetto 131.0 (float)»); bozza riga 36 contro righe 124 e 127",
+            "correzione": "Usare lo stesso conteggio nei due punti, per esempio nella tabella: «75 alterazioni rifiutate su 76; l'unica accettata scrive lo stesso tetto come `131.0`».",
+            "gravita": "imprecisione"
+          }
+        ],
+        "note": "Controlli che tornano:\n- **«Che cosa non è verificato».** Tutte e otto le voci compaiono come non verificate nei rapporti, e nessun rapporto le contraddice:\n  - GPU: a2 righe 40-41, a3 riga 36.\n  - Premessa di O-B per C0 fra 257 e 576: a4 riga 31, a6 R2.\n  - `sacct` dal nodo di calcolo: a5 riga 76.\n  - `torchrun` quando muore un solo processo: a3 riga 38.\n  - 300 secondi di riserva: a2 A2-3, a6 riga 71.\n  - Sorgente C++ del riduttore: a3 riga 37.\n  - Riga `scontrol` di un nostro job vero: a5 riga 78. La precisazione della bozza «letta su job di altri utenti» dipende dalle letture su Leonardo, che non sono fra le fonti di quest'area.\n  - CR nelle prove a politica accesa: a4 riga 29.\n  - Il CN misurato a 544 con il codice del diagnostico è confermato dalla tabella del protocollo, riga 12.\n- **D-2.** In `docs/decisioni.md`, riga 8440, i tre confronti stanno dentro D-2: «Si applicano i confronti dei gruppi DDP, dei gradienti al benchmark e delle quattro ricevute al passo 5.001 descritti nel protocollo». Il testo firmato «Adottare la ripresa con backward preparatorio per i tre bracci» è quello riportato da a6 R4, riga 45, che cita la review 7393463b alla riga 32. Non ho letto direttamente quel file della review.\n- **C-6.** Il protocollo contiene alla lettera «I bracci possono avanzare indipendentemente nei limiti del progetto» (`docs/contrastive_long_release_20261203.md`, riga 71). La bozza cita la parte iniziale senza segnalare il taglio: è una sottostringa letterale, quindi non lo segnalo come problema.\n- **Corrispondenze con i rapporti:**\n  - G-1 corrisponde ad a6 R1.\n  - G-2 corrisponde ad a3-O2 e ad a6 R5. Il protocollo, riga 21, dice davvero «Il confronto storico è verificato anche alla chiusura del job».\n  - G-3 corrisponde ad a6 R4.\n  - G-4 ha un riscontro per ogni proposta: a5 R1 e R2, a6 R6, a1 A1-3, a3-O1, a4-oss-1, a2 A2-1.\n  - G-5 corrisponde ad a1 A1-2.\n- **Le due correzioni ai rapporti sono esatte:**\n  - a1 scrive 37 e 36 rifiutate; le uscite ne contano 38 (mut1) e 37 (mut2, più 1 accettata).\n  - Il test a quattro processi del preparatorio fallito sul rank 2 esiste: `tests/cpu/test_contrastive_training_warmup.py`, righe 114-123 e 171-176, verifica `steps == 2`, «rank 2» in `stopped` e metriche vuote. Il test della lettura dei gruppi manca davvero (a3-O1).\n- **Altre verifiche:**\n  - Nessuno dei sei rapporti ha un rilievo bloccante.\n  - Le cinque prove in `controlli/` citate nel Punto 2 sono coerenti con «cinque script».\n  - 604 = 101 + 503.\n  - I numeri ripetuti sono coerenti fra i punti della bozza: 0,46 GB, 7,1-11,7 GPU-ore, 131 / 131,0, 1.048,27, 2.086, 270, circa 3,9 GB e circa 4 GB, 30,97 GiB contro i 993G su 1T dei rapporti, un quarto d'ora contro i 13 minuti di a6.\n\nNon controllabili con le fonti di quest'area: «quattro letture su Leonardo» e il contenuto delle sottocartelle `test/`, `prova_a_secco/` e `leonardo/`. Ho usato solo Read, senza comandi né modifiche."
+      }
+    ],
+    "mancanti": 0,
+    "totale_affermazioni": 200,
+    "totale_problemi": 28
+  }
+}

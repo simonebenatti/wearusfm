@@ -1,0 +1,62 @@
+inizio: 18:27:23
+........................................................................ [ 71%]
+.............................                                            [100%]
+============================= slowest 15 durations =============================
+43.73s call     tests/cpu/test_contrastive_long_policy_off.py::test_historical_and_release_calibration_and_benchmarks_policy_off
+15.31s call     tests/cpu/test_contrastive_training_warmup.py::test_real_ddp_resumes_all_three_arms_without_mutating_the_training_trajectory[True]
+14.46s call     tests/cpu/test_contrastive_training_warmup.py::test_real_ddp_resumes_all_three_arms_without_mutating_the_training_trajectory[False]
+0.85s call     tests/cpu/test_contrastive_training_layout.py::test_neutral_backward_reports_all_failure_reasons[True-False]
+0.57s call     tests/cpu/test_contrastive_long_binding.py::test_offline_deployment_and_parent_binding
+0.52s call     tests/cpu/test_contrastive_long_evidence.py::test_real_six_recipes_and_release_evidence[initial-C0]
+0.41s call     tests/cpu/test_contrastive_long_evidence.py::test_live_entry_dispatch_uses_pinned_review_and_all_four_scientific_inputs
+0.41s setup    tests/cpu/test_contrastive_long_binding.py::test_rejects_replaced_proof[commit]
+0.39s setup    tests/cpu/test_contrastive_long_binding.py::test_offline_deployment_and_parent_binding
+0.38s call     tests/cpu/test_contrastive_long_evidence.py::test_real_six_recipes_and_release_evidence[initial-CR]
+0.38s call     tests/cpu/test_contrastive_long_evidence.py::test_real_six_recipes_and_release_evidence[resume-CR]
+0.36s call     tests/cpu/test_contrastive_long_evidence.py::test_different_package_or_data_is_refused[time]
+0.34s call     tests/cpu/test_contrastive_long_evidence.py::test_real_six_recipes_and_release_evidence[initial-CN]
+0.33s call     tests/cpu/test_contrastive_long_evidence.py::test_real_six_recipes_and_release_evidence[resume-CN]
+0.33s call     tests/cpu/test_contrastive_long_evidence.py::test_real_six_recipes_and_release_evidence[resume-C0]
+101 passed in 86.85s (0:01:26)
+uscita pytest: 0
+fine: 18:28:52
+bash -n: 0
+{
+  "checkout": {
+    "id": "CONTRAST-LONG-checkout-20261203",
+    "parent": null,
+    "wall_s": 240
+  },
+  "C0-5000": {
+    "id": "CONTRAST-LONG-C0-5000-20261203",
+    "parent": "checkout",
+    "wall_s": 10500
+  },
+  "C0-19618": {
+    "id": "CONTRAST-LONG-C0-19618-20261203",
+    "parent": "C0-5000",
+    "wall_s": 29400
+  },
+  "CN-5000": {
+    "id": "CONTRAST-LONG-CN-5000-20261203",
+    "parent": "checkout",
+    "wall_s": 10200
+  },
+  "CN-19618": {
+    "id": "CONTRAST-LONG-CN-19618-20261203",
+    "parent": "CN-5000",
+    "wall_s": 29100
+  },
+  "CR-5000": {
+    "id": "CONTRAST-LONG-CR-5000-20261203",
+    "parent": "checkout",
+    "wall_s": 10200
+  },
+  "CR-19618": {
+    "id": "CONTRAST-LONG-CR-19618-20261203",
+    "parent": "CR-5000",
+    "wall_s": 28500
+  }
+}
+matrix: 0
+       0

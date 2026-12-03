@@ -1,0 +1,23 @@
+inizio: 18:27:23
+file:       27 + 5
+........................................................................ [ 14%]
+........................................................................ [ 28%]
+........................................................................ [ 42%]
+........................................................................ [ 57%]
+........................................................................ [ 71%]
+........................................................................ [ 85%]
+.......................................................................  [100%]
+============================= slowest 10 durations =============================
+17.20s setup    tests/cpu/test_contrastive_target_resume.py::test_live_continuous_saves_once_then_two_fresh_processes
+13.80s call     tests/cpu/test_contrastive_common_checkpoint.py::test_production_checkpoint_branch_and_trace
+13.21s call     tests/cpu/test_training_ddp.py::test_ddp_prefetch_leaves_the_training_unchanged[1]
+12.99s call     tests/cpu/test_training_ddp.py::test_ddp_prefetch_leaves_the_training_unchanged[2]
+12.28s call     tests/cpu/test_training_ddp.py::test_ddp_two_processes_train_resume_and_stay_in_sync[1]
+12.24s call     tests/cpu/test_training_ddp.py::test_ddp_two_processes_train_resume_and_stay_in_sync[2]
+11.19s call     tests/cpu/test_ddp_equivalence.py::test_single_process_accumulation_through_train_and_resume
+11.16s call     tests/cpu/test_ddp_equivalence.py::test_four_processes_one_window_each
+10.75s call     tests/cpu/test_contrastive_runtime.py::test_global_full_model_gradients_match_ddp_with_rank_without_pose[CR-4]
+10.11s call     tests/cpu/test_ddp_equivalence.py::test_one_process_accumulation_and_ddp_equal_the_global_batch[finestra1]
+503 passed in 303.15s (0:05:03)
+uscita pytest: 0
+fine: 18:32:28

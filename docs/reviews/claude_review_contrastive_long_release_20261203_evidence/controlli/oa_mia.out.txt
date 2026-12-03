@@ -1,0 +1,28 @@
+C0: parametri con gradiente 270 su 270; elementi 28559133; ordine DDP = ordine dei nomi: True; ultimi quattro: ['contrastive_head.layers.0.weight', 'contrastive_head.layers.0.bias', 'contrastive_head.layers.2.weight', 'contrastive_head.layers.2.bias']
+CN: parametri con gradiente 270 su 270; elementi 28559133; ordine DDP = ordine dei nomi: True; ultimi quattro: ['contrastive_head.layers.0.weight', 'contrastive_head.layers.0.bias', 'contrastive_head.layers.2.weight', 'contrastive_head.layers.2.bias']
+CR: parametri con gradiente 270 su 270; elementi 28559133; ordine DDP = ordine dei nomi: True; ultimi quattro: ['contrastive_head.layers.0.weight', 'contrastive_head.layers.0.bias', 'contrastive_head.layers.2.weight', 'contrastive_head.layers.2.bias']
+stessi nomi, forme e tipi nei tre bracci: True
+tipi presenti: ['torch.float32', 'torch.float64'] | parametri float64: [(0, 'tokenizer.frontend.fourier_coef', 4992), (1, 'tokenizer.frontend.spline_coef', 1920), (2, 'tokenizer.frontend.mlp.l1.weight', 32), (3, 'tokenizer.frontend.mlp.l1.bias', 32), (4, 'tokenizer.frontend.mlp.l2.weight', 1024), (5, 'tokenizer.frontend.mlp.l2.bias', 32)]
+storico CN: gruppi 7 parametri 270 byte [3241700, 26631168, 27800064, 28399104, 27912144, 68480, 218112] | CR identico: True | quattro rank identici: True
+byte dei gruppi ricostruiti dal modello vero = byte storici: True
+ACCETTATO  C0-5000, quattro ricevute col raggruppamento storico: {'updates': [5000], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'not_recorded'}
+ACCETTATO  C0-19618, ricevute a 5.000 e 5.001 uguali: {'updates': [5000, 5001], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'not_recorded'}
+ACCETTATO  CN-5000, quattro ricevute col raggruppamento storico: {'updates': [5000], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'matched'}
+ACCETTATO  CN-19618, ricevute a 5.000 e 5.001 uguali: {'updates': [5000, 5001], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'matched'}
+ACCETTATO  CR-5000, quattro ricevute col raggruppamento storico: {'updates': [5000], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'matched'}
+ACCETTATO  CR-19618, ricevute a 5.000 e 5.001 uguali: {'updates': [5000, 5001], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'matched'}
+RIFIUTATO  CN-5000, il rank 2 ha due parametri scambiati in un gruppo: ValueError: Different DDP layout at step 5000, rank 2
+RIFIUTATO  CN-5000, tutti i rank con due parametri scambiati (diverso dallo storico): ValueError: Production DDP layout differs from CN continuous benchmark
+ACCETTATO  C0-5000, tutti i rank con due parametri scambiati (C0 non ha riferimento storico): {'updates': [5000], 'ranks': 4, 'parameters': 270, 'buckets': 7, 'historical_layout': 'not_recorded'}
+RIFIUTATO  CR-19618, i gruppi a 5.001 differiscono da quelli a 5.000: ValueError: Different DDP layout at step 5001, rank 0
+RIFIUTATO  C0-19618, i gruppi a 5.001 differiscono da quelli a 5.000: ValueError: Different DDP layout at step 5001, rank 0
+RIFIUTATO  CN-5000, manca la ricevuta del rank 3: FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmpmxzual32/out/ddp_layout.step00
+RIFIUTATO  CN-19618, mancano le ricevute a 5.001: FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmp2h3_kvuy/out/ddp_layout.step00
+RIFIUTATO  C0-5000, 269 parametri su tutti i rank: ValueError: Incomplete production DDP inventory
+RIFIUTATO  C0-5000, un identificativo ripetuto: ValueError: Incomplete production DDP inventory
+RIFIUTATO  C0-5000, due parametri sovrapposti nel gruppo: ValueError: Invalid or overlapping production DDP parameter
+RIFIUTATO  CN-5000, impronta del layout non coerente sul rank 1: ValueError: Unexpected DDP layout identity at /var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmpu1noxwlr/out/ddp_layout.step000500
+RIFIUTATO  CN-19618, ricevuta a 5.001 marcata come fase iniziale: ValueError: Unexpected DDP layout identity at /var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmpgwye4_1a/out/ddp_layout.step000500
+RIFIUTATO  CN-5000, ricevuta di un altro braccio: ValueError: Unexpected DDP layout identity at /var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmpou_5snjb/out/ddp_layout.step000500
+RIFIUTATO  CN-5000, ricevuta sostituita da un link: ValueError: Linked DDP receipt /var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T/tmpe7fj83a5/out/ddp_layout.step0005000.rank0.json
+RIFIUTATO  CN-5000, traccia storica del rank 2 alterata: ValueError: Changed historical DDP reference for CN rank 2
