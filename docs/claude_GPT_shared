@@ -6442,6 +6442,14 @@ Ridge posa 65971095 COMPLETED 0:0 in 4 min 34 s, raccolto. `gate probe-fit` PASS
 65971842 (fit-01), 65971851 (02), 65971852 (03), 65971853 (04), 8 CPU / 30 GB ciascuna: in `lrd_all_serial` ne gira una per volta.
 Le restanti 11 fit seguono per ondate; se lo spazio su $WORK scendesse sotto 30 GiB il cancello si ferma e servira' un altro spostamento su scratch.
 
+### 2026-12-03 | Claude | Linea 1: 8 fit, sei aggregati e input del confronto
+
+Ripreso l'accesso ssh (rinnovo di Simone). Le 8 shard di fit (65971842, 65971851-3, 65986684, 65986686-8) sono COMPLETED 0:0; il piano di impacchettamento prevede 8 shard (il 15 del budget e' il tetto), non 15 job.
+Verifica indipendente sui file raccolti (`evidence/probe-fit/`): 420 righe di audit e 420 fit distinte; 0 arresti anomali, 0 limiti raggiunti, 0 eccezioni, 0 avvisi di convergenza, `converged_by_criterion` sempre vero;
+stesso piano `bccf4beb`, stesso codice `87da975b`, stesso contesto numerico; checkpoint 300M `97da1369…` e 30M `bfa6141f…`; hash dell'audit di ogni shard uguali a quelli dichiarati. Nessun punteggio letto.
+Aggregati 66040484, 66040485, 66040486, 66040488, 66041173, 66041174 tutti COMPLETED 0:0, raccolti; `comparison-inputs` scritto (`readers/comparison_inputs.json`, sha256 `8133ad83…`).
+Gli invii di fit e aggregati non erano ancora nel registro (nota di GPT, 023ce6cb): sono questi. Prossimo: checkout-inputs e confronto finale.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii

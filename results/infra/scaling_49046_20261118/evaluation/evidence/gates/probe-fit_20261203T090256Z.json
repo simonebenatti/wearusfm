@@ -1,0 +1,224 @@
+{
+  "protocol": "scaling-gate-49046-20261118-v1",
+  "stage": "probe-fit",
+  "read_at_utc": "2026-12-03T09:02:56Z",
+  "passed": false,
+  "checks": [
+    [
+      "checkout budgets: expected HEAD and clean tree",
+      true
+    ],
+    [
+      "checkout code: expected HEAD and clean tree",
+      true
+    ],
+    [
+      "checkout plans: expected HEAD and clean tree",
+      true
+    ],
+    [
+      "document probe_plan: remote bytes equal to the published ones",
+      true
+    ],
+    [
+      "document probe_resources: remote bytes equal to the published ones",
+      true
+    ],
+    [
+      "files pinned inside the checkouts are in their commits (3)",
+      true
+    ],
+    [
+      "outputs of the jobs still to submit are absent",
+      true
+    ],
+    [
+      "jobs already in the ledger were submitted by this line",
+      true
+    ],
+    [
+      "jobs already submitted are COMPLETED 0:0 (8)",
+      true
+    ],
+    [
+      "checkouts used were collected COMPLETED 0:0 (3)",
+      true
+    ],
+    [
+      "free space on $WORK at least 30 GiB",
+      true
+    ],
+    [
+      "cross-stage predecessors COMPLETED 0:0",
+      true
+    ],
+    [
+      "fixed campaign resource budget",
+      true
+    ],
+    [
+      "a tranche of at least one job is admitted (0 of 0 to submit)",
+      false
+    ]
+  ],
+  "facts": {
+    "serial_jobs": 0,
+    "serial_room": 10,
+    "line_jobs": 0,
+    "work_free_gib": 31.198684692382812,
+    "to_submit": [],
+    "line_limit": 4,
+    "submittable_now": 0,
+    "tranche": []
+  },
+  "commits": {
+    "budgets": "8702d44ecb2c276da9612d0bf3228fea8581df6a",
+    "code": "87da975bc0fd4824684e166659bb996e118ff107",
+    "plans": "df71a812ff28958ada5069303da83cd2dc172fb3"
+  },
+  "documents": {
+    "probe_plan": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_plans49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/readers/probe_plan.json",
+      "sha256": "bccf4beb4e980b3d82fcaecd077a1f581f0e75074e84d673c85455fb356dc6f4",
+      "bytes": 42958
+    },
+    "probe_resources": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_budgets49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/readers/probe_resources.json",
+      "sha256": "9e6cdfe88f29ad6952e8e8726b594bae7be70ba60cdaab3dbf588eafdf8f31d8",
+      "bytes": 9048
+    }
+  },
+  "submitted": {
+    "SCALING-49046-probe-fit-01-20261118": "65971842",
+    "SCALING-49046-probe-fit-02-20261118": "65971851",
+    "SCALING-49046-probe-fit-03-20261118": "65971852",
+    "SCALING-49046-probe-fit-04-20261118": "65971853",
+    "SCALING-49046-probe-fit-05-20261118": "65986684",
+    "SCALING-49046-probe-fit-06-20261118": "65986686",
+    "SCALING-49046-probe-fit-07-20261118": "65986687",
+    "SCALING-49046-probe-fit-08-20261118": "65986688"
+  },
+  "operator": {
+    "commit": "87da975bc0fd4824684e166659bb996e118ff107",
+    "files": {
+      "scripts/scaling_plans49046.py": "cb94cc62356db9df17d312eaf02d73f225a1033c2551480d4741c866f4b95410",
+      "scripts/scaling_operations49046.py": "e0e8c586ac015e8c76f0f5a6aaa2196adfc51c3e53b3940244383cf7b3e2a0e6",
+      "scripts/scaling_terminal_builders.py": "f9a399df4b7403c4f7d8bd0301c1e633a3cb552162c9b8ee00999f7b2608d41f",
+      "scripts/scaling_build49046.py": "a26fa77443770c0b5bfeb46dadee811b2c94a65361e346e2d465c7fc1401f807",
+      "results/infra/scaling_49046_20261118/evaluation/training/training_39237.json": "8272d33e8f1b46cb3ddddeda0febac3b85595f597b50b4b1fd293fc6a7501d2a",
+      "results/infra/scaling_49046_20261118/evaluation/training/training_49046.json": "b4f593225167a016e1937ebd8b6161efe93e395b3dabbc0943b028cd2de98d48",
+      "results/infra/scaling_49046_20261118/evaluation/training/resource_policy.json": "6b1af5622e9ff7dd8a46d4b1d2b1caff5b298e06ecab6bc32224d1d8a4c8053d",
+      "results/infra/scaling_49046_20261118/evaluation/training/archive_plan.json": "ed8933068cb813b8036ee6fcd387259e5db3367c66def1868218962e3ba54797",
+      "results/infra/scaling_49046_20261118/launcher/training_39237.json": "8272d33e8f1b46cb3ddddeda0febac3b85595f597b50b4b1fd293fc6a7501d2a",
+      "results/infra/scaling_49046_20261118/launcher/training_49046.json": "b4f593225167a016e1937ebd8b6161efe93e395b3dabbc0943b028cd2de98d48",
+      "results/infra/scaling_49046_20261118/launcher/archive_plan.json": "ed8933068cb813b8036ee6fcd387259e5db3367c66def1868218962e3ba54797",
+      "scripts/submit_job.py": "814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82",
+      "scripts/slurm/campaign_checkout.sbatch": "eaafc432b0047125e53fa8143db6a6366a7a160da74d6e8582c103a07e589fcc",
+      "scripts/slurm/lib_code_dir.sh": "0f961f459516f146ffe935d757f71f054e5b5ee62b4c68e88ff34153d708ee19",
+      "scripts/scaling_continue49046.py": "94b44783b084d9b81e719b86a2508ec4d95bbd566d977b304a5b821b53e0030c",
+      "scripts/scaling_preserve49046.py": "3fff1267f12b88666bca58ab6da44f83342ad39724ae663af8968de8a2fc59dd",
+      "scripts/scaling_finalize49046.py": "0765475ba62f6016493840a746b47b8169113c7bce4757b5a24bf58e6cd41460",
+      "scripts/scaling_dose_interaction.py": "0d5ae3e32858a21c288d6dffb500159a83ff210bf083cfac64965f8bd74a5ea8",
+      "scripts/scaling_derive49046.py": "c4015defd67a74a524d0a3a464161727501aac2eccf72b6245bcfe2cc5e783c7",
+      "scripts/scaling_evaluation49046.py": "3720836c6a01d3239ba0af2d513eb2f3a1830f6307cb026ec5ca1010fe476890",
+      "scripts/scaling_probe49046.py": "5c572bdee1c76e39ebcf4a0b07fdd60eae11dcc6c4085fa6e5bcb426ae250217",
+      "scripts/scaling_pose_readout49046.py": "ae197b5f85988779f0020bf965324d64825a38a6c9981c0e8fc524a948bd7a95",
+      "scripts/scaling_compare49046.py": "cda3ddd7bbcf63d1fd74d58b27ac85ab19447a5ee6e6da2ae36eb61dfbc5aa07",
+      "scripts/scaling_reading49046.py": "8c957f74aa8c016bf3594d1b1a063a1fa0fa6c21c723dd017eced30f5026c3d8",
+      "scripts/slurm/scaling_evaluation49046.sbatch": "e335d7adde52637eb47e4b5a7e521138b5471655a46826e362c66331f415090b",
+      "scripts/slurm/scaling_readers49046.sbatch": "78cd1ac05df536a3e1b811ee081d898d64945721b6e418aa6275f93e3c6bd566",
+      "scripts/slurm/scaling_continue49046.sbatch": "f700a5ce62f94640a06fd62cecf27489822e0748e6e80ac5c5aaedb0e1f2f92f",
+      "scripts/slurm/scaling_preserve49046.sbatch": "7bdd7d31d90ca83e68710f33a59dd66c75bb16529d706cd51c71451108726677",
+      "results/infra/scaling_49046_20261118/launcher/evaluation_freeze.json": "29a0caeb4e9d19e1b5f550f953087fb21a9ded719b86bfb18890695333896402",
+      "results/infra/scaling_49046_20261118/launcher/resource_policy.json": "6b1af5622e9ff7dd8a46d4b1d2b1caff5b298e06ecab6bc32224d1d8a4c8053d"
+    }
+  },
+  "operational_inputs": {
+    "dependencies": {
+      "SCALING-49046-pose-validate-20261118": "65949855",
+      "SCALING-49046-probe-bench-30m-natural-ninapro-db2-20261118": "65958029",
+      "SCALING-49046-probe-bench-30m-natural-ninapro-db3-20261118": "65958030",
+      "SCALING-49046-probe-bench-30m-natural-ninapro-db6-20261118": "65958031",
+      "SCALING-49046-probe-bench-30m-natural-epn612-20261118": "65958032",
+      "SCALING-49046-probe-bench-30m-natural-uci-emg-20261118": "65960420",
+      "SCALING-49046-probe-bench-300m-natural-ninapro-db2-20261118": "65960424",
+      "SCALING-49046-probe-bench-300m-natural-ninapro-db3-20261118": "65960439",
+      "SCALING-49046-probe-bench-300m-natural-ninapro-db6-20261118": "65960453",
+      "SCALING-49046-probe-bench-300m-natural-epn612-20261118": "65965204",
+      "SCALING-49046-probe-bench-300m-natural-uci-emg-20261118": "65965205",
+      "SCALING-49046-probe-bench-300m-matched-ninapro-db2-20261118": "65965206",
+      "SCALING-49046-probe-bench-300m-matched-ninapro-db3-20261118": "65965207",
+      "SCALING-49046-probe-bench-300m-matched-ninapro-db6-20261118": "65969835",
+      "SCALING-49046-probe-bench-300m-matched-epn612-20261118": "65969851",
+      "SCALING-49046-probe-bench-300m-matched-uci-emg-20261118": "65969852"
+    },
+    "evidence_sha256": {
+      "results/infra/scaling_49046_20261118/evaluation/evidence/pose-validate/accounting.json": "16c5e51d2a4f74ff6966730c9371a6dd9abc747cbcd0f4012eb0e90a0d6fcfd8",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/pose-validate/collection.json": "2613beceea66156cd8174d926bf541e5635ae6ab33fbc25e9a804b2f60c2dc56",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/pose-validate/report.json": "0f404de158bc2e610d258a6fd8dd37bf13a289237380d4bf9a9021c75d30f225",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/pose-validate/sacct.txt": "3c5470a97682a2e74a1a737f1c27c0c02094d39a08b40c11a7da229341cb1ee7",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/pose-validate/slurm_log.txt": "669ba433646dcde3229717e2125828d267c3120451924f0fa11c6dda230c2397",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/epn612/accounting.json": "467568f6c4ae18a74302dfecd35b426b3f24ac592857b98f856e4a2eb439beb6",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/epn612/benchmark.json": "a1cae2c661cb95757ea1be2e22a732ce2558b4298d50e5a1a65eb8a652326076",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/epn612/sacct.txt": "6eaefc771144c0fc82f82ecf45ac5b0b38864f087e24926531b09c50c325fef4",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/epn612/slurm_log.txt": "1c24c638aa0810622098ecb625de038a455d4bb15a64482189ee0fb64d095b49",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db2/accounting.json": "a489f3a45a4a21af099080649277efa110715e67a6526a9e2ffdf762b881be4e",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db2/benchmark.json": "f95e60cfbc02d26ed1f68b9adc55a91febde748607958aa36d9c9047e5fef3ba",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db2/sacct.txt": "027ca625b4ef621280794d82d70b2cd1d7d5aff001237ac7669e8eac2bc2baf5",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db2/slurm_log.txt": "fc4ee44bc2a57d3b17ed1b9451b8b1ea145a70dd87f2469e87896c030d614c59",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db3/accounting.json": "b04479ffad1935c65d53c1bcc9a21e8777867846b3f5c901921897e3f6c8ae88",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db3/benchmark.json": "a04306fe93234a069e7e83fc019ae308c7aaf7d470c5bfda29c386bcb5aa9f26",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db3/sacct.txt": "b52db78943aed751015d5f0998af9100ced2bc54840ae95ebec3353e7d0557bb",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db3/slurm_log.txt": "91c21f5b4d5b583a321377e062cd89bcdfa086696f8c6032c1ee44d8fceabb07",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db6/accounting.json": "51cc1d13c4287aeb91185d6943413216d9bbc59df74abe7978eaeaa18a9b626f",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db6/benchmark.json": "cd371385138336e1a57565db52748582153f07285779283548dd58537400ac5f",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db6/sacct.txt": "dbf5cdbfd1ac9db74425e7c7bc7207ff7cf0d0fcd460cc2ab6f9b2f393ca9170",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/ninapro_db6/slurm_log.txt": "7ba21298730deccb5d4d717339b775e624903d029fb4292776f9607193178af4",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/uci_emg/accounting.json": "0d0dddf4d13156fb80843bd187c16c24e4fe89551f10bf1140194064a41077e3",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/uci_emg/benchmark.json": "d56e3fdd98a3215f6ba5ec6bc1bab3606f2e1d5dcb2d519a3219225432a70722",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/uci_emg/sacct.txt": "a85281f4f4905d92dff38c54996f22d96f18555aa622ddb325ea0c867480ec50",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-matched/uci_emg/slurm_log.txt": "18555e59a24171dc377891e986a4fccca4c36d33962efef52bcf5c94d96f259a",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/epn612/accounting.json": "74a73b4e74bea7074e59cc34a079f0bfe44200c6f17a3f8b92a1b5f5a12d2452",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/epn612/benchmark.json": "07104fe6ea985f3e246ed1a90cce73737341c35ddcaf0d5d95d1e2c1a4e73268",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/epn612/sacct.txt": "1f5283134cf5a839e8cdd100d4645bf8726c9744e51a4e0fa6ca4da2f0c95bed",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/epn612/slurm_log.txt": "9cf9c625d2786a5e7bb3beb41ec86399682b635f4b43a8775ff7ff2a84b85b3a",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db2/accounting.json": "8fad0bd5d570e1dc9a7e1fa2ef7352f2942831a776e10ef0ac25e40adceab9b0",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db2/benchmark.json": "433128beaf705afeccdd1fb475b2347d16878d08f9525feb6f85c93336940712",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db2/sacct.txt": "ed5f4bbdbe08863b8a4c6e84422d91f03bd556a118e37eabfbc7a6dec05b67aa",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db2/slurm_log.txt": "d25924f10e535fbf65c9dd716c89e93932bb6bb74deae94c30273d91582a7fe9",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db3/accounting.json": "3e628e7269cb7f987e18fbf016d3e6ab0b31639ad4bf6b5e2c4896056cc63726",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db3/benchmark.json": "5c341da87471cb94140009f1717342c35fe6e2eacdcda1df427b0f2db8a39f37",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db3/sacct.txt": "70a8b5955d9ef3dfdf103906a07ce1b4ca2bdd85185f180583c8d586942322c1",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db3/slurm_log.txt": "c6f28ecb3bf1d8c9788ecd5c2a51a4cf26676ebc71869db7946ad4c42fd58504",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db6/accounting.json": "d4b8c825acd547e6c34dc80a60c88139801d2d0ddbcaf68638dfddc4cc96aa5b",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db6/benchmark.json": "9facb2e8c50ca507d98498075f8268067636c1332fea021150d5a5671f696923",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db6/sacct.txt": "fe41bb570771bccb4d521a2db2c076d242166c26fb0d4248e733252d52592ff1",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/ninapro_db6/slurm_log.txt": "1daa2ba9b1ca6cd8a72447e9c0e5e3bdf046e59d4848441ec4e1eca4c69d7eb8",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/uci_emg/accounting.json": "442e87705d494b2852114a6a538f235f98f36bd9070708f2bbeb8e9acb2c3804",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/uci_emg/benchmark.json": "d1db2362e49cd65d0fd7c337bfd9fdc0f09ac57b0b8e787155c90a917e0dd100",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/uci_emg/sacct.txt": "35438c869e592e91557bd375bbc7fd297bfef8eb9a5f47103bb555f21192407a",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-300M-natural/uci_emg/slurm_log.txt": "6260578df49137309380cf93a45b9db74bb5b13034db7ba88b802efeffc75715",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/epn612/accounting.json": "6db7ea9b4e753490bd1da0aa8cbeac2026260470b5553b2d777d8a8332b1e093",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/epn612/benchmark.json": "afac748fc021af669d836f4b19e37cded8322485478b9c6f7759e5334ad35a26",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/epn612/sacct.txt": "7221edde1d583e576e0399d1eb732da7d779e2b5d6f6e028d2e30b388b2ca19b",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/epn612/slurm_log.txt": "96b633553ee79f8eb720cd1fefde6f6463d1aa9a56c709c6ee19c2d9a736d679",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db2/accounting.json": "bd454730fbb3d400d1b8bf2317fb3a64bfe4a92593eb0e1a5e701fcd26384caa",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db2/benchmark.json": "8edcc67a1400f894c45c59ae6c522aa43ca1ab254ec14c6156e05bac127fe903",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db2/sacct.txt": "829f70a4f519590368bfc904a0943590ad3848d1bbb20c2891cfd5f695ae71c5",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db2/slurm_log.txt": "04d7f55d165fbbf1f6adbf33f0d6a1c8927e2415a036e0e3ed13e93830e7eb21",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db3/accounting.json": "dd85f5f2ab7f05b2395ca7c2dbd5e9abd8f83f441279cbea33dc052ed6183ab3",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db3/benchmark.json": "c3c6d019e07b5cbd8f2f7d9661f0fdacdc496efac3e700b8ef2bd56c86ac2726",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db3/sacct.txt": "fe74d2779c1b33fb73f696b142e667fed5406583fe3c40af1584797357914419",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db3/slurm_log.txt": "cac237564e34b8a54c6298920834de1756301b41a7d2f6a0b435eaee1abb8254",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db6/accounting.json": "855139051ad9792c6ad1533088ea790331a7adeb4525f0230d63f5132f1ad19e",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db6/benchmark.json": "4dcfdc4c47b7d38d6a092556b485a1f0759efb8c9705c4c93c96317a560f23f6",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db6/sacct.txt": "7a85b1428d491476816a58a9b9b6c5fa79d03a2b42eaf2d50c129d3ccfb6c78d",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/ninapro_db6/slurm_log.txt": "bb372068dab11831ebc91434714527b88ca3e39b10e5f08ab8dd018f4b90d5df",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/uci_emg/accounting.json": "d9b27ebfebae7e9ba2d51b520e1247c96cfcb9a4edd2f23b1209e290c2e594c4",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/uci_emg/benchmark.json": "0ed1865dc7b4c34bf6c6713566b5459758d42b490186d8d097460031a29b75f9",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/uci_emg/sacct.txt": "f4966a5ac57cd3860643adb95b46650e23e5a6c93e21c58ea78beca0012e1e9a",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/T100-G-30M-natural/uci_emg/slurm_log.txt": "ee51539d063384808ca32539b2f7995e58d0fd7f30da9b59c583376bf0cf179e",
+      "results/infra/scaling_49046_20261118/evaluation/evidence/probe-benchmark/collection.json": "e622712ec050fdd4ced7fb9eb559621334da62b2d0de3a6680b398e2c4ef27f6"
+    }
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "protocol": "scaling-probe-49046-20261106-v1",
+  "kind": "shard",
+  "complete": true,
+  "cell": "T100-G-300M-natural",
+  "arm": "T100-G-300M",
+  "readout": "natural",
+  "task": "p1",
+  "step": 49046,
+  "recipe": {
+    "encoder": "teacher",
+    "layer": "pool",
+    "features_dtype": "float32",
+    "pca": false,
+    "scaler": "StandardScaler fitted only on fold train",
+    "solver": "lbfgs",
+    "penalty": "l2",
+    "class_weight": "balanced",
+    "max_iter": 12000,
+    "tol": 0.0001,
+    "seed": 0,
+    "C_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "selection": "max validation balanced accuracy; ties smallest C; refit train only",
+    "k_folds": 4,
+    "fold_seed": 20261015,
+    "val_frac": 0.1,
+    "bootstrap": {
+      "unit": "subject within dataset",
+      "seed": 20261102,
+      "replicates": 2000,
+      "missing_classes": "macro recall over present target classes; no discarded draws"
+    },
+    "checkpoint_step": 49046,
+    "widths": {
+      "T100-G-30M-natural": 768,
+      "T100-G-300M-natural": 1792,
+      "T100-G-300M-matched": 768
+    },
+    "cells": {
+      "T100-G-30M-natural": {
+        "arm": "T100-G-30M",
+        "readout": "natural"
+      },
+      "T100-G-300M-natural": {
+        "arm": "T100-G-300M",
+        "readout": "natural"
+      },
+      "T100-G-300M-matched": {
+        "arm": "T100-G-300M",
+        "readout": "matched"
+      }
+    },
+    "aliases": {
+      "T100-G-30M-matched": "T100-G-30M-natural"
+    },
+    "primary": "natural",
+    "secondary": "fixed independent backbone/local QR projections before train-only StandardScaler"
+  },
+  "plan_content_sha256": "4e9377df19e12599fa3143ec89559e72bac7866f42887cc4a84ac2b80bc399ec",
+  "code_sha": "87da975bc0fd4824684e166659bb996e118ff107",
+  "plan_sha256": "bccf4beb4e980b3d82fcaecd077a1f581f0e75074e84d673c85455fb356dc6f4",
+  "plan_path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_plans49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/readers/probe_plan.json",
+  "projection_sha256": "74d1a0f2453592cb134ab104247d05a9a43b2960e43417bc23c31426fa1b9b3d",
+  "resource_verification": {
+    "resource_plan": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/scaling_300m_budgets49046_20261118_v1/results/infra/scaling_49046_20261118/evaluation/readers/probe_resources.json",
+      "sha256": "9e6cdfe88f29ad6952e8e8726b594bae7be70ba60cdaab3dbf588eafdf8f31d8",
+      "bytes": 9048,
+      "inode": 144122214239743976,
+      "mtime_ns": 1796243678000000000,
+      "ctime_ns": 1796243682000000000
+    },
+    "allocation": {
+      "datasets": [
+        "ninapro_db6"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "estimated_seconds_with_margin": 9167.816397261027,
+      "walltime_seconds": 9180,
+      "observed_peak_rss_bytes": 2686984192,
+      "cell": "T100-G-300M-natural",
+      "task": "p1",
+      "cpus": 8,
+      "memory_gib": 30,
+      "shard_name": "T100-G-300M-natural-p1-02"
+    },
+    "estimated_seconds_with_margin": 9167.816397261027,
+    "observed_peak_rss_bytes": 2686984192
+  },
+  "numeric_context": {
+    "python": "3.11.6",
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "sklearn": "1.4.1.post1",
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "prefix": "libopenblas",
+        "version": "0.3.21.dev",
+        "num_threads": 8,
+        "architecture": "SkylakeX",
+        "threading_layer": "pthreads"
+      },
+      {
+        "internal_api": "openblas",
+        "prefix": "libopenblas",
+        "version": "0.3.23.dev",
+        "num_threads": 8,
+        "architecture": "SkylakeX",
+        "threading_layer": "pthreads"
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "libgomp",
+        "version": null,
+        "num_threads": 8,
+        "architecture": null,
+        "threading_layer": null
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "libgomp",
+        "version": null,
+        "num_threads": 8,
+        "architecture": null,
+        "threading_layer": null
+      },
+      {
+        "internal_api": "openmp",
+        "prefix": "libomp",
+        "version": null,
+        "num_threads": 8,
+        "architecture": null,
+        "threading_layer": null
+      }
+    ],
+    "features_dtype": "float32"
+  },
+  "numeric_sha256": "1ac8481eb8b53fbdd423404a927cca02e908197f16ed6494268b56e5ddc24b1c",
+  "datasets": {
+    "ninapro_db6": {
+      "folds": [
+        {
+          "fold": 0,
+          "train": [
+            "s01",
+            "s02",
+            "s07",
+            "s08",
+            "s10"
+          ],
+          "val": [
+            "s09"
+          ],
+          "held": [
+            "s03",
+            "s06"
+          ],
+          "c": 0.01,
+          "val_bacc": 0.3336406532748108,
+          "held_bacc": 0.365336228195848,
+          "train_bacc": 0.7078318722721928,
+          "val_scores": {
+            "0.001": 0.3297740279791689,
+            "0.01": 0.3336406532748108,
+            "0.1": 0.2975931357912244,
+            "1.0": 0.28401078057195855,
+            "10.0": 0.2903236314774983,
+            "100.0": 0.2668969239588413
+          },
+          "n_train": 21508,
+          "n_val": 3925,
+          "n_held": 8528,
+          "dropped_val_windows": 0,
+          "dropped_held_windows": 0,
+          "scoring_warnings": {
+            "held": [],
+            "train": []
+          },
+          "roles_sha256": "43584b4d96188742215b7d41e55df21ae3e84d47b2da29915c8c4578c734dc5f",
+          "scaler_sha256": "f538443cd667464a03c1326d6d55db491aabf87253a241afedfc5dd2d9517e2b"
+        },
+        {
+          "fold": 1,
+          "train": [
+            "s02",
+            "s03",
+            "s06",
+            "s07",
+            "s10"
+          ],
+          "val": [
+            "s01"
+          ],
+          "held": [
+            "s08",
+            "s09"
+          ],
+          "c": 0.001,
+          "val_bacc": 0.4362247071440168,
+          "held_bacc": 0.3643807424920618,
+          "train_bacc": 0.6284918293852515,
+          "val_scores": {
+            "0.001": 0.4362247071440168,
+            "0.01": 0.4157729655318801,
+            "0.1": 0.41390296350495365,
+            "1.0": 0.41264255151094253,
+            "10.0": 0.3996808216171517,
+            "100.0": 0.39031142219033776
+          },
+          "n_train": 21570,
+          "n_val": 4452,
+          "n_held": 7939,
+          "dropped_val_windows": 0,
+          "dropped_held_windows": 0,
+          "scoring_warnings": {
+            "held": [],
+            "train": []
+          },
+          "roles_sha256": "aa11f3a3f108f3e2f67b7f294d02206ebefeadad2c8260931128a9395c7ff694",
+          "scaler_sha256": "dfa46a2df31c7e7cee200669564bd3e3e4903c30c53c68737c7e58ff88533d2f"
+        },
+        {
+          "fold": 2,
+          "train": [
+            "s02",
+            "s06",
+            "s07",
+            "s08",
+            "s09"
+          ],
+          "val": [
+            "s03"
+          ],
+          "held": [
+            "s01",
+            "s10"
+          ],
+          "c": 0.1,
+          "val_bacc": 0.35685115311843896,
+          "held_bacc": 0.307157546723652,
+          "train_bacc": 0.7828740920159406,
+          "val_scores": {
+            "0.001": 0.3361990253965323,
+            "0.01": 0.34418361773701645,
+            "0.1": 0.35685115311843896,
+            "1.0": 0.34220645322633214,
+            "10.0": 0.3505431509569563,
+            "100.0": 0.3444145639199116
+          },
+          "n_train": 20827,
+          "n_val": 4196,
+          "n_held": 8938,
+          "dropped_val_windows": 0,
+          "dropped_held_windows": 0,
+          "scoring_warnings": {
+            "held": [],
+            "train": []
+          },
+          "roles_sha256": "0005cc600f5b5f56380bc04bd525260e7158ef5824bc1cdb889bfae7bc10665f",
+          "scaler_sha256": "1322aefc37f873f12cb6130c10d809118db928074135ea3f36090ab6a956d274"
+        },
+        {
+          "fold": 3,
+          "train": [
+            "s01",
+            "s03",
+            "s06",
+            "s09",
+            "s10"
+          ],
+          "val": [
+            "s08"
+          ],
+          "held": [
+            "s02",
+            "s07"
+          ],
+          "c": 1.0,
+          "val_bacc": 0.39996438016714186,
+          "held_bacc": 0.3385476382066446,
+          "train_bacc": 0.857545829986225,
+          "val_scores": {
+            "0.001": 0.37482803426198696,
+            "0.01": 0.39440110228940745,
+            "0.1": 0.39749057832410417,
+            "1.0": 0.39996438016714186,
+            "10.0": 0.3842566019369022,
+            "100.0": 0.3749085899856845
+          },
+          "n_train": 21391,
+          "n_val": 4014,
+          "n_held": 8556,
+          "dropped_val_windows": 0,
+          "dropped_held_windows": 0,
+          "scoring_warnings": {
+            "held": [],
+            "train": []
+          },
+          "roles_sha256": "708e11ba7d58c499963cb9bd76098bf0d42e6b41f9c8826f09f2cd2f62953a77",
+          "scaler_sha256": "ee84c31ef50762bfb949be9f1b984c5757aa2a29042536b6d4441e14e73373b6"
+        }
+      ]
+    }
+  },
+  "audit_summary": {
+    "fits": 28,
+    "convergence_warnings": 0,
+    "reached_limit": 0,
+    "converged_by_criterion": true,
+    "unresolved_fits": []
+  },
+  "audit": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_49046_20261118/evaluation49046_v1/cpu/probe_fits/T100-G-300M-natural-p1-02/audit.jsonl",
+  "audit_sha256": "964aa60467eebc43018d2c3971a10fe88742a2bdaae7dba69437f63f61e6e695",
+  "oof": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_49046_20261118/evaluation49046_v1/cpu/probe_fits/T100-G-300M-natural-p1-02/shard.oof.npz",
+  "oof_sha256": "eec125a82ba8c04c1281aebf74226942c76ce3a8192c741184a4abfd677660b7"
+}
