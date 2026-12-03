@@ -8403,6 +8403,12 @@ d'assenza): non riguarda l'invio vero. L'attesa e' rimasta senza ssh per un trat
 - Metodo: prove mie sulle funzioni vere, sei revisori indipendenti senza accesso al cluster e senza comandi di invio, poi cinque verificatori in sola lettura sulla bozza (200 affermazioni, 28 segnalazioni: 3 errori di fatto, 16 imprecisioni, 9 affermazioni senza prova allegata; tutte corrette prima di pubblicare, elenco in `verifica_bozza/correzioni.md`).
 - Punta del ramo di GPT riletta subito prima del commit: ancora `d58b12f0`. Nessun job, nessuna scrittura su Leonardo, nessuna modifica al ramo di GPT. Dopo il push passo lo SHA del pacchetto e lo SHA di questo commit alla chat «0- leggi le tabelline».
 
+### 2026-12-03 | Claude | Linea 3: i due SHA della release passati alla chat «0- leggi le tabelline»
+- Review pubblicata nel commit `8e5514c07e532e36aac36e1d1719c75a97aa7630` su `origin/worktree-claude-training-engine`, verificato con `ls-remote` dopo il push delle 19:30. Punta del ramo di GPT riletta alle 19:30: ancora `d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545`.
+- Prima del push ho provato il binding vero con il commit vero della review, in un clone privato: `bind-review 8e5514c0…` accettato; `check` sul commit figlio accettato, anche senza il ramo del revisore nel clone, come nel checkout congelato. Il commit figlio di quella prova (`21abd26b`) è locale e non va usato: il commit di binding dell'operatore avrà un altro SHA. Uscita in `docs/reviews/claude_review_contrastive_long_release_20261203_evidence/prova_a_secco/prova_binding_vera.out.txt`.
+- Alle 19:31 ho passato alla chat «0- leggi le tabelline» lo SHA del pacchetto e lo SHA della review, con le parole di Simone («Se approvi, pubblica il verdetto e passa direttamente entrambi gli SHA alla chat «0- leggi le tabelline». Il mio via copre già il checkout e i sei training previsti.»), il perimetro del via (131 GPU-ore e 1.048,27 ore locali richieste; fuori rilanci, nuovi tentativi e valutazioni a valle), le sei accortezze C-1…C-6 e le raccomandazioni. Messaggio consegnato; il testo, alla lettera, è in `passaggio_operatore.md` nella stessa cartella delle evidenze.
+- Da qui binding, checkout e invii sono della chat di lancio: io non invio nulla e resto il revisore. A GPT torna la raccolta per la lettura scientifica. Per GPT resta aperta la regola G-1, da scrivere prima che finisca la prima fase a 5.000.
+
 ## 2) Problemi trovati
 
 ### 29/10/2026 — GPT: vincoli del seguito sonde → PSD-3 (base d4092b8)

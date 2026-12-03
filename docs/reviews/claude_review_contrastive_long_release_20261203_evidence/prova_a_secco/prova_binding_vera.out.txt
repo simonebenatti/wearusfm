@@ -1,0 +1,31 @@
+== ora del Mac: 03/12/2026 19:30:09
+== commit della review: 8e5514c07e532e36aac36e1d1719c75a97aa7630
+punta del ramo del revisore acquisita nel clone: 8e5514c07e532e36aac36e1d1719c75a97aa7630
+checkout del commit esaminato: HEAD d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545, file modificati o non tracciati: 0
+== bind-review con il commit vero della review
+8e5514c07e532e36aac36e1d1719c75a97aa7630
+uscita di bind-review: 0
+file nuovi nel checkout:
+?? results/infra/contrastive_targets_20261118/training_release_20261203/release_binding.json
+== campi del binding
+{
+ "reviewed_commit": "d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545",
+ "review_commit": "8e5514c07e532e36aac36e1d1719c75a97aa7630",
+ "proof": "<dict con 3 voci>"
+}
+== commit figlio che aggiunge solo il binding (locale, mai pubblicato), poi check
+figlio 21abd26baf0f173e0e9ab3b733ae393fd5c42e59, padre d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545
+{
+  "review_commit": "8e5514c07e532e36aac36e1d1719c75a97aa7630",
+  "reviewed_commit": "d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545",
+  "deployment_commit": "21abd26baf0f173e0e9ab3b733ae393fd5c42e59"
+}
+uscita di check: 0
+== check senza il ramo del revisore nel clone (come nel checkout congelato su Leonardo)
+{
+  "review_commit": "8e5514c07e532e36aac36e1d1719c75a97aa7630",
+  "reviewed_commit": "d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545",
+  "deployment_commit": "21abd26baf0f173e0e9ab3b733ae393fd5c42e59"
+}
+uscita di check: 0
+== stato finale del clone: HEAD d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545, file modificati o non tracciati: 0
