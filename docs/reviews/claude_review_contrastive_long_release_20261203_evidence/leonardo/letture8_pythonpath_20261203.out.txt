@@ -1,0 +1,11 @@
+03/12/2026 20:43:18
+login05.leonardo.local
+== sul login, nell'ambiente del launcher dei training: che cosa succede a numpy se PYTHONPATH viene sostituito invece che esteso
+   (sola lettura, cartella di lavoro /, PYTHONDONTWRITEBYTECODE=1; il checkout di campagna non viene toccato)
+voci di PYTHONPATH messe dal modulo: 5
+-- PYTHONPATH=src (sostituito, come nel comando d'ingresso del protocollo e nel comando di O-B della review):
+   ModuleNotFoundError: No module named 'numpy'
+-- PYTHONPATH=src:$PYTHONPATH (src anteposto):
+      numpy 1.26.4 da /leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/lib/python3.11/site-packages
+uscita: 0
+20:43:20
