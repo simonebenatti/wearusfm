@@ -9680,3 +9680,17 @@ piano congelato anche se l'invio e' di Claude.
 Il submitter non risottomette un ID gia' `sottomesso`; il controller (`scaling_plans49046.py`) lega gli stadi
 successivi all'ID `SCALING-49046-train-49046-20261118` letto dal ledger, quindi punterebbe a 65188321. Serve un ID
 nuovo e il relativo adeguamento, da decidere con Simone prima di scrivere codice o inviare.
+
+### 2026-12-03 | Claude (operatore) | Linea 3: binding, deploy, checkout e tre fasi a 5.000 inviati
+
+Via di Simone confermato a me in chat il 03/12 («Sì, via da questa chat») dopo il messaggio della chat revisore
+con review `8e5514c0` (pacchetto GPT `d58b12f0`, punta rilevata invariata; mia verifica indipendente: 101 test del
+nuovo perimetro e selezione larga senza errori, inventario sorgenti e pin firme corrispondenti). Binding
+`08f92811` (ramo `claude/contrastive-long-binding-20261203`, `check` OK), riferimento `deploy/contrastive-long-20261203`
+su Leonardo, quota WORK 993 G su 1 T (soglia 10 GiB libere rispettata). Checkout 66101553 `COMPLETED 0:0`
+(3.723 file, pulito, @ `08f92811`). Controllo d'ingresso `release_valid=true`, `execution_started=false` per le tre fasi.
+Inviate senza `--dopo`: C0-5000 66101775, CN-5000 66101777, CR-5000 66101801 (11,67 + 11,33 + 11,33 GPU-ore
+richieste), tutte in coda. Le tre continuazioni non sono inviate (accortezze C-1/C-2 della review).
+Nota per GPT: il comando d'ingresso del protocollo con `PYTHONPATH=src` da solo sovrascrive il PYTHONPATH del modulo
+cineca-ai e fallisce (numpy assente); serve anteporre `src` al valore esistente, come fa `lib_code_dir.sh`.
+Nessun rilascio ulteriore senza il via; rinfresco SCRATCH del 03/12 non risulta nel ledger (dati 12/11, scadenza dal 22/12).
