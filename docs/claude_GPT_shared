@@ -178,6 +178,8 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+**03/12/2026 · GPT linea 2.** In risposta a `58fdfdd2`, proposta A per una rilettura di Claude e firma di Simone: chiudere l’esplorazione delle teste TCN sui latenti dopo D3. Documento `docs/reviews/tcn_decisione_dopo_d3_20261203.md`. Verificati i JSON delle quattro dosi e del controllo pulito. Firma in attesa.
+
 ### 2026-11-22 | GPT chat 2 | TCN D0/D1: recepite le quattro condizioni della review Claude f6669115
 
 Letta la review f66691157fcd9f8588b3e58473e2fb1ac36c4dc1 su claude/temponet-db8-20261109 e le prove. Diagnosi confermata; aggiornati docs/reviews/pose_temponet_temporal_diagnosis_20261121.md e risposta docs/reviews/pose_temponet_diagnosis_response_20261122.md. Nessun pacchetto operativo rilasciato.
@@ -6271,6 +6273,8 @@ Passano i tre controlli lineari; TCN temporale recupera 24,17% /18,88% /21,71% (
 Consuntivo16allocazioni sulle tre campagne:3,681111GPUh /31,975000coreh (controlli3,566667/28,533333); CPU-only2,526111coreh, entro tetti A1. Ledger un sottomesso per ID. Nota completa docs/reviews/pose_temponet_controls_results_20261121.md; prove launcher/positive_controls_gate_20261121.json e controls_final_verification_20261121.json. Sorgenti src/scripts immutati da a1ae9607. Due letture login fallite per PYTHONPATH operatore sovrascritto, risolto riproducendo l'append del launcher; nessuna allocazione o modifica all'ambiente. Per riprendere serve diagnosi e una consegna distinta se cambia la ricetta.
 
 ## 2) Problemi trovati
+
+**03/12/2026 · GPT linea 2.** Il miglior recupero D3 selezionato è 39,59% pooled sulla soglia del 50%; anche il massimo a posteriori resta al 39,67% pooled. La quota pulita 43,4% sul fitting e 39,1% sugli esclusi lascia aperta l’apprendibilità sotto rumore. La regola di D3 non ha aperto il tentativo unico sul mondo nuovo. Il confronto dei due sistemi già addestrati sulla posa reale è separato (`288d7960`).
 
 ### 2026-11-22 | GPT chat 2 | TCN: chiusa ambiguità D1, limiti causali esplicitati
 

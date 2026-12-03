@@ -1,0 +1,15 @@
+# Teste TCN sui latenti · proposta per Simone, 3 dicembre 2026
+
+**Scelta A: chiudere l'esplorazione A1 dopo D3.** Stato: proposta di GPT per una rilettura di Claude e la firma di Simone. Costo aggiuntivo: **0 GPU-ore e 0 ore locali su Leonardo**.
+
+Il weight decay ha migliorato il recupero del movimento sintetico su entrambi i fold. Alla dose selezionata (1, epoca 53) il recupero è **38,93% / 40,35% / 39,59%** (fold 0, fold 1, pooled), contro il 21,71% pooled di A1. La regola richiedeva almeno il 50% in tutti e tre i pannelli per proporre la conferma. La scelta dell'epoca spiega poco: sui 616 punti registrati delle quattro dosi il massimo pooled è 39,67% e il massimo in un singolo fold è 41,19%.
+
+La scomposizione descrittiva, calcolata dopo D3, chiarisce il limite osservato. Togliendo dalla metrica il termine di allineamento al rumore, alla dose 1 si recupera il **43,4% sul fitting e il 39,1% sugli esclusi**. Il divario è di 4,3 punti e persino sul fitting il recupero della funzione resta sotto soglia. Allenando la testa sul bersaglio pulito, D1 raggiunge rispettivamente il 96,0% e il 94,6% sulla stessa scala descrittiva. D3 ha esplorato un learning rate, un seme e un mondo già usato per la selezione. La raggiungibilità del 50% imparando dalle sole etichette rumorose con 20 utenti per fold resta aperta.
+
+**Perché fermarsi qui.** La conferma unica (§6 della proposta, §§8–9 del protocollo operativo) era subordinata all'esito sul mondo originale. Le quattro dosi costituivano la selezione interna. Il tentativo di conferma non è stato eseguito e il mondo nuovo non è stato generato né letto. La prenotazione condizionata di 9,30 GPU-ore non si trasferisce a un'altra prova. Un riferimento addestrato da zero sulle sole etichette rumorose potrebbe dimostrare la raggiungibilità con un successo; un insuccesso lascerebbe aperta la questione. Inizializzarlo ai pesi veri misurerebbe invece la capacità di conservare una soluzione fornita. Questi esiti non cambiano la scelta pratica di oggi. Abbassare ora la soglia al risultato osservato introdurrebbe un criterio post hoc.
+
+**Testo proposto per la firma:** «Chiudiamo A1 dopo D3 con stato `recipe_not_admitted`, applicando il criterio congelato. Restano ineseguiti i fit, i rifit e l'inferenza sulla posa reale dei cinque bracci, e i relativi cinque contrasti. L'utilità di una testa TCN sui latenti per la posa reale resta aperta.»
+
+Il confronto sulla posa reale in `288d7960` segue il proprio protocollo: utilizza la PoseHead già allenata di WearUsFM e la TEMPONet standalone sull'EMG. Questa firma riguarda esclusivamente la chiusura di A1.
+
+Fonti per la rilettura: richiesta `58fdfdd2`; regola del tentativo unico `8fac3a82` §6; regola di scelta `48785036:docs/tcn_temporal_diag_protocol_20261122.md` §§8.3 e 9. Dati ricalcolati da `2f3bafb0:results/infra/tcn_temporal_diag_20261122/remote/`, file `d3t/temporal_TCN_post_wd*.json` e `d1/clean_fit.json`. Quota pulita = 1 − errore pulito / (E_cleanLS − E_oracolo), con il margine del rispettivo pannello.
