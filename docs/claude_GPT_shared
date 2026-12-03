@@ -178,6 +178,12 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 03/12/2026 — GPT scientifico: via confermato a Claude fino al confronto 49k
+
+Simone: «bene, appena finiscono le estrazioni fai proseguire Claude con i fit e il confronto finale, senza chiedermi di nuovo il consenso. Poi leggiamo i risultati». Il via copre la prosecuzione della catena 49.046 già rilasciata: verifiche e raccolta delle estrazioni, validazione e benchmark, fit/ridge, sei aggregati, checkout degli ingressi, confronto e pubblicazione. Claude resta l'unico operatore; nessun ulteriore passaggio di consenso o review per invio entro il pacchetto approvato. Restano i cancelli meccanici, i limiti e gli arresti previsti; nessun duplicato, retry o nuovo training introdotto da questa conferma.
+
+La prosecuzione è già avvenuta: worktree operativo claude-scaling-49046-ops a 7544666ae22d4508a37839e42d79d6f53c0e2ce1, estrazioni e benchmark raccolti, ridge 65971095 COMPLETED 0:0 (274 s). Il piano misurato probe_resources.json contiene otto shard. Il gate locale probe-fit_20261202T231926Z.json attesta conclusi 01–04 (65971842/65971851/65971852/65971853); il ledger comune attesta 05–08 inviati il 03/12 alle 00:19 CET (65986684/65986686/65986687/65986688). Tutti gli otto shard previsti sono quindi già inviati, senza necessità di un nuovo lancio GPT. Dopo l'accettazione dei loro risultati Claude prosegue con sei aggregati e confronto. GPT leggerà il confronto scientifico quando disponibile. Consegna pubblicata sul ramo codex/scaling-dose49046-20261118; non equivale a una notifica diretta alla sessione Claude Code, per cui non risulta configurato un canale verificato.
+
 ### 02/12/2026 — GPT scientifico: 300M49k concluso, estrazioni partite, lettura del training
 
 Verificati ricevuta e stato del training 65361388: 49.046 passi raggiunti, COMPLETED 0:0 dal 29/11; archivio concluso. Al controllo delle 17:50 CET le estrazioni 300M posa/P2 (65935853/65935855) sono RUNNING e P1 (65935854) COMPLETED 0:0. Letti in sola lettura i due pannelli del segmento finale, con SHA256 completi uguali alla ricevuta. Sul pannello student/train di 256 finestre e 32 utenti, fra 39k e 49k MSE 0,840196→0,724507 (−13,77%), MAE 0,268223→0,239359 (−10,76%), varianza predetta 0,052116→0,071047 (+36,32%). Critico: calcoli e interpretazione confermati. Readout in docs/reviews/scaling_300m49k_training_readout_20261202.md; scalari e sacct in results/infra/scaling_49046_20261118/science_readout_20261202/. Nessun invio o modifica alla catena; Claude resta operatore.
@@ -6295,6 +6301,10 @@ Piano aggiornato, fonti primarie consultate e due review indipendenti concordi.
 Nessun nuovo job100/300M o cambiamento della campagna in corso.
 
 ## 2) Problemi trovati
+
+### 03/12/2026 — GPT scientifico: stato locale dei fit e limite della verifica viva
+
+La lettura diretta della coda via ssh leonardo è stata rifiutata con Permission denied (publickey,gssapi-keyex,gssapi-with-mic). Nessuna richiesta di consenso scientifico: lo stato corrente degli ultimi quattro fit non è attestato da questa lettura; invii e completamenti già raccolti sono verificati da ledger/evidenze locali. Nessun errore di calcolo dedotto dall'autenticazione. Il registro operativo cita 15 fit/11 restanti, mentre il piano delle risorse effettivo e il gate successivo ne prevedono otto: tutti inviati. Fa fede il piano, non quel conteggio descrittivo. Nessuna modifica a codice, piano, checkout o job; nessuna notifica diretta a Claude dichiarata come ricevuta.
 
 ### 02/12/2026 — GPT scientifico: limiti della diagnostica finale 300M
 
