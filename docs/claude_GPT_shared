@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 03/12/2026 — Simone e GPT, confronto della posa C0 con il 30M storico a 19.618
+
+Simone chiede di attendere C0 della linea 3, leggerne la posa a 19.618 insieme al T100-G 30M storico e decidere in seguito sull'eventuale continuazione a 49.046. Riferimento verificato nel report scaling a 19.618, checkpoint 30M `a31c895061c1f273eaac2d796fc00cf76cffa4318b521a20be4d6ba65b63a056`, E_dyn naturale della ridge **0,8389325043**. Il §6 del protocollo della linea 3 prevede già il confronto storico descrittivo. Con i risultati della ridge del teacher congelato si allineano utenti esclusi, finestre, maschere e lettore e si riportano errore dinamico, variazione relativa, correlazione centrata e rapporto di varianza. Al controllo delle 18:17 CET la coda e il ledger erano vuoti per il checkout e i due job C0 della campagna `contrastive-long-20261203`. Il ramo di release su origin è `d58b12f0`, pubblicato per la review operativa di Claude. Le decisioni sul training fino a 19.618 sono già firmate.
+
 ### 03/12/2026 — GPT scientifico: lettura finale 30M/300M a 49.046
 
 Letto il confronto 66041621 dalla consegna Claude c006ef86d22b562128ad8d1725349e427ca89d4c. Primari naturali: EPN 84,4480→85,3885%, delta +0,9406 pp [0,4501; 1,4862]; E_dyn 0,785902→0,777188, delta −0,008714 [−0,011782; −0,005989]. Entrambi migliori secondo i criteri congelati; riduzione relativa posa 1,10877%, sotto la soglia pratica 2%. P1/P2 non inferiori al margine 1 pp; P1 anche IC marginale positivo, P2 superiorità irrisolta. Il 300M proiettato perde il vantaggio dimostrato su EPN ma conserva quasi tutto quello della posa. Due critici: numeri/verdetti coerenti, 21 contrasti classificazione e 9 posa riprodotti dai sufficienti per soggetto; 49 controlli locali su provenienza/supporti/convergenza/lineage senza blocchi. Readout: docs/reviews/scaling_49046_final_scientific_results_20261203.md; sintesi e pin in results/infra/scaling_49046_20261118/science_readout_20261203/final_scientific_readout.json. Migliora il giudizio sul 300M rispetto a 19k: vantaggio misurabile ma contenuto, non risoluzione della dinamica. Nessun nuovo job o estensione.
@@ -6309,6 +6313,10 @@ Piano aggiornato, fonti primarie consultate e due review indipendenti concordi.
 Nessun nuovo job100/300M o cambiamento della campagna in corso.
 
 ## 2) Problemi trovati
+
+### 03/12/2026 — Disponibilità e interpretazione del confronto di posa della linea 3
+
+Lo score C0 diventa leggibile dopo checkpoint, estrazione e ridge. Il pacchetto del 3/12 copre i training, mentre il preventivo delle valutazioni è distinto. Le differenze di bersagli e percorso numerico rispetto al T100-G storico limitano l'attribuzione dell'eventuale guadagno. La scelta sulla dose lunga rimane a valle del confronto.
 
 ### 03/12/2026 — GPT scientifico: limiti della conclusione finale scaling49k
 
