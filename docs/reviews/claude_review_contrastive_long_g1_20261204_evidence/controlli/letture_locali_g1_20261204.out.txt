@@ -1,0 +1,146 @@
+lettura del 04/12/2026 16:32:37
+== punte su origin
+a3bcc7c2a4080f25b46e7aa32247fb532e2f00f8	refs/heads/claude/scaling-49046-ops-20261123
+e8463320fb1cd73626be139eca7d9fab8a5945f9	refs/heads/codex/contrastive-target-windows-20261118
+34204e907d35cb6e05d904b0664b1034f8599b8a	refs/heads/worktree-claude-training-engine
+== commit di GPT dopo la release rivista: SHA, ora del commit, titolo
+e8463320fb1cd73626be139eca7d9fab8a5945f9 2026-12-04T15:50:10+01:00 Pin the first G-1 timestamp for the operator's endpoint accounting
+4504d80d7c6c6b92adc3ff439dfd193d501ae7e9 2026-12-04T15:49:15+01:00 Record G-1 for incomplete three-arm comparisons and preserve the login module path
+== file cambiati da GPT dopo la release rivista
+ docs/claude_GPT_shared                    | 10 ++++++++++
+ docs/contrastive_long_release_20261203.md | 12 ++++++++++--
+ docs/decisioni.md                         |  6 +++++-
+ 3 files changed, 25 insertions(+), 3 deletions(-)
+== il commit consegnato differisce dalla release rivista solo per il file di binding? git diff --stat d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545 08f9281177517a81c6564e59b2cdb7667507ebe6
+ .../training_release_20261203/release_binding.json          | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+== il piano statistico e il comparatore sono uguali nella release, alla punta di GPT e nel commit consegnato? (righe vuote = uguali)
+-- git diff --stat d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545 e8463320fb1cd73626be139eca7d9fab8a5945f9 -- plan.json, contrastive_compare.py, scripts/release, src/wearusfm/training/ddp_layout.py
+-- git diff --stat d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545 08f9281177517a81c6564e59b2cdb7667507ebe6 -- plan.json, contrastive_compare.py, contrastive_long_jobs.py, contrastive_long_readout.py, contrastive_long_evidence.py, contrastive_run.py, ddp_layout.py
+(fine confronto)
+== commit della chat di lancio sul tetto: SHA, ora del committer (%cI), ora dell'autore (%aI), titolo; poi il testo aggiunto
+a3bcc7c2a4080f25b46e7aa32247fb532e2f00f8 committer 2026-12-04T16:08:52+01:00 autore 2026-12-04T16:08:52+01:00 Linea 3: tetto alzato da 131 a 155 GPU-ore su indicazione di Simone (riserva per rifare fasi a 5.000)
++
++
++## 04/12/2026 — Linea 3: tetto dei sei training contrastivi alzato da 131 a 155 GPU-ore (Simone)
++
++Simone, 04/12 alle ~16:20, in chat con Claude (operatore della linea 3): «Alza il tetto se necessario»; alla scelta proposta (+12 → 143, +24 → 155, lasciare 131) ha risposto +24. Il tetto firmato il 03/12 (D-3) era 131 GPU-ore, con inviluppo dichiarato 133,4, per i sei training `contrastive-long-20261203` una volta ciascuno.
++**Nuovo tetto: 155 GPU-ore.** La riserva di 24 GPU-ore copre il rifacimento di due fasi a 5.000 (circa 11,7 GPU-ore ciascuna) o equivalente. Il motivo è il rischio della prima lettura dal vivo del layout DDP all'aggiornamento 5.000 (fail-closed).
++Non autorizza retry ciechi: un rilancio parte solo dopo la lettura della causa del guasto, con ID logico nuovo e voce nel registro; vale il perimetro del 03/12 (nessun cambio di codice, ricette o λ). Le altre condizioni D-3 restano invariate. Il consuntivo si scrive a fine campagna.
+== piano statistico (plan.json alla punta di GPT): coppie, endpoint primari, famiglia, dosi
+pose_steps = [5000, 19618]
+classification_steps = [19618]
+primary_endpoints = ["E_dyn", "p1", "epn612"]
+descriptive_endpoints = ["p2", "uci_emg"]
+pairs = [["CN", "C0"], ["CR", "C0"], ["CN", "CR"]]
+bootstrap = {"replicates": 100000, "seed": 20261116, "family_size": 9, "family_alpha": 0.05, "nominal_simultaneous_confidence": 0.9944444444444445, "paired": true, "missing_class_rule": "macro recall on classes present in each draw; retain all draws"}
+margins = {"E_dyn": {"useful_reduction_percent": 2.0, "noninferiority_increase_percent": 2.0}, "p1": {"useful_gain_pp": 0.5, "noninferiority_loss_pp": 1.0}, "p2": {"useful_gain_pp": 0.5, "noninferiority_loss_pp": 1.0}, "epn612": {"useful_gain_pp": 0.5, "noninferiority_loss_pp": 1.0}}
+reading = "Promising only for three named primary tasks: useful benefit plus NI againstC0 anddirect; bidirectional improvement=tradeoff without winner; distinguish harm, unresolvedNI, commonbenefit, practical equivalence. UCI/P2 cannot support universal-transfer claim"
+expected_classification_fits = 420
+comparator = "scripts/contrastive_compare.py"
+1 - 0.05/9 = 0.9944444444444445
+== piano statistico: i cancelli di calibrazione fermano l'intera coorte
+out_of_range_policy = If either lambda outside[1e-4,1], entire cohort stops; no clamping, no surviving-arm benchmark, no retry or rule change without new review and calibration
+benchmark_ratio_rule.outside_rule = Stop cohort for diagnosis/review; no automatic lambda adjustment
+== protocollo alla punta di GPT, righe citate nella review: tabella dei controlli (21-23), G-1 (27-33), continuazione interrotta (56), passo 5 dell'ordine operativo (79)
+| **O-A · gruppi DDP** | Subito dopo il backward reale del 5.000 e del 5.001, prima di AdamW, ogni rank legge i gruppi dal reducer nativo. Registra ordine, identificativo, nome, offset e dimensione dei parametri e byte del gruppo. Si richiedono quattro ricevute concordi e tutti i 270 parametri. Per CN e CR si controllano anche indici e dimensioni contro le quattro tracce storiche del continuo. | Un disaccordo fra rank o fra le due fasi ferma il braccio prima del relativo aggiornamento. Il confronto con le tracce storiche di CN e CR avviene alla chiusura del job. In caso di differenza si conserva il materiale per la diagnosi. |
+| **O-B · prima della continuazione** | Si confrontano in ordine gli aggiornamenti 1–576 di ciascun braccio col **proprio** benchmark autenticato. Esatti i valori binari dei campi di gradiente salvati, inclusi clipping, proiettore, norme per obiettivo e coseni quando previsti. Sono 2.086 confronti per braccio. Dose, presenza dei campi, valori finiti e ordine devono coincidere. | Il primo scarto identifica passo e campo, blocca la continuazione di quel braccio e conserva la prima fase. Nessuna tolleranza determinata dopo la misura. |
+| **O-C · chiusura a 19.618** | Il riepilogo deve registrare `checkpoint_step=5000` e `applied_before_update=5001`. Ognuna delle quattro ricevute deve indicare rank, braccio, passo, 14 voci di confine coincidenti prima e dopo e assenza di errori. Si controllano anche dose, stato della coda, checkpoint e profilo numerico. | Il solo stato COMPLETED di SLURM è insufficiente per accettare il risultato. Una ricevuta assente o discordante produce un esito da rivedere. |
+### G-1 · Quando un controllo ferma un solo braccio
+
+Regola di lettura del 4 dicembre, scritta senza consultare metriche o esiti dei training lunghi. Le tre continuazioni hanno prerequisiti indipendenti. Se O-A o O-B fallisce nella prima fase, l’operatore archivia l’esito e ferma la continuazione di quel braccio. Gli altri due proseguono ciascuno appena la propria fase a 5.000 risulta `COMPLETED 0:0`, con archivio, impronte, O-A e O-B verificati. Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio. La posa a 5.000 rimane utilizzabile a titolo descrittivo per i bracci che avevano validato quella fase. Un avviso da O-B anticipato segue la procedura del revisore: si segnala a Simone e a GPT e si attende il controllo di fine fase. Un file di metriche ancora corto è atteso durante il training.
+
+La lettura a tre a 19.618 richiede tre endpoint validi alla stessa dose. Con un braccio mancante si registra **confronto a tre incompleto**. L’unico contrasto residuo ha valore descrittivo: CN–C0 se manca CR, CR–C0 se manca CN, CN–CR se manca C0. In quest’ultimo caso il beneficio rispetto alla base resta indeterminato. Per la coppia disponibile si mantengono endpoint, margini, appaiamento e intervalli simultanei della famiglia originale di nove confronti. Nessuna promozione o classifica fra i tre, imputazione, sostituzione con checkpoint a dose diversa o riduzione della famiglia statistica. Con meno di due endpoint validi alla stessa dose si riportano solo osservazioni per braccio. Questa lettura si applica a eventuali valutazioni a valle autorizzate separatamente. [Piano statistico registrato](../results/infra/contrastive_targets_20261118/plan.json)
+
+Se la verifica dimostra che un prerequisito condiviso è compromesso (per esempio un diverso SHA del checkout o un dato comune con impronta errata), l’operatore sospende gli invii che ne dipendono e coinvolge GPT e Simone. Un singolo esito negativo su un braccio, da solo, attiva la regola locale. Restano validi gli ID monouso e il tetto firmato. Il riferimento per l’esecuzione delle celle è il checkout di deploy `08f92811`.
+**Se la continuazione si interrompe.** Conservare per quel job `.out`, `.err`, accounting, cartella di controllo, checkpoint parziale e motivi distinti del backward e del confine nelle ricevute disponibili. Se il termine SLURM precede la ricevuta, archiviare anche il segnale di scadenza quando presente. Un endpoint completo rimasto solo su SCRATCH va messo al sicuro con copia e verifica, mantenendo lo stato originale della fase. Il recupero scientifico proposto parte dal checkpoint verificato a 5.000 su WORK, in cartella nuova, con un nuovo ID e lo stesso preparatorio. L’operatore sottopone a Simone causa, stato dei dati, piano e preventivo prima di un nuovo invio. Rifare l’intera continuazione richiede fino a 32,67 GPU-ore e 261,33 ore locali oltre la spesa già sostenuta. I risultati parziali rimangono a disposizione della review.
+5. **Tre continuazioni.** Per ciascun braccio attendere la propria fase a 5.000 completa, l’archivio e la rilettura O-A/O-B. Ripetere i due comandi della fase precedente con `C0-19618`, `CN-19618` o `CR-19618` e l’accounting del proprio job a 5.000. I bracci possono avanzare indipendentemente nei limiti del progetto. Ogni ID è monouso. Un invio ambiguo viene riconciliato dal ledger. L’operatore pubblica ricevute, accounting e consuntivo separando richiesta, effettivo e margine. A quel punto GPT legge i risultati.
+== decisioni.md alla punta di GPT: firma del 03/12 e voce G-1 (righe 8435-8447)
+### 03/12/2026 — Linea 3, firma di Simone per i training contrastivi RMS100/fast125
+
+Alle **09:24** Claude ha chiesto «Firmi le tre decisioni D-1, D-2 e D-3?». Simone ha risposto **«Sì, firmo»**. Il registro del revisore è al commit `40ae6e3d5e41a6710966533957047b5111fc9fa6`, dopo la review `7393463b2ea9ea9e10e3d6956ae727c456907ca8` del candidato `4bef3160904bc2b48558fd17c77416634eb07c80`. Il documento di decisione e il preventivo sono identificati con SHA-256 nel controllo di esecuzione. [Decisione firmata e riferimenti](../results/infra/contrastive_targets_20261118/training_release_20261203/decisions.json)
+
+- **D-1.** Si accetta come spiegato il solo rilievo CN sui primi momenti di Adam dei parametri 266–269. Il diagnostico 65366639 ha esito `SUPPORTED`. Il rapporto del 21 novembre conserva `FAILED_REQUIRES_REVIEW` e la soglia originaria.
+- **D-2.** C0, InfoNCE e Rank-N-Contrast ripartono ciascuno dal proprio checkpoint a 5.000 con `neutral_backward_v1`. Le fasi terminano a 5.000 e 19.618. O-A, O-B e O-C sono i controlli definiti da GPT nel protocollo del 03/12 per verificare questa scelta.
+- **D-3.** Un checkout e sei job. Attese 85,26 GPU-ore di training, richieste al massimo 131 GPU-ore e 1.048,27 ore locali, inviluppo contabile 133,40 e 1.067,87. Un nuovo tentativo o una valutazione a valle richiedono una decisione distinta. Le alternative del collaudo aggiuntivo e del training a job unico restano proposte. [Preventivo originale](../results/infra/contrastive_targets_20261118/training_proposal_20261202/estimate.json)
+
+La review indipendente del pacchetto completo precede il deploy. Dopo esito favorevole, la chat Claude «0- leggi le tabelline» prende in carico il checkout, i sei invii ammessi dai controlli e la raccolta con il via già firmato. Le uscite sono su SCRATCH e ogni checkpoint di fase viene archiviato con verifica su WORK. [Regole di confronto, archiviazione e recupero](contrastive_long_release_20261203.md)
+
+### 04/12/2026 — Linea 3, lettura di un confronto incompleto (G-1)
+
+Registrata il 04/12/2026 alle 15:48:57 CET. Per un arresto specifico di C0, CN o CR si ferma solo la catena del braccio interessato. Gli altri avanzano sui propri controlli e sul proprio checkpoint validato. La terna a 19.618 richiede tre endpoint validi. Se ne restano due si riporta a titolo descrittivo soltanto il loro contrasto già previsto, mantenendo correzione per nove confronti, endpoint e margini del piano. Un arresto nella seconda fase preserva la lettura descrittiva della prima fase se validata. La regola è stata formulata senza leggere i risultati dei training lunghi. Si distingue la data di registrazione dall’eventuale data di completamento su Leonardo. [Testo operativo G-1](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio)
+== comparatore nel commit consegnato: famiglia, livello, griglia completa richiesta, dose
+26:ARMS = ("C0", "CN", "CR")
+27:PAIRS = (("CN", "C0"), ("CR", "C0"), ("CN", "CR"))
+33:FAMILY_SIZE, ALPHA = 9, .05
+34:SIMULTANEOUS_LEVEL = 1 - ALPHA / FAMILY_SIZE
+35:PRIMARY_ENDPOINTS = ("E_dyn", "p1", "epn612")
+36:DESCRIPTIVE_ENDPOINTS = ("p2", "uci_emg")
+37:MARGINS = {"p1": {"gain": .5, "ni": 1.}, "epn612": {"gain": .5, "ni": 1.},
+79:    q = ALPHA / (2 * FAMILY_SIZE)
+96:    require(set(cells) == set(ARMS) and all(set(c) == set(DATASETS) for c in cells.values()), "incomplete classification grid")
+97:    rng, points, samples, reports = np.random.default_rng(seed), {}, {}, {}
+98:    for ds in sorted(DATASETS):
+101:        require(all(all(np.array_equal(a[k], base[k]) for k in ("row", "y", "s", "fold")) for a in aligned), "OOF pairing differs")
+108:        draws = rng.integers(0, len(users), size=(n_boot, len(users)))
+140:    require(set(cells) == set(ARMS), "incomplete pose grid")
+151:    require(len(users) >= 2 and all(sorted(r) == users for r in rows.values()), "unpaired pose users")
+155:            require(rows[arm][user]["sums"]["vary"] == rows[ARMS[0]][user]["sums"]["vary"], "pose denominator differs")
+160:    draws = np.random.default_rng(seed).integers(0, len(users), (n_boot, len(users)))
+173:    require(isinstance(records, list) and len(records) == 3*5*4*7, "incomplete/extra probe fit audit")
+216:                         "useful_superiority": bool(point >= gain and lo > 0 and not boundaries["superiority_zero"]),
+217:                         "noninferiority": bool(lo > -ni and not boundaries["noninferiority"]),
+218:                         "demonstrated_material_harm": bool(hi < -ni and not boundaries["material_harm"]),
+219:                         "practical_equivalence": bool(lo > -ni and hi < gain and not boundaries["noninferiority"] and not boundaries["equivalence_upper"])}
+225:            "role": "descriptive_only_not_in_decision_family"} for e in DESCRIPTIVE_ENDPOINTS
+255:    cn = contrasts["CN_minus_C0"]["useful_without_material_loss"]
+256:    cr = contrasts["CR_minus_C0"]["useful_without_material_loss"]
+257:    cn_direct = contrasts["CN_minus_CR"]["useful_without_material_loss"]
+258:    cr_direct = reverse["useful_without_material_loss"]
+264:        return "CN_supported_for_confirmation"
+266:        return "CR_supported_for_confirmation"
+282:    require(step == 19618, "final three-endpoint comparison is only at 19618")
+339:    require(set(manifest.get("pose", {})) == set(ARMS) and set(manifest.get("classification", {})) == set(ARMS), "manifest grid incomplete")
+== costruttore dei job nel commit consegnato: celle, ID, prerequisito, rifiuti
+26:CELLS = tuple(f"{arm}-{step}" for arm in ARMS for step in (5000, 19618))
+27:CAMPAIGN = "contrastive-long-20261203"
+31:RUNS = SCRATCH / "wearusfm_runs/contrastive_targets_long_20261203"
+32:ARCHIVE = WORK / "wearusfm_runs/archive/contrastive_targets_long_20261203"
+57:        raise ValueError(f"unknown training cell: {cell}")
+78:    return f"CONTRAST-LONG-{cell}-20261203"
+81:def parent_cell(cell):
+82:    return None if cell == "checkout" else ("checkout" if split(cell)[1] == 5000 else cell.split("-")[0] + "-5000")
+88:        raise ValueError("logical ID already used: collect the existing receipt")
+110:    raise ValueError("prerequisite did not complete successfully")
+285:        raise ValueError("existing phase, receipt or output: inspect it; no implicit retry")
+== ricevuta di fase nel commit consegnato: stato di partenza, quando diventa PASSED, che cosa chiede la continuazione
+157:        raise ValueError("no successful first-phase receipt for this release")
+167:        raise ValueError("first phase allocation was not COMPLETED 0:0")
+199:               "approved_training_gpu_hours": 131, "measured_budget_sha256": identity(ESTIMATE)["sha256"]}
+240:              "observations": checks, "files": {}, "status": "FAILED_REQUIRES_REVIEW"}
+252:                errors.append(f"archive: missing {name}")
+262:        if not errors:
+263:            record["status"] = "PASSED"
+267:        errors.append(f"archive: {exc}")
+== tetto firmato nel codice consegnato: somma delle sei celle uguale a 131 e alla firma D-3
+231:    require(sum(sum(row.values()) for row in caps.values()) == release["approved_training_gpu_hours"]
+232:            == estimate["requested_including_checkout"]["gpu_h"] == decision["D-3"]["requested_gpu_hours"],
+233:            "signed three-arm resource allocation")
+149:    cap = release.get("approved_training_gpu_hours")
+152:        raise ValueError("three-arm allocation exceeds reviewed measured budget")
+== confronto dei gruppi DDP nel commit consegnato: una differenza fra rank, fra fasi o dalle tracce storiche solleva un errore
+85:                raise ValueError("First resumed DDP reduction layout differs from first phase")
+118:def verify_layout(out_dir, arm, endpoint, *, benchmark_dir):
+132:                raise ValueError(f"Different DDP layout at step {update}, rank {rank}")
+145:                raise ValueError(f"Production DDP layout differs from {arm} continuous benchmark")
+== matrice del protocollo alla punta di GPT: tempi richiesti per cella (4 GPU)
+46:| C0-5000 / C0-19618 | 02:55:00 / 08:10:00 | 10.200 / 29.100 | Checkout / esito verificato di C0-5000 |
+47:| CN-5000 / CN-19618 | 02:50:00 / 08:05:00 | 9.900 / 28.800 | Checkout / esito verificato di CN-5000 |
+48:| CR-5000 / CR-19618 | 02:50:00 / 07:55:00 | 9.900 / 28.200 | Checkout / esito verificato di CR-5000 |
+== lettore della release nel commit consegnato: funzione di O-B e dove la usa il controllo di fine fase
+32:def prefix_gradients(current, reference, expected_hash):
+60:def warm_receipts(out, arm):
+80:def verify_phase(out, arm, endpoint):
+122:    result["O-A"] = verify_layout(out, arm, endpoint, benchmark_dir=BENCHMARK / arm)
+127:        result["O-B"] = prefix_gradients(out / "metrics.jsonl", BENCHMARK / arm / "metrics.jsonl", pin)
+134:        result["O-C"] = warm_receipts(out, arm)

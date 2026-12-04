@@ -1,0 +1,594 @@
+{
+  "summary": "Review nel merito della regola G-1 di GPT: tre lettori indipendenti e tre verificatori avversariali, tutti in sola lettura",
+  "agentCount": 6,
+  "logs": [
+    "agenti conclusi: 6 su 6"
+  ],
+  "result": {
+    "lettori": [
+      {
+        "lente": "scenari",
+        "esito": {
+          "sintesi": "G-1 regge negli scenari che nomina: O-A o O-B falliti a 5.000, O-A o O-C falliti nella continuazione. In questi casi il codice consegnato fa la stessa cosa che chiede il testo: la continuazione parte solo con una ricevuta PASSED e `COMPLETED 0:0` della propria fase. G-1 tace però sugli arresti con altre cause: tempo scaduto, nodo guasto, copia d'archivio, quota, sacct. Tace anche sui rifacimenti, che la decisione sul tetto delle 16:08 prevede ma che il codice consegnato non permette: ID, cartelle e archivio sono fissi. Infine la lettura a due bracci che promette non si esegue con il comparatore registrato, che vuole tre bracci e solo il passo 19.618.",
+          "rilievi": [
+            {
+              "titolo": "Rifare una fase a 5.000 (riserva del tetto) o una continuazione (riga 56): G-1 non dice se il braccio rientra nel confronto, e il codice consegnato non lo permette",
+              "gravita": "bloccante",
+              "testo_g1": "Restano validi gli ID monouso e il tetto firmato.",
+              "fonte": "tetto_155_a3bcc7c2.diff r.21-22: «La riserva di 24 GPU-ore copre il rifacimento di due fasi a 5.000» e «con ID logico nuovo [...] nessun cambio di codice». Ma contrastive_long_jobs.py r.78 `return f\"CONTRAST-LONG-{cell}-20261203\"` (ID fisso), r.87-88 «logical ID already used», r.281-285 `out = RUNS / \"runs\" / arm` e «existing phase, receipt or output: inspect it; no implicit retry», r.199 `\"approved_training_gpu_hours\": 131`. Protocollo r.56: «in cartella nuova, con un nuovo ID». decisioni.md r.8441 (D-3): «Un nuovo tentativo [...] richiedono una decisione distinta».",
+              "scenario": "La lettura dei gruppi DDP al 5.000 fallisce su C0 (il rischio che ha motivato la riserva). G-1 ferma la catena di C0 e dichiara la terna incompleta. La decisione del tetto ammette invece di rifare la fase, ma il costruttore non sa produrre un ID diverso da CONTRAST-LONG-C0-5000-20261203 e rifiuta la cella perché `runs/C0`, `control/C0-5000` e l'archivio esistono già. Il rifacimento richiede un cambio di codice, escluso dalla stessa decisione. G-1 inoltre non dice se un C0 rifatto e valido a 19.618 ricostituisce la terna a tre o resta escluso. Vale lo stesso per il recupero della continuazione previsto alla riga 56.",
+              "proposta": "Aggiungere a G-1 una frase: un braccio rifatto con decisione registrata rientra nella terna se supera O-A, O-B e O-C alla stessa dose, con data e ID dichiarati, oppure resta escluso. Dire inoltre che il rifacimento richiede una release con ID e cartelle nuovi, rivista prima dell'invio, perché il costruttore attuale lo rifiuta. Aggiornare «il tetto firmato» con il riferimento alla decisione a3bcc7c2."
+            },
+            {
+              "titolo": "Arresti per cause diverse da O-A, O-B e O-C non coperti",
+              "gravita": "minore",
+              "testo_g1": "Se O-A o O-B fallisce nella prima fase, l’operatore archivia l’esito e ferma la continuazione di quel braccio. [...] Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio.",
+              "fonte": "contrastive_long_jobs.py r.245-268: se la copia fallisce, `record[\"status\"] = \"FAILED_REQUIRES_REVIEW\"`. r.103 in readout: `summary.get(\"stopped\") != \"max_steps\"` produce un errore (fermata per tempo). r.164-167: `sacct` dal nodo e il requisito «COMPLETED», «0:0». Protocollo r.56 («Un endpoint completo rimasto solo su SCRATCH va messo al sicuro [...] mantenendo lo stato originale della fase»). r.23 O-C: «Una ricevuta assente o discordante produce un esito da rivedere».",
+              "scenario": "(a) Una continuazione arriva a 19.618, verify_phase passa, ma la copia su WORK fallisce per quota: ricevuta FAILED e job FAILED. L'endpoint è scientificamente integro: è «valido» per la terna o escluso? (b) La fase a 5.000 scrive la ricevuta PASSED, poi SLURM la chiude in TIMEOUT durante la scrittura finale. Il codice blocca la continuazione (r.166), ma G-1 non dice se la posa a 5.000 conta come «fase validata». (c) Una fase a 5.000 si ferma per tempo scaduto o nodo guasto: G-1 non dice che cosa fa l'operatore, mentre la riga 56 tratta solo la continuazione.",
+              "proposta": "Riformulare la regola sull'esito della cella anziché sul controllo: «Qualunque esito diverso da ricevuta PASSED più `COMPLETED 0:0` ferma il braccio. Un endpoint integro ma senza archivio o senza stato COMPLETED è un esito da rivedere, sottoposto a Simone, e non entra nella terna senza una decisione registrata»."
+            },
+            {
+              "titolo": "Lettura a due bracci non eseguibile con il comparatore registrato",
+              "gravita": "minore",
+              "testo_g1": "Per la coppia disponibile si mantengono endpoint, margini, appaiamento e intervalli simultanei della famiglia originale di nove confronti.",
+              "fonte": "contrastive_compare.py r.96 `require(set(cells) == set(ARMS) ... \"incomplete classification grid\")`, r.140 «incomplete pose grid», r.173 `len(records) == 3*5*4*7`, r.295 `valid = bool(audits[\"complete\"] ...)`, r.339 «manifest grid incomplete»; plan.json r.289 `\"comparator\": \"scripts/contrastive_compare.py\"`.",
+              "scenario": "Manca CR. Il comparatore registrato rifiuta il manifesto con due bracci; anche forzandolo, `decision_valid` resta falso perché l'audit richiede 420 fit. Per la coppia CN–C0 serve quindi codice nuovo, non previsto e non rivisto. Le estrazioni bootstrap (r.108 e r.160) non dipendono dal numero di bracci, quindi una variante può riprodurre gli stessi intervalli.",
+              "proposta": "Scrivere in G-1 che la lettura a due bracci richiede una variante del comparatore, rivista prima di guardare i risultati, con un test che mostri intervalli identici a quelli dell'esecuzione a tre bracci per la stessa coppia (stesso seme, stessa famiglia di 9)."
+            },
+            {
+              "titolo": "Un difetto del codice comune viene trattato come esito locale",
+              "gravita": "minore",
+              "testo_g1": "Un singolo esito negativo su un braccio, da solo, attiva la regola locale.",
+              "fonte": "Protocollo r.33: «Se la verifica dimostra che un prerequisito condiviso è compromesso (per esempio un diverso SHA del checkout o un dato comune con impronta errata)». Review r.91-95: «La lettura dei gruppi DDP gira per la prima volta sul torch 2.2 del cluster all'aggiornamento 5.000». letture13_coda r.5-7: le tre fasi iniziali sono in coda insieme.",
+              "scenario": "La lettura O-A al 5.000 va in eccezione nel codice di produzione (non un disaccordo fra rank) sul primo braccio che ci arriva. È lo stesso codice per tutti, e gli altri due sono già in esecuzione o in coda. Alla lettera, G-1 lo tratta come esito locale e il caso cade sotto «da solo»; di fatto è un prerequisito condiviso. Se si fermano tutti e tre, la riserva del tetto copre due rifacimenti, non tre.",
+              "proposta": "Distinguere in G-1 il disaccordo misurato (esito locale del braccio) dall'errore dello strumento di lettura o del codice comune. Nel secondo caso si applica la riga 33: sospensione degli invii dipendenti e decisione di Simone."
+            },
+            {
+              "titolo": "«Appena» autorizza invii simultanei delle continuazioni, contro la C-2",
+              "gravita": "minore",
+              "testo_g1": "Gli altri due proseguono ciascuno appena la propria fase a 5.000 risulta `COMPLETED 0:0`, con archivio, impronte, O-A e O-B verificati.",
+              "fonte": "Review r.55-59 (C-2): «Inviare la prima continuazione pronta; inviare le altre due solo quando nella sua cartella `control/<CELLA>/` compare `release.json`». contrastive_long_jobs.py r.164-165: `sacct` dal nodo, `timeout=30`, un solo tentativo.",
+              "scenario": "Le fasi a 5.000 di CN e CR finiscono a pochi minuti di distanza. Leggendo G-1 alla lettera, l'operatore invia subito entrambe le continuazioni. Un sacct transitorio che non risponde le chiude tutte e due senza rimedio (ID monouso). La sonda del 04/12 riduce il rischio ma non lo annulla.",
+              "proposta": "Aggiungere: «nel rispetto delle accortezze operative della review (C-1, C-2)», oppure sostituire «appena» con «quando, secondo l'ordine operativo del protocollo»."
+            },
+            {
+              "titolo": "Il confronto storico di O-A alla chiusura: «si conserva il materiale» nella tabella, esclusione in G-1",
+              "gravita": "minore",
+              "testo_g1": "Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio.",
+              "fonte": "Protocollo r.21: «Il confronto con le tracce storiche di CN e CR avviene alla chiusura del job. In caso di differenza si conserva il materiale per la diagnosi.» readout r.122 `verify_layout(out, arm, endpoint, benchmark_dir=BENCHMARK / arm)`. Non ho letto `wearusfm/training/ddp_layout.py`: non so se una differenza storica solleva un errore.",
+              "scenario": "CN arriva a 19.618 con gruppi concordi fra rank e fra le fasi, ma diversi dalle tracce storiche. La tabella prevede solo la conservazione del materiale; G-1 chiama «O-A fallito» qualsiasi esito e quindi esclude l'endpoint. Se verify_layout solleva l'errore, il codice segue G-1 e contraddice la tabella. Lo stesso vale a 5.000, dove la continuazione verrebbe bloccata.",
+              "proposta": "Dire esplicitamente in G-1 se una differenza dalle tracce storiche conta come O-A fallito, quindi arresto o esclusione, e allineare la frase della tabella. Va verificato in ddp_layout.py se la differenza fa fallire la ricevuta."
+            },
+            {
+              "titolo": "Posa a 5.000 con un braccio mancante, e nessuno strumento registrato a 5.000",
+              "gravita": "nota",
+              "testo_g1": "La posa a 5.000 rimane utilizzabile a titolo descrittivo per i bracci che avevano validato quella fase.",
+              "fonte": "plan.json r.223-226 `\"pose_steps\": [5000, 19618]`; contrastive_compare.py r.282 `require(step == 19618, \"final three-endpoint comparison is only at 19618\")`.",
+              "scenario": "CR fallisce O-B a 5.000. G-1 regola la lettura a 19.618 ma non dice come si leggono CN e C0 a 5.000, né se a 5.000 valgono la coppia descrittiva e la famiglia di 9. Il comparatore registrato non accetta il passo 5.000.",
+              "proposta": "Estendere la frase alla dose 5.000: «a 5.000 si applica la stessa regola dei contrasti residui, solo descrittiva», e indicare che serve uno strumento da rivedere."
+            },
+            {
+              "titolo": "Il diff di G-1 riscrive il testo firmato di D-2 e la tabella fissata prima dei job",
+              "gravita": "nota",
+              "testo_g1": "assente",
+              "fonte": "diff_d58b12f0_e8463320.diff r.72-73: D-2 passa da «Si applicano i confronti dei gruppi DDP, dei gradienti al benchmark e delle quattro ricevute al passo 5.001 descritti nel protocollo» a «O-A, O-B e O-C sono i controlli definiti da GPT nel protocollo del 03/12». Il diff riga 37-38 modifica la colonna Conseguenza di O-A sotto «Regole di lettura fissate prima dei job»; i job erano già in coda dal 03/12 alle 20:15 (letture13_coda r.11-13).",
+              "scenario": "Chi controlla le firme trova in decisioni.md una D-2 diversa da quella che Simone ha firmato il 03/12 alle 09:24, e una regola «fissata prima dei job» modificata dopo l'invio, anche se prima di qualunque esito.",
+              "proposta": "Ripristinare il testo firmato di D-2 e scrivere la precisazione come nota datata 04/12; lo stesso per la frase della tabella O-A."
+            }
+          ],
+          "conferme": [
+            "G-1 è precedente a qualunque esito: commit 4504d80d delle 15:49:15 (letture_locali_g1 r.8); alle 16:19:33 le tre fasi sono PENDING e mancano le cartelle runs, control e archive (letture13_coda r.5-7, r.16-18).",
+            "Le catene dei bracci sono indipendenti nel codice: `parent_cell` lega ogni continuazione solo alla propria fase a 5.000 (contrastive_long_jobs.py r.81-82).",
+            "O-B, O-A o un errore del trainer nella prima fase bloccano la continuazione, come dice G-1: verify_phase solleva l'errore (readout r.122, r.127), la ricevuta resta FAILED_REQUIRES_REVIEW (jobs r.240, r.262-263), e first_phase_pins richiede «PASSED» (jobs r.155-157).",
+            "La condizione di G-1 «COMPLETED 0:0, con archivio, impronte, O-A e O-B verificati» corrisponde al codice: jobs r.164-167 (sacct COMPLETED 0:0), r.168-173 (impronte su archivio e SCRATCH), r.174-175 (rilettura indipendente di verify_phase).",
+            "O-C nella continuazione è controllato da warm_receipts (readout r.60-77, r.134): un fallimento rende la ricevuta FAILED, quindi un endpoint non valido.",
+            "Le coppie residue di G-1 (CN–C0, CR–C0, CN–CR) sono le coppie del piano: plan.json r.235-248 e comparatore r.27.",
+            "«famiglia originale di nove confronti» corrisponde a plan.json r.263 `\"family_size\": 9` e al comparatore r.33 `FAMILY_SIZE, ALPHA = 9, .05`.",
+            "Le estrazioni bootstrap non dipendono dal numero di bracci (comparatore r.108 e r.160): una variante a due bracci può dare intervalli identici.",
+            "decisioni.md r.8447 riassume G-1 senza contraddire il testo operativo (protocollo r.29-33)."
+          ]
+        }
+      },
+      {
+        "lente": "statistica",
+        "esito": {
+          "sintesi": "Le soglie e la famiglia statistica di G-1 tengono: il secondo capoverso non cambia soglie, livelli, famiglia o margini del piano. Con le stesse estrazioni, gli intervalli della coppia restano gli stessi anche senza il terzo braccio. Il problema è che la lettura promessa non si può calcolare: il comparatore registrato rifiuta ogni ingresso senza tutti e tre i bracci e prende C0 come riferimento per l'appaiamento. Non è chiaro nemmeno che cosa significhi «valore descrittivo» rispetto ai flag e alle etichette che il comparatore calcola per ogni coppia. Restano poi due scelte possibili dopo aver visto i risultati: il destino di un esito O-A/O-C «da rivedere» e la decisione di recuperare il braccio mancante.",
+          "rilievi": [
+            {
+              "titolo": "La lettura della coppia residua non si calcola con il comparatore registrato",
+              "gravita": "minore",
+              "testo_g1": "Per la coppia disponibile si mantengono endpoint, margini, appaiamento e intervalli simultanei della famiglia originale di nove confronti.",
+              "fonte": "Comparatore (/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_release/clone/scripts/contrastive_compare.py). Righe 96 «require(set(cells) == set(ARMS) ... \"incomplete classification grid\")», 140 «\"incomplete pose grid\"», 173 «len(records) == 3*5*4*7», 339 «\"manifest grid incomplete\"». La riga 141 «ref = cells[ARMS[0]][\"analysis\"]» e le righe 150 e 156 prendono utenti, supporto e denominatore da C0. La riga 295 lega la validità di tutte le coppie ai fit di tutti i bracci. plan.json, riga 289: «\"comparator\": \"scripts/contrastive_compare.py\"»; riga 288: «\"expected_classification_fits\": 420».",
+              "scenario": "Manca CR. Il manifest con due bracci si ferma alla riga 339 e compare() alle righe 96, 140 e 173: la coppia CN–C0 promessa da G-1 non esce dallo strumento registrato. Se manca C0, la riga 141 dà KeyError su ARMS[0]. Serve quindi una variante del codice scritta dopo l'arresto, senza criteri già fissati. Chi la scrive decide anche se il controllo di validità (riga 295: audit completi e convergenza, ridge risolto) vale per due bracci o per tre.",
+              "proposta": "Aggiungere a G-1 che la coppia si calcola con una variante a due bracci del comparatore, rivista prima di ogni lettura, con lo stesso ordine delle estrazioni (righe 98 e 108, 160) e la validità ristretta ai due bracci presenti (210 fit). Un test d'uguaglianza deve mostrare che, su un ingresso a tre bracci, la variante riproduce al bit gli intervalli della coppia."
+            },
+            {
+              "titolo": "«Valore descrittivo» non dice che fine fanno i flag e le etichette che il comparatore calcola per la coppia",
+              "gravita": "minore",
+              "testo_g1": "L’unico contrasto residuo ha valore descrittivo: CN–C0 se manca CR, CR–C0 se manca CN, CN–CR se manca C0.",
+              "fonte": "contrastive_compare.py. Righe 216-219: useful_superiority, noninferiority, demonstrated_material_harm, practical_equivalence. Riga 220: «useful_without_material_loss». Riga 227: «out[\"profile\"] = pair_profile(out)», etichette alle righe 237-247, per esempio «benefit_without_material_loss_on_decision_endpoints». Riga 225: nel codice «descriptive» indica un'altra cosa, «\"role\": \"descriptive_only_not_in_decision_family\"», con solo ci95. Riga 321: «Endpoint-scoped recipe screening for a confirmation proposal only». plan.json, riga 287: «useful benefit plus NI againstC0 anddirect».",
+              "scenario": "Manca CR, e CN–C0 ha p1 con useful_superiority=True e noninferiority su tutti e tre gli endpoint. Per pair_profile l'etichetta è «benefit_without_material_loss_on_decision_endpoints». G-1 vieta solo la «promozione o classifica fra i tre». Chi legge può riportare l'etichetta oppure tacerla, e può proporre o no una conferma di CN. La scelta si fa dopo aver visto il numero.",
+              "proposta": "Definire «descrittivo» in modo esplicito: si riportano stime, ci95, intervalli simultanei e regola di confine Monte Carlo. I flag e le etichette di pair_profile o non si riportano oppure si riportano tutti, con la nota che non sostengono una proposta di conferma, perché il piano (riga 287) richiede anche il confronto diretto e quello contro C0."
+            },
+            {
+              "titolo": "G-1 esclude l'endpoint dove il protocollo diceva «da rivedere» o «diagnosi»: resta una scelta da fare con i risultati in mano",
+              "gravita": "minore",
+              "testo_g1": "Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio.",
+              "fonte": "Protocollo (/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/g1/tip/docs/contrastive_long_release_20261203.md). Riga 21: «Il confronto con le tracce storiche di CN e CR avviene alla chiusura del job. In caso di differenza si conserva il materiale per la diagnosi.» Riga 23: «Una ricevuta assente o discordante produce un esito da rivedere.» Il lettore (contrastive_long_readout.py) fallisce anche per controlli che non sono O-A, O-B o O-C: ricetta alla riga 95, riepilogo alla riga 109, profilo numerico alla riga 119.",
+              "scenario": "La continuazione di CN supera le ricevute ma alla chiusura il confronto con le tracce storiche segnala una differenza. Per la riga 21 è materiale di diagnosi, per G-1 è un fallimento che esclude l'endpoint. Quando la differenza arriva, le metriche del braccio sono già disponibili, quindi tenere o togliere CN dalla terna si può decidere conoscendo l'esito. Vale lo stesso per un errore del profilo numerico (riga 119), che G-1 non nomina.",
+              "proposta": "Scrivere che qualunque errore di verify_phase su un endpoint, compresi il confronto storico O-A e i controlli di riepilogo, ricetta e profilo, lo esclude. In alternativa, fissare ora quali criteri permetterebbero di riammetterlo dopo la diagnosi, prima di ogni lettura."
+            },
+            {
+              "titolo": "Recupero del braccio mancante: G-1 non dice se va deciso prima di leggere la coppia",
+              "gravita": "minore",
+              "testo_g1": "Con un braccio mancante si registra **confronto a tre incompleto**.",
+              "fonte": "Protocollo, riga 56: «Il recupero scientifico proposto parte dal checkpoint verificato a 5.000 su WORK, in cartella nuova, con un nuovo ID e lo stesso preparatorio.» decisioni.md, riga 8441: «Un nuovo tentativo o una valutazione a valle richiedono una decisione distinta.»",
+              "scenario": "La continuazione di CR viene esclusa e la valutazione a valle di CN–C0 è autorizzata e letta. Solo dopo si decide se recuperare CR. Il recupero, e quindi la lettura a tre, dipende così dal risultato della coppia: se CN va bene si può evitare di rischiare un CR recuperato, se va male lo si può tentare.",
+              "proposta": "Aggiungere che la decisione di recuperare o rinunciare al braccio si prende e si registra prima di produrre qualsiasi estrazione o lettura a valle. Se il recupero dà un endpoint valido alla stessa dose, si fa la lettura a tre e la coppia non si pubblica separatamente."
+            },
+            {
+              "titolo": "Posa a 5.000: il piano la prevede, ma non c'è un comparatore né una regola dei contrasti",
+              "gravita": "nota",
+              "testo_g1": "La posa a 5.000 rimane utilizzabile a titolo descrittivo per i bracci che avevano validato quella fase.",
+              "fonte": "plan.json, righe 223-226: «\"pose_steps\": [5000, 19618]»; riga 302: «\"pose_reader_cells\": 6». contrastive_compare.py, riga 282: «require(step == 19618, \"final three-endpoint comparison is only at 19618\")». Riga 337: «manifest.get(\"step\") == 19618».",
+              "scenario": "CR viene escluso a 19.618 ma ha validato la fase a 5.000. A 5.000 ci sono E_dyn per tutti e tre i bracci, e una tabella a tre a 5.000 può diventare di fatto la classifica che G-1 vieta a 19.618. Non è detto se a 5.000 si mostrano contrasti, con quali intervalli e con quale famiglia.",
+              "proposta": "Precisare che a 5.000 si riportano E_dyn per braccio e, se servono, contrasti con lo stesso metodo appaiato e la stessa correzione, senza etichette e senza combinarli con la lettura a 19.618."
+            },
+            {
+              "titolo": "«Endpoint» usato con due significati nello stesso capoverso",
+              "gravita": "nota",
+              "testo_g1": "La lettura a tre a 19.618 richiede tre endpoint validi alla stessa dose. [...] si mantengono endpoint, margini, appaiamento",
+              "fonte": "plan.json, righe 230-234: «\"primary_endpoints\": [\"E_dyn\", \"p1\", \"epn612\"]». Protocollo, riga 29: «si esclude l’endpoint a 19.618 di quel braccio».",
+              "scenario": "Nella stessa frase «endpoint» indica il checkpoint del training e le tre metriche primarie del piano. Si potrebbe leggere «si mantengono endpoint» come se si conservasse il checkpoint e non le metriche E_dyn, p1 ed epn612.",
+              "proposta": "Scrivere «checkpoint finale» per il training e «endpoint primari E_dyn, p1, epn612 (plan.json, evaluation.primary_endpoints)» per le metriche."
+            }
+          ],
+          "conferme": [
+            "Famiglia di nove confronti: in plan.json, 3 coppie (righe 235-248: CN–C0, CR–C0, CN–CR) per 3 endpoint primari (righe 230-234) danno «\"family_size\": 9» (riga 263). Il comparatore ha FAMILY_SIZE, ALPHA = 9, .05 (contrastive_compare.py, riga 33). Il confronto inverso CR–CN non aggiunge ipotesi (righe 298-299: «not three extra hypotheses»). G-1 nomina proprio queste tre coppie.",
+            "Intervalli simultanei: percentili bootstrap con q = ALPHA/(2*FAMILY_SIZE) (contrastive_compare.py, righe 79 e 89), livello 1-0,05/9 = 0,99444 (riga 34; plan.json, riga 265: 0.9944444444444445). La correzione è fissa a 9 e non dipende dal numero di bracci presenti, quindi mantenerla come chiede G-1 non riduce la famiglia.",
+            "Domanda 2, la dipendenza dal terzo braccio: le estrazioni bootstrap dipendono solo dal numero di soggetti e dal seme (righe 108 e 160: rng.integers(0, len(users), ...)), non dai valori né dal numero dei bracci. Ogni coppia usa solo le colonne i e j (righe 195-204). A parità di utenti, supporto e ordine dei dataset (riga 98, sorted), gli intervalli della coppia sono quindi identici con o senza il terzo braccio. Contano invece, attraverso il terzo braccio, l'appaiamento richiesto (righe 101, 151, 154) e il controllo di validità (riga 295).",
+            "Margini e soglie invariati: plan.json, righe 269-286, coincide con MARGINS (righe 37-38: p1 ed epn612 gain 0,5 e ni 1,0; E_dyn 2,0 e 2,0). G-1 li mantiene senza nuovi valori.",
+            "Domanda 4: G-1 non modifica soglie, livello, famiglia né etichette. Vieta riduzione della famiglia, imputazione e sostituzione di dose. È coerente con plan.json riga 287 («useful benefit plus NI againstC0 anddirect»): con un braccio mancante la condizione di «promising» non si può verificare, e G-1 esclude la promozione.",
+            "«Nessuna promozione o classifica» è coerente con le letture a tre del comparatore (scientific_reading, righe 254-277), che richiedono CN_minus_C0, CR_minus_C0, CN_minus_CR e il confronto inverso. Senza un braccio non sono definite.",
+            "Domanda 1, posizione della lettura a tre: compare() accetta solo step 19618 (riga 282) e la classificazione è prevista solo a 19618 (plan.json, righe 227-229). G-1 colloca correttamente la terna a 19.618.",
+            "Rimando alle valutazioni a valle: G-1 riga 31, «Questa lettura si applica a eventuali valutazioni a valle autorizzate separatamente», è coerente con decisioni.md riga 8441, «Un nuovo tentativo o una valutazione a valle richiedono una decisione distinta».",
+            "La voce G-1 in decisioni.md (riga 8447) riassume il capoverso senza divergenze di sostanza: «mantenendo correzione per nove confronti, endpoint e margini del piano». Nel diff (righe 44-50) il capoverso coincide con il protocollo, righe 27-33.",
+            "Non verificato: ho letto plan.json nella copia /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/g1/tip/results/plan.json. Il link di G-1 punta invece a results/infra/contrastive_targets_20261118/plan.json, e l'identità dei due file non l'ho controllata. Non ho letto nemmeno verify_layout (ddp_layout), il codice che esegue il confronto storico di O-A."
+          ]
+        }
+      },
+      {
+        "lente": "coerenza",
+        "esito": {
+          "sintesi": "G-1 è stata pubblicata prima che partisse qualunque fase: commit 4504d80d alle 15:49:15, e alle 16:03 e alle 16:19 i tre job erano ancora PENDING, senza cartelle. Le coppie e la famiglia di nove confronti coincidono con plan.json. Così com'è, però, non si può firmare. Il rimando al «tetto firmato» è superato: alle 16:08:52 il tetto è passato a 155 GPU-ore, con una riserva per rifare le fasi a 5.000, e G-1 non dice se un braccio rifatto rientra nel confronto. Manca un criterio per distinguere un guasto di un solo braccio da un guasto in comune ai tre, cioè codice o politica di D-2. Per tre eventi (interruzione della continuazione, guasto di O-C, partenza delle continuazioni) G-1 prevede conseguenze diverse dalla riga 56, dalla tabella O-C e da C-2. Inoltre il comparatore registrato rifiuta una lettura con due bracci e la posa a 5.000.",
+          "rilievi": [
+            {
+              "titolo": "«Tetto firmato» e ID monouso superati dalla decisione sui 155 GPU-ore; G-1 non dice se un braccio con la fase a 5.000 rifatta rientra nel confronto",
+              "gravita": "bloccante",
+              "testo_g1": "Restano validi gli ID monouso e il tetto firmato.",
+              "fonte": "Protocollo riga 33. tetto_155_a3bcc7c2.diff riga 2 «2026-12-04T16:08:52+01:00», riga 21 «Nuovo tetto: 155 GPU-ore. La riserva di 24 GPU-ore copre il rifacimento di due fasi a 5.000», riga 22 «con ID logico nuovo [...] nessun cambio di codice». decisioni.md riga 8441 (D-3): «richieste al massimo 131 GPU-ore». Review riga 81 (C-6): «Nessun rilancio: ogni ID è monouso e la firma D-3 lascia fuori i nuovi tentativi». contrastive_long_jobs.py riga 199 «\"approved_training_gpu_hours\": 131», righe 75-78 (ID fisso per cella, `CONTRAST-LONG-{cell}-20261203`), riga 284 «if control.exists() or archive.exists() or (endpoint == 5000 and out.exists())».",
+              "scenario": "Alle 5.000 O-A fallisce su CR. G-1 (riga 29) ferma la continuazione e registra un «confronto a tre incompleto». Il tetto da 155 invece prevede di rifare quella fase. Nel testo non si capisce se il CR rifatto, alla stessa dose, ripristina la terna: G-1 vieta solo la «sostituzione con checkpoint a dose diversa». Non si capisce nemmeno quale tetto valga: 131 o 155. In più il costruttore consegnato non può rifare la fase senza modifiche: l'ID è fisso per cella e la riga 284 rifiuta se esistono già la cartella d'uscita o l'archivio. Questo urta il «nessun cambio di codice» della decisione sul tetto.",
+              "proposta": "In G-1 citare la decisione sul tetto (a3bcc7c2, 155 GPU-ore) e dire esplicitamente se un braccio rifatto con un ID nuovo alla stessa dose rientra nella terna, oppure resta escluso. Segnalare che il rifacimento richiede una release con percorsi e ID nuovi, da decidere a parte."
+            },
+            {
+              "titolo": "Manca un criterio per distinguere un guasto di un solo braccio da uno in comune ai tre (codice di lettura DDP, politica di D-2)",
+              "gravita": "bloccante",
+              "testo_g1": "Un singolo esito negativo su un braccio, da solo, attiva la regola locale.",
+              "fonte": "Protocollo riga 33: gli esempi di prerequisito condiviso sono solo «un diverso SHA del checkout o un dato comune con impronta errata». decisioni.md riga 8440 (D-2): «C0, InfoNCE e Rank-N-Contrast ripartono [...] con `neutral_backward_v1` [...] O-A, O-B e O-C sono i controlli [...] per verificare questa scelta». Review righe 91-95: «La lettura dei gruppi DDP gira per la prima volta sul torch 2.2 del cluster all'aggiornamento 5.000 di ogni fase 1». Il tetto (diff riga 21) cita proprio questo rischio.",
+              "scenario": "O-C fallisce su CN a 5.001 con «O-C: scientific boundary differs» (readout.py riga 76), oppure O-A fallisce a 5.000 su C0 per un errore del codice di lettura, che è comune ai tre bracci. Il guasto compare in un solo braccio, quindi per la riga 33 «da solo» vale la regola locale: gli altri due proseguono e si riporta un contrasto residuo. Eppure è proprio la prova contro la scelta comune che D-2 voleva verificare. A decidere sarebbe l'operatore, senza un criterio scritto.",
+              "proposta": "Aggiungere che un guasto del codice o della politica comune (eccezione nella lettura O-A, confine O-C diverso) sospende gli invii degli altri bracci e va a GPT e a Simone. La regola locale resta per gli scarti propri del braccio, per esempio il valore di O-B diverso dal suo benchmark."
+            },
+            {
+              "titolo": "Stesso evento, conseguenze diverse: G-1 esclude l'endpoint, mentre la riga 56 propone il recupero e la tabella O-C prevede un esito da rivedere",
+              "gravita": "minore",
+              "testo_g1": "Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio.",
+              "fonte": "Protocollo riga 23 (O-C): «Una ricevuta assente o discordante produce un esito da rivedere». Riga 56: «Il recupero scientifico proposto parte dal checkpoint verificato a 5.000 su WORK, in cartella nuova, con un nuovo ID». Riga 21 (O-A): «Il confronto con le tracce storiche di CN e CR avviene alla chiusura del job. In caso di differenza si conserva il materiale per la diagnosi».",
+              "scenario": "La continuazione di CN va in TIMEOUT prima delle ricevute: O-C fallisce per «ricevuta assente». Per la riga 23 l'esito è da rivedere, per la riga 56 si propone un recupero, per G-1 l'endpoint è escluso. Lo stesso vale per una differenza di O-A dalle tracce storiche, che la tabella tratta come materiale di diagnosi.",
+              "proposta": "In G-1 scrivere che l'esclusione vale per l'endpoint di quel job e che un recupero ai sensi della riga 56, se autorizzato, produce un endpoint ammissibile o no: una delle due cose, esplicita. Allineare la colonna Conseguenza di O-C."
+            },
+            {
+              "titolo": "«Appena» contraddice C-2: la prima continuazione deve partire da sola",
+              "gravita": "minore",
+              "testo_g1": "Gli altri due proseguono ciascuno appena la propria fase a 5.000 risulta `COMPLETED 0:0`, con archivio, impronte, O-A e O-B verificati.",
+              "fonte": "Review righe 55-59 (C-2): «Inviare la prima continuazione pronta; inviare le altre due solo quando nella sua cartella `control/<CELLA>/` compare `release.json`». Review righe 48-50 (C-1): «Mai un comando con `--dopo`». Nei file letti nessuna frase revoca C-2.",
+              "scenario": "Le fasi a 5.000 di C0 e CR finiscono a pochi minuti l'una dall'altra. Applicando G-1 alla lettera, l'operatore invia subito le due continuazioni, senza aspettare `release.json` della prima, come invece chiede C-2.",
+              "proposta": "Sostituire «appena» con «quando i propri prerequisiti sono soddisfatti, nell'ordine del protocollo e delle accortezze C-1 e C-2», oppure dire esplicitamente che C-2 è superata e da quale prova."
+            },
+            {
+              "titolo": "La lettura a due bracci e la posa descrittiva a 5.000 non si possono eseguire con il comparatore registrato",
+              "gravita": "minore",
+              "testo_g1": "Per la coppia disponibile si mantengono endpoint, margini, appaiamento e intervalli simultanei della famiglia originale di nove confronti.",
+              "fonte": "contrastive_compare.py riga 96 «\"incomplete classification grid\"», riga 140 «\"incomplete pose grid\"», riga 282 «require(step == 19618, \"final three-endpoint comparison is only at 19618\")», riga 339 «\"manifest grid incomplete\"». plan.json riga 289 «\"comparator\": \"scripts/contrastive_compare.py\"».",
+              "scenario": "Manca CR. Lo strumento indicato dal piano si ferma con «incomplete pose grid». Lo stesso succede per la «posa a 5.000 [...] a titolo descrittivo» (riga 29), perché accetta solo il passo 19.618. Per applicare G-1 serve codice nuovo, che G-1 non menziona.",
+              "proposta": "Dire in G-1 che la lettura a due bracci e la posa a 5.000 richiedono un'estensione del comparatore, da rivedere prima di guardare i dati e con un test che lasci invariato il caso a tre bracci."
+            },
+            {
+              "titolo": "«Endpoint» e «descrittivo» usati con due significati",
+              "gravita": "minore",
+              "testo_g1": "La lettura a tre a 19.618 richiede tre endpoint validi alla stessa dose. [...] Per la coppia disponibile si mantengono endpoint, margini, appaiamento",
+              "fonte": "Protocollo riga 31: la prima volta «endpoint» è il checkpoint di fase, la seconda sono le misure. plan.json righe 230-234 «\"primary_endpoints\": [\"E_dyn\", \"p1\", \"epn612\"]» e righe 290-293 «\"descriptive_endpoints\": [\"p2\", \"uci_emg\"]». contrastive_compare.py riga 225 «\"descriptive_only_not_in_decision_family\"», riga 295 `valid` = audit e ridge, non la validità della fase.",
+              "scenario": "Un lettore non sa se «contrasto [...] descrittivo» voglia dire riportare p2 e UCI, cioè il significato di plan.json, oppure riportare le misure primarie senza le etichette di decisione (useful_superiority, noninferiority, righe 216-219). E se «endpoint valido» sia la ricevuta PASSED oppure `decision_valid` del comparatore.",
+              "proposta": "Usare «checkpoint finale» per la fase e «misure primarie» per E_dyn, p1 ed epn612. Definire «valido» come ricevuta di fase PASSED con O-C superato. Dire se nella coppia residua si calcolano le etichette del comparatore o solo stime e intervalli."
+            },
+            {
+              "titolo": "I tre testi di G-1 hanno un perimetro diverso",
+              "gravita": "minore",
+              "testo_g1": "Per un arresto specifico di C0, CN o CR si ferma solo la catena del braccio interessato.",
+              "fonte": "decisioni.md riga 8447: «arresto specifico» in generale. Protocollo riga 29: solo «O-A o O-B» nella prima fase e «O-A o O-C» nella continuazione. Registro riga 183: non parla della posa a 5.000 né del caso con meno di due checkpoint finali. La voce di decisioni.md non nomina CN–CR né il beneficio indeterminato. Il codice ferma la continuazione anche per errori che non sono O-A, O-B o O-C (contrastive_long_jobs.py riga 252 «archive: missing», riga 109 «incomplete or mismatched summary/neutral backward» in readout.py, riga 119 profilo numerico).",
+              "scenario": "La copia d'archivio di una fase 1 fallisce per quota (C-3, review righe 64-70). Per decisioni.md è un «arresto specifico» e gli altri proseguono. Il protocollo invece copre solo O-A, O-B e O-C, quindi il caso non ha una regola scritta.",
+              "proposta": "Rendere identico il perimetro nei tre testi: qualunque ricevuta di fase diversa da PASSED, oppure solo O-A, O-B e O-C con gli altri casi rimandati a Simone. Far rimandare decisioni.md e registro a un unico testo, senza riformularlo."
+            },
+            {
+              "titolo": "Stato di firma assente, D-2 modificata dopo la firma, ore non compatibili",
+              "gravita": "nota",
+              "testo_g1": "Regola di lettura del 4 dicembre, scritta senza consultare metriche o esiti dei training lunghi.",
+              "fonte": "decisioni.md riga 8447 «Registrata il 04/12/2026 alle 15:48:57 CET»: nessuna firma citata e nessuna indicazione che sia una proposta. diff_d58b12f0_e8463320.diff righe 72-73: il testo di D-2 dentro il blocco firmato il 03/12 (riga 8437 «Sì, firmo») è stato riscritto il 04/12. tetto_155 riga 2 «16:08:52» contro riga 20 «04/12 alle ~16:20». Le letture locali (righe 7-8) mostrano solo 15:49:15 e 15:50:10: l'ora 15:48:57 non compare in nessun file letto. decisioni.md riga 8447 «Si distingue la data di registrazione dall’eventuale data di completamento su Leonardo»: non si capisce completamento di che cosa.",
+              "scenario": "Leggendo il protocollo, l'operatore applica G-1 come regola in vigore, con archivio e arresto, prima della firma di Simone. Chi rilegge D-2 non vede che il testo firmato è stato riscritto dopo. La decisione sul tetto registra un'ora successiva al commit che la contiene.",
+              "proposta": "Indicare «proposta, in attesa della firma di Simone» nei tre testi e, dopo la firma, citarla alla lettera. Marcare la nuova formulazione di D-2 come emendamento del 04/12 che non cambia la firma. Correggere l'ora «~16:20» nella decisione sul tetto. Togliere o chiarire la frase su registrazione e completamento."
+            }
+          ],
+          "conferme": [
+            "G-1 è stata pubblicata prima dell'avvio di qualunque fase. letture_locali_g1_20261204.out.txt riga 8: 4504d80d «2026-12-04T15:49:15+01:00»; riga 7: e8463320 «15:50:10». letture12 righe 9-11 (16:03:35) e letture13 righe 11-13 (16:19:33): i tre job a 5.000 PENDING con inizio «Unknown». letture13 righe 16-18: cartelle runs, control e archivio «assente». È quindi coerente con «scritta senza consultare metriche» (protocollo riga 29). Gli invii però sono del 03/12 alle 20:15:51-56 (letture13 righe 11-13): G-1 è successiva all'invio e precede l'esecuzione. La procedura di datazione del registro (riga 185) si può già chiudere con queste letture.",
+            "Le coppie CN–C0, CR–C0 e CN–CR della riga 31 coincidono con plan.json righe 235-248 e con contrastive_compare.py riga 27. La famiglia di 9 coincide con plan.json riga 263 «\"family_size\": 9» e con contrastive_compare.py riga 33.",
+            "Il divieto della riga 31 di sostituire con un checkpoint a dose diversa è coerente con il comparatore, che accetta solo il passo 19.618 (contrastive_compare.py riga 282).",
+            "La parte operativa per la fase 1 è applicata dal codice. La continuazione richiede una ricevuta PASSED dell'archivio (contrastive_long_jobs.py righe 155-157) e la rilettura di verify_phase (riga 174), che contiene O-A e O-B (readout.py righe 122 e 127).",
+            "L'indipendenza dei bracci in G-1 è coerente con la matrice (protocollo righe 46-48, «esito verificato di C0-5000» ecc.) e con l'ordine operativo riga 79: «I bracci possono avanzare indipendentemente».",
+            "La procedura per O-B anticipato (protocollo riga 29) coincide con la review righe 114-115: «Con un esito negativo l'operatore non ferma niente da solo: avvisa Simone e GPT». Il «file ancora corto» corrisponde a «O-B: missing update N» (readout.py riga 40, review riga 111).",
+            "G-2 è stata recepita: protocollo riga 21, «Il confronto con le tracce storiche di CN e CR avviene alla chiusura del job» (il diff righe 37-38 toglie «anche»).",
+            "GPT non ha cambiato codice, piano o comparatore. emendamento_gpt_20261204.out.txt righe 12-13: nessun file fuori da docs/. letture_locali righe 17-18: piano e comparatore uguali nella release, alla punta di GPT e nel commit consegnato.",
+            "G-1 risponde alle due domande della richiesta di review (review righe 281-283: come si legge la terna e se le altre continuazioni partono)."
+          ]
+        }
+      }
+    ],
+    "verifiche": [
+      {
+        "area": "statistica",
+        "esito": {
+          "verifiche": [
+            {
+              "id": "S1",
+              "esito": "CONFERMATA",
+              "prova": "plan.json righe 235-248: \"pairs\": [[\"CN\",\"C0\"],[\"CR\",\"C0\"],[\"CN\",\"CR\"]]. contrastive_compare.py riga 27: `PAIRS = ((\"CN\", \"C0\"), (\"CR\", \"C0\"), (\"CN\", \"CR\"))`. Protocollo riga 31: «CN–C0 se manca CR, CR–C0 se manca CN, CN–CR se manca C0». Ogni coppia residua è proprio quella che non contiene il braccio mancante.",
+              "correzione": "Nota a margine, non un errore: il comparatore calcola anche il contrasto inverso `reverse = summarize_pair(\"CR\", \"CN\", ...)` (riga 297). Il commento delle righe 298-299 lo definisce «not three extra hypotheses». G-1 nomina solo CN–CR."
+            },
+            {
+              "id": "S2",
+              "esito": "CONFERMATA",
+              "prova": "plan.json righe 263-265: \"family_size\": 9, \"family_alpha\": 0.05, \"nominal_simultaneous_confidence\": 0.9944444444444445. compare.py riga 33 `FAMILY_SIZE, ALPHA = 9, .05`, riga 34 `SIMULTANEOUS_LEVEL = 1 - ALPHA / FAMILY_SIZE`, riga 79 `q = ALPHA / (2 * FAMILY_SIZE)`. Riga 35: PRIMARY_ENDPOINTS = (\"E_dyn\", \"p1\", \"epn612\"); riga 27: 3 coppie. Per ogni coppia ed endpoint `ci = intervals(draw)` (riga 206), con `np.quantile(samples, [q, 1-q])` sul vettore marginale (riga 89). Riga 317: \"Nominal Bonferroni-adjusted percentile intervals; finite-sample joint coverage is not guaranteed or measured here.\"",
+              "correzione": "Una precisazione: le estrazioni del bootstrap sono comuni a tutti i bracci e a tutti gli endpoint (stessa matrice `draws`). La correzione però è di Bonferroni sui quantili marginali, quindi la frase sta in piedi."
+            },
+            {
+              "id": "S3",
+              "esito": "CONFERMATA",
+              "prova": "compare.py righe 194-206: `summarize_pair` usa solo le colonne i, j: `samples[endpoint][:, i]` e `[:, j]` (righe 200 e 204). `intervals` (righe 75-92) dipende solo dal vettore `draw` e da FAMILY_SIZE. Protocollo riga 31: «intervalli simultanei della famiglia originale di nove confronti» e «Nessuna ... riduzione della famiglia statistica».",
+              "correzione": "«Si possono calcolare» vale in linea di principio, non con lo strumento registrato (vedi S5). «Conservativa» va riferita all'errore di primo tipo: con un livello più alto anche `demonstrated_material_harm` e `practical_equivalence` diventano più difficili da dichiarare (righe 218-219)."
+            },
+            {
+              "id": "S4",
+              "esito": "CONFERMATA",
+              "prova": "compare.py riga 160: `draws = np.random.default_rng(seed).integers(0, len(users), (n_boot, len(users)))`. Riga 97: `rng ... = np.random.default_rng(seed)`, un solo generatore. Riga 98: `for ds in sorted(DATASETS):`. Riga 108: `draws = rng.integers(0, len(users), size=(n_boot, len(users)))`. Riga 101: \"OOF pairing differs\" (controlla row, y, s, fold). Riga 151: \"unpaired pose users\". downstream_ab.py righe 23-38: soggetti e classi derivano solo da `subjects` e `y` (`np.unique(subjects)`, `sorted(stats[\"subjects\"])`), uguali fra i bracci. I valori di ciascun braccio si calcolano colonna per colonna: riga 121 (`for arm, correct in enumerate(hits)`) e riga 163.",
+              "correzione": "La conseguenza vale per un ricalcolo che usi lo stesso algoritmo su due bracci, e un ricalcolo così oggi non esiste (S5). Meglio scrivere «un ricalcolo con lo stesso algoritmo darebbe...». Non ho eseguito codice, quindi l'identità al bit è dedotta dalla lettura."
+            },
+            {
+              "id": "S5",
+              "esito": "PARZIALE",
+              "prova": "compare.py riga 96: `require(set(cells) == set(ARMS) and ...` \"incomplete classification grid\". Riga 140: `require(set(cells) == set(ARMS), \"incomplete pose grid\")`. Riga 339: \"manifest grid incomplete\". Riga 173: `len(records) == 3*5*4*7`. plan.json riga 288: \"expected_classification_fits\": 420. Righe e citazioni sono esatte.",
+              "correzione": "La conclusione è un po' troppo stretta. Il file non va per forza modificato: basterebbe uno script nuovo che importi `intervals` e `summarize_pair`. Anche quello però sarebbe codice non registrato e non rivisto, e `summarize_pair` vuole colonne indicizzate con `ARMS.index`, cioè tre bracci (riga 195). Formulazione proposta: «non si può produrre con lo strumento registrato: servono una modifica o codice nuovo, da registrare e rivedere prima della lettura». C'è anche un secondo blocco, indipendente dal primo: con audit incompleti `valid` è falso (righe 286 e 295) e gli indicatori di decisione vengono messi a None (righe 300-307)."
+            },
+            {
+              "id": "S6",
+              "esito": "PARZIALE",
+              "prova": "compare.py righe 263-266: `if cn and cn_direct: return \"CN_supported_for_confirmation\"`, `if cr and cr_direct: return \"CR_supported_for_confirmation\"`. `cn` = CN_minus_C0 (riga 255), `cn_direct` = CN_minus_CR (riga 257), `cr_direct` = reverse CR–CN (riga 258). La lettura è corretta: per «supported» servono il contrasto con C0 e quello diretto. plan.json riga 287, testo letterale: \"Promising only for three named primary tasks: useful benefit plus NI againstC0 anddirect; ...\".",
+              "correzione": "La citazione del piano non è letterale: nel file c'è «againstC0 anddirect», senza spazi. Va riportata così, oppure parafrasata senza virgolette. Va anche precisato che l'etichetta «supported» richiede la condizione `not (cn_direct and cr_direct)` (riga 261). La conclusione resta valida: con un braccio mancante manca almeno uno dei due contrasti, quindi nessuna etichetta «supported» è derivabile."
+            },
+            {
+              "id": "S7",
+              "esito": "PARZIALE",
+              "prova": "compare.py riga 282: `require(step == 19618, \"final three-endpoint comparison is only at 19618\")`. plan.json righe 223-229: \"pose_steps\": [5000, 19618], \"classification_steps\": [19618]. Ho cercato un ruolo della posa a 5.000 nella sezione `evaluation` (righe 220-295): non c'è. Altrove nel piano il 5000 compare solo in `schedule.endpoints` (righe 72-75), `global_gradient_diagnostics.also_at` (riga 87) e `benchmark_keep_checkpoints` (riga 114).",
+              "correzione": "Che la posa a 5.000 stia fuori dalla famiglia di nove è dedotto dal comparatore, che confronta solo a 19.618, e dal fatto che la classificazione esiste solo a 19.618. Il piano non lo dice e non assegna alcun ruolo alla posa a 5.000. Formulazione proposta: «non è in contrasto con il piano, che la elenca fra i passi della posa senza assegnarle un ruolo; nel comparatore registrato non entra nel confronto». Manca anche un lettore registrato per un confronto della posa a 5.000."
+            },
+            {
+              "id": "S8",
+              "esito": "CONFERMATA",
+              "prova": "compare.py righe 222-226: `out[\"descriptive\"] = {e: {... \"ci95\": ..., \"role\": \"descriptive_only_not_in_decision_family\"} for e in DESCRIPTIVE_ENDPOINTS}`. Riga 36: DESCRIPTIVE_ENDPOINTS = (\"p2\", \"uci_emg\"). Righe 216-219: `useful_superiority`, `noninferiority`, `demonstrated_material_harm`, `practical_equivalence`. Riga 227: `out[\"profile\"] = pair_profile(out)`. Protocollo riga 31: «L’unico contrasto residuo ha valore descrittivo» e «si mantengono endpoint, margini, appaiamento e intervalli simultanei». Indicatori e profilo non sono nominati.",
+              "correzione": "Si può aggiungere che nel comparatore registrato gli indicatori a due bracci sarebbero comunque None, perché `valid` richiede audit completi (righe 295 e 300-307). G-1 deve dire esplicitamente se per la coppia residua si riportano indicatori e profilo, e con quale strumento."
+            }
+          ],
+          "altri_problemi": [
+            "O-C, conseguenza diversa fra tabella e G-1. Protocollo riga 23 (tabella O-C): «Una ricevuta assente o discordante produce un esito da rivedere». Riga 29 (G-1): «Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio». La tabella prevede una revisione, G-1 un'esclusione automatica: va detto quale delle due prevale.",
+            "Tetto. Protocollo riga 33: «Restano validi gli ID monouso e il tetto firmato». G-1 è registrata alle 15:48:57. Alle 16:08:52 il commit a3bcc7c2 (tetto_155_a3bcc7c2.diff righe 18-22) porta il tetto a «155 GPU-ore», con una riserva per il «rifacimento di due fasi a 5.000». G-1 non dice se un braccio fermato a 5.000 e poi rifatto con quella riserva ripristina la terna o lascia il confronto «incompleto». decisioni.md riga 8441 (D-3): «Un nuovo tentativo o una valutazione a valle richiedono una decisione distinta».",
+            "Recupero della continuazione. Protocollo riga 56: «Il recupero scientifico proposto parte dal checkpoint verificato a 5.000 su WORK, in cartella nuova, con un nuovo ID». G-1 (riga 31) non dice se la lettura a tre attende un eventuale recupero approvato o si registra subito come «confronto a tre incompleto». Non copre nemmeno gli endpoint mancanti per cause diverse da O-A/O-B/O-C: sacct al nodo (review C-2, righe 55-63), quota d'archivio (C-3, righe 69-70), timeout.",
+            "Tempi delle continuazioni. Protocollo riga 29: «Gli altri due proseguono ciascuno appena la propria fase a 5.000 risulta `COMPLETED 0:0`». La review del 03/12, C-2 righe 55-59, chiede invece di inviare le altre due continuazioni solo quando compare `release.json` nella cartella della prima. G-1 non cita C-2: letta da sola, «appena» potrebbe essere presa come via a inviare in parallelo (la memoria del progetto dice che C-1 e C-2 restano in vigore dopo la sonda del 04/12).",
+            "Precedente del piano. Per i cancelli preliminari il piano ferma l'intera coorte: plan.json riga 183, \"entire cohort stops; no clamping, no surviving-arm benchmark\"; riga 196, \"Stop cohort for diagnosis/review\". G-1 adotta il principio opposto per i controlli di training («Le tre continuazioni hanno prerequisiti indipendenti», riga 29) senza giustificare la differenza. Non è una contraddizione formale, perché le fasi sono diverse, ma va motivata.",
+            "Lettura descrittiva senza contenuto definito. G-1 (riga 31) promette per la coppia residua «endpoint, margini, appaiamento e intervalli simultanei», ma il comparatore registrato rifiuta una griglia incompleta (compare.py righe 96, 140, 173, 339). Anche con una griglia accettata, gli indicatori sarebbero messi a None per audit incompleti (righe 295 e 300-307). G-1 non nomina né lo strumento né il formato della lettura.",
+            "Contrasto inverso. Se manca C0, G-1 nomina solo «CN–CR» (riga 31). Il comparatore calcola anche CR–CN (compare.py riga 297), e senza di esso non si legge `cr_direct` (riga 258). Va detto se il contrasto inverso si riporta.",
+            "Posa a 5.000. G-1 (riga 29) la dice «utilizzabile a titolo descrittivo», ma non precisa se per singolo braccio o come confronto fra bracci a 5.000, né con quale lettore: compare() accetta solo step 19618 (riga 282)."
+          ]
+        }
+      },
+      {
+        "area": "operazioni",
+        "esito": {
+          "verifiche": [
+            {
+              "id": "P1",
+              "esito": "CONFERMATA",
+              "prova": "contrastive_long_release_20261203.md righe 46-48: «Checkout / esito verificato di C0-5000» (e così per CN e CR). Riga 79: «I bracci possono avanzare indipendentemente nei limiti del progetto.» contrastive_long_jobs.py righe 81-82: `parent_cell` restituisce «cell.split(\"-\")[0] + \"-5000\"» per una continuazione. Gli altri controlli toccano solo il braccio stesso: `dependencies` righe 96-110 (ledger e sacct del solo `job_id(previous)`), `execute` righe 281-285 (`runs/<arm>`, `control/<cell>`, `ARCHIVE/arm/endpoint`) e `first_phase_pins` righe 149-177 (`ARCHIVE / arm / \"5000\"`, riga 203). Nessuna lettura degli altri bracci: le righe 215-216 citano solo i `summary.json` storici di `benchmark_execution_20261121`.",
+              "correzione": ""
+            },
+            {
+              "id": "P2",
+              "esito": "CONFERMATA",
+              "prova": "contrastive_long_jobs.py riga 26 `CELLS = tuple(f\"{arm}-{step}\" for arm in ARMS for step in (5000, 19618))`; riga 78 `return f\"CONTRAST-LONG-{cell}-20261203\"`; righe 87-88 «logical ID already used: collect the existing receipt»; righe 284-285 «existing phase, receipt or output: inspect it; no implicit retry». Altre righe che rafforzano la conclusione. Riga 139: `checked_allocation` vuole `\"JobName\": job_id(cell)`, quindi anche un nome SLURM diverso fa fallire il job. Riga 166: `first_phase_pins` vuole nel sacct `job_id(initial_cell)`, quindi una continuazione dopo una fase a 5.000 rifatta con un altro ID viene rifiutata. Riga 30: `CHECKOUT` è fisso. Riga 278: richiede `ROOT == CHECKOUT`. contrastive_long_binding.py righe 15 e 79-81: nella review a percorso fisso deve esserci un solo blocco favorevole («expected exactly one matching, favorable release review»), con `reviewed_commit` uguale al candidato. Un codice nuovo richiede quindi anche una nuova review, oltre al nuovo binding e al nuovo checkout.",
+              "correzione": ""
+            },
+            {
+              "id": "P3",
+              "esito": "CONFERMATA",
+              "prova": "contrastive_long_release_20261203.md riga 56: «Il recupero scientifico proposto parte dal checkpoint verificato a 5.000 su WORK, in cartella nuova, con un nuovo ID e lo stesso preparatorio. L’operatore sottopone a Simone causa, stato dei dati, piano e preventivo prima di un nuovo invio.» Riga 31: «La lettura a tre a 19.618 richiede tre endpoint validi alla stessa dose.» «Endpoint valido» non è definito nelle righe 27-33. L'unica esclusione è la «sostituzione con checkpoint a dose diversa», che non riguarda un endpoint recuperato a 19.618. Ho cercato nelle righe 29-33 e 56 un riferimento all'altra regola: nessuno dei due paragrafi rimanda all'altro.",
+              "correzione": ""
+            },
+            {
+              "id": "P4",
+              "esito": "CONFERMATA",
+              "prova": "Riga 23 (O-C): «Una ricevuta assente o discordante produce un esito da rivedere.» Riga 29: «Se O-A o O-C fallisce nella continuazione, si esclude l’endpoint a 19.618 di quel braccio.» Nel codice una ricevuta assente o discordante è proprio un fallimento di O-C (contrastive_long_readout.py righe 62-76: «O-C: expected exactly four warm-up receipts…», «O-C: mismatched warm-up receipt…»). Nelle righe 27-33 G-1 non dice quale delle due conseguenze prevale, né che cosa può concludere la revisione.",
+              "correzione": ""
+            },
+            {
+              "id": "P5",
+              "esito": "PARZIALE",
+              "prova": "G-1, riga 29: «Un avviso da O-B anticipato segue la procedura del revisore: si segnala a Simone e a GPT e si attende il controllo di fine fase. Un file di metriche ancora corto è atteso durante il training.» Review, righe 111-115: «solo `O-B: missing update N` vuol dire «file ancora corto», e non è un esito» e «Con un esito negativo l'operatore non ferma niente da solo: avvisa Simone e GPT.»",
+              "correzione": "La corrispondenza è solo parziale. (a) «si attende il controllo di fine fase» è un'aggiunta di G-1: la review (righe 114-115) dice solo che l'operatore non ferma niente da solo e avvisa, senza escludere una decisione di Simone prima della fine della fase. (b) G-1 non riporta il criterio sul messaggio: non dice che solo `O-B: missing update N` indica il file corto e che ogni altro messaggio `O-B:` è un esito. (c) G-1 non definisce «avviso». Va scritto che G-1 recepisce l'avviso a Simone e GPT, ma aggiunge l'attesa della fine fase e non riporta il criterio del messaggio."
+            },
+            {
+              "id": "P6",
+              "esito": "PARZIALE",
+              "prova": "contrastive_long_readout.py riga 127: `result[\"O-B\"] = prefix_gradients(out / \"metrics.jsonl\", BENCHMARK / arm / \"metrics.jsonl\", pin)`, con `pin` dalla riga 126 (`estimate.json`…`metrics_sha256`), lo stesso pin del comando anticipato (review riga 106). In `execute`, riga 281, `out = RUNS / \"runs\" / arm` con `RUNS = SCRATCH / \"wearusfm_runs/contrastive_targets_long_20261203\"` (jobs.py righe 29 e 31): è lo stesso percorso del comando della review. `prefix_gradients` (righe 32-57) è deterministica sulle prime 576 righe.",
+              "correzione": "La conseguenza va scritta più precisamente. In `verify_phase` i controlli delle righe 103-122 (riepilogo, profili numerici, O-A) vengono prima di O-B (riga 127): se uno di questi solleva un'eccezione, O-B non viene valutato a fine fase. La formula giusta è: «la ricevuta di fine fase non può risultare PASSED» (jobs.py righe 314-318 e 262-263). Non è detto che fallisca proprio O-B. Inoltre, dai file letti non si verifica che il trainer non riscriva `metrics.jsonl`: la premessa «se le righe non vengono riscritte» resta un'ipotesi."
+            },
+            {
+              "id": "P7",
+              "esito": "PARZIALE",
+              "prova": "G-1, riga 29: «La posa a 5.000 rimane utilizzabile a titolo descrittivo per i bracci che avevano validato quella fase.» e «si attende il controllo di fine fase». Review, righe 94-95: «circa 7,1–7,4 GPU-ore per braccio secondo la proiezione (il tetto richiesto è 11,3–11,7)». Matrice, righe 46-48: 2:55 e 2:50 su 4 GPU, cioè 11,67 e 11,33 GPU-ore.",
+              "correzione": "Il nucleo è giusto: un braccio con O-B fallito non ha validato la fase e G-1 non gli ammette alcuna lettura. Ci sono però tre imprecisioni. (a) 7,1-7,4 GPU-ore è la proiezione della fase intera fino a 5.000 (review riga 94, scenario di guasto a 5.000), non il «resto» dopo circa 15 minuti, che è un po' meno: scrivere «quasi tutta la fase». (b) Il resto della fase non è privo di contenuto. Produce la prima lettura dal vivo di O-A al passo 5.000 (protocollo riga 21; review riga 91-92: «gira per la prima volta … all'aggiornamento 5.000»), che informa anche sugli altri due bracci con lo stesso codice, e conserva il materiale diagnostico (righe 21-22). La formula giusta è «senza una lettura scientifica ammessa da G-1», non spesa inutile. (c) In G-1 la frase sulla posa a 5.000 segue quella sul fallimento nella continuazione: applicarla al fallimento nella prima fase è un'estensione, coerente ma non letterale."
+            },
+            {
+              "id": "P8",
+              "esito": "CONFERMATA",
+              "prova": "G-1, riga 29: «Gli altri due proseguono ciascuno appena la propria fase a 5.000 risulta `COMPLETED 0:0`, con archivio, impronte, O-A e O-B verificati.» Nella stessa riga: «Le tre continuazioni hanno prerequisiti indipendenti.» Review righe 55-59 (C-2): «Inviare la prima continuazione pronta; inviare le altre due solo quando nella sua cartella `control/<CELLA>/` compare `release.json`». Ho cercato un richiamo a C-2 nelle righe 27-33 e nell'ordine operativo (righe 58-79): non c'è.",
+              "correzione": ""
+            },
+            {
+              "id": "P9",
+              "esito": "PARZIALE",
+              "prova": "jobs.py righe 309-312: `subprocess.run(... check=True)` e poi `except Exception` che aggiunge «trainer/preparation: …». Righe 314-318: `verify_phase` e `checked_checkpoint` in un try che aggiunge un errore. Riga 240: lo stato iniziale è «FAILED_REQUIRES_REVIEW». Righe 262-264: PASSED solo senza errori. Righe 323-324: `raise RuntimeError`. Riga 110: «prerequisite did not complete successfully».",
+              "correzione": "Il percorso del codice letto è corretto, ma tre premesse non sono state lette. (a) Che il trainer esca con errore prima dell'aggiornamento: il codice del trainer non è fra i file letti. La fonte è solo il protocollo (riga 21: «ferma il braccio prima del relativo aggiornamento») e la review (riga 94). (b) Che l'uscita diversa da zero diventi uno stato SLURM FAILED: dipende da `contrastive_long_training.sbatch`, non letto. (c) La review stessa, riga 271, segnala come non osservato «Che cosa fa `torchrun` sul cluster quando muore un solo processo». Se gli altri rank restano bloccati, il job arriva al TIMEOUT e `preserve` può non girare. Anche in quel caso la continuazione è rifiutata (riga 108: TIMEOUT non è fra gli stati ammessi; riga 110), ma senza ricevuta. Nota di forma: `verify_phase` non produce ricevute, solleva un'eccezione; la ricevuta la scrive `preserve`. Infine il blocco non dipende solo dalla riga 110: lo fermano anche `first_phase_pins`, righe 155-157 («no successful first-phase receipt»), e i checkpoint mancanti (righe 168-173). «Non c'è un checkpoint a 5.000» va scritto come «nessun checkpoint al passo 5.000»: `checkpoint.pt` è il checkpoint a rotazione (riga 232) e potrebbe esistere a un passo precedente."
+            }
+          ],
+          "altri_problemi": [
+            "Il comparatore registrato non sa fare la lettura a due prevista da G-1. In contrastive_long_release_20261203.md, riga 31, G-1 scrive: «Per la coppia disponibile si mantengono endpoint, margini, appaiamento e intervalli simultanei della famiglia originale di nove confronti». Il comparatore nominato nel piano (plan.json riga 289 `\"comparator\": \"scripts/contrastive_compare.py\"`) però rifiuta tutto ciò che non ha tre bracci: contrastive_compare.py riga 96 «incomplete classification grid», riga 140 «incomplete pose grid», riga 173 `len(records) == 3*5*4*7`, riga 339 «manifest grid incomplete». Le righe 296-297 calcolano sempre le tre coppie più quella inversa. G-1 non dice con quale strumento, nuovo e da rivedere, si calcola la coppia residua.",
+            "La lettura descrittiva della posa a 5.000 non ha uno strumento registrato. G-1 (riga 29) la dichiara «utilizzabile a titolo descrittivo», e plan.json righe 223-226 prevede `pose_steps` [5000, 19618]. Il comparatore però impone `require(step == 19618, \"final three-endpoint comparison is only at 19618\")` (riga 282) e `manifest.get(\"step\") == 19618` (riga 337). G-1 non indica come si produce quella lettura.",
+            "G-1 copre solo i fallimenti di O-A, O-B e O-C. Nella riga 29 l'arresto della continuazione è previsto solo «Se O-A o O-B fallisce nella prima fase», e l'esclusione dell'endpoint solo «Se O-A o O-C fallisce nella continuazione». Nel codice ci sono altri motivi per cui una fase non risulta PASSED: riepilogo o profili numerici (readout.py righe 103-119), `checked_checkpoint` (jobs.py righe 220-232), copia d'archivio mancante o quota (jobs.py righe 251-252 e 265-267; review C-3, righe 64-70), sacct dal nodo (review C-2, righe 60-63), walltime. G-1 non dice se questi casi seguono la stessa regola locale.",
+            "G-1 è in conflitto con la decisione sul tetto registrata dopo di lei (commit a3bcc7c2, 16:08:52). G-1, riga 33: «Restano validi gli ID monouso e il tetto firmato»; riga 29: la continuazione del braccio fermato si ferma. La voce sul tetto (tetto_155_a3bcc7c2.diff righe 21-22) porta il tetto a 155 per il «rifacimento di due fasi a 5.000 … con ID logico nuovo» e con «nessun cambio di codice». Per P2 un ID nuovo richiede invece codice nuovo (jobs.py righe 26, 78, 139, 166, 284-285) e una nuova review (binding.py righe 15 e 79-81). G-1 non prevede una fase a 5.000 rifatta, né come se ne legge l'endpoint.",
+            "Nella voce sul tetto l'orario è incoerente: il commit è delle «2026-12-04T16:08:52+01:00» (tetto_155_a3bcc7c2.diff riga 2), ma il testo dice «Simone, 04/12 alle ~16:20» (riga 20). La decisione risulta registrata prima dell'ora dichiarata della risposta di Simone.",
+            "G-1, riga 31, nomina solo «CN–CR se manca C0». Il comparatore calcola anche il confronto inverso `summarize_pair(\"CR\", \"CN\", …)` (riga 297), che il commento delle righe 298-299 definisce trasformazione dello stesso confronto e non un'ipotesi in più. G-1 non dice se nella lettura residua CN–CR si riportano tutte e due le direzioni."
+          ]
+        }
+      },
+      {
+        "area": "tempi_e_firme",
+        "esito": {
+          "verifiche": [
+            {
+              "id": "T1",
+              "esito": "PARZIALE",
+              "prova": "letture_locali_g1_20261204.out.txt r.7-8: 'e8463320... 2026-12-04T15:50:10+01:00' e '4504d80d... 2026-12-04T15:49:15+01:00'; r.13: '3 files changed, 25 insertions(+), 3 deletions(-)', i tre file sono sotto docs/; emendamento_gpt_20261204.out.txt r.12-13: 'file di codice cambiati (tutto cio' che non sta sotto docs/; atteso: nessuno)' seguito da '(fine elenco)'; letture_locali r.14-16: 'il commit consegnato differisce dalla release rivista solo per il file di binding?' con uscita 'release_binding.json | 13' e '1 file changed, 13 insertions(+)'.",
+              "correzione": "Due commit, ore, tre file, 25/3 righe e nessun file di codice: tutto confermato. Il confronto fra 08f92811 e d58b12f0 risulta solo dall'etichetta della prova: le righe 14-16 non riportano gli SHA confrontati. Nella review va citato il comando con gli SHA completi, oppure va scritto che l'uscita non li riporta."
+            },
+            {
+              "id": "T2",
+              "esito": "PARZIALE",
+              "prova": "letture12_coda_dopo_g1_20261204.out.txt r.1 '04/12/2026 16:03:35'; r.9-11 'PENDING|0:0|...|Unknown|Unknown'. letture13_coda_20261204.out.txt r.1 '04/12/2026 16:19:33'; r.11-13 inizio 'Unknown'; r.16-18 'assente: .../runs/*: No such file or directory', lo stesso per control/* e per l'archivio. emendamento_gpt_20261204.out.txt r.1-3 'lettura del 04/12/2026 16:04:43' e 'e8463320... refs/heads/codex/contrastive-target-windows-20261118'.",
+              "correzione": "Stati, ID, orari e punta del ramo sono esatti, e la conclusione segue dalle letture. L'uscita sulle cartelle mostra pero' solo che il glob 'cartella/*' non trova nulla: vale sia per una cartella che non esiste sia per una vuota. Va scritto 'assenti o vuote', non 'non esistevano'. Per la conclusione basta sacct (inizio Unknown)."
+            },
+            {
+              "id": "T3",
+              "esito": "CONFERMATA",
+              "prova": "decisioni.md (punta GPT) r.8441: 'D-3. Un checkout e sei job. Attese 85,26 GPU-ore di training, richieste al massimo 131 GPU-ore' e 'Un nuovo tentativo o una valutazione a valle richiedono una decisione distinta.'; firma alla r.8437 'Sì, firmo' del 03/12; protocollo r.33: 'Restano validi gli ID monouso e il tetto firmato.'",
+              "correzione": ""
+            },
+            {
+              "id": "T4",
+              "esito": "CONFERMATA",
+              "prova": "tetto_155_a3bcc7c2.diff r.1-2: 'a3bcc7c2...' e '2026-12-04T16:08:52+01:00'; r.20: 'alla scelta proposta (+12 -> 143, +24 -> 155, lasciare 131) ha risposto +24'; r.21: 'Nuovo tetto: 155 GPU-ore. La riserva di 24 GPU-ore copre il rifacimento di due fasi a 5.000 (circa 11,7 GPU-ore ciascuna) o equivalente.'; r.22: 'un rilancio parte solo dopo la lettura della causa del guasto, con ID logico nuovo e voce nel registro; vale il perimetro del 03/12 (nessun cambio di codice, ricette o λ)'. Ramo: letture_locali r.3, claude/scaling-49046-ops-20261123.",
+              "correzione": ""
+            },
+            {
+              "id": "T5",
+              "esito": "PARZIALE",
+              "prova": "tetto_155_a3bcc7c2.diff r.2 '2026-12-04T16:08:52+01:00', r.20 'Simone, 04/12 alle ~16:20'; letture_locali r.1 e r.3: alle 16:19:35 a3bcc7c2 era gia' la punta su origin.",
+              "correzione": "Dai file non si sa se 16:08:52 sia la data dell'autore o quella del committer. Se e' quella dell'autore e il commit e' stato emendato dopo, il testo puo' essere posteriore a quell'ora. Il vincolo certo e' un altro: il commit era su origin alle 16:19:35, quindi la risposta di Simone e' anteriore a quell'ora. La review dovrebbe scrivere: 'l'ora ~16:20 e' incoerente con l'ora del commit 16:08:52 (non indicata se di autore o di committer) e la risposta e' comunque anteriore alle 16:19:35'. Va evitato 'non puo' essere esatta' come certezza, perche' la tilde la dichiara approssimata."
+            },
+            {
+              "id": "T6",
+              "esito": "PARZIALE",
+              "prova": "Commit 15:49:15 (letture_locali r.8) e 16:08:52 (tetto diff r.2). Protocollo r.29-33: nessuna menzione di fasi rifatte o nuovi tentativi, solo 'ferma la continuazione di quel braccio' e 'Restano validi gli ID monouso'. Protocollo r.56 (release rivista, fuori dal diff): 'Il recupero scientifico proposto parte dal checkpoint verificato a 5.000 su WORK, in cartella nuova, con un nuovo ID e lo stesso preparatorio.' Anche r.56, decisioni r.8447, registro r.181-185 e tetto diff r.20-22 tacciono sulla validita' dell'endpoint di un braccio rifatto.",
+              "correzione": "La lacuna e' reale, ma non nasce con a3bcc7c2. La release rivista prevedeva gia' alla r.56 un nuovo tentativo della continuazione con ID nuovo, e G-1 non dice se l'endpoint cosi' ottenuto conti come 'endpoint valido'. a3bcc7c2 aggiunge il caso del rifacimento delle fasi a 5.000, che G-1 tratta come arresto definitivo del braccio. Scrivere che la lacuna c'era gia' fra G-1 e la r.56 e che si allarga con a3bcc7c2."
+            },
+            {
+              "id": "T7",
+              "esito": "CONFERMATA",
+              "prova": "Protocollo r.27-33: Simone compare solo in 'si segnala a Simone e a GPT' (r.29) e 'coinvolge GPT e Simone' (r.33), nessuna firma. decisioni.md r.8445-8447: nessuna firma. Registro r.181-185 e r.9642-9644: nessuna firma. decisioni.md r.8437: 'Simone ha risposto **«Sì, firmo»**' per D-1, D-2 e D-3.",
+              "correzione": ""
+            },
+            {
+              "id": "T8",
+              "esito": "CONFERMATA",
+              "prova": "decisioni.md r.8447: 'Per un arresto specifico di C0, CN o CR si ferma solo la catena del braccio interessato', 'Se ne restano due si riporta a titolo descrittivo soltanto il loro contrasto già previsto, mantenendo correzione per nove confronti', 'Un arresto nella seconda fase preserva la lettura descrittiva della prima fase se validata', link '[Testo operativo G-1](contrastive_long_release_20261203.md#g-1--...)'; non menziona 'meno di due' (protocollo r.31) ne' 'prerequisito condiviso' (r.33). Registro r.183 coerente con le r.29-31 del protocollo.",
+              "correzione": ""
+            }
+          ],
+          "altri_problemi": [
+            "Il comparatore registrato non sa produrre la lettura a coppia di G-1. In contrastive_compare.py la r.96 contiene 'require(set(cells) == set(ARMS) ... \"incomplete classification grid\")', la r.140 'incomplete pose grid' e la r.339 'manifest grid incomplete': con un braccio mancante il comparatore si ferma. G-1 (protocollo r.31) chiede per la coppia 'intervalli simultanei della famiglia originale di nove confronti', ma il piano (plan.json r.289) nomina come comparatore questo script. Per la lettura a coppia servirebbe codice o manifest nuovo, e G-1 non dice quale ne' chi lo scrive e lo rivede.",
+            "G-1 e la tabella dei controlli dicono cose diverse sulle conseguenze di O-C e del confronto storico di O-A. Protocollo r.23 (O-C): 'Una ricevuta assente o discordante produce un esito da rivedere'. Protocollo r.21 (O-A storico alla chiusura): 'In caso di differenza si conserva il materiale per la diagnosi'. G-1 alla r.29 dice invece 'Se O-A o O-C fallisce nella continuazione, si esclude l'endpoint'. Non e' chiaro se 'esito da rivedere' o una differenza con le tracce storiche di CN/CR equivalgano a esclusione.",
+            "La r.33 del protocollo ('Restano validi gli ID monouso e il tetto firmato') e' ambigua dopo a3bcc7c2: il tetto firmato in D-3 e' 131 (decisioni.md r.8441), mentre la chat di lancio ha registrato 155 su un altro ramo (tetto diff r.21; ramo claude/scaling-49046-ops-20261123, letture_locali r.3). Il decisioni.md di GPT alla punta e8463320 non riporta l'aumento.",
+            "G-1 tratta un fallimento di O-A o O-B a 5.000 come arresto del braccio (protocollo r.29, 'ferma la continuazione di quel braccio'). La riserva di a3bcc7c2 serve invece proprio a rifare fasi a 5.000 (tetto diff r.21). Nessun testo dice se un braccio con prima fase rifatta rientra nella terna, e con quale O-B: confronto col proprio benchmark dei primi 576 aggiornamenti, protocollo r.22.",
+            "Pose a 5.000: plan.json r.223-226 elenca pose_steps [5000, 19618], ma il comparatore rifiuta ogni passo diverso da 19618 (contrastive_compare.py r.282: 'final three-endpoint comparison is only at 19618'). G-1 alla r.29 rende la posa a 5.000 'utilizzabile a titolo descrittivo' senza indicare lo strumento ne' se valga la stessa famiglia di nove confronti.",
+            "Il registro alla r.185 data G-1 con 'il primo commit pubblico 4504d80d (04/12, 15:49:15 CET)', ma quella e' l'ora del commit, non della pubblicazione. La prima prova di pubblicazione nei file e' la lettura delle 16:04:43 (emendamento_gpt_20261204.out.txt r.1-3). Inoltre 'Registrata ... alle 15:48:57' (decisioni.md r.8447; registro r.183) e' un'ora dichiarata dal testo stesso, non verificabile dai file."
+          ]
+        }
+      }
+    ],
+    "mancanti": 0
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Lettori"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verifica"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "lettore:scenari",
+      "phaseIndex": 1,
+      "phaseTitle": "Lettori",
+      "agentId": "a0fa01db216687b05",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796397719689,
+      "queuedAt": 1796397719368,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "G-1 regge negli scenari che nomina: O-A o O-B falliti a 5.0…",
+      "promptPreview": "CONTESTO. Progetto WearUsFM, linea 3: confronto fra tre bracci di pretraining (C0 base, CN con InfoNCE, CR con Rank-N-Contrast).\nCampagna `contrastive-long-20261203`: sei job, per ogni braccio una prima fase fino all'aggiornamento 5.000 e una continuazione fino a 19.618.\nTre controlli fissati prima dei job: O-A (gruppi DDP letti ai passi 5.000 e 5.001), O-B (primi 576 aggiornamenti uguali al bench…",
+      "promptFramed": true,
+      "lastProgressAt": 1796397870691,
+      "tokens": 83162,
+      "toolCalls": 13,
+      "durationMs": 151000,
+      "resultPreview": "{\"sintesi\":\"G-1 regge negli scenari che nomina: O-A o O-B falliti a 5.000, O-A o O-C falliti nella continuazione. In questi casi il codice consegnato fa la stessa cosa che chiede il testo: la continuazione parte solo con una ricevuta PASSED e `COMPLETED 0:0` della propria fase. G-1 tace però sugli arresti con altre cause: tempo scaduto, nodo guasto, copia d'archivio, quota, sacct. Tace anche sui r…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "lettore:statistica",
+      "phaseIndex": 1,
+      "phaseTitle": "Lettori",
+      "agentId": "a71c9e9d0ecd84808",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796397719689,
+      "queuedAt": 1796397719368,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Le soglie e la famiglia statistica di G-1 tengono: il secon…",
+      "promptPreview": "CONTESTO. Progetto WearUsFM, linea 3: confronto fra tre bracci di pretraining (C0 base, CN con InfoNCE, CR con Rank-N-Contrast).\nCampagna `contrastive-long-20261203`: sei job, per ogni braccio una prima fase fino all'aggiornamento 5.000 e una continuazione fino a 19.618.\nTre controlli fissati prima dei job: O-A (gruppi DDP letti ai passi 5.000 e 5.001), O-B (primi 576 aggiornamenti uguali al bench…",
+      "promptFramed": true,
+      "lastProgressAt": 1796397835100,
+      "tokens": 61859,
+      "toolCalls": 8,
+      "durationMs": 114150,
+      "resultPreview": "{\"sintesi\":\"Le soglie e la famiglia statistica di G-1 tengono: il secondo capoverso non cambia soglie, livelli, famiglia o margini del piano. Con le stesse estrazioni, gli intervalli della coppia restano gli stessi anche senza il terzo braccio. Il problema è che la lettura promessa non si può calcolare: il comparatore registrato rifiuta ogni ingresso senza tutti e tre i bracci e prende C0 come rif…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "lettore:coerenza",
+      "phaseIndex": 1,
+      "phaseTitle": "Lettori",
+      "agentId": "a1bff1733ddcb817a",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796397719689,
+      "queuedAt": 1796397719368,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "G-1 è stata pubblicata prima che partisse qualunque fase: c…",
+      "promptPreview": "CONTESTO. Progetto WearUsFM, linea 3: confronto fra tre bracci di pretraining (C0 base, CN con InfoNCE, CR con Rank-N-Contrast).\nCampagna `contrastive-long-20261203`: sei job, per ogni braccio una prima fase fino all'aggiornamento 5.000 e una continuazione fino a 19.618.\nTre controlli fissati prima dei job: O-A (gruppi DDP letti ai passi 5.000 e 5.001), O-B (primi 576 aggiornamenti uguali al bench…",
+      "promptFramed": true,
+      "lastProgressAt": 1796397888660,
+      "tokens": 91671,
+      "toolCalls": 16,
+      "durationMs": 167709,
+      "resultPreview": "{\"sintesi\":\"G-1 è stata pubblicata prima che partisse qualunque fase: commit 4504d80d alle 15:49:15, e alle 16:03 e alle 16:19 i tre job erano ancora PENDING, senza cartelle. Le coppie e la famiglia di nove confronti coincidono con plan.json. Così com'è, però, non si può firmare. Il rimando al «tetto firmato» è superato: alle 16:08:52 il tetto è passato a 155 GPU-ore, con una riserva per rifare le…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verifica:statistica",
+      "phaseIndex": 2,
+      "phaseTitle": "Verifica",
+      "agentId": "af3ceceb8f9c774d8",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796397719690,
+      "queuedAt": 1796397719368,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTESTO. Progetto WearUsFM, linea 3: confronto fra tre bracci di pretraining (C0 base, CN con InfoNCE, CR con Rank-N-Contrast).\nCampagna `contrastive-long-20261203`: sei job, per ogni braccio una prima fase fino all'aggiornamento 5.000 e una continuazione fino a 19.618.\nTre controlli fissati prima dei job: O-A (gruppi DDP letti ai passi 5.000 e 5.001), O-B (primi 576 aggiornamenti uguali al bench…",
+      "promptFramed": true,
+      "lastProgressAt": 1796397850605,
+      "tokens": 78180,
+      "toolCalls": 13,
+      "durationMs": 130911,
+      "resultPreview": "{\"verifiche\":[{\"id\":\"S1\",\"esito\":\"CONFERMATA\",\"prova\":\"plan.json righe 235-248: \\\"pairs\\\": [[\\\"CN\\\",\\\"C0\\\"],[\\\"CR\\\",\\\"C0\\\"],[\\\"CN\\\",\\\"CR\\\"]]. contrastive_compare.py riga 27: `PAIRS = ((\\\"CN\\\", \\\"C0\\\"), (\\\"CR\\\", \\\"C0\\\"), (\\\"CN\\\", \\\"CR\\\"))`. Protocollo riga 31: «CN–C0 se manca CR, CR–C0 se manca CN, CN–CR se manca C0». Ogni coppia residua è proprio quella che non contiene il braccio mancante.\",\"corr…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verifica:operazioni",
+      "phaseIndex": 2,
+      "phaseTitle": "Verifica",
+      "agentId": "ab8ff5e5c8822ea30",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796397719690,
+      "queuedAt": 1796397719369,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTESTO. Progetto WearUsFM, linea 3: confronto fra tre bracci di pretraining (C0 base, CN con InfoNCE, CR con Rank-N-Contrast).\nCampagna `contrastive-long-20261203`: sei job, per ogni braccio una prima fase fino all'aggiornamento 5.000 e una continuazione fino a 19.618.\nTre controlli fissati prima dei job: O-A (gruppi DDP letti ai passi 5.000 e 5.001), O-B (primi 576 aggiornamenti uguali al bench…",
+      "promptFramed": true,
+      "lastProgressAt": 1796397873563,
+      "tokens": 85098,
+      "toolCalls": 16,
+      "durationMs": 152844,
+      "resultPreview": "{\"verifiche\":[{\"id\":\"P1\",\"esito\":\"CONFERMATA\",\"prova\":\"contrastive_long_release_20261203.md righe 46-48: «Checkout / esito verificato di C0-5000» (e così per CN e CR). Riga 79: «I bracci possono avanzare indipendentemente nei limiti del progetto.» contrastive_long_jobs.py righe 81-82: `parent_cell` restituisce «cell.split(\\\"-\\\")[0] + \\\"-5000\\\"» per una continuazione. Gli altri controlli toccano so…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verifica:tempi_e_firme",
+      "phaseIndex": 2,
+      "phaseTitle": "Verifica",
+      "agentId": "a19db1b40c801f773",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796397719690,
+      "queuedAt": 1796397719369,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTESTO. Progetto WearUsFM, linea 3: confronto fra tre bracci di pretraining (C0 base, CN con InfoNCE, CR con Rank-N-Contrast).\nCampagna `contrastive-long-20261203`: sei job, per ogni braccio una prima fase fino all'aggiornamento 5.000 e una continuazione fino a 19.618.\nTre controlli fissati prima dei job: O-A (gruppi DDP letti ai passi 5.000 e 5.001), O-B (primi 576 aggiornamenti uguali al bench…",
+      "promptFramed": true,
+      "lastProgressAt": 1796397898698,
+      "tokens": 77861,
+      "toolCalls": 15,
+      "durationMs": 177978,
+      "resultPreview": "{\"verifiche\":[{\"id\":\"T1\",\"esito\":\"PARZIALE\",\"prova\":\"letture_locali_g1_20261204.out.txt r.7-8: 'e8463320... 2026-12-04T15:50:10+01:00' e '4504d80d... 2026-12-04T15:49:15+01:00'; r.13: '3 files changed, 25 insertions(+), 3 deletions(-)', i tre file sono sotto docs/; emendamento_gpt_20261204.out.txt r.12-13: 'file di codice cambiati (tutto cio' che non sta sotto docs/; atteso: nessuno)' seguito da '…"
+    }
+  ],
+  "totalTokens": 477831,
+  "totalToolCalls": 81
+}
