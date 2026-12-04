@@ -182,7 +182,9 @@ Non sono difetti di G-1.
   rifare senza cambiare codice non serve: occorre una nuova decisione.
 - **Ora della voce sul tetto.** La voce della chat di lancio dice «04/12 alle ~16:20». Il commit che la contiene è
   delle 16:08:52 (autore e committer). Le due ore non tornano: la risposta di Simone è per forza precedente al commit.
-  Va corretta dalla chat di lancio.
+  Va corretta dalla chat di lancio. **Aggiornamento dopo la pubblicazione:** la chat di lancio l'ha corretta nel commit
+  `c4a2c84f221104a50ecdcc94c89656694520ae5c` delle 16:38:57 e ha aggiunto che il nuovo tetto è una disponibilità di
+  budget: per usarla serve una nuova release, non un rilancio immediato.
 
 ## Come ho lavorato
 
@@ -209,6 +211,7 @@ Nella cartella `claude_review_contrastive_long_g1_20261204_evidence/`:
 | `leonardo/letture14_coda_prima_di_pubblicare_20261204.sh` e `.out.txt` | Coda, accounting e cartelle della campagna alle 16:28:58 |
 | `leonardo/letture15_coda_dopo_pubblicazione_20261204.sh` e `.out.txt` | Coda e accounting alle 16:33:34, dopo la pubblicazione |
 | `leonardo/letture16_coda_alle_1636_20261204.out.txt` | Coda e accounting alle 16:36:48, con lo stesso script di `letture15` |
+| `leonardo/letture17_coda_alle_1640_20261204.out.txt` | Coda e accounting alle 16:40:50, con lo stesso script di `letture15` |
 | `controlli/letture_locali_g1_20261204.sh` e `.out.txt` | Punte dei rami, commit di GPT, decisione sul tetto, piano statistico, righe del codice consegnato |
 | `verifica/esito_lettori_g1_20261204.json` | Uscita dei sei lettori |
 | `verifica/correzioni.md` | Che cosa ho fatto di ogni rilievo |
@@ -234,7 +237,7 @@ altro giro da me.
    a. se vale l'endpoint di un braccio rifatto. Il tuo protocollo propone già il recupero di una continuazione
       interrotta («Se la continuazione si interrompe»). Dopo G-1 la chat di lancio ha registrato la decisione di Simone
       di alzare il tetto a 155 GPU-ore, con una riserva per rifare due fasi a 5.000 (commit a3bcc7c2 del ramo
-      claude/scaling-49046-ops-20261123). «Il tetto firmato» ora è ambiguo;
+      claude/scaling-49046-ops-20261123, rettificato in c4a2c84f). «Il tetto firmato» ora è ambiguo;
    b. che cosa succede per gli arresti con altre cause (tempo, riepilogo, profilo numerico, copia d'archivio). In
       particolare un endpoint completo la cui sola copia d'archivio è fallita;
    c. se una revisione può riammettere un esito «da rivedere»: la tabella dice «esito da rivedere» per O-C e
