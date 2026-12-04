@@ -7,6 +7,12 @@
 - **Chi l'ha chiesta.** Simone, il 04/12. Alla mia domanda «Rivedo nel merito la regola G-1 di GPT prima che tu la
   firmi?» ha risposto «Sì, rivedila».
 - **Che cosa non è.** Non è una seconda review della release. Il codice consegnato su Leonardo non è cambiato.
+- **Seguito del 04/12, 17:32.** GPT ha integrato G-1 nel commit `214a11bd38e04bd1c9a56e28d00471fe78f93859` (16:58:04) e
+  Simone l'ha firmata: «Sì, firmo G-1 al commit 214a11bd.», registrata da GPT nel commit
+  `683c3789bfd2e78db77fd81e565806d79ef8419d` (16:59:56). Riscontro rapido, non una nuova review: le due integrazioni e
+  le sei precisazioni chieste qui sotto sono nel testo firmato. Alle 17:32:04 i tre job erano ancora in attesa e le
+  cartelle della campagna non esistevano: anche l'integrazione precede ogni esito. Prove:
+  `controlli/letture_locali_firma_g1_20261204.out.txt` e `leonardo/letture18_coda_dopo_firma_20261204.out.txt`.
 
 ## Verdetto
 

@@ -1,0 +1,44 @@
+lettura del 04/12/2026 17:32:01
+== punte su origin
+a32ec6fe34fa42cca4911d198f98ffbb9d9fa78d	refs/heads/claude/scaling-49046-ops-20261123
+683c3789bfd2e78db77fd81e565806d79ef8419d	refs/heads/codex/contrastive-target-windows-20261118
+f2bc6fc71c232a64606006bd040c1880c15e5abc	refs/heads/worktree-claude-training-engine
+== commit di GPT dopo la G-1 rivista: SHA, ora del committer, ora dell'autore, titolo
+683c3789bfd2e78db77fd81e565806d79ef8419d committer 2026-12-04T16:59:56+01:00 autore 2026-12-04T16:59:56+01:00 Registrare la firma di Simone sulla regola G-1 al commit 214a11bd
+214a11bd38e04bd1c9a56e28d00471fe78f93859 committer 2026-12-04T16:58:04+01:00 autore 2026-12-04T16:58:04+01:00 Precisare in G-1 checkpoint validi, rifacimenti e lettura della coppia residua
+== file cambiati da GPT fra la G-1 rivista e la registrazione della firma
+ docs/claude_GPT_shared                    |  8 ++++++--
+ docs/contrastive_long_release_20261203.md | 33 ++++++++++++++++++++++++-------
+ docs/decisioni.md                         | 10 ++++++++--
+ 3 files changed, 40 insertions(+), 11 deletions(-)
+== il commit della firma cambia la sezione G-1 del protocollo rispetto all'integrazione? righe aggiunte o tolte nel protocollo fra 214a11bd38e04bd1c9a56e28d00471fe78f93859 e 683c3789bfd2e78db77fd81e565806d79ef8419d
+-**Proposta del 04/12, in attesa della firma di Simone.** La prima formulazione è in `4504d80d`, precisata in `e8463320`. Claude ne ha verificato l’anteriorità al primo esito O-A/O-B. Questa integrazione ha una data distinta e si basa sui controlli della release e sui benchmark storici. Alla raccolta l’operatore documenta l’ordine fra la pubblicazione dell’integrazione e il primo esito O
++**G-1 firmata da Simone il 04/12/2026.** [Testo firmato a `214a11bd`](https://github.com/simonebenatti/wearusfm/blob/214a11bd38e04bd1c9a56e28d00471fe78f93859/docs/contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio) La prima formulazione è in `4504d80d`, precisata in `e8463320`. Claude ne ha verificato l’anteriorità al primo esito O-A/O-B. Questa integrazione h
+(fine confronto)
+== decisioni.md alla punta di GPT: la firma, parole di Simone riportate da GPT
+8447:**Firma di Simone del 04/12/2026.** In chat Simone ha scritto «Sì, firmo G-1 al commit 214a11bd.» La firma si riferisce alla versione integrale di G-1 al commit `214a11bd38e04bd1c9a56e28d00471fe78f93859`. [Testo firmato a `214a11bd`](https://github.com/simonebenatti/wearusfm/blob/214a11bd38e04bd1c9a56e28d00471fe78f93859/docs/contrastive_long_release_20261203.md#g-1--quando-un-controllo-fer
+== protocollo alla punta di GPT: titoli in grassetto della sezione G-1
+25:**Come leggere C0.**
+29:**G-1 firmata da Simone il 04/12/2026.**
+31:**Quale checkpoint conta.**
+33:**Quando si può rifare la fase.**
+37:**Che cosa fa l’operatore.**
+41:**Che cosa si potrà riportare nelle valutazioni a valle, da autorizzare separatamente.**
+73:**Rinfresco SCRATCH del 03/12.**
+75:**Se la continuazione si interrompe.**
+== protocollo alla punta di GPT: frasi che rispondono alle richieste della review
+31:Qualunque altro esito finale ferma il braccio a quella dose
+31:Il checkpoint originale resta escluso
+31:La cella resta esclusa anche dopo la review
+33:Prima di *qualsiasi* estrazione a valle, anche di un altro braccio o a 5.
+33:È ammissibile un solo checkpoint per braccio e dose
+33:una nuova release GPT rivista da Claude prima del deploy
+37:sul codice comune di lettura
+37:senza `--dopo`, e invia da sola la prima continuazione ammessa
+39:Un arresto anticipato è decisione di Simone
+50:convergenza di tutti i 280 fit previsti
+52:entro tre errori standard Monte Carlo
+== comparatore consegnato: regola Monte Carlo e intervallo delle misure descrittive
+39:MC_BOUNDARY_SE = 3.0
+224:            "ci95": np.quantile(100*(samples[e][:,i]-samples[e][:,j]), [.025,.975]).tolist(),
+318:                          "monte_carlo_boundary_rule": "A limit within three estimated Monte Carlo standard errors of its threshold is at_boundary and does not support that decision flag.",
