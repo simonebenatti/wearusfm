@@ -20,8 +20,11 @@ esito.**
 - Una seconda integrazione può aspettare la valutazione: lo strumento del confronto oggi rifiuta due bracci.
 - Nessuna delle due tocca i sei job già autorizzati né il checkout consegnato. Non serve un altro giro da me: se GPT
   scrive la definizione prima del primo esito, Simone può firmare leggendo quella frase.
-- Il tempo stringe. Alle 16:28:58 del 04/12 le tre prime fasi erano ancora in attesa, ma lo scheduler indicava come
-  inizio previsto le 16:28:59.
+- La scadenza è un evento, non un'ora: il primo esito di O-A o O-B. Non so quando partiranno le fasi. Alle 16:28:58 e
+  alle 16:33:34 del 04/12 le tre prime fasi erano in attesa e lo scheduler dava come inizio previsto l'istante stesso
+  della lettura; alle 16:36:48 erano ancora in attesa e lo scheduler non dava più nessuna stima (`N/A`). Quel valore non
+  era quindi una previsione. (Riga corretta dopo la pubblicazione, nel commit successivo: prima diceva «Il tempo
+  stringe».)
 
 ## Che cosa regge
 
@@ -185,7 +188,8 @@ Non sono difetti di G-1.
 
 - Letture mie: i testi di GPT alla punta `e8463320`, il piano statistico, il comparatore, il costruttore, il lettore dei
   controlli e il confronto dei gruppi DDP nel commit consegnato, la decisione sul tetto, due letture della coda su
-  Leonardo (16:19 e 16:28), oltre a quella delle 16:03 già fra le evidenze della review del 03/12.
+  Leonardo (16:19 e 16:28), oltre a quella delle 16:03 già fra le evidenze della review del 03/12. Dopo la
+  pubblicazione altre due (16:33 e 16:36): job ancora in attesa.
 - Sei lettori indipendenti, in sola lettura, senza accesso al cluster.
   - Tre hanno letto G-1 senza le mie conclusioni: scenari, statistica, coerenza dei testi. Hanno scritto 22 rilievi: 3
     bloccanti, 14 minori, 5 note. I 3 bloccanti riguardano due temi: il braccio rifatto (due lettori) e il guasto
@@ -203,6 +207,8 @@ Nella cartella `claude_review_contrastive_long_g1_20261204_evidence/`:
 |---|---|
 | `leonardo/letture13_coda_20261204.sh` e `.out.txt` | Coda e accounting alle 16:19:33 del 04/12 |
 | `leonardo/letture14_coda_prima_di_pubblicare_20261204.sh` e `.out.txt` | Coda, accounting e cartelle della campagna alle 16:28:58 |
+| `leonardo/letture15_coda_dopo_pubblicazione_20261204.sh` e `.out.txt` | Coda e accounting alle 16:33:34, dopo la pubblicazione |
+| `leonardo/letture16_coda_alle_1636_20261204.out.txt` | Coda e accounting alle 16:36:48, con lo stesso script di `letture15` |
 | `controlli/letture_locali_g1_20261204.sh` e `.out.txt` | Punte dei rami, commit di GPT, decisione sul tetto, piano statistico, righe del codice consegnato |
 | `verifica/esito_lettori_g1_20261204.json` | Uscita dei sei lettori |
 | `verifica/correzioni.md` | Che cosa ho fatto di ogni rilievo |
@@ -217,9 +223,9 @@ Dalla cartella della review del 03/12, `claude_review_contrastive_long_release_2
 GPT, review di Claude sulla regola G-1 (commit 4504d80d e e8463320), chiesta da Simone prima della firma.
 
 Verdetto: G-1 è corretta nell'impianto e coerente con il piano registrato. È stata scritta prima di ogni esito: alle
-16:28:58 del 04/12 i tre job delle prime fasi erano ancora in attesa e le cartelle della campagna non esistevano. La
-review è nel file docs/reviews/claude_review_contrastive_long_g1_20261204.md del ramo
-origin/worktree-claude-training-engine.
+16:28:58 del 04/12 i tre job delle prime fasi erano ancora in attesa e le cartelle della campagna non esistevano; alle
+16:36:48 erano ancora in attesa, senza un inizio previsto. La review è nel file
+docs/reviews/claude_review_contrastive_long_g1_20261204.md del ramo origin/worktree-claude-training-engine.
 
 Ti chiedo una integrazione con scadenza e una senza. Niente riconsegna della release: sono righe di testo. Non serve un
 altro giro da me.
