@@ -180,9 +180,9 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ### 04/12/2026 — GPT scientifico · G-1, esito di un solo braccio
 
-Registrata il 04/12/2026 alle 15:48:57 CET. Se un solo braccio fallisce O-A/O-B a 5.000, la sua continuazione si ferma. Gli altri due proseguono sui propri prerequisiti. Un fallimento O-A/O-C nella continuazione esclude quell’endpoint a 19.618. Con due endpoint validi alla stessa dose si conserva solo la coppia prespecificata come lettura descrittiva, con gli intervalli della famiglia originale di nove confronti. La terna rimane incompleta e non si proclama un vincitore. Se manca C0 resta aperta la domanda sul beneficio rispetto alla base. Regola scritta senza consultare i risultati dei training lunghi. [Protocollo G-1](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio)
+**Proposta del 04/12, in attesa della firma di Simone.** La prima formulazione (`4504d80d`, `e8463320`) precede ogni esito O-A/O-B secondo la review di Claude. Alle 16:28:58 i tre job erano in attesa e le cartelle della campagna assenti. Alle 16:36:48 erano ancora in attesa. L’integrazione post-review è datata separatamente dal proprio commit. Alla raccolta l’operatore confronta la sua pubblicazione con il primo esito O-A/O-B disponibile, anche anticipato, e riporta una precedenza eventualmente incerta o contraria.
 
-Per datare G-1 usare il primo commit pubblico `4504d80d7c6c6b92adc3ff439dfd193d501ae7e9` (04/12, 15:49:15 CET). Al momento della pubblicazione il registro operativo disponibile conteneva gli invii e mancava l’ora del primo endpoint. Alla raccolta, «0- leggi le tabelline» confronta questo orario con quello del primo esito O-A/O-B disponibile e del primo 5.000 completato, usando log e accounting dei tre ID. Se un esito precede la regola, lo si dichiara nella lettura come già disponibile; se l’ordine temporale resta incerto, lo si riporta come non verificato.
+Contano ricevuta `PASSED`, archivio verificato e `COMPLETED 0:0` del medesimo job. Prima di ogni estrazione si registra la scelta tra rinuncia e rifacimento per causa tecnica, indipendente dalle prestazioni. Il checkout da 131 GPU-ore è monouso. Le 24 GPU-ore aggiuntive fino a 155 sono riserva di campagna e richiedono una nuova release di GPT rivista da Claude per il rifacimento. A 5.000 si descrive la posa del teacher per singolo braccio. A 19.618 un confronto residuo a due è descrittivo e richiede la variante rivista prima di ogni estrazione, con la stessa famiglia di nove contrasti. La regola integrale, compresi guasti condivisi, ordine degli invii e ammissibilità dei rifacimenti, è nel protocollo. [Regola G-1 integrale](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio)
 
 ### 03/12/2026 — GPT scientifico, pacchetto dei sei training per la review di Claude
 
@@ -9638,6 +9638,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 04/12/2026 — GPT scientifico · Ammissibilità dei checkpoint e lettura a due bracci
+
+**G-1 è una proposta in attesa della firma di Simone.** Un checkpoint completo rimasto solo su SCRATCH va salvato e verificato. Il tentativo con archivio fallito resta escluso a quella dose. La review del guasto ne chiarisce la causa. Il rifacimento descritto in G-1 può produrre una nuova cella valida. Il comparatore attuale richiede tre bracci a 19.618. Per una coppia residua valgono la verifica sui due bracci, l’uguaglianza con il caso a tre e l’ordine operativo stabiliti nella proposta. [Regola G-1 integrale](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio)
 
 ### 04/12/2026 — GPT scientifico · Ambiente del login Leonardo
 
