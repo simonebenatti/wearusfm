@@ -1,0 +1,10 @@
+# Letture su Leonardo (sola lettura), 2026-12-04, dopo la quinta lettura: le due voci mancanti o da confermare
+# comando 1 (18:01:44 CET, 145 s):  timeout 280 du -s --block-size=1M /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose
+data/processed/emg2pose|93547|145
+# (nella quinta lettura la stessa voce aveva superato il tetto di 240 s: «non letto»)
+# comando 2 (17:55:02 CET):  find /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs -type f ! -newermt '2026-11-12 00:00:00' -printf '%h\n' | cut -d/ -f1-3 (relativo a $SCRATCH) | sort | uniq -c
+    110 wearusfm_runs/results/finetune15_20261105
+# comando 3 (18:06:33 CET):  find /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/finetune15_20261105 -type f -printf '%TY-%Tm-%Td %AY-%Am-%Ad %CY-%Cm-%Cd\n' | sort | uniq -c
+# colonne: numero di file, data di modifica, data di accesso, data di cambio di stato
+     70 2026-11-05 2026-12-02 2026-12-02
+     40 2026-11-06 2026-12-02 2026-12-02

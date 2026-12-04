@@ -1,0 +1,95 @@
+# Letture su Leonardo (sola lettura), 2026-12-04 17:39:09 CET, nodo login02
+## conteggi per bersaglio (find -type f / -type d / -type l, senza stat)
+data/raw|file=93551|cartelle=604|link=0|voci_al_primo_livello=12
+data/processed|file=133754|cartelle=53309|link=0|voci_al_primo_livello=13
+data/external_benchmarks|file=5881|cartelle=28|link=0|voci_al_primo_livello=1
+wearusfm_runs|file=13865|cartelle=957|link=0|voci_al_primo_livello=24
+external|file=96|cartelle=40|link=0|voci_al_primo_livello=1
+totale file nei cinque bersagli: 247147
+## link sotto i cinque bersagli, con destinazione
+fine elenco dei link
+## data/external_benchmarks (fuori dal perimetro storico): primo livello e distribuzione delle date di modifica
+total 12
+drwxr-xr-x.  3 sbenatti interactive 4096 2026-11-18 15:29 .
+drwxr-xr-x.  5 sbenatti interactive 4096 2026-11-18 15:29 ..
+drwxr-xr-x. 28 sbenatti interactive 4096 2026-12-02 19:25 seeds
+file=5881|mtime>=22g=0|mtime>=40g=0|atime>=40g=0|ctime>=40g=0|mtime da 2026-11-18 a 2026-12-02|atime_min=2026-12-02|ctime da 2026-11-18 a 2026-12-02
+## prova sul purge: file sciolti al primo livello di $SCRATCH, fuori dal perimetro (mtime | atime | ctime | byte)
+2026-11-04 | 2026-11-04 | 2026-11-04 | 623023332
+2016-08-14 | 2026-09-23 | 2026-09-23 | 1024400
+2016-08-14 | 2026-09-23 | 2026-09-23 | 1024400
+2026-11-04 | 2026-11-11 | 2026-11-04 | 855870
+2016-08-14 | 2026-09-23 | 2026-09-23 | 1024400
+## consuntivo dei due giri precedenti (sacct)
+JobID|JobName|State|ExitCode|Elapsed|TotalCPU|AllocCPUS|ReqMem|MaxRSS|Start|End|AllocTRES
+60643323|refresh_scratch_20261015|COMPLETED|0:0|00:15:09|01:32.315|2|2G||2026-10-15T15:20:24|2026-10-15T15:35:33|billing=2,cpu=2,gres/tmpfs=10737418240,mem=2G,node=1
+60643323.batch|batch|COMPLETED|0:0|00:15:09|01:32.315|2||394972K|2026-10-15T15:20:24|2026-10-15T15:35:33|cpu=2,gres/tmpfs=10737418240,mem=2G,node=1
+60643323.extern|extern|COMPLETED|0:0|00:15:09|00:00:00|2|||2026-10-15T15:20:24|2026-10-15T15:35:33|billing=2,cpu=2,gres/tmpfs=10737418240,mem=2G,node=1
+64280872|refresh_scratch_20261112|COMPLETED|0:0|00:32:36|02:49.975|2|2G||2026-11-12T15:20:33|2026-11-12T15:53:09|billing=2,cpu=2,gres/tmpfs=10737418240,mem=2G,node=1
+64280872.batch|batch|COMPLETED|0:0|00:32:36|02:49.975|2||329252K|2026-11-12T15:20:33|2026-11-12T15:53:09|cpu=2,gres/tmpfs=10737418240,mem=2G,node=1
+64280872.extern|extern|COMPLETED|0:0|00:32:36|00:00:00|2|||2026-11-12T15:20:33|2026-11-12T15:53:09|billing=2,cpu=2,gres/tmpfs=10737418240,mem=2G,node=1
+## log del giro del 12/11 (job 64280872)
+-rw-r--r--. 1 sbenatti interactive 5784 2026-11-12 15:53 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/refresh_scratch_64280872.out
+data/raw/ninapro: file=419 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/kaifosh_discrete_gestures: file=2 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/camargo2021: file=5 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/grabmyo: file=30716 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/epn612: file=1 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-11-06 ancora_vecchi_dopo=0
+data/raw/capgmyo: file=1458 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/neurorvq_checkpoint: file=2 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-11-06 ancora_vecchi_dopo=0
+data/raw/putemg: file=298 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/camargo2021_emg_only: file=3147 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/emg2pose: file=1 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/emg2qwerty: file=1 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/raw/hyser: file=57501 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db7: file=66 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db6: file=300 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db2: file=120 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/hyser: file=565 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/emg2pose_pose: file=75760 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-27 ancora_vecchi_dopo=0
+data/processed/zhang2026: file=858 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/emg2pose: file=51082 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db4: file=35 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db10: file=135 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db3: file=34 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/emg2qwerty: file=4554 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/kaifosh: file=200 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+data/processed/ninapro_db8: file=45 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/readout_canale_20261023: file=20 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-23 ancora_vecchi_dopo=0
+wearusfm_runs/diag: file=26 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-11-08 ancora_vecchi_dopo=0
+wearusfm_runs/emg2pose_mini: file=31 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/pilot_posa_20261026: file=14 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-27 ancora_vecchi_dopo=0
+wearusfm_runs/p1_sanity_0410: file=4 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/w1arm: file=40 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-22 ancora_vecchi_dopo=0
+wearusfm_runs/p2_sanity_0410: file=3 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/w1sel_1610: file=6 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-16 ancora_vecchi_dopo=0
+wearusfm_runs/results: file=972 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-28 ancora_vecchi_dopo=0
+wearusfm_runs/temponet_emg2pose: file=11068 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-11-10 ancora_vecchi_dopo=0
+wearusfm_runs/pilot_obiettivi_20261024: file=40 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-25 ancora_vecchi_dopo=0
+wearusfm_runs/emg2pose_reference: file=48 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/runs: file=462 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/anchor_candidates: file=4 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/baseline_td_20261023: file=11 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-23 ancora_vecchi_dopo=0
+wearusfm_runs/step3: file=14 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/temponet_db8: file=257 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-11-09 ancora_vecchi_dopo=0
+wearusfm_runs/rami_diagnostica_20261021: file=33 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-21 ancora_vecchi_dopo=0
+wearusfm_runs/w1cal: file=21 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-19 ancora_vecchi_dopo=0
+wearusfm_runs/step1_probe_sanity_0410_0810: file=1 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+wearusfm_runs/q_sample: file=0 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima= ancora_vecchi_dopo=0
+external/NeuroRVQ_926e770: file=96 piu_vecchi_di_30_giorni_prima=0 data_piu_vecchia_prima=2026-10-15 ancora_vecchi_dopo=0
+=== fine: cartelle con problemi = 0 ===
+## cartelle dei log e dei risultati su $SCRATCH
+drwxr-xr-x.  2 sbenatti interactive 4096 2026-12-04 15:53 /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs
+drwxr-xr-x. 20 sbenatti interactive 4096 2026-12-02 16:01 /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results
+## coda dell'utente (senza i nomi fuori perimetro mona_, t1_, t2_, evalf_, evalb_): id|nome|stato|trascorso|limite|inizio previsto|partizione|motivo
+66101777|CONTRAST-LONG-CN-5000-20261203|PENDING|0:00|2:50:00|2026-12-04T17:44:50|boost_usr_prod|Priority
+66101775|CONTRAST-LONG-C0-5000-20261203|PENDING|0:00|2:55:00|2026-12-04T17:44:50|boost_usr_prod|Priority
+66101801|CONTRAST-LONG-CR-5000-20261203|PENDING|0:00|2:50:00|2026-12-04T17:44:50|boost_usr_prod|Priority
+job fuori perimetro esclusi dall'elenco: 0
+## partizione seriale: stato e carico (job di tutti gli utenti: in esecuzione, in attesa)
+lrd_all_serial*|up|4:00:00|1|comp
+lrd_all_serial*|up|4:00:00|1|mix
+in esecuzione: 60 | in attesa: 138
+## prenotazioni: blocco omesso nel repo (nomi di altri gruppi); nessuna prenotazione nomina la partizione seriale
+
+# fine letture, 2026-12-04 17:44:52 CET

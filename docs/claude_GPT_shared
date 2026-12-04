@@ -9198,6 +9198,40 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   tre lettori prima della pubblicazione (434 affermazioni, 17 imprecisioni corrette).
 - Nessun job lanciato, nessun pacchetto preparato. Su Leonardo solo letture.
 
+### 2026-12-04 | Claude | Rinfresco di `$SCRATCH` del 03/12: preparato e NON proposto per il lancio; la guida CINECA sconsiglia e sanziona `touch` per allungare la conservazione (nessun job) | Ramo `claude/temponet-db8-20261109`
+
+- Simone, 04/12: «Sì, preparalo» (alla domanda «Preparo il rinfresco di SCRATCH del 03/12 per la tua firma?»). Copre la preparazione,
+  non l'invio. **Nessun job inviato;** su Leonardo solo letture. Nota e prove: `results/infra/scratch_refresh_20261204/` (`LEGGIMI.md`).
+- Preparazione tecnica fatta: script `scripts/slurm/refresh_scratch.sbatch` invariato dal 12/11; due varianti del comando provate a
+  secco con ssh finto e registro temporaneo; `sbatch --test-only` (nessun job creato); 247.147 file in cinque bersagli, nessun link;
+  nessuna interferenza con i tre training `CONTRAST-LONG-*-5000-20261203` in coda (controlli per contenuto, non per data).
+- **Rilievo bloccante di un revisore, confermato da una controprova e ricontrollato da me sulle pagine originali** (20 citazioni su
+  20 con `scripts/check_quotes.py`). Guida CINECA, https://docs.hpc.cineca.it/hpc/hpc_data_storage.html: «Users are warned against
+  using "touch" commands or similar methods to extend the retention of files beyond the 40-day limit. The use of such "improper"
+  procedures will be monitored, and users will be subject to various degrees of restrictions up to a ban». Avviso di attivazione
+  della pulizia su Leonardo: «Deliberately modifying file access times to bypass the retention policy may impact other users
+  negatively and is highly prohibited.» Il job di rinfresco fa questo.
+- **Non propongo il lancio e non lo invio.** La regola D9 (rinfresco ogni 21 giorni, `docs/decisioni.md` riga 1332) poggiava su
+  un'informazione «non verificata» (righe 1035-1050): la riesamina Simone. I giri del 15/10 e del 12/11 li avevo inviati io, col suo
+  via, senza leggere la regola alla fonte.
+- Altre cose scritte nelle fonti: il criterio è l'ultimo accesso («not accessed for more than 40 days»), non la modifica; `$FAST` è
+  permanente e la pulizia non la tocca (`CLAUDE.md` dice il contrario); per la quota di `$WORK` un'estensione motivata può essere
+  presa in considerazione dall'Help Desk.
+- Osservato oggi: il messaggio del giorno dichiara la pulizia attiva; in `$HOME` ci sono quattro registri `CLEAN_*` (24/04, 18/05,
+  29/05, 17/06/2026; 641.371 righe, nessuna del progetto) e nessuno dopo; cinque file fuori perimetro con tutte le date oltre i 40
+  giorni (72 e 66) esistono ancora. La pulizia è reale ma non passa ogni giorno su tutto.
+- Scadenze: nel perimetro nessun file letto oggi supera i 40 giorni con nessuna data (per `data/processed`: campione di 65 file e
+  registro del giro del 12/11). Prime: **dal 15/12** per i 110 file di `results/finetune15_20261105` se conta la data di modifica
+  (70 del 05/11, 40 del 06/11; copiati il 02/12 con `rsync -a`, accesso e cambio di stato del 02/12); **22/12** per ciò che non è
+  stato letto dopo il 12/11. I file letti dai job hanno la data di accesso aggiornata (fino al 29/11 nel campione).
+- Spazio alle 17:47: `$WORK` 899,5 GiB usati, **124,5 liberi**; `$FAST` 48,8 liberi; perimetro su `$SCRATCH`: grezzi 1.119,7 GiB,
+  processato 363,9, SEEDS 55,6, `wearusfm_runs` 374,3.
+- Proposta a Simone (decide lui): sospendere i giri con `touch`; riportare su `$WORK` ciò che è unico e non rigenerabile (34,8 GiB:
+  le cinque cartelle del 02/12 e le feature di `passo6`); chiedere a CINECA un'estensione motivata di `$WORK`; lasciare su
+  `$SCRATCH` solo dati rigenerabili o riscaricabili.
+- Metodo: workflow di quattro revisori in sola lettura più una controprova (5 agenti, rapporti nella cartella); letture mie su
+  Leonardo. Due mie letture troppo pesanti per il nodo di login fermate e sostituite (lezione del 12/11 che non avevo riletto).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13570,3 +13604,24 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   ricevuta non ha hash); effetto di uno spostamento della fine sui punteggi veri.
 - Il testo incollato da Simone ha parole diverse dal prompt versionato `docs/prompt_claude2_real_pose_paired_20261202.md`; i temi dei
   quattro punti sono gli stessi.
+
+### 2026-12-04 | Claude | `$SCRATCH`: i rinfreschi con `touch` sono contro le regole CINECA; che cosa cambia per le linee
+
+- Fonti e citazioni: `results/infra/scratch_refresh_20261204/LEGGIMI.md` §2 e `docs/fatti_da_verificare.md` riga 29 (stato
+  `raccolto`). Finché Simone non decide, nessuno conti sui rinfreschi: un file su `$SCRATCH` non letto per 40 giorni può sparire.
+- Voci che dicono il contrario e vanno riviste da chi le ha scritte: «Le cartelle dipendono ora dai rinfreschi dello scratch
+  (03/12, 24/12)» (linea 1, 02/12); SEEDS, «includerli nei rinfreschi» (`cf17ce7f`); le uscite dei job su `$SCRATCH` dal 27/11.
+- Copie uniche oggi su `$SCRATCH`, per quanto risulta dal registro: le cinque cartelle spostate il 02/12 (16,7 GiB, link da `$WORK`
+  riletti oggi), le feature di `results/passo6` (18,1 GiB), i grezzi (sette dataset senza originale su `$WORK` dal 04/10, più
+  emg2pose, emg2qwerty e Hyser scaricati lì). La classificazione delle altre cartelle di `wearusfm_runs` (374,3 GiB) spetta a ogni linea.
+- `finetune15_20261105`: i suoi 110 file hanno data di modifica del 05/11 (70) e del 06/11 (40), accesso e cambio di stato del
+  02/12 (letti alle 18:06); sono i primi esposti se la procedura guarda la modifica (dal 15/12), l'11/01 se guarda l'accesso.
+- `$WORK` ha oggi 124,5 GiB liberi: riportare le copie uniche è possibile, da concordare con i cancelli sullo spazio della linea 1.
+- `CLAUDE.md` («`$FAST` ... cancellazione automatica a 40 giorni») e `docs/decisioni.md` (purge «dalla data di modifica») non
+  coincidono con le fonti: correzione all'integratore, dopo la decisione di Simone.
+- Per i pacchetti: restano validi i controlli «ingressi invariati» su `mtime`/`ctime` dentro un job; non c'è nessun giro in vista
+  che li possa far scattare. Elenco dei punti del codice nel rapporto `rapporti_agenti/04_altre_linee.json`, rilievo R-4.
+- Sullo script (non corretto, perché non lo propongo): il commento dice `touch -c -h` ma il codice segue i link; il default non
+  comprende `data/external_benchmarks`; `cd "$SCRATCH"` non è protetto.
+- Non verificato: quale data usi davvero la procedura e con quale cadenza passi; le date complete di `data/processed` (solo un
+  campione di 65 file); se CINECA abbia rilevato i tre giri già fatti (01/10, 15/10, 12/11).

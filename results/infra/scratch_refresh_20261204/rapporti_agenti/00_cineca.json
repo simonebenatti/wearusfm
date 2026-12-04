@@ -1,0 +1,127 @@
+{
+ "sintesi": "Il rinfresco con touch è sconsigliato e, secondo l'avviso CINECA, \"highly prohibited\". Per questo c'è un rilievo bloccante. La regola dei 40 giorni è confermata, ma si basa sull'ultimo accesso (\"not accessed\"), non sulla modifica. Il job quindi funzionerebbe tecnicamente, ma va contro una pratica che CINECA dichiara monitorata e soggetta a restrizioni. Le citazioni di questo rapporto sono quelle riportate da WebFetch (versione elaborata della pagina) e vanno controllate con scripts/check_quotes.py.",
+ "punti": [
+  {
+   "domanda": "1. Dopo quanti giorni vengono cancellati i file di $CINECA_SCRATCH?",
+   "risposta": "40 giorni. Nella guida la regola è scritta per $SCRATCH, non per $CINECA_SCRATCH. L'avviso su Leonardo vale per le cartelle SCRATCH.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "On this area, a periodic cleaning procedure could be applied, with a normal retention time of 40 days:"
+  },
+  {
+   "domanda": "1b. Avviso specifico su Leonardo",
+   "risposta": "La procedura automatica parte da lunedì 7 ottobre (anno 2024, dedotto dall'URL dell'archivio della mailing list). La pagina consultata non mostra la data di pubblicazione.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://www.hpc.cineca.it/newsletter/final-reminder-activation-of-the-automatic-cleaning-procedure-for-leonardo-scratch-area-2/",
+   "citazione_esatta": "the procedure will cancel files older than 40 days only in the SCRATCH folders."
+  },
+  {
+   "domanda": "2. Su quale data si basa la regola?",
+   "risposta": "Ultimo accesso. La guida scrive \"not accessed\". Il rilievo sulla data di modifica (assunta dallo script) è quindi impreciso. La guida non usa l'espressione \"access time\" nella regola. Non è documentato quale timestamp il filesystem usi davvero (atime, mtime o ctime). Questo punto resta non trovato. Lo script aggiorna sia atime sia mtime, quindi lo soddisfa in ogni caso.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "files are daily cancelled by an automatic procedure if not accessed for more than 40 days."
+  },
+  {
+   "domanda": "3. La pulizia è attiva, sospesa o condizionata a una soglia?",
+   "risposta": "La guida dice che \"could be applied\", con una retention normale di 40 giorni, cancellazione quotidiana. La pagina non cita soglie di occupazione. L'avviso del 2024 annuncia l'attivazione. Non ho trovato una pagina che dichiari lo stato di attivazione oggi (04/12/2026). Il fatto che sia attiva oggi è non trovato nelle fonti ufficiali. È un dato che la mia ricerca non ha confermato.",
+   "tipo": "non_trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "On this area, a periodic cleaning procedure could be applied, with a normal retention time of 40 days:"
+  },
+  {
+   "domanda": "4a. La documentazione vieta o sconsiglia il touch?",
+   "risposta": "Sì. La guida lo sconsiglia e annuncia monitoraggio e restrizioni per gli utenti. L'avviso dell'ottobre 2024 lo dichiara \"highly prohibited\" per la modifica deliberata degli access time. Nel secondo caso la frase \"and is highly prohibited.\" è riportata da WebFetch in un frammento separato: da riverificare sulla pagina per la sua forma intera.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Users are warned against using \"touch\" commands or similar methods to extend the retention of files beyond the 40-day limit."
+  },
+  {
+   "domanda": "4b. Avviso: divieto e danno ad altri utenti",
+   "risposta": "L'avviso dice che modificare deliberatamente gli access time per aggirare la politica di conservazione può danneggiare gli altri utenti ed è proibito. La parola \"touch\" non compare in questo avviso. Cercata nel testo della pagina.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://www.hpc.cineca.it/newsletter/final-reminder-activation-of-the-automatic-cleaning-procedure-for-leonardo-scratch-area-2/",
+   "citazione_esatta": "Deliberately modifying file access times to bypass the retention policy may impact other users negatively"
+  },
+  {
+   "domanda": "4c. Conseguenze dichiarate",
+   "risposta": "Monitoraggio dell'uso e restrizioni a vari gradi. La frase è troncata con puntini da WebFetch. Il seguito non è riportato. Da riverificare sulla pagina.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "The use of such \"improper\" procedures will be monitored, and users will be subject to various degrees of restrictions"
+  },
+  {
+   "domanda": "5. Differenze fra /leonardo_scratch/large e /fast, scratch personale e di progetto",
+   "risposta": "Personale: $SCRATCH è per utente, non per progetto. Il percorso /leonardo_scratch/large e la distinzione large/fast come aree scratch non compaiono nella guida (cercati 'large', 'fast', 'CINECA_SCRATCH' in hpc_data_storage.html). $FAST è un'area di progetto, distinta, solo Leonardo, 1 TB per progetto. Se $FAST sia soggetta alla cancellazione a 40 giorni non è documentato nella guida. Per l'avviso, FAST non è toccata dalla pulizia. Qui la citazione è la frase sulla natura personale.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "It is user specific (not project specific)."
+  },
+  {
+   "domanda": "5b. Avviso: aree non toccate",
+   "risposta": "L'avviso esclude HOME, PUBLIC, WORK e FAST dalla pulizia. Questo contrasta con la nota del progetto che dice che $FAST ha cancellazione a 40 giorni. La frase intera non l'ho avuta alla lettera: da riverificare sulla pagina https://www.hpc.cineca.it/newsletter/leonardo-activation-of-the-automatic-cleaning-procedure-for-leonardo-scratch-area/. La fonte è un riassunto di WebFetch.",
+   "tipo": "deduzione",
+   "url": "https://www.hpc.cineca.it/newsletter/leonardo-activation-of-the-automatic-cleaning-procedure-for-leonardo-scratch-area/",
+   "citazione_esatta": "Please do not leave important data on SCRATCH for more than 40 days."
+  },
+  {
+   "domanda": "6. lrd_all_serial: limiti e budget",
+   "risposta": "Walltime 04:00:00, massimo 4 core fisici (8 logici), memoria 30800 MB, nessuna GPU, \"Budget Free\". I job lì non consumano budget. Le cifre sono sul riassunto di WebFetch della tabella: le singole celle vanno riverificate sulla pagina.",
+   "tipo": "scritto_nella_fonte",
+   "url": "https://docs.hpc.cineca.it/hpc/leonardo.html",
+   "citazione_esatta": "Budget Free"
+  }
+ ],
+ "rilievi": [
+  {
+   "id": "R1",
+   "titolo": "CINECA dichiara proibita la modifica deliberata degli access time per aggirare la retention",
+   "gravita": "bloccante",
+   "evidenza": "URL https://www.hpc.cineca.it/newsletter/final-reminder-activation-of-the-automatic-cleaning-procedure-for-leonardo-scratch-area-2/ : \"Deliberately modifying file access times to bypass the retention policy may impact other users negatively\" e, in frammento separato, \"and is highly prohibited.\" (da riverificare sulla pagina). Guida: \"Users are warned against using \"touch\" commands or similar methods to extend the retention of files beyond the 40-day limit.\" Script: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/scripts/slurm/refresh_scratch.sbatch riga 33, `find -L \"$d\" -exec touch -c {} +`, scopo dichiarato alle righe 12-14.",
+   "conseguenza": "Il job è esattamente la pratica descritta: serve a estendere la retention oltre i 40 giorni. La guida annuncia monitoraggio e restrizioni a vari gradi per gli utenti, e l'avviso dice che può danneggiare altri utenti. Il rischio ricade sull'account personale e sul progetto.",
+   "modifica_minima": "Non lanciare il rinfresco senza una decisione di Simone. Alternative documentate: spostare i dati che servono in $WORK (soggetto a quota) o in un'area di progetto, oppure chiedere al supporto HPC CINECA una deroga o un'area adatta. Chiedere conferma al supporto prima di un nuovo giro. Il verdetto bloccante vale se la citazione risulta letterale sulla pagina."
+  },
+  {
+   "id": "R2",
+   "titolo": "La regola documentata si basa sull'accesso, non sulla modifica",
+   "gravita": "da_dichiarare",
+   "evidenza": "Guida: \"files are daily cancelled by an automatic procedure if not accessed for more than 40 days.\" Lo script, riga 12, parla di purge a 40 giorni; riga 31 conta i file con -mtime +30 (modifica); riga 34 verifica con -mtime +0.",
+   "conseguenza": "La verifica dello script misura mtime, mentre la regola documentata è sull'ultimo accesso. Non è documentato quale timestamp usi davvero il filesystem. Se l'atime fosse mount con relatime o noatime, la regola reale potrebbe dipendere da altro. Lo script tocca sia atime sia mtime, quindi copre entrambi, ma la verifica non prova l'atime.",
+   "modifica_minima": "Scrivere nella proposta che la regola documentata è \"not accessed\" e che il timestamp effettivo non è documentato. Eventualmente aggiungere alla verifica un controllo con -atime."
+  },
+  {
+   "id": "R3",
+   "titolo": "Stato attuale della pulizia non confermato; pagina ufficiale dice «could be applied»",
+   "gravita": "da_dichiarare",
+   "evidenza": "Guida: \"On this area, a periodic cleaning procedure could be applied, with a normal retention time of 40 days:\". Avviso del 2024: la procedura parte da lunedì 7 ottobre. Nessuna fonte consultata dichiara se sia attiva a dicembre 2026 o sotto soglie.",
+   "conseguenza": "Non si può affermare dalla documentazione che a oggi la cancellazione sia applicata a ogni file. Sulla proposta non va scritto come fatto.",
+   "modifica_minima": "Scrivere «attiva dal 07/10/2024 per annuncio; stato a oggi non verificato nelle fonti»."
+  },
+  {
+   "id": "R4",
+   "titolo": "Nessun riferimento a /leonardo_scratch/large e a $CINECA_SCRATCH nella guida; FAST",
+   "gravita": "nota",
+   "evidenza": "hpc_data_storage.html: 'large' e 'CINECA_SCRATCH' cercati, non compaiono come area scratch (CINECA_SCRATCH solo nella sezione Data Mover). Avviso: HOME, PUBLIC, WORK e FAST non toccate dalla pulizia (riassunto di WebFetch, da riverificare).",
+   "conseguenza": "Il percorso /leonardo_scratch/large/userexternal/<utente> è assunto nel progetto, non documentato in queste pagine. La nota del progetto su $FAST con cancellazione a 40 giorni non è confermata dalle fonti ufficiali lette.",
+   "modifica_minima": "Nella proposta citare la guida solo per $SCRATCH; annotare «non trovato» per large/fast."
+  },
+  {
+   "id": "R5",
+   "titolo": "Script: bersagli diversi dai cinque proposti",
+   "gravita": "nota",
+   "evidenza": "refresh_scratch.sbatch riga 22: DEFAULT=(data/raw data/processed wearusfm_runs external); manca data/external_benchmarks. Riga 16 elenca quattro cartelle di default.",
+   "conseguenza": "Senza argomenti il job non tocca data/external_benchmarks. La proposta ne elenca cinque. Il job farebbe meno di quanto dichiarato.",
+   "modifica_minima": "Passare data/external_benchmarks come argomento (percorso relativo a $SCRATCH) o aggiungerlo a DEFAULT in un commit. Altra incongruenza lieve: riga 13 dice `touch -c -h`, riga 33 usa `touch -c` senza -h, con find -L."
+  },
+  {
+   "id": "R6",
+   "titolo": "lrd_all_serial: limiti compatibili con il job",
+   "gravita": "nota",
+   "evidenza": "https://docs.hpc.cineca.it/hpc/leonardo.html: 04:00:00, \"Max = 4 cores\", 30800 MB, \"Budget Free\". Script righe 3-7: 1 CPU, 2G, 02:00:00.",
+   "conseguenza": "Il job rientra nei limiti e non consuma budget. Per il tempo, durata attesa 35-45 minuti e limite 2 ore.",
+   "modifica_minima": "Nessuna."
+  }
+ ],
+ "limiti": "Ho letto solo la versione elaborata che WebFetch restituisce, non il testo originale delle pagine. WebFetch ha rifiutato di riportare alla lettera interi paragrafi (limite di 125 caratteri per citazione), quindi le frasi sono frammenti e vanno controllate con scripts/check_quotes.py. L'avviso sulla pulizia di Leonardo è stato letto in due versioni (avviso e promemoria finale). La data di pubblicazione non compare sulle pagine; «2024» è dedotto da un URL dell'archivio della mailing list. Non ho letto la sezione «Data storage and filesystems» sul wiki u-gov. Non ho verificato lo stato odierno della pulizia, né il timestamp effettivo usato dal filesystem. Data di consultazione: 04/12/2026. Stato di tutte le righe: raccolto, non verificato.",
+ "rapporto": "Che cosa ho letto, in italiano semplice.\n\nLo script. Ho letto /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/scripts/slurm/refresh_scratch.sbatch. Risorse: 1 CPU, 2 GB, 2 ore, coda lrd_all_serial (righe 3-7). Per ogni voce al primo livello conta i file, conta quelli più vecchi di 30 giorni con -mtime +30 (riga 31), esegue `find -L ... -exec touch -c {} +` (riga 33) e verifica con -mtime +0 (riga 34). Non cancella e non crea file. I bersagli di default sono quattro (riga 22): data/raw, data/processed, wearusfm_runs, external. La proposta ne cita cinque: manca data/external_benchmarks, che va passata come argomento. Il commento di riga 13 dice `touch -c -h`, ma il comando di riga 33 non ha -h.\n\nChe cosa dice CINECA. La guida dello storage (https://docs.hpc.cineca.it/hpc/hpc_data_storage.html) dice che sull'area $SCRATCH una procedura di pulizia periodica «could be applied», con retention normale di 40 giorni, e che i file sono cancellati ogni giorno «if not accessed for more than 40 days». L'area è personale, non di progetto. La guida dice anche che gli utenti sono avvertiti di non usare «touch» o metodi simili per estendere la retention oltre 40 giorni, che l'uso sarà monitorato e che gli utenti saranno soggetti a «various degrees of restrictions» (frase troncata da WebFetch). La parola «prohibited» non compare nella guida. La compare invece nell'avviso di ottobre 2024 (promemoria finale): modificare deliberatamente gli access time per aggirare la politica di conservazione può danneggiare gli altri utenti ed è «highly prohibited». La parola touch non è nell'avviso.\n\nValutazione. Per la regola del compito, un divieto esplicito di una fonte ufficiale rende il rilievo «bloccante». Il divieto riguarda la «modifica deliberata degli access time per aggirare la retention», che è lo scopo dichiarato dello script (righe 12-14). Il rilievo vale se la frase risulta letterale sulla pagina.\n\nLa regola. I giorni sono 40 e il criterio è l'ultimo accesso («not accessed»), non la modifica. Il timestamp effettivo non è documentato. Lo script aggiorna atime e mtime, quindi copre entrambi, ma la sua verifica controlla solo mtime. Non ho trovato nessuna soglia di occupazione. Non ho trovato una dichiarazione sullo stato odierno della pulizia.\n\nAree. /leonardo_scratch/large e $CINECA_SCRATCH come area scratch non compaiono nella guida (cercati). $FAST è area di progetto separata, 1 TB, solo Leonardo; l'avviso la esclude dalla pulizia (da riverificare).\n\nPartizione seriale. Dalla pagina Leonardo: walltime 04:00:00, massimo 4 core (8 logici), 30800 MB, nessuna GPU, «Budget Free». Lo script rientra nei limiti.\n\nRaccomandazione: non lanciare il giro senza che Simone decida con questa evidenza. Alternative: spostare i dati necessari in $WORK o in un'area di progetto, oppure chiedere al supporto HPC CINECA."
+}

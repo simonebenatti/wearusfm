@@ -1,0 +1,141 @@
+# Letture su Leonardo (sola lettura), 2026-12-04 17:47:27 CET, nodo login02
+## 1) registri della pulizia automatica in $HOME (la guida CINECA: un file CLEAN_<aaaammgg>.log per ogni giorno con cancellazioni)
+file CLEAN_* in $HOME: 4
+CLEAN_20260424.log
+CLEAN_20260518.log
+CLEAN_20260529.log
+CLEAN_20260617.log
+CLEAN_20260424.log|righe=6272|righe_sotto_il_perimetro_del_progetto=0|byte=731318
+CLEAN_20260518.log|righe=32246|righe_sotto_il_perimetro_del_progetto=0|byte=3104122
+CLEAN_20260529.log|righe=346147|righe_sotto_il_perimetro_del_progetto=0|byte=41308223
+CLEAN_20260617.log|righe=256706|righe_sotto_il_perimetro_del_progetto=0|byte=31987283
+## 2) quote (unita' binarie): WORK e FAST del progetto, SCRATCH dell'utente
+Disk quotas for prj 20147512 (pid 20147512):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_work/IscrB_WearUsFM
+                 899.5G      1T      0k       - 1010383       0       0       -
+-- progetto della cartella FAST:
+22147512 P /leonardo_scratch/fast/IscrB_WearUsFM
+Disk quotas for prj 22147512 (pid 22147512):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_scratch/fast/IscrB_WearUsFM
+                 975.2G      1T      0k       - 6069575       0       0       -
+-- SCRATCH, utente:
+Disk quotas for usr sbenatti (uid 127686):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_scratch/large
+                 2.235T      0k      0k       -  954724       0       0       -
+-- cinQuota (se disponibile):
+--------------------------------------------------------------------------------------------------------------
+
+ 	Filesystem				 used		 quota		 grace		 files 
+
+--------------------------------------------------------------------------------------------------------------
+ /leonardo/home/userexternal/sbenatti          	10.16G		 50G		 -		 57768
+ /leonardo_scratch/large/userexternal/sbenatti 	2.221T		 0k		 -		 954683
+ [riga omessa nel repo: area di un altro account]
+ [riga omessa nel repo: area di un altro account]
+ [riga omessa nel repo: area di un altro account]
+ [riga omessa nel repo: area di un altro account]
+ /leonardo_work/IscrB_WearUsFM                 	899.5G		 1T		 -		 1010383
+ /leonardo_scratch/fast/IscrB_WearUsFM         	975.2G		 1T		 -		 6069575
+ /leonardo/pub/userexternal/sbenatti           	4k		 50G		 -		 1
+## 3) prova sulla pulizia: file vecchi FUORI dal perimetro (nessun nome: solo date mtime | atime | ctime e byte)
+-- file sciolti alla radice di $SCRATCH:
+2026-11-04 | 2026-11-04 | 2026-11-04 | 623023332
+2016-08-14 | 2026-09-23 | 2026-09-23 | 1024400
+2016-08-14 | 2026-09-23 | 2026-09-23 | 1024400
+2026-11-04 | 2026-11-11 | 2026-11-04 | 855870
+2016-08-14 | 2026-09-23 | 2026-09-23 | 1024400
+-- cartelle alla radice di $SCRATCH fuori dal progetto: data della cartella e dei primi 4 file trovati (profondita' massima 4)
+cartella_1|data_cartella=2020-10-02
+   file|2020-06-11|2026-11-04|2026-11-04|327410
+   file|2020-06-11|2026-11-04|2026-11-04|2684
+   file|2020-06-11|2026-11-04|2026-11-04|326144
+   file|2020-06-11|2026-11-11|2026-11-04|113635
+cartella_2|data_cartella=2026-04-09
+cartella_3|data_cartella=2026-04-10
+cartella_4|data_cartella=2026-04-09
+cartella_5|data_cartella=2026-04-09
+cartella_6|data_cartella=2026-04-09
+cartella_7|data_cartella=2026-04-09
+cartella_8|data_cartella=2026-04-09
+cartella_9|data_cartella=2026-04-09
+cartella_10|data_cartella=2026-04-09
+cartella_11|data_cartella=2026-04-09
+cartella_12|data_cartella=2026-11-04
+   file|2026-11-04|2026-11-11|2026-11-04|99665901
+   file|2026-11-04|2026-11-11|2026-11-04|5016914258
+   file|2026-11-04|2026-11-11|2026-11-04|224644588
+cartella_13|data_cartella=2026-11-04
+   file|2026-11-04|2026-11-04|2026-11-04|1
+   file|2026-11-04|2026-11-04|2026-11-04|128
+   file|2026-11-04|2026-11-04|2026-11-04|128
+   file|2026-11-04|2026-11-04|2026-11-04|0
+cartella_14|data_cartella=2026-11-04
+   file|2019-02-28|2026-11-04|2026-11-04|13556
+   file|2019-02-28|2026-11-04|2026-11-04|13963
+   file|2019-02-28|2026-11-04|2026-11-04|6818
+   file|2019-02-28|2026-11-04|2026-11-04|13699
+cartella_15|data_cartella=2026-04-03
+   file|2026-11-04|2026-11-04|2026-11-04|352506
+   file|2026-11-04|2026-11-04|2026-11-04|290430
+   file|2026-11-04|2026-11-04|2026-11-04|166842
+   file|2026-11-04|2026-11-04|2026-11-04|345631
+cartella_16|data_cartella=2026-04-08
+cartella_17|data_cartella=2026-11-08
+   file|2026-11-08|2026-11-16|2026-11-08|46398
+   file|2026-11-08|2026-11-16|2026-11-08|20571
+   file|2026-11-08|2026-11-16|2026-11-08|1802
+   file|2026-11-08|2026-11-08|2026-11-08|1792
+cartella_18|data_cartella=2026-11-09
+   file|2026-11-07|2026-11-07|2026-11-07|758845334
+   file|2026-11-07|2026-11-07|2026-11-07|758834774
+   file|2026-11-06|2026-11-06|2026-11-06|758845334
+   file|2026-11-07|2026-11-06|2026-11-07|758845334
+cartella_19|data_cartella=2026-11-12
+   file|2026-11-07|2026-11-07|2026-11-07|264
+   file|2026-11-07|2026-11-07|2026-11-07|264
+   file|2026-11-07|2026-11-07|2026-11-07|988
+   file|2026-11-07|2026-11-07|2026-11-07|1009
+cartella_20|data_cartella=2026-09-29
+   file|2026-09-29|2026-09-29|2026-09-29|1554
+   file|2026-09-29|2026-09-29|2026-09-29|359
+cartella_21|data_cartella=2026-05-29
+cartella_22|data_cartella=2026-04-08
+## 4) date dentro il perimetro, solo bersagli piccoli (wearusfm_runs 13.865 file, external 96): eta' in giorni interi
+wearusfm_runs|file=13865|mtime>40g=0|atime>40g=0|ctime>40g=0|mtime>=22g=13185|atime>=22g=5531|ctime>=22g=13075|mtime_min=2026-11-05|atime_min=2026-11-12|ctime_min=2026-11-12
+external|file=96|mtime>40g=0|atime>40g=0|ctime>40g=0|mtime>=22g=96|atime>=22g=96|ctime>=22g=96|mtime_min=2026-11-12|atime_min=2026-11-12|ctime_min=2026-11-12
+-- file di wearusfm_runs con mtime oltre 40 giorni, per cartella di secondo livello (conteggio, mtime minimo, atime minimo, ctime minimo)
+## 5) data/processed: campione leggero, i primi 5 file di ogni voce al primo livello (voce|mtime|atime|ctime)
+      1 emg2pose|2026-11-12|2026-11-19|2026-11-12
+      2 emg2pose|2026-11-12|2026-11-22|2026-11-12
+      2 emg2pose|2026-11-12|2026-11-29|2026-11-12
+      5 emg2pose_pose|2026-11-12|2026-11-29|2026-11-12
+      2 emg2qwerty|2026-11-12|2026-11-12|2026-11-12
+      3 emg2qwerty|2026-11-12|2026-11-29|2026-11-12
+      5 hyser|2026-11-12|2026-11-29|2026-11-12
+      5 kaifosh|2026-11-12|2026-11-12|2026-11-12
+      1 ninapro_db10|2026-11-12|2026-11-12|2026-11-12
+      4 ninapro_db10|2026-11-12|2026-11-29|2026-11-12
+      5 ninapro_db2|2026-11-12|2026-11-12|2026-11-12
+      5 ninapro_db3|2026-11-12|2026-11-12|2026-11-12
+      2 ninapro_db4|2026-11-12|2026-11-12|2026-11-12
+      3 ninapro_db4|2026-11-12|2026-11-29|2026-11-12
+      5 ninapro_db6|2026-11-12|2026-11-12|2026-11-12
+      2 ninapro_db7|2026-11-12|2026-11-12|2026-11-12
+      3 ninapro_db7|2026-11-12|2026-11-29|2026-11-12
+      2 ninapro_db8|2026-11-12|2026-11-12|2026-11-12
+      3 ninapro_db8|2026-11-12|2026-11-29|2026-11-12
+      5 zhang2026|2026-11-12|2026-11-12|2026-11-12
+## 6) coda dell'utente (senza i nomi fuori perimetro): id|nome|stato|trascorso|limite|inizio|partizione|motivo
+66101777|CONTRAST-LONG-CN-5000-20261203|PENDING|0:00|2:50:00|N/A|boost_usr_prod|Priority
+66101801|CONTRAST-LONG-CR-5000-20261203|PENDING|0:00|2:50:00|N/A|boost_usr_prod|Priority
+66101775|CONTRAST-LONG-C0-5000-20261203|PENDING|0:00|2:55:00|N/A|boost_usr_prod|Priority
+job fuori perimetro esclusi dall'elenco: 0
+## 7) messaggio del giorno: righe che parlano di scratch o di pulizia
+36:  - The automatic cleaning procedure for $SCRATCH is active. Each day all files 
+37:    older than 40 days will be removed.
+righe del motd: 45
+
+# fine letture, 2026-12-04 17:48:33 CET
