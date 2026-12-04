@@ -5703,3 +5703,17 @@ nulla e resta l'accortezza C-2 (prima continuazione da sola).
 
 **Costo massimo.** 1 core x 5 minuti = 0,083 ore locali, 0 GPU-ore; fuori dal tetto di 131 GPU-ore dei sei training.
 Consuntivo dopo l'esito, in una voce successiva.
+
+### 2026-12-04 — Linea 3: sonda di `sacct` da un nodo ESEGUITA, esito A; consuntivo (Claude)
+
+**Job.** `SONDA-SACCT-NODO-20261203` = **66191620**, inviato alle 15:53:35 dal commit `9cd11feb83c90595790421a9a296db568613769d`
+con `scripts/submit_job.py`: una chiamata a `sbatch`, nessun reinvio. Partito alle 15:53:36 su `lrdn3439`, `COMPLETED 0:0`
+alle 15:53:41.
+
+**Esito.** `ESITO_SONDA=A`: dal nodo `lrdn3439`, con i moduli e il venv del launcher dei training, la lettura del controllore
+ha restituito la riga attesa in 0,270 secondi; la stessa lettura da bash, nell'ambiente del job così com'è, anche (256
+millisecondi). Secondo la regola fissata prima della misura: il rischio 1 della review si riduce a un'interruzione momentanea
+dell'accounting all'avvio di una continuazione; le accortezze della review, C-1 e C-2 comprese, restano come sono. Vale per
+un nodo e per un momento; gli altri limiti sono nella nota `sonda_sacct_nodo_20261203.md`.
+
+**Costo.** 1 core x 5 secondi = 0,0014 ore locali, 0 GPU-ore (massimo dichiarato: 0,083 ore locali).

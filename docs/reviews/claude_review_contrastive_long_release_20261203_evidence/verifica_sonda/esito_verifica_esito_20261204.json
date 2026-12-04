@@ -1,0 +1,261 @@
+{
+  "summary": "Tre lettori in sola lettura verificano la lettura del log della sonda di sacct e la bozza della voce di registro contro le prove",
+  "agentCount": 3,
+  "logs": [
+    "verdetti: regola=CONFERMATO, cifre=DA_CORREGGERE, portata=DA_CORREGGERE; bloccanti 0, minori 8, note 7"
+  ],
+  "result": {
+    "esiti": [
+      {
+        "lente": "regola",
+        "verdetto": "CONFERMATO",
+        "rilievi": [
+          {
+            "gravita": "nota",
+            "testo": "La sezione 3 aggiunge una frase che non è nella colonna «Che cosa ne segue» della regola per A: «Il rischio che `sacct` non sia raggiungibile dai nodi è escluso per quel nodo e quel momento». È coerente con i limiti scritti nella nota («vale per un nodo e per un momento») e con quanto Q2 ha misurato, quindi non va corretta. È però l'unico punto in cui la bozza usa parole diverse da quelle della regola.",
+            "evidenza": "bozza riga 36; nota sonda_sacct_nodo_20261203.md riga 161 (colonna A) e riga 171",
+            "correzione_proposta": "Nessuna correzione necessaria; se si vogliono le parole della regola: «Da un nodo di calcolo, nell'ambiente dei training, la lettura del controllore riesce (vale per un nodo e per un momento)»."
+          },
+          {
+            "gravita": "nota",
+            "testo": "La regola scrive «Le accortezze della review restano come sono»; la bozza scrive «Le accortezze C-1 e C-2 restano come sono» (sezioni 1 e 2). Il senso non cambia: nelle fonti lette le accortezze nominate sono solo C-1 e C-2. La bozza omette la clausola «Se Q1 è diversa lo riferisco», che qui non serve perché Q1=UGUALE.",
+            "evidenza": "bozza righe 9 e 26-27; nota riga 161; log riga 27",
+            "correzione_proposta": "Nessuna."
+          },
+          {
+            "gravita": "nota",
+            "testo": "Nell'elenco dei limiti, la bozza (riga 10) non riporta la frase della nota «Lettura mia: queste differenze non cambiano la raggiungibilità dell'accounting, ma non è misurato», né la frase che dal login l'import di torch non cambia l'ambiente. È un'omissione che non altera l'esito: i limiti riportati sono gli stessi della nota.",
+            "evidenza": "bozza riga 10; nota righe 174-180",
+            "correzione_proposta": "Nessuna."
+          }
+        ],
+        "controlli_fatti": [
+          "Nodo: la riga 3 del log riporta «nodo lrdn3439.leonardo.local», che corrisponde a lrdn* (script, riga 93); la riga 2 del log riporta «partizione boost_usr_prod», che supera la condizione dello script alla riga 94.",
+          "Q2: la riga 19 del log, «riga letta: 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0», è identica carattere per carattere alla riga 4 del log («riga attesa») e a REF_ROW (script, righe 30-32); la riga 21 del log riporta Q2=UGUALE con uscita 0.",
+          "Ambiente di Q2: la riga 17 del log contiene profile/deeplrn e cineca-ai/4.3.0; la riga 18 riporta python3 del venv /leonardo_work/IscrB_WearUsFM/venv_wearusfm e sacct in /usr/bin/sacct.",
+          "Q1: la riga 24 del log riporta uscita 0 in 256 ms; la riga 25 riporta uno stdout uguale a REF_ROW; la riga 26 riporta stderr vuoto; la riga 27 riporta Q1=UGUALE.",
+          "Esito ricavato dalle righe grezze con la tabella della nota (riga 161): A. Coincide con la riga ESITO_SONDA=A del log (riga 28), il cui testo corrisponde al MOTIVO dello script (riga 97).",
+          "Casi rari della nota (righe 165-167): uscita di Q2 pari a 0, quindi nessuna uscita da segnale; nessuna riga «errore:» nel log. Nessuno dei due casi si applica.",
+          "Corrispondenza fra log e script: ho confrontato una per una le 34 righe del log con le righe 34-112 dello script. Righe 1-5 del log = echo 34-39; righe 6-16 = output di module load cineca-ai/4.3.0; 17-18 = echo 48-49; 19-20 = print di Python 65-66; 21 = echo 78; 22-27 = righe 80-91; 28 = echo 103; 29 = echo 105; 30-32 = grep della riga 106; 33 = echo 110; 34 = «fine 04/12/2026 15:53:41», dalla riga 112. Nessuna riga manca e nessuna è in più; l'ordine è quello dello script.",
+          "Orari e durata della bozza confrontati con letture11 riga 3: invio 15:53:35, inizio 15:53:36, fine 15:53:41, 00:00:05, lrdn3439, cpu=1, mem=2G, boost_qos_dbg, COMPLETED 0:0.",
+          "sha256 e righe del log: letture11 righe 9-10 riportano 34 righe e lo sha256 19130c2b...e6d4, uguale a quello scritto nella bozza (riga 7).",
+          "Stato del submitter (json): codice_sha 9cd11feb...769d, script_stdin_sha256 fdd27402...a943 e job 66191620, tutti uguali alla bozza; ho letto una sola voce «sottomesso» con uscita 0.",
+          "Stato della campagna (letture10, lettura delle 15:53:47): le tre prime fasi sono PENDING per Priority e i job in debug sono 0, come nella bozza (riga 12).",
+          "Costo: 5 s / 3600 = 0,00139, arrotondato a 0,0014 ore locali; il massimo di 5 minuti (script, riga 9) dà 0,083 ore. Entrambi corrispondono alla bozza.",
+          "Ho confrontato i limiti della bozza (riga 10 e sezione 3) con quelli della nota (righe 169-183) e la frase «Che cosa ne segue» con la colonna A della tabella (riga 161)."
+        ]
+      },
+      {
+        "lente": "cifre",
+        "verdetto": "DA_CORREGGERE",
+        "rilievi": [
+          {
+            "gravita": "minore",
+            "testo": "«(pubblicato, worktree pulito)» non è sostenuto da nessuna delle prove indicate. Né lo stato del submitter né il ledger registrano la pubblicazione del commit o la pulizia del worktree. Lo snapshot git dato a questa sessione mostra sul ramo 9cd11feb come ultimo commit e soltanto file non tracciati, creati dopo l'invio: non basta però a provare che il worktree fosse pulito alle 15:53:34 né che il commit fosse su origin.",
+            "evidenza": "bozza riga 6; submitter_state_SONDA-SACCT-NODO-20261203.json righe 1-42 (nessun campo su pubblicazione o stato del worktree); ledger_SONDA-SACCT-NODO-20261203.tsv righe 2-3 (idem).",
+            "correzione_proposta": "Allegare la lettura che lo prova (git status e ls-remote fatti prima dell'invio) e citarla, oppure togliere la parentesi."
+          },
+          {
+            "gravita": "minore",
+            "testo": "«Chat di lancio avvisata prima dell'invio e con l'esito» dà per fatta una cosa non ancora fatta: il messaggio con l'esito è la sezione 3 di questa stessa bozza, non ancora inviata. Fra i file indicati non c'è nemmeno una prova dell'avviso fatto prima dell'invio.",
+            "evidenza": "bozza riga 13 contro bozza righe 31-39 (il messaggio da inviare) e riga 1 («Bozza da verificare prima della pubblicazione»); sonda_sacct_nodo_20261203.md righe 80-81 annunciano l'avviso, non lo documentano.",
+            "correzione_proposta": "Pubblicare la voce solo dopo aver inviato il messaggio, citando l'avviso fatto prima dell'invio (ora o messaggio), oppure scrivere «avvisata prima dell'invio; esito inviato con il messaggio del <ora>»."
+          },
+          {
+            "gravita": "nota",
+            "testo": "«sha256 … uguale sul cluster e nella copia nel repository»: l'impronta sul cluster c'è (letture11 riga 10), quella della copia non si può ricalcolare con la sola lettura. Combaciano il numero di righe (34) e il contenuto letto, non l'impronta.",
+            "evidenza": "letture11_consuntivo_sonda_20261204.out.txt righe 9-10; SONDA-SACCT-NODO-20261203_66191620.out.txt righe 1-34.",
+            "correzione_proposta": "Allegare il comando e l'uscita di sha256sum/shasum sulla copia, oppure scrivere solo l'impronta del cluster."
+          },
+          {
+            "gravita": "nota",
+            "testo": "«nessuna continuazione inviata»: le due letture della coda (15:53:24 e 15:53:47) mostrano solo le tre prime fasi CONTRAST-LONG-; il grep avrebbe preso anche una continuazione CONTRAST-LONG-*-19618-*, quindi l'affermazione regge per la coda in quei due istanti. Nessun sacct sulle continuazioni: un job già uscito dalla coda non sarebbe visto, ma non è plausibile con le prime fasi ancora PENDING.",
+            "evidenza": "squeue_subito_prima_invio_20261204.out.txt righe 2-5; letture10_dopo_invio_20261204.out.txt righe 6-9; comandi_dopo_invio_20261204.sh righe 6 e 10.",
+            "correzione_proposta": "Nessuna correzione necessaria; eventualmente «nessuna continuazione in coda alle 15:53:24 e alle 15:53:47»."
+          }
+        ],
+        "controlli_fatti": [
+          "Invio alle 15:53:35: letture11 riga 3 (Submit 2026-12-04T15:53:35), letture10 riga 4, submitter_state righe 30-32, ledger riga 3: confermato.",
+          "Commit 9cd11feb83c90595790421a9a296db568613769d: submitter_state riga 7 (codice_sha), ledger righe 2-3, log riga 2: confermato.",
+          "Campagna sonda-sacct-nodo-20261203: submitter_state riga 5, ledger righe 2-3: confermato.",
+          "Job 66191620: submitter_state righe 32 e 38, log riga 2, letture10 riga 4, letture11 riga 3: confermato.",
+          "Una sola chiamata a sbatch, accettata, nessun reinvio: submitter_state righe 20-37 (prenotato -> in_sottomissione -> sottomesso, uscita 0, nessun rifiuto), ledger con due sole righe (prenotato, sottomesso): sostenuto per questo ID.",
+          "script_stdin_sha256 fdd27402e27306a9dead0c343b0766fe72b39eb519e76e345951c800d8e8a943: submitter_state riga 18 = nota riga 51 = prova_invio_definitivo righe 12-13: confermato.",
+          "Partenza alle 15:53:36, un secondo dopo l'invio: letture11 riga 3 (Start 15:53:36 contro Submit 15:53:35): 1 s, confermato.",
+          "Fine alle 15:53:41, COMPLETED 0:0, 5 secondi: letture11 riga 3 (End 15:53:41, Elapsed 00:00:05), righe 5-7 (passi COMPLETED 0:0); log riga 34: confermato.",
+          "Nodo lrdn3439, boost_usr_prod, boost_qos_dbg, 1 core, 2 GB, nessuna GPU: letture11 riga 3 (lrdn3439, AllocCPUS 1, billing=1,cpu=1,mem=2G,node=1, nessun gres), letture10 riga 4, log righe 2-3: confermato.",
+          "Log di 34 righe: letture11 riga 9 ('34 2842', prima le righe e poi i byte); la copia nel repository ha 34 righe: confermato.",
+          "sha256 del log 19130c2bc7aab5604e1d680e9651b6af89852558fa347efb39dcbe0f6b93e6d4: letture11 riga 10 (cluster); impronta della copia non ricalcolabile con la sola lettura.",
+          "ESITO_SONDA=A: log riga 28; Q2=UGUALE riga 21, Q1=UGUALE riga 27; job su lrdn* di boost_usr_prod (righe 2-3): coerente con la regola, nota righe 156-161.",
+          "Q2 in 0,270 secondi: log riga 20 'secondi: 0.270'; riga letta 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0 alla riga 19, uguale alla riga attesa (riga 4): confermato.",
+          "Q1 in 256 millisecondi: log riga 24 'millisecondi: 256'; stdout uguale alla riga 25: confermato.",
+          "Moduli profile/deeplrn e cineca-ai/4.3.0, venv del progetto: log righe 17-18 e script righe 43-46: confermato.",
+          "Il nome del server dell'accounting si risolve dal nodo: log riga 33 'nome risolto': confermato.",
+          "Costo: 1 core x 5 s = 5/3600 = 0,00139 -> 0,0014 ore locali; 0 GPU-ore (nessun gres in letture11 riga 3); massimo dichiarato 0,083 e tetto di 131 GPU-ore: nota riga 70: confermato.",
+          "Via di Simone del 04/12 «Sì, invia il job»: nota righe 127-128: confermato.",
+          "Job di riferimento concluso il 27/11: nota righe 53-54: confermato.",
+          "Limiti (1 core e QOS di debug contro 32 core, 4 GPU, QOS normal, --signal=B:USR1@180; niente set -e, code_dir_setup, scontrol show job, import del progetto e di torch; C-1): nota righe 171-183: confermati.",
+          "Formulazione di C-1 nella sezione 3 (mai --dopo; continuazione preparata solo dopo aver letto COMPLETED|0:0 dal login): nota righe 182-183: confermata.",
+          "Tre prime fasi 66101775, 66101777 e 66101801 PENDING (Priority) alle 15:53: squeue_subito_prima_invio righe 2-4 (15:53:24) e letture10 righe 7-9 (15:53:47): confermato.",
+          "0 job nostri nella QOS di debug dopo il job: letture10 riga 5, lettura delle 15:53:47 successiva alla fine del job (15:53:41); comando in comandi_dopo_invio riga 10 (squeue -u $USER -q boost_qos_dbg): confermato.",
+          "Nessuna continuazione inviata: assente dalla coda in squeue_subito_prima_invio righe 2-5 e letture10 righe 6-9; non verificata in accounting.",
+          "«pubblicato, worktree pulito»: cercato in submitter_state, ledger, letture, comandi e prova a secco: non trovato.",
+          "«Chat di lancio avvisata»: cercato in tutti i file indicati: nessuna prova; il messaggio con l'esito è ancora la sezione 3 della bozza.",
+          "La review 8e5514c0 non cambia: nota riga 4: coerente.",
+          "Nomi dei file della riga 14 della bozza: tutti e sette esistono con quel nome nella cartella leonardo/, letti con Read.",
+          "Sezione 2 (decisioni.md): cifre e ore uguali alla sezione 1, controllate sulle stesse righe; nome della nota sonda_sacct_nodo_20261203.md esistente."
+        ]
+      },
+      {
+        "lente": "portata",
+        "verdetto": "DA_CORREGGERE",
+        "rilievi": [
+          {
+            "gravita": "minore",
+            "testo": "Nel messaggio per la chat di lancio la frase sul rischio residuo presenta l'interruzione momentanea dell'accounting come l'unica possibilità rimasta. Lo stesso messaggio, e la sezione 1 alla riga 10, nominano però differenze non misurate: un altro nodo (la sonda ha girato su un solo nodo, preso dalla QOS di debug), un ambiente diverso (code_dir_setup con cd nel checkout e PYTHONPATH, scontrol show job, import del progetto prima della lettura) e una risposta più lenta di 30 secondi senza una vera interruzione. Nella sezione 3 la frase non è attribuita alla regola, quindi la chat di lancio la legge come un fatto.",
+            "evidenza": "bozza riga 36: «resta possibile un'interruzione momentanea dell'accounting proprio all'avvio di una continuazione, perché il controllore fa un solo tentativo»; nota riga 171-180 (limiti: un nodo, un momento, ambiente non identico); launcher contrastive_long_training.sbatch righe 17-18 (code_dir_setup prima dei moduli); contrastive_long_jobs.py riga 292 (scontrol prima) e righe 164-165 (un solo check_output con timeout=30).",
+            "correzione_proposta": "Scrivere «secondo la regola fissata prima, il rischio 1 si riduce a un'interruzione momentanea all'avvio; restano non misurati gli altri nodi, le differenze d'ambiente elencate sotto e una risposta oltre i 30 secondi»."
+          },
+          {
+            "gravita": "minore",
+            "testo": "La frase «Il rischio che sacct non sia raggiungibile dai nodi è escluso per quel nodo e quel momento» parla dei nodi al plurale e usa «escluso». Così suona come una conclusione sul rischio, che riguarda i lanci futuri. Il log mostra un'osservazione puntuale: sul nodo lrdn3439 alle 15:53:38-41 sacct ha risposto. Detta così, può far abbassare la guardia a chi prepara la prima continuazione.",
+            "evidenza": "bozza riga 36; log righe 3 e 19-27 (nodo lrdn3439.leonardo.local, 04/12/2026 15:53:38, Q2 e Q1 UGUALE); review riga 85-90 (il rischio 1 riguarda la strada di rete fra i nodi di calcolo e il servizio d'accounting).",
+            "correzione_proposta": "Sostituire con «dal nodo lrdn3439, alle 15:53 del 04/12, sacct ha risposto in 0,27 secondi: su quel nodo una strada verso l'accounting c'era; per gli altri nodi e per altri momenti non è misurato»."
+          },
+          {
+            "gravita": "minore",
+            "testo": "Il riassunto di C-1 nel messaggio per la chat omette una condizione della definizione della review: la continuazione si prepara anche solo con la ricevuta PASSED in archivio. Omette anche il controllo pratico: nel campo cmd non deve comparire --dopo.",
+            "evidenza": "bozza riga 36: «C-1 (mai `--dopo`, continuazione preparata solo dopo aver letto `COMPLETED|0:0` dal login)»; review righe 48-50: «Preparare quello di una continuazione solo dopo `COMPLETED|0:0` della propria fase a 5.000 e con la ricevuta `PASSED` in archivio. Controllo pratico: nel campo `cmd` restituito non deve comparire `--dopo`.»",
+            "correzione_proposta": "Scrivere «C-1 (mai `--dopo`; continuazione preparata solo dopo `COMPLETED|0:0` della propria fase a 5.000 letto dal login e con la ricevuta `PASSED` in archivio)»."
+          },
+          {
+            "gravita": "minore",
+            "testo": "Anche il riassunto di C-2 è più corto della definizione. Nella review la parte operativa è inviare le altre due continuazioni solo quando nella cartella control/<CELLA>/ della prima compare release.json. Proprio dopo un esito A conviene ricordarla, perché la review giustificava C-2 come sonda di sacct e la chat potrebbe considerarla superata.",
+            "evidenza": "bozza riga 36: «C-2 (prima continuazione da sola)»; review righe 55-59: «Inviare la prima continuazione pronta; inviare le altre due solo quando nella sua cartella `control/<CELLA>/` compare `release.json`»; review riga 351: «La prima continuazione parte da sola e fa da sonda.»",
+            "correzione_proposta": "Scrivere «C-2 (prima continuazione da sola; le altre due solo dopo che in `control/<CELLA>/` della prima compare `release.json`)»."
+          },
+          {
+            "gravita": "minore",
+            "testo": "La voce di registro dice che la chat di lancio è già stata avvisata con l'esito. Il messaggio con l'esito è però la sezione 3 di questa stessa bozza, non ancora pubblicata né inviata. Fra i file elencati alla riga 14 manca anche una prova dell'avviso prima dell'invio.",
+            "evidenza": "bozza riga 13: «Chat di lancio avvisata prima dell'invio e con l'esito.»; bozza riga 31 (sezione 3 = messaggio ancora da inviare); prompt del compito: «La bozza NON e' ancora pubblicata».",
+            "correzione_proposta": "Scrivere la frase solo dopo aver inviato il messaggio, oppure «avvisata prima dell'invio; l'esito le viene mandato con il messaggio riportato qui»."
+          },
+          {
+            "gravita": "minore",
+            "testo": "Il titolo della voce, la riga dell'esito nella voce per decisioni.md e l'apertura del messaggio dicono al presente e in generale che dal nodo di calcolo la lettura del controllore riesce. Il log dimostra una sola riuscita, su un nodo e in un momento. È la frase della regola, ma nel titolo e nell'apertura del messaggio non è attribuita alla regola.",
+            "evidenza": "bozza riga 5 («dal nodo la lettura del controllore riesce»), riga 24 («dal nodo di calcolo, nell'ambiente dei training, la lettura del controllore restituisce la riga attesa»), riga 33 («A, dal nodo di calcolo la lettura di sacct del controllore riesce»); log riga 28.",
+            "correzione_proposta": "Usare il passato e il nodo, per esempio «esito A: da lrdn3439 la lettura del controllore è riuscita»."
+          },
+          {
+            "gravita": "nota",
+            "testo": "«Nell'ambiente del launcher/dei training» è un'approssimazione. La sonda carica moduli, venv ed export, ma non esegue code_dir_setup, che il launcher esegue prima di module purge (cd nel checkout, PYTHONPATH, WEARUSFM_CODE_*). La bozza lo dichiara correttamente fra i limiti (riga 10 e riga 37), quindi non serve una correzione.",
+            "evidenza": "contrastive_long_training.sbatch righe 13-24; lib_code_dir.sh righe 60-63; sonda_sacct_nodo_job.sbatch righe 40-50.",
+            "correzione_proposta": "Nessuna."
+          },
+          {
+            "gravita": "nota",
+            "testo": "Nel messaggio per la chat (riga 37) i limiti sono meno di quelli della sezione 1 (riga 10): mancano `set -e` e `--signal=B:USR1@180`. Dal codice nessuno dei due incide sulla lettura: set -e vale solo per la bash prima di exec, e il segnale arriva a 180 secondi dalla fine. L'omissione quindi non cambia nulla. Non ho trovato `--signal` nel launcher letto, quindi viene da altrove (costruttore o submitter): non l'ho verificato.",
+            "evidenza": "contrastive_long_training.sbatch (nessuna riga --signal; riga 24 exec python3); contrastive_long_jobs.py righe 297-304.",
+            "correzione_proposta": "Nessuna."
+          }
+        ],
+        "controlli_fatti": [
+          "Letta la bozza intera (40 righe), sezioni 1, 2 e 3.",
+          "Confrontati log del job (34 righe) e bozza: nodo lrdn3439, ora di inizio script 15:53:38, Q2 0.270 s, Q1 256 ms, riga letta, ESITO_SONDA=A, nome dell'accounting risolto, fine 15:53:41: tutto coerente.",
+          "Letto letture11_consuntivo_sonda_20261204.out.txt: invio 15:53:35, inizio 15:53:36, fine 15:53:41, 00:00:05, lrdn3439, billing=1 cpu=1 mem=2G, boost_qos_dbg, 34 righe e sha256 19130c2b... sul cluster: coerente con la bozza (righe 6-7, 20-22). La copia nel repository non l'ho ricalcolata.",
+          "Letto letture10_dopo_invio_20261204.out.txt: tre prime fasi PENDING (Priority) alle 15:53:47 e 0 job in debug: coerente con la bozza riga 12.",
+          "Ricalcolato il costo: 5 s x 1 core = 0,00139 ore, arrotondato a 0,0014; il massimo da nota (1 core x 5 min) è 0,083.",
+          "Confrontato lo script della sonda (righe 29-69) con il launcher (contrastive_long_training.sbatch righe 13-24), con lib_code_dir.sh (code_dir_setup righe 16-65) e con execute/cell_files/first_phase_pins del controllore (righe 149-177, 180-217, 274-324): differenze prima di sacct = set -e, code_dir_setup (cd, PYTHONPATH, variabili), cwd, require_binding, scontrol show job senza timeout, checked_allocation, mkdir di control, handler SIGUSR1, source_digest, runpy di prepare_recipes, import di contrastive_long_readout, letture e hash dei file. Nessuna di queste è una causa nuova di guasto di sacct non coperta dai limiti dichiarati, tranne che la bozza le riassume come «import del progetto e di torch».",
+          "Verificato che la riga sacct della sonda (script righe 59-60) coincide con quella del controllore (righe 164-165): stessi argomenti, text=True, timeout=30, strip().split('|').",
+          "Lette nella review le definizioni di C-1 (righe 48-54), C-2 (righe 55-63) e rischio 1 (righe 85-90) e confrontate con l'uso nella bozza (righe 9, 26, 36): rischio 1 usato in modo coerente; C-1 e C-2 riassunte in modo incompleto nella sezione 3.",
+          "Lette la regola di lettura della nota (righe 154-186) e la conseguenza fissata per l'esito A (riga 161): la bozza la riporta fedelmente nelle righe 9 e 26; nella riga 36 la stessa conclusione compare senza attribuzione.",
+          "Controllato se la sezione 3 contiene istruzioni o autorizzazioni: nessuna istruzione d'invio né autorizzazione; il rischio di abbassare la guardia sta nelle frasi «escluso» e «resta possibile un'interruzione momentanea», segnalate.",
+          "Non verificati: avviso alla chat prima dell'invio (nessuna prova fra i file letti), script_stdin_sha256 e codice_sha nel JSON del submitter, sha256 della copia locale del log, presenza di --signal nel costruttore."
+        ]
+      }
+    ],
+    "conteggi": {
+      "bloccanti": 0,
+      "minori": 8,
+      "note": 7
+    }
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Verifica"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "lente:regola",
+      "phaseIndex": 1,
+      "phaseTitle": "Verifica",
+      "agentId": "abd205a1051b2c231",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796396213506,
+      "queuedAt": 1796396213107,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "CONFERMATO",
+      "promptPreview": "Sei un lettore indipendente, in SOLA LETTURA. Non eseguire comandi, non contattare il cluster, non scrivere file: leggi solo i file indicati (percorsi assoluti) con Read.\nContesto: progetto WearUsFM, linea 3. Oggi, 04/12/2026, e' stato eseguito su Leonardo un job di prova piccolissimo, SONDA-SACCT-NODO-20261203 (job 66191620): dal nodo di calcolo fa la stessa lettura di sacct che il controllore de…",
+      "promptFramed": true,
+      "lastProgressAt": 1796396253539,
+      "tokens": 42097,
+      "toolCalls": 8,
+      "durationMs": 40032,
+      "resultPreview": "{\"verdetto\":\"CONFERMATO\",\"rilievi\":[{\"gravita\":\"nota\",\"testo\":\"La sezione 3 aggiunge una frase che non è nella colonna «Che cosa ne segue» della regola per A: «Il rischio che `sacct` non sia raggiungibile dai nodi è escluso per quel nodo e quel momento». È coerente con i limiti scritti nella nota («vale per un nodo e per un momento») e con quanto Q2 ha misurato, quindi non va corretta. È però l'un…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "lente:cifre",
+      "phaseIndex": 1,
+      "phaseTitle": "Verifica",
+      "agentId": "aa7b8390e3c8673d1",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796396213507,
+      "queuedAt": 1796396213107,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "DA_CORREGGERE",
+      "promptPreview": "Sei un lettore indipendente, in SOLA LETTURA. Non eseguire comandi, non contattare il cluster, non scrivere file: leggi solo i file indicati (percorsi assoluti) con Read.\nContesto: progetto WearUsFM, linea 3. Oggi, 04/12/2026, e' stato eseguito su Leonardo un job di prova piccolissimo, SONDA-SACCT-NODO-20261203 (job 66191620): dal nodo di calcolo fa la stessa lettura di sacct che il controllore de…",
+      "promptFramed": true,
+      "lastProgressAt": 1796396272911,
+      "tokens": 51297,
+      "toolCalls": 12,
+      "durationMs": 58561,
+      "resultPreview": "{\"verdetto\":\"DA_CORREGGERE\",\"rilievi\":[{\"gravita\":\"minore\",\"testo\":\"«(pubblicato, worktree pulito)» non è sostenuto da nessuna delle prove indicate. Né lo stato del submitter né il ledger registrano la pubblicazione del commit o la pulizia del worktree. Lo snapshot git dato a questa sessione mostra sul ramo 9cd11feb come ultimo commit e soltanto file non tracciati, creati dopo l'invio: non basta p…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "lente:portata",
+      "phaseIndex": 1,
+      "phaseTitle": "Verifica",
+      "agentId": "a0fdbd3e19a949893",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796396213507,
+      "queuedAt": 1796396213107,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "DA_CORREGGERE",
+      "promptPreview": "Sei un lettore indipendente, in SOLA LETTURA. Non eseguire comandi, non contattare il cluster, non scrivere file: leggi solo i file indicati (percorsi assoluti) con Read.\nContesto: progetto WearUsFM, linea 3. Oggi, 04/12/2026, e' stato eseguito su Leonardo un job di prova piccolissimo, SONDA-SACCT-NODO-20261203 (job 66191620): dal nodo di calcolo fa la stessa lettura di sacct che il controllore de…",
+      "promptFramed": true,
+      "lastProgressAt": 1796396326314,
+      "tokens": 71544,
+      "toolCalls": 11,
+      "durationMs": 111959,
+      "resultPreview": "{\"verdetto\":\"DA_CORREGGERE\",\"rilievi\":[{\"gravita\":\"minore\",\"testo\":\"Nel messaggio per la chat di lancio la frase sul rischio residuo presenta l'interruzione momentanea dell'accounting come l'unica possibilità rimasta. Lo stesso messaggio, e la sezione 1 alla riga 10, nominano però differenze non misurate: un altro nodo (la sonda ha girato su un solo nodo, preso dalla QOS di debug), un ambiente div…"
+    }
+  ],
+  "totalTokens": 164938,
+  "totalToolCalls": 31
+}

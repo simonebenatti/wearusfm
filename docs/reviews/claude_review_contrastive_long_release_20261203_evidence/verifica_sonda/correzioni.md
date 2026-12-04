@@ -114,3 +114,44 @@ P = `../prova_a_secco/prova_sonda_job.sh`.
   (`../leonardo/prova_generale_login_20261203.out.txt`): con bash 4.4, strumenti GNU, moduli e venv veri le due letture
   riescono e l'esito è N, come da regola fuori da un nodo di calcolo. Copre il limite «bash 3.2 e strumenti BSD» della
   prova a secco per il percorso in cui tutto funziona.
+
+## 04/12/2026, controllo prima dell'invio (8: 0 bloccanti, 1 minore, 7 note)
+
+Tre lettori in sola lettura sullo stato del giorno, non sullo script: tre «via». Uscita in
+`esito_controllo_prima_invio_20261204.json`. N = nota `../leonardo/sonda_sacct_nodo_20261203.md`.
+
+| Lente | # | Gravità | Rilievo | Che cosa ho fatto |
+|---|---|---|---|---|
+| comando | 1 | nota | Pubblicazione del commit e cartella dei log non verificabili in sola lettura | Verificati da me: `git ls-remote` prima dell'invio; cartella presente in `../leonardo/letture9_prima_dell_invio_20261204.out.txt` |
+| comando | 2 | nota | `--ssh` senza `-o ControlMaster=no` | Nessuna modifica: è la forma scritta nella nota e provata a secco |
+| stato | 1 | nota | Le prime fasi sono in attesa; la nota non chiede che una sia in esecuzione | Nessuna modifica |
+| stato | 2 | nota | SHA e impronta dello script non verificabili in sola lettura | Controllati dopo l'invio nello stato del submitter (`script_stdin_sha256`, `codice_sha`) |
+| regole | 1 | minore | Il via di Simone nomina la forma senza GPU: il reinvio con una GPU non è coperto | Accolto prima dell'invio. N, secondo aggiornamento del 04/12: in caso di rifiuto mi fermo e chiedo a Simone. Non è servito |
+| regole | 2 | nota | Passi promessi prima dell'invio ancora da fare | Fatti nell'ordine: avviso alla chat di lancio, letture, `squeue` delle 15:53:24, controllo dell'impronta dopo l'invio, SHA nel registro |
+| regole | 3 | nota | Il termine aggiornato cambia solo quando riferisco; la regola A/B/N è anche in `docs/decisioni.md`? | Riportata in `docs/decisioni.md` prima dell'invio (commit `9cd11feb`) |
+| regole | 4 | nota | La regola su «semplicione» non si applica alla lettera: l'agente non esiste più | Nessuna modifica: submitter e ledger comuni, un solo responsabile dell'invio |
+
+## 04/12/2026, verifica dell'esito prima di pubblicarlo (15: 0 bloccanti, 8 minori, 7 note)
+
+Tre lettori in sola lettura sulla bozza `bozza_esito_sonda_20261204.md` (voce di registro, voce per `docs/decisioni.md`,
+messaggio per la chat di lancio) contro log, letture e codice. Esito A confermato dalle righe grezze; log uguale, riga per
+riga, all'uscita dello script congelato. Uscita in `esito_verifica_esito_20261204.json`. Le correzioni sono nel testo
+pubblicato, non nella bozza, che resta com'era quando è stata letta.
+
+| Lente | # | Gravità | Rilievo | Correzione |
+|---|---|---|---|---|
+| regola | 1 | nota | Nel messaggio la frase «escluso per quel nodo e quel momento» non usa le parole della regola | Riscritta: vedi portata 2 |
+| regola | 2 | nota | «Le accortezze C-1 e C-2» invece di «le accortezze della review» | Registro: frase della regola fra virgolette, poi C-1 e C-2 nominate |
+| regola | 3 | nota | Fra i limiti mancava «non è misurato» sulle differenze di risorse | Registro: aggiunta, come nella nota |
+| cifre | 1 | minore | «(pubblicato, worktree pulito)» senza prova allegata | Registro: detto che le letture fatte prima non sono state salvate; allegato `../leonardo/controlli_locali_20261204.out.txt` (punta pubblicata, nessun file tracciato cambiato) |
+| cifre | 2 | minore | «Avvisata … con l'esito» scritto prima di averlo fatto | Messaggio inviato alle 16:00, prima di pubblicare la voce; nel registro le ore dei due messaggi |
+| cifre | 3 | nota | Impronta della copia del log non ricalcolabile dai lettori | Calcolata in `controlli_locali`: uguale a quella sul cluster |
+| cifre | 4 | nota | «Nessuna continuazione inviata» vale per la coda in due istanti | Registro: «alle 15:53:24 e alle 15:53:47 … nessuna continuazione in coda né nel ledger comune» |
+| portata | 1 | minore | Nel messaggio il rischio residuo sembrava l'unico rimasto | Messaggio: attribuito alla regola; elencato ciò che resta non misurato |
+| portata | 2 | minore | «Il rischio … dai nodi è escluso»: plurale e parola troppo forte | Messaggio e registro: «su quel nodo, alle 15:53 del 04/12, una strada verso l'accounting c'era» |
+| portata | 3 | minore | C-1 riassunta senza la ricevuta `PASSED` e senza il controllo sul campo `cmd` | Messaggio: C-1 per intero, come nella review |
+| portata | 4 | minore | C-2 riassunta senza la condizione su `release.json` | Messaggio: C-2 per intero; «l'esito A non sostituisce C-2» |
+| portata | 5 | minore | Come cifre 2 | Vedi cifre 2 |
+| portata | 6 | minore | Titolo, voce per le decisioni e apertura del messaggio al presente e in generale | Passato e nome del nodo: «dal nodo `lrdn3439` … è riuscita» |
+| portata | 7 | nota | «Ambiente dei training» è un'approssimazione: manca `code_dir_setup` | Registro e decisioni: «con i moduli e il venv del launcher», «senza `code_dir_setup`» |
+| portata | 8 | nota | Nel messaggio mancavano `set -e` e `--signal` fra le differenze | Messaggio: aggiunti |

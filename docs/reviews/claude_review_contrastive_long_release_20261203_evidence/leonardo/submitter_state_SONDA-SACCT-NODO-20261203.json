@@ -1,0 +1,42 @@
+{
+ "id": "SONDA-SACCT-NODO-20261203",
+ "creato": "2026-12-04T15:53:34+01:00",
+ "agente": "claude",
+ "campagna": "sonda-sacct-nodo-20261203",
+ "gpu_ore_stimate": 0.0,
+ "codice_sha": "9cd11feb83c90595790421a9a296db568613769d",
+ "sbatch": [
+  "sbatch",
+  "--parsable",
+  "--job-name=SONDA-SACCT-NODO-20261203",
+  "--comment=wearusfm:SONDA-SACCT-NODO-20261203",
+  "--no-requeue",
+  "--export=ALL,EXPECTED_SHA=9cd11feb83c90595790421a9a296db568613769d"
+ ],
+ "dopo": null,
+ "script_stdin": "docs/reviews/claude_review_contrastive_long_release_20261203_evidence/leonardo/sonda_sacct_nodo_job.sbatch",
+ "script_stdin_sha256": "fdd27402e27306a9dead0c343b0766fe72b39eb519e76e345951c800d8e8a943",
+ "stato": "sottomesso",
+ "storia": [
+  {
+   "quando": "2026-12-04T15:53:34+01:00",
+   "stato": "prenotato"
+  },
+  {
+   "quando": "2026-12-04T15:53:34+01:00",
+   "stato": "in_sottomissione"
+  },
+  {
+   "quando": "2026-12-04T15:53:35+01:00",
+   "stato": "sottomesso",
+   "job_slurm": 66191620,
+   "uscita": 0,
+   "stdout": "66191620\n",
+   "stderr": ""
+  }
+ ],
+ "job_slurm": 66191620,
+ "uscita": 0,
+ "stdout": "66191620\n",
+ "stderr": ""
+}
