@@ -7455,3 +7455,10 @@ Piano: `docs/scaling_control30m_early_execution_20261121.md`.
 ## 22/11/2026 — Anticipo30M: checkout separato65111647 inviato
 
 Eseguito rilascio APPROVATO4133cc97 sul codiceabfaf64e. Dopo ripristino autenticazioneSSH, gatepositivo conWORK33,9093GiB, prerequisito64835246COMPLETED, ID/output assenti. Gate e righe pubblicati662646be conSHA remotoverificato prima dell'esecuzione. Deploycodiceabfaf64e, checkout65111647 accettato09:40:06Europe/Rome,2CPU/4G/5min. Comando preparato da mac_launcher_command.py ed eseguito direttamente dai campicmd/workdir. Nessunaestrazione ancora inviata in questa fotografia; seguono dopo raccoltaCOMPLETED0:0, conledgercontrollato e stesse3ID/usciteoriginarie. Nessun cambio al300M, codice/pin/budget/criteri invariati. Unico costoaggiunto il checkout giàapprovato0,266667coreh con margine; no retry o duplicati.
+
+
+## 04/12/2026 — Linea 3: tetto dei sei training contrastivi alzato da 131 a 155 GPU-ore (Simone)
+
+Simone, 04/12 alle ~16:20, in chat con Claude (operatore della linea 3): «Alza il tetto se necessario»; alla scelta proposta (+12 → 143, +24 → 155, lasciare 131) ha risposto +24. Il tetto firmato il 03/12 (D-3) era 131 GPU-ore, con inviluppo dichiarato 133,4, per i sei training `contrastive-long-20261203` una volta ciascuno.
+**Nuovo tetto: 155 GPU-ore.** La riserva di 24 GPU-ore copre il rifacimento di due fasi a 5.000 (circa 11,7 GPU-ore ciascuna) o equivalente. Il motivo è il rischio della prima lettura dal vivo del layout DDP all'aggiornamento 5.000 (fail-closed).
+Non autorizza retry ciechi: un rilancio parte solo dopo la lettura della causa del guasto, con ID logico nuovo e voce nel registro; vale il perimetro del 03/12 (nessun cambio di codice, ricette o λ). Le altre condizioni D-3 restano invariate. Il consuntivo si scrive a fine campagna.
