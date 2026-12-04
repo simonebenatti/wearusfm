@@ -1,0 +1,153 @@
+# Rapporto dell'agente «review:allineamento» (workflow wf_167e2f98-f39, 04/12/2026)
+
+## Sintesi
+
+Punto 2, allineamento (sezioni 3 e 6). Il disegno regge: sorgenti e ricevute confermano che `e = 10j+9` e `EMG[e-255:e+1]` sono ciò che TEMPONet ha imparato (finestra che finisce all'ultimo campione del blocco, bersaglio = media del blocco), che la patch FM prende i blocchi validi col centro `10j+5` in `[s+50p, s+50(p+1))` con denominatore pari ai blocchi validi, e che col crop `6 <= p < 154` la storia di 256 campioni resta dentro la finestra per ogni sfasamento di s (primo campione letto fra s+49 e s+58, ultimo fra s+7694 e s+7703). I numeri dell'esempio s=7, p=6 tornano con la `window_pose` vera; la ricorsione dell'EMA coincide con `ema_windows`.
+Non regge un punto, ed è l'unico bloccante: tutti i controlli di parità della sezione 6 sono funzioni della sola cache FM, e l'unico confronto su TEMPONet («`predict` ... su identici input») non scopre un errore di indice o di scala, perché `predict` riceve `ends` e `fw` dal chiamante. Endpoint traslati di un blocco, registrazione sbagliata, fattore omesso, giunti permutati o patch traslate lascerebbero intatti E_dyn storici, conteggi, MAE pooled e uguaglianza dei target. Bastano due frasi: un oracolo di posa sul pannello intero che passa per la stessa lista di endpoint di TEMPONet, e il confronto con `predict` per chiavi (utente, stem, j) con ingressi ricostruiti dal codice originale.
+Il resto è minore: l'esempio col blocco centrale invalido è cieco con un oracolo lineare; le finestre reali risultano tutte in griglia (s multiplo di 400, dedotto dal codice), quindi il caso fuori griglia è solo sintetico; politica delle mani non sollecitate e identità delle celle fra i due sistemi vanno scritte; l'EMA ha tre differenze dall'originale da dichiarare.
+Script di verifica (solo funzioni estratte da git, nessun dato reale): /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/check_alignment.py
+
+## Verifiche
+
+1. [confermata] 3.4: «Per j, porre e=10j+9, ultimo campione del blocco. Ingresso EMG[e-255:e+1] nella stessa registrazione»
+   Evidenza: 0c19c4b src/wearusfm/harness/emg2pose_regression.py:96-104 (`train_blocks`: «La finestra finisce in 10 j + 9; il bersaglio e' la media del blocco», `end = block * j + block - 1`, filtro `end >= window - 1`), :107-108 (`block_end`); 0c19c4b scripts/temponet_emg2pose.py:85 (`self.win = torch.arange(-(R.WINDOW - 1), 1)`), :91-99 (`gather`), :114 (`ends.append(store.offset[i] + R.block_end(j))`). Script: per e=329 il gather legge 74..329, 256 campioni.
+
+2. [confermata] 3.4: «Il modello ha appreso la media dei dieci campioni da questa storia»
+   Evidenza: 0c19c4b scripts/temponet_emg2pose.py:116 `ys.append(np.asarray(blocks[j], dtype=np.float16))`; 0c19c4b src/wearusfm/ingest/emg2pose_pose.py:130-139 (`block_reduce`: media di 10 campioni, float16). Letto nel codice; il piano dice altro (docs/temponet_emg2pose_plan.md:64 «la posa all'ultimo campione della finestra»): vale il codice. Il training usa solo j multipli di 8 (`TRAIN_STRIDE_BLOCKS = 8`, regression.py:34); predire su ogni j non cambia la semantica.
+
+3. [confermata] 3.4: «int16 → FP32 moltiplicato per 10^k/int16_scale con k=0, stesso denormalizzatore del checkpoint, eval in FP32, TF32 spento», 16 canali in ordine nativo
+   Evidenza: scripts/temponet_emg2pose.py:75 (`self.factor = torch.tensor([10.0 ** k / m[2] ...], dtype=torch.float32)`), :292 (predict: `.float() * fw[...]`), :301-302 (`allow_tf32 = False`), :420 (`torch.save(eval_model.state_dict(), out / "model_final.pt")`, cioè il Denorm con buffer mu, sd); scripts/temponet_db8.py:302-316; f3484c2b train_20261111/run.json `scale_exponent_k: 0`; eval_20261111/eval.json `k: 0`. Nessun riordino dei canali in `HostStore` (:77-83).
+
+4. [confermata] 3.3: patch con intervallo semiaperto [s+50p, s+50(p+1)); blocchi validi col centro convenzionale 10j+5 nell'intervallo
+   Evidenza: 288d7960 src/wearusfm/data/pose_targets.py:145 (`np.ceil(np.arange(n_patches + 1) * (patch_ms / 1000.0) * fs - 1e-9)`), :156, :167 (`centers = j * BLOCK + half`), :168 (`searchsorted(..., side="right") - 1`), :169 (`centers >= bounds[0]) & (centers < bounds[-1]) & valid`). Script: `patch_bounds(160, 25, 2000) == 50*p` per p=0..160: True; con s=5 il centro 305 cade nella patch che comincia a 305 e 355 è escluso.
+
+5. [confermata] 3.4: «La media ha denominatore pari al loro numero effettivo, anche se inferiore a cinque»
+   Evidenza: pose_targets.py:175-178 (`np.add.at(cnt, pj, 1)`, `acc[has] / cnt[has, None]`). Script con la funzione vera: s=7, p=6, j=33 invalido → j [31,32,34,35], denominatore 4.
+
+6. [confermata] 6: esempio «s=7,p=6: intervallo [307,357), centri 315,325,335,345,355, fini 319,329,339,349,359; invalidando j=33 restano 319,329,349,359»
+   Evidenza: Script (replica confrontata con `window_pose` vera su due codifiche): intervallo [307,357), j [31..35], centri [315,325,335,345,355], fini `block_end` [319,329,339,349,359]; con j=33 invalido fini [319,329,349,359]. Altro s scelto da me: s=13 → j [31..35], primo campione letto s+51; s=5 → j [30..34], fini 309..349, primo letto s+49; s=1995 → j [229..233].
+
+7. [confermata] 3.4: «Con il crop6 la storia di ciascuna uscita valutata è interna ai 4 s» (e dentro la registrazione)
+   Evidenza: Script, per r = s mod 10 da 0 a 9: primo campione letto s+54,53,52,51,50,49,58,57,56,55; ultimo s+7699,...,7694,7703,7702,7701,7700; 740 blocchi valutati per finestra. Caso peggiore: primo s+49 (r=5), ultimo s+7703 (r=6), entrambi in [s, s+7999]. Con p>=5 il caso r=5 leggerebbe s-1: il crop 6 è il minimo che basta. Dentro la registrazione: la finestra [s, s+8000) sta nel tratto (pose_eval.py:109; pretraining_loader.py:337-341). Dedotto: sul pannello reale (s multiplo di 400) primo s+54, ultimo s+7699.
+
+8. [confermata] 3.1: «Non ... oltrepassare una discontinuità nella lettura dei 256 campioni»
+   Evidenza: Dedotto dal codice: la storia è interna alla finestra (riga sopra) e la finestra è interna a un tratto senza salti: `split_at_gaps=True` in `signed_config` (pretraining_loader.py:99), tratti tagliati ai `gaps` (:179-183), `window_at` scarta `stop > e` (:339-341).
+
+9. [confermata] 3.1: «18.548 finestre, 160 patch per finestra, 2.000 Hz, al più 10 finestre di 4 s per registrazione», 15 utenti
+   Evidenza: 2930d7d6 results/infra/consolidation_long_20261105/execution/receipts/LONG-G49046-pose-val-20261105.json:198-200 (`n_recordings` 1950, `n_users` 15, `n_windows` 18548); 288d7960 scripts/consolidation_long_pose_runtime.py:101 (`n_windows: 10, window_s: 4.`); scripts/pose_temponet/data.py:84 (forma (160, 20)); plan_controls.json `inputs.cache_val` users 15, windows 18548.
+
+10. [parziale] 3.1: ogni indice va associato al campione iniziale assoluto s; griglia del loader storico
+   Evidenza: `meta["start"] = int(w.start)` (pose_eval.py:185) è l'indice assoluto in `data_int16.npy` (pose_targets.py:156 «assoluti, in campioni grezzi»). Dedotto, non letto sui metadati reali: s è multiplo di 400 per tutte le finestre, perché `st = max(int(round(anchor + k * cfg.align_ms / 1000.0 * fs)), s)` (pretraining_loader.py:336) con ancora 0: il sidecar di emg2pose non ha `trials` (ingest/emg2pose.py:153-156; loader :177-178 → `[(0, arr.shape[0])]`). Il protocollo non lo dice e non lo controlla.
+
+11. [parziale] 3.3: «Usare le statistiche train comuni ai due lati»
+   Evidenza: FM: `per_side: False` imposto (consolidation_long_pose_runtime.py:101; pose_temponet/data.py:77), SHA 757f2aee... in plan_controls.json:57. TEMPONet: `pose_stats_all` legge la chiave `all` (emg2pose_regression.py:133-139) dallo stesso percorso (run.json `args.pose_root` = cartella di plan_controls.json:56). Non registrato: lo SHA del file al momento del training TEMPONet (run.json non lo contiene); i buffer mu/sd stanno nel checkpoint.
+
+12. [confermata] 3.3: «pose_valid[j] richiede tutti i dieci campioni validi, incluso il margine storico attorno agli zeri»
+   Evidenza: 0c19c4b src/wearusfm/ingest/emg2pose_pose.py:121-127 (`invalid_rows`: `bad |= distance_to(z) <= zero_margin_samples`), :139 (`v.all(axis=1)`). TEMPONet in training ha letto lo stesso `pose_valid.npy` (temponet_emg2pose.py:110-113).
+
+13. [parziale] 3.2/3.3: maschera centrale storica, `key_time_valid`, politica per le mani non sollecitate, regola unprompted
+   Evidenza: `central_support` = `mask[:, 6:-6]` limitata alle lunghezze (pose_temponet/data.py:43-55; pose_temporal_readout.py:195-199); `key_time_valid` deve coincidere con le patch reali (data.py:51-54). L'archivio è estratto con `PoseStore(Path(...))` (runtime:121), cioè `include_unprompted=True` (pose_targets.py:45): mani non sollecitate INCLUSE. TEMPONet è allenata senza filtro sulla mano (block_index, :102-119). Il protocollo scrive «politica congelata» senza dire quale; il meta della cache non ha `moving_hand` (pose_eval.py:184-185).
+
+14. [confermata] 3.5: uguaglianza fra il file delle predizioni e `val.npz["pred"][:,6:154,:]` da FP32 a float64, «come nel produttore»
+   Evidenza: scripts/consolidation_long_pose_runtime.py:275 `prediction = held["pred"][:, P.OFFSET:-P.OFFSET].astype(np.float64)`; `OFFSET = 6` (tokenizer_pose_readout.py:30), `CROP = 6` (pose_temponet/data.py:13).
+
+15. [confermata] 3.5: «Tutti i modelli leggono le stesse colonne nell'ordine JOINTS dell'ingest»
+   Evidenza: `JOINTS` in emg2pose_pose.py:51-52; il bersaglio FM e quello di TEMPONet vengono dalle stesse colonne di `pose_200hz_f16.npy` (pose_targets.py:176-178; temponet_emg2pose.py:116), senza riordini.
+
+16. [confermata] 6: E_dyn storici 0,7786289843513977 e 0,7859020004638595; 8.329 selezionate, 8.327 supportate, 166.540 celle, 20.119.920 elementi, 15 utenti
+   Evidenza: 288d7960 results/infra/pose_temponet_execution_20261120/launcher/TCNH-preflight-20261120.json:25-49; scripts/pose_temponet/metrics.py:13-21; 2930d7d6 LONG-FIT-G49046-pose-20261105.json `/cells/trained_head/analysis/groups/dynamic/centered`: centered_mse_ratio 0.7786289843513977, n_windows 8327, n_window_joints 166540, n_valid_elements 20119920, n_users 15; n_selected_windows 8329.
+
+17. [confermata] 6: «MAE FM pooled su tutte le finestre 0,24289918836129762 radianti»
+   Evidenza: 2930d7d6 LONG-FIT-G49046-pose-20261105.json, campo `/cells/trained_head/analysis/groups/all/mae_rad` = 0.24289918836129762 (n_selected_windows 18548). Il valore non compare nel preflight né in plan_controls.json.
+
+18. [confermata] 3.2: soglia dinamica 0,2574231028556824 su `pose_var` dell'intera finestra
+   Evidenza: scripts/tokenizer_pose_readout.py:31 `THRESHOLD = 0.2574231028556824`; `pose_var` calcolata sull'intera finestra in pose_eval.py:183; metrics.py:92.
+
+19. [confermata] 6: «18.548 × 148 × 5 = 13.725.520» e «18.548 × 800 = 14.838.400» endpoint
+   Evidenza: Script: 13725520 e 14838400. Le finestre di una registrazione non si sovrappongono (pose_eval.py:119-123), quindi nessun endpoint doppio. Dalla ricevuta LONG-FIT gli elementi nel conteggio centrato del gruppo `all` sono 41.194.560 su 54.902.080 (75,0%): gli endpoint con etichetta sono meno del massimo.
+
+20. [parziale] 5: EMA «z₀=p₀, poi zⱼ=α·zⱼ₋₁+(1−α)·pⱼ», griglia 200 Hz, reset a ogni finestra, α del report 64169772
+   Evidenza: Ricorsione identica: emg2pose_regression.py:151-153; script: uguaglianza esatta con `ema_windows`. α: eval.json `alpha`, 20 valori fra 0,89 e 0,97. Differenze dall'originale non dichiarate: (i) originale 1.000 istanti per finestra ufficiale di 5 s col primo istante già valutato (regression.py:78-81), qui 745 stati, 5 blocchi di riscaldamento, 740 valutati (script; peso residuo di p₀ al primo istante valutato 0,56-0,86); (ii) bersaglio originale = angolo esatto all'istante (`targets = angles[inst]`, emg2pose_eval_targets.py, `process`), qui media di blocco; (iii) α scelti sul MAE degli stessi 15 utenti (`tune_alpha_windows(Pv, Yv)`, temponet_emg2pose.py:498).
+
+21. [parziale] 5: «Aggiornare anche sugli istanti con etichetta invalida», «niente reset ... su un buco delle etichette»
+   Evidenza: Coerente con «Le etichette ... mai nel forward», ma senza corrispettivo nell'originale: le finestre ufficiali non hanno istanti invalidi (`instants_all_valid`, emg2pose_eval_targets.py `process`; `official_window_starts` usa solo tratti senza fallimenti, regression.py:66-75). È una regola nuova, non un riuso.
+
+22. [parziale] 6: «Confrontare ... le singole predizioni ... con `predict` del commit TEMPONet originale su identici input»
+   Evidenza: `def predict(model, store: HostStore, ends, fw, device, batch=EVAL_BATCH)` (temponet_emg2pose.py:282-294): indici finali e fattori arrivano dal chiamante. Con gli stessi `ends`/`fw`/tensori il confronto prova solo il forward e la denormalizzazione, non indici né scala. Vedi rilievo A-1.
+
+23. [parziale] 6: i controlli di «Parità delle coordinate» proteggono il confronto
+   Evidenza: Sono tutti funzione della cache FM e dei due array storici: `historical_reference_gate(data, post_ridge, trained_head)` (scripts/pose_temponet/metrics.py:169-198). Nessuno legge EMG o uscite di TEMPONet; l'unica condizione su TEMPONet è «finite in ogni elemento ammesso».
+
+24. [confermata] 2/6: stesse registrazioni e stessi alberi di dati per i due sistemi
+   Evidenza: TEMPONet run.json: `processed_root` /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose, `pose_root` .../emg2pose_pose, `n_val_recordings` 1950; FM: LONG-G49046-pose-val-20261105.json:92, :274 (stessi alberi), :198 `n_recordings` 1950. Identità dei byte a oggi non verificabile da qui (vedi domande).
+
+## Rilievi
+
+### A-1 (bloccante): Sul pannello reale nessun controllo prescritto scopre un errore di indice, scala o ordine del solo ramo TEMPONet; «identici input» è ambiguo
+
+Evidenza: I numeri di parità della sezione 6 dipendono solo da val.npz e dai due array storici (metrics.py:169-198). `predict(model, store, ends, fw, ...)` (0c19c4b scripts/temponet_emg2pose.py:282) riceve `ends` e `fw` dal chiamante. Le «prove dell'adattatore» sono casi sintetici del futuro pacchetto. Nove errori del solo ramo TEMPONet, tutti con E_dyn storici, conteggi, MAE pooled e uguaglianza dei target intatti:
+1) endpoint traslati di un blocco (e=10(j+1)+9): solo «predizioni scambiate/traslate rifiutate da un oracolo sugli indici» (sintetico); sul reale nessuno.
+2) fine in 10j+5 invece di 10j+9: solo una prova unitaria sulle «cinque fini 319,329,339,349,359»; sul reale nessuno (effetto 2 ms, invisibile nei punteggi).
+3) blocchi indicizzati rispetto a s: solo «finestra a offset non multiplo di dieci» (sintetico); sul reale è innocuo se s è multiplo di 10 (A-3).
+4) registrazione sbagliata, per esempio l'indice `recording` della cache (ordine utente, sessione, stem: pose_eval.py:76,185) usato su uno store in altro ordine (`subset` ordina per filename, :307-312): «bordo di registrazione e nessuna contaminazione fra utenti» è sintetica; sul reale nessuno. Esito: E_dyn di TEMPONet vicino a 1 e G molto positivo, senza allarme.
+5) fattore omesso o k sbagliato: «scale diverse per registrazione» (sintetica); `predict` prende `fw` dal chiamante; sul reale nessuno.
+6) giunti permutati a valle di `predict`: «ordine/segno dei 20 giunti» (sintetica); sul reale nessuno.
+7) denormalizzazione doppia o assente: RILEVATO dal confronto con `predict` originale, con qualunque lettura di «identici input». È l'unico coperto.
+8) media di patch che include blocchi con etichetta invalida o divide per 5: «Blocco parziale con un blocco centrale invalido» (sintetica, e cieca all'inclusione: A-2); sul reale nessuno.
+9) patch traslata di una posizione o righe in ordine diverso dalla cache: oracolo sintetico; sul reale nessuno.
+Il protocollo non prescrive nemmeno un numero storico del ramo TEMPONet.
+
+Modifica minima: Due frasi in sezione 6.
+(a) In «Parità delle coordinate»: «Oracolo di posa sul pannello intero, prima dell'inferenza: eseguire il ramo TEMPONet completo (manifest, lista degli endpoint e, riduzione per patch, ordine di righe, patch e giunti) sostituendo la rete con la lettura di `pose_200hz_f16[(e−9)/10]` della stessa registrazione, con errore se e−9 non è multiplo di 10 o il blocco non è valido; il risultato standardizzato deve coincidere con `val.npz["target"][:,6:154,:]` su `central_support`, con gli stessi cast.» Copre 1, 2, 3, 6, 8, 9. Solo CPU e file di posa.
+(b) Sostituire «su identici input» con «a parità di chiave (utente, stem, j): il riferimento ricostruisce da sé ingressi, indici finali e fattori con `HostStore`, `block_end`, `store.offset` e `store.factor` del commit 0c19c4b, senza ricevere tensori, `ends` o `fw` dal nuovo adattatore». Copre 1, 2, 4, 5, 7.
+
+### A-2 (minore): L'esempio col blocco centrale invalido è cieco con un oracolo lineare
+
+Evidenza: Script: media di j su {31,32,33,34,35} = 33,0 e su {31,32,34,35} = 33,0. Se l'oracolo della prova è lineare nel tempo (una rampa), includere per errore il blocco invalido j=33 dà lo stesso valore; la prova distingue solo il denominatore fisso a 5 (26,4).
+
+Modifica minima: In «Prove dell'adattatore»: «blocco invalido non centrale (per esempio j=32) oppure oracolo non lineare in j».
+
+### A-3 (minore): Sul pannello reale le finestre risultano tutte in griglia: il caso fuori griglia è solo sintetico e manca un controllo su s
+
+Evidenza: Dedotto dal codice, non letto sui metadati della cache: `st = max(int(round(anchor + k * cfg.align_ms / 1000.0 * fs)), s)` (pretraining_loader.py:336), `align_ms = 200` (:64), ancora 0 perché il sidecar di emg2pose non scrive `trials` (ingest/emg2pose.py:153-156; loader :177-178). Quindi s è multiplo di 400: ogni patch contiene esattamente i 5 blocchi che la ricoprono, fini s+50p+9 ... s+50p+49, e l'appartenenza per inizio, centro o fine del blocco coincide. L'esempio s=7 non si presenta mai sui dati reali.
+
+Modifica minima: In 3.1 aggiungere: «atteso s multiplo di 400 per tutte le 18.548 finestre; contare le eccezioni e fermarsi se ce ne sono». In sezione 6 precisare che «finestra a offset non multiplo di dieci» è una prova sintetica.
+
+### A-4 (minore): Politica delle mani non sollecitate non nominata; identità delle celle fra i due sistemi non scritta
+
+Evidenza: 3.2 dice «politica congelata per le mani sollecitate» e 3.3 «incluse regola unprompted e maschera» senza dire quale. L'archivio è estratto con `PoseStore(Path(...))` (consolidation_long_pose_runtime.py:121), default `include_unprompted=True` (pose_targets.py:45); il meta della cache non porta `moving_hand` (pose_eval.py:184-185). La parità delle maschere la fissa di fatto, ma il testo lascia la scelta a chi implementa. Manca anche la frase che obbliga TEMPONet a passare dallo stesso valutatore con lo stesso supporto: oggi lo garantisce solo `_bootstrap_group` («paired centered support counts differ», «paired target denominator differs», consolidation_long_pose.py).
+
+Modifica minima: In 3.2: «mani non sollecitate incluse, come nell'estrazione storica (`include_unprompted=True`)». In 4 o 6: «le due predizioni passano dallo stesso valutatore con lo stesso `central_support`; per utente devono coincidere fra i due sistemi n_windows, n_window_joints, n_valid_elements e il denominatore del bersaglio».
+
+### A-5 (minore): EMA: inizio non formulato e tre differenze dall'originale non dichiarate
+
+Evidenza: Ricorsione identica a `ema_windows` (emg2pose_regression.py:151-153; script). Differenze: originale 1.000 istanti per finestra di 5 s col primo già valutato (:78-81), qui 745 stati, 5 blocchi di riscaldamento e 740 valutati (peso residuo di p₀ al primo istante valutato 0,56 con α 0,89, 0,77 con 0,95, 0,86 con 0,97); bersaglio originale esatto al campione, qui media di blocco; nell'originale nessun istante senza etichetta (`instants_all_valid`), qui circa un quarto degli elementi del crop è fuori supporto (41.194.560 su 54.902.080 nel conteggio centrato della ricevuta LONG-FIT); α scelti sul MAE degli stessi 15 utenti (temponet_emg2pose.py:498). «Primo j con storia interamente disponibile» non ha formula.
+
+Modifica minima: In 5: scrivere «primo j con 10j+9−255 ≥ s» e una riga: «rispetto al report 64169772 cambiano la finestra (4 s contro 5 s), il bersaglio (media di blocco contro campione esatto) e la presenza di istanti senza etichetta, su cui l'EMA si aggiorna comunque; gli α sono stati scelti sugli stessi 15 utenti».
+
+### A-6 (nota): Il piano di TEMPONet descrive il bersaglio in modo diverso dal codice; il MAE storico di 15,39° non è un'ancora per il nuovo percorso
+
+Evidenza: 0c19c4b docs/temponet_emg2pose_plan.md:64 «Bersaglio: la posa all'ultimo campione della finestra»; il codice allena sulla media del blocco (temponet_emg2pose.py:116; regression.py:98-99). Il protocollo segue il codice: corretto. La valutazione originale usa finestre ufficiali e angolo esatto al campione (eval.json `val.raw.mean_over_users_deg` 15.386747271420479, 12.468 finestre, 1.609 registrazioni): supporto e bersaglio diversi.
+
+Modifica minima: Nessuna obbligatoria. Facoltativo: citare `train_blocks` del commit 0c19c4b come fonte della frase «ha appreso la media dei dieci campioni».
+
+### A-7 (nota): Esiste un numero storico di TEMPONet con la stessa semantica del nuovo percorso, non usato
+
+Evidenza: f3484c2b train_20261111/history.json, epoca 19: `val_mae_raw_deg` 15.627345903871795, calcolato con `block_index(vstore, pose_root, VAL_EPOCH_STRIDE_BLOCKS)` (fine 10j+9, bersaglio media del blocco, blocchi validi, j multipli di 4) su `n_val_windows_epoch` 4376498 e 1.950 registrazioni di validazione (run.json), le stesse 1.950 dell'estrazione FM. Il modello di quell'epoca è `model_final.pt` (:413-420). Costo storico: 13,1 s di inferenza più 142,7 s di caricamento. Inoltre run.json non registra lo SHA di `pose_stats.json`: i buffer mu/sd del checkpoint non sono legati al pin 757f2aee.
+
+Modifica minima: Facoltativo, una frase in «Parità delle coordinate»: «ricalcolare col nuovo percorso `val_mae_raw_deg` dell'epoca 19 (15,627345903871795°, 4.376.498 blocchi) e verificare che i buffer mu/sd del checkpoint coincidano con `all.mean/std` del file 757f2aee in FP32».
+
+### A-8 (nota): Il «campione deterministico di finestre» del confronto con `predict` non è definito
+
+Evidenza: Sezione 6: «Confrontare su un campione deterministico di finestre» senza numero né regola di scelta, mentre per le figure la regola c'è (SHA-256 della chiave).
+
+Modifica minima: Aggiungere la regola: per esempio le prime N finestre per digest della chiave `realpose-v1|window|...`, con almeno una per utente, una con blocchi invalidi nel crop e una con s=0.
+
+## Domande aperte
+
+- Tutti i 18.548 `meta["start"]` di val.npz sono multipli di 400? L'ho dedotto dal loader e dall'ingest, non letto: la cache sta sul cluster e non l'ho aperta.
+- I sidecar `metadata.json` di emg2pose su disco sono davvero senza `trials`, cioè scritti dalla versione dell'ingest che ho letto a 288d7960? Da questo dipende l'ancora 0 della griglia.
+- I buffer mu/sd dentro `model_final.pt` coincidono con `all.mean/std` del `pose_stats.json` con SHA 757f2aee...? Il run.json di TEMPONet registra solo il percorso, non lo SHA.
+- Quante celle di patch del crop hanno da 1 a 4 blocchi validi? Le ricevute danno solo gli elementi validi totali; il numero dice quanto pesa sui dati reali la regola del denominatore.
+- Gli alberi `data/processed/emg2pose` e `emg2pose_pose` su $SCRATCH hanno oggi gli stessi byte del 05/11 (estrazione FM) e dell'11/11 (training TEMPONet)? La ricevuta LONG-G49046-pose-val conserva gli stati dei file sorgente, ma da qui non posso confrontarli.
+- Se si adotta l'ancora di A-7: uno sfasamento di un blocco sposta `val_mae_raw_deg` più della tolleranza scelta? Stimo di sì (ordine 0,001-0,01°), ma è una stima, non una misura; il confronto per chiavi di A-1(b) non dipende da questa risposta.

@@ -1,0 +1,44 @@
+# Letture in sola lettura su Leonardo (login), comando unico
+2026-12-04 16:03:23 CET
+## ls -l
+-rw-r--r--. 1 sbenatti interactive       7377 2026-11-12 15:38 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+-rw-r--r--. 1 sbenatti interactive    5674462 2024-06-12 16:51 /leonardo_work/IscrB_WearUsFM/data/raw/emg2pose_mini/emg2pose_metadata.csv
+-rw-r--r--. 1 sbenatti interactive 4593977338 2026-11-05 22:52 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_long_20261105/49046/pose/val/val.npz
+-rw-r--r--. 1 sbenatti interactive  418440754 2026-11-06 17:35 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_long_20261105/fits/pose/49046/post_ridge.predictions.npz
+-rw-r--r--. 1 sbenatti interactive  234048726 2026-11-06 17:35 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_long_20261105/fits/pose/49046/trained_head.predictions.npz
+-rw-r--r--. 1 sbenatti interactive     313772 2026-11-11 15:09 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/temponet_emg2pose/train_20261111/model_final.pt
+## sha256sum
+d2d4bed9887ad3e3eb7441ef442fc8b680f3841691d354414304b7764dac3582  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/temponet_emg2pose/train_20261111/model_final.pt
+9dbd52a0cf05c37e5ea989175d055f33bdd8482426438f028c17f29c8701c0d3  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_long_20261105/fits/pose/49046/trained_head.predictions.npz
+757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e  /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+36bab32e5a53cf73640f3ee567404a5a70aa8ecbcb27ce843f24666e4804ce4f  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_long_20261105/49046/pose/val/val.npz
+## cartelle utente negli alberi su SCRATCH (EMG processato; posa, che contiene anche pose_stats.json)
+193
+194
+## una registrazione di validazione (utente 1f6de69ab3): date di ultima modifica
+2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-10_left
+/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/u1f6de69ab3/2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-10_left:
+total 476
+-rw-r--r--. 1 sbenatti interactive 466848 2026-11-12 15:40 pose_200hz_f16.npy
+-rw-r--r--. 1 sbenatti interactive   5358 2026-11-12 15:40 pose_meta.json
+-rw-r--r--. 1 sbenatti interactive  11796 2026-11-12 15:40 pose_valid.npy
+
+/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose/u1f6de69ab3/2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-10_left:
+total 3668
+-rw-r--r--. 1 sbenatti interactive 3733952 2026-11-12 15:50 data_int16.npy
+-rw-r--r--. 1 sbenatti interactive   17030 2026-11-12 15:50 metadata.json
+
+# Seconda lettura in sola lettura su Leonardo (login): esiste una copia di emg2pose processato su WORK?
+2026-12-04 16:48:30 CET
+## cartelle emg2pose* sotto WORK/data/processed (sola lettura)
+ls: cannot access '/leonardo_work/IscrB_WearUsFM/data/processed/emg2pose*': No such file or directory
+## elenco di WORK/data/processed
+camargo2021
+capgmyo
+csl_hdemg
+grabmyo
+ninapro_db5
+putemg
+## cartelle emg2pose* sotto SCRATCH/data/processed
+/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose
+/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose

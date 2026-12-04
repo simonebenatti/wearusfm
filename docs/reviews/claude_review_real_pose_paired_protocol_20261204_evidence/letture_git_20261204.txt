@@ -1,0 +1,176 @@
+# Letture git (Mac), 2026-12-04 17:10:06 CET
+## ultimo git fetch (data di FETCH_HEAD)
+2026-12-04 17:09:56 CET
+## punte dopo git fetch: ramo di GPT, main
+250bb2f0df7b39dad3e83aa49d146b01ffb3570e
+c47e65577e28c848ed5efe3a4abdda6ec1ed7d9c
+## file cambiati fra il commit del protocollo e la punta del ramo di GPT
+ docs/claude_GPT_shared | 2 ++
+ 1 file changed, 2 insertions(+)
+## 0c19c4b antenato di 288d7960? (0 = si', 1 = no)
+1
+## file TEMPONet presenti sul ramo della proposta (conteggio su cinque percorsi)
+0
+## blob dei cinque file a 0c19c4b
+100644 blob a99ba21309745cfca661280c4a41f4a7e378848d	scripts/temponet_db8.py
+100644 blob ba8f17db8a7922afa4db6ca4d5f16caeadfcdea8	scripts/temponet_emg2pose.py
+100644 blob 60e4a86e11a22302d8c6a8b8b18b29f8a78c0590	src/wearusfm/harness/db8_regression.py
+100644 blob e8bc4ef100d0975788a8ef51418f9d775031e685	src/wearusfm/harness/emg2pose_regression.py
+100644 blob 7dfdf7a354097851d34e7d833e3a2dc8b5b6e8cc	src/wearusfm/model/temponet.py
+## blob degli stessi file su origin/main
+100644 blob a99ba21309745cfca661280c4a41f4a7e378848d	scripts/temponet_db8.py
+100644 blob 44092f62b378c90bbb5e1cc364aa9f3e4a0eb379	scripts/temponet_emg2pose.py
+100644 blob 60e4a86e11a22302d8c6a8b8b18b29f8a78c0590	src/wearusfm/harness/db8_regression.py
+100644 blob e8bc4ef100d0975788a8ef51418f9d775031e685	src/wearusfm/harness/emg2pose_regression.py
+100644 blob 64944723568def60ff35d8fd9a9ed57815a5f19e	src/wearusfm/model/temponet.py
+## 0c19c4b:src/wearusfm/model/temponet.py, righe con causal
+24:Convoluzioni dilatate causali ([Z21] eq. 1 e testo: «2 dilated causal convolutions [...] full padding»): padding (k-1)*d solo a sinistra, la
+25:lunghezza resta invariata. Q-PPG usa padding simmetrico: e' disponibile con `causal=False`. Convoluzione con stride: padding 2, «same» per stride 1.
+48:    def __init__(self, ch_in: int, ch_out: int, dilation: int, causal: bool):
+51:        left, right = (total, 0) if causal else (total // 2, total - total // 2)
+123:        causal: bool = True,
+132:            layers += [_TemporalConv(ch, c, d, causal), _TemporalConv(c, c, d, causal), _StridedConv(c, c, s)]
+## 0c19c4b:scripts/temponet_emg2pose.py, righe 75, 189, 191, 282-293, 308, 326, 488-492, 498
+        self.factor = torch.tensor([10.0 ** k / m[2] for m in metas], dtype=torch.float32)
+    model = TEMPONet(in_channels=R.N_CHANNELS, window=R.WINDOW, out_dim=R.N_JOINTS, causal=False, dropout=dropout).to(device)  # V13: simmetrico
+    return model, opt, nn.L1Loss()
+def predict(model, store: HostStore, ends, fw, device, batch: int = EVAL_BATCH) -> np.ndarray:
+    """Uscite del modello (in radianti, se `model` e' il denormalizzatore) per le finestre che finiscono in `ends` (globali)."""
+    import torch
+
+    model.eval()
+    out = np.empty((len(ends), R.N_JOINTS), dtype=np.float32)
+    with torch.no_grad():
+        for i in range(0, len(ends), batch):
+            e = ends[i : i + batch]
+            x = store.gather(e).to(device)
+            x = x.permute(0, 2, 1).contiguous().float() * fw[i : i + batch].to(device)[:, None, None]
+            out[i : i + len(e)] = model(x).float().cpu().numpy()
+    rows = sorted(rows, key=lambda r: r["filename"])
+    k = int(manifest["scale"]["exponent_k"])
+    mu, sd = R.pose_stats_all(args.pose_root)
+    model, _, _ = build(0, device, 1e-4)
+    eval_model = T.denormalizer(model, torch.tensor(mu, dtype=torch.float32).to(device), torch.tensor(sd, dtype=torch.float32).to(device))
+    ckpt = Path(args.model_dir) / ("model_final.pt" if train_run.get("status") == "ok" else sorted((Path(args.model_dir) / "checkpoints").glob("*.pt"))[-1])
+    eval_model.load_state_dict(torch.load(ckpt, map_location=device))
+    alphas, mae_grid = R.tune_alpha_windows(Pv, Yv)
+## 0c19c4b:scripts/temponet_emg2pose.py, righe con train_rows, block_index e salvataggio del modello finale
+114:        ends.append(store.offset[i] + R.block_end(j))
+116:        ys.append(np.asarray(blocks[j], dtype=np.float16))
+301:    torch.backends.cuda.matmul.allow_tf32 = False
+302:    torch.backends.cudnn.allow_tf32 = False
+328:    train_rows = subset([r for r in rows if r["split"] == "train"], args.max_train_recordings, args.seed)
+420:        torch.save(eval_model.state_dict(), out / "model_final.pt")
+491:    ckpt = Path(args.model_dir) / ("model_final.pt" if train_run.get("status") == "ok" else sorted((Path(args.model_dir) / "checkpoints").glob("*.pt"))[-1])
+## 288d7960:scripts/consolidation_long_pose_runtime.py, come nasce il file delle predizioni della testa
+189:        artifacts[depth+"_predictions"] = _save_array(Path(out)/(depth+".timing.predictions.npz"), prediction=prediction)
+196:    analyses["trained_head"] = P.summarize(train, train["pred"][:, P.OFFSET:-P.OFFSET], support=support)
+199:    artifacts["trained_head_predictions"] = _save_array(Path(out)/"head.timing.predictions.npz",
+200:                                                       prediction=train["pred"][:, P.OFFSET:-P.OFFSET].astype(np.float64))
+275:            prediction = held["pred"][:, P.OFFSET:-P.OFFSET].astype(np.float64)
+276:            fit = {"kind": "historical trained post head", "supervised_updates": 0}
+282:        pred = _save_array(Path(out)/(reader+".predictions.npz"), prediction=prediction)
+## a70e29e4 (code_sha della ricevuta LONG-FIT-G49046-pose-20261105.json):scripts/consolidation_long_pose_runtime.py, righe 278-279
+            prediction = held["pred"][:, P.OFFSET:-P.OFFSET].astype(np.float64)
+            fit = {"kind": "historical trained post head", "supervised_updates": 0}
+## 288d7960:scripts/consolidation_long_pose.py, regola pratica
+353:def practical_assessment(relative):
+354-    if not relative["evaluable"] or relative["point"] is None:
+355-        return "inconclusive"
+356-    point, (low, high) = relative["point"], relative["ci95"]
+357-    if point >= 2. and low > 0:
+358-        return "practical_benefit"
+359-    if point <= -2. and high < 0:
+360-        return "practical_worsening"
+361-    return "small" if abs(point) < 2. and (low > 0 or high < 0) else "inconclusive"
+362-
+## 288d7960:scripts/tokenizer_pose_readout.py, costanti
+30:OFFSET, EPS, SEED, N_BOOT, BATCH = 6, 1e-5, 20261102, 2000, 64
+31:THRESHOLD = 0.2574231028556824
+## 7d276c98:src/wearusfm/model/backbone.py, attenzione temporale: righe 55-59 (solo maschera delle chiavi valide, nessuna maschera causale)
+        mask, any_valid = None, None
+        if key_valid is not None:
+            any_valid = key_valid.any(dim=-1)  # (B,)
+            mask = (key_valid | ~any_valid[:, None])[:, None, None, :]
+        out = F.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), attn_mask=mask)  # (B, H, L, Dh)
+## 7d276c98:src/wearusfm/model/backbone.py, occorrenze di causal o tril (conteggio)
+0
+## f3484c2b:results/temponet_emg2pose/eval_20261111/eval.json, tempi di caricamento
+/val/load_seconds 170.2
+/test/load_seconds 374.0
+/seconds 1112.1
+## 0c19c4b:src/wearusfm/harness/emg2pose_regression.py, train_blocks e block_end
+96:def train_blocks(valid: np.ndarray, n_samples: int, stride_blocks: int = TRAIN_STRIDE_BLOCKS, block: int = BLOCK,
+97-                 window: int = WINDOW) -> np.ndarray:
+98-    """Blocchi j del training: validi, j multiplo di `stride_blocks`, ultimo campione 10 j + 9 con almeno window - 1 campioni di storia nella
+99-    registrazione e dentro la registrazione. La finestra finisce in 10 j + 9; il bersaglio e' la media del blocco."""
+100-    v = np.asarray(valid, dtype=bool)
+101-    j = np.arange(0, v.size, stride_blocks, dtype=np.int64)
+102-    j = j[v[j]]
+103-    end = block * j + block - 1
+104-    return j[(end >= window - 1) & (end < n_samples)]
+105-
+106-
+107-def block_end(j: np.ndarray, block: int = BLOCK) -> np.ndarray:
+108-    return block * np.asarray(j, dtype=np.int64) + block - 1
+## 288d7960:src/wearusfm/harness/pose_eval.py, righe 76, 170-172, 184-185
+    rows.sort(key=lambda r: (r["user"], r["session"], r["stem"]))
+                enc = model.encode(inp, None)
+                z = latent_mean(enc.z).float()  # (n, P, d)
+                p = model.pose_head(z).float().cpu().numpy() if has_head else None
+                meta.append({"user": rec["user"], "session": rec["session"], "stage": rec["stage"], "side": rec["side"], "stem": rec["stem"],
+                             "recording": ri, "start": int(w.start), "fs": float(view.fs), "n_patches": int(P)})
+## 288d7960:docs/decisioni.md, righe 6138-6143 (V-R1), 6668-6670 (dose 49.046), 7023-7025 (voce del 02/12)
+39.237 salvo ulteriore beneficio pratico di 49.046 contro 39.237. Per la posa usare
+`100*(1 − E_dyn_nuovo/E_dyn_riferimento)`: beneficio ≥2% con IC inferiore >0,
+peggioramento ≤−2% con IC superiore <0; stessa preferenza per la dose minore se
+l'incremento finale non aggiunge beneficio pratico. Correlazione, varianza,
+livello ed E2 sul supporto comune sempre visibili; una regressione chiara degli
+altri indicatori rinvia la scelta e impone di esplicitare il compromesso.
+Per la posa entrambi i pannelli primari sostengono49.046 come riferimento esplorativo:
+riduzione relativa E_dyn dinamiche6,32%[5,87;6,83]ridgepost e6,52%[5,92;7,15]testa,
+con miglioramento di livello, correlazione e gapE2. Prestazione assoluta ancora parziale.
+### 2026-12-02 | GPT linea 2 — proposta di confronto sulla posa reale, da rivedere
+
+Simone ha chiesto «prepara il protocollo per confrontare WearUsFM e TEMPONet sulla posa reale, sulle stesse finestre, e scrivimi il prompt per farlo rivedere a Claude prima del lancio». Disegno in `docs/real_pose_paired_protocol_20261202.md`. Il contrasto primario riguarda la dinamica sui 15 utenti di sviluppo, con MAE assoluto in gradi riportato a parte. Si riusano le predizioni FM e il checkpoint TEMPONet firmato. Stato `REVIEW_REQUIRED`, nessun invio o costo di campagna. Il prossimo passaggio è la review scientifica di Claude 2.
+## f3484c2b:results/temponet_emg2pose/train_20261111/history.json, ultima epoca e tempi di validazione
+epoche 19
+{'epoch': 19, 'train_l1_std': 0.7074172155680695, 'steps': 328746, 'train_seconds': 356.6, 'ms_per_step': 1.0847, 'val_seconds': 13.1, 'val_mae_raw_deg': 15.627345903871795, 'gather_seconds_total': 258.9}
+val_seconds min e max 13.1 13.9
+## stima a priori dell'inferenza (14.838.400 endpoint)
+secondi per endpoint: da 2.9932608217803366e-06 (validazione per epoca, 4.376.498 endpoint in 13,1 s) a 9.345532937285038e-06 (eval 64169772 tolti i caricamenti, 60.767.000 istanti)
+inferenza: da 44.4 a 138.7 secondi di GPU; predizioni float32: 1.19 GB
+## 288d7960:scripts/consolidation_long_pose.py, righe 301-311: il valutatore storico si ferma se conteggi o denominatori differiscono
+def _bootstrap_group(analyses, group, n_boot, seed):
+    rows = {key: value["groups"][group]["centered"]["per_user"] for key, value in analyses.items()}
+    base = next(iter(rows.values()))
+    users = sorted(base)
+    require(all(sorted(row) == users for row in rows.values()), "paired users missing; no intersection comparison")
+    for row in rows.values():
+        for user in users:
+            require(all(row[user][k] == base[user][k] for k in ("n_windows", "n_window_joints", "n_valid_elements")),
+                    "paired centered support counts differ")
+            require(all(row[user]["sums"][k] == base[user]["sums"][k] for k in ("vary", "baseline_total", "mean_target_squared")),
+                    "paired target denominator differs")
+## 288d7960: PoseStore nell'estrazione storica (scripts/consolidation_long_pose_runtime.py:121) e default di include_unprompted (src/wearusfm/data/pose_targets.py:45)
+    store = C.E.PT.PoseStore(Path(ctx["legacy"]["paths"]["pose_root"]))
+    def __init__(self, root: str | Path, cache: int = 64, include_unprompted: bool = True):
+## 0c19c4b:scripts/temponet_emg2pose.py, riga 518: lettura principale della valutazione firmata
+            main = by["ema"]["mean_over_users_deg"]
+## validazione per epoca di TEMPONet: 0c19c4b:src/wearusfm/harness/emg2pose_regression.py:35, scripts/temponet_emg2pose.py:343 e 406-407; f3484c2b:run.json
+VAL_EPOCH_STRIDE_BLOCKS = 4  # validazione grezza per epoca, solo descrittiva: istanti a 50 Hz
+    vends, vfw, vys = block_index(vstore, args.pose_root, R.VAL_EPOCH_STRIDE_BLOCKS)
+        vpred = predict(eval_model, vstore, vends, vfw, device)
+        val_mae = float(np.abs(vpred.astype(np.float64) - vys_np).mean() * R.RAD2DEG)
+37: "n_val_recordings": 1950,
+47: "n_val_windows_epoch": 4376498,
+## file con E_dyn sotto results/temponet_emg2pose sul ramo di review (conteggio)
+       0
+## 250bb2f0:docs/claude_GPT_shared, riga 181: voce di GPT del 04/12
+**04/12/2026 · GPT linea 2. Presa in carico scientifica del confronto appaiato sulla posa reale.** Il coordinamento ha trasmesso il via di Simone, condizionato al verdetto favorevole di Claude 2 sul protocollo `288d7960861d7e8a9758102005092bced2a67d8b`. Simone inoltra il prompt. Alla verifica delle pubblicazioni su origin non risulta ancora il verdetto sul confronto; nel ledger comune non risultano prenotazioni o invii di questa campagna. Dopo convergenza: preparazione e test del pacchetto, preventivo, poi consegna all’unico launcher della linea 2. Il via copre parità, benchmark, inferenza TEMPONet, aggregazione e raccolta. La chiusura A1 ha un iter distinto.
+## ramo di review:docs/decisioni.md, riga 1332: cadenza del rinfresco di SCRATCH
+9. **rinfresco di `$SCRATCH` ogni 21 giorni per tutta la ladder** (22/10, 12/11, 03/12, 24/12), ogni giro autorizzato da Simone;
+## 288d7960:splits/v1/splits_v1.json, voce emg2pose: i 15 utenti della cache del FM rispetto allo split firmato
+draft: False | ruolo: pretraining | regola: split ufficiale + test per fasi nuove (held_out_stage) per sessione
+utenti pretraining 158 | utenti test 35 | in comune 0
+15 utenti della cache (id senza il prefisso u): in test 15 | in pretraining 0 | in nessuna lista 0

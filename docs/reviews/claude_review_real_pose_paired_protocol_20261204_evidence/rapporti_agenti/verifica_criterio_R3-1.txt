@@ -1,0 +1,55 @@
+# Rapporto dell'agente «verifica:criterio:R3-1» (workflow wf_167e2f98-f39, 04/12/2026)
+
+Confutato: False
+Gravita' corretta: minore
+
+## Ragionamento
+
+Il rilievo regge nella sostanza ma non come bloccante, e solo per la correlazione: la parte sul livello è in buona parte smentita dal testo.
+
+**Cosa regge (letto nelle fonti)**
+- La clausola di V-R1 esiste: «Correlazione, varianza, livello ed E2 sul supporto comune sempre visibili; una regressione chiara degli altri indicatori rinvia la scelta e impone di esplicitare il compromesso». Sta alle righe 6141-6143 di decisioni.md, non 6143-6145 come dichiarato.
+- Il protocollo dice «La regola riprende V-R1» (riga 39) ma riporta solo le soglie su E_dyn. L'obbligo di esplicitare il compromesso (riga 50) scatta solo se il vantaggio dinamico ha segno opposto al MAE assoluto.
+- L'identità E_dyn = r + 1 − 2ρ√r è nel codice e l'ho verificata sul dato archiviato del FM: restituisce 0,7786289843513976 contro 0,7786289843513977.
+- Il conto del controesempio è giusto: 0,75 contro 0,90, G = +16,67%.
+- Il lato FM del controesempio è quasi il dato reale. Nella ricevuta la PoseHead a 49.046 sulle dinamiche ha correlazione 0,4708 e rapporto di varianza 0,2386. Ne deduco che E_dyn ≈ 1 − ρ² (0,7783): il FM è in regime di forte riduzione d'ampiezza. Una TEMPONet con r = 1 perderebbe su E_dyn fino a ρ < 0,61, pur seguendo meglio il movimento.
+- L'esempio della riga 50 («migliore inseguimento, maggiore errore di postura») identifica E_dyn più basso con inseguimento migliore, cosa che l'identità non garantisce.
+
+**Perché non è bloccante**
+- Correlazione centrata e rapporto di varianza sulle dinamiche sono già obbligatori accanto al verdetto (riga 50: «Affiancare … la correlazione centrata e il rapporto varianza predetta/bersaglio sulle dinamiche usando gli accumulatori storici»), con bootstrap sugli stessi indici «per modelli, gruppi e metriche» (riga 52). Il lettore vede il compromesso: nessun numero viene falsato e il confronto resta interpretabile.
+- E_dyn è il primario dichiarato prima dei dati ed è la metrica storica del progetto. L'etichetta è «stimato» e la riga 48 esclude equivalenza e rilevanza clinica.
+- In V-R1 la clausola «rinvia la scelta» serve alla selezione della dose di riferimento (`select_reference`, stato `defer_tradeoff`). Qui non c'è nessuna scelta da rinviare, resta solo l'obbligo di esplicitare.
+- Manca una frase di lettura, non un controllo: basta un'aggiunta al testo.
+
+**Parte smentita: il livello**
+Il protocollo ha un suo indicatore di livello con clausola di compromesso: il MAE in gradi su tutte le finestre, legato alla «postura effettiva» di §1, più l'esempio «maggiore errore di postura». Aggiungere `level_mse` con IC sarebbe un indicatore in più, non una correzione necessaria. La frase «Il MAE e i singoli giunti non assegnano un secondo verdetto» non vieta di qualificare l'etichetta.
+
+**Domanda aperta**
+Correlazione e rapporto di varianza di TEMPONet grezza su questo supporto non sono in nessuna fonte letta: `eval.json` non li contiene. Non si può dire se lo scenario si verificherà.
+
+## Evidenza
+
+- **Protocollo** `288d7960:docs/real_pose_paired_protocol_20261202.md`: riga 39 («La regola riprende V-R1 con questa direzione e con TEMPONet al denominatore»); riga 48 («Nessuna affermazione di equivalenza o rilevanza clinica deriva da questa regola»); riga 50 («Affiancare il MAE sulle sole dinamiche, la correlazione centrata e il rapporto varianza predetta/bersaglio sulle dinamiche usando gli accumulatori storici», «Se il vantaggio dinamico ha segno opposto al MAE assoluto, riportare esplicitamente il compromesso (es. migliore inseguimento, maggiore errore di postura). Il MAE e i singoli giunti non assegnano un secondo verdetto»); riga 52 («stessi indici per modelli, gruppi e metriche»).
+- **V-R1** `288d7960:docs/decisioni.md:6141-6143`.
+- **Implementazione di V-R1** `288d7960:scripts/consolidation_long_pose.py`: `_clear_regressions` alle righe 376-389 (`level_mse` con IC > 0, `correlation` con IC < 0, `E2_gap_mae`); `select_reference` alle righe 392-408 (`"selected_reference": None if regressions`, stato `defer_tradeoff`).
+- **Identità** `288d7960:scripts/pose_dynamics.py:107` (`centered_formula = varp + vary - 2 * cov`) e righe 161-163 (`centered_mse_ratio`, `variance_ratio`, `pooled_centered_correlation`).
+- **Dato reale del FM** `2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-COMPARE-pose-20261105.json`, campo `comparison.cells["49046/trained_head"].groups.dynamic`:
+  - `E_dyn` 0,7786289843513977, IC [0,7573; 0,7988]
+  - `correlation` 0,4708320713038734, IC [0,4493; 0,4930]
+  - `variance_ratio` 0,23862306861155141, IC [0,2123; 0,2684]
+  - `level_mse` 0,4807359519342746
+- **Conti** (script /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/r3_1_fm_cell.py):
+  - r + 1 − 2ρ√r sul dato FM = 0,7786289843513976
+  - controesempio: 0,25 + 1 − 2·0,5·0,5 = 0,75; 1 + 1 − 2·0,55 = 0,90; G = 16,67%
+  - a mano: 1 − 0,4708² = 0,7783; soglia ρ < (2 − 0,7786)/2 = 0,6107 per r = 1
+- **TEMPONet** `f3484c2b:results/temponet_emg2pose/eval_20261111/eval.json`: le uniche due occorrenze di variance/correl/ratio sono `"ratio": 0.8309723821467` e `"max_ratio": 0.9` alle righe 136-137, non riferite a varianza o correlazione delle predizioni.
+
+## Modifica minima
+
+In §4, riga 50, dopo «riportare esplicitamente il compromesso (es. migliore inseguimento, maggiore errore di postura).» aggiungere:
+
+«Come in V-R1, correlazione centrata e rapporto di varianza sulle dinamiche si riportano per entrambi i sistemi e per la loro differenza con IC95 appaiato. Poiché E_dyn = r + 1 − 2ρ√r (r rapporto di varianza, ρ correlazione centrata pooled), un E_dyn più basso non implica da solo un inseguimento migliore. Se il sistema favorito su E_dyn ha correlazione centrata inferiore con IC della differenza interamente sfavorevole, l'etichetta resta ma si accompagna al compromesso esplicito (es. "E_dyn minore con ampiezza ridotta e correlazione inferiore").»
+
+Nello stesso punto sostituire l'esempio «migliore inseguimento» con «E_dyn minore».
+
+Non serve aggiungere `level_mse`: il livello è già coperto dal MAE in gradi con la sua clausola.

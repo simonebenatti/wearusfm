@@ -1,0 +1,87 @@
+# Rilettura della bozza contro le fonti, agente «rilettura:sezione-3» (workflow wf_ef992056-ee1, 04/12/2026)
+
+La bozza letta è quella precedente alle correzioni: i rilievi qui sotto sono stati applicati alla review pubblicata.
+
+Affermazioni controllate: 157
+Rilievi: 7
+
+## 1. [imprecisione] §3, Punto 1, «Radianti e statistiche», prima frase (riga 136 della bozza)
+
+Affermazione: Nel checkpoint ci sono 70 chiavi, 71.412 valori sotto `net.` e i buffer `mu` e `sd`
+
+Fonte: `controllo_checkpoint_temponet.txt` riga 4; riconteggio in sola lettura sulla copia Mac `/Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/model_final.pt` (313.772 byte, SHA-256 d2d4bed9…3582, lo stesso letto su Leonardo)
+
+Trovato: La riga 4 dell'evidenza dice «valori float sotto net. esclusi running_mean/running_var: 71412 (run.json: parameters 71412)». Sotto `net.` ci sono 68 chiavi e 72.287 valori: 72.276 float (71.412 parametri addestrabili più 864 valori di running_mean/running_var) e 11 contatori `num_batches_tracked`. 71.412 è il numero dei parametri addestrabili, non di tutti i valori sotto `net.`: la bozza ha perso la precisazione dell'evidenza.
+
+Correzione proposta: Nel checkpoint ci sono 70 chiavi: sotto `net.` i valori float, escluse le statistiche `running_mean` e `running_var` della BatchNorm, sono 71.412 (i parametri di `run.json`); i buffer `mu` e `sd` sono uguali bit per bit a `float32` di media e deviazione `all` di `pose_stats.json` (`controllo_checkpoint_temponet.txt`).
+
+## 2. [imprecisione] §3, Punto 4, «File», prima frase (riga 187); la stessa frase è nella tabella del §1, riga 28 («I file ci sono tutti oggi»)
+
+Affermazione: Oggi ci sono tutti.
+
+Fonte: `leonardo_letture_20261204.txt` righe 3-29 (lettura delle 16:03:23) e 31-44 (lettura delle 16:48:30); §6 della bozza, righe 278-279
+
+Trovato: L'evidenza contiene: `ls -l` di sei file (pose_stats.json, CSV, val.npz, le due predizioni, model_final.pt), quattro SHA-256, il numero di voci dei due alberi su SCRATCH (193 e 194), i cinque file di una sola registrazione dell'utente 1f6de69ab3 e, nella seconda lettura, l'assenza di `emg2pose*` sotto WORK/data/processed. Dei 9.750 file di EMG e posa elencati dalla ricevuta non c'è né un elenco né un conteggio. Il §6 della bozza lo dice: «L'integrità di tutti i 9.750 file su `$SCRATCH`: ho letto una registrazione e il numero di cartelle». «Ci sono tutti» dice più di quanto è stato letto.
+
+Correzione proposta: «**File.** Oggi ci sono i quattro file fissati, con i digest attesi, e il CSV. Degli alberi di EMG e posa su `$SCRATCH` ho letto il numero di cartelle (193 e 194 voci) e una registrazione, non i 9.750 file (§6). Cache, predizioni del FM e modello TEMPONet stanno su `$WORK`. …». Nella tabella del §1: «I quattro file fissati ci sono oggi; EMG e posa stanno su `$SCRATCH`; …». Nel §7, alla riga di `leonardo_letture_20261204.txt`, aggiungere la seconda lettura (nessuna copia sotto `$WORK/data/processed`).
+
+## 3. [imprecisione] §3, Punto 2, «La traccia richiesta», ultima proposizione (riga 154)
+
+Affermazione: la regola del training di TEMPONet ammette 31, 32, 34, 35 ed esclude 33
+
+Fonte: `traccia_allineamento.txt` righe 8 e 10; `traccia_allineamento.py` riga 62; `0c19c4b:src/wearusfm/harness/emg2pose_regression.py` righe 34 e 96-104; `f3484c2b:results/temponet_emg2pose/train_20261111/run.json`, `train_stride_blocks: 8` (anche in `letture_locali_20261204.txt` riga 26)
+
+Trovato: La prova chiama `R.train_blocks(valid, N_SAMPLES, stride_blocks=1)` e l'evidenza lo scrive: «regola del training di TEMPONet (codice vero, passo 1)». `train_blocks` tiene solo i `j` multipli del passo, e il training vero ha usato `TRAIN_STRIDE_BLOCKS = 8`: di quei blocchi avrebbe preso solo `j = 32`. La prova mostra la regola di validità (blocco valido e 255 campioni di storia), non quali blocchi sono entrati nel training.
+
+Correzione proposta: la regola di validità di `train_blocks`, provata con passo 1 (nel training il passo era di 8 blocchi), ammette 31, 32, 34, 35 ed esclude 33
+
+## 4. [imprecisione] §3, Punto 3, «Intervallo», ultima frase (righe 175-176)
+
+Affermazione: Con 15 utenti un intervallo a percentili tende a essere un po' stretto; il protocollo lo dichiara («con precisione limitata da 15 utenti»).
+
+Fonte: `288d7960:docs/real_pose_paired_protocol_20261202.md` riga 52 (§4, «Incertezza»)
+
+Trovato: La citazione è esatta: «IC condizionati ai checkpoint e a questo pannello di sviluppo, con precisione limitata da 15 utenti». Il protocollo però dichiara solo che la precisione è limitata: non dice che l'intervallo a percentili tende a essere stretto (copertura sotto il 95%). «Lo dichiara» gli attribuisce un'ammissione che non c'è. Nessun file delle evidenze misura la copertura: la prima metà della frase è una considerazione generale.
+
+Correzione proposta: Con 15 utenti un intervallo a percentili tende a essere un po' stretto (limite generale del metodo, qui non misurato); il protocollo dichiara solo che la precisione è limitata («con precisione limitata da 15 utenti»).
+
+## 5. [imprecisione] §3, Punto 1, «Digest riletti su Leonardo», righe 130-131
+
+Affermazione: Tutti uguali al protocollo (`leonardo_letture_20261204.txt`).
+
+Fonte: `288d7960:docs/real_pose_paired_protocol_20261202.md` righe 16 e 22; `leonardo_letture_20261204.txt` righe 4-14
+
+Trovato: I quattro SHA-256 coincidono con quelli del protocollo, e anche i byte di `model_final.pt` (313.772, riga 16). Per `val.npz`, `trained_head.predictions.npz` e `pose_stats.json` il protocollo non riporta i byte: su quelle tre dimensioni non c'è nulla da confrontare nel protocollo. I 4.593.977.338 byte di `val.npz` coincidono invece con la ricevuta di estrazione (`artifacts.cache`).
+
+Correzione proposta: I quattro digest sono uguali al protocollo, che riporta i byte solo per `model_final.pt` (`leonardo_letture_20261204.txt`).
+
+## 6. [imprecisione] §3, Punto 2, «Tutti gli sfasamenti», prima frase (riga 155)
+
+Affermazione: Per `s = 0…49` più due inizi qualunque
+
+Fonte: `traccia_allineamento.py` righe 69 e 72; `traccia_allineamento.txt` riga 12
+
+Trovato: La bozza è giusta rispetto allo script: `for s in list(range(50)) + [12_345, 23_457]`, cioè due inizi in più. È il titolo stampato nell'evidenza a dire altro: «Tutti gli sfasamenti s = 0..49 (piu' un inizio qualunque)». Chi confronta la bozza con il .txt trova «un» contro «due».
+
+Correzione proposta: Nella bozza il testo resta («più due inizi qualunque», volendo con i valori: 12.345 e 23.457). Va corretto il titolo alla riga 69 di `traccia_allineamento.py` («piu' due inizi qualunque») e rigenerato `traccia_allineamento.txt`; i numeri non cambiano.
+
+## 7. [imprecisione] §3, Punto 1, «L'archivio contiene le predizioni della PoseHead» (riga 127) e «Preprocessing e ordine degli angoli» (righe 139-141)
+
+Affermazione: (`consolidation_long_pose_runtime.py:275-276`; stesso campo nella ricevuta `LONG-FIT-G49046-pose-20261105.json`) — e — (riga 75) … (riga 292) … (righe 301-302) … (TEMPONet riga 116; FM `window_pose`)
+
+Fonte: git: `288d7960:scripts/consolidation_long_pose_runtime.py` righe 275-276 (blob 6ddcf9a8, lo stesso su HEAD `58fdfdd2` del ramo di review); `a70e29e4abb09e6e23fad34ca6b7b9e28874952a:scripts/consolidation_long_pose_runtime.py` righe 278-279; `2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-FIT-G49046-pose-20261105.json`, campo `code_sha`; `0c19c4b:scripts/temponet_emg2pose.py` righe 75, 116, 292, 301-302; `58fdfdd2:scripts/temponet_emg2pose.py` (blob f7842102, 789 righe)
+
+Trovato: I numeri di riga sono giusti, ma ai commit fissati, che queste due frasi non nominano. (1) 275-276 vale a `288d7960`. La ricevuta del fit porta `code_sha` a70e29e4: lì il file è un altro blob (359 righe contro 354) e le stesse due istruzioni, identiche, stanno alle righe 278-279. (2) Il punto «Preprocessing» non dice di quale file sono le righe 75, 292, 301-302 e 116: sono di `scripts/temponet_emg2pose.py` a `0c19c4b`. Sul ramo dove esce la review lo stesso file è diverso (789 righe contro 589: alla riga 75 c'è `for r in rows:`, il fattore di scala è alla riga 85).
+
+Correzione proposta: «(`consolidation_long_pose_runtime.py:275-276` a `288d7960`; nel codice che ha scritto il file, `a70e29e4`, le stesse istruzioni sono alle righe 278-279; stesso campo nella ricevuta …)» e «`int16 → float32 × 10^k/int16_scale` (`temponet_emg2pose.py` a `0c19c4b`, riga 75) …». In alternativa una frase sola nell'intestazione: «Le righe di codice sono citate ai commit fissati: FM e `docs/decisioni.md` a `288d7960`, `backbone.py` a `7d276c98`, TEMPONet a `0c19c4b`».
+
+## Non verificabili
+
+- Nota di versione: ho controllato la bozza delle 16:50:03 (31.668 byte, 333 righe, SHA-256 c3ac57e6226b66fba89367c5617242c883c9800c29ad6bd97063fb2de4bdb442), dove il §3 sta alle righe 118-196. La bozza e due evidenze (`leonardo_letture_20261204.txt` alle 16:48:36, `letture_git_20261204.txt` alle 16:54:07) sono cambiate mentre leggevo: due rilievi che avevo sulla versione precedente (commit mancante su `docs/decisioni.md` righe 6139-6140; «solo su $SCRATCH» senza una lettura di `$WORK`) in questa versione sono già corretti e non li riporto.
+- «La traccia richiesta» (Punto 2): la richiesta sta nel prompt di GPT incollato da Simone in chat, che non è fra i file. Nel registro a `250bb2f0` la parola «traccia» compare 10 volte, mai nella voce di GPT del 04/12 (riga 181), e nel protocollo non compare.
+- «Con 15 utenti un intervallo a percentili tende a essere un po' stretto» (Punto 3): affermazione statistica generale; nessun file delle evidenze misura la copertura dell'intervallo.
+- Letture su Leonardo (digest, byte, date, metadati della cache, assenza di `emg2pose*` sotto `$WORK/data/processed`): non rifatte, come da consegna. La bozza riporta fedelmente `leonardo_letture_20261204.txt` (letture delle 16:03:23 e delle 16:48:30) e `meta_cache_val_20261204.txt`, salvo «Oggi ci sono tutti» segnalato fra gli errori.
+- «Il manifest di pretraining non è in git» (Punto 1): controllato solo a `288d7960` (nessun file con `manifest_v1_1` o `nested_1` nel nome fra i 2.512 del commit), non su tutti i rami.
+- «Che il training del FM abbia letto solo le righe di pretraining risulta dalla catena di codice» (Punto 1): la bozza lo attribuisce al rapporto (`rapporti_agenti/review_modelli-dati.txt`, verifica 23, marcata «[parziale]»). Ho riletto solo il filtro a `288d7960:src/wearusfm/data/pretraining_loader.py:126` e, direttamente dal file, lo split firmato (158 e 35 utenti, 0 in comune, 15 su 15 in test: torna). Il resto della catena e il contenuto del manifest non li ho verificati.
+- «sulla validazione sono stati scelti solo gli alpha dell'EMA» (Punto 1): nello script a `0c19c4b` è così (modello dell'ultima epoca alla riga 420, alpha alla riga 498, validazione per epoca solo descrittiva). Che epoche, learning rate e `k` non siano stati scelti guardando la validazione di emg2pose in prove precedenti non risulta dalle fonti lette.
+- Fuori dal §3, per coerenza con le evidenze: l'intestazione dice «riletta dopo `git fetch` il 04/12 alle 16:43», mentre `letture_git_20261204.txt` è stato rigenerato e ora porta l'ora 16:54:06 (stessa punta `250bb2f0`). L'ora del fetch non è in nessuna evidenza: `letture_git.sh` legge solo oggetti git.

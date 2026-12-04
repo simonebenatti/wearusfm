@@ -1,0 +1,7 @@
+causal=False: caricamento stretto -> <All keys matched successfully>
+causal=True: caricamento stretto -> <All keys matched successfully>
+uscite in gradi, causal=False contro causal=True (stessi pesi, stessi ingressi): differenza assoluta media 7.54 | massima 67.094
+canali in ordine inverso (accettato senza errori): differenza assoluta media in gradi 9.727
+ingresso (B, 256, 16) senza permute: rifiutato -> ingresso atteso (batch, 16, 256), ricevuto (512, 256, 16)
+Lettura: il caricamento stretto non distingue i due costruttori ne' l'ordine dei canali; li distingue solo il confronto delle uscite con
+un riferimento costruito dal codice originale. Rumore finto: i gradi di differenza dicono solo che l'effetto non e' piccolo.

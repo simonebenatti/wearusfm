@@ -1,0 +1,84 @@
+== LONG-G49046-pose-val-20261105.json (estrazione della cache di validazione): identita' del checkpoint e configurazione ==
+  kind: ['wsd', 'extract-pose-val']
+  code_sha: ['7d276c98fc54d66dab1226226eb6c5e447422c69']
+  checkpoint: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt']
+  checkpoint_sha256: ['bfa6141fc2ed6505d2f582a46f0c04f36fd35f867e8cff2b11555b241947a490']
+  checkpoint_step: [49046]
+  restored_state_verified: [True]
+  checkpoint_pose_stats_sha256: ['757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e']
+  n_windows: [18548]
+  n_recordings: [1950]
+  n_users: [15]
+  seed: [0]
+  tokenizer_activation: ['gelu']
+  window_ms: [100.0]
+  dim: [384]
+  pose_head: [True]
+  pose_weight: [1.0]
+  anchor_weight: [0.2]
+  jepa_weight: [0.0]
+  max_window_s: [4.0]
+  pose_unprompted: [True]
+  raw_inputs.file_states: voci 9750 | per radice: [('/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose', 3900), ('/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose', 5850)]
+  campi di una voce: ['bytes', 'ctime_ns', 'inode', 'mtime_ns']
+
+== LONG-COMPARE-pose-20261105.json, cella 49046/trained_head (PoseHead del teacher) ==
+  dynamic  E_dyn           0.7786289843513977       IC95 [0.7573438876212192, 0.7987804832677875]
+  dynamic  correlation     0.4708320713038734       IC95 [0.4493301564246977, 0.4930498717120953]
+  dynamic  variance_ratio  0.23862306861155141      IC95 [0.2122924663331025, 0.26838422914423515]
+  dynamic  level_mse       0.4807359519342746       IC95 [0.44251303701678324, 0.5208265214066653]
+  all      E_dyn           0.8074494300005828       IC95 [0.789066027562651, 0.8253517750117818]
+  all      correlation     0.4409114173142516       IC95 [0.42056969120271975, 0.4606554975976648]
+  all      variance_ratio  0.2342074711526152       IC95 [0.21109704618129588, 0.25996468117505944]
+  all      level_mse       0.48104734922579506      IC95 [0.43347606790227733, 0.5279609158344764]
+  identita' sulle dinamiche: 1 + r - 2*rho*sqrt(r) = 0.7786289843513976 | E_dyn = 0.7786289843513977
+  1 - rho^2 = 0.7783171606317043 | rho^2 = 0.22168283936829572 (ampiezza che renderebbe minimo E_dyn a pari correlazione) | r osservato = 0.23862306861155141
+  con ampiezza piena (r = 1) e la stessa correlazione E_dyn varrebbe 1.0583358573922532
+  correlazione oltre la quale un sistema con r = 1 scende sotto l'E_dyn del FM: 0.6106855078243012
+  E_dyn = 1 - rho^2 + (sqrt(r) - rho)^2: un altro sistema scende sotto il FM solo se |sqrt(r) - rho| < sqrt(rho^2 - (1 - E_dyn del FM)); 1 - E_dyn del FM = 0.2213710156486023
+  quindi gli serve rho > 0.47050081365349655 | rho del FM meno questa soglia = 0.0003312576503768372 | E_dyn del FM meno (1 - rho^2) = 0.00031182371969340483
+
+== Dosi del FM sullo stesso pannello (PoseHead, finestre dinamiche) ==
+  19618/trained_head     E_dyn 0.8329538493088098 IC95 [0.8125732018314068, 0.8526777661834708]
+  39237/trained_head     E_dyn 0.805006820868054 IC95 [0.7849031393651911, 0.8249209615951433]
+  49046/trained_head     E_dyn 0.7786289843513977 IC95 [0.7573438876212192, 0.7987804832677875]
+  references.trained_head: {'candidate_from_E_dyn': 49046, 'clear_regressions': [], 'reader': 'trained_head', 'scope': 'single seed, development users; no general FM promotion', 'selected_reference': 49046, 'status': 'exploratory_candidate'}
+
+== LONG-FIT-G49046-pose-20261105.json, cella trained_head: MAE per utente in gradi ==
+  fit: {'kind': 'historical trained post head', 'supervised_updates': 0}
+  gruppo all: finestre 18548, utenti 15, elementi validi 41195100
+    MAE pooled 0.24289918836129762 rad = 13.9171 gradi (nella ricevuta mae_rad = 0.24289918836129762)
+    media a ugual peso dei 15 utenti: 14.1586 gradi
+      1f6de69ab3  elementi  3200920 ( 7.770%)  MAE  13.906 gradi
+      2251681168  elementi  2844700 ( 6.905%)  MAE  15.601 gradi
+      29ddab35d7  elementi  2252000 ( 5.467%)  MAE  14.913 gradi
+      2af4aec870  elementi  2863580 ( 6.951%)  MAE  13.652 gradi
+      2d0838950a  elementi  3998820 ( 9.707%)  MAE  14.859 gradi
+      3875521008  elementi  1810320 ( 4.395%)  MAE  16.110 gradi
+      7016fd5330  elementi  3077040 ( 7.469%)  MAE  14.065 gradi
+      737fb9d2eb  elementi  2777160 ( 6.741%)  MAE  12.120 gradi
+      9b8c99cdc2  elementi  4236140 (10.283%)  MAE  11.781 gradi
+      a993d16f6e  elementi  2623700 ( 6.369%)  MAE  14.102 gradi
+      ab228f34a5  elementi   120840 ( 0.293%)  MAE  15.258 gradi
+      d387095792  elementi  1229080 ( 2.984%)  MAE  15.233 gradi
+      e51f6d97cf  elementi  2881380 ( 6.994%)  MAE  12.954 gradi
+      e86f1eaf2f  elementi  4033440 ( 9.791%)  MAE  14.107 gradi
+      f3a4630adf  elementi  3245980 ( 7.880%)  MAE  13.716 gradi
+  gruppo dynamic: finestre 8329, utenti 15, elementi validi 20119920
+    MAE pooled 0.2767544173865483 rad = 15.8569 gradi (nella ricevuta mae_rad = 0.2767544173865483)
+    media a ugual peso dei 15 utenti: 15.8401 gradi
+      1f6de69ab3  elementi  1835420 ( 9.122%)  MAE  16.619 gradi
+      2251681168  elementi  1497820 ( 7.444%)  MAE  17.389 gradi
+      29ddab35d7  elementi  1344900 ( 6.684%)  MAE  16.454 gradi
+      2af4aec870  elementi  1320880 ( 6.565%)  MAE  14.726 gradi
+      2d0838950a  elementi  1912760 ( 9.507%)  MAE  16.501 gradi
+      3875521008  elementi  1244280 ( 6.184%)  MAE  17.435 gradi
+      7016fd5330  elementi  1546600 ( 7.687%)  MAE  15.806 gradi
+      737fb9d2eb  elementi  1215120 ( 6.039%)  MAE  13.952 gradi
+      9b8c99cdc2  elementi  1386880 ( 6.893%)  MAE  14.934 gradi
+      a993d16f6e  elementi  1062160 ( 5.279%)  MAE  14.975 gradi
+      ab228f34a5  elementi     6900 ( 0.034%)  MAE  16.108 gradi
+      d387095792  elementi   710680 ( 3.532%)  MAE  16.248 gradi
+      e51f6d97cf  elementi  1673560 ( 8.318%)  MAE  14.705 gradi
+      e86f1eaf2f  elementi  1670800 ( 8.304%)  MAE  15.845 gradi
+      f3a4630adf  elementi  1691160 ( 8.405%)  MAE  15.904 gradi

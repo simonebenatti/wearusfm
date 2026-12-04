@@ -1,0 +1,57 @@
+# Letture locali (Mac), 2026-12-04 16:04:11 CET
+## punta del ramo di GPT e commit del protocollo
+250bb2f0df7b39dad3e83aa49d146b01ffb3570e
+288d7960861d7e8a9758102005092bced2a67d8b 2026-12-02 17:53:18 +0100 Linea 2: protocollo appaiato sulla posa reale per WearUsFM e TEMPONet
+## SHA-256 del protocollo al commit del protocollo (il prompt di GPT dichiara f00136004766fae89013704401a4f3adb86f0a00bac3f710c6d0b1c0c3655824)
+f00136004766fae89013704401a4f3adb86f0a00bac3f710c6d0b1c0c3655824  -
+## il protocollo e' cambiato fra il commit del protocollo e la punta del ramo? (vuoto = no)
+## SHA-256 di run.json ed eval.json di TEMPONet al commit f3484c2b
+b0ea9fb3ca8dfe52e7423f28fd97d8311e269624faff2ae434532b73a7735f1e  -
+39c895b73b9af2eb113e8942d58eabf028092f821a519bde0ee4f8a97a1c0622  -
+## copie sul Mac del 16/11: byte e SHA-256
+313772 byte  /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/model_final.pt
+7377 byte  /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/pose_stats.json
+52667 byte  /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/eval.json
+d2d4bed9887ad3e3eb7441ef442fc8b680f3841691d354414304b7764dac3582  /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/model_final.pt
+757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e  /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/pose_stats.json
+39c895b73b9af2eb113e8942d58eabf028092f821a519bde0ee4f8a97a1c0622  /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/eval.json
+## campi di run.json (training di TEMPONet)
+  "csv": "/leonardo_work/IscrB_WearUsFM/data/raw/emg2pose_mini/emg2pose_metadata.csv",
+  "processed_root": "/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose",
+  "pose_root": "/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose",
+  "seed": 0,
+  "epochs": 19,
+  "lr": 0.0001,
+  "batch": 64,
+  "train_stride_blocks": 8,
+  "cudnn_mode": "benchmark",
+ "code_sha": "0c19c4bc32a96e3b72d15a09770d204a747fa13b",
+ "slurm_job_id": "64169771",
+ "scale_exponent_k": 0,
+ "n_train_recordings": 17136,
+ "n_val_recordings": 1950,
+ "train_users": 158,
+ "status": "ok",
+ "parameters": 71412,
+## campi di eval.json (valutazione di TEMPONet): validazione e alpha dell'EMA
+code_sha 0c19c4bc32a96e3b72d15a09770d204a747fa13b job 64169772 k 0 seconds 1112.1
+val: finestre ufficiali 12468 registrazioni 1609 utenti 15
+val ema media fra utenti (gradi) 15.11613880116176 pooled (gradi) 14.857430218975125 n_values 249360000
+val raw media fra utenti (gradi) 15.386747271420479 pooled (gradi) 15.13989403459483 n_values 249360000
+val constant media fra utenti (gradi) 18.190903964956508 pooled (gradi) 17.918781550171794 n_values 249360000
+alpha per giunto [0.95, 0.97, 0.92, 0.96, 0.89, 0.94, 0.95, 0.97, 0.95, 0.94, 0.96, 0.97, 0.97, 0.94, 0.96, 0.97, 0.95, 0.96, 0.96, 0.97]
+alpha minimo e massimo 0.89 0.97
+cancello {'model_deg': 15.11613880116176, 'constant_deg': 18.190903964956508, 'ratio': 0.8309723821467, 'max_ratio': 0.9, 'passed': True}
+utenti di validazione ['1f6de69ab3', '2251681168', '29ddab35d7', '2af4aec870', '2d0838950a', '3875521008', '7016fd5330', '737fb9d2eb', '9b8c99cdc2', 'a993d16f6e', 'ab228f34a5', 'd387095792', 'e51f6d97cf', 'e86f1eaf2f', 'f3a4630adf']
+## pose_stats.json (copia sul Mac, stesso SHA-256 del file su Leonardo)
+split train | n_recordings 17136 | altre split saltate 8117
+per_side False
+giunti 20 ['THUMB_CMC_FE', 'THUMB_CMC_AA', 'THUMB_MCP_FE', 'THUMB_IP_FE', 'INDEX_MCP_AA', 'INDEX_MCP_FE', 'INDEX_PIP_FE', 'INDEX_DIP_FE', 'MIDDLE_MCP_AA', 'MIDDLE_MCP_FE', 'MIDDLE_PIP_FE', 'MIDDLE_DIP_FE', 'RING_MCP_AA', 'RING_MCP_FE', 'RING_PIP_FE', 'RING_DIP_FE', 'PINKY_MCP_AA', 'PINKY_MCP_FE', 'PINKY_PIP_FE', 'PINKY_DIP_FE']
+indice di INDEX_PIP_FE 6
+## conti del protocollo
+18548*148*5 = 13725520
+18548*800 = 14838400
+8327*20 = 166540
+20119920/20 = 1005996.0 | patch valide medie per finestra dinamica supportata = 120.81133661582803
+0.24289918836129762 rad in gradi = 13.91709834025556
+ingressi materializzati, GiB (14838400 x 256 x 16): int16 113.2080078125 float32 226.416015625

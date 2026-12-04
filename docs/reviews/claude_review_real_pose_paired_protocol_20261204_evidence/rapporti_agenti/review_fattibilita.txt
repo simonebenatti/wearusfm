@@ -1,0 +1,148 @@
+# Rapporto dell'agente «review:fattibilita» (workflow wf_167e2f98-f39, 04/12/2026)
+
+## Sintesi
+
+Punto 4 (fattibilità e interpretazione): il disegno regge e non trovo rilievi bloccanti; ci sono cinque correzioni minori al testo.
+Regge: l'identità delle righe è archiviata. `val.npz` (su $WORK, digest registrato) contiene `meta_json` con user, session, stage, side, stem e `start` (campione assoluto), e l'hash dei metadati sta in una ricevuta versionata; non serve rigenerare il pannello. Le predizioni FM e la cache stanno su $WORK con digest; conti e costo storico tornano; le frasi della sezione 1 non attribuiscono il risultato a pretraining, testa o streaming.
+Non regge ancora:
+1. EMG processato, blocchi di posa, sidecar e `pose_stats.json` stanno solo su $SCRATCH (9.750 file più le statistiche) e il protocollo non li nomina. L'ultimo tocco documentato è del 12/11, quindi la cancellazione parte dal 22/12 se il giro del 03/12 non è stato fatto (non verificato: niente ssh).
+2. Per EMG e pose la ricevuta storica ha solo bytes, inode e date, nessuno SHA-256: «provenienza storica» va definita.
+3. Il codice TEMPONet non è sul ramo della proposta e su origin/main due file su cinque hanno blob diversi da `0c19c4b`: vanno fissati sorgente e prova richiesta.
+4. Il benchmark non ha dimensione, formula di proiezione né regola di arresto.
+5. Le etichette obbligatorie non nominano l'asimmetria di contesto (4 s bidirezionale contro 128 ms di passato), né che la dose 49.046 del FM è stata scelta su questo stesso pannello con E_dyn.
+Stima mia dai tempi storici: l'inferenza TEMPONet vale circa 45-140 s di GPU più circa 150-170 s di caricamento.
+Il commit `250bb2f0` non tocca il protocollo.
+
+## Verifiche
+
+1. [confermata] Cache di validazione: 18.548 finestre, 15 utenti, SHA-256 36bab32e…, copia persistente su $WORK
+   Evidenza: 288d7960:results/infra/pose_temponet_execution_20261121_A1/plan_controls.json, inputs.cache_val: path "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_long_20261105/49046/pose/val/val.npz", bytes 4593977338, sha256 36bab32e5a53cf73640f3ee567404a5a70aa8ecbcb27ce843f24666e4804ce4f, users 15, windows 18548. Forma: tests/cpu/data/pose_temponet_cache_layout_20261120.json, val.members.target.shape [18548,160,20].
+
+2. [confermata] Predizioni archiviate della PoseHead: SHA-256 9dbd52a0…, copia persistente su $WORK
+   Evidenza: plan_controls.json, inputs.trained_head_predictions: path /leonardo_work/…/fits/pose/49046/trained_head.predictions.npz, bytes 234048726, sha256 9dbd52a0cf05c37e5ea989175d055f33bdd8482426438f028c17f29c8701c0d3; source_path su /leonardo_scratch/large/userexternal/sbenatti/…
+
+3. [parziale] Statistiche train: SHA-256 757f2aee… (sezione 2); «Le copie persistenti di cache e predizioni stanno in $WORK»
+   Evidenza: Digest confermato (plan_controls.json, inputs.pose_stats.sha256). Il percorso registrato è però "/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json", senza copia su $WORK nelle ricevute lette. Stesso percorso in TCNH-preflight-20261120.json, details.preflight.inputs.pose_stats.pin (bytes 7377). La frase del protocollo è vera per cache e predizioni e non dice dove stanno le statistiche.
+
+4. [confermata] Le predizioni archiviate coincidono con val.npz["pred"][:,6:154,:] convertito in float64, come nel produttore
+   Evidenza: 288d7960:scripts/consolidation_long_pose_runtime.py, _fit: `prediction = held["pred"][:, P.OFFSET:-P.OFFSET].astype(np.float64)` poi `_save_array(Path(out)/(reader+".predictions.npz"), prediction=prediction)`. Il file contiene solo l'array `prediction`, senza chiavi: l'ordine delle righe è l'unico legame, quindi il controllo del punto 3.5 è necessario.
+
+5. [confermata] Ogni riga della cache si può associare a utente, sessione, fase, lato, stem e campione iniziale assoluto s (punto 3.1)
+   Evidenza: 288d7960:src/wearusfm/harness/pose_eval.py, extract: `meta.append({"user": rec["user"], "session": rec["session"], "stage": rec["stage"], "side": rec["side"], "stem": rec["stem"], "recording": ri, "start": int(w.start), "fs": float(view.fs), "n_patches": int(P)})`. scripts/consolidation_long_pose.py, save_cache: `meta_json=np.asarray(json.dumps(data["meta"]))`. Lettura sul file vero: tests/cpu/data/pose_temponet_cache_layout_20261120.json, metadata_keys = [fs, n_patches, recording, session, side, stage, start, stem, user], membro meta_json `<U5374666`. `start` è assoluto: pose_targets.py, window_pose: `bounds = patch_bounds(p, patch_ms, fs) + int(win.start)  # assoluti, in campioni grezzi`.
+
+6. [confermata] L'identità delle righe ha un'àncora versionata
+   Evidenza: 2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-G49046-pose-val-20261105.json, details.targets.metadata = 960c8328c8ef972643eec0a59676ec408ed5826a4de62ea80885a47eaa93280a, n_windows 18548, n_recordings 1950, n_users 15. scripts/tokenizer_pose_readout.py:160: `"metadata": json_hash(data["meta"])`, cioè l'hash copre anche stem e start.
+
+7. [confermata] Pannello fisso: al più 10 finestre di 4 s per registrazione, 160 patch, 2.000 Hz
+   Evidenza: consolidation_long_pose.py, extract_pose: `require(ev.n_windows == 10 and ev.window_s == 4. and ev.seed == PE.SEED_WINDOWS, …)`. Fixture layout: val.config n_windows 10, window_s 4.0, seed 20261026. 18548/1950 = 9,51 finestre per registrazione. Deduzione dal codice, non letta sulla cache: `fixed_windows` tiene solo candidati con `w.n_patches >= need` e li ricostruisce con `need` patch, quindi tutte le finestre hanno 160 patch e key_time_valid è tutto vero.
+
+8. [confermata] E_dyn storici 0,7786289843513977 (PoseHead) e 0,7859020004638595 (ridge); 8.329 selezionate, 8.327 supportate, 166.540 celle, 20.119.920 elementi, 15 utenti
+   Evidenza: 288d7960:results/infra/pose_temponet_execution_20261120/launcher/TCNH-preflight-20261120.json, details.preflight.historical_R1.observed: trained_head {E_dyn 0.7786289843513977, selected_windows 8329, centered_windows 8327, window_joint_pairs 166540, centered_elements 20119920, users 15}; post_ridge E_dyn 0.7859020004638595; absolute_tolerance 1e-12. Conto: 8327 × 20 = 166540.
+
+9. [confermata] MAE FM pooled su tutte le finestre 0,24289918836129762 rad
+   Evidenza: 2930d7d6:…/receipts/LONG-FIT-G49046-pose-20261105.json, cells.trained_head.analysis.groups.all: mae_rad 0.24289918836129762, n_selected_windows 18548. In gradi 13,917 pooled; media a ugual peso dei 15 utenti 14,159 (ricalcolata da mae_per_user).
+
+10. [confermata] TEMPONet: 71.412 parametri, L1 seme 0, 19 epoche, codice 0c19c4b, train 64169771, eval 64169772, modello su $WORK
+   Evidenza: f3484c2b:results/temponet_emg2pose/train_20261111/run.json: parameters 71412, args.seed 0, args.epochs 19, code_sha 0c19c4bc32a96e3b72d15a09770d204a747fa13b, slurm_job_id "64169771", status ok. eval_20261111/eval.json: slurm_job_id "64169772", checkpoint "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/temponet_emg2pose/train_20261111/model_final.pt".
+
+11. [parziale] model_final.pt: 313.772 byte, SHA-256 d2d4bed9887ad3e3…dac3582 «coincide con gli estremi pubblicati»
+   Evidenza: f3484c2b:docs/temponet_emg2pose_plan.md, «Conservazione»: «(313.772 byte, sha256 `d2d4bed9...3582`)». Il digest completo compare solo nel protocollo: `git grep d2d4bed9887ad3e3` su 288d7960, f3484c2b e 0c19c4bc trova solo docs/real_pose_paired_protocol_20261202.md. Nessuna ricevuta JSON in results/temponet_emg2pose contiene uno sha256 del modello.
+
+12. [confermata] SHA-256 di run.json (b0ea9fb3…) e di eval.json (39c895b7…)
+   Evidenza: Ricalcolati con `git show f3484c2b:<file> | shasum -a 256`: b0ea9fb3ca8dfe52e7423f28fd97d8311e269624faff2ae434532b73a7735f1e e 39c895b73b9af2eb113e8942d58eabf028092f821a519bde0ee4f8a97a1c0622.
+
+13. [confermata] Ogni uscita TEMPONet usa 128 ms di passato; ingresso int16 → FP32 × 10^k/int16_scale con k=0; TF32 spento; il modello ha appreso la media dei dieci campioni del blocco che finisce in 10j+9
+   Evidenza: 0c19c4bc:src/wearusfm/harness/emg2pose_regression.py: `WINDOW = 256`, `FS_HZ = 2000.0`; train_blocks: «La finestra finisce in 10 j + 9; il bersaglio e' la media del blocco». scripts/temponet_emg2pose.py: HostStore `self.factor = torch.tensor([10.0 ** k / m[2] for m in metas])`, `self.win = torch.arange(-(R.WINDOW - 1), 1)`; block_index `ys.append(np.asarray(blocks[j], dtype=np.float16))`; setup_torch `allow_tf32 = False` per matmul e cudnn. run.json: scale_exponent_k 0.
+
+14. [confermata] Il checkpoint porta il proprio denormalizzatore e usa le stesse statistiche comuni ai due lati
+   Evidenza: 0c19c4bc:scripts/temponet_db8.py:302-316, denormalizer: `register_buffer("mu", …)`, `register_buffer("sd", …)`, forward `self.net(x) * self.sd + self.mu`. temponet_emg2pose.py:420 `torch.save(eval_model.state_dict(), out / "model_final.pt")`. Statistiche da `R.pose_stats_all` (chiave `all` di pose_stats.json). Lato FM: fixture config per_side false.
+
+15. [smentita] Il ramo della proposta contiene model/temponet.py, scripts/temponet_emg2pose.py e harness/emg2pose_regression.py
+   Evidenza: `git ls-tree -r 288d7960` su quei percorsi (più scripts/temponet_db8.py e harness/db8_regression.py) non restituisce nulla; `git merge-base --is-ancestor 0c19c4bc 288d7960` esce con 1. Su origin/main (c47e6557) i blob di temponet_db8.py (a99ba213), emg2pose_regression.py (e8bc4ef1) e db8_regression.py (60e4a86e) coincidono con 0c19c4b; model/temponet.py (64944723 contro 7dfdf7a3) e scripts/temponet_emg2pose.py (44092f62 contro ba8f17db) no.
+
+16. [confermata] 18.548 × 148 × 5 = 13.725.520 e 18.548 × 800 = 14.838.400
+   Evidenza: Calcolo eseguito con /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/conti_punto4.py. Ingressi materializzati (256 × 16 valori per endpoint): finestra intera 121,56 GB int16 (113,21 GiB) e 243,11 GB float32 (226,42 GiB); crop 112,44 GB int16 e 224,88 GB float32. L'EMG unico delle 18.548 finestre è 4,75 GB int16.
+
+17. [confermata] Il vecchio eval TEMPONet su val+test è costato 0,313 GPU-ore con un altro supporto
+   Evidenza: f3484c2b:docs/temponet_emg2pose_plan.md:188: «| 3, valutazione | 64169772 | `COMPLETED 0:0` | 18 min 47 s | 0,313 GPU-ore |»; 1127 s / 3600 = 0,31306 con 1 GPU. eval.json: seconds 1112.1; val windows 12468 su 1609 registrazioni; test windows 48299; n_values val 249360000 = 12468 × 1000 × 20. Supporto diverso: finestre ufficiali da 5 s, non le 18.548 finestre da 4 s.
+
+18. [confermata] 15 utenti esclusi dal training dei due sistemi ma già usati nello sviluppo
+   Evidenza: TEMPONet: run.json train_users 158, n_val_recordings 1950; alpha dell'EMA e cancello calcolati sulla validazione (temponet_emg2pose.py, run_eval: `R.tune_alpha_windows(Pv, Yv)`). FM: 288d7960:docs/pilot_posa_v1.md:71 «le 8.117 registrazioni fuori dal pretraining, 1.950 di validazione». Uso nello sviluppo lato FM: LONG-COMPARE-pose-20261105.json, comparison.references.trained_head = {candidate_from_E_dyn 49046, selected_reference 49046, status exploratory_candidate}. I 15 ID di eval.json (val.raw.per_user_deg) coincidono con tests/cpu/data/pose_temponet_cache_users_20261120.json.
+
+19. [parziale] Il teacher unisce pretraining, supervisione di posa e un backbone bidirezionale con accesso alla finestra di 4 s; estrazione senza mascheramento
+   Evidenza: Letto: LONG-G49046-pose-val-20261105.json, checkpoint_guard.config.jepa: pose_weight 1.0, anchor_weight 0.2, jepa_weight 0.0; loader.max_window_s 4.0. consolidation_long_pose.py, _PoseDepthAdapter.encode: `require(mask is None and not torch.is_grad_enabled(), …)`. Non ho riletto il codice del backbone per la bidirezionalità.
+
+20. [confermata] EMA: alpha per giunto già fissati nel report 64169772 sui medesimi 15 utenti
+   Evidenza: eval.json, alpha: 20 valori fra 0.89 e 0.97. Sono stati scelti sulla validazione ufficiale degli stessi 15 utenti, con finestre da 5 s e bersaglio esatto a 2 kHz, quindi su un altro supporto.
+
+21. [confermata] Bootstrap su 15 utenti, 2.000 repliche, seed 20261102; regola a ±2% ripresa da V-R1
+   Evidenza: LONG-COMPARE-pose-20261105.json, comparison.bootstrap_groups.all: n_bootstrap 2000, seed 20261102, 15 utenti. 288d7960:docs/decisioni.md:6138-6140: «Per la posa usare `100*(1 − E_dyn_nuovo/E_dyn_riferimento)`: beneficio ≥2% con IC inferiore >0, peggioramento ≤−2% con IC superiore <0». La categoria «piccola con direzione risolta» è in consolidation_long_pose.py, practical_assessment. In bootstrap_E2 gli utenti sono 14: manca ab228f34a5.
+
+22. [parziale] «Hash del contenuto EMG/pose da manifest esistente o inventario calcolato prima dell'inferenza» (sezione 6, Identità)
+   Evidenza: L'unico inventario storico trovato è LONG-G49046-pose-val-20261105.json, raw_inputs.file_states: 9.750 voci (1.950 ciascuno di data_int16.npy, metadata.json, pose_200hz_f16.npy, pose_valid.npy, pose_meta.json), ognuna con soli bytes, ctime_ns, inode, mtime_ns. Nessuno SHA-256. L'ingest non scrive hash nel sidecar (src/wearusfm/ingest/emg2pose.py:154-155 registra int16_scale, shape, time_axis, source_member, csv_row). Un manifest con hash di contenuto non l'ho trovato.
+
+23. [parziale] Il protocollo indica quali percorsi verificare prima dell'inferenza
+   Evidenza: Nominati: cache_val, trained_head_predictions, pose_stats e post_ridge_predictions tramite plan_controls.json, e model_final.pt («Prima dell'inferenza il launcher verifica i byte effettivi»). Non nominati: radice dell'EMG processato, radice dei blocchi di posa, CSV. Sezione 6: «indicare i percorsi effettivamente leggibili per cache, statistiche e segnali», rinviato al pacchetto.
+
+24. [smentita] Il commit successivo 250bb2f0 cambia il protocollo
+   Evidenza: `git diff --stat 288d7960 250bb2f0`: solo «docs/claude_GPT_shared | 2 ++». Il blob del protocollo è caa3006b in entrambi i commit. La voce aggiunta dichiara: «Il coordinamento ha trasmesso il via di Simone, condizionato al verdetto favorevole di Claude 2 sul protocollo `288d7960…`».
+
+## Rilievi
+
+### P4-1 (minore): I segnali da leggere stanno solo su $SCRATCH, con scadenza, e il protocollo non li nomina
+
+Evidenza: LONG-G49046-pose-val-20261105.json, raw_inputs.file_states: tutte le 9.750 voci stanno sotto /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose (3.900) e …/emg2pose_pose (5.850). data_int16.npy pesa 7.481.597.120 byte in totale. All'estrazione del 05/11 le date erano 15/10 per l'EMG e 27/10 per le pose. Anche pose_stats.json è su /leonardo_scratch (plan_controls.json, inputs.pose_stats.path). Ultimo tocco documentato: TCNH-preflight-20261120.json, inputs.pose_stats.state.mtime_ns 1794494324000000000, cioè 12/11/2026. Deduzione: 12/11 + 40 giorni = 22/12. decisioni.md:1332 prevede giri il 03/12 e il 24/12, ciascuno autorizzato da Simone; lo stato del giro del 03/12 non è verificabile da qui. Il CSV e il modello TEMPONet sono su /leonardo_work. Classifico minore perché la regola «Un archivio diverso, incompleto o modificato … ferma la fase» impedisce un confronto falsato, ma il vincolo di tempo è reale.
+
+Modifica minima: In sezione 2, «Fonti per la riproduzione», aggiungere un punto: «EMG processato (`data_int16.npy`, `metadata.json`), blocchi di posa (`pose_200hz_f16.npy`, `pose_valid.npy`, `pose_meta.json`) e `pose_stats.json` stanno solo su `$SCRATCH` (`…/data/processed/emg2pose` e `…/emg2pose_pose`), soggetti alla cancellazione a 40 giorni. Elenco storico: 9.750 file in `LONG-G49046-pose-val-20261105.json`, `raw_inputs.file_states`. CSV: `$WORK/data/raw/emg2pose_mini/emg2pose_metadata.csv`, SHA-256 `0e7ad04a…09e6` (`results/infra/tokenizer_evaluation_20261103/extraction_plan_19618.json`). Prima di costruire il pacchetto verificare presenza e byte dei 9.750 file e la data dell'ultimo rinfresco; se mancano file la prova si ferma.»
+
+### P4-2 (minore): «Provenienza storica» di EMG e pose non è definita: la ricevuta non ha hash di contenuto
+
+Evidenza: Le 9.750 voci di raw_inputs.file_states hanno solo bytes, ctime_ns, inode, mtime_ns. Dopo un rinfresco con touch le date non coincidono più, restano bytes e inode. Per le pose c'è una prova forte di contenuto: l'uguaglianza di target e maschere ricostruiti (sezione 6, Parità). Per l'EMG non c'è nessun controllo che leghi i byte attuali a quelli visti dal FM il 05/11, perché il forward FM non si rifà. Rischio basso (l'ingest è statico), ma la frase «indicare separatamente provenienza storica e inventario corrente» resta indeterminata.
+
+Modifica minima: In sezione 6, «Identità», dopo «indicare separatamente provenienza storica e inventario corrente» aggiungere: «Per EMG e pose la provenienza storica è l'elenco di `LONG-G49046-pose-val-20261105.json` (`bytes` e `inode` per file; nessun hash di contenuto esiste): si richiede uguaglianza dei byte su tutti i 9.750 file e si riporta quanti inode coincidono. L'inventario SHA-256 è nuovo e vale da questa prova in poi. Per l'EMG l'identità con l'ingresso storico del FM è sostenuta solo da questi elementi, e il rapporto lo dichiara.»
+
+### P4-3 (minore): Il codice TEMPONet non è sul ramo: mancano sorgente fissata e prova richiesta
+
+Evidenza: A 288d7960 mancano src/wearusfm/model/temponet.py, scripts/temponet_emg2pose.py, scripts/temponet_db8.py, src/wearusfm/harness/emg2pose_regression.py e src/wearusfm/harness/db8_regression.py (`git ls-tree`). La chiusura è di cinque file: temponet_emg2pose.py importa `temponet_db8 as T` per il denormalizzatore, che a riga 35 importa `wearusfm.harness.db8_regression`. Su origin/main model/temponet.py e scripts/temponet_emg2pose.py hanno blob diversi da 0c19c4b (+62 e +291 righe: variante `residual`, loss). Con `residual=False` l'albero dei moduli è lo stesso, ma è un'equivalenza da dimostrare. Un confronto «nuovo percorso contro `predict` originale» fatto con lo stesso file modificato sarebbe circolare. Il checkout storico è registrato in run.json: code_dir "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/temponet-emg2pose-0c19c4b".
+
+Modifica minima: In sezione 6, «Prove dell'adattatore», sostituire «con `predict` del commit TEMPONet originale» con: «con `predict` eseguito dai cinque file di `0c19c4b` (blob `7dfdf7a3` model/temponet.py, `ba8f17db` scripts/temponet_emg2pose.py, `a99ba213` scripts/temponet_db8.py, `e8bc4ef1` harness/emg2pose_regression.py, `60e4a86e` harness/db8_regression.py), verificati per SHA nel pacchetto. Se l'adattatore usa una versione successiva del modello deve dimostrare: caricamento `strict` di `model_final.pt` con chiavi identiche, `residual=False`, e uguaglianza delle uscite con il riferimento sopra.»
+
+### P4-4 (minore): Il benchmark non è vincolante: mancano dimensione, formula di proiezione e regola di arresto
+
+Evidenza: Sezione 6: «Il piccolo benchmark verifica risorse e correttezza» e «distinguere tempo fisso di I/O e tempo per endpoint, misurare RSS/VRAM», senza numero di finestre, regola di scelta del campione, formula né soglia; «Il preventivo ed eventuali limiti di lancio sono separati dal presente parere scientifico». Modello già usato in linea 2: consolidation_long_pose_runtime.py, BENCHMARK_POLICY (safety_factor 2, max_seconds_per_dose 3300, memory_fraction .85, esito `admitted`). Una stima a priori è già possibile dai file storici: history.json, val_seconds 13,1-13,9 s per 4.376.498 finestre con lo stesso `predict`, cioè 3,0-3,2 µs per endpoint e 44-47 s per 14.838.400; eval.json dà al più 9,3 µs per endpoint (circa 139 s); caricamento della validazione 142,7-170,2 s per 6,97 GiB. Predizioni: 1,19 GB in float32, 2,37 GB in float64.
+
+Modifica minima: In sezione 6, «Ordine e risorse proposte», aggiungere: «Il benchmark è un passo separato che precede l'inferenza completa: N finestre fissate nel pacchetto, scelte con la regola hash della sezione 5 senza guardare le etichette, stesso batch e stesso tipo di nodo. Misura secondi di caricamento, secondi per endpoint, RSS e VRAM di picco. Proiezione = fattore di sicurezza × (caricamento + 14.838.400 × secondi per endpoint). Se tempo o memoria proiettati superano la frazione dichiarata delle risorse richieste, l'inferenza non parte e non si rilancia senza diagnosi.»
+
+### P4-5 (minore): Le etichette obbligatorie non nominano l'asimmetria di contesto né la selezione sullo stesso pannello
+
+Evidenza: Sezione 6, «Uscite da consegnare»: «Ogni rapporto indica "validazione di sviluppo", checkpoint/semi, politica temporale e riferimento raw/EMA». «Politica temporale» si può leggere come allineamento blocchi-patch e non come contesto. La sezione 1 lo dice bene («backbone bidirezionale con accesso alla finestra di 4 s … ogni sua uscita usa 128 ms di passato»), ma una tabella estratta dal rapporto non porta quella frase. Inoltre la dose 49.046 è il riferimento scelto con E_dyn su questo stesso pannello: LONG-COMPARE-pose-20261105.json, references.trained_head.selected_reference 49046; E_dyn 0,8330 a 19.618, 0,8050 a 39.237, 0,7786 a 49.046; contrasto 49.046 contro 19.618 pari a +6,52% [5,92; 7,15]. L'andamento è monotono con la dose, quindi non è una scelta sul rumore, ma è più di tre volte la soglia del 2% e TEMPONet non ha una scelta analoga su questa metrica. Gli alpha dell'EMA sono stati scelti sugli stessi 15 utenti (eval.json, alpha).
+
+Modifica minima: Sostituire «politica temporale» con: «contesto di ciascun sistema (FM: finestra di 4 s bidirezionale, usa anche il futuro di ogni patch; TEMPONet: 128 ms di passato per uscita), natura offline del confronto, un seme per sistema». Aggiungere: «Si dichiara che la dose 49.046 del FM è il riferimento scelto con E_dyn su questo stesso pannello (LONG-COMPARE-pose-20261105) e che gli alpha dell'EMA sono stati scelti sugli stessi 15 utenti.»
+
+### P4-6 (nota): Il punto 3.1 non dice dove sta s: conviene nominare il campo e l'àncora
+
+Evidenza: s è `meta_json[i]["start"]` dentro val.npz (pose_eval.py, extract; fixture metadata_keys) e l'hash dei metadati è in LONG-G49046-pose-val-20261105.json, details.targets.metadata = 960c8328…. La rigenerazione del pannello (`fixed_windows`, rng `[seed, len(cands)]`, deterministica) non serve all'identità e dipenderebbe dai sidecar su $SCRATCH. L'uguaglianza dei target è un controllo di coerenza delle pose, non la prova d'identità: sulle finestre senza posa valida è vuota (2 delle 8.329 dinamiche non hanno supporto), ma l'identità lì viene comunque da (user, stem, start). La cache non contiene il tratto continuo (`span`), `moving_hand` e la scala int16: si leggono da metadata.json. Deduzione dal codice: con il crop6 tutti i 256 campioni di ogni endpoint cadono dentro [s, s+8000), che il loader ha già scelto dentro un tratto senza salti (config loader split_at_gaps true), quindi `span` non serve alla correttezza.
+
+Modifica minima: Al punto 3.1, dopo «campione iniziale assoluto `s`», aggiungere: «(campi `user`, `session`, `stage`, `side`, `stem`, `start` di `meta_json` in `val.npz`; l'hash JSON dei metadati deve valere `960c8328…3280a` come nella ricevuta di estrazione)».
+
+### P4-7 (nota): TEMPONet non ha un'àncora numerica storica come quella del FM, ma ne esiste una nei file
+
+Evidenza: Per il FM la sezione 6 chiede di riprodurre E_dyn a 1e−12. Per TEMPONet chiede solo l'accordo con `predict` su un campione. Esiste un numero storico con la stessa convenzione del protocollo (finestra che finisce in 10j+9, bersaglio = blocco j): history.json, epoca 19, val_mae_raw_deg 15.627345903871795 su 4.376.498 finestre (run.json, n_val_windows_epoch; blocchi validi ogni 4, tutte le 1.950 registrazioni). Lo stato dopo l'epoca 19 è quello salvato in model_final.pt (temponet_emg2pose.py:406-420). Costo storico 13,1 s. Il digest completo del modello è versionato solo nel protocollo.
+
+Modifica minima: Facoltativa, in «Prove dell'adattatore»: «Controllo d'identità del modello: riprodurre `val_mae_raw_deg` dell'epoca 19 di `history.json` (15,6273 gradi su 4.376.498 finestre) entro una tolleranza dichiarata nel pacchetto.» In ogni caso riportare nella ricevuta il digest completo di `model_final.pt` letto su Leonardo.
+
+### P4-8 (nota): Tre formulazioni e un utente quasi vuoto che possono far leggere più del misurato
+
+Evidenza: (1) Sezione 5: «Questa sensibilità non partecipa alla scelta del vincitore». La regola ha quattro esiti, uno inconclusivo, e la sezione 1 parla di sistemi, non di un vincitore. (2) Sezione 4: «es. migliore inseguimento, maggiore errore di postura». In emg2pose «tracking» è il compito a posa iniziale nota, e per il FM si tratta di ricostruzione con il futuro disponibile. (3) Il pannello mescola due condizioni: manifest del passo 0, totals: val/user 1.618 registrazioni e val/user_stage 332; sul test TEMPONet fa 14,55 e 17,60 gradi nelle due. I gradi di questa prova non sono confrontabili con la Tab. 4 né con eval.json (altre finestre, altro bersaglio). (4) Utente ab228f34a5: 120.840 elementi validi su 41.195.100 (0,29%) nel gruppo «tutte» e 6.900 su 20.119.920 (0,034%) nelle dinamiche (LONG-FIT, mae_per_user); nella media a ugual peso conta 1/15.
+
+Modifica minima: Sezione 5: «non partecipa alla regola di lettura». Sezione 4: «migliore ricostruzione della dinamica». Sezione 1, in coda: «Il pannello unisce registrazioni `user` e `user_stage`; i gradi non sono confrontabili con i numeri pubblicati né con il report 64169772.» Nella tabella dei 15 utenti riportare finestre ed elementi validi per utente accanto al MAE.
+
+## Domande aperte
+
+- Stato attuale dei file su $SCRATCH: il giro di rinfresco del 03/12 (decisioni.md:1332) è stato fatto? I 9.750 file e pose_stats.json esistono ancora con gli stessi byte? Non verificabile senza ssh. La scadenza del 22/12 è una mia deduzione dal tocco del 12/11.
+- Esiste un manifest con hash di contenuto per data_int16.npy e per i blocchi di posa dei 1.950 val? Nelle ricevute lette c'è solo `sidecar_sha256` come campo del manifest di pretraining (pretraining_loader.py, SessionView.open), che riguarda metadata.json e probabilmente non i val. Non l'ho trovato.
+- Il checkout storico /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/temponet-emg2pose-0c19c4b (run.json, code_dir) esiste ancora ed è pulito? Sarebbe la sorgente più semplice per il `predict` di riferimento. Non verificato.
+- Nella cache vera tutti gli `start` sono multipli di 400 campioni (griglia a 200 ms con ancora 0) e tutte le finestre hanno 160 patch? Lo deduco dal codice (`admissible_starts`, `fixed_windows`), non l'ho letto sul file. Il manifest dovrebbe riportare i conteggi.
+- Bidirezionalità del backbone e accesso al futuro di ogni patch: non riletti nel codice del modello in questo punto. Se un altro revisore non li copre, vanno confermati dal sorgente a 7d276c98, non dal documento v10.
+- Variabilità fra semi di E_dyn: per TEMPONet esistono tre semi L1 (confronto_semi.md: 14,57 ± 0,02 gradi sul test `user`), ma solo in MAE e sul test; per il FM c'è un solo seme. Una «differenza piccola con direzione risolta» vale solo per questi due checkpoint. Simone vuole che il rapporto lo dica in testa?
+- La voce di registro di 250bb2f0 dichiara un «via di Simone» che «copre parità, benchmark, inferenza TEMPONet, aggregazione e raccolta», senza citazione letterale e senza preventivo (il protocollo lo rinvia). Va confermato da Simone con le sue parole e con costo dichiarato prima di qualsiasi invio; questa review non lo attesta.

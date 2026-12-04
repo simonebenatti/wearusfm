@@ -1,0 +1,131 @@
+# Rapporto dell'agente «review:criterio» (workflow wf_167e2f98-f39, 04/12/2026)
+
+## Sintesi
+
+Punto 3, criterio scientifico delle sezioni 4 e 5 del protocollo al commit 288d7960 (punta locale del ramo 250bb2f0: cambia solo il registro, il protocollo è lo stesso).
+
+Cosa regge:
+- La definizione di E_dyn coincide con il valutatore storico (pose_dynamics.py e pose_temponet/metrics.py).
+- La soglia dinamica 0,2574231028556824 è la costante usata dal codice.
+- Il verso di G è giusto, con TEMPONet al denominatore.
+- La tabella degli esiti è esaustiva, senza sovrapposizioni, e uguale caso per caso a practical_assessment di consolidation_long_pose.py:353-362, compresi la categoria «small», G=±2 e l'estremo dell'IC uguale a zero.
+- Il bootstrap appaiato (2.000 repliche, seed 20261102, stesse estrazioni, rapporto di somme ricalcolato) è quello storico di pose_temponet/report.py:276.
+- Il MAE in gradi pesa allo stesso modo i 15 utenti.
+- L'EMA resta una lettura secondaria, fuori dal verdetto e dalla figura primaria.
+- La scelta delle tre tracce è deterministica e non usa le predizioni; INDEX_PIP_FE esiste.
+
+Cosa non regge: la lettura di V-R1 è ripresa solo a metà. V-R1 (decisioni.md:6143-6145) chiede di esplicitare il compromesso quando altri indicatori regrediscono chiaramente; il codice controlla correlazione e livello in _clear_regressions. Il protocollo lo chiede solo per il segno del MAE. Siccome E_dyn = r + 1 − 2ρ√r, il FM potrebbe ottenere un «vantaggio pratico» seguendo il movimento peggio (correlazione più bassa) ma con ampiezza molto ridotta, senza che il testo imponga di dirlo.
+
+Restano rilievi minori:
+- La PoseHead è addestrata con errore quadratico esattamente sul bersaglio della metrica, TEMPONet con L1.
+- La TEMPONet primaria non è la pipeline firmata, che nella metrica principale usa l'EMA.
+- Manca un'istruzione per il caso E_dyn(TEMPONet) ≥ 1.
+- Usare V-R1 su un contrasto nuovo va registrato in decisioni.md.
+
+VERDETTO: DA RIVEDERE
+
+## Verifiche
+
+1. [confermata] G = 100 × (1 − E_dyn(FM)/E_dyn(TEMPONet)); G positivo favorisce il FM (protocollo:39)
+   Evidenza: E_dyn più basso è migliore (pose_dynamics.py:161: centered_mse_ratio = means["centered"]/v). La formula è quella di V-R1, decisioni.md:6139 «100*(1 − E_dyn_nuovo/E_dyn_riferimento)», con nuovo=FM e riferimento=TEMPONet; stessa forma in consolidation_long_pose.py:370 e report.py _gain. Poiché vary è comune ai due sistemi (stesso supporto), G = 100(1 − SSE_FM/SSE_TEMP).
+
+2. [confermata] La tabella degli esiti è esaustiva e senza sovrapposizioni (protocollo:41-46)
+   Evidenza: Le righe 1, 2 e 3 sono disgiunte per G≥2, G≤−2 e |G|<2; la riga 4 («negli altri casi») chiude la tabella. È identica caso per caso a consolidation_long_pose.py:357-362: «if point >= 2. and low > 0 … if point <= -2. and high < 0 … "small" if abs(point) < 2. and (low > 0 or high < 0) else "inconclusive"».
+
+3. [parziale] Casi limite: G=+2 o −2, estremo dell'IC uguale a zero, replica con denominatore nullo, E_dyn(TEMPONet)>1
+   Evidenza: G=+2 con L>0 è un vantaggio del FM; G=−2 con U<0 è un vantaggio di TEMPONet (≥ e ≤ come nel codice). Con un estremo uguale a 0 nessuna disuguaglianza stretta è vera, quindi l'esito è inconclusivo, come scritto alla riga 46 («IC che tocca zero»). Una replica non valutabile, nell'implementazione V-R1, porta a «inconclusive» (consolidation_long_pose.py:355-356); il protocollo (riga 52) la dichiara «non valutabile» ma non assegna un'etichetta. E_dyn(TEMPONet)>1: G resta definito, ma il testo non dice cosa scrivere; il caso è realistico, perché lo storico pre-ridge vale 1,0321280032044744 (pose_temponet/report.py, campo historical_pre_ridge).
+
+4. [parziale] La soglia del 2% e la sua lettura sono fedeli a V-R1 (decisioni.md:6129-6146)
+   Evidenza: Soglia, verso e IC inferiore >0 / superiore <0 coincidono con decisioni.md:6139-6141. Non è ripresa la clausola di decisioni.md:6143-6145, «Correlazione, varianza, livello ed E2 sul supporto comune sempre visibili; una regressione chiara degli altri indicatori rinvia la scelta e impone di esplicitare il compromesso», implementata in consolidation_long_pose.py:_clear_regressions (level_mse con IC>0, correlation con IC<0). Il protocollo (riga 50) la limita al segno del MAE e non elenca il livello. Inoltre decisioni.md:6279 dice «V-R1 resta riferita a dose/profondità» e la voce 7023 non registra la soglia per il nuovo contrasto.
+
+5. [confermata] La definizione di E_dyn del protocollo coincide con quella del valutatore storico (protocollo:37)
+   Evidenza: Celle finestra–giunto con n≥2: pose_dynamics.py:137 «eligible = (moments["n"] >= min_n)», con min_n=2 in metrics.py (accumulate(..., 2, CENTERED_FIELDS)). Centratura separata sugli stessi tempi validi: pose_dynamics.py window_joint_moments (cp, cy). Rapporto di somme pesate per elementi: accumulate somma n*centered e n*vary; pooled_summary:161 fa centered/vary. Coordinate standardizzate: metrics.py usa i target della cache. Con predizione costante cp=0, quindi E=1.
+
+6. [confermata] Selezione delle finestre dinamiche: pose_var finito ≥ 0,2574231028556824, flag dalla cache (protocollo:29)
+   Evidenza: metrics.py:90-91: «"dynamic": np.isfinite(pv) & (pv >= dynamic_threshold)»; THRESHOLD = tokenizer_pose_readout.py:31 «THRESHOLD = 0.2574231028556824». Origine della soglia: mediana di pose_var della cache val (pose_eval_R3c-e2_62443474.json:33 «"median_pose_var": 0.2574231028556824»; b_dynamics_20261028/final/report.json:8). pose_var dipende solo dai target (harness/pose_eval.py:183), non dalle predizioni. Il protocollo non dichiara questa origine.
+
+7. [confermata] Bootstrap appaiato sugli utenti, 2.000 repliche, seed 20261102, stesse estrazioni per i due sistemi, rapporto di somme ricalcolato (protocollo:52)
+   Evidenza: pose_temponet/report.py:15 «N_BOOT, BOOTSTRAP_SEED = 2000, 20261102»; :276 «draws = np.random.default_rng(BOOTSTRAP_SEED).integers(0,len(users),(N_BOOT,len(users)))» su utenti ordinati; _draw_metrics risomma gli accumulatori per estrazione e _relative calcola il guadagno per replica. Stessa forma in consolidation_long_pose.py:370-371, percentili 2,5 e 97,5 (:290).
+
+8. [parziale] Il MAE in gradi è riportato comunque, a peso uguale fra utenti, con istruzione se racconta una storia diversa (protocollo:50)
+   Evidenza: Riporta la media a peso uguale dei 15 utenti, entrambi i livelli, Δ° = MAE_TEMP − MAE_FM (positivo favorisce il FM, coerente con G), IC95 e tabella appaiata. L'istruzione copre solo «segno opposto»: non dice se valgono le stime puntuali o gli IC, né cosa scrivere se G è inconclusivo e Δ° è risolto.
+
+9. [confermata] L'EMA, con α calibrati su questi 15 utenti, resta secondaria ed etichettata, fuori dal verdetto e dalle figure primarie (protocollo:57)
+   Evidenza: α scelti sulla validazione: 0c19c4b scripts/temponet_emg2pose.py:498 «alphas, mae_grid = R.tune_alpha_windows(Pv, Yv)», minimo MAE per giunto (emg2pose_regression.py:157-158). eval.json val.ema.n_users = 15. Il protocollo scrive «Questa sensibilità non partecipa alla scelta del vincitore» e la figura (riga 56) sovrappone solo «riferimento, FM e TEMPONet grezza». La frase «senza selezione» è vera solo per questa prova.
+
+10. [confermata] Scelta delle tre tracce deterministica e indipendente dalle predizioni; INDEX_PIP_FE esiste (protocollo:56)
+   Evidenza: La regola usa solo ID, stem, s, pose_var e maschere (digest SHA-256, con spareggio sulla chiave testuale). src/wearusfm/ingest/emg2pose_pose.py:51-52: JOINTS comprende f"{f}_{j}" per INDEX e PIP_FE, quindi INDEX_PIP_FE è l'indice 6. Ambiguità residua: «100 patch valide» non dice se si contano sul crop6.
+
+11. [confermata] Loss e bersaglio della PoseHead del teacher
+   Evidenza: jepa.py:196 «err = (pred.float() - target.float()).pow(2) * valid»: errore quadratico per finestra (loss_per_window true), sul target standardizzato a patch di 25 ms prodotto da PoseStore.window/window_pose. tokenizer_execution_20261103/5000/collection.json:14: «pose_weight": 1.0», «loss_per_window": true», «patch_ms": 25.0». Per 49.046 lo deduco dalla continuazione, non l'ho letto in un config 49046.
+
+12. [confermata] TEMPONet: L1 sul bersaglio standardizzato a blocchi di 200 Hz, 128 ms di passato
+   Evidenza: 0c19c4b temponet_emg2pose.py:191 «return model, opt, nn.L1Loss()»; docstring:5 «bersaglio standardizzato con pose_stats.json e padding simmetrico»; finestre che finiscono all'ultimo campione dei blocchi a 200 Hz (docstring:9). run.json: parameters 71412, epochs 19, seed 0, stesso pose_root del FM.
+
+13. [parziale] TEMPONet primaria = «sistema completo» / «baseline firmata» (protocollo:9 e :16)
+   Evidenza: Nella valutazione firmata la metrica principale è con EMA: 0c19c4b temponet_emg2pose.py:518 «main = by["ema"]["mean_over_users_deg"]». La primaria del protocollo usa l'uscita grezza; la scelta è giustificata dalla calibrazione degli α sugli stessi utenti, ma non coincide con la pipeline completa.
+
+14. [parziale] Correlazione centrata e rapporto di varianza bastano a separare «segue il movimento» da «ampiezza ridotta»
+   Evidenza: Dal codice: pose_dynamics.py:107 «centered_formula = varp + vary - 2 * cov», :161-163, quindi E_dyn = r + 1 − 2ρ√r con r = varp/vary e ρ = cov/√(varp·vary), sui totali pooled. I due numeri determinano E_dyn e quindi lo separano. Il protocollo però non dà nessuna regola di lettura. Conto a mano: FM con ρ=0,50 e r=0,25 dà E=0,75; TEMPONet con ρ=0,55 e r=1 dà E=0,90; G = +16,7%, cioè «vantaggio pratico del FM» con correlazione più bassa.
+
+## Rilievi
+
+### R3-1 (bloccante): Manca la clausola di V-R1 sulla regressione chiara degli altri indicatori (correlazione e livello)
+
+Evidenza: V-R1, decisioni.md:6143-6145: «Correlazione, varianza, livello ed E2 sul supporto comune sempre visibili; una regressione chiara degli altri indicatori rinvia la scelta e impone di esplicitare il compromesso». La regola è implementata in consolidation_long_pose.py:_clear_regressions (level_mse con IC>0, correlation con IC<0). Il protocollo (riga 50) impone di esplicitare il compromesso solo per il segno del MAE, non elenca il livello e chiude con «Il MAE e i singoli giunti non assegnano un secondo verdetto». Per identità del codice (pose_dynamics.py:107, 161-163) vale E_dyn = r + 1 − 2ρ√r. Controesempio: FM con ρ=0,50 e r=0,25 dà E=0,75; TEMPONet con ρ=0,55 e r=1 dà E=0,90; G=+16,7%. L'etichetta «Vantaggio pratico stimato del FM» uscirebbe senza qualificazione anche se il FM segue il movimento peggio, con un quarto della varianza: così la lettura della domanda di §1 («ricostruisce meglio la variazione degli angoli nel tempo») risulterebbe falsata.
+
+Modifica minima: In §4, dopo la tabella, aggiungere: «Come in V-R1, correlazione centrata, rapporto di varianza e livello (level_mse) sulle dinamiche si riportano sempre con IC95 appaiato. Se la correlazione del vincitore su E_dyn ha IC della differenza interamente sfavorevole, o il suo livello peggiora con IC interamente sfavorevole, l'etichetta resta ma va accompagnata dal compromesso esplicito (es. "E_dyn minore con ampiezza ridotta e correlazione inferiore"). Con E_dyn = r + 1 − 2ρ√r, un E_dyn più basso non implica da solo un inseguimento migliore.»
+
+### R3-2 (minore): La metrica primaria coincide con la loss del FM e non con quella di TEMPONet
+
+Evidenza: PoseHead: jepa.py:196 «err = (pred.float() - target.float()).pow(2) * valid», cioè errore quadratico per finestra sul target standardizzato a patch di 25 ms (collection.json:14 «pose_weight": 1.0», «loss_per_window": true», «patch_ms": 25.0»). TEMPONet: 0c19c4b temponet_emg2pose.py:191 «nn.L1Loss()» su blocchi di 200 Hz. E_dyn è un errore quadratico centrato proprio su quel target a 25 ms. §1 (riga 9) elenca contesto e pretraining ma non questa asimmetria; il MAE (L1) resta come contrappeso.
+
+Modifica minima: In §1, dopo «Un'attribuzione al solo pretraining…», aggiungere: «La PoseHead è stata addestrata con errore quadratico sullo stesso bersaglio standardizzato a 25 ms usato da E_dyn, TEMPONet con L1 su blocchi a 200 Hz: un vantaggio del FM su E_dyn comprende anche questo allineamento fra loss e metrica.»
+
+### R3-3 (minore): La TEMPONet primaria non è il «sistema completo» della baseline firmata
+
+Evidenza: Il protocollo parla di «sistemi completi» (riga 9) e di «Baseline firmata del 12/11 … Primario: uscita grezza» (riga 16). Nella valutazione firmata la metrica principale è con EMA: 0c19c4b temponet_emg2pose.py:518 «main = by["ema"]["mean_over_users_deg"]». Gli α sono scelti sui 15 utenti di validazione per minimo MAE (riga 498, tune_alpha_windows). La riga 57 dice «Si riusano gli α pubblicati senza selezione», vero solo per questa prova.
+
+Modifica minima: Alla riga 16 o in §5: «La primaria usa TEMPONet senza il post-processing EMA della pipeline firmata, i cui α sono stati scelti per minimo MAE su questi stessi 15 utenti; la lettura EMA è quindi ottimistica per TEMPONet. Se con l'EMA la categoria di G cambia, lo si scrive accanto al verdetto, che resta invariato.»
+
+### R3-4 (minore): Non si dice cosa scrivere se E_dyn(TEMPONet) ≥ 1, né che vanno riportati entrambi gli E_dyn con IC
+
+Evidenza: Riga 37: «E_dyn=1 è il riferimento di una predizione costante nel tempo», ma la riga 39 stima solo G. Valori sopra 1 compaiono in questo pannello: pose_temponet/report.py, historical_pre_ridge «E_dyn":1.0321280032044744». Con E_dyn(TEMPONet)>1, un G≥2% può significare soltanto «meno peggio di un riferimento che non batte la costante».
+
+Modifica minima: Dopo la formula di G: «Si pubblicano E_dyn dei due sistemi con IC95 bootstrap. Se un sistema ha E_dyn ≥ 1, si scrive che non batte la predizione costante nel tempo sulla dinamica, accanto all'esito di G.»
+
+### R3-5 (minore): Uso di V-R1 su un contrasto nuovo non registrato come soglia congelata
+
+Evidenza: decisioni.md:6279: «V-R1 resta riferita a dose/profondità»; protocollo:39: «La regola riprende V-R1». La voce decisioni.md:7023-7025 registra solo la proposta, non la soglia del 2% per FM contro TEMPONet. CLAUDE.md: «ogni soglia sperimentale si scrive in docs/decisioni.md e si committa PRIMA di lanciare».
+
+Modifica minima: Alla riga 39: «Soglie e verso sono una nuova regola che usa i numeri di V-R1 (non un'estensione automatica, cfr. decisioni.md 05/11); vanno registrati in decisioni.md prima dell'inferenza TEMPONet.»
+
+### R3-6 (minore): Regola del compromesso col MAE ambigua (stime puntuali o IC; caso G inconclusivo)
+
+Evidenza: Riga 50: «Se il vantaggio dinamico ha segno opposto al MAE assoluto, riportare esplicitamente il compromesso». Non dice se valgono i segni delle stime puntuali o gli IC risolti, né cosa scrivere se G è inconclusivo e Δ° ha IC interamente da un lato.
+
+Modifica minima: Sostituire con: «Se G e Δ° hanno stime di segno opposto, o se G è inconclusivo e l'IC di Δ° è interamente da un lato di zero, riportarlo esplicitamente come compromesso, indicando quali IC sono risolti.»
+
+### R3-7 (nota): Origine della soglia dinamica non dichiarata
+
+Evidenza: La soglia 0,2574231028556824 è la mediana di pose_var della cache val storica (pose_eval_R3c-e2_62443474.json:33 «"median_pose_var": 0.2574231028556824»; b_dynamics_20261028/final/report.json:8). pose_var dipende solo dai target (harness/pose_eval.py:183). La riga 29 dà il valore senza origine.
+
+Modifica minima: Alla riga 29: «(mediana storica di pose_var sul pannello val, calcolata dai soli target; costante THRESHOLD di tokenizer_pose_readout.py)».
+
+### R3-8 (nota): Etichette dei casi non valutabili e del «margine sostenuto» non definite
+
+Evidenza: Riga 52: replica con denominatore nullo, «indicatore/IC corrispondente non valutabile», ma nessuna etichetta; l'implementazione V-R1 restituisce "inconclusive" (consolidation_long_pose.py:355-356). Riga 48: «L'IC affiancato dice se anche il margine di 2% è sostenuto», senza dire con quale condizione (L≥2 oppure L>2).
+
+Modifica minima: Aggiungere alla tabella: «IC non valutabile: Inconclusivo (non valutabile), con il conteggio delle repliche». Alla riga 48: «margine del 2% sostenuto se L ≥ 2 (per TEMPONet U ≤ −2)».
+
+### R3-9 (nota): Supporto per le «100 patch valide» e generatore del bootstrap non specificati
+
+Evidenza: Riga 56: «almeno 100 patch valide del giunto INDEX_PIP_FE», senza dire se si contano sul crop6 (central_support & mask) o sulle 160 patch. Riga 52: il seed è dato, il generatore no; nello storico è report.py:276 «np.random.default_rng(BOOTSTRAP_SEED).integers(0,len(users),(N_BOOT,len(users)))» su utenti ordinati.
+
+Modifica minima: Riga 56: «valide nel crop6 (supporto centrale ∧ maschera)». Riga 52: «indici = np.random.default_rng(20261102).integers(0,15,(2000,15)) sugli ID ordinati, come pose_temponet/report.py:276».
+
+## Domande aperte
+
+- I 15 ID utente di eval.json di TEMPONet (val.raw.per_user_deg, per esempio "1f6de69ab3") sono gli stessi campi "user" della cache FM 49046/pose/val/val.npz? Qui non si verifica: la cache sta sul cluster.
+- Il pose_stats.json comune (SHA 757f2aee…) ha side_criterion.per_side falso? TEMPONet usa la chiave "all" (emg2pose_regression.py:133-138, «per_side = false»). Se fosse vero, la frase «statistiche train comuni ai due lati» della riga 32 andrebbe letta come std per finestra della cache, non come "all".
+- La continuazione 19.618→49.046 del T100-G ha mantenuto pose_weight 1.0 e loss_per_window true? L'ho letto solo nel config a 5.000 (tokenizer_execution_20261103/5000/collection.json:14), non in un config o in una ricevuta 49046.

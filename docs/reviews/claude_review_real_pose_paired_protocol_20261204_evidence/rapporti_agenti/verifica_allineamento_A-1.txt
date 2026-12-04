@@ -1,0 +1,63 @@
+# Rapporto dell'agente «verifica:allineamento:A-1» (workflow wf_167e2f98-f39, 04/12/2026)
+
+Confutato: False
+Gravita' corretta: minore
+
+## Ragionamento
+
+Il rilievo regge nella sostanza, ma non come bloccante: la gravità giusta è «minore».
+
+**Cosa regge (letto nelle fonti)**
+- I controlli numerici della sezione 6 riguardano solo il ramo FM. `historical_reference_gate` usa soltanto `data["pred"]`, `post_ridge` e `trained_head`; nessun valore atteso riguarda TEMPONet.
+- La parità dei target è chiesta «con la routine storica» (riga 62), cioè con `window_pose`, che calcola da sé i blocchi e non restituisce l'elenco. L'elenco dei blocchi per patch del manifest (riga 30), che il ramo TEMPONet riusa (riga 31, «dei medesimi blocchi validi del punto 3»), non è quindi legato al target da nessun controllo sul pannello intero.
+- `predict` riceve `ends` e `fw` dal chiamante. Il protocollo non dice chi li calcola nel confronto «su identici input», né se il «campione deterministico di finestre» è preso dal pannello reale.
+
+**Cosa non regge**
+- **«Identici input» è meno ambiguo di quanto dichiarato.** `predict` non accetta tensori: l'EMG lo rilegge `HostStore` da `data_int16.npy` e `int16_scale`, e lo estrae `store.gather`. Errori di slicing dei 256 campioni, ordine dei canali, cast e lettura della scala sono quindi coperti in ogni lettura. Restano scoperti solo `ends`, `fw` e la scelta delle registrazioni.
+- **L'etichetta «sintetico» è una deduzione del revisore.** Nel protocollo la parola compare solo alla riga 3, riferita alla TCN. La frase «sul reale nessuno» è troppo forte per il confronto con `predict`.
+- **Nessuno dei nove errori è indotto dal testo.** Il protocollo prescrive gli indici giusti e coincide con il codice originale: fine in `10j+9`, fattore `10^k/int16_scale`, k = 0, denominatore effettivo, chiave (utente, stem, s) con l'avvertenza «L'indice di riga da solo non identifica una registrazione», ordine `JOINTS`. Un'implementazione fedele al testo è corretta.
+- **Gli errori 1 e 2 non possono cambiare il verdetto**, per ammissione dello stesso revisore («effetto 2 ms, invisibile nei punteggi»); la soglia è il 2% su G.
+- **Manca l'evidenza concreta richiesta per «bloccante».** Le righe citate provano che un controllo manca, non che il confronto così com'è scritto venga falsato. Servirebbero insieme un difetto in codice non ancora scritto, il fallimento delle prove unitarie prescritte alla riga 63 e quello della review del pacchetto eseguibile, che la riga 3 prevede («disegno da rivedere prima del pacchetto eseguibile»). Nessun controesempio numerico è stato prodotto.
+
+**Perché non scende a «nota»**
+- Ogni difetto del solo ramo TEMPONet peggiora TEMPONet e sposta G a favore del FM: il rischio è a senso unico (deduzione mia).
+- L'oracolo proposto costa solo CPU e file di posa, non è un esperimento nuovo e chiude gli errori 3, 6, 8 e 9.
+- La riga 65 («In caso di rottura di parità o mancata copertura diagnosticare») scatta solo su un controllo che fallisce, e oggi per TEMPONet non ce n'è uno sul pannello reale.
+
+**Domande aperte**
+- Non ho misurato l'effetto su `E_dyn` di una traslazione di un blocco (5 ms): i dati non sono sul Mac.
+- L'uguaglianza esatta dell'oracolo (a) con `val.npz["target"]` è una mia deduzione dalle righe di `window_pose` (somma in float64 di valori float16, stessa formula e stessi cast), non una prova eseguita.
+
+Un mio `git grep` di sola lettura aveva backtick tra virgolette doppie e la shell ha tentato di eseguire `JOINTS` («command not found»); nessun file è stato toccato.
+
+## Evidenza
+
+**Sostiene il rilievo**
+- `288d7960:scripts/pose_temponet/metrics.py:169-198` — `historical_reference_gate(data, post_ridge, trained_head)`; riga 176: `np.array_equal(cached[support], np.asarray(trained_head)[support])`. Nessun ingresso TEMPONet.
+- `0c19c4b:scripts/temponet_emg2pose.py:282` — `def predict(model, store: HostStore, ends, fw, device, batch: int = EVAL_BATCH)`.
+- `288d7960:src/wearusfm/data/pose_targets.py`, `window_pose` — restituisce solo `target, mask`, non l'elenco dei blocchi.
+- Protocollo riga 62: «Richiedere uguaglianza dei target FP32 validi ricostruiti con la routine storica».
+- Protocollo riga 63: «Confrontare su un campione deterministico di finestre … con `predict` del commit TEMPONet originale su identici input».
+- Ordini diversi delle registrazioni: `288d7960:src/wearusfm/harness/pose_eval.py:76` (`rows.sort(key=lambda r: (r["user"], r["session"], r["stem"]))`) e `:185` (`"recording": ri`), contro `0c19c4b:scripts/temponet_emg2pose.py:308` (`sorted(rows, key=lambda r: r["filename"])`) e `:435`.
+
+**Lo ridimensiona**
+- `0c19c4b:scripts/temponet_emg2pose.py:60-83` — `HostStore` legge da sé `metadata.json` e `data_int16.npy`; riga 75: `self.factor = torch.tensor([10.0 ** k / m[2] for m in metas], ...)`.
+- `0c19c4b:scripts/temponet_emg2pose.py:291-292` — `x = store.gather(e).to(device)`, poi `* fw[...]`.
+- `0c19c4b:src/wearusfm/harness/emg2pose_regression.py:107-108` — `block_end` = `block * j + block - 1`; docstring di `train_blocks` (righe 96-104): «La finestra finisce in 10 j + 9; il bersaglio e' la media del blocco».
+- `f3484c2b:results/temponet_emg2pose/train_20261111/run.json:34` — `"scale_exponent_k": 0`.
+- Protocollo riga 28: «L'indice di riga da solo non identifica una registrazione».
+- Protocollo riga 31: `e=10j+9`, «denominatore pari al loro numero effettivo», «dei medesimi blocchi validi del punto 3».
+- Protocollo riga 32: ordine `JOINTS`.
+- Protocollo riga 3: «Questa consegna è il disegno da rivedere prima del pacchetto eseguibile»; «sintetici» compare solo qui, riferito alla TCN.
+- Protocollo riga 65: «In caso di rottura di parità o mancata copertura diagnosticare prima di presentare un contrasto».
+- `288d7960:src/wearusfm/harness/pose_eval.py:184-185` — il meta della cache porta `user`, `session`, `stage`, `side`, `stem`, `start`: la chiave (utente, stem, s) è disponibile.
+
+## Modifica minima
+
+Due ritocchi nella sezione 6, senza cambiare il disegno.
+
+1. In «Parità delle coordinate» aggiungere: «Prima dell'inferenza, sul pannello intero e solo su CPU: eseguire la riduzione del ramo TEMPONet (manifest, elenco dei blocchi per patch, media con denominatore effettivo, ordine di righe, patch e giunti) sostituendo l'uscita della rete per l'endpoint `e` con `pose_200hz_f16[(e−9)/10]` della stessa registrazione, con errore se `e−9` non è multiplo di 10 o il blocco non è valido. Il risultato standardizzato in FP32 deve coincidere con `val.npz["target"][:,6:154,:]` su `central_support`.»
+
+2. In «Prove dell'adattatore» sostituire «su un campione deterministico di finestre … su identici input» con: «su un campione deterministico di finestre del pannello reale, a parità di chiave (utente, stem, j): il riferimento costruisce `HostStore` dalle chiavi e calcola da sé `ends = store.offset[i] + block_end(j)` e `fw = store.factor[i]` del commit `0c19c4b`, senza riceverli dall'adattatore».
+
+Il resto della proposta (b) del revisore («senza ricevere tensori») è superfluo: la firma di `predict` lo impone già.

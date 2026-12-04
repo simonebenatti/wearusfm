@@ -1,0 +1,44 @@
+# Rilettura della bozza contro le fonti, agente «rilettura:intestazione-1-2» (workflow wf_ef992056-ee1, 04/12/2026)
+
+La bozza letta è quella precedente alle correzioni: i rilievi qui sotto sono stati applicati alla review pubblicata.
+
+Affermazioni controllate: 141
+Rilievi: 3
+
+## 1. [imprecisione] §1, tabella, riga «4. Fattibilità e interpretazione», prima frase (riga 28 della bozza); la stessa affermazione torna al §3, Punto 4, voce «File.» (riga 187)
+
+Affermazione: «I file ci sono tutti oggi» (§1) e «**File.** Oggi ci sono tutti.» (§3)
+
+Fonte: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/reviews/claude_review_real_pose_paired_protocol_20261204_evidence/leonardo_letture_20261204.txt (letture delle 16:03:23 e delle 16:48:30, righe 3-44); §6 della bozza, righe 278-279; rapporti_agenti/review_fattibilita.txt riga 142
+
+Trovato: Le letture su Leonardo contengono `ls` e SHA-256 dei quattro file fissati (più il CSV e `post_ridge.predictions.npz`), il numero di voci dei due alberi su `$SCRATCH` (193 e 194), i file di una sola registrazione di validazione e l'esistenza delle cartelle `emg2pose` ed `emg2pose_pose`. Non c'è né un elenco né un conteggio delle registrazioni o dei 9.750 file sorgente. La bozza stessa al §6 scrive «L'integrità di tutti i 9.750 file su `$SCRATCH`: ho letto una registrazione e il numero di cartelle», e il revisore della fattibilità lascia la domanda aperta («I 9.750 file e pose_stats.json esistono ancora con gli stessi byte? Non verificabile senza ssh»). La frase del §1 dice quindi più di quanto le evidenze sostengono.
+
+Correzione proposta: §1: «I quattro file fissati ci sono oggi con i digest attesi; delle sorgenti su `$SCRATCH` ho letto le cartelle degli utenti e una registrazione, non i 9.750 file; l'inferenza vale pochi minuti di GPU; le conclusioni del §1 del protocollo rispettano la differenza di contesto.» §3: «**File.** I quattro file fissati ci sono oggi. Delle sorgenti su `$SCRATCH` ho letto il numero di cartelle (193 utenti) e una registrazione, non l'elenco dei 9.750 file.»
+
+## 2. [imprecisione] §2, C-1, «Evidenza», terzo punto (righe 43-45 della bozza)
+
+Affermazione: «Conseguenza: TEMPONet può scendere sotto il FM solo con una correlazione almeno pari a quella del FM (a meno di 0,0003), e perde comunque se la sua ampiezza è lontana da `ρ²`.»
+
+Fonte: `2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-COMPARE-pose-20261105.json`, cella `49046/trained_head`, gruppo `dynamic` (E_dyn 0,7786289843513977; correlation 0,4708320713038734; variance_ratio 0,23862306861155141); fm_ricevute_20261204.txt righe 34-37; conto mio rifatto in python sugli stessi tre valori
+
+Trovato: La prima metà è corretta e ben formulata: per ogni r vale E_dyn ≥ 1 − ρ², quindi TEMPONet scende sotto 0,778629 solo con ρ > √(1 − 0,778629) = 0,470501, cioè la ρ del FM (0,470832) meno 0,00033: «a meno di 0,0003» torna (0,00031 in unità di E_dyn). La seconda metà è ambigua. L'ampiezza ottima è il ρ² di TEMPONet, mentre l'unico `ρ²` nominato nel testo è quello del FM (0,2217). E «perde comunque» non è una regola: da E_dyn = 1 − ρ² + (√r − ρ)² TEMPONet vince se e solo se |√r − ρ| < √(ρ² − 0,2214). Esempi: con ρ = 0,48 vince solo per r fra 0,15 e 0,33; con ρ = 0,55 per r fra 0,07 e 0,70; con ρ = 0,60 e r = 0,36 ha E_dyn = 0,64. Anche «L'unico disaccordo possibile» vale a meno della stessa finestra: con ρ di TEMPONet fra 0,47050 e 0,47083 TEMPONet può essere favorita da G con correlazione più bassa. Tornano invece 0,611 (soglia esatta 0,61069) e tutti gli altri numeri del punto.
+
+Correzione proposta: «Conseguenza: TEMPONet può scendere sotto il FM solo con una correlazione almeno pari a quella del FM (a meno di 0,0003); anche con una correlazione più alta perde se la sua ampiezza è troppo lontana dal proprio `ρ²` (vince solo se `|√r − ρ| < √(ρ² − 0,2214)`). Con ampiezza piena (`r = 1`) le servirebbe `ρ > 0,611`. A meno di quella finestra di 0,0003, l'unico disaccordo possibile è dunque «FM favorito da G, TEMPONet con correlazione più alta».»
+
+## 3. [imprecisione] §2, C-2, «Evidenza», ultimo punto (riga 90 della bozza)
+
+Affermazione: «Il rischio va in una sola direzione: un errore nel solo ramo TEMPONet peggiora TEMPONet e sposta G verso il FM.»
+
+Fonte: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/reviews/claude_review_real_pose_paired_protocol_20261204_evidence/rapporti_agenti/verifica_allineamento_A-1.txt righe 23 e 28; traccia_allineamento.txt righe 24-33; §6 della bozza, riga 276
+
+Trovato: È una deduzione del verificatore, non una misura. Riga 23: «Ogni difetto del solo ramo TEMPONet peggiora TEMPONet e sposta G a favore del FM: il rischio è a senso unico (deduzione mia)». Riga 28: «Non ho misurato l'effetto su `E_dyn` di una traslazione di un blocco (5 ms): i dati non sono sul Mac». L'unico conto è la simulazione con posa finta e predittore perfetto («solo per questo predittore finto e perfetto»), per il quale ogni spostamento può solo peggiorare. Sul modello vero la direzione non è misurata (osservazione mia: con una fine spostata in avanti, come i +10 e +50 campioni dell'errore 3, la rete riceve EMG successivo al blocco stimato, e che questo la peggiori non è provato). La bozza mette la frase fra le evidenze senza dire che viene da un rapporto, mentre al §6 scrive di aver ricontrollato ogni fatto «tranne dove è scritto che viene da un rapporto».
+
+Correzione proposta: «Il rischio atteso va in una sola direzione: un errore nel solo ramo TEMPONet dovrebbe peggiorare TEMPONet e spostare G verso il FM (deduzione del verificatore, `rapporti_agenti/verifica_allineamento_A-1.txt`; sul modello vero non è misurata).»
+
+## Non verificabili
+
+- Citazione di GPT in C-2 («Controlla che la prova sugli indici rilevi uno sfasamento di TEMPONet anche quando i numeri storici del FM tornano»), titoli dei quattro punti nella tabella del §1 e «incollata da Simone il 04/12»: il testo incollato non è in git né nella cartella delle evidenze. L'ho trovato solo nel transcript della sessione (/Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f.jsonl, messaggio dell'utente del 04/12 alle 15:49 CET), dove la frase è letterale e i quattro titoli coincidono. Il prompt versionato sul ramo di GPT (`288d7960:docs/prompt_claude2_real_pose_paired_20261202.md`, punto 2) ha un'altra formulazione («Distingui la parità del ramo FM dalla prova sugli indici che deve scoprire uno sfasamento del ramo TEMPONet») e i suoi quattro punti non hanno titolo: chi cerca la citazione in git non la trova.
+- §1, tabella, riga 1 («Checkpoint, archivio e statistiche coincidono con ricevute e file su Leonardo»): nelle letture su Leonardo (`leonardo_letture_20261204.txt`) ci sono i digest di `val.npz`, `trained_head.predictions.npz`, `model_final.pt` e `pose_stats.json`, tutti uguali al protocollo; non c'è il digest di `checkpoint_postdecay.pt`. Per il checkpoint del FM la coincidenza (`bfa6141f…7a490`) è solo con la ricevuta `LONG-G49046-pose-val-20261105.json`, come dicono correttamente il §3 e il §8 della bozza.
+- Presenza oggi di tutti i 9.750 file sorgente su `$SCRATCH`: le letture su Leonardo non la contengono (è la prima voce di `errori`, non un rilievo in più).
+- Ora del fetch nell'intestazione (16:43): non è scritta nelle evidenze, perché `letture_git_20261204.txt` è stato rigenerato alle 16:54:06 e `letture_git.sh` non fa fetch (legge il riferimento remoto già scaricato). L'ho riscontrata sulla data di `FETCH_HEAD` del worktree (16:43:53). Punta `250bb2f0…` e differenza (solo `docs/claude_GPT_shared`, 2 righe) coincidono con gli oggetti git.
+- Nota sulla versione controllata: la bozza è cambiata tre volte durante il controllo. Le voci sopra valgono per la versione delle 16:50:03 (334 righe, SHA-256 c3ac57e6226b66fba89367c5617242c883c9800c29ad6bd97063fb2de4bdb442), ancora invariata alle 17:00. Tre imprecisioni viste nelle versioni precedenti risultano già corrette e non le riporto (ora del fetch 16:25, «fino all'ultima cifra», «i punteggi non li vedono»).

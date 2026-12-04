@@ -1,0 +1,11 @@
+model_final.pt: 313772 byte, SHA-256 d2d4bed9887ad3e3eb7441ef442fc8b680f3841691d354414304b7764dac3582
+pose_stats.json: 7377 byte, SHA-256 757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e
+chiavi dello state_dict: 70 | prefissi: ['mu', 'net', 'sd']
+valori float sotto net. esclusi running_mean/running_var: 71412 (run.json: parameters 71412)
+ultimo strato: [('net.out.weight', (20, 32)), ('net.out.bias', (20,))]
+buffer mu, sd: (20,) (20,) torch.float32
+mu del checkpoint == float32(pose_stats.all.mean): True
+sd del checkpoint == float32(pose_stats.all.std): True
+unita': media per giunto fra -0.06454556435346603 e 0.7458574771881104 | deviazione fra 0.12349279224872589 e 0.5878934264183044 (radianti)
+in gradi: deviazione fra 7.075615406036377 e 33.68381118774414
+pose_stats: split train | per_side False | giunti 20

@@ -1,0 +1,85 @@
+# Rilettura della bozza contro le fonti, agente «rilettura:sezioni-4-8» (workflow wf_ef992056-ee1, 04/12/2026)
+
+La bozza letta è quella precedente alle correzioni: i rilievi qui sotto sono stati applicati alla review pubblicata.
+
+Affermazioni controllate: 136
+Rilievi: 7
+
+## 1. [imprecisione] §4, N-6, prima frase (stessa formula in N-9: «15,63° pooled sui blocchi validi della validazione»)
+
+Affermazione: `history.json`, epoca 19: `val_mae_raw_deg = 15,627345903871795` su 4.376.498 blocchi validi, con la stessa convenzione (fine in `10j+9`, bersaglio = media del blocco).
+
+Fonte: f3484c2b:results/temponet_emg2pose/train_20261111/history.json righe 183-189 (epoca 19, `val_seconds` 13.1, `val_mae_raw_deg` 15.627345903871795; nel file non c'è nessun conteggio di finestre); f3484c2b:results/temponet_emg2pose/train_20261111/run.json riga 47 (`n_val_windows_epoch`: 4376498) e riga 37 (`n_val_recordings`: 1950); 0c19c4b:scripts/temponet_emg2pose.py:343 (`block_index(vstore, args.pose_root, R.VAL_EPOCH_STRIDE_BLOCKS)`) e :406-407; 0c19c4b:src/wearusfm/harness/emg2pose_regression.py:35 (`VAL_EPOCH_STRIDE_BLOCKS = 4`, «istanti a 50 Hz») e :96-104 (`train_blocks`)
+
+Trovato: Valore, epoca, convenzione e i 13 secondi (val_seconds 13,1) sono giusti. Tre cose però mancano o sono attribuite male. (1) 4.376.498 non sta in history.json: è `n_val_windows_epoch` di run.json. (2) Non sono tutti i blocchi validi: sono i blocchi validi con j multiplo di 4 (50 Hz) e almeno 255 campioni di storia, su tutte le 1.950 registrazioni di validazione, cioè 27 in più delle 1.923 del pannello. I rapporti R5, A-7 e P4-7 lo scrivono («j multiplo di 4», «1.950 registrazioni»); la bozza lo ha perso. Chi provasse a riprodurre il numero «sui blocchi validi» a 200 Hz o sulle sole registrazioni del pannello non lo ritroverebbe. (3) La bozza non dà né percorso né commit di history.json, che non sta nella cartella delle evidenze (l'intestazione dice che i file citati senza percorso stanno lì).
+
+Correzione proposta: N-6: «`results/temponet_emg2pose/train_20261111/history.json` (commit `f3484c2b`), epoca 19: `val_mae_raw_deg = 15,627345903871795`, calcolato su 4.376.498 endpoint (`run.json`, `n_val_windows_epoch`): i blocchi validi con `j` multiplo di 4 (50 Hz) e almeno 255 campioni di storia, in tutte le 1.950 registrazioni di validazione (27 non hanno finestre nel pannello), con la stessa convenzione (fine in `10j+9`, bersaglio = media del blocco).» N-9: «15,63° pooled sui blocchi validi a 50 Hz (uno ogni quattro) della validazione».
+
+## 2. [imprecisione] §4, N-8, punto (a)
+
+Affermazione: La dose 49.046 del FM è stata scelta leggendo `E_dyn` su queste stesse finestre (`docs/decisioni.md`, righe 6668-6669): 0,8330, 0,8050 e 0,7786 a 19.618, 39.237 e 49.046 passi.
+
+Fonte: 288d7960:docs/decisioni.md righe 6668-6669 (file di 7.025 righe); /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md (ramo della review, 8.237 righe) righe 6668-6669; 2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-COMPARE-pose-20261105.json, `comparison.cells["<dose>/trained_head"].groups.dynamic.E_dyn.point` e `comparison.contrasts["49046/trained_head_minus_19618/trained_head"].groups.dynamic.relative_improvement_percent`; LONG-FIT-G{19618,39237,49046}-pose-20261105.json, `targets_sha256`
+
+Trovato: Il fatto è giusto: stesse finestre (i tre LONG-FIT hanno gli stessi hash di target, maschera e metadati; 8.329 selezionate, 20.119.920 elementi, 15 utenti) e i tre arrotondamenti tornano (0,8329538493088098; 0,805006820868054; 0,7786289843513977). La citazione però non regge in due punti. (1) Le righe 6668-6669 a 288d7960 dicono: «Per la posa entrambi i pannelli primari sostengono49.046 come riferimento esplorativo: riduzione relativa E_dyn dinamiche6,32%[5,87;6,83]ridgepost e6,52%[5,92;7,15]testa,». I tre E_dyn lì non ci sono: vengono da LONG-COMPARE, che N-8 non cita. (2) I numeri di riga valgono solo a 288d7960. Nel `docs/decisioni.md` del ramo su cui la review viene pubblicata le righe 6668-6669 sono un'altra voce («### 05/11/2026 — GPT scaling: il recupero EPN chiude il report mancante...») e la voce del 07/11 con il 6,52% non esiste. C-1 e C-3 scrivono «a 288d7960», N-8 no. La riga 1332 del §5 invece è identica nei due file.
+
+Correzione proposta: «(a) La dose 49.046 del FM è stata scelta leggendo `E_dyn` su queste stesse finestre (`docs/decisioni.md` a `288d7960`, righe 6668-6669: riduzione relativa 6,52% [5,92; 7,15] per la testa). I valori: 0,8330, 0,8050 e 0,7786 a 19.618, 39.237 e 49.046 passi (`LONG-COMPARE-pose-20261105.json`, celle `trained_head`; `fm_ricevute_20261204.txt`).» Fuori dalla mia parte, stessa aggiunta di «a 288d7960» per «righe 6139-6140» al Punto 3: sul ramo della review V-R1 sta alla riga 6954.
+
+## 3. [imprecisione] §6, secondo punto, terza frase
+
+Affermazione: I due bloccanti (clausola di lettura; controllo del ramo TEMPONet) non sono stati smentiti, ma i verificatori li hanno portati a «minore» perché non cambiano il disegno.
+
+Fonte: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/reviews/claude_review_real_pose_paired_protocol_20261204_evidence/rapporti_agenti/verifica_allineamento_A-1.txt righe 3-4, 8, 20, 57; stessa cartella, verifica_criterio_R3-1.txt righe 3-4, 8, 18-25
+
+Trovato: I conteggi del §6 tornano tutti (27+24+14+24 = 89 verifiche; 8+8+9+8 = 33 rilievi; 2 bloccanti, 16 minori, 15 note) e gli esiti dei verificatori sono riportati bene: entrambi «Confutato: False» e «Gravita' corretta: minore». Il motivo scritto nei rapporti è però un altro. A-1: «Manca l'evidenza concreta richiesta per "bloccante". Le righe citate provano che un controllo manca, non che il confronto così com'è scritto venga falsato»; «senza cambiare il disegno» compare solo nella modifica minima (riga 57). R3-1: correlazione e rapporto di varianza sono già obbligatori accanto al verdetto e «Manca una frase di lettura, non un controllo: basta un'aggiunta al testo»; la parola «disegno» non c'è. Inoltre R3-1 non è rimasto intatto: regge «solo per la correlazione: la parte sul livello è in buona parte smentita dal testo».
+
+Correzione proposta: «I due bloccanti (clausola di lettura; controllo del ramo TEMPONet) non sono stati confutati, ma i verificatori li hanno portati a «minore»: per il controllo del ramo TEMPONet manca la prova che il confronto, così com'è scritto, venga falsato; per la clausola di lettura manca una frase e non un controllo, e la parte sul livello è stata in buona parte smentita. Le correzioni non cambiano il disegno. Sono C-1 e C-2.»
+
+## 4. [imprecisione] §8, secondo capoverso, seconda frase
+
+Affermazione: Ho ricontrollato su Leonardo i quattro digest, l'identità del checkpoint e dell'archivio della PoseHead, l'allineamento con il codice vero delle due parti e la regola di lettura sul codice storico.
+
+Fonte: leonardo_letture_20261204.txt righe 10-14 (i soli quattro `sha256sum`); bozza §3 Punto 1 (righe 119-128) e §6 (righe 243-245); 2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-G49046-pose-val-20261105.json, `checkpoint_guard.checkpoint_sha256`
+
+Trovato: Su Leonardo sono stati riletti quattro digest: `val.npz`, `trained_head.predictions.npz`, `model_final.pt`, `pose_stats.json` (più i metadati della cache e `sacct`). `checkpoint_postdecay.pt` del FM non è fra i file riletti: la sua identità (bfa6141f…, 49.046 passi) viene dalla ricevuta in git, come dice il Punto 1. Che l'archivio sia l'uscita della PoseHead viene da codice e ricevute; l'allineamento da uno script sul Mac. Letta con «su Leonardo» esteso all'elenco, la frase dice più di quanto è stato fatto.
+
+Correzione proposta: «Ho riletto su Leonardo i quattro digest (cache, predizioni della PoseHead, `model_final.pt`, `pose_stats.json`) e i metadati della cache. Su ricevute e codice ho ricontrollato l'identità del checkpoint del FM e che l'archivio sia l'uscita della PoseHead; con il codice vero delle due parti l'allineamento; sul codice storico la regola di lettura.»
+
+## 5. [imprecisione] §8, punto C-2, prima frase (la stessa frase è nella tabella del §1, riga del punto 2)
+
+Affermazione: Oggi nessun controllo sul pannello vero vede un errore del solo ramo TEMPONet.
+
+Fonte: rapporti_agenti/verifica_allineamento_A-1.txt righe 16-17; rapporti_agenti/review_allineamento.txt riga 95 (errore 7); 288d7960:docs/real_pose_paired_protocol_20261202.md riga 63; bozza §2 C-2 righe 73-75; 0c19c4b:scripts/temponet_emg2pose.py:282-294 (`predict`)
+
+Trovato: Il protocollo prescrive già il confronto con `predict` originale (riga 63), senza dire se il campione è del pannello vero. Dove si applica, quel confronto un errore del solo ramo TEMPONet lo vede: per il revisore la denormalizzazione doppia o assente è «RILEVATO dal confronto con `predict` originale»; per il verificatore sono coperti anche slicing dei 256 campioni, ordine dei canali, cast e lettura della scala, e «La frase "sul reale nessuno" è troppo forte per il confronto con `predict`». Scoperti restano gli indici di fine (`ends`), i fattori (`fw`) e l'associazione delle registrazioni: è ciò che dice il corpo di C-2, più stretto della frase del §8.
+
+Correzione proposta: «Oggi nessun controllo prescritto sul pannello vero vede un errore di indici di fine, di scala o di associazione delle registrazioni del solo ramo TEMPONet: il confronto con `predict` copre forward e denormalizzazione, ma riceve `ends` e `fw` dal chiamante.»
+
+## 6. [imprecisione] §8, punto C-2, ultima frase («Tre prove»)
+
+Affermazione: uno spostamento di un blocco non si vede sui punteggi.
+
+Fonte: traccia_allineamento.txt righe 24-33 (rieseguita da me su una copia nello scratchpad: uscita identica); rapporti_agenti/verifica_allineamento_A-1.txt riga 28; bozza §2 C-2 righe 85-87
+
+Trovato: La traccia misura un predittore perfetto su una posa finta (somma di sinusoidi a 0,5, 1 e 2 Hz): un blocco aggiunge 0,00067 a E_dyn, contro 0,0156 del 2% di 0,7786. La traccia stessa limita la lettura: «solo per questo predittore finto e perfetto». Il verificatore scrive: «Non ho misurato l'effetto su `E_dyn` di una traslazione di un blocco (5 ms): i dati non sono sul Mac». Il corpo porta la riserva («posa finta, vale come ordine di grandezza»); il testo per GPT la perde e la mette fra le prove, accanto a due che sono prove vere (caricamento stretto sul checkpoint reale; media delle fini 339).
+
+Correzione proposta: «Tre riscontri: il caricamento stretto passa anche con `causal=True` (7,5° di differenza media su rumore); con `j = 33` invalido la media delle fini è 339 in entrambi i casi; su una posa finta uno spostamento di un blocco aggiunge a `E_dyn` circa 0,0007 (ordine di grandezza): i punteggi non lo vedrebbero.»
+
+## 7. [imprecisione] §4, N-2 e N-11; §8, punto C-3 e ultimo capoverso
+
+Affermazione: «scelte con la regola a hash del §5» (N-2); «"Scelta del vincitore" (§5)» (N-11); «la regola del §4 con il commit del protocollo corretto» e «Le note N-1…N-11 del §4 sono per il pacchetto e per il rapporto» (§8)
+
+Fonte: 288d7960:docs/real_pose_paired_protocol_20261202.md righe 54-57 (§5 del protocollo: regola a hash e «scelta del vincitore») e 35-52 (§4 del protocollo); bozza riga 183 («nota N-4 e §5» = §5 della review), riga 231 (§5 della review: «Due cose per Simone»), riga 192 (§4 della review)
+
+Trovato: Lo stesso numero di paragrafo indica due documenti diversi senza dirlo. In N-2 e N-11 «§5» è il §5 del protocollo, mentre al Punto 4 «§5» è il §5 della review, che non contiene né la regola a hash né «scelta del vincitore». Nel §8 «§4» è il §4 del protocollo in C-1 e C-3 e, poche righe dopo, il §4 della review per le note N. Altrove la bozza scrive «del protocollo» o «della review». Il contenuto è giusto in tutti e quattro i casi: è solo il rimando a essere ambiguo.
+
+Correzione proposta: N-2: «la regola a hash del §5 del protocollo». N-11: «(§5 del protocollo)». §8: «la regola del §4 del protocollo» e «Le note N-1…N-11 del §4 della review».
+
+## Non verificabili
+
+- §3 Punto 4 e §8, «EMG, pose e `pose_stats.json` stanno solo su `$SCRATCH`»: le evidenze mostrano che stanno su $SCRATCH (percorsi in run.json e nelle 9.750 voci della ricevuta di estrazione; `ls` di pose_stats.json e di una registrazione in leonardo_letture_20261204.txt), ma nessuna lettura mostra che su $WORK non ci sia una copia: «solo» non è nei file. Di pose_stats.json esiste inoltre una copia con lo stesso SHA-256 sul Mac (letture_locali_20261204.txt, righe 13 e 16).
+- §8, «con date del 12/11» riferito a EMG e pose in generale: leonardo_letture_20261204.txt porta le date di pose_stats.json e dei cinque file di una sola registrazione (utente 1f6de69ab3). Il §5 lo dice in modo esatto («I file letti hanno data 12/11»); il testo per GPT lo estende a tutto l'albero.
+- §4 N-9, «L'`E_dyn` di TEMPONet non è mai stato calcolato»: negazione universale. Controllo parziale mio: nessuna occorrenza di E_dyn in results/temponet_emg2pose e in docs/temponet_emg2pose_plan.md a f3484c2b; eval.json non ha campi di varianza o correlazione delle predizioni.
+- §5 punto 1, «non c'è nessun altro job di rinfresco, né in coda» e «non risulta lanciato»: la bozza riporta fedelmente rinfresco_scratch_20261204.txt (un solo job dal 10/11, 64280872; coda vuota). Non posso rifare `sacct` né controllare che il filtro sul nome (refresh, touch, rinfr) copra ogni nome possibile di un job di rinfresco.
+- §6, «Ho ricontrollato io sulle fonti ogni fatto e ogni numero riportato in questa review»: dichiarazione di metodo, non controllabile. Posso dire solo che le copie dei tre script di controllo, rieseguite da me nello scratchpad, danno uscite identiche ai tre .txt delle evidenze.
+- §8, «la review ... è pubblicata ... sul ramo `claude/temponet-db8-20261109`»: alla mia lettura il file della review e la cartella delle evidenze sono non tracciati (`??` in git status) e il ramo è a 58fdfdd2. La frase sarà vera solo dopo commit e push.

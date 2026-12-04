@@ -1,0 +1,146 @@
+# Rapporto dell'agente «review:modelli-dati» (workflow wf_167e2f98-f39, 04/12/2026)
+
+## Sintesi
+
+Punto 1 (modelli e dati): la proposta regge, nessun rilievo bloccante. Tutti i pin del FM (checkpoint, estrattore, 49.046 passi, cache val, predizioni della testa, statistiche) e tutti i numeri storici della sezione 6 coincidono cifra per cifra con le ricevute. L'archivio `trained_head.predictions.npz` e' davvero l'uscita della PoseHead del teacher (forward FP32, eval, senza maschera, crop 6..154, `supervised_updates: 0`), non un ridge. La riga TEMPONet coincide con run.json, eval.json e il codice `0c19c4b`; il digest completo di `model_final.pt` non e' in nessun file committato (solo gli estremi), ma l'ho ricalcolato sulla copia Mac e coincide (313.772 byte). Split puliti: TEMPONet solo su train (158 utenti), la validazione ha scelto solo gli alpha dell'EMA; statistiche di posa identiche per i due sistemi (stesso file `757f2aee...`, chiave `all`, per_side false). Che cosa non regge del tutto, da correggere nel testo senza fermare: (1) il punto 3.4 non fissa il costruttore di TEMPONet: `causal=False` non e' il default della classe e il checkpoint si carica in modo stretto anche col default sbagliato (controesempio: 7,5 gradi medi di differenza); il codice TEMPONet inoltre non esiste sul ramo della proposta; (2) il paragrafo 1 non dice che l'endpoint 49.046 del FM e' stato adottato leggendo proprio E_dyn su queste stesse finestre, mentre TEMPONet non e' stata scelta su questa metrica. Non verificabile da git: il contenuto del manifest di pretraining (esclusione dei 15 utenti provata solo per catena di codice e split firmati) e lo stato attuale dei file su Leonardo. Nota di metodo: tre controlli (digest del modello, statistiche, CSV degli split) li ho fatti su copie locali del Mac in `/Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/`, in sola lettura, fuori da git.
+
+## Verifiche
+
+1. [confermata] a) Checkpoint FM `checkpoint_postdecay.pt`, SHA-256 bfa6141f...947a490, 49.046 passi
+   Evidenza: 2930d7d6:results/infra/consolidation_long_20261105/execution/receipts/LONG-G49046-pose-val-20261105.json: `checkpoint_guard.checkpoint` = '/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt', `checkpoint_guard.checkpoint_sha256` = bfa6141fc2ed6505d2f582a46f0c04f36fd35f867e8cff2b11555b241947a490, `checkpoint_step` = 49046, `restored_state_verified` = true. Stesso SHA in LONG-FIT-G49046-pose-20261105.json (`checkpoint_sha256`, `cells.trained_head.checkpoint_sha256`), in 288d7960:plan_controls.json `producers.val.metadata.checkpoint_sha256` e in 2930d7d6:.../continuation/49046/receipt.json `persistent_checkpoint.sha256` (bytes 454381728). Stesso significato: file del checkpoint da cui e' caricato il teacher.
+
+2. [confermata] a) Estrattore 7d276c98fc54d66dab1226226eb6c5e447422c69
+   Evidenza: LONG-G49046-pose-val-20261105.json `code_sha` = 7d276c98fc54d66dab1226226eb6c5e447422c69 (kind 'extract-pose-val'); plan_controls.json `producers.val.metadata.code_sha` idem. E' il codice dell'estrazione che scrive `pred` in val.npz. Precisazione: il file trained_head.predictions.npz e' stato scritto dal job fit-pose con `code_sha` = a70e29e4abb09e6e23fad34ca6b7b9e28874952a (LONG-FIT-G49046-pose-20261105.json, campo `code_sha`); il training ha `code_sha` 17dd455f8d40d5430f87c2154c571a2f9e683baa (receipt.json della continuazione).
+
+3. [parziale] a) Ricetta T100-G 30M, seme 0
+   Evidenza: LONG-G49046-pose-val: `checkpoint_guard.config.seed` = 0, `config.model.tokenizer_activation` = 'gelu', `config.model.window_ms` = 100.0, `config.model.dim` = 384, `config.model.pose_head` = true, `config.jepa.pose_weight` = 1.0; consolidation_long_common.py:162-165 richiede 'not the registered T100-G teacher'. «30M» e' l'etichetta nominale: continuation/49046/receipt.json `summary.parameters` = 28362013.
+
+4. [confermata] a) SHA-256 di 49046/pose/val/val.npz = 36bab32e...4ce4f
+   Evidenza: plan_controls.json `inputs.cache_val.sha256` = 36bab32e5a53cf73640f3ee567404a5a70aa8ecbcb27ce843f24666e4804ce4f (bytes 4593977338, users 15, windows 18548, percorso su /leonardo_work); TCNH-preflight-20261120.json `details.preflight.inputs.cache_val.pin.sha256` idem; LONG-G49046-pose-val `artifacts.cache.sha256` idem (percorso originale su SCRATCH); plan_controls `producers.val.preservation_policy` = 'path moved to WORK; hash and bytes identical'.
+
+5. [confermata] a) SHA-256 di fits/pose/49046/trained_head.predictions.npz = 9dbd52a0...c0d3
+   Evidenza: plan_controls.json `inputs.trained_head_predictions.sha256` = 9dbd52a0cf05c37e5ea989175d055f33bdd8482426438f028c17f29c8701c0d3 (bytes 234048726); preflight `inputs.trained_head_predictions.pin.sha256` idem; LONG-FIT-G49046-pose-20261105.json `artifacts.trained_head_predictions.sha256` e `cells.trained_head.artifacts.prediction.sha256` idem.
+
+6. [confermata] a) SHA-256 delle statistiche train = 757f2aee...24a7e
+   Evidenza: plan_controls.json `inputs.pose_stats.sha256` = 757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e (percorso /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json, bytes 7377 nel preflight); LONG-G49046-pose-val `checkpoint_guard.checkpoint_pose_stats_sha256` idem; receipt.json del training `summary.pose_stats_sha256` idem; 288d7960:docs/decisioni.md:4788 «sha256 del file 757f2aee...; ... per_side = false». Copia Mac (fuori git) ricalcolata da me: stesso SHA, 7377 byte, `split` = 'train', `n_recordings` = 17136, `side_criterion.per_side` = false.
+
+7. [confermata] b) trained_head.predictions.npz contiene l'uscita della PoseHead del teacher (LayerNorm + lineare), non un ridge ne' una testa adattata dopo
+   Evidenza: Produttore: 288d7960:scripts/consolidation_long_pose_runtime.py:275-276 `prediction = held["pred"][:, P.OFFSET:-P.OFFSET].astype(np.float64)` e `fit = {"kind": "historical trained post head", "supervised_updates": 0}`; salvato con chiave `prediction` (riga 251, np.savez_compressed). `pred` nasce in src/wearusfm/harness/pose_eval.py:170-172: `enc = model.encode(inp, None)`, `z = latent_mean(enc.z).float()`, `p = model.pose_head(z).float()`. Modulo: src/wearusfm/model/pose_head.py `self.out(self.norm(z_mean))` con `nn.LayerNorm(dim)` e `nn.Linear(dim, n_joints)`, N_JOINTS = 20. Ricevuta: LONG-FIT `cells.trained_head.fit` = {'kind': 'historical trained post head', 'supervised_updates': 0}.
+
+8. [confermata] b) Estrazione in eval, senza mascheramento, crop [:, 6:154, :], dtype
+   Evidenza: eval: pose_eval.py:140 `model.eval()` e consolidation_long_common.py:185. Maschera: consolidation_long_pose.py:77 `require(mask is None and not torch.is_grad_enabled(), ...)`. FP32: consolidation_long_pose.py:101 `torch.autocast(..., enabled=False)`; `pred` FP32 in cache (riga 147 `data["pred"].dtype == np.float32`), float64 nel file delle predizioni. Crop: tokenizer_pose_readout.py:30 `OFFSET ... = 6` su geometria (160, 20) richiesta in consolidation_long_pose_runtime.py `_read`, quindi [6:154]; preflight `historical_R1.crop` = [6, 154]. Il controllo del punto 3.5 del protocollo riproduce esattamente il produttore.
+
+9. [confermata] b) Significato di `has_head`
+   Evidenza: pose_eval.py:142 `has_head = getattr(model, "pose_head", None) is not None`: dice solo che il modulo esiste, non che e' allenato. Che sia quello allenato lo provano il ripristino esatto dei tensori del teacher (consolidation_long_common.py: 'teacher tensors/gain not restored exactly'), `config.jepa.pose_weight` = 1.0 e E_dyn 0,7786 < 1 (una testa a zero darebbe 1). Nota: nel teacher la testa e' la media EMA di quella dello studente (src/wearusfm/training/jepa.py:552 `pred = student.pose_head(...)`; run.py:1618 `ema_update(teacher, student, cfg.jepa.ema_momentum)`).
+
+10. [confermata] c) E_dyn 0,7786289843513977 (PoseHead) e 0,7859020004638595 (ridge)
+   Evidenza: TCNH-preflight-20261120.json `details.preflight.historical_R1.observed.trained_head.E_dyn` = 0.7786289843513977 e `.observed.post_ridge.E_dyn` = 0.7859020004638595, `passed` = true, `absolute_tolerance` = 1e-12. LONG-FIT-G49046-pose `cells.trained_head.analysis.groups.dynamic.centered.centered_mse_ratio` = 0.7786289843513977 e `cells.post_ridge...centered_mse_ratio` = 0.7859020004638595.
+
+11. [confermata] c) 8.329 finestre dinamiche selezionate, 8.327 supportate, 166.540 celle, 20.119.920 elementi, 15 utenti
+   Evidenza: preflight `historical_R1.observed.trained_head`: selected_windows 8329, centered_windows 8327, window_joint_pairs 166540, centered_elements 20119920, users 15 (identici per post_ridge). LONG-FIT `groups.dynamic.n_selected_windows` = 8329, `groups.dynamic.centered.n_windows` = 8327, `n_window_joints` = 166540, `n_valid_elements` = 20119920, `n_users` = 15. Conto: 8327 x 20 = 166540.
+
+12. [confermata] c) MAE pooled 0,24289918836129762 rad su tutte le finestre
+   Evidenza: LONG-FIT-G49046-pose-20261105.json `cells.trained_head.analysis.groups.all.mae_rad` = 0.24289918836129762, `groups.all.n_selected_windows` = 18548. Compare solo in questa ricevuta (2930d7d6), non nel preflight. Definizione: tokenizer_pose_readout.py:286-299, somma di |p-y|*std sugli elementi della maschera centrale divisa per il loro numero. Dai `mae_per_user` della ricevuta ho contato 41.195.100 elementi (pooled 13,917 gradi; media a ugual peso dei 15 utenti 14,159 gradi).
+
+13. [confermata] c) Soglia dinamica 0,2574231028556824; 18.548 finestre, 160 patch, crop 6..154
+   Evidenza: tokenizer_pose_readout.py:31 `THRESHOLD = 0.2574231028556824`; LONG-FIT `cells.trained_head.analysis.dynamic_threshold` = 0.2574231028556824; decisioni.md:6751 e 6779. 18548: plan_controls `inputs.cache_val.windows`; 160 patch: `C.require(data["dim"] == 384 and data["target"].shape[1:] == (160, 20), ...)` in consolidation_long_pose_runtime.py; n_recordings 1950, 10 finestre da 4 s (`"n_windows": 10, "window_s": 4.` riga 101).
+
+14. [confermata] d) TEMPONet: 71.412 parametri, L1, seme 0, 19 epoche, job 64169771 e 64169772, commit 0c19c4b
+   Evidenza: f3484c2b:results/temponet_emg2pose/train_20261111/run.json: `parameters` = 71412, `args.seed` = 0, `args.epochs` = 19, `slurm_job_id` = '64169771', `code_sha` = 0c19c4bc32a96e3b72d15a09770d204a747fa13b, `status` = 'ok'; history.json ha 19 epoche. eval.json: `slurm_job_id` = '64169772', `checkpoint` = '.../train_20261111/model_final.pt'. L1: 0c19c4b:scripts/temponet_emg2pose.py:191 `return model, opt, nn.L1Loss()` (a quel commit non c'e' altra loss). SHA-256 di run.json ed eval.json ricalcolati da git: b0ea9fb3...735f1e e 39c895b7...c0622, come nel protocollo. Firma 12/11: f3484c2b:docs/temponet_emg2pose_plan.md:248 «Conclusioni (12/11/2026, firmate da Simone)».
+
+15. [confermata] d) model_final.pt: 313.772 byte, SHA-256 d2d4bed9...3582, digest completo ricalcolato sulla copia Mac
+   Evidenza: Nei file committati il digest completo compare SOLO nel protocollo stesso (git grep su f3484c2b e 288d7960: 1 occorrenza, docs/real_pose_paired_protocol_20261202.md:16). Estremi e byte: f3484c2b:docs/temponet_emg2pose_plan.md:242 «(313.772 byte, sha256 `d2d4bed9...3582`)» e docs/claude_GPT_shared:8732. run.json ed eval.json non contengono alcun hash del checkpoint. Ricalcolo mio sulla copia Mac /Users/simonebenatti/wearusfm_local/plots/temponet_emg2pose_20261116/data/model_final.pt: 313772 byte, SHA-256 d2d4bed9887ad3e3eb7441ef442fc8b680f3841691d354414304b7764dac3582; 70 chiavi (`mu`, `sd`, `net.*`), 71.412 parametri contati dallo state dict. La copia su $WORK non l'ho potuta verificare.
+
+16. [confermata] e) Scala dell'ingresso: int16 -> FP32 per 10^k/int16_scale, k = 0
+   Evidenza: 0c19c4b:scripts/temponet_emg2pose.py:75 `self.factor = torch.tensor([10.0 ** k / m[2] for m in metas], dtype=torch.float32)` con m[2] = `float(meta["int16_scale"])`; riga 292 `x = x.permute(0, 2, 1).contiguous().float() * fw[...][:, None, None]`. k: run.json `scale_exponent_k` = 0, eval.json `k` = 0 (letto dal manifest del passo 0, riga 326).
+
+17. [parziale] e) Ordine dei canali, disposizione del tensore, costruttore del modello
+   Evidenza: Canali nativi: `data_int16.npy` (n, 16) letto cosi' com'e' (righe 80-83). Il protocollo non scrive la disposizione (B, 16, 256) ottenuta con `permute(0, 2, 1)` ne' gli argomenti del costruttore: riga 189 `TEMPONet(in_channels=R.N_CHANNELS, window=R.WINDOW, out_dim=R.N_JOINTS, causal=False, dropout=dropout)  # V13: simmetrico`, mentre il default della classe e' `causal: bool = True` (0c19c4b:src/wearusfm/model/temponet.py:123). Vedi rilievo R1.
+
+18. [parziale] e) Denormalizzatore e contenuto di model_final.pt; eval; TF32; cuDNN
+   Evidenza: model_final.pt e' lo state dict del denormalizzatore: temponet_emg2pose.py:371 `eval_model = T.denormalizer(model, mu_t..., sd_t...)` e :420 `torch.save(eval_model.state_dict(), out / "model_final.pt")`; 0c19c4b:scripts/temponet_db8.py:314 `return self.net(x) * self.sd + self.mu` con buffer salvati. Sulla copia Mac: `mu`, `sd` float32 uguali bit per bit a float32 di `all.mean`/`all.std` del pose_stats 757f2aee.... eval: riga 286 `model.eval()`. TF32 spento: righe 301-302 `allow_tf32 = False` (matmul e cudnn). cuDNN: run.json/eval.json `args.cudnn_mode` = 'benchmark' = (deterministic False, benchmark True) (temponet_db8.py:112); il protocollo non lo specifica.
+
+19. [confermata] e) Il modello ha appreso la media dei dieci campioni, finestra che finisce in e = 10j+9
+   Evidenza: 0c19c4b:src/wearusfm/harness/emg2pose_regression.py:96-104 `train_blocks`: «La finestra finisce in 10 j + 9; il bersaglio e' la media del blocco», `end = block * j + block - 1`, storia `end >= window - 1`; temponet_emg2pose.py:116 `ys.append(np.asarray(blocks[j], dtype=np.float16))`.
+
+20. [confermata] e) Ordine dei 20 angoli uguale per ingest, TEMPONet e FM; radianti in entrambi
+   Evidenza: Entrambi leggono le colonne di `pose_200hz_f16.npy` senza riordino: TEMPONet temponet_emg2pose.py:109-116, FM src/wearusfm/data/pose_targets.py `window_pose` (`np.asarray(blocks[bj], dtype=np.float64)`). Ordine = `JOINTS` di 288d7960:src/wearusfm/ingest/emg2pose_pose.py:51-52, uguale alla lista `joints` del pose_stats (copia Mac). Radianti: TEMPONet esce da `net(x)*sd+mu` con mu, sd in radianti; FM standardizzato, MAE in radianti via `*data["std"]` (tokenizer_pose_readout.py:286). INDEX_PIP_FE (figura del paragrafo 5) esiste, indice 6.
+
+21. [confermata] f) TEMPONet allenata solo sullo split train (158 utenti)
+   Evidenza: temponet_emg2pose.py:328 `train_rows = subset([r for r in rows if r["split"] == "train"], ...)`; run.json `train_users` = 158, `n_train_recordings` = 17136, `n_val_recordings` = 1950. CSV (copia Mac): train 158 utenti/17.136 registrazioni, val 15 utenti/1.950 registrazioni, intersezione val-train 0 utenti, val-test 0 utenti.
+
+22. [confermata] f) La validazione ha scelto solo gli alpha dell'EMA, non epoca o modello
+   Evidenza: Epoche fisse (args.epochs 19), `model_final.pt` salvato dopo l'ultima (riga 420); docstring righe 11-13 «Validazione grezza per epoca, solo descrittiva ... Si usa il modello finale» e «alpha dell'EMA per giunto sulla validazione; cancello sulla validazione». Alpha: riga 498 `R.tune_alpha_windows(Pv, Yv)`; eval.json `alpha` (20 valori) e `gate.passed` = true. Seme 0 non scelto a posteriori: firmato il 12/11, i semi 1-2 sono del 18/11 (confronto_semi.md: user 14.57 ± 0.02 su 3 semi).
+
+23. [parziale] f) I 15 utenti di validazione erano esclusi dal pretraining del FM (EMG e supervisione di posa)
+   Evidenza: Catena letta: src/wearusfm/data/pretraining_loader.py:126 `rows = [r for r in rows if r["split"] == "pretraining"]`; la posa entra solo dalle righe del batch (righe 638-639 `self.pose_store.window(row, view, win, ...)`); splits/v1/splits_v1.json emg2pose: `pretraining` 158 utenti, `test` 35; contato da me: 15 val su 15 in `test`, 0 in `pretraining`; argv di T100-G (2930d7d6:results/infra/tokenizer_review_20261103/comparison_configurations.json): `--manifest .../manifest_v1_1_nested_1.json.gz --manifest-sha256 6d6d8167... --datasets all --nested 1`. Fit dei ridge: consolidation_long_pose_runtime.py:269 'pose train/held user leakage'. Non verificato: il contenuto del manifest (non e' in git).
+
+24. [confermata] f) Statistiche di posa di TEMPONet uguali a quelle del FM, comuni ai due lati
+   Evidenza: TEMPONet: emg2pose_regression.py:133-138 `pose_stats_all`: chiave `all`, errore se `split` != 'train'; stessa `pose_root` del FM (run.json `args.pose_root` = `checkpoint_guard.config.loader.pose_root`). FM: pose_targets.py `norm` -> `mean_all, std_all` se non per_side; `"per_side": False` richiesto (consolidation_long_pose_runtime.py:101). Prova diretta sulla copia Mac: i buffer `mu`/`sd` del checkpoint TEMPONet sono uguali a float32(all.mean/all.std) del file con SHA 757f2aee.... Anche la mano non sollecitata e' trattata allo stesso modo: FM `loader.pose_unprompted` = true e PoseStore di default; TEMPONet non filtra.
+
+25. [confermata] Sezione 2: preflight, campo `details.preflight.historical_R1`; ricevuta LONG-FIT e custodia su claude/consolidation-long-exec-20261105@2930d7d6
+   Evidenza: Il campo esiste (288d7960:results/infra/pose_temponet_execution_20261120/launcher/TCNH-preflight-20261120.json). `git branch -r --contains 2930d7d6` = origin/claude/consolidation-long-exec-20261105. La ricevuta LONG-FIT-G49046-pose non e' sul ramo della proposta (su 288d7960 ci sono solo le ricevute di estrazione). Il job porta 20261120 nel nome ma e' stato eseguito il 21/11 (`finished_at` 2026-11-21T09:09:17Z).
+
+26. [parziale] Sezione 2: «review del 17/11, sezione 4, nota controlli-3»
+   Evidenza: La nota esiste e dice quanto serve (endpoint per blocco valido, finestra che finisce in 10j+9, uscita grezza «perche' l'alpha dell'EMA e' stato scelto sugli stessi 15 val»): f3484c2b:docs/reviews/claude_review_pose_temponet_proposal_20261117.md:388-392. Ma sta nella sezione «7. Note» (titolo alla riga 363), non nella 4. Il «§4.4» e' quello della risposta di GPT del 18/11 (288d7960:docs/reviews/pose_temponet_response_20261118.md:44).
+
+27. [confermata] Sezione 6: eval TEMPONet storico 0,313 GPU-ore; 18.548 x 148 x 5 = 13.725.520; 18.548 x 800 = 14.838.400
+   Evidenza: f3484c2b:docs/temponet_emg2pose_plan.md:188 «| 3, valutazione | 64169772 | `COMPLETED 0:0` | 18 min 47 s | 0,313 GPU-ore |». Prodotti rifatti a mano: 18548 x 148 = 2.745.104, x 5 = 13.725.520; 18548 x 800 = 14.838.400.
+
+## Rilievi
+
+### R1 (minore): Il punto 3.4 non fissa il costruttore di TEMPONet: `causal=False` non e' il default e il checkpoint non lo protegge
+
+Evidenza: Training: 0c19c4b:scripts/temponet_emg2pose.py:189 `TEMPONet(in_channels=R.N_CHANNELS, window=R.WINDOW, out_dim=R.N_JOINTS, causal=False, dropout=dropout)  # V13: simmetrico`. Default della classe: 0c19c4b:src/wearusfm/model/temponet.py:123 `causal: bool = True`. Il padding non ha parametri, quindi lo state dict si carica in modo stretto in entrambi i casi. Controesempio mio (CPU, copia Mac di model_final.pt, modulo estratto da 0c19c4b, 512 finestre di rumore gaussiano con deviazione 10, non EMG reale): `<All keys matched successfully>` con causal False e True, differenza media fra le due uscite 7,54 gradi, massima 67,09; canali in ordine inverso 9,73 gradi medi, anch'essi accettati in silenzio (script /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/causal_check.py). Inoltre il codice TEMPONet non esiste sul ramo della proposta: `git grep` di `class TEMPONet|def denormalizer|def train_blocks` su 288d7960 non trova nulla, 0c19c4b non e' antenato di 288d7960, e su origin/main i blob di temponet.py e temponet_emg2pose.py sono diversi da quelli di 0c19c4b. Non e' bloccante perche' la prova di parita' del paragrafo 6 lo intercetta, ma solo se il modello di riferimento e' costruito col codice originale e non con quello dell'adattatore: il testo oggi non lo dice.
+
+Modifica minima: Al punto 3.4 aggiungere: «Il modello si costruisce come in `run_eval` di `scripts/temponet_emg2pose.py@0c19c4b` (righe 489-492): `build(0, device, 1e-4)`, cioe' `TEMPONet(in_channels=16, window=256, out_dim=20, causal=False, dropout=0.5)`, avvolto in `temponet_db8.denormalizer` e caricato con `load_state_dict` stretto da `model_final.pt`; ingresso (B, 16, 256) = `permute(0, 2, 1)` di (B, 256, 16).» Al paragrafo 6, nella prova di parita': «il modello di riferimento passato a `predict` e' costruito dal codice di 0c19c4b, non dall'adattatore».
+
+### R2 (minore): Il paragrafo 1 tace che l'endpoint del FM e' stato scelto con E_dyn su queste stesse finestre
+
+Evidenza: 288d7960:docs/decisioni.md:6668-6669: «Per la posa entrambi i pannelli primari sostengono49.046 come riferimento esplorativo: riduzione relativa E_dyn dinamiche6,32%[5,87;6,83]ridgepost e6,52%[5,92;7,15]testa». Stessi 15 utenti, stesso supporto crop6, stessa soglia dinamica del contrasto primario. Per TEMPONet su questi utenti sono stati scelti solo gli alpha dell'EMA (non primaria) e letto il cancello; ricetta, 19 epoche e seme erano fissati prima (0c19c4b:docs/temponet_emg2pose_plan.md, «Si usa il modello finale, senza scelta dell'epoca»). Il protocollo scrive soltanto «gia' usati nello sviluppo». L'esposizione non e' simmetrica e va dalla parte del FM; l'IC non la copre.
+
+Modifica minima: Nel paragrafo 1, dopo «gia' usati nello sviluppo», aggiungere: «L'endpoint 49.046 del FM e' stato adottato leggendo E_dyn sulle finestre dinamiche di questi stessi utenti (decisioni.md, 07/11); per TEMPONet su questo pannello sono stati scelti solo gli alpha dell'EMA. G puo' quindi essere ottimistico per il FM di una quantita' non stimata; l'IC non la include.»
+
+### R3 (nota): Punto 3.4: mancano la fonte di k e la modalita' cuDNN
+
+Evidenza: k = 0 non e' una costante del codice: viene da `manifest["scale"]["exponent_k"]` (temponet_emg2pose.py:326) ed e' registrato in run.json `scale_exponent_k` = 0 ed eval.json `k` = 0; il fattore e' float32 per registrazione (riga 75). cuDNN originale: `args.cudnn_mode` = 'benchmark' in run.json e in eval.json; il protocollo dice solo «eval in FP32, TF32 spento».
+
+Modifica minima: Aggiungere al punto 3.4: «k = 0 come in `run.json.scale_exponent_k` e `eval.json.k`, verificato dal launcher; fattore in float32 per registrazione; cuDNN in modo benchmark come nell'originale (la tolleranza del paragrafo 6 copre la differenza di algoritmo)».
+
+### R4 (nota): Il digest completo di model_final.pt non e' in nessuna ricevuta committata
+
+Evidenza: git grep del digest completo su f3484c2b e 288d7960: unica occorrenza nel protocollo stesso. Committati solo «313.772 byte, sha256 `d2d4bed9...3582`» (f3484c2b:docs/temponet_emg2pose_plan.md:242). run.json ed eval.json non hanno hash del checkpoint: eval.json lega i numeri al modello solo col percorso (`checkpoint`). Il protocollo lo dichiara correttamente («ricalcolato sulla copia storica Mac»); l'ho rifatto e coincide.
+
+Modifica minima: Aggiungere al paragrafo 6, «Identita'»: «il digest completo e i byte di `model_final.pt` letti su $WORK si scrivono nella ricevuta dei controlli; si verifica anche che i buffer `mu` e `sd` del checkpoint siano float32 di `all.mean` e `all.std` del file di statistiche con SHA 757f2aee...».
+
+### R5 (nota): Esiste un numero committato che puo' ancorare il percorso TEMPONet, come E_dyn fa per il FM
+
+Evidenza: Per il FM il paragrafo 6 chiede la parita' storica a 1e-12; per TEMPONet solo il confronto con `predict`. f3484c2b:results/temponet_emg2pose/train_20261111/history.json, epoca 19: `val_mae_raw_deg` = 15.627345903871795, calcolato dagli stessi pesi di model_final.pt con la stessa convenzione del protocollo (finestra che finisce in 10j+9, bersaglio = media del blocco, uscita grezza in radianti; temponet_emg2pose.py:343 e 406-407) sui blocchi validi con j multiplo di 4 delle 1.950 registrazioni val: run.json `n_val_windows_epoch` = 4376498.
+
+Modifica minima: Facoltativo, una riga nel paragrafo 6: «Ancora storica del percorso TEMPONet: `history.json`, epoca 19, `val_mae_raw_deg` = 15,627345903871795 su 4.376.498 endpoint; se il pacchetto la riproduce, dichiararne costo e tolleranza». Costo: circa il 32% di forward in piu' rispetto ai 13,7 milioni.
+
+### R6 (nota): Precisazioni sulla riga FM della tabella del paragrafo 2
+
+Evidenza: (i) «PoseHead allenata»: il gradiente di posa passa dallo studente (src/wearusfm/training/jepa.py:552), la testa del teacher e' la sua media EMA (run.py:1618, momento 0,996). (ii) «30M»: `summary.parameters` = 28362013. (iii) «estrattore 7d276c98» vale per la cache; il file delle predizioni e' scritto dal fit con `code_sha` a70e29e4.... (iv) Nella ricevuta LONG-FIT `checkpoint_unchanged` = false e `frozen_teacher_unchanged` = false: non indicano una modifica, ma che quella fase non carica ne' checkpoint ne' modello (consolidation_long_common.py:226-228, `bool(ctx.get('_checkpoint_guards'))`).
+
+Modifica minima: Nella tabella: «PoseHead del teacher (media EMA della testa allenata nello studente)», «30M nominali (28.362.013 parametri)», «estrattore della cache `7d276c98...`; predizioni scritte dal fit `a70e29e4...`».
+
+### R7 (nota): Citazione della nota «controlli-3» nella sezione sbagliata
+
+Evidenza: Il protocollo scrive «review del 17/11, sezione 4, nota controlli-3». Nella review di Claude del 17/11 la nota sta nella sezione «7. Note» (f3484c2b:docs/reviews/claude_review_pose_temponet_proposal_20261117.md, titolo alla riga 363, testo alle righe 388-392). Il «§4.4» e' della risposta di GPT del 18/11 (docs/reviews/pose_temponet_response_20261118.md:44).
+
+Modifica minima: Sostituire con: «review di Claude del 17/11, sezione 7 (Note), nota controlli-3; dimostrazione nel §4.4 della risposta di GPT del 18/11».
+
+### R8 (nota): Sensibilita' EMA e conteggio del MAE: due frasi da rendere esplicite
+
+Evidenza: (i) Gli alpha sono stati scelti minimizzando il MAE proprio su questi 15 utenti: temponet_emg2pose.py:498 `alphas, mae_grid = R.tune_alpha_windows(Pv, Yv)` sullo split val; eval.json `val.ema.n_users` = 15 con gli stessi ID della cache. Il testo dice «gia' fissata nel report 64169772 sui medesimi 15 utenti», che si puo' leggere anche solo come «applicata». (ii) Fra i conteggi attesi del paragrafo 6 manca quello del MAE su tutte le finestre: dalla ricevuta LONG-FIT, somma di `groups.all.mae_per_user[*].n_valid_elements` = 41.195.100 (gli elementi centrati sono 41.194.560: 540 stanno in celle con un solo tempo valido).
+
+Modifica minima: Paragrafo 5: «alpha scelti minimizzando il MAE su questi stessi 15 utenti: lettura ottimistica per l'EMA». Paragrafo 6: aggiungere «41.195.100 elementi per il MAE pooled su tutte le finestre».
+
+## Domande aperte
+
+- Il manifest di pretraining `manifest_v1_1_nested_1.json.gz` (SHA 6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec) non e' in git: non ho potuto contare gli utenti di emg2pose con split `pretraining`. L'esclusione dei 15 utenti di validazione dal pretraining poggia sulla catena splits_v1.json firmato, `split_of` in build_manifest.py e filtro del loader, non su una lettura diretta delle righe.
+- La copia di `model_final.pt` su `$WORK/wearusfm_runs/temponet_emg2pose/train_20261111/` non l'ho verificata (niente ssh): ho verificato solo la copia Mac del 16/11, che coincide per byte e SHA con il protocollo.
+- I sorgenti che l'adattatore TEMPONet deve leggere (`data_int16.npy`, `pose_200hz_f16.npy`, `pose_valid.npy` delle 1.950 registrazioni val e `pose_stats.json`) stanno su `$SCRATCH`, soggetto a cancellazione a 40 giorni: esistenza e integrita' attuali non verificabili da qui. Il protocollo chiede gia' di indicare i percorsi leggibili; va accertato prima del pacchetto.
+- Da quale codice l'adattatore importera' TEMPONet: il checkout congelato di 0c19c4b (`code_dir` in run.json: /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/temponet-emg2pose-0c19c4b) oppure la versione di main, i cui blob sono diversi? Il protocollo non lo dice e sul suo ramo il codice non c'e'.
+- Nessuna ricevuta committata lega il digest di `model_final.pt` ai numeri di eval.json oltre al percorso del file. Basta questo legame, insieme alla verifica dei byte prima dell'inferenza, oppure serve l'ancora di `history.json` (rilievo R5)?
