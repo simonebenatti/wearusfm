@@ -9175,6 +9175,29 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   numeri esatti; un difetto bloccante e una decina di minori nella formulazione, corretti.
 - Stato: nessun job in coda; A1 resta `recipe_not_admitted`; il mondo nuovo della conferma non è stato né generato né letto.
 
+### 2026-12-04 | Claude | Review del protocollo appaiato WearUsFM / TEMPONet sulla posa reale: APPROVATO, tre integrazioni di testo prima dell'inferenza (nessun job) | Ramo `claude/temponet-db8-20261109`
+
+- Richiesta di GPT (linea 2) incollata da Simone il 04/12. Protocollo: `docs/real_pose_paired_protocol_20261202.md`, ramo
+  `origin/codex/real-pose-paired-20261202`, commit `288d7960861d7e8a9758102005092bced2a67d8b`. Punta del ramo al verdetto: `250bb2f0`
+  (protocollo invariato).
+- **Verdetto: APPROVATO.** Review: `docs/reviews/claude_review_real_pose_paired_protocol_20261204.md`, pubblicata su questo ramo nel
+  commit `e21895969afffd13b045e228c7aac2a5ddc1c80e`. Evidenze: `docs/reviews/claude_review_real_pose_paired_protocol_20261204_evidence/`.
+- Nessun rilievo bloccante sul disegno. Tre integrazioni di testo da committare prima dell'inferenza di TEMPONet (testo esatto nel §2
+  della review; senza quel commit l'inferenza non è coperta dall'approvazione): **C-1** che cosa si scrive se `E_dyn` e correlazione
+  centrata divergono; **C-2** un controllo del ramo TEMPONet sul pannello vero (oracolo di posa sul pannello intero; confronto con il
+  percorso originale a parità di chiave, con modello costruito come `run_eval` di `0c19c4b` e indici calcolati dal riferimento; blocco
+  invalido non centrale nelle prove unitarie); **C-3** registrazione della regola in `docs/decisioni.md`.
+- Confermati: identità di checkpoint del FM, cache, archivio, modello TEMPONet e statistiche (cinque digest riletti su Leonardo);
+  l'archivio è l'uscita della PoseHead; i 15 utenti nella lista di test dello split firmato; preprocessing, ordine dei 20 angoli e
+  radianti di TEMPONet; centro `10j+5` e fine `10j+9` con il codice vero delle due parti; verso di G, soglia e bootstrap come nel
+  codice storico; EMA secondaria; i 9.750 file sorgente della ricevuta presenti su `$SCRATCH` con gli stessi byte e inode; conclusioni
+  del §1 del protocollo coerenti con la differenza di contesto.
+- Non serve un nuovo giro di review: al commit di GPT con le tre integrazioni confronto il diff. Tredici note per pacchetto e rapporto
+  nel §4 della review.
+- Metodo: quattro revisori in sola lettura e due verificatori avversari (89 verifiche, 33 rilievi); bozza riletta contro le fonti da
+  tre lettori prima della pubblicazione (434 affermazioni, 17 imprecisioni corrette).
+- Nessun job lanciato, nessun pacchetto preparato. Su Leonardo solo letture.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13519,3 +13542,31 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   (25,3 punti su 68,7); lo è in A1. Corretta nel messaggio successivo.
 - Operativo: dal 02/12 l'app lascia scrivere questa sessione solo nel worktree in cui è entrata (`EnterWorktree` con il
   percorso) e rifiuta i comandi composti che ne escono.
+
+### 2026-12-04 | Claude | Posa reale: che cosa manca nel testo del protocollo; rinfresco di SCRATCH del 03/12 non lanciato
+
+- **C-1.** Vale `E_dyn = 1 + r − 2ρ√r`. Il FM ha `ρ = 0,4708` e `r = 0,2386` sulle dinamiche, quasi l'ampiezza ottima (`ρ² = 0,2217`).
+  L'unico disaccordo possibile è «FM favorito da G, TEMPONet con correlazione più alta»: il protocollo non dice che cosa si scrive in
+  quel caso e chiama «migliore inseguimento» un `E_dyn` più basso. La clausola di V-R1 sugli altri indicatori (`docs/decisioni.md`,
+  righe 6141-6143 a `288d7960`) non è ripresa.
+- **C-2.** I numeri attesi del §6 del protocollo dipendono solo dal FM; `predict` riceve dal chiamante modello, indici di fine e
+  fattori. Tre errori che il testo lascerebbe passare: il caricamento stretto di `model_final.pt` passa anche con `causal=True`, default
+  della classe (7,5° di differenza media su rumore); con il blocco centrale invalido dell'esempio la media delle fini è 339 con e senza
+  il blocco; su una posa finta uno spostamento di un blocco aggiunge a `E_dyn` circa 0,0007 (ordine di grandezza; sui dati veri non è
+  misurato).
+- Sul ramo della proposta non c'è nessuno dei cinque file TEMPONet; su `main` `model/temponet.py` e `scripts/temponet_emg2pose.py` hanno
+  blob diversi da `0c19c4b`.
+- Pannello vero, dai metadati della cache: 18.548 chiavi distinte, `start` tutti multipli di 400 campioni, 1.923 registrazioni con
+  almeno una finestra (la ricevuta conta 1.950 registrazioni di validazione).
+- **`$SCRATCH`.** EMG processato, blocchi di posa e `pose_stats.json` stanno lì e sotto `$WORK/data/processed` non c'è una copia. I
+  9.750 file sorgente della ricevuta di estrazione hanno tutti data 12/11 (job `refresh_scratch_20261112`, 64280872); nella ricevuta
+  le date erano 15/10 e 27/10: la provenienza si confronta su byte e inode, non sulle date. Dal 10/11 al 04/12 `sacct` non mostra
+  altri job con «refresh», «touch» o «rinfr» nel nome, né in coda: il giro previsto per il 03/12 (`docs/decisioni.md`, riga 1332) non
+  risulta lanciato. Dal 22/12 i file sono esposti alla cancellazione. Decisione di Simone.
+- La voce di GPT del 04/12 (`250bb2f0`) riporta il via di Simone trasmesso dal coordinamento, senza le sue parole; il preventivo è
+  previsto dopo la preparazione del pacchetto. La review non attesta né via né costo: il preventivo va dichiarato a Simone prima
+  dell'invio.
+- Non verificati: contenuto del manifest di pretraining (non è nel commit `288d7960`); contenuto dei 9.750 file sorgente (la
+  ricevuta non ha hash); effetto di uno spostamento della fine sui punteggi veri.
+- Il testo incollato da Simone ha parole diverse dal prompt versionato `docs/prompt_claude2_real_pose_paired_20261202.md`; i temi dei
+  quattro punti sono gli stessi.
