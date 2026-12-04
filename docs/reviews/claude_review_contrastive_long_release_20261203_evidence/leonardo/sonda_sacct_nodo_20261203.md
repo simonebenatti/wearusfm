@@ -133,6 +133,11 @@ della misura. La review `8e5514c0` non cambia. La prova non blocca e non autoriz
   script e regola di lettura restano quelli scritti il 03/12. Le stime dello scheduler qui sotto sono del 03/12 e non
   valgono più come previsione; le letture rifatte subito prima dell'invio sono in
   `letture9_prima_dell_invio_20261204.sh` e nella sua uscita.
+- **Secondo aggiornamento del 04/12/2026, scritto prima dell'invio: una restrizione.** Il via di Simone nomina la forma
+  senza GPU («1 core, 5 minuti, 0 GPU-ore»). Il reinvio con una GPU descritto sopra, nel caso del rifiuto esplicito della
+  forma senza GPU, non lo eseguo da solo: mi fermo, lo riferisco a Simone e lo faccio solo con il suo via. Gli altri
+  casi restano come scritti. Rilievo del controllo indipendente fatto prima dell'invio
+  (`../verifica_sonda/esito_controllo_prima_invio_20261204.json`).
 
 ### Stime dello scheduler (stime, non garanzie)
 

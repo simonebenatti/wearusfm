@@ -5680,3 +5680,26 @@ linea 1; i quattro link di `$WORK` verso `passo6` risolvono. Prove in `results/i
 col via di Simone al momento; la manutenzione del 23-25/11 non riguarda piu' i file rinfrescati oggi. Per il prossimo giro: la
 durata cresce col numero di file (32 minuti per 240 mila) e il limite di 2 h resta largo; durante il giro conviene non lanciare
 job che leggono file del perimetro, perche' i loro controlli interni su `mtime`/`ctime` li fermerebbero.
+
+### 2026-12-04 — Linea 3: sonda di sola lettura di `sacct` da un nodo, regola di lettura fissata prima della misura (Claude)
+
+**Autorizzazione.** Simone, 04/12 verso le 15:40, alla domanda «Invio il job di prova di sacct da un nodo (1 core, 5 minuti,
+0 GPU-ore)?»: «Sì, invia il job». Vale per questo job, nella forma senza GPU. Il ripiego con una GPU scritto nella nota (al
+massimo 0,084 GPU-ore) non era nominato nella domanda: se `sbatch` rifiuta la forma senza GPU non reinvio, lo chiedo prima a
+Simone.
+
+**Job.** `SONDA-SACCT-NODO-20261203`, campagna `sonda-sacct-nodo-20261203`, separata da `contrastive-long-20261203`:
+`boost_usr_prod`, QOS `boost_qos_dbg`, 1 core, 2 GB, 5 minuti, nessuna GPU, `--no-requeue`. Script
+`docs/reviews/claude_review_contrastive_long_release_20261203_evidence/leonardo/sonda_sacct_nodo_job.sbatch`, sha256
+`fdd27402e27306a9dead0c343b0766fe72b39eb519e76e345951c800d8e8a943`. Lo invia la chat della review con `scripts/submit_job.py`,
+avvisando prima la chat di lancio. Non invia né cancella job e non tocca checkout, risultati o job della campagna.
+
+**Regola di lettura, fissata prima della misura.** Testo completo in `sonda_sacct_nodo_20261203.md`, nella stessa cartella
+dello script (commit `45d7f162` del 03/12; termine per riferire aggiornato in `767451b1`). Vale solo la riga `ESITO_SONDA` del
+log; se manca, N. **A**: il job gira su un nodo `lrdn*` di `boost_usr_prod` e la lettura del controllore, nell'ambiente dei
+training, restituisce la riga attesa. **B**: la lettura è stata eseguita e in quel momento non riesce: avviso subito Simone,
+GPT e la chat di lancio; per me, revisore, nessuna continuazione finché la causa non è chiarita. **N**: la prova non dice
+nulla e resta l'accortezza C-2 (prima continuazione da sola).
+
+**Costo massimo.** 1 core x 5 minuti = 0,083 ore locali, 0 GPU-ore; fuori dal tetto di 131 GPU-ore dei sei training.
+Consuntivo dopo l'esito, in una voce successiva.

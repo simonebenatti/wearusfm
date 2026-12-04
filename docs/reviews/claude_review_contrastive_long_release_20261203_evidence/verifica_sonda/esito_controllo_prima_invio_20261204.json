@@ -1,0 +1,180 @@
+{
+  "summary": "Tre lettori in sola lettura cercano un motivo per NON inviare ora il job di prova di sacct (comando, stato di oggi, autorizzazione)",
+  "agentCount": 3,
+  "logs": [
+    "verdetti: comando=VIA, stato=VIA, regole=VIA; bloccanti: 0"
+  ],
+  "result": {
+    "esiti": [
+      {
+        "lente": "comando",
+        "verdetto": "VIA",
+        "rilievi": [
+          {
+            "gravita": "nota",
+            "testo": "Non ho potuto controllare in sola lettura due condizioni scritte nella nota. Prima: il commit 767451b1 deve essere già pubblicato. Seconda: la cartella dei log su SCRATCH deve esistere su Leonardo. Se la cartella di --output mancasse, il job finirebbe senza log e varrebbe N; non sarebbe un danno per la campagna. Il primo punto non cambia l'esito: lo SHA serve solo alla stampa e a codice_sha.",
+            "evidenza": "sonda_sacct_nodo_20261203.md riga 84 («fermo a un commit pubblicato») e righe 93-96; sonda_sacct_nodo_job.sbatch righe 10-11 (percorso di --output/--error sotto /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs/); lo snapshot git della sessione mostra HEAD 767451b1 con l'albero pulito, mentre lo stato remoto non l'ho verificato"
+          },
+          {
+            "gravita": "nota",
+            "testo": "L'opzione --ssh del comando non contiene -o ControlMaster=no, che compare nella forma usata altrove nel progetto. Con il certificato appena rinnovato non impedisce l'invio. Nella nota la riconciliazione usa la stessa stringa --ssh, quindi le due cose sono coerenti.",
+            "evidenza": "comando_invio_definitivo_20261204.txt riga 1 (--ssh \"ssh -o BatchMode=yes -o ProxyCommand=none -o ConnectTimeout=20 leonardo\"); sonda_sacct_nodo_20261203.md righe 88 e 120"
+          }
+        ],
+        "controlli_fatti": [
+          "comando_invio_definitivo_20261204.txt riga 1 confrontata con la nota sonda_sacct_nodo_20261203.md righe 87-90: identici argomento per argomento, nello stesso ordine; al posto del segnaposto c'è lo SHA 767451b1894d6e1eb1c38262bdce3094d5964700",
+          "SHA: 40 caratteri (8+4x8), tutti esadecimali minuscoli; corrisponde alla regex di code_sha_from (submit_job.py righe 190-195, EXPECTED_SHA=([0-9a-f]{40})); nella prova a secco codice_sha è valorizzato con lo stesso valore (prova_invio_definitivo_20261204.out.txt righe 5 e 9)",
+          "submit_job.py righe 303-332: argparse con sbatch=REMAINDER. Prima di -- ci sono solo opzioni del submitter (--id, --agente, --campagna, --gpu-ore, --ssh, --script-stdin); dopo -- vanno --no-requeue e --export a sbatch. Righe 199-201 tolgono il -- iniziale. La riga 204 non scatta perché non ci sono --job-name, -J o --comment",
+          "submit_job.py righe 222-235: prenotazione con mkdir e lock prima dell'invio; full = sbatch --parsable --job-name=ID --comment=wearusfm:ID + argomenti; script passato su stdin; sha256 del testo registrato in script_stdin_sha256",
+          "Prova a secco (prova_invio_definitivo_20261204.sh righe 19-21 e .out.txt righe 6, 11-13): comando remoto uguale all'atteso; script su stdin di 113 righe con sha256 fdd27402..., uguale al file nel worktree e alla nota riga 51; storia prenotato -> in_sottomissione -> sottomesso; registro comune invariato (978 cartelle, ledger 6abb93cd..., 0 voci SONDA prima e dopo)",
+          "classify (submit_job.py righe 181-187) e JOBID_RE (riga 46): una sola riga di stdout '<cifre>' oppure '<cifre>;cluster' con uscita 0 dà 'sottomesso'. Gli avvisi di sbatch vanno su stderr e non cambiano la classificazione",
+          "Comando in zsh: nessun $, glob, ! o ~; la stringa --ssh è fra virgolette doppie; --export=... non comincia con '=' (quindi niente espansione EQUALS); il -- isolato non crea problemi; nessuna continuazione di riga",
+          "Nome del log: sonda_sacct_nodo_job.sbatch righe 10-11 usano %x_%j; con --job-name=SONDA-SACCT-NODO-20261203 imposto dal submitter (riga 224) il log è /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs/SONDA-SACCT-NODO-20261203_<id>.out, uguale all'atteso e alla nota riga 65",
+          "Risorse dello script (righe 2-9): boost_usr_prod, boost_qos_dbg, 1 nodo, 1 core, 2G, 5 minuti, nessuna --gres. Corrispondono alla nota riga 52; nessuna GPU",
+          "leonardo_watch.py righe 40-47 e 104-125: lo spec '<id>:<percorso>' si divide sul primo ':' (il percorso non contiene ':'), %j viene sostituito, alla fine si usano solo sacct e tail; nessuna azione sui job",
+          "Nota righe 127-135 (aggiornamento del 04/12): via di Simone del 04/12 e invio dopo il rinnovo del certificato; il messaggio dell'utente in questa sessione («Fatto, rinnovato») conferma il rinnovo; comando e regola invariati"
+        ]
+      },
+      {
+        "lente": "stato",
+        "verdetto": "VIA",
+        "rilievi": [
+          {
+            "gravita": "nota",
+            "testo": "Il primo via di Simone del 03/12 era per una prova «durante la prima fase a 5.000». Oggi le tre prime fasi sono ancora in attesa. La nota non chiede però che una prima fase sia in esecuzione mentre gira la sonda: chiede solo che la prova arrivi prima di ogni continuazione e lo dice esplicitamente. Il via di oggi riguarda proprio questo job. Quindi la prova resta utile e coerente con la nota: non è bloccante.",
+            "evidenza": "sonda_sacct_nodo_20261203.md righe 29-30 e 180-181; letture9_prima_dell_invio_20261204.out.txt righe 5-7 e 11-13 (PENDING, Start Unknown)"
+          },
+          {
+            "gravita": "nota",
+            "testo": "Lo SHA in EXPECTED_SHA (767451b1894d6e1eb1c38262bdce3094d5964700) corrisponde all'HEAD del worktree, che all'avvio di questa sessione risultava pulito. Non ho verificato che il commit sia già su origin né che lo sha256 dello script sia fdd27402...: sono in sola lettura e non eseguo comandi. Come dice la nota, serve solo per la stampa e per il ledger; l'identità vera dello script si controlla dopo l'invio con script_stdin_sha256. Non è bloccante.",
+            "evidenza": "comando_invio_definitivo_20261204.txt riga 1; sonda_sacct_nodo_20261203.md righe 50-51, 84 e 93-96"
+          }
+        ],
+        "controlli_fatti": [
+          "Il comando d'invio (comando_invio_definitivo_20261204.txt riga 1) coincide con la forma della nota (righe 87-90): stesso ID, campagna separata, --gpu-ore 0, --no-requeue, nessun --dopo, SHA di 40 caratteri minuscoli",
+          "Nessuna continuazione della campagna è stata inviata: in letture9 righe 4-14 la coda e l'accounting dalle 20:00 del 03/12 contengono solo il checkout COMPLETED e le tre prime fasi PENDING (Priority, Start Unknown); nel ledger (righe 3-10) ci sono solo checkout e C0/CN/CR, nessuna voce 19618",
+          "Limiti della QOS di debug: letture5 riga 47 (4 job inviati e 2 in esecuzione per utente, 30 minuti al massimo); letture9 riga 15 (0 job nostri in debug oggi); lo script chiede 5 minuti (riga 9): nessun limite superato",
+          "Cartella dei log: letture9 riga 18 drwxr-xr-x /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs, la stessa di --output/--error dello script (righe 10-11)",
+          "Riga di riferimento: letture9 riga 20 = letture5 riga 54 = REF_ROW dello script (righe 30-32): 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0, sacct con uscita 0",
+          "Nessun job con il nome della sonda in coda né in accounting (letture9 riga 16); nessuna voce SONDA nel ledger (ledger_coda riga 1): nessun invio doppio",
+          "Stima dello scheduler di oggi (stima_scheduler_20261204.out.txt righe 1-4): debug, partenza alle 17:25:29 del 04/12, uscita 0, nessun job creato (righe 9-11). È coerente con l'aggiornamento del 04/12 della nota (righe 127-135) e cade ben prima della scadenza dei certificati (05/12 alle 03:42:35 e alle 03:45:00)",
+          "Possibile disturbo ai tre job in coda: lo script chiede 1 core, 2G, 5 minuti, nessuna GPU (righe 2-9), non invia né cancella job e non tocca le cartelle della campagna (righe 25-26 e 40-113 lette); usa un posto di debug, separato dalla QOS normal delle prime fasi (letture9 righe 5-7)",
+          "Rapporto con la campagna e regola A/B/N: nota righe 149-181 lette; nessuna condizione che richieda una prima fase in esecuzione"
+        ]
+      },
+      {
+        "lente": "regole",
+        "verdetto": "VIA",
+        "rilievi": [
+          {
+            "gravita": "minore",
+            "testo": "Il via di Simone, così come è citato, copre solo la forma senza GPU. La domanda era «(1 core, 5 minuti, 0 GPU-ore)» e la risposta «Sì, invia il job». Il ripiego con una GPU (0,084 GPU-ore, 0,67 ore locali) è scritto nella nota e nel registro, ma la domanda a Simone non lo nominava. Il registro lo presenta come «già dichiarato nella nota», non come approvato. La memoria del progetto chiede un via esplicito per ogni job. La regola di autonomia sotto le 5 GPU-ore di CLAUDE.md è stata data a GPT, non alla chat della review. Non blocca il primo invio. Se sbatch rifiuta la forma senza GPU, conviene chiedere a Simone una riga di conferma prima di fare il reinvio con una GPU.",
+            "evidenza": "claude_GPT_shared r.8425 («Il via nomina questo job: … 0 GPU-ore … Ripiego già dichiarato nella nota»); sonda_sacct_nodo_20261203.md r.102-115; CLAUDE.md, sezione «Autonomia operativa» (citazione «se devi sottomettere cose che durano meno di 5h-GPU fallo pure in autonomia», riferita al ruolo di GPT)"
+          },
+          {
+            "gravita": "nota",
+            "testo": "La nota promette alcuni passi prima dell'invio che non risultano ancora fatti. Sono tutti previsti e vanno fatti nell'ordine indicato: (1) avvisare la chat di lancio (r.81); (2) leggere squeue per controllare la connessione (r.97); (3) eseguire le letture di letture9_prima_dell_invio_20261204.sh (r.134-135), con la condizione aggiunta nel registro: non inviare se una continuazione è già partita o conclusa (registro r.8427-8428); (4) dopo l'invio, controllare che script_stdin_sha256 sia uguale a fdd27402… e che codice_sha sia valorizzato (r.94-96); (5) scrivere lo SHA nel messaggio a Simone e nella voce di registro dell'invio (r.93-94). Se il passo 3 trova una continuazione avviata, l'invio va fermato.",
+            "evidenza": "sonda_sacct_nodo_20261203.md r.80-83, 93-99, 127-135; claude_GPT_shared r.8427-8428"
+          },
+          {
+            "gravita": "nota",
+            "testo": "L'aggiornamento del termine del 04/12 cambia solo il momento in cui si riferisce a Simone e la durata del monitoraggio. Comando, casi decisi in anticipo, script e regola A/B/N restano quelli del 03/12. Il comando da eseguire è identico carattere per carattere a quello della nota (r.87-90), con EXPECTED_SHA=767451b1894d6e1eb1c38262bdce3094d5964700. Risorse dello script e via coincidono: 1 core, 2G, 5 minuti, boost_qos_dbg, nessuna GPU, --gpu-ore 0. Il log va su $SCRATCH, fuori dalla working tree. La condizione aggiunta nel registro (r.8428) è uno stop in più prima della misura e non cambia la regola di lettura. Non ho controllato se la regola A/B/N è riportata anche in docs/decisioni.md, come chiede CLAUDE.md per le soglie: file non letto. La regola è comunque committata in 767451b1 prima della misura.",
+            "evidenza": "sonda_sacct_nodo_20261203.md r.127-135 («Cambia solo quando riferisco: comando, casi decisi in anticipo, script e regola di lettura restano quelli scritti il 03/12»); comando_invio_definitivo_20261204.txt r.1; sonda_sacct_nodo_job.sbatch r.2-11"
+          },
+          {
+            "gravita": "nota",
+            "testo": "La regola delle sottomissioni affidate a semplicione (CLAUDE.md) non si può applicare alla lettera, perché l'agente non esiste più. Resta in vigore la parte essenziale: un solo meccanismo comune (scripts/submit_job.py con il ledger) e un solo responsabile del lancio. Il comando la rispetta. La campagna sonda-sacct-nodo-20261203 è separata da contrastive-long-20261203, e la nota e il registro del 03/12 indicano già la chat della review come responsabile dell'invio. Non vedo una regola di CLAUDE.md che questo invio violerebbe davvero.",
+            "evidenza": "CLAUDE.md, sezioni «Sottomissioni affidate a semplicione» e «Sottomissioni: un solo meccanismo comune»; sonda_sacct_nodo_20261203.md r.80-81; claude_GPT_shared r.8415"
+          }
+        ],
+        "controlli_fatti": [
+          "comando_invio_definitivo_20261204.txt r.1: confrontato con il comando della nota r.87-90 (identico; EXPECTED_SHA = 767451b1…, lo SHA del commit del via)",
+          "sonda_sacct_nodo_job.sbatch r.1-25: intestazione SBATCH (account, boost_usr_prod, boost_qos_dbg, 1 nodo, 1 task, 1 cpu, 2G, 00:05:00, nessun --gres, log su $SCRATCH) confrontata con il via e con la nota r.52; lo script non l'ho riletto oltre la riga 25",
+          "sonda_sacct_nodo_20261203.md r.1-216 letta per intero: sezione Invio r.78-135, termine aggiornato r.127-135, regola A/B/N r.149-181, costo r.70-72, ripiego r.102-115",
+          "claude_GPT_shared r.8412-8430: voci del 03/12 e del 04/12 (testo del via, ripiego, condizione 'continuazione già partita', aggiornamento del termine)",
+          "CLAUDE.md: sezioni semplicione, autonomia operativa, firme e soglie in decisioni.md, Leonardo/QoS, sottomissioni con submitter comune, output fuori dalla working tree, vincoli non negoziabili",
+          "Non letti: docs/decisioni.md e letture9_prima_dell_invio_20261204.sh (con la sua uscita); non verificati pubblicazione su origin di 767451b1 e stato attuale del cluster (solo lettura di file, nessun comando)"
+        ]
+      }
+    ],
+    "bloccanti": []
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Controllo"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "lente:comando",
+      "phaseIndex": 1,
+      "phaseTitle": "Controllo",
+      "agentId": "aa898aa3d164516b7",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796395779686,
+      "queuedAt": 1796395779460,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "VIA",
+      "promptPreview": "Sei un lettore indipendente, in SOLA LETTURA. Non eseguire comandi, non contattare il cluster, non scrivere file: leggi solo i file indicati (percorsi assoluti) con Read.\nContesto: progetto WearUsFM, linea 3. La chat della review (Claude) sta per inviare su Leonardo un job di prova piccolissimo, SONDA-SACCT-NODO-20261203 (1 core, 5 minuti, QOS boost_qos_dbg, nessuna GPU), che dal nodo di calcolo f…",
+      "promptFramed": true,
+      "lastProgressAt": 1796395820579,
+      "tokens": 56159,
+      "toolCalls": 8,
+      "durationMs": 40892,
+      "resultPreview": "{\"verdetto\":\"VIA\",\"rilievi\":[{\"gravita\":\"nota\",\"testo\":\"Non ho potuto controllare in sola lettura due condizioni scritte nella nota. Prima: il commit 767451b1 deve essere già pubblicato. Seconda: la cartella dei log su SCRATCH deve esistere su Leonardo. Se la cartella di --output mancasse, il job finirebbe senza log e varrebbe N; non sarebbe un danno per la campagna. Il primo punto non cambia l'es…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "lente:stato",
+      "phaseIndex": 1,
+      "phaseTitle": "Controllo",
+      "agentId": "a30e550ce00774244",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796395779686,
+      "queuedAt": 1796395779460,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "VIA",
+      "promptPreview": "Sei un lettore indipendente, in SOLA LETTURA. Non eseguire comandi, non contattare il cluster, non scrivere file: leggi solo i file indicati (percorsi assoluti) con Read.\nContesto: progetto WearUsFM, linea 3. La chat della review (Claude) sta per inviare su Leonardo un job di prova piccolissimo, SONDA-SACCT-NODO-20261203 (1 core, 5 minuti, QOS boost_qos_dbg, nessuna GPU), che dal nodo di calcolo f…",
+      "promptFramed": true,
+      "lastProgressAt": 1796395809297,
+      "tokens": 45067,
+      "toolCalls": 9,
+      "durationMs": 28863,
+      "resultPreview": "{\"verdetto\":\"VIA\",\"rilievi\":[{\"gravita\":\"nota\",\"testo\":\"Il primo via di Simone del 03/12 era per una prova «durante la prima fase a 5.000». Oggi le tre prime fasi sono ancora in attesa. La nota non chiede però che una prima fase sia in esecuzione mentre gira la sonda: chiede solo che la prova arrivi prima di ogni continuazione e lo dice esplicitamente. Il via di oggi riguarda proprio questo job. Q…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "lente:regole",
+      "phaseIndex": 1,
+      "phaseTitle": "Controllo",
+      "agentId": "ab8c0fb4c3226641b",
+      "agentType": "fact-checker",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796395779686,
+      "queuedAt": 1796395779460,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "VIA",
+      "promptPreview": "Sei un lettore indipendente, in SOLA LETTURA. Non eseguire comandi, non contattare il cluster, non scrivere file: leggi solo i file indicati (percorsi assoluti) con Read.\nContesto: progetto WearUsFM, linea 3. La chat della review (Claude) sta per inviare su Leonardo un job di prova piccolissimo, SONDA-SACCT-NODO-20261203 (1 core, 5 minuti, QOS boost_qos_dbg, nessuna GPU), che dal nodo di calcolo f…",
+      "promptFramed": true,
+      "lastProgressAt": 1796395818038,
+      "tokens": 40665,
+      "toolCalls": 5,
+      "durationMs": 37602,
+      "resultPreview": "{\"verdetto\":\"VIA\",\"rilievi\":[{\"gravita\":\"minore\",\"testo\":\"Il via di Simone, così come è citato, copre solo la forma senza GPU. La domanda era «(1 core, 5 minuti, 0 GPU-ore)» e la risposta «Sì, invia il job». Il ripiego con una GPU (0,084 GPU-ore, 0,67 ore locali) è scritto nella nota e nel registro, ma la domanda a Simone non lo nominava. Il registro lo presenta come «già dichiarato nella nota», n…"
+    }
+  ],
+  "totalTokens": 141891,
+  "totalToolCalls": 22
+}

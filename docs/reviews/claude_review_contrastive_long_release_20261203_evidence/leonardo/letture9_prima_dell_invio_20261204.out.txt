@@ -1,0 +1,22 @@
+04/12/2026 15:46:49
+login02.leonardo.local
+== letture subito prima dell'invio della sonda, sola lettura (nessun job creato, nessun file scritto)
+== nostra coda, solo campagna contrastive-long e sonda: id, nome, stato, motivo, QOS, limite, tempo usato, nodi
+66101801|CONTRAST-LONG-CR-5000-20261203|PENDING|Priority|normal|2:50:00|0:00|1
+66101777|CONTRAST-LONG-CN-5000-20261203|PENDING|Priority|normal|2:50:00|0:00|1
+66101775|CONTRAST-LONG-C0-5000-20261203|PENDING|Priority|normal|2:55:00|0:00|1
+(fine coda)
+== accounting degli stessi job (dalle 20:00 del 03/12): id, nome, stato, uscita, invio, inizio, fine, durata
+66101553|CONTRAST-LONG-checkout-20261203|COMPLETED|0:0|2026-12-03T20:12:37|2026-12-03T20:13:21|2026-12-03T20:13:42|00:00:21
+66101775|CONTRAST-LONG-C0-5000-20261203|PENDING|0:0|2026-12-03T20:15:51|Unknown|Unknown|00:00:00
+66101777|CONTRAST-LONG-CN-5000-20261203|PENDING|0:0|2026-12-03T20:15:53|Unknown|Unknown|00:00:00
+66101801|CONTRAST-LONG-CR-5000-20261203|PENDING|0:0|2026-12-03T20:15:56|Unknown|Unknown|00:00:00
+(fine accounting)
+== job dell'utente in QOS di debug, solo il numero (limiti letti il 03/12: 4 inviati, 2 in esecuzione): 0
+== job con il nome della sonda: in coda 0, in accounting dal 03/12 0 (attesi 0 e 0 prima dell'invio)
+== cartella dei log della sonda (deve esistere: sbatch non la crea)
+drwxr-xr-x. /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs
+== riga di riferimento letta dal login (attesa: 65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0)
+65366639|CONTRAST-CN-RESTART545-20261121|COMPLETED|0:0
+uscita di sacct: 0
+15:46:53
