@@ -124,6 +124,15 @@ della misura. La review `8e5514c0` non cambia. La prova non blocca e non autoriz
 - **Job accettato che non parte**: finché è in coda non c'è alcun esito. Leggo il motivo dell'attesa con `squeue`. Se
   alle 12:00 del 04/12 è ancora in coda lo riferisco a Simone, che decide se cancellarlo: io non cancello nulla da
   solo.
+- **Aggiornamento del 04/12/2026, scritto prima dell'invio.** Il via di Simone su questo job è arrivato il 04/12 verso
+  le 15:40 («Sì, invia il job»): il termine delle 12:00 del 04/12 era già passato e i certificati ssh erano scaduti,
+  quindi l'invio avviene dopo il rinnovo di Simone. Il termine diventa la scadenza del certificato rinnovato (dura 12
+  ore): riferisco a Simone lo stato del job alla fine del turno in cui lo invio e lo seguo finché il certificato è
+  valido; se a quel punto è ancora in coda glielo riferisco, e decide lui se lasciarlo o cancellarlo. Dopo la scadenza
+  non posso leggere nulla senza un altro rinnovo. Cambia solo quando riferisco: comando, casi decisi in anticipo,
+  script e regola di lettura restano quelli scritti il 03/12. Le stime dello scheduler qui sotto sono del 03/12 e non
+  valgono più come previsione; le letture rifatte subito prima dell'invio sono in
+  `letture9_prima_dell_invio_20261204.sh` e nella sua uscita.
 
 ### Stime dello scheduler (stime, non garanzie)
 
