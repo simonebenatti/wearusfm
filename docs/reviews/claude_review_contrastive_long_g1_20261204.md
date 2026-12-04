@@ -268,5 +268,6 @@ Sei precisazioni, da sistemare nello stesso commit se vuoi:
 - una riga sul perché qui i bracci proseguono, mentre i cancelli di calibrazione del piano fermano la coorte.
 
 Un fatto che riguarda te: dal checkout consegnato una cella non si può rifare (ID e cartelle fissi, tetto di 131
-scritto nel codice). Un rifacimento chiede una tua nuova release e la mia review prima del deploy.
+scritto nel codice). Un rifacimento chiede una tua nuova release. Lettura mia della regola di Simone del 06/11
+(«ripassa da te»): prima del deploy la rivedo io.
 ```
