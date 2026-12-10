@@ -1,0 +1,135 @@
+[
+ {
+  "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+  "quotes": [
+   "files are daily cancelled by an automatic procedure if not accessed for more than 40 days.",
+   "Users are warned against using \"touch\" commands or similar methods to extend the retention of files beyond the 40-day limit.",
+   "The use of such \"improper\" procedures will be monitored, and users will be subject to various degrees of restrictions up to a ban",
+   "The default quota is 1 TB per project, but extensions can be considered by the Help Desk if motivated.",
+   "Files in $WORK will be conserved up to 6 months after the project end",
+   "The fixed quota is 1 TB per project, and due to the total dimension of the storage, extensions cannot be considered.",
+   "Files in $FAST will be conserved up to 6 months after the project end",
+   "This is a repository area for collaborative work among different projects and across platforms.",
+   "Files in DRES will be conserved up to 6 months after DRES completion, then they will be cancelled.",
+   "You need to explicitly ask for this kind of resource",
+   "compute nodes cannot access to data in $DRES.",
+   "Quota based on needs.",
+   "Datamovers are dedicated nodes on each HPC cluster that are designed for transferring data FROM/TO a cluster.",
+   "alias: data.leonardo.cineca.it",
+   "First of all, on datamovers, there is no CPU time limit, that allows long data transfers.",
+   "By construction, the shell is not available, so it is not possible to open interactive sessions.",
+   "The only available commands are scp, rsync, sftp, wget, curl, rclone, s3 and aws s3.",
+   "User authentication is done via SSH certificates with 2-Factor Authentication or host-based authentication from within CINECA clusters.",
+   "are not defined.",
+   "If you need to list files on a cluster where login nodes are offline, you can rely on datamover service via the sftp command:",
+   "files older than 40 days are deleted"
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/newsletter/leonardo-g100-access-suspended-due-to-a-security-vulnerability/",
+  "quotes": [
+   "Leonardo & G100: Access suspended due to a security vulnerability",
+   "due to a critical security vulnerability, access to the login nodes of Leonardo and G100 has been temporarily suspended while mitigation measures are being implemented.",
+   "A reservation has been applied to all compute nodes to prevent the start of new jobs.",
+   "Access to users' data remains available through the cluster data movers.",
+   "Further updates will be provided through HPC News as they become available."
+  ],
+  "meta": [
+   "published_time\" content=\"2026-12-09T19:29:01+00:00\""
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/newsletter/temporary-suspension-of-access-to-leonardo-g100-pitagora-efgw-login-nodes/",
+  "quotes": [
+   "As a precautionary measure, access to the login nodes will be disabled effective immediately."
+  ],
+  "meta": [
+   "published_time\" content=\"2026-07-22T18:41:51+00:00\""
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/newsletter/leonardo-g100-pitagora-efgw-back-in-production/",
+  "quotes": [
+   "The reported security vulnerability has been successfully patched on all clusters, which are now fully back in production.",
+   "The mitigation did not require any node reboots; therefore, running jobs were not affected"
+  ],
+  "meta": [
+   "published_time\" content=\"2026-07-23T17:41:49+00:00\""
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/hpc-access/access-cineca-resources/iscra-projects/iscra-users-guidelines/",
+  "quotes": [
+   "If special storage requirements are necessary please mention only request for SCRATCH and/or WORK area.",
+   "If available, the resources will be allocated after the project starts and only if you will send explicit request to",
+   "DRES or TAPE resources MUST be requested trough an ISCRA ClassD project",
+   "ISCRA applicants MUST apply for disk space trough the CLASSD ISCRA Projects",
+   "3.6 HPC Requirements Only for ISCRA C projects.",
+   "6. Requested Resources Only for class B projects.",
+   "If special storage requirements are necessary please mention only request for SCRATCH and/or WORK area. If available, the resources will be allocated after the project starts and only if you will send explicit request to"
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/hpc-access/access-cineca-resources/iscra-projects/iscra-project-size/",
+  "quotes": [
+   "up to 50 TB of data storage on File System and/or 100 TB of Archive.",
+   "Class D projects have a maximum duration of 36 months, starting from the date of assignment of the resources.",
+   "each user is allowed to have only one active Class D project."
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/user-support/help-desk/",
+  "quotes": [
+   "Please send requests by e-mail to",
+   "and describe your problem as carefully as possible and be sure to enter the following information:",
+   "the username/account",
+   "the system where the problem occurred",
+   "a detailed description of the problem",
+   "any error message that might have been occurred"
+  ]
+ },
+ {
+  "url": "https://docs.hpc.cineca.it/hpc/leonardo.html",
+  "quotes": [
+   "lrd_all_serial",
+   "04:00:00",
+   "(30800 MB RAM)",
+   "Budget Free"
+  ]
+ },
+ {
+  "url": "https://docs.hpc.cineca.it/general/access.html",
+  "quotes": [
+   "the reason is a possible mismatch between the DNS and the node's fingerprint saved in your known_hosts file."
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/newsletter/leonardo-scratch-usage-critical-temporary-user-quota-introduced/",
+  "quotes": [
+   "the SCRATCH filesystem has exceeded 87% occupancy",
+   "we have temporarily introduced a 20 TB quota per user on SCRATCH.",
+   "moving data to more appropriate storage areas, such as WORK or DRES."
+  ],
+  "meta": [
+   "published_time\" content=\"2026-11-10T11:37:19+00:00\""
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/newsletter/leonardo-scratch-quota-removed/",
+  "quotes": [
+   "the imposed 20 TB quota per user has been removed."
+  ],
+  "meta": [
+   "published_time\" content=\"2026-11-12T12:57:56+00:00\""
+  ]
+ },
+ {
+  "url": "https://www.hpc.cineca.it/newsletter/leonardo-accounting-procedure-issues-from-december-5th/",
+  "quotes": [
+   "the budget consumption currently displayed by the saldo command for projects is lower than the real value"
+  ],
+  "meta": [
+   "published_time\" content=\"2026-12-09T12:18:00+00:00\""
+  ]
+ }
+]

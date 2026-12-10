@@ -1,0 +1,141 @@
+{
+ "verdetto": "rilievi_bloccanti",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "bloccante",
+   "dove": "scratch_plan_20261210/LEGGIMI.md righe 65-67 e 179-180 (sezione 7, «File di questa cartella»)",
+   "problema": "Tre delle quattro prove su cui Simone dovrebbe firmare non sono nella cartella: `mutazioni_20261210.txt` («l'autotest ne scopre 20 su 20»), `prova_secco_20261210.txt` («lo script arriva identico, il ledger comune non è toccato») e `revisione_20261210.md`. La sezione 7 le presenta come file di questa cartella: è falso. Così i risultati «20 su 20» e «arriva identico» non si possono controllare.",
+   "prova": "`ls scratch_plan_20261210` restituisce solo: LEGGIMI.md, autotest_mac_20261210.txt, citazioni_cineca.json, citazioni_cineca_esito_20261210.txt, elenco_scratch.md, letture_leonardo_2.sh, rapporti_agenti, richiesta_cineca.md, stampa_comandi.sh. Una `find` su tutto il worktree non trova nessun file `mutazioni_*`, `prova_secco_2026121*` o `revisione_2026121*`. C'è soltanto la cartella `scratch_refresh_20261204/prova_secco`, che è del 04/12.",
+   "correzione": "Mettere nella cartella i tre file con l'uscita delle prove. Se le prove non ci sono, togliere dalla tabella di riga 62-67 e dalla sezione 7 le righe «Mutazioni», «Prova a secco» e «Lettura riga per riga» oppure segnarle come «non disponibili».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R2",
+   "gravita": "importante",
+   "dove": "scratch_plan_20261210/LEGGIMI.md riga 64",
+   "problema": "Il conteggio dell'autotest scritto nel documento non è quello del file di prova. Inoltre il file di prova non registra lo sha256 dello script provato, quindi non si può dire su quale versione sia stato fatto.",
+   "prova": "LEGGIMI riga 64: «112 controlli su 112». autotest_mac_20261210.txt riga 127: «AUTOTEST: 115 controlli riusciti, 0 falliti». L'intestazione del file («AUTOTEST in /var/folders/... (Darwin, bash 3.2.57(1)-release, sha256sum)») non contiene nessuno sha256. Lo sha256 attuale dello script è bcfc4dd6c1edd115850b54143021e655d209a248feb9701a8c72ff1e0f7b6885.",
+   "correzione": "Scrivere «115 controlli su 115». Rifare l'autotest registrando lo sha256 dello script nell'intestazione dell'uscita e citare quello sha nel LEGGIMI.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R3",
+   "gravita": "importante",
+   "dove": "scratch_plan_20261210/LEGGIMI.md righe 92-93 e 122; stampa_comandi.sh riga 7",
+   "problema": "Il LEGGIMI dice che `stampa_comandi.sh` «si rifiuta se lo script non è quello provato qui» e che la firma copre lo script al commit che quel file stampa. Oggi però lo sha atteso è un segnaposto e lo script non è in nessun commit (git status: `?? scripts/slurm/restore_scratch_to_work.sbatch`). Il legame fra la versione provata e quella che verrebbe inviata non esiste: chi riempisse il segnaposto con lo sha del file di quel momento farebbe passare qualunque versione.",
+   "prova": "stampa_comandi.sh riga 7: `ATTESO_PIANO=SHA256_DA_FISSARE   # sha256 del file descritto e provato nel piano del 10/12`. Riga 12: «lo script non e' in nessun commit: nessun comando stampato».",
+   "correzione": "Fare il commit dello script e scrivere in ATTESO_PIANO lo sha256 della versione su cui girano le 115 prove (bcfc4dd6… se è quella). Scrivere lo stesso sha nel LEGGIMI, sezione 2, accanto alla firma.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R4",
+   "gravita": "importante",
+   "dove": "richiesta_cineca.md riga 67 (IT) e riga 108 (EN)",
+   "problema": "Il testo per CINECA dice che rigenerare il corpus processato «costa giorni di calcolo». La fonte del repo (elenco, sezione D) misura invece ore di ingest, con job da 2 CPU e 0 GPU. I giorni riguardano semmai il riscaricamento dei grezzi, che è un'altra cosa.",
+   "prova": "elenco_scratch.md righe 83-91: emg2qwerty «1 h 33 + scrittura QC 1 h 42», emg2pose «3 h 33 + scrittura QC 3 h 40», hyser «1 h 26», emg2pose_pose «1 h 57», gli altri da pochi minuti: in tutto circa 14 ore. Riga 76: «2 CPU, 0 GPU».",
+   "correzione": "IT: «Si può rigenerare dai dati grezzi (che vanno prima riscaricati, in alcuni giorni), con circa 14 ore di job, ma cambia gli identificativi…». EN: «…after downloading the raw data again (several days) and about 14 hours of jobs, but it changes the identifiers…».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R5",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md righe 29, 76, 117; LEGGIMI.md riga 129",
+   "problema": "Il totale «da tenere» è la somma di tre valori già arrotondati. Ricalcolato dai MiB di `du` del 04/12 vale 793,88 GiB, quindi l'ultima cifra scritta deve essere 9, non 8.",
+   "prova": "letture_leonardo_5_20261204.txt e 5b: data/processed 372.649 MiB (con emg2pose 93.547 da 5b), wearusfm_runs 383.302 MiB, data/external_benchmarks 56.983 MiB. Somma 812.934 MiB / 1024 = 793,88 GiB. I documenti scrivono «793,8» / «793.8».",
+   "correzione": "Scrivere 793,9 GiB (EN 793.9 GiB) in tutti e quattro i punti. Lo 0,78 TiB resta giusto.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R6",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md righe 29-31",
+   "problema": "Nella tabella il «Totale» non è la somma delle righe che mostra: 793,8 + 1.119,7 = 1.913,5, ma è scritto 1.913,6. La differenza viene dagli arrotondamenti e da `external` (0,004 GiB), che nella tabella manca.",
+   "prova": "Riga 29 «793,8», riga 30 «1.119,7», riga 31 «**1.913,6**». Il totale esatto dalle letture è 1.959.513 MiB = 1.913,59 GiB.",
+   "correzione": "Usare 793,9 (vedi R5): 793,9 + 1.119,7 = 1.913,6 torna. In alternativa aggiungere sotto la tabella «include `external`, 0,004 GiB».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R7",
+   "gravita": "minore",
+   "dove": "scratch_plan_20261210/LEGGIMI.md righe 23, 26, 27-28, 153-154",
+   "problema": "Alcune cose sono presentate come fatti ma non hanno nessuna fonte fra i file indicati: l'ora dell'avviso («del 09/12 alle 20:29»); «Alle 16:02 di oggi `login.leonardo.cineca.it` non risponde sulla porta 22»; le ore degli avvisi di luglio («22/07 alle 20:41 e del 23/07 alle 19:41»; la differenza di 23 ore è aritmeticamente giusta); il data mover «risponde»; «CINECA non ne pubblica l'impronta». citazioni_cineca.json contiene i testi delle tre pagine di avviso ma nessuna data o ora.",
+   "prova": "citazioni_cineca.json: per le pagine newsletter ci sono solo le frasi, senza date. Nella cartella non c'è nessun file di lettura del 10/12. Nemmeno i rapporti_agenti contengono 20:29, 20:41, 19:41 o 16:02.",
+   "correzione": "Aggiungere un file con queste letture (data e ora delle pagine, uscita del controllo sulla porta 22, risposta del data mover), oppure scrivere accanto a ciascun dato «(non conservato in un file)».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R8",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md righe 9-11",
+   "problema": "Il testo riporta come una citazione sola, fra un unico paio di caporali, due frasi che in citazioni_cineca.json sono controllate come citazioni separate. Il controllo non garantisce che sulla pagina siano una di seguito all'altra.",
+   "prova": "JSON, pagina iscra-users-guidelines: «If special storage requirements are necessary please mention only request for SCRATCH and/or WORK area.» e, a parte, «If available, the resources will be allocated after the project starts and only if you will send explicit request to».",
+   "correzione": "Mettere le due frasi in due coppie di caporali distinte, oppure aggiungere al JSON la frase unica e rifare il controllo.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R9",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md riga 15",
+   "problema": "Delle quattro informazioni che l'Help Desk chiederebbe, solo «the username/account» (e la descrizione accurata del problema) sono fra le citazioni controllate. «Il sistema» e «gli eventuali messaggi d'errore» non hanno fonte.",
+   "prova": "citazioni_cineca.json, pagina help-desk: «Please send requests by e-mail to», «and describe your problem as carefully as possible and be sure to enter the following information:», «the username/account». Non c'è altro.",
+   "correzione": "Aggiungere al JSON le voci della lista dell'Help Desk e rifare il controllo, oppure lasciare solo username/account e descrizione.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R10",
+   "gravita": "minore",
+   "dove": "elenco_scratch.md riga 160",
+   "problema": "Il «resto» di wearusfm_runs è sbagliato di 0,1, quindi la somma di controllo non torna: 160,1 + 118,4 + 30,2 + 65,5 = 374,2, non 374,3.",
+   "prova": "letture_leonardo_5_20261204.txt: 383.302 − 163.964 − 121.250 − 30.896 = 67.192 MiB = 65,62 GiB.",
+   "correzione": "Scrivere «il resto 65,6».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R11",
+   "gravita": "minore",
+   "dove": "elenco_scratch.md riga 15",
+   "problema": "L'elenco rimanda a uno script di lettura che non esiste nella cartella e a una sezione che lo script esistente non ha.",
+   "prova": "Riga 15: «(`letture_leonardo_1.sh`, sezione 7)». Nella cartella c'è solo `letture_leonardo_2.sh`, con sezioni da 1) a 6).",
+   "correzione": "Correggere il rimando al file e alla sezione giusti di `letture_leonardo_2.sh`, oppure aggiungere la lettura delle date a quello script.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R12",
+   "gravita": "minore",
+   "dove": "scratch_plan_20261210/LEGGIMI.md riga 84",
+   "problema": "Il passo 3 dice che i manifest di `passo6` del 06/11 «sono nel repo». Su questo ramo non ci sono.",
+   "prova": "`ls results/infra/storage_move_20261106` sul ramo claude/temponet-db8-20261109: «No such file or directory». La cartella c'è solo su origin/worktree-claude-training-engine (outcome_october_20261106.log).",
+   "correzione": "Scrivere «sono nel ramo origin/worktree-claude-training-engine, results/infra/storage_move_20261106/outcome_october_20261106.log».",
+   "sicurezza": "verificato_sul_file"
+  }
+ ],
+ "controllato": [
+  "34,8 GiB e 911 file: cinque cartelle del 02/12 = 7,6+3,5+2,6+0,4+2,6 = 16,7 GiB (17.099 MiB da du), 275+129+76+19+110 = 609 file; passo6 = 12,9+2,3+1,6+1,3 = 18,1 GiB, 201+37+23+41 = 302 file; 16,7+18,1 = 34,8 (35.609 MiB = 34,77 GiB); 609+302 = 911",
+  "Byte di ALL_SPECS per passo6 (13.864.508.239; 2.443.563.572; 1.676.205.962; 1.422.892.105): uguali al registro del 06/11; in GiB 12,91/2,28/1,56/1,33 e in tutto 18,07; file attesi uguali a elenco e registro",
+  "MIN_FREE_KB=41943040 = 40 GiB; 34,8+40 = 74,8; 124,5−34,8 = 89,7; cancello della linea 1 a 30 GiB come nel LEGGIMI del 04/12",
+  "#SBATCH: lrd_all_serial, 2 CPU, 4G, 01:00:00, coerenti con il preventivo; 4 job × 2 core × 1 h = 8 core-ore; seriale «Budget Free» presente fra le citazioni controllate",
+  "Job 63695632: COMPLETED 0:0 in 4 min 25 s, quattro cartelle di passo6, 18,07 GiB (registro su origin/worktree-claude-training-engine)",
+  "WORK 899,5G su 1T (124,5 GiB liberi) e FAST 975,2G su 1T (48,8 liberi): letture_leonardo_4_20261204.txt",
+  "363,9 / 374,3 / 55,6 / 1.119,7 / 1.913,6 GiB, ricalcolati dai MiB di du; 0,78 / 1,09 / 1,87 TiB giusti; 118,4 GiB per runs/; margine con 2 TiB = 2048−899,5−793,9 ≈ 354,6, quindi «circa 350» è giusto",
+  "Scadenze: 12/11+40 = 22/12; 05/11+40 = 15/12; 02/12+40 = 11/01. Nota: «more than 40 days» porterebbe al 23/12, quindi il 22/12 è prudente. Il 14/12/2026 è lunedì; dal 10/12/2026 al 07/01/2027 ci sono 28 giorni (quattro settimane)",
+  "Fine del progetto 07/01/2027 e inizio 07/01/2026: saldo_20261015.txt",
+  "Date dei giri di touch (01/10, 15/10, 12/11) e sospensione al 04/12: LEGGIMI del 04/12, §9 e §1",
+  "Le citazioni inglesi nei due documenti compaiono identiche in citazioni_cineca.json, salvo R8. Il file di esito ha 43 righe TROVATA, come dice il LEGGIMI",
+  "C = 0,16 GiB (7.377 B + 1 + 38 + 65 + 55 MiB ≈ 0,155 GiB); finetune15 2,6 GiB; passo6 18,1 GiB",
+  "Versioni italiana e inglese della richiesta: stessi numeri, date, richieste e scelte fra parentesi quadre",
+  "Formato dei manifest sha256 (tag con tr '/ ' '__', find -print0 | sort -z, LC_ALL=C) uguale a move_verified_to_scratch.sbatch del commit 8fc1a5a6, quindi il confronto con il 06/11 è possibile",
+  "Le stringhe DA COPIARE, COPIA VERIFICATA, SCAMBIATA e «tentativo non concluso», il codice d'uscita 2 per sha256 diverso e la cartella vecchi_link sono nello script come descritto",
+  "rapporti_agenti/ contiene 7 rapporti: quattro classificatori, interferenze, fatti CINECA, critica"
+ ],
+ "non_controllato": [
+  "Ore degli avvisi CINECA (09/12 20:29; 22/07 20:41; 23/07 19:41) e porta 22 chiusa alle 16:02: nessuna fonte fra i file",
+  "Esiti dichiarati delle mutazioni (20/20) e della prova a secco: i file mancano",
+  "Durate attese (circa 10 e circa 6 minuti): sono stime, non misure",
+  "Gli effetti su consolidation_finetune15.py e diagnose_contrastive_common.sbatch, e i lettori indicati nella sezione A dell'elenco",
+  "Il numero di file di runs/ (462) e le altre voci dell'elenco non usate nei due documenti",
+  "Il comportamento su Linux/GNU/Lustre e lo spool di SLURM (per esempio cp -R -p sui proprietari, lfs quota -q): non provato, come dice anche il LEGGIMI",
+  "Se le due frasi ISCRA sono contigue sulla pagina CINECA (vedi R8)",
+  "Variante «da 1 a 3,1 TiB»: dai dati risulterebbe 899,5+793,9+1.119,7 = 2.813 GiB, cioè 2,75 TiB, ma 3,1 è plausibile come 2 TiB + 1,09; è una scelta, non verificata come cifra"
+ ]
+}

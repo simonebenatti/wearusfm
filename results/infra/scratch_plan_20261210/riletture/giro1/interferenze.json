@@ -1,0 +1,54 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "minore",
+   "dove": "rapporti_agenti/interferenze.json:6 e :24 (cita origin/claude/contrastive-long-binding-20261203:scripts/contrastive_run.py:201)",
+   "problema": "Il rapporto precedente indica come controllo dell'audit della campagna lunga la riga 201 di contrastive_run.py. Per la campagna lunga quella riga non viene mai eseguita. Alle righe 190-193 validate_release esce prima: se release.campaign è contrastive-long-20261203, ritorna `long_evidence.validate_training(...)`, e contrastive_long_jobs.py scrive sempre quel campaign in release.json. Il controllo che gira davvero è in scripts/release/contrastive_long_evidence.py:213-219. La conclusione resta giusta (il controllo è per contenuto), ma la prova citata è sbagliata.",
+   "prova": "contrastive_run.py:190-193: `if release.get(\"campaign\") == long_evidence.CAMPAIGN: return long_evidence.validate_training(...)`. contrastive_long_evidence.py:213: `audit = checked_json(audit_path, report[\"cpu_audit_sha256\"])`. Riga 217: `validate_audit_accounting(audit_path, release[\"audit_sacct\"], expected_job_id=\"64937087\", ...)`. contrastive_release.py:164 confronta `file_sha(audit_path)`. Lo stesso codice è su leonardo/deploy/contrastive-long-20261203 (08f92811).",
+   "correzione": "In interferenze.json, voce contrastive_targets_20261118, sostituire «contrastive_run.py:201» con «contrastive_long_evidence.py:213-219 (sha256 del contenuto) e contrastive_release.py:164». Poi annotare che contrastive_run.py:201 vale solo per le fasi storiche (calibrazione e benchmark).",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R2",
+   "gravita": "minore",
+   "dove": "origin/claude/contrastive-long-binding-20261203 (e origin/codex/contrastive-target-windows-20261118):scripts/contrastive_job.py:82-85; LEGGIMI.md:55-58",
+   "problema": "Dopo lo scambio cambia anche una terza cosa, che LEGGIMI e interferenze.json non riportano. Il runner dei job di preflight della linea 3 risolve l'uscita con `out = Path(job['out']).resolve()` e la accetta solo se si trova sotto `Path(os.environ['WORK']).resolve() / 'wearusfm_runs'`. Oggi contrastive_targets_20261118 è un link verso $SCRATCH: un'uscita nuova sotto quella cartella (fresh_root del preflight_plan.json:303) si risolve in /leonardo_scratch/... e viene rifiutata. Dopo lo scambio viene accettata e scrive su $WORK. È lo stesso tipo di effetto di consolidation_finetune15.py:285, ma LEGGIMI.md:56 dice «Due effetti da conoscere».",
+   "prova": "contrastive_job.py:82 `out = Path(job['out']).resolve()`; :83 `results = Path(os.environ['WORK']).resolve() / 'wearusfm_runs'`; :84 `cohort_root = Path(preflight['fresh_root']).resolve()`; :85 `if not out.is_relative_to(results) or not out.is_relative_to(cohort_root) ...: raise ValueError('fresh output below WORK/wearusfm_runs required')`. preflight_plan.json:303 `\"fresh_root\": \"/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118\"`.",
+   "correzione": "In LEGGIMI.md:56-58 scrivere «Tre effetti» e aggiungere: «contrastive_job.py (runner del preflight della linea 3) oggi rifiuta uscite nuove sotto contrastive_targets_20261118, perché la cartella risolta sta su $SCRATCH; dopo lo scambio le accetta su $WORK». Aggiungere la stessa riga alla voce contrastive_targets_20261118 di interferenze.json. Che oggi il job venga rifiutato vale solo se /leonardo_work/IscrB_WearUsFM non è a sua volta un link: va riletto alla riapertura.",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R3",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch:159 e :369-375 (worktree); raccomandazione in interferenze.json:220",
+   "problema": "Il cancello dello scambio guarda solo i job RUNNING. Il rapporto delle interferenze chiedeva invece «squeue/sacct senza job RUNNING o PENDING» e chiedeva di sospendere la fase 19.618. Una fase CONTRAST-LONG in coda può partire dopo il cancello, mentre girano gli scambi. È il caso di una fase inviata con `--dopo` (contrastive_long_jobs.py:108-109 restituisce `[\"--dopo\", logical]` se la fase precedente è RUNNING o PENDING). Quella fase rilegge audit.json attraverso il percorso di $WORK (contrastive_long_jobs.py:209, contrastive_long_evidence.py:213). Se lo apre fra le due rinomine di swap_one (righe 336 e 338), il percorso non esiste: il job fallisce in validazione e l'ID logico resta consumato. La finestra è molto breve e la probabilità è bassa, ma il codice non fa quello che il piano raccomanda.",
+   "prova": "riga 159: `out=$(squeue -h -u \"${USER:-$(id -un)}\" -t RUNNING -o '%i|%j') || return 1`; riga 369: `names=$(other_running) || ...`; righe 336-338: `mv -- \"$dst\" \"$aside\"` ... `mv -- \"$stage\" \"$dst\"`. interferenze.json:220: «Prima dello scambio: squeue/sacct senza job RUNNING o PENDING di questo tipo (sospendere l'invio della fase 19.618 durante la finestra)».",
+   "correzione": "In other_running usare `-t RUNNING,PENDING,CONFIGURING`, oppure rifiutare lo scambio se c'è in coda un job dell'utente il cui nome inizia con CONTRAST-LONG-. In alternativa scrivere in LEGGIMI.md:86-88, passo 4, che prima dell'invio di swap non deve esserci in coda (nemmeno PENDING) nessuna fase CONTRAST-LONG, e tenerlo come controllo manuale nella sequenza.",
+   "sicurezza": "verificato_sul_file"
+  }
+ ],
+ "controllato": [
+  "(A) Nessun codice scorre wearusfm_runs/results o results/passo6. Cercati glob/iglob/rglob/iterdir/listdir/scandir/os.walk e find/ls/for su results|passo6|wearusfm_runs in src, scripts, harness, configs e tests di HEAD, origin/main, origin/worktree-claude-training-engine, origin/codex/contrastive-target-windows-20261118, origin/claude/scaling-49046-ops-20261123, origin/codex/real-pose-paired-20261202, origin/codex/pose-temponet-temporal-diagnosis-20261121 e origin/claude/contrastive-long-binding-20261203. Tutti i glob trovati lavorano dentro cartelle di run, src o checkout, mai sulle cartelle genitrici. Le cartelle provvisorie .__copia_work_20261210, storage_restore_20261210 e vecchi_link non vengono raccolte da nessuno.",
+  "Script di storage con elenco chiuso: copy_results_work_to_scratch_20261202.sbatch:16-22 (a32ec6fe), move_verified_to_scratch.sbatch:119-130 e preserve_long_to_work.sbatch:53-54 (training-engine). Rilanciati dopo lo scambio si rifiutano, perché la destinazione su $SCRATCH esiste già.",
+  "Pin della linea 3 confermati. contrastive_release.py:34-37 (pin con resolve) e 40-51 (checked_pin confronta solo sha256 e byte). benchmark_C0.job.json:30/40/45/55/102 contiene percorsi /leonardo_work. cn_restart_probe_20261121/plan.json:16-28 contiene percorsi /leonardo_work. In nessuno dei rami consultati c'è un percorso /leonardo_scratch/.../results/<nove> fuori dai log storici di training-engine.",
+  "Campagna lunga: contrastive_long_jobs.py:28-32 (RUNS su SCRATCH, ARCHIVE su WORK) e :209 (--audit-report dal job.json storico). identity() e first_phase_pins (righe 149-177) controllano solo il contenuto. Calibrazione, cohort e benchmark si leggono dal repo (AREA). contrastive_long_evidence.py controlla tutto per sha256. Nessun is_symlink, resolve o realpath su file delle nove cartelle: l'unico is_symlink è ddp_layout.py:55, sui file DDP dentro la cartella di run.",
+  "contrastive_cn_restart.py:112-115 confronta root.parent senza risolverlo: l'esito non cambia con lo scambio. L'uscita esiste già, quindi il job resta rifiutato. contrastive_cn_restart_leg.py:197-210 risolve entrambe le parti nello stesso momento, quindi lo scambio non conta.",
+  "contrastive_benchmark_readout.py:428 risolve entrambe le parti, contro un percorso scritto da contrastive_cuda_check.py:267 il 21/11. Lo scambio non conta. Le righe 436-440 sono descrittive.",
+  "contrastive_target_resume.py:85 registra un percorso risolto che nessuno riconfronta. La riga 296 controlla solo che i percorsi siano distinti.",
+  "consolidation_finetune15.py (identico su origin/main, real-pose-paired, pose-temponet e HEAD): la riga 242 registra checkpoint resolve(); la riga 267 risolve entrambe le parti; la riga 285 oggi rifiuta i genitori che sono link e dopo lo scambio li ammette. pinned_file e file_identity (tokenizer_preflight.py:43-60) confrontano inode e ctime solo dentro lo stesso job.",
+  "consolidation_ft_report.py:72-98 (Inputs, usato da consolidation_ft15_report.py): rglob solo dentro input_root, rifiuta i file-link. Le cartelle provvisorie stanno accanto, non dentro, quindi non entrano.",
+  "spectral_diagnostic.sbatch:22-28 e step2c_*_chain.sh: percorsi fissi su $WORK, nessun resolve né elenco di cartelle. Il controllo sull'uscita è per stringa e non cambia con lo scambio.",
+  "Firme st_dev/st_ino/realpath (scaling_*, pose_temporal_readout, pose_temponet/provenance, psd3_inputs, calibration_select): nessuna riguarda le nove cartelle.",
+  "diagnose_contrastive_common.sbatch:15 e :42-45 (set -e, rifiuto se esiste o è un link, mkdir -p del genitore): confermato quanto scritto nel rapporto precedente.",
+  "Lo scambio dello script (righe 326-344) fa le due rinomine una dopo l'altra. link_ok accetta il testo esatto del link oppure la stessa cartella fisica (pwd -P), riga 124-128."
+ ],
+ "non_controllato": [
+  "Stato reale su Leonardo (nodi di login chiusi): se /leonardo_work/IscrB_WearUsFM è una cartella vera, quindi l'effetto di contrastive_job.py:85 descritto in R2; se dentro le cinque cartelle del 02/12 ci sono link (rsync -a li copiava, e src_problem alla riga 119 rifiuterebbe la voce); fasi CONTRAST-LONG oggi in RUNNING o PENDING.",
+  "Rami diversi dai sei indicati e da origin/claude/contrastive-long-binding-20261203. leonardo/deploy/contrastive-long-20261203 ha lo stesso commit (08f92811); gli altri leonardo/deploy/* e origin/* non li ho letti.",
+  "Script fuori dal repo: ~/wearusfm_local, /Users/simonebenatti/dev/wearusfm/scripts/mac_launcher_command.py del checkout principale, cron o abitudini manuali che elencano results su Leonardo.",
+  "Gli script del pacchetto (letture_leonardo_2.sh, stampa_comandi.sh) non li ho analizzati: non sono codice delle linee.",
+  "Comportamento di GNU cp -R -p e di find su Lustre: non provato, come già dichiara LEGGIMI."
+ ]
+}

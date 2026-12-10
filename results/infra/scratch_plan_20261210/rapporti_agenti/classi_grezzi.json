@@ -1,0 +1,461 @@
+{
+ "voci": [
+  {
+   "percorso": "data/raw/camargo2021",
+   "mib": 23122,
+   "che_cosa": "Camargo et al. 2021, Lower Limb Biomechanics (Mendeley Data, 3 parti, CC BY 4.0): zip per soggetto con EMG, IMU, goniometri e motion capture; 22 soggetti.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna trovata per gli zip grezzi (originale su $WORK cancellato il 04/10, job 59303674). Su $WORK resta solo la versione EMG convertita con MATLAB, camargo2021_emg_converted, che è un derivato e non una copia degli zip",
+   "come_si_riottiene": "scripts/slurm/download_camargo.sbatch: wget di 3 zip + README + SubjectInfo.mat dagli URL Mendeley public-files scritti nello script (data.mendeley.com/public-files/datasets/fcgm3chfff, k9kvm5tn3f, jj3r5f9pnf). Ostacoli: Mendeley nasconde i link dietro JavaScript, ma gli URL veri sono già nello script; la destinazione nello script è $WORK/data/raw/camargo2021 e va cambiata (deduzione). I .mat contengono tabelle MCOS che Python non legge: per l'EMG serve la conversione con MATLAB sul Mac (scripts/convert_camargo_mcos_tables.m), però il risultato convertito esiste già su $WORK.",
+   "costo_o_tempo": "non trovato (circa 23,5 GB secondo dataset_access.md; limite del job 4 h)",
+   "letto_da": "solo il preprocessing a monte (estrazione degli */emg/* per la conversione MATLAB); ingest_camargo legge la versione convertita su $WORK. Nessuna lettura dei grezzi dopo il 12/11 (date di accesso del 04/12)",
+   "linea_o_proprietario": "dati comuni del corpus (passo 1-2)",
+   "dubbi": "Non verificato se gli URL Mendeley fissati nello script funzionino ancora.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "17",
+     "citazione": "Nessuna: accesso libero (CC BY 4.0) | ZIP (contenuto .mat) | **~23.5GB totali**"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "32-36",
+     "citazione": "Mendeley Data nasconde i link dietro JavaScript ... Vedi `scripts/slurm/download_camargo.sbatch`."
+    },
+    {
+     "fonte": "scripts/slurm/download_camargo.sbatch",
+     "riga": "24",
+     "citazione": "DEST=\"$WORK/data/raw/camargo2021\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1615-1616",
+     "citazione": "**tolti 6 dataset** (camargo2021, camargo2021_emg_only, grabmyo, putemg, capgmyo,"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1661-1662",
+     "citazione": "Gli originali grezzi dei 7 dataset ora esistono solo su `$SCRATCH`"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "75",
+     "citazione": "12/11 (tutti: nessuno letto dopo il giro)"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/camargo2021_emg_only",
+   "mib": 6029,
+   "che_cosa": "Sottoinsieme EMG di Camargo 2021: deduzione, i soli file */emg/* estratti dagli zip su Leonardo (3.147 file, ~5,9 GB) prima della conversione MATLAB.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "nessuna copia verificata trovata. Originale su $WORK cancellato il 04/10. Sul Mac c'era una cartella di staging .camargo_emg_staging/ (esclusa da git): non so se esista ancora. La versione convertita (derivato) è in $WORK/data/raw/camargo2021_emg_converted",
+   "come_si_riottiene": "Si estraggono i soli */emg/* dagli zip di data/raw/camargo2021 (procedura scritta in docs/dataset_access.md; non ho trovato uno script dedicato nel repo). Se manca anche camargo2021, prima si riscaricano gli zip con scripts/slurm/download_camargo.sbatch.",
+   "costo_o_tempo": "non trovato",
+   "letto_da": "non trovato nessun lettore attuale: ingest_camargo legge la versione convertita su $WORK. Accesso fermo al 12/11",
+   "linea_o_proprietario": "dati comuni del corpus",
+   "dubbi": "Il contenuto è dedotto dal numero di file (3.147, uguale a quello dell'EMG di Camargo). Che sia la versione non convertita è una deduzione. Da confermare con Simone, che ha fatto la conversione sul Mac.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "51-53",
+     "citazione": "Solo il sensore `emg` (3147 file, 5,9 GB) passa dal Mac ... estrarre i soli `*/emg/*` dagli zip su Leonardo"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "57-58",
+     "citazione": "le cartelle di staging sul Mac erano `.camargo_emg_staging/` e `.camargo_matlab_scratch/` (escluse da git)"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1610",
+     "citazione": "camargo2021_emg_only 3.147"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "7976-7977",
+     "citazione": "`zhang2026`, `csl_hdemg` e `camargo2021_emg_converted` (non riottenibili)"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/capgmyo",
+   "mib": 2757,
+   "che_cosa": "CapgMyo-DBa (HD-sEMG, file MATLAB .mat, figshare 7210397).",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna per il grezzo (originale su $WORK cancellato il 04/10). Il processato è in $WORK/data/processed/capgmyo",
+   "come_si_riottiene": "scripts/slurm/download_small_public.sbatch, blocco figshare: https://ndownloader.figshare.com/files/<id>. Nessuna registrazione. La destinazione nello script è $WORK/data/raw/capgmyo.",
+   "costo_o_tempo": "non trovato (1,31 GB)",
+   "letto_da": "solo il preprocessing (ingest_capgmyo, fix_capgmyo_grid, che leggono da $WORK/data/raw/capgmyo). Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus",
+   "dubbi": "",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "9",
+     "citazione": "Nessuna: accesso libero | MATLAB .mat | 1.31 GB"
+    },
+    {
+     "fonte": "scripts/slurm/download_small_public.sbatch",
+     "riga": "50",
+     "citazione": "fetch \"https://ndownloader.figshare.com/files/$fid\" \"$RAW/capgmyo/$fname\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1615-1616",
+     "citazione": "**tolti 6 dataset** (camargo2021, camargo2021_emg_only, grabmyo, putemg, capgmyo,"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/emg2pose",
+   "mib": 441384,
+   "che_cosa": "emg2pose (Meta): un tar HDF5 unico, emg2pose_dataset.tar, 462.824.048.640 byte.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna. È stato scaricato direttamente su $SCRATCH; su $WORK c'è solo emg2pose_mini con emg2pose_metadata.csv. Il processato è in $SCRATCH/data/processed/emg2pose",
+   "come_si_riottiene": "scripts/slurm/download_emg2pose_full.sbatch: curl da https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset.tar, già con destinazione $SCRATCH. Bucket S3 pubblico, nessuna registrazione. Ostacolo: 431 GiB, e un job ha 4 h di limite (lo script recupera il parziale).",
+   "costo_o_tempo": "non trovato per lo scaricamento; limite del job 4 h. Nota: il 11/11 un job leggeva il tar a circa 34 MB/s",
+   "letto_da": "ingest_emg2pose.sbatch e ingest_emg2pose_pose.sbatch (preprocessing). Lo leggono anche job di valutazione e audit: emg2pose_eval_targets.sbatch, pose_audit.sbatch, extract_emg2pose_reference.sbatch. Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "linea posa / emg2pose",
+   "dubbi": "Durata reale dello scaricamento non scritta.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "15",
+     "citazione": "**462.824.048.640 byte (~431 GiB)** - Content-Length verificato dalla sorgente S3"
+    },
+    {
+     "fonte": "scripts/slurm/download_emg2pose_full.sbatch",
+     "riga": "27",
+     "citazione": "DEST=\"$SCRATCH/data/raw/emg2pose\""
+    },
+    {
+     "fonte": "scripts/slurm/emg2pose_eval_targets.sbatch",
+     "riga": "32",
+     "citazione": "--tar \"$SCRATCH/data/raw/emg2pose/emg2pose_dataset.tar\""
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "122-123",
+     "citazione": "emg2pose, emg2qwerty e Hyser sono stati scaricati direttamente lì."
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "7986",
+     "citazione": "tar quasi in sequenza, a circa 34 MB/s."
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/emg2qwerty",
+   "mib": 294097,
+   "che_cosa": "emg2qwerty (Meta): emg2qwerty-data-2021-08.tar.gz, 308.382.645.571 byte, 1.136 file HDF5.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna. È stato riscaricato su $SCRATCH il 23/09 dopo la cancellazione da $WORK. Il processato è in $SCRATCH/data/processed/emg2qwerty",
+   "come_si_riottiene": "scripts/slurm/download_emg2qwerty.sbatch: wget da https://fb-ctrl-oss.s3.amazonaws.com/emg2qwerty/emg2qwerty-data-2021-08.tar.gz, già con destinazione $SCRATCH. S3 pubblico; il repository GitHub è archiviato ma il bucket risponde (era così al 23/09).",
+   "costo_o_tempo": "non trovato; limite del job 4 h",
+   "letto_da": "solo ingest_emg2qwerty.sbatch (preprocessing). Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus",
+   "dubbi": "",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "16",
+     "citazione": "**308.382.645.571 byte (~287 GB)** ... ri-scaricato su $SCRATCH"
+    },
+    {
+     "fonte": "scripts/slurm/download_emg2qwerty.sbatch",
+     "riga": "20",
+     "citazione": "RAW=\"$SCRATCH/data/raw\""
+    },
+    {
+     "fonte": "scripts/slurm/ingest_emg2qwerty.sbatch",
+     "riga": "29",
+     "citazione": "--tar \"$SCRATCH/data/raw/emg2qwerty/emg2qwerty-data-2021-08.tar.gz\""
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/epn612",
+   "mib": 5230,
+   "che_cosa": "Solo lo zip EMG-EPN612_Dataset.zip (Zenodo 4421500, 5.483.385.161 byte). Il 06/11 è stato spostato qui da $WORK.",
+   "classe": "riscaricabile",
+   "copia_altrove": "La cartella estratta 'EMG-EPN612 Dataset' resta su $WORK/data/raw/epn612 (1.224 file, 11.677.190.838 byte). Indice dello zip ed estratto coincidono per numero di file e byte, ma non c'è un confronto per checksum file per file. Lo zip stesso esiste solo su $SCRATCH.",
+   "come_si_riottiene": "scripts/slurm/download_small_public.sbatch: https://zenodo.org/records/4421500/files/EMG-EPN612%20Dataset.zip?download=1. Nessuna registrazione. Lo script scrive in $WORK.",
+   "costo_o_tempo": "non trovato (5,5 GB); spostamento del 06/11 in 1 min 1 s",
+   "letto_da": "lo zip: solo lo script di scaricamento. L'harness (step1_downstream_extract, step2c_extract, classical_baseline, replicate_neurorvq, pose_b19618_eval) legge l'estratto su $WORK",
+   "linea_o_proprietario": "harness / Claude (spostamento del 06/11, linea training-engine)",
+   "dubbi": "Si può discutere se la classe giusta sia gia_copiato_altrove, perché il contenuto estratto è su $WORK; lo zip in sé non ha copia.",
+   "prove": [
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/claude_GPT_shared",
+     "riga": "7360",
+     "citazione": "| `data/raw/epn612/EMG-EPN612_Dataset.zip` | 5.483.385.161 | `4ee8db03...3c21` | `$SCRATCH/data/raw/epn612/` |"
+    },
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/claude_GPT_shared",
+     "riga": "11320-11321",
+     "citazione": "non sono piu' in `$WORK`. Il codice legge `$WORK/models` e la cartella estratta"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "7962-7964",
+     "citazione": "Indice dello zip ed estratto coincidono ... Non e' un confronto per checksum file per file."
+    },
+    {
+     "fonte": "scripts/slurm/download_small_public.sbatch",
+     "riga": "33",
+     "citazione": "fetch \"https://zenodo.org/records/4421500/files/EMG-EPN612%20Dataset.zip?download=1\""
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/grabmyo",
+   "mib": 9665,
+   "che_cosa": "GRABMyo 1.1.0 (PhysioNet, WFDB .dat/.hea, CC BY 4.0), 30.716 file.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna per il grezzo (originale su $WORK cancellato il 04/10). Il processato è in $WORK/data/processed/grabmyo",
+   "come_si_riottiene": "scripts/slurm/download_physionet.sbatch con scripts/s3_bucket_download.py dal bucket S3 pubblico physionet-open, prefisso grabmyo/1.1.0/. Lo script scrive in $WORK/data/raw/grabmyo. Ostacolo: il server web physionet.org è lentissimo da Leonardo (~150 KB/s, 17 h stimate); con S3 il problema sparisce.",
+   "costo_o_tempo": "via web 17 h stimate (scartato); via S3 non trovato; limite del job 4 h",
+   "letto_da": "solo ingest_grabmyo (preprocessing). Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus",
+   "dubbi": "",
+   "prove": [
+    {
+     "fonte": "scripts/slurm/download_physionet.sbatch",
+     "riga": "15-16",
+     "citazione": "wget -r ricorsivo sul server web physionet.org era troppo lento (~150KB/s, 17h stimate solo per GRABMyo)."
+    },
+    {
+     "fonte": "scripts/slurm/download_physionet.sbatch",
+     "riga": "48-49",
+     "citazione": "--bucket physionet-open --prefix \"grabmyo/1.1.0/\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1615-1616",
+     "citazione": "**tolti 6 dataset** (camargo2021, camargo2021_emg_only, grabmyo, putemg, capgmyo,"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/hyser",
+   "mib": 146259,
+   "che_cosa": "Hyser HD-sEMG 2.0.0 (PhysioNet, WFDB, ODC-By 1.0), ~142,8 GB.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna. È stato scaricato direttamente su $SCRATCH. Il processato è in $SCRATCH/data/processed/hyser",
+   "come_si_riottiene": "scripts/slurm/download_physionet.sbatch con scripts/s3_bucket_download.py, bucket physionet-open, prefisso hd-semg/2.0.0/, destinazione già $SCRATCH/data/raw/hyser. Nessuna registrazione.",
+   "costo_o_tempo": "non trovato; limite del job 4 h",
+   "letto_da": "solo ingest_hyser.sbatch (preprocessing). Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus",
+   "dubbi": "",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "11",
+     "citazione": "Nessuna: open access PhysioNet | WFDB (.dat, .hea) | 135.2 GB (compressed) / 142.8 GB (uncompressed)"
+    },
+    {
+     "fonte": "scripts/slurm/download_physionet.sbatch",
+     "riga": "53-54",
+     "citazione": "--prefix \"hd-semg/2.0.0/\" \\ --dest \"$RAW_SCRATCH/hyser\""
+    },
+    {
+     "fonte": "scripts/slurm/ingest_hyser.sbatch",
+     "riga": "27",
+     "citazione": "--raw-root \"$SCRATCH/data/raw/hyser\""
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/kaifosh_discrete_gestures",
+   "mib": 31816,
+   "che_cosa": "Kaifosh et al. «Discrete Gestures» (Meta, Nature 2025): full_data.tar più discrete_gestures_corpus.csv, 33.361.018.880 byte, licenza CC-BY-NC-4.0.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna per il grezzo (originale su $WORK cancellato il 04/10). Il processato è in $SCRATCH/data/processed/kaifosh, solo EMG: le etichette non sono state lette",
+   "come_si_riottiene": "scripts/slurm/download_kaifosh.sbatch: wget da https://fb-ctrl-oss.s3.amazonaws.com/neuromotor-data/data/discrete_gestures/full_data.tar e discrete_gestures_corpus.csv. S3 pubblico, nessuna autenticazione. Lo script scrive in $WORK.",
+   "costo_o_tempo": "non trovato; limite del job 4 h",
+   "letto_da": "solo ingest_kaifosh.sbatch (preprocessing). Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus (D3a)",
+   "dubbi": "Il processato non contiene le etichette: un uso come benchmark con etichette richiederebbe di nuovo il grezzo (deduzione).",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "18",
+     "citazione": "accesso libero via S3 diretto (bucket `fb-ctrl-oss` ... **33.361.018.880 byte (~31 GiB)"
+    },
+    {
+     "fonte": "scripts/slurm/download_kaifosh.sbatch",
+     "riga": "39",
+     "citazione": "BASE=\"https://fb-ctrl-oss.s3.amazonaws.com/neuromotor-data/data/discrete_gestures\""
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "136",
+     "citazione": "solo EMG (etichette non lette)"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/neurorvq_checkpoint",
+   "mib": 973,
+   "che_cosa": "I due checkpoint pubblici NeuroRVQ, NeuroRVQ_EMG_foundation_model_v1.pt e NeuroRVQ_EMG_tokenizer_v1.pt (HuggingFace ntinosbarmpas/NeuroRVQ), copia di scaricamento spostata da $WORK il 06/11.",
+   "classe": "gia_copiato_altrove",
+   "copia_altrove": "$WORK/models/*.pt: stessi sha256 (a0bb153c...6907 e 0d255bcc...ce49), verificati il 06/11. È la copia che il codice legge",
+   "come_si_riottiene": "Da $WORK/models, oppure con scripts/slurm/download_small_public.sbatch o download_neurorvq_retry.sbatch da https://huggingface.co/ntinosbarmpas/NeuroRVQ/resolve/main",
+   "costo_o_tempo": "spostamento del 06/11: 1 min 1 s",
+   "letto_da": "nessun job: il codice legge $WORK/models",
+   "linea_o_proprietario": "Claude, linea training-engine (spostamento del 06/11)",
+   "dubbi": "L'identità con $WORK/models è verificata al 06/11; nessuna verifica successiva trovata.",
+   "prove": [
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/claude_GPT_shared",
+     "riga": "7358-7359",
+     "citazione": "`NeuroRVQ_EMG_tokenizer_v1.pt` | 574.583.162 | `0d255bcc...ce49` | `$SCRATCH/data/raw/neurorvq_checkpoint/`"
+    },
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/claude_GPT_shared",
+     "riga": "7362-7363",
+     "citazione": "`$WORK/models/*.pt` intatti, stessi sha256 (e' la copia letta dal codice)"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "7960-7961",
+     "citazione": "identica byte per byte (`cmp`) a `models/`, che e' la copia letta dal codice"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/ninapro",
+   "mib": 175187,
+   "che_cosa": "NinaPro: zip/.mat dei DB1-DB8 (ninapro.hevs.ch) e DB10/MeganePro, con i .mat di MDS1, MDS2 e MDS4 (Harvard Dataverse); 419 file.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna. I 140 file originali su $WORK sono stati tolti il 04/10 (job 59310213); gli altri DB sono stati scaricati direttamente su $SCRATCH. I processati DB2-DB4, DB6-DB8 e DB10 stanno in $SCRATCH/data/processed, DB5 in $WORK/data/processed",
+   "come_si_riottiene": "DB1-DB8: scripts/slurm/download_ninapro.sbatch (scraping degli href dalle pagine https://ninapro.hevs.ch/instructions/DBn.html, destinazione $SCRATCH). DB10: scripts/slurm/download_db10.sbatch con scripts/dataverse_download.py su https://dataverse.harvard.edu (doi:10.7910/DVN/1Z3IOM, 78QFZH, F9R33N), verifica MD5, ripresa se il tempo del job scade. Nessuna registrazione né guestbook.",
+   "costo_o_tempo": "DB10: circa 25 MB/s, 78 GB in circa 1 h (misurato il 01/10); resto non trovato",
+   "letto_da": "ingest_ninapro_std/db5/db6/db8/db10 (preprocessing) e, fuori dal preprocessing, scripts/slurm/temponet_db8_cache.sbatch di questa linea (TEMPONet DB8), che legge $SCRATCH/data/raw/ninapro/DB8. La cache v2 è stata fatta il 09/11 (job 63985594) e sta in $SCRATCH/wearusfm_runs/temponet_db8/cache_v2. Nessuna lettura del grezzo dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus; DB8 anche linea TEMPONet DB8",
+   "dubbi": "Una nuova cache DB8 richiederebbe il grezzo DB8 (deduzione).",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1659-1662",
+     "citazione": "**ninapro tolto da `$WORK`** (job 59310213 ... Gli originali grezzi dei 7 dataset ora esistono solo su `$SCRATCH`"
+    },
+    {
+     "fonte": "scripts/slurm/download_ninapro.sbatch",
+     "riga": "22",
+     "citazione": "DEST=\"${NINAPRO_DEST:-$SCRATCH/data/raw/ninapro}\""
+    },
+    {
+     "fonte": "scripts/slurm/download_db10.sbatch",
+     "riga": "15",
+     "citazione": "Velocita' misurata dal login node il 01/10/2026: ~25 MB/s (78 GB in ~1 h)."
+    },
+    {
+     "fonte": "scripts/slurm/temponet_db8_cache.sbatch",
+     "riga": "29",
+     "citazione": "python3 scripts/temponet_db8_cache.py --raw-root \"$SCRATCH/data/raw/ninapro\""
+    },
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "8463-8465",
+     "citazione": "63985594 COMPLETED 0:0 in 47 s ... `$SCRATCH/wearusfm_runs/temponet_db8/cache_v2`"
+    }
+   ]
+  },
+  {
+   "percorso": "data/raw/putemg",
+   "mib": 10056,
+   "che_cosa": "putEMG, sottoinsieme emg_gestures in HDF5: 264 record, 9,9 GB.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna per il grezzo (originale su $WORK cancellato il 04/10). Il processato è in $WORK/data/processed/putemg",
+   "come_si_riottiene": "scripts/slurm/download_putemg.sbatch tramite il WebDAV pubblico di Nextcloud, https://chmura.put.poznan.pl/public.php/webdav (username = token di condivisione 45NY5snj0U4tgQz, password vuota). Ostacolo: il downloader ufficiale putemg-downloader è rotto. Lo script scrive in $WORK/data/raw/putemg/data-hdf5.",
+   "costo_o_tempo": "non trovato; limite del job 4 h",
+   "letto_da": "solo ingest_putemg (preprocessing). Nessuna lettura dopo il 12/11",
+   "linea_o_proprietario": "dati comuni del corpus",
+   "dubbi": "",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "94-104",
+     "citazione": "**putEMG, downloader ufficiale rotto, 23/09/2026** ... Vedi `scripts/slurm/download_putemg.sbatch`"
+    },
+    {
+     "fonte": "scripts/slurm/download_putemg.sbatch",
+     "riga": "26",
+     "citazione": "BASE=\"https://chmura.put.poznan.pl/public.php/webdav\""
+    }
+   ]
+  },
+  {
+   "percorso": "data/external_benchmarks",
+   "mib": 56983,
+   "che_cosa": "Benchmark esterno SEEDS, in $SCRATCH/data/external_benchmarks/seeds: tre nodi OSF (wa3qk, e7m5k, yp4vq), 5.880 file (5.850 trial, 25 calibrazioni, helper, PDF), 25 soggetti, CC BY 4.0. Escluso dal pretraining.",
+   "classe": "riscaricabile",
+   "copia_altrove": "nessuna per i segnali. Manifest con URL, versione OSF, sha256 e MD5 in results/infra/seeds_20261118/source_manifest.json (rami SEEDS); ricevute in $WORK/wearusfm_runs/results/seeds_20261118",
+   "come_si_riottiene": "scripts/seeds_download.py (ramo origin/claude/seeds-ratelimit-20261202) contro il manifest congelato, con un job CPU su lrd_all_serial. Ostacolo: OSF applica limiti di velocità (HTTP 429, fermo al 19/11); il downloader corretto rispetta Retry-After, usa 2 lavoratori e 1 s di intervallo minimo. Il 18/11 c'era stato anche un HTTP 502.",
+   "costo_o_tempo": "ripresa del 02/12, job 65947835: 1 h 34 per 4.624 file (47.003.404.927 byte); la prima parte (1.256 file) era arrivata col job del 18/11, durata non trovata. Tetto 8 core-ore CPU, 0 GPU-ore",
+   "letto_da": "nessun job corrente trovato: l'audit SEEDS-audit «resta da decidere» e nessun fit è stato lanciato. Accesso più recente 02/12 (verifica dei checksum)",
+   "linea_o_proprietario": "SEEDS (GPT per l'acquisizione del 18/11, Claude per la ripresa del 02/12); decide Simone",
+   "dubbi": "Se ci sono letture successive al 02/12 su altri rami: non trovato.",
+   "prove": [
+    {
+     "fonte": "origin/claude/seeds-ratelimit-20261202:docs/claude_GPT_shared",
+     "riga": "8532-8533",
+     "citazione": "Dati in `$SCRATCH/data/external_benchmarks/seeds` (56 GB, soggetti 01-25), soggetto a purge a 40 giorni"
+    },
+    {
+     "fonte": "origin/claude/seeds-ratelimit-20261202:docs/claude_GPT_shared",
+     "riga": "8526-8527",
+     "citazione": "fermo per HTTP 429 ... Correzione del downloader (`scripts/seeds_download.py`"
+    },
+    {
+     "fonte": "origin/claude/seeds-ratelimit-20261202:docs/claude_GPT_shared",
+     "riga": "8531",
+     "citazione": "Job 65947835 ... COMPLETED 0:0 in 1 h 34"
+    },
+    {
+     "fonte": "origin/claude/seeds-ratelimit-20261202:docs/seeds_acquisition_execution_20261118.md",
+     "riga": "7-12",
+     "citazione": "`results/infra/seeds_20261118/source_manifest.json` congela URL, versione OSF, dimensione, SHA256 e MD5"
+    },
+    {
+     "fonte": "origin/claude/seeds-ratelimit-20261202:docs/seeds_acquisition_execution_20261118.md",
+     "riga": "18",
+     "citazione": "Segnali originali: `$SCRATCH/data/external_benchmarks/seeds`, mai sotto `processed`."
+    }
+   ]
+  },
+  {
+   "percorso": "external",
+   "mib": 4,
+   "che_cosa": "Clone del repo NeuroRVQ al commit 926e770 ($SCRATCH/external/NeuroRVQ_926e770, 96 file), codice di terzi CC BY-NC 4.0.",
+   "classe": "riscaricabile",
+   "copia_altrove": "in parte nel repo: third_party/neurorvq/ contiene solo la parte EMG dello stesso commit",
+   "come_si_riottiene": "git clone di https://github.com/KonstantinosBarmpas/NeuroRVQ con checkout del commit 926e770d9d16b6aa308404280fa0cc0211a6f9fb. Non ho trovato uno script del repo che lo faccia. In alternativa, per la sola parte EMG, third_party/neurorvq/.",
+   "costo_o_tempo": "non trovato (4 MiB)",
+   "letto_da": "scripts/slurm/step1bis.sbatch, precompute_rvq_codes.sbatch e anchor_candidates.sbatch (--repo-dir $SCRATCH/external/NeuroRVQ_926e770), cioè passi di ottobre. Accesso fermo al 12/11",
+   "linea_o_proprietario": "passo 1-bis / passo 6 (replica NeuroRVQ)",
+   "dubbi": "Non verificato se i launcher accetterebbero third_party/neurorvq come --repo-dir.",
+   "prove": [
+    {
+     "fonte": "third_party/neurorvq/PROVENIENZA.md",
+     "riga": "3-4",
+     "citazione": "commit `926e770d9d16b6aa308404280fa0cc0211a6f9fb` ... (`$SCRATCH/external/NeuroRVQ_926e770`)"
+    },
+    {
+     "fonte": "scripts/slurm/step1bis.sbatch",
+     "riga": "28",
+     "citazione": "REPO_DIR=\"$SCRATCH/external/NeuroRVQ_926e770\""
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/letture_leonardo_3_20261204.txt",
+     "riga": "79",
+     "citazione": "external/NeuroRVQ_926e770: file=96"
+    }
+   ]
+  }
+ ],
+ "note_generali": "1) Gli originali grezzi di 7 dataset (camargo2021, camargo2021_emg_only, grabmyo, putemg, capgmyo, kaifosh, ninapro) sono stati tolti da $WORK il 04/10 con i job 59303674 e 59310213 (docs/decisioni.md righe 1608-1662). emg2pose, emg2qwerty e Hyser sono stati scaricati direttamente su $SCRATCH (LEGGIMI.md righe 122-123). Per tutti i grezzi l'unica copia è su $SCRATCH. Sono pubblici e si riscaricano; il LEGGIMI stima «giorni». 2) Molti script di scaricamento (download_camargo, download_kaifosh, download_putemg, download_small_public, la parte GRABMyo di download_physionet) hanno ancora la destinazione $WORK/data/raw. Rieseguiti così com'è riempirebbero $WORK, che il 04/12 aveva 124,5 GiB liberi. Prima di riusarli va cambiata la destinazione (deduzione). 3) Al 04/12 nessun file di data/raw risultava letto dopo il giro del 12/11 (LEGGIMI.md riga 75), quindi nessun job corrente legge i grezzi. Potrebbero servire di nuovo: emg2pose_eval_targets, pose_audit ed extract_emg2pose_reference (tar di emg2pose) e temponet_db8_cache (ninapro/DB8). 4) Non riottenibili e fuori da questo elenco perché stanno su $WORK: zhang2026 (browser per un blocco anti-bot), csl_hdemg (link personali via email), camargo2021_emg_converted (MATLAB). 5) Le durate degli scaricamenti sono scritte solo per DB10 (circa 1 h) e per la ripresa di SEEDS (1 h 34); per gli altri dataset non le ho trovate. Gli sbatch hanno 4 h di limite."
+}

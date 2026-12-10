@@ -9232,6 +9232,38 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - Metodo: workflow di quattro revisori in sola lettura più una controprova (5 agenti, rapporti nella cartella); letture mie su
   Leonardo. Due mie letture troppo pesanti per il nodo di login fermate e sostituite (lezione del 12/11 che non avevo riletto).
 
+### 2026-12-10 | Claude | Piano conforme al posto del rinfresco di `$SCRATCH`: job di copia pronto e NON inviato, bozza per CINECA, elenco di ciò che resta (nessun job; Leonardo chiuso) | Ramo `claude/temponet-db8-20261109`
+
+- Simone, 10/12: «Sì, prepara il piano» (alla domanda «Preparo il piano conforme al posto del rinfresco?»; nel messaggio avevo scritto:
+  «"Preparare il piano" vuol dire questi tre pezzi pronti per te: job di copia, testo per CINECA, elenco di ciò che resta su SCRATCH.
+  Non parte nessun job.»). **Nessun job inviato e nessuna lettura su Leonardo:** i nodi di login sono chiusi dalla sera del 09/12
+  (avviso CINECA «Leonardo & G100: Access suspended due to a security vulnerability»: nessun job nuovo parte, nessuna data di
+  riapertura; ultimo controllo dal Mac alle 18:54, `stato_accesso_20261210.txt`). Piano, prove e decisioni chieste a Simone:
+  `results/infra/scratch_plan_20261210/LEGGIMI.md`.
+- **Job di copia**, `scripts/slurm/restore_scratch_to_work.sbatch` (commit `05934fb5c5cb8295c9cf8e0633d0dca160a99fd5`, sha256 `6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3`): riporta su `$WORK` le nove
+  cartelle a cui il codice arriva da `$WORK` con un link (le cinque spostate il 02/12 e le quattro di `passo6`: 34,8 GiB, 911 file).
+  `copy` copia accanto al link e verifica (elenco, dimensioni, albero, sha256 di ogni file, sorgente riletta dopo la copia, elenchi
+  del 06/11 per `passo6`) senza cambiare nessun percorso; `swap` sostituisce il link con la cartella vera e si rifiuta se l'utente ha
+  un qualunque altro job attivo o in coda (un job si dichiara estraneo solo con un prefisso del nome approvato da Simone). La sorgente
+  non viene mai toccata; nessuna cancellazione; niente `touch`; `copy` e `swap` girano solo se lo sha256 del file è quello approvato
+  e dopo aver rifatto l'intera sequenza in una cartella finta sul nodo.
+- Prove, tutte sul Mac: autotest 291 controlli riusciti, 0 falliti; mutazioni scoperte 63 su 63; prova a secco dell'invio con il
+  submitter vero, ssh finto e registro temporaneo, 171 controlli riusciti, 0 falliti (nel ledger comune nessuna riga di questa
+  campagna); formato degli elenchi sha256 del 06/11, 40 controlli. **Mai eseguito su Linux né sui percorsi veri:** la sequenza
+  comincia con letture e con l'autotest sul nodo di login.
+- Riletture, tutte con agenti in sola lettura: tre giri, 68 rilievi (7 bloccanti, 25 importanti, 36 minori), 17 (0, 8, 9) e 14
+  (0, 2, 12); poi il controllo finale della terza revisione (5 rilievi minori) e la rilettura del diff della quarta (1 minore): dopo il primo giro nessun bloccante; in fondo una verifica delle cifre dei documenti contro le evidenze (1 errore e 3 imprecisioni, corretti). Rilievo per rilievo: `revisione_20261210.md`.
+- Preventivo per la firma di Simone (non ancora data): `lrd_all_serial`, 2 CPU, 4 GB, limite 1 ora, senza riaccodamento; 0 GPU-ore;
+  al massimo 2 core-ore per job e 8 job (due tentativi di copia, tre di scambio per ciascuno dei due gruppi): tetto 16 core-ore,
+  attese meno di una; 34,8 GiB in più su `$WORK`, la copia si ferma se dopo resterebbero meno di 40 GiB liberi. Base della stima:
+  job 63695632 del 06/11, 18,1 GiB in 4 min 25 s. Con la firma i numeri vanno in `docs/decisioni.md` prima del primo invio.
+- **Bozza per CINECA** (`richiesta_cineca.md`, la manda Simone): estensione di `$WORK` da 1 a 2 TB per i 793,9 GiB da tenere
+  (processato 363,9, `wearusfm_runs` 374,3, SEEDS 55,6), un consiglio per i 1.119,7 GiB di grezzi pubblici, un chiarimento su quale
+  data guardi la pulizia. 61 frasi dalle pagine CINECA ritrovate parola per parola (`citazioni_cineca_esito_20261210.txt`).
+- **Elenco** (`elenco_scratch.md`), dai documenti del repo e dalle letture del 04/12: che cosa c'è, se ha una copia, come si rifà.
+- Data mover di CINECA non usato: la porta risponde, ma la chiave dell'host non è fra quelle note al Mac; fidarsi è una scelta di
+  Simone (decisione 7 del piano).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13625,3 +13657,31 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   comprende `data/external_benchmarks`; `cd "$SCRATCH"` non è protetto.
 - Non verificato: quale data usi davvero la procedura e con quale cadenza passi; le date complete di `data/processed` (solo un
   campione di 65 file); se CINECA abbia rilevato i tre giri già fatti (01/10, 15/10, 12/11).
+
+### 2026-12-10 | Claude | `$SCRATCH`: i checkpoint dei training sono quasi tutti copie uniche; che cosa chiedo alle linee prima del 22/12
+
+- **`wearusfm_runs/runs` (118,4 GiB, 462 file il 04/12) sta quasi tutta solo su `$SCRATCH`.** Secondo i documenti hanno una copia
+  su `$WORK` solo i quattro passi protetti del 30M T100-G (19.618, 30.000, 39.237, 49.046), i due checkpoint del 300M a 39.237 e
+  49.046 e il 19.618 della v3; il T100-G a 19.618 di `tokenizer_20261103` risulta copiato, da confermare. Ciò che
+  nessuno ha letto dopo il 12/11 è esposto alla pulizia dal 22/12. Elenco per run in
+  `results/infra/scratch_plan_20261210/elenco_scratch.md`, sezione B: viene dai documenti, non da un `ls` (login chiuso), e il peso
+  run per run non è noto. **Ogni linea dica quali checkpoint devono sopravvivere:** tutti non entrano in `$WORK` (124,5 GiB liberi
+  il 04/12, 34,8 dei quali servono alle nove cartelle) senza l'estensione chiesta a CINECA.
+- Quasi tutte le cache di feature (171,1 GiB, sezione G) si rifanno solo da quei checkpoint: persi quelli, non si rifanno.
+- Il corpus processato (363,9 GiB) si rigenera dai grezzi ma non identico: per sei dataset i sidecar riscritti dal controllo di
+  qualità cambierebbero sha256 e `manifest-v1` non varrebbe più. `data/processed/emg2pose_pose/pose_stats.json`, ingresso
+  congelato delle celle `CONTRAST-LONG`, esiste solo su `$SCRATCH` e rigenerato avrebbe un altro sha256.
+- Effetti dello scambio dei link, quando Simone lo firmerà. I percorsi di `$WORK` non cambiano e i controlli per contenuto restano
+  validi. Tre comportamenti cambiano, tutti in codice di altre linee che io non tocco: `consolidation_finetune15.py` tornerebbe ad
+  accettare scritture sotto `finetune15_20261105` (oggi le rifiuta perché è un link); `diagnose_contrastive_common.sbatch`
+  scriverebbe su `$WORK` invece che su `$SCRATCH`; `contrastive_job.py` accetterebbe uscite nuove sotto
+  `contrastive_targets_20261118` (oggi le rifiuta perché la cartella risolta sta su `$SCRATCH`).
+- Le quattro cartelle `contrastive_*` si scambiano solo in una finestra senza fasi della linea 3 attive o in coda: la concordo con
+  chi opera la campagna `contrastive-long-20261203` e la scrivo qui prima dell'invio. La copia invece non aspetta nessuno.
+- `wearusfm_runs/diag` (30,2 GiB, linea 1): secondo i documenti si rifà rilanciando la diagnostica; il contenuto file per file
+  non è verificato. Serve la conferma della linea 1 prima di considerarla sacrificabile.
+- Proposta a Simone (decide lui): registrare in `docs/decisioni.md` che i giri di `touch` (D9, punto 9) sono sospesi; su `$SCRATCH`
+  solo ciò che si può rifare, e ciò che è unico (checkpoint finali, ricevute) su `$WORK` alla fine del job.
+- Non verificato: tutto ciò che richiede Leonardo (pesi, date, quota e stato dei link sono del 04/12; non so che cosa abbia scritto
+  la campagna della linea 3 da allora); quale data usi la pulizia e se sia attiva durante la sospensione; la fine del progetto
+  (07/01/2027) viene da `saldo -b` del 15/10; lo script di copia non ha mai girato su Linux.

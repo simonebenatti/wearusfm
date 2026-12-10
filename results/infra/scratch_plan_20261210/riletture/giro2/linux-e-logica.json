@@ -1,0 +1,90 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 281-293 (preflight) e 315-318 (copy_one); intestazione righe 23-25",
+   "problema": "Il numero di file e i byte attesi (ALL_SPECS) si controllano solo in preflight, all'inizio del job. copy_one rifà l'elenco della sorgente più tardi, anche diversi minuti dopo, e non lo confronta più con l'atteso. Per le cinque voci senza manifest storico (quattro contrastive_* e finetune15, con byte non fissati) la protezione dichiarata nell'intestazione («se la sorgente non li ha piu' [...] o ne ha di nuovi [...] lo script si ferma prima di copiare») non vale nella finestra fra preflight e copia di quella voce.",
+   "scenario": "1) Il job di copia parte: preflight conta 110 file in finetune15 (atteso 110) e passa. 2) Lo script copia e verifica una dopo l'altra le quattro contrastive_* (hash della sorgente, cp, hash della copia): passano minuti. 3) Intanto la pulizia di SCRATCH toglie due file di finetune15. Oppure un job della linea 3, che la copia non aspetta, scrive un file nuovo in una contrastive_* attraverso il link. 4) copy_one rifà l'elenco (108 file), la copia coincide con la sorgente così com'è ora e la ricevuta dice «stato: COPIA_VERIFICATA ... file: 108». Nessun controllo confronta 108 con 110. 5) Lo scambio successivo usa i manifest della copia e trasforma in cartella vera una copia incompleta rispetto all'elenco chiuso, senza la decisione che l'intestazione promette. Per le quattro voci di passo6 il confronto con il manifest del 06/11 blocca il caso; per le altre cinque no.",
+   "correzione": "In copy_one, dopo la riga 317 (calcolo di n e b), ripetere il confronto di preflight con le stesse regole: aggiungere `exp en eb` ai local; poi `exp=$(expect_of \"$rel\"); en=\"${exp%% *}\"; eb=\"${exp##* }\"; if { [ \"$en\" != 0 ] && [ \"$n\" != \"$en\" ]; } || { [ \"$eb\" != 0 ] && [ \"$b\" != \"$eb\" ]; }; then echo \"la sorgente ora ha $n file e $b byte, attesi $en e $eb: nessuna copia\"; return 1; fi`. Aggiungere un caso all'autotest (attesi.txt cambiato fra preflight e copia, oppure RESTORE_TEST_CORRUPT che toglie un file della sorgente prima di copy_one)."
+  },
+  {
+   "id": "R2",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch riga 177 (free_kb); usata alle righe 396-399",
+   "problema": "La lettura della quota considera il secondo campo (usati) e il terzo (soft quota) di `lfs quota -q -p` e li converte con `+0` senza controllarne il formato. Quando un OST o un MDT non risponde, lfs stampa i valori inaffidabili fra parentesi quadre, per esempio `[812345678]`, e aggiunge la riga «Some errors happened when getting quota info...». Per awk «[812345678]»+0 vale 0. Se fra parentesi c'è solo il valore degli usati, free_kb restituisce limite − 0, cioè l'intera quota, e il controllo dello spazio passa. Il caso opposto è innocuo: se è fra parentesi il limite, `$3+0 <= 0` fa fallire la lettura e lo script si ferma. La riga che va a capo con un percorso lungo è invece gestita bene da `tr '\\n' ' '`.",
+   "scenario": "1) Il giorno della copia un OST di $WORK è disattivato. 2) `lfs quota -q -p 20147512 /leonardo_work/IscrB_WearUsFM` stampa gli usati come `[1050000000]`. 3) free_kb calcola 1073741824 − 0 e lo script stampa «quota di progetto di WORK: 1073741824 kB liberi», un valore falso. 4) La soglia di 40 GiB risulta rispettata anche se lo spazio libero vero è minore di NEED_KB. 5) cp riempie la quota di progetto, condivisa da 11 utenti, e va in EDQUOT. La copia fallisce e lascia la cartella provvisoria parziale, ma intanto altri job che scrivono su $WORK, per esempio i checkpoint della linea 3, ricevono errori di scrittura. Lo stesso valore falso compare nel dry-run.",
+   "correzione": "In awk, alla riga 177, accettare solo numeri: `awk '{ if ($2 !~ /^[0-9]+\\*?$/ || $3 !~ /^[0-9]+$/ || $3 + 0 <= 0) exit 1; printf \"%.0f\\n\", $3 - $2 }'`. Così con valori fra parentesi, o con campi fuori posto, la lettura fallisce e la copia non parte (codice 1, «FALLITA la lettura della quota»)."
+  },
+  {
+   "id": "R3",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 606-607 (mktemp in ${TMPDIR:-/tmp}), 881 (rifiuto di /leonardo*), 909-911 (autotest nel job); results/infra/scratch_plan_20261210/stampa_comandi.sh riga 47 (`env -u TMPDIR` nella prova 0b)",
+   "problema": "La prova 0b sul nodo di login toglie apposta TMPDIR, quindi prova sempre /tmp. Il job invece esegue l'autotest con il TMPDIR che trova: quello che imposta il prolog di SLURM oppure quello del login, propagato da --export=ALL. Se quel TMPDIR esiste, è scrivibile e sta sotto /leonardo* (per esempio un'area scratch), mktemp riesce, ma ogni esecuzione interna con RESTORE_TEST_ROOT sotto /leonardo* esce con 2 alla riga 881. Tutti i controlli dell'autotest falliscono e il job esce con 4 senza fare nulla. La seconda prova prevista, l'autotest sul login, non può scoprirlo perché toglie TMPDIR. Non ci sono danni: la cartella finta resta in TMPDIR per l'ispezione.",
+   "scenario": "1) La prova 0b sul login passa (185 controlli, in /tmp). 2) Il job STORAGE-RESTORE-COPY-...-a1 parte con TMPDIR=/leonardo_scratch/... (ipotesi da verificare: non ho potuto leggere il valore sul cluster). 3) run_selftest crea la cartella finta sotto /leonardo_scratch/... e ogni st_run termina con «RESTORE_TEST_ROOT dentro le aree vere» (codice 2 invece di quello atteso). 4) Il job esce con «AUTOTEST FALLITO: nessuna operazione sui dati veri» (codice 4). Così si spreca il tentativo a1, e il piano prevede il secondo tentativo solo dopo un codice 3.",
+   "correzione": "Riga 606: scegliere la base escludendo le aree vere, per esempio `case \"${TMPDIR:-}\" in \"\"|/leonardo*) base=/tmp ;; *) base=\"$TMPDIR\" ;; esac; sb=$(mktemp -d \"$base/restore_selftest.XXXXXX\" 2>/dev/null) || sb=$(mktemp -d /tmp/restore_selftest.XXXXXX) || {...}`. In alternativa, aggiungere a letture_leonardo_2.sh la lettura di TMPDIR del login (e, se possibile, di quello dei job) e togliere `env -u TMPDIR` dalla prova 0b, così la prova sul login usa lo stesso valore che il job eredita."
+  },
+  {
+   "id": "R4",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch riga 106 (commento) e righe 461-466 (seconda rinomina); intestazione riga 41",
+   "problema": "Il commento dice che con -T il mv di GNU «non entra mai in una cartella che esiste gia' (la rinomina fallisce)». Non è sempre vero: `mv -T dir dst` chiama rename(2), e rename(2) sostituisce senza errori una cartella di destinazione vuota. Fallisce solo se la cartella non è vuota (ENOTEMPTY) o se la destinazione è un file o un link (ENOTDIR).",
+   "scenario": "Fra il controllo della riga 461 e il mv della riga 466 (pochi microsecondi) un altro processo esegue `mkdir -p $dst`. Con GNU mv -T la copia verificata prende il posto della cartella vuota appena creata senza che lo script se ne accorga. Il processo che l'aveva creata scrive poi dentro la cartella ripristinata, e il controllo finale della riga 475 può non vederlo se scrive dopo. Il danno pratico è trascurabile, ma il commento e l'intestazione («nulla viene sovrascritto») descrivono una garanzia che il codice non dà.",
+   "correzione": "Correggere il commento della riga 106: «con -T una cartella di destinazione non vuota fa fallire la rinomina; una vuota viene sostituita (rename(2))». Non serve cambiare il codice."
+  },
+  {
+   "id": "R5",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch riga 187 (queue_lines)",
+   "problema": "`squeue -h -u USER -o '%i|%j|%T'` senza `-a`/`--all` non mostra i job nelle partizioni nascoste o non disponibili al gruppo dell'utente (dalla pagina di manuale di squeue). Il cancello dello scambio considererebbe assente un job dell'utente in una partizione del genere.",
+   "scenario": "Un job dell'utente gira in una partizione configurata come nascosta, per esempio dedicata a una prenotazione. Il cancello non lo vede e lo scambio procede mentre quel job ha in uso uno dei percorsi. Lo considero poco probabile sulle partizioni usate dal progetto, ma il cancello dovrebbe vedere tutto.",
+   "correzione": "Riga 187: `squeue -a -h -u \"${USER:-$(id -un)}\" -o '%i|%j|%T'`."
+  },
+  {
+   "id": "R6",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 473-486 (swap_one)",
+   "problema": "Il segnale viene riabilitato (`trap - TERM INT HUP`, riga 473) subito dopo la seconda rinomina, quindi prima del controllo finale dell'elenco e della ricevuta di scambio. Un SIGTERM (fine del tempo, scancel) che arriva in quel tratto ferma il job dopo lo scambio ma prima della ricevuta.",
+   "scenario": "Lo scambio di step2c_1410 riesce. Mentre listing elenca i 201 file sulla cartella ora vera arriva il SIGTERM del limite di tempo e bash termina. Non c'è swap.receipt.txt e il link resta in vecchi_link. Al giro successivo state_of segnala «scambio avvenuto senza ricevuta [...] serve una decisione» e tutte le voci del gruppo restano ferme fino a un intervento a mano. Il percorso è corretto e non si perdono dati.",
+   "correzione": "Spostare `trap - TERM INT HUP` dalla riga 473 a dopo la scrittura della ricevuta (dopo la riga 486), lasciandolo anche nei rami d'errore delle righe 474-476 e 486."
+  },
+  {
+   "id": "R7",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 8 e 296-297 (preflight); stampa_comandi.sh riga 29 (--time=01:00:00)",
+   "problema": "Il job copy legge l'intera sorgente almeno tre volte (sha256 della sorgente, cp, sha256 della copia) e scrive una volta, dopo un autotest. Il job swap legge di nuovo copia e sorgente. I byte delle cinque voci senza dimensione fissata non sono noti, e il dry-run stampa i byte ma non li confronta con il limite di un'ora. Se la copia supera il limite, la cartella provvisoria parziale porta la voce in stato X e ferma ogni copia successiva fino a una pulizia a mano su $WORK.",
+   "scenario": "finetune15 o una contrastive_* pesa decine di GB. Il job viene ucciso per TIMEOUT durante cp. Al tentativo a2 preflight trova «copia provvisoria presente senza ricevuta valida» e rifiuta tutte e nove le voci (codice 1). Serve rimuovere a mano la copia parziale, cioè una scrittura su $WORK fuori dallo script.",
+   "correzione": "Prima dell'invio, confrontare il totale di byte stampato dal dry-run (somma delle righe «DA COPIARE») con una stima prudente di circa 3 letture e 1 scrittura per byte, e alzare --time se serve. In alternativa, far stampare al dry-run una riga d'avviso quando il totale supera una soglia scritta nello script."
+  }
+ ],
+ "controllato": [
+  "Letti per intero: restore_scratch_to_work.sbatch (922 righe, autotest compreso), stampa_comandi.sh, letture_leonardo_2.sh, prova_secco_20261210.txt, submit_job.py.",
+  "Righe 77-78: `set -uo pipefail` ed `export LC_ALL=C` passano alle sottoshell e alle $(...), quindi listing/hashes/free_kb restituiscono un codice diverso da zero se fallisce un elemento qualsiasi della pipe (find, xargs, lfs, squeue). Comportamento uguale in bash 3.2, 4 e 5.",
+  "Riga 107: GNU mv risponde a --version, quindi MV_T=-T. `mv -T -- link aside` (riga 453) sposta il link e non la cartella a cui punta. `mv -T stage dst` (riga 466) è una rinomina nella stessa cartella e fallisce se dst è un file, un link o una cartella non vuota (per la cartella vuota vedi R4). Se rename tra project ID diversi restituisce EXDEV, il mv di GNU ripiega su copia più rimozione: per un link non crea problemi.",
+  "Riga 116 (listing): `find -exec sh -c ... {} +` restituisce un codice diverso da zero se un'invocazione fallisce (GNU find). `wc -c < file` di GNU stampa il numero senza spazi e funziona sopra i 2 GB (off_t a 64 bit); `${s##* }` copre anche il formato BSD. `sort -k2` con LC_ALL=C ordina dal secondo campo alla fine della riga, quindi anche i percorsi con spazi; l'ordine è lo stesso per sorgente e copia.",
+  "Riga 120 (hashes): `find -print0 | sort -z | xargs -0 sha256sum`. GNU xargs, se divide l'elenco in più invocazioni, ne concatena l'uscita nell'ordine dell'input e restituisce 123 se un'invocazione fallisce; il comando riceve /dev/null come stdin. Il formato di GNU sha256sum («hash  ./percorso», due spazi) è uguale a quello di shasum -a 256 in modalità testo. L'escape con «\\» di GNU per i nomi con barra rovesciata o a capo è lo stesso per sorgente e copia, e i nomi con caratteri di controllo sono già rifiutati alla riga 137.",
+  "Righe 369 e 419-423: i nomi dei manifest non contengono caratteri da sottoporre a escape. `sha256sum -c -` di GNU legge da stdin e risolve i nomi rispetto a $OUT; la regex con {64} di `grep -E` funziona in GNU grep; i tag contengono solo [A-Za-z0-9_] e non hanno metacaratteri.",
+  "Riga 130 (write_new): con `set -C` bash apre il file con O_EXCL, quindi la scrittura è atomica anche su Lustre e fallisce se il file esiste già.",
+  "Riga 335: `cp -R -p -- src stage` di GNU con stage inesistente crea stage come copia di src; i modi delle cartelle vengono impostati alla fine, quindi le sottocartelle in sola lettura non sono un problema. Il chown verso lo stesso utente non fallisce. Con stage già esistente la copia finisce dentro stage/nome, caso coperto dal controllo alla riga 474 e dal test prestage.",
+  "Riga 177, formato di lfs quota: con -q non c'è intestazione; $1 è il percorso, $2 i kB usati (eventualmente con «*»), $3 la soft quota, $4 la hard quota. Con un percorso lungo più di 15 caratteri lfs va a capo, e tr '\\n' ' ' rimette insieme la riga. Usare la soft quota come limite è prudente. Limite: i valori fra parentesi quadre (R2).",
+  "Righe 187, 196-224: %i, %j e %T di squeue (stato esteso). Il job escluso è quello con %i uguale a SLURM_JOB_ID. Il nome del job è l'ID logico che submit_job.py impone con --job-name (righe 204 e 224), quindi CAMPAIGN_JOBS lo riconosce. Le espressioni dell'operatore passano da ENVIRON e non da -v, quindi le barre rovesciate non vengono interpretate. Le righe vuote vengono scartate con NF >= 2.",
+  "Righe 143-151 (link_ok) e 127 (phys): confronto del testo del link, poi della cartella fisica, poi del testo registrato. Il valore di ritorno è quello dell'ultimo test, uguale in tutte le versioni di bash.",
+  "Righe 240-273 (state_of): stati A, B, C e X; il controllo che la cartella genitrice sia fisicamente sotto WORK; il riconoscimento dello scambio interrotto fra le due rinomine.",
+  "set -u: tutte le variabili usate dopo una rinomina (righe 461-487) sono già impostate o hanno :- (RUNID, SELF_SHA, IGNORED_NAMES, EXPECTED_SHA, RESTORE_SWAP_IGNORE_REGEX, link_text). Gli array vuoti sono protetti alla riga 869; SPECS e ALL_SPECS non sono mai vuoti nei cicli. Non ci sono `local x=$(...)` che nascondono un errore.",
+  "Codici d'uscita: main_copy, main_swap e main_dryrun finiscono con un test esplicito. gate restituisce 3 senza aver cambiato nulla; ogni controllo fallito in copy_one, preverify_swap e swap_one restituisce 1 e interrompe il ciclo; `exit \"$rc\"` arriva dopo quota_line.",
+  "Righe 899-913: l'identità dello script viene controllata prima dell'autotest. Con lo script letto da stdin SELF_SHA vale «non disponibile», quindi copy e swap escono con 2. Il dry-run via `ssh ... bash -s` funziona perché nessun comando del percorso dry-run legge lo stdin ereditato (cmp, xargs e awk leggono da pipe o da file; sh -c non legge stdin).",
+  "L'autotest nel job (righe 573-581 e 877-883) non può toccare i percorsi veri: ogni esecuzione interna ha RESTORE_TEST_ROOT assoluto, senza «..», fuori da /leonardo* e con il segnaposto; SLURM_JOB_ID viene tolto; coda e quota sono finte; la rimozione finale (riga 851) avviene solo con il nome mktemp e il segnaposto. Su Linux /etc/hosts, `ls -ld | cut -c1-10` (anche con il «.» di SELinux all'undicesimo carattere), `dd conv=notrunc`, `kill -KILL $$` (codice 137) e `kill -TERM $$` con trap '' si comportano come sul Mac.",
+  "Righe 452-472: trap '' viene ereditato come SIG_IGN anche dai processi mv figli. Dopo `trap -` un SIGTERM ignorato non viene riconsegnato: il job prosegue. Questo è coerente con quanto descritto e con il limite noto del SIGKILL.",
+  "Righe 861-875 (RESTORE_ITEMS): i due punti e le virgole funzionano come separatori, e voci vuote, ripetute o fuori elenco vengono gestite. `${RESTORE_ITEMS//:/,}` funziona in bash 3.2, 4 e 5.",
+  "Corrispondenza dei nomi dei manifest del 06/11 ($REF/$tag.source.sha256) con quelli letti da letture_leonardo_2.sh (riga 36)."
+ ],
+ "non_controllato": [
+  "Il formato e soprattutto l'ordinamento dei manifest sha256 del 06/11 (job 63695632): non ho letto lo script che li ha prodotti. Se è stato ordinato in un locale diverso da C, o con percorsi non nella forma «./», il confronto della riga 322 fallisce per tutte e quattro le voci di passo6 e non c'è modo di superarlo senza cambiare lo script: RESTORE_REF_MANIFEST=ifpresent vale solo se il manifest manca. Le prime due righe stampate da letture_leonardo_2.sh non bastano a verificare l'ordinamento.",
+  "Il valore di TMPDIR nei job di lrd_all_serial e sul login con ssh non interattivo (vedi R3).",
+  "La dimensione reale di finetune15 e delle quattro contrastive_*, quindi se un'ora basta (vedi R7), e la velocità di sha256sum e di cp su Lustre.",
+  "Se i nodi di lrd_all_serial raggiungono slurmctld con squeue e se lfs è nel PATH del job: probabile, ma non verificabile leggendo.",
+  "Se il gruppo e il bit setgid che cp -p conserva dalla sorgente su SCRATCH corrispondono a quelli che le cartelle avevano su $WORK prima del 02/12 (accesso degli altri utenti del progetto).",
+  "Che SLURM consegni il file identico e lo renda leggibile come $0 (limite già dichiarato)."
+ ]
+}

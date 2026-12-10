@@ -1,0 +1,76 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R-1",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch, righe 468 e 683; results/infra/scratch_plan_20261210/stampa_comandi.sh, riga 27",
+   "problema": "Nel job l'autotest crea la cartella finta sotto ${TMPDIR:-/tmp}, e TMPDIR arriva con --export=ALL. La prova prevista sul nodo di login invece toglie TMPDIR (env -u TMPDIR) e quindi prova solo /tmp. Secondo la guida CINECA, sui nodi di login TMPDIR=/scratch_local, mentre sul nodo seriale il /tmp del job e' privato (TMPDIR=/tmp). Se il job eredita TMPDIR=/scratch_local e sul nodo seriale quella cartella non esiste o non e' scrivibile dall'utente, mktemp fallisce: l'autotest esce con 4 e il tentativo e' sprecato. La prova sul login non puo' accorgersene, perche' lavora in un'altra cartella.",
+   "prova": "Riga 468: `sb=$(mktemp -d \"${TMPDIR:-/tmp}/restore_selftest.XXXXXX\")`. Riga 683: `env -u RESTORE_ITEMS -u RESTORE_SWAP_IGNORE_REGEX -u RESTORE_SWAP_SOURCE -u RESTORE_TEST_ROOT RESTORE_MODE=selftest bash \"$SELF\"`, quindi TMPDIR non viene tolto. stampa_comandi.sh, riga 27: `env -u TMPDIR RESTORE_MODE=selftest bash \"\\$f\"`. https://docs.hpc.cineca.it/hpc/leonardo.html (letta con WebFetch, testo elaborato): login «mounted as `/scratch_local` (`TMPDIR=/scratch_local`)»; nodo seriale «(`TMPDIR=/tmp`, visible via the command `df -h`)».",
+   "correzione": "Fissare la stessa base in entrambi i casi. Nella riga 683 aggiungere `-u TMPDIR` (l'autotest userebbe il /tmp privato del job, da 10 GB per default) oppure, nella riga 468, usare `/tmp` in modo esplicito. In alternativa stampare `TMPDIR` e `df -h \"${TMPDIR:-/tmp}\"` nell'intestazione del log, cosi' un'uscita con codice 4 spiega da sola la causa.",
+   "sicurezza": "incerto"
+  },
+  {
+   "id": "R-2",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch, righe 234-241 (copy_one)",
+   "problema": "Il confronto con il manifest del 06/11 si fa solo se il file in $REF esiste. Se manca, per esempio perche' storage_move_20261106 e' stato spostato o pulito, la copia delle quattro voci di passo6 prosegue senza segnalarlo come errore: la ricevuta dice «nessun manifest storico in ...» e il job finisce con 0. Il LEGGIMI (righe 45-46) promette invece che «per le quattro di `passo6` confronta anche con il manifest sha256 scritto dal job del 06/11». La garanzia puo' quindi saltare senza un codice d'uscita diverso; resta solo il controllo manuale previsto al passo 3. Il formato invece coincide: il manifest del 06/11 usa lo stesso comando, lo stesso ordinamento, gli stessi percorsi ./ e lo stesso tag (vedi controllato).",
+   "prova": "Righe 234-240: `if [ -f \"$REF/$tag.source.sha256\" ]; then cmp -s ... else ref_note=\"nessun manifest storico in $REF\" fi`. LEGGIMI.md, righe 45-46.",
+   "correzione": "Per le quattro voci `wearusfm_runs/results/passo6/*` rendere obbligatorio il file di $REF: se manca, `return 1` con il messaggio «manifest storico atteso e assente», prima della copia. Fare anche segnalare dal dry-run (preflight), per ogni voce di passo6, se il manifest storico esiste.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R-3",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch, righe 124-129 (link_ok) e 177-178 (state_of)",
+   "problema": "Il ripiego di link_ok sul confronto fisico funziona solo se la sorgente esiste. Prendiamo il caso previsto da RESTORE_SWAP_SOURCE=ignore: la pulizia ha cancellato la cartella sorgente dopo la copia, e il testo del link su WORK non e' identico a \"$S/$rel\" (link relativo, o scritto con un altro alias del percorso di SCRATCH). Allora phys(src) e' vuoto, link_ok fallisce e state_of rifiuta la voce con il messaggio «il link su WORK non porta alla sorgente attesa». In quel caso la via d'uscita prevista non serve e il log descrive una causa sbagliata. Per le voci di passo6 il testo del link e' \"$S/$rel\" (job del 06/11: `ln -s -- \"$dst\" \"$src\"` con S=/leonardo_scratch/large/userexternal/sbenatti). Per le cinque voci del 02/12 il testo del link non l'ho potuto leggere.",
+   "prova": "Riga 127: `[ \"$(readlink \"$dst\")\" = \"$src\" ] && return 0`. Riga 128: `p=$(phys \"$src\"); [ -n \"$p\" ] && [ \"$(phys \"$dst\")\" = \"$p\" ]`. Riga 178: `ST_MSG=\"il link su WORK non porta alla sorgente attesa: ...\"`. Il test 6 dell'autotest (righe 537-545) usa link con testo identico, quindi non copre questo caso.",
+   "correzione": "Nel dry-run del passo 1 stampare `readlink` di ognuno dei nove link e confermare che il testo e' esattamente \"$S/$rel\". In alternativa, in link_ok, quando phys(src) e' vuoto, confrontare anche il testo del link normalizzato (`readlink -m`) con \"$S/$rel\" e, se fallisce, scrivere «sorgente assente e testo del link diverso da $src».",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R-4",
+   "gravita": "minore",
+   "dove": "results/infra/scratch_plan_20261210/LEGGIMI.md, riga 64",
+   "problema": "Il documento che Simone deve firmare riporta un conteggio dell'autotest diverso da quello del file di prova che cita.",
+   "prova": "LEGGIMI.md, riga 64: «| 112 controlli su 112 | `autotest_mac_20261210.txt`». autotest_mac_20261210.txt, riga 127: «AUTOTEST: 115 controlli riusciti, 0 falliti».",
+   "correzione": "Allineare il LEGGIMI al file di prova (115 su 115), oppure rigenerare autotest_mac_20261210.txt dallo script che verra' pinnato e riportare quel numero.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R-5",
+   "gravita": "minore",
+   "dove": "results/infra/scratch_plan_20261210/LEGGIMI.md, righe 80-81; scripts/slurm/restore_scratch_to_work.sbatch, righe 625-626",
+   "problema": "Il LEGGIMI dice che l'autotest sul login «cancella entrambi» (lo script temporaneo e la cartella finta). Lo script pero' cancella la cartella finta solo se l'autotest riesce: se fallisce, la lascia in /tmp del nodo di login per l'ispezione. stampa_comandi.sh cancella soltanto lo script.",
+   "prova": "Riga 625: `echo \"AUTOTEST FALLITO: cartella lasciata per l'ispezione: $sb\"; return 4`. Riga 626: `rm -rf` solo nel ramo riuscito. stampa_comandi.sh, riga 27: `rm -f -- \"\\$f\"`.",
+   "correzione": "Nel LEGGIMI scrivere: «se l'autotest fallisce, la cartella finta resta in /tmp del nodo di login, con il percorso stampato nel log».",
+   "sicurezza": "verificato_sul_file"
+  }
+ ],
+ "controllato": [
+  "Formato dei manifest sha256: lo script nuovo (riga 104) e il job del 06/11 (move_verified_to_scratch_8fc1a5a6.sbatch, riga 98) usano entrambi `cd dir && find . -type f -print0 | sort -z | xargs -0 ... sha256sum` con LC_ALL=C esportato (riga 67 contro riga 52): stesso ordinamento e stessi percorsi ./relativi. L'unica differenza e' -r di xargs, che non conta perche' n >= 1 e' imposto in preflight.",
+  "Il tag dei manifest e' lo stesso nei due script (`tr '/ ' '__'` sul percorso relativo), e $REF coincide con l'OUT del 06/11 (storage_move_20261106).",
+  "free_kb: `lfs quota -q -p 20147512 /leonardo_work/IscrB_WearUsFM | tr '\\n' ' '` con $3 - $2 e' lo stesso comando del job del 07/11, che ha funzionato. Senza -h i valori sono in kB; con -q il nome del filesystem va a capo (come nelle letture del 04/12) e tr lo ricongiunge; un eventuale '*' dopo 'used' viene ignorato nella conversione numerica di awk.",
+  "listing: `wc -c < file` stampa solo il numero sia con GNU sia con BSD (${s##* } toglie gli spazi iniziali di BSD); sort -k2 con LC_ALL=C e' deterministico anche con spazi nei nomi.",
+  "hashes/xargs: GNU xargs passa /dev/null come stdin ai comandi figli, e un errore di sha256sum in un blocco (uscita 123) arriva alla funzione grazie a pipefail.",
+  "cp -p /etc/hosts nell'autotest, da utente non root: GNU cp con -p ignora in silenzio l'EPERM sul cambio di proprietario e conserva le date, quindi i controlli -nt delle righe 486-488 restano validi.",
+  "mktemp -d con il modello XXXXXX, env -u ripetuto con assegnazioni VAR=, ${1+\"$@\"}, ${SPECS[@]+...}, cd -P, readlink senza opzioni, dd conv=notrunc, cmp -s, test -nt: tutti compatibili con GNU e con bash 5.",
+  "set -uo pipefail: nessun `local x=$(cmd)`; le variabili lette nei rami (en, eb, b, RESTORE_TEST_ROOT, SELF_SHA, IGNORED_NAMES) sono sempre assegnate prima dell'uso; le pipeline con head dentro $(...) non hanno codici d'uscita usati in modo errato.",
+  "submit_job.py: con --script-stdin il testo va a sbatch su stdin senza argomento di file (riga 224) e --job-name e' imposto all'ID logico, coerente con il cancello squeue -o '%i|%j' che esclude il job stesso tramite SLURM_JOB_ID.",
+  "$0 nel job e' il file nello spool di slurmd, leggibile dall'utente: SELF_SHA e l'autotest rieseguono lo stesso file, e se lo sha256 differisce il job esce con 2 senza fare nulla.",
+  "Dry-run sul login via `bash -s`: nessun comando dello script legge stdin (find -exec sh, wc con redirezione, awk con file o pipe, lfs, squeue), quindi il resto dello script non viene consumato; SELF='bash' porta a 'non disponibile', ammesso in dry-run.",
+  "Stato dopo uno scambio interrotto fra le due rinomine o dopo una ricevuta fallita: state_of lo classifica come X o D, con un messaggio; il comando di ripristino e' nella ricevuta.",
+  "RESTORE_ITEMS nei comandi stampati usa i due punti (G1, G2), compatibili con sbatch --export.",
+  "Durata: il job analogo del 06/11 ha copiato e verificato 18,1 GiB in 4 min 25 s (LEGGIMI, riga 107); 34,8 GiB con doppio sha256 stanno ampiamente nel limite di 1 ora (lrd_all_serial: 4 core, 30800 MB, 4 h)."
+ ],
+ "non_controllato": [
+  "Valore effettivo di TMPDIR dentro un job lrd_all_serial lanciato con --export=ALL, e se /scratch_local esiste ed e' scrivibile sul nodo seriale (login chiusi, nessuna lettura possibile).",
+  "Esistenza su WORK dei manifest storici in /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_move_20261106/<tag>.source.sha256.",
+  "Testo reale dei nove link su WORK, in particolare delle cinque voci del 02/12, e conteggi attesi 275/129/76/19/110 (registro del 02/12 non riletto).",
+  "Che SLURM o eventuali plugin di sottomissione CINECA consegnino lo script identico byte per byte (il codice d'uscita 2 lo proteggerebbe comunque).",
+  "Che squeue risponda dal nodo seriale (per sacct dai nodi la memoria del progetto dice di si').",
+  "Comportamento di rename e mv fra cartelle di WORK con eventuali flag di project-ID diversi su Lustre (ripiego di GNU mv su EXDEV non provato).",
+  "Dimensione e data di /etc/hosts sul nodo seriale (influiscono solo sui valori finti dell'autotest).",
+  "Le prove del Mac (prova_secco, mutazioni, revisione_20261210.md) non sono state rilette."
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "verdetto": "rilievi_bloccanti",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "bloccante",
+   "dove": "richiesta_cineca.md righe 9-12 (nota «A chi e come») e, di riflesso, punto 1 del testo IT/EN (righe 75, 116)",
+   "problema": "La bozza usa la frase delle linee guida ISCRA sulle richieste di spazio «dopo l'avvio» come regola valida per il nostro progetto. Quella frase sta nella sezione 3.6, che vale solo per i progetti ISCRA C. La sezione 6.3, quella dei progetti di classe B, dice invece che lo spazio su disco si chiede con un progetto Class D. Simone deciderebbe quindi la strada partendo da una premessa falsa. La pagina non dice da nessuna parte che un ISCRA B possa chiedere più spazio dopo l'avvio. A sostenere la richiesta all'Help Desk resta solo la guida dello storage, che dice «extensions can be considered by the Help Desk if motivated».",
+   "prova": "Pagina iscra-users-guidelines (letta con WebFetch, elenco dei titoli richiesto alla lettera): «3.6 HPC Requirements» / «Only for ISCRA C projects.»; la frase «If special storage requirements are necessary» si trova sotto la 3.6. «6. Requested Resources» / «Only for class B projects.» / «6.3 Disk Requirements»: «ISCRA applicants MUST apply for disk space trough the CLASSD ISCRA Projects». Questa frase è in citazioni_cineca.json (riga 47), ma la bozza non la cita né ne parla.",
+   "correzione": "Nella nota delle righe 9-12 sostituire «ed è lo stesso a cui le linee guida ISCRA dicono di mandare le richieste di spazio» con un testo che dica tre cose: (a) la guida dello storage ammette estensioni di $WORK valutate dall'Help Desk se motivate; (b) le linee guida ISCRA, nella sezione dei progetti di classe B (6.3), rimandano lo spazio su disco ai progetti Class D, mentre la frase sullo spazio richiesto dopo l'avvio riguarda solo ISCRA C; (c) è quindi possibile che l'Help Desk risponda indicando il Class D. Nel testo IT/EN, al punto 1, aggiungere una frase del tipo: «Se per un progetto ISCRA B la strada è un Class D, ce lo indicate?» (EN: «If for an ISCRA B project the correct route is a Class D project, please tell us.»).",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R2",
+   "gravita": "importante",
+   "dove": "richiesta_cineca.md righe 16-19",
+   "problema": "«$DRES (area di archivio) non si chiede per e-mail» è contraddetto dalla guida dello storage, che per DRES dice di contattare lo user support. La regola «tramite Class D» vale per le linee guida ISCRA, sezione 3.6 (ISCRA C); il caso di un ISCRA B non è detto in modo esplicito. Che i nodi di calcolo non leggano DRES invece è confermato.",
+   "prova": "hpc_data_storage.html: «You need to explicitly ask for this kind of resource: it does not come as part of a project contact the user support.»; tabella: $DRES «permanent, shared» | «defined by project»; «compute nodes cannot access to data in $DRES.» (confermato). Linee guida ISCRA, sotto 3.6 (Only for ISCRA C projects): «DRES or TAPE resources MUST be requested trough an ISCRA ClassD project».",
+   "correzione": "Riscrivere: «$DRES: la guida dello storage dice di chiederla allo user support (\"contact the user support\"); le linee guida ISCRA (sezione per ISCRA C) dicono che per i progetti ISCRA DRES e TAPE passano da un Class D. In ogni caso i nodi di calcolo non la leggono, quindi non sostituisce $WORK.»",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R3",
+   "gravita": "importante",
+   "dove": "richiesta_cineca.md righe 22-37, 55-57, 75, 96-98, 116",
+   "problema": "Il testo mescola TB e TiB nella stessa frase: «(1 TB) è quasi piena: ... 899,5 GiB su 1 TiB», e poi chiede «da 1 a 2 TiB». La guida esprime le quote in TB e non usa mai «TiB». Se CINECA legge «2 TB» in senso decimale (1.862,6 GiB), il margine dopo il trasferimento scende da circa 355 GiB a circa 169 GiB. I conti tornano solo con 2 TiB = 2.048 GiB: 899,5 + 793,8 = 1.693,3 GiB, margine 354,7 GiB, coerente con «circa 350 GiB» della riga 37. Le somme della tabella sono giuste (793,8; 1.913,5 contro 1.913,6 dichiarato, differenza di arrotondamento; 0,78, 1,09 e 1,87 TiB corretti).",
+   "prova": "hpc_data_storage.html, tabella: $WORK «1 TB»; testo: «The default quota is 1 TB per project». Nella pagina «TiB» non compare (WebFetch: «\"TiB\" does not appear»). Bozza riga 56: «La quota di `$WORK` del progetto (1 TB) è quasi piena: il 4 dicembre erano occupati 899,5 GiB su 1 TiB».",
+   "correzione": "Indicare la cifra in modo che non si possa fraintendere, per esempio: «da 1 TB a 2 TB, cioè 2.048 GiB, il limite \"2T\" mostrato da `lfs quota -h`». In inglese: «from 1 TB to 2 TB (2,048 GiB, i.e. a limit of 2T as reported by `lfs quota -h`)». Togliere «(1 TB)» dalla frase che parla di 1 TiB, oppure scrivere «1 TB (1.024 GiB secondo lfs quota)». Prima di scriverlo, riverificare che il limite rilevato sia 1.024 GiB.",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R4",
+   "gravita": "importante",
+   "dove": "richiesta_cineca.md righe 75 e 83 (IT), 116 e 124 (EN)",
+   "problema": "Il testo chiede «da 1 a 2 TiB, fino alla fine del progetto», ma secondo la lettura del 15/10 il progetto finisce il 07/01/2027, fra quattro settimane. Le motivazioni («per tutta la durata del progetto», «dati che devono durare») perdono forza se resta la prima variante del paragrafo fra parentesi. Inoltre la data di fine non è stata riletta e il testo la presenta come un fatto.",
+   "prova": "Riga 42-43: «`saldo -b` del 15/10 dava l'account ... al **07/01/2027** (... non riletto oggi, login chiuso)». Riga 83: «[Il progetto termina il 7 gennaio 2027. / ...]». hpc_data_storage.html: «Files in $WORK will be conserved up to 6 months after the project end, and then they will be cancelled.»",
+   "correzione": "Prima dell'invio rileggere `saldo -b` e completare la parentesi con una sola variante. Se non c'è proroga, scrivere esplicitamente per quale periodo serve la quota, per esempio «fino al 7 gennaio 2027 e per il periodo di conservazione successivo». Non lasciare «fino alla fine del progetto» senza una data verificata.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R5",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md riga 53 / 94 «[PI / collaboratore]»",
+   "problema": "La guida dice che la directory principale di $WORK appartiene al PI del progetto. Se scrive un collaboratore, l'Help Desk può chiedere il consenso del PI, e la bozza non lo prevede.",
+   "prova": "hpc_data_storage.html (WebFetch): la directory principale di $WORK è di proprietà del PI del progetto (sintesi del modello, non letterale: da riverificare sulla pagina). L'Help Desk chiede «the username/account», e la bozza riporta entrambi: confermato.",
+   "correzione": "Se il mittente non è il PI, aggiungere «Il PI del progetto, [nome], è in copia e approva la richiesta» / «The project PI, [name], is in copy and supports this request», con il PI in Cc.",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R6",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md righe 60 e 101",
+   "problema": "«non letti da 40 giorni» / «not accessed for 40 days» non corrisponde alla guida, che dice «more than 40 days». Inoltre, nella guida, la tabella delle aree dice «files older than 40 days are deleted», cioè parla di età e non di accesso. È proprio questa ambiguità a giustificare la domanda 3, che oggi la attribuisce solo a «come dice la guida».",
+   "prova": "hpc_data_storage.html: «files are daily cancelled by an automatic procedure if not accessed for more than 40 days.»; tabella $SCRATCH: «files older than 40 days are deleted».",
+   "correzione": "IT: «i file non letti da più di 40 giorni»; EN: «files not accessed for more than 40 days». Nella domanda 3 aggiungere: «(il testo dice \"not accessed for more than 40 days\", la tabella \"files older than 40 days are deleted\")».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R7",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md riga 62 (IT) contro riga 103 (EN)",
+   "problema": "In italiano «Li abbiamo sospesi il 4 dicembre» fa pensare a una pausa e stona con «non ne faremo altri». In inglese «We stopped on 4 December» non ha complemento. Le due versioni dicono cose leggermente diverse. Inoltre, secondo il commit e0ca9eac, il giro del 03/12 era stato preparato e non lanciato: il 4 dicembre non c'era nulla in corso da fermare. «Sospesi» rischia quindi di dire più di quanto sia avvenuto.",
+   "prova": "Riga 62: «Li abbiamo sospesi il 4 dicembre, appena letta la guida, e non ne faremo altri.»; riga 103: «We stopped on 4 December, as soon as we read the guide, and we will not run it again.»; messaggio del commit e0ca9eac: «Rinfresco di SCRATCH del 03/12: preparato e non proposto per il lancio».",
+   "correzione": "IT: «Il 4 dicembre, appena letta la guida, abbiamo smesso: non ne faremo altri.» EN: «On 4 December, as soon as we read the guide, we stopped these runs and we will not run them again.» Prima dell'invio controllare in docs/decisioni.md le date dei tre giri (1/10, 15/10, 12/11).",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R8",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md righe 100-110 (versione inglese)",
+   "problema": "Errori o costrutti innaturali in inglese.",
+   "prova": "Riga 102: «we ran three times (1 and 15 October, 12 November) a job that updated the timestamps»; riga 103-104: «we would therefore like to move to a permanent area what is needed»; riga 108: «it costs days of computing»; riga 110: «without repeating the trainings»; riga 100: «Reading ... again, we understood».",
+   "correzione": "«we ran a job that updated the timestamps of these files three times (1 and 15 October, 12 November)»; «We would therefore like to move what is needed for the whole duration of the project to a permanent area.»; «it takes days of computation»; «without repeating the training runs»; «Re-reading the \"File Systems and Data Management\" guide, we realised that».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R9",
+   "gravita": "minore",
+   "dove": "richiesta_cineca.md righe 56, 98 «$CINECA_SCRATCH»",
+   "problema": "La guida chiama l'area $SCRATCH. $CINECA_SCRATCH compare solo nella sezione sui datamover, come variabile non definita. Un sistemista capisce lo stesso, ma è meglio usare il nome della guida.",
+   "prova": "WebFetch su hpc_data_storage.html: «The page doesn't define $CINECA_SCRATCH. It uses $SCRATCH».",
+   "correzione": "Scrivere «$SCRATCH (/leonardo_scratch/large/userexternal/sbenatti)» oppure «$SCRATCH ($CINECA_SCRATCH)».",
+   "sicurezza": "verificato_sul_file"
+  }
+ ],
+ "controllato": [
+  "Guida storage: «The default quota is 1 TB per project, but extensions can be considered by the Help Desk if motivated.» (riga 13 della bozza): letterale",
+  "Guida storage: «Files in $WORK will be conserved up to 6 months after the project end» (riga 44): corretto",
+  "Guida storage: avviso sui «touch» e «monitored» / ban: confermato",
+  "Guida storage: $FAST «The fixed quota is 1 TB per project, ... extensions cannot be considered.»: confermato (nella bozza: «quota fissa»)",
+  "Guida storage: «compute nodes cannot access to data in $DRES.»: confermato",
+  "Linee guida ISCRA: le frasi citate alle righe 9-11 e 16 sono letterali (compreso il refuso «trough» della fonte); il problema è a quale classe si applicano (R1, R2)",
+  "Help Desk: «Please send requests by e-mail to» letterale; informazioni richieste: sistema, username/account, descrizione dettagliata, eventuali messaggi d'errore (riga 15 corretta); la pagina non dà regole su lingua o oggetto",
+  "Nella bozza IT/EN ci sono sistema (Leonardo), account e username: i campi chiesti dall'Help Desk ci sono",
+  "Aritmetica della tabella: 363,9+374,3+55,6=793,8; totale 1.913,5 (dichiarato 1.913,6, arrotondamento); 0,78, 1,09 e 1,87 TiB coerenti; margine 2.048-899,5-793,8=354,7 GiB, coerente con «circa 350»",
+  "Contenuto IT ed EN equivalente punto per punto, salvo R7 (sospesi/stopped)",
+  "Paragrafo fra parentesi quadre: tono sobrio; unica imprecisione la parola «sospesi» (R7)"
+ ],
+ "non_controllato": [
+  "L'indirizzo superc@cineca.it: sulla pagina dell'Help Desk è offuscato e non ho potuto decodificarlo",
+  "Dati del Class D (50 TB / 100 TB, 36 mesi, un solo Class D attivo): vengono dalla pagina iscra-project-size, che non rientrava negli indirizzi autorizzati",
+  "Le date dei tre giri di touch (1/10, 15/10, 12/11) e l'avvio dell'uso di scratch «da ottobre»: senza shell non ho potuto cercarle in docs/decisioni.md",
+  "Le cifre di quota e occupazione del 04/12 (899,5 GiB, 124,5 liberi, $FAST 975,2) e la data di fine progetto: richiedono letture su Leonardo",
+  "Se i 34,8 GiB delle nove cartelle sono già compresi nei 793,8 GiB (rischio di contarli due volte nel margine)",
+  "Unità effettiva del limite lfs di $WORK (1T = 1.024 GiB): dedotta dai 124,5 GiB liberi, non riletta",
+  "Script .sbatch e autotest: fuori dal compito di questo giro"
+ ]
+}

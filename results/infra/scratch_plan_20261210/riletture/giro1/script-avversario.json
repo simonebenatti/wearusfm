@@ -1,0 +1,103 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch, swap_one, righe 336-343",
+   "problema": "Confuta la garanzia (3). Fra la prima rinomina (riga 336, il link va in vecchi_link) e la seconda (riga 338, la copia prende il nome definitivo) il percorso su $WORK non esiste. Lo script non ha nessun trap. Se in quell'istante arriva SIGTERM (TIMEOUT, scancel, preemption), bash e mv si chiudono subito e il percorso resta assente; la ricevuta non c'e' e il comando di ripristino scritto alla riga 354 non viene mai scritto. Al giro dopo state_of finisce alla riga 194 ('il percorso su WORK non e' ne' il link atteso ne' una cartella') senza dire dove sono il link e la copia. Lo stesso vale durante la rinomina di ripristino della riga 340.",
+   "prova": "riga 336: `mv -- \"$dst\" \"$aside\" || ...`; riga 338: `... || ! mv -- \"$stage\" \"$dst\"; then`; in tutto il file non c'e' nessun `trap`; riga 194: `ST_MSG=\"il percorso su WORK non e' ne' il link atteso ne' una cartella: $dst\"`",
+   "correzione": "Mettere `trap '' TERM INT HUP` subito prima della riga 336 e `trap - TERM INT HUP` dopo la riga 344 (e dopo il ripristino). SIGKILL arriva solo dopo KillWait, cioe' secondi, molto piu' di quanto durano due rename. In state_of aggiungere, prima della riga 194, uno stato apposito: se $dst manca, $OUT/vecchi_link/$tag e' un link e $stage e' una cartella, ST_MSG dice 'scambio interrotto fra le due rinomine: link in ..., copia in ...' e riporta il comando di ripristino.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R2",
+   "gravita": "importante",
+   "dove": "swap_one, righe 338, 340 e 344-346",
+   "problema": "Confuta la garanzia (3). `mv` senza `-T` (GNU): se fra le due rinomine qualcosa ricrea $dst come cartella (per esempio un `mkdir -p` di un job o di un utente; il cancello guarda solo i job RUNNING dell'utente), `mv \"$stage\" \"$dst\"` sposta la copia DENTRO $dst/<nome>.__copia_work_20261210 e restituisce 0. I controlli della riga 344 passano tutti: $dst e' una cartella, $stage non esiste piu', $aside e' un link. Fallisce solo la riga 346, con return 1. Risultato: al posto del link c'e' una cartella non verificata che contiene la copia annidata. Allo stesso modo, nel ripristino della riga 340 il link finirebbe dentro la cartella ricreata.",
+   "prova": "riga 338: `! mv -- \"$stage\" \"$dst\"`; riga 340: `mv -- \"$aside\" \"$dst\"`; riga 344: `if [ -L \"$dst\" ] || [ ! -d \"$dst\" ] || [ -e \"$stage\" ] || [ ! -L \"$aside\" ]; then` (non scopre l'annidamento)",
+   "correzione": "Su Linux usare `mv -T -n -- \"$stage\" \"$dst\"` e `mv -T -n -- \"$aside\" \"$dst\"` (e `mv -T -n` anche alla riga 336). Se serve restare compatibili con BSD, scegliere le opzioni secondo `mv --version`. Alla riga 344 aggiungere il controllo `[ ! -e \"$dst/$(basename \"$stage\")\" ]`.",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R3",
+   "gravita": "importante",
+   "dove": "state_of, righe 189-193; preflight riga 216; main_copy riga 285",
+   "problema": "Lo stato D ('GIA' CARTELLA VERA su WORK ... niente da fare') e lo stato C si assegnano senza nessuna verifica. Per D basta che $W/<rel> sia una cartella vera: non si confronta il contenuto con la sorgente e non si controlla che si trovi fisicamente su $WORK. Due casi concreti. (a) Una cartella genitore su $WORK (per esempio `passo6`) e' essa stessa un link a $SCRATCH: allora $W/rel e' proprio la sorgente su SCRATCH, risulta D, e dry-run e copy escono con 0 dicendo 'niente da fare' mentre i dati restano solo su SCRATCH. (b) Un job ricrea il percorso vuoto con `mkdir -p`: anche qui D. Per C basta che la ricevuta di scambio esista. Simone leggerebbe 'niente da fare' oppure 'SCAMBIATA' su un fatto falso: al passo 5 del piano la verifica finale e' proprio 'nove voci SCAMBIATA' dal dry-run.",
+   "prova": "righe 189-192: `if [ -d \"$dst\" ]; then ... if [ -f \"$OUT/$tag.swap.receipt.txt\" ]; then ST=C; else ST=D; fi`; riga 216: `echo \"voce $rel: GIA' CARTELLA VERA su WORK (nessuna ricevuta di scambio): niente da fare\"`",
+   "correzione": "In state_of, prima di classificare qualunque voce: richiedere che `phys \"$(dirname \"$dst\")\"` inizi con `phys \"$W\"` e che `phys \"$dst\"` sia diverso da `phys \"$src\"`; altrimenti ST=X. Per D usare ST=X con il messaggio 'cartella su WORK senza ricevuta: serve una decisione', non 'niente da fare'. Per C, nel dry-run, confrontare `listing \"$dst\"` con `$OUT/$tag.source.sizes`.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R4",
+   "gravita": "importante",
+   "dove": "main_copy riga 292 e copy_one righe 228-243 e 268-277; preverify_swap righe 306-314",
+   "problema": "Non c'e' nessun lock fra job. Se partono due copy (ID diversi, per esempio un secondo tentativo inviato mentre il primo e' ancora in coda o in esecuzione), entrambi vedono A prima che la cartella provvisoria esista. Il secondo riscrive con `>` i manifest $OUT/$tag.source.* del primo (righe 228-232). Poi `cp -R -p src stage`, trovando $stage gia' esistente, copia in $stage/<nome> (copia annidata), raddoppiando lo spazio occupato nella quota condivisa. Lo scambio controlla la copia contro manifest che il secondo job puo' aver preso da una sorgente diversa. Non confronta i manifest con gli sha256 che la ricevuta ha registrato alla riga 276. Non legge neppure il contenuto della ricevuta: per lo stato B basta `-f` (riga 180).",
+   "prova": "riga 242: `cp -R -p -- \"$src\" \"$stage\"`; righe 228/229/232: `> \"$OUT/$tag.source.sizes\"` ecc. senza noclobber; riga 180: `[ -f \"$OUT/$tag.copy.receipt.txt\" ] ... ST=B`; in preverify_swap nessuna lettura della ricevuta",
+   "correzione": "In copy e swap, subito dopo `mkdir -p \"$OUT\"`, prendere un lock atomico (`mkdir \"$OUT/.lock\"` oppure `flock -n`) e uscire con 2 se e' occupato. Creare la copia provvisoria con `mkdir -- \"$stage\"` (fallisce se esiste) e poi `cp -R -p -- \"$src/.\" \"$stage/\"`. Scrivere i manifest con `set -C` (noclobber). In preverify_swap, prima dei confronti, ricalcolare lo sha256 dei sei manifest e verificare che coincida con le righe della ricevuta, che deve cominciare con 'stato: COPIA_VERIFICATA'.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R5",
+   "gravita": "importante",
+   "dove": "link_ok righe 124-129, usato da state_of riga 178 e da swap_one riga 333",
+   "problema": "Se il link su $WORK e' relativo o ha una barra finale, il suo testo non e' uguale a \"$S/$rel\" e link_ok si affida a `phys \"$src\"`. Quando la pulizia ha tolto la cartella sorgente, `phys` restituisce una stringa vuota e link_ok fallisce. La voce diventa X con il messaggio 'il link su WORK non porta alla sorgente attesa', che e' falso: il link e' giusto, e' la sorgente che non c'e' piu'. Inoltre la via di recupero documentata, RESTORE_SWAP_SOURCE=ignore, non funziona proprio nel caso per cui esiste. L'autotest prova solo link assoluti (riga 432) e la sorgente cancellata solo con link assoluto (righe 539-545).",
+   "prova": "riga 127: `[ \"$(readlink \"$dst\")\" = \"$src\" ] && return 0`; riga 128: `p=$(phys \"$src\"); [ -n \"$p\" ] && [ \"$(phys \"$dst\")\" = \"$p\" ]`; riga 432: `ln -s \"$root/scratch/$rel\" \"$root/work/$rel\"`",
+   "correzione": "Copy scrive gia' il testo del link nella ricevuta (riga 273). In swap, accettare il link se `readlink` coincide con il testo registrato nella ricevuta di copia. In alternativa, risolvere il testo in modo lessicale rispetto a `dirname \"$dst\"` (`realpath -m`). Aggiungere all'autotest un caso con link relativo e sorgente cancellata.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R6",
+   "gravita": "minore",
+   "dove": "swap_one righe 344-355; state_of righe 189-192",
+   "problema": "Se lo scambio e' riuscito ma il job si interrompe (o la quota e' piena) prima che la ricevuta della riga 355 sia scritta, il giro dopo classifica la voce come D ('niente da fare'). Il fatto che il link sia in $OUT/vecchi_link/$tag non viene segnalato, e il comando di ripristino non esiste da nessuna parte.",
+   "prova": "riga 355: `} > \"$OUT/$tag.swap.receipt.txt\" || { echo \"FALLITA la ricevuta dello scambio (lo scambio e' avvenuto): $dst\"; return 1; }`; riga 191: `... else ST=D; fi`",
+   "correzione": "In state_of, quando $dst e' una cartella vera, se esiste `$OUT/vecchi_link/$tag` ma manca la ricevuta di scambio, mettere ST=X con il messaggio 'scambio fatto senza ricevuta; link in ...'.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R7",
+   "gravita": "minore",
+   "dove": "righe 652-658 e 680",
+   "problema": "Con `--export=ALL`, se l'ambiente di chi invia contiene RESTORE_TEST_ROOT, e quel percorso e' valido e contiene .cartella_di_prova, il job vero passa a TEST=1. Allora salta l'autotest della riga 680, lavora sull'albero finto e chiude con 0 e 'COPIA VERIFICATA', e nel ledger il job risulta COMPLETED. I dati veri non vengono toccati: la garanzia (5) regge. Ma l'esito puo' essere letto come una copia vera. Inoltre l'elenco delle aree vietate alla riga 655 non comprende $HOME, la radice di $SCRATCH ne' `external`.",
+   "prova": "riga 652: `if [ -n \"${RESTORE_TEST_ROOT:-}\" ]; then`; riga 680: `if [ \"$TEST\" = 0 ] && [ \"$MODE\" != dry-run ]; then`; stampa_comandi.sh riga 30: `--export=ALL,RESTORE_MODE=copy,...`",
+   "correzione": "Rifiutare RESTORE_TEST_ROOT quando SLURM_JOB_ID e' impostato: st_run lo toglie gia' ai figli (riga 440), quindi l'autotest non cambia. Per esempio: `[ -n \"${SLURM_JOB_ID:-}\" ] && [ -n \"${RESTORE_TEST_ROOT:-}\" ] && { echo ...; exit 2; }`. In alternativa, nei comandi d'invio usare `--export=NONE,...` con le sole variabili necessarie.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R8",
+   "gravita": "minore",
+   "dove": "results/infra/scratch_plan_20261210/LEGGIMI.md riga 64",
+   "problema": "Il documento per Simone riporta un numero di controlli dell'autotest diverso da quello del file di esito e da quello dichiarato nel compito.",
+   "prova": "LEGGIMI.md riga 64: `| 112 controlli su 112 | `autotest_mac_20261210.txt` |`; autotest_mac_20261210.txt riga 127: `AUTOTEST: 115 controlli riusciti, 0 falliti`",
+   "correzione": "Scrivere '115 controlli su 115' e rifare la prova delle mutazioni sulla versione corrente dello script, se non e' gia' stata fatta.",
+   "sicurezza": "verificato_sul_file"
+  }
+ ],
+ "controllato": [
+  "Garanzia (1) regge: nel modo reale nessun comando scrive sotto $S. src_problem, listing, hashes, folders e find fanno solo letture; cp legge $src e scrive $stage, che sta sotto $W; nessun mv, rm o touch ha $S come argomento (righe 99-121, 228-267, 319-324).",
+  "Garanzia (2), per la parte che riguarda la copia: lo scambio avviene solo per voci in stato B dopo preverify_swap. Preverify confronta elenco e dimensioni, albero e sha256 della copia con i manifest scritti dal copy, e la sorgente salvo ignore (righe 306-324). Il copy scrive la ricevuta solo dopo tutti i confronti (righe 256-277). I limiti su lock e manifest sono in R4.",
+  "TIMEOUT o SIGTERM durante cp: resta una copia provvisoria senza ricevuta, la voce passa a X 'tentativo non concluso' (riga 181) e link e sorgente restano intatti. Lo prova l'autotest 2.",
+  "Ricevuta di copia scritta a meta': viene creata solo dopo che tutte le verifiche sono passate (riga 268), quindi lo stato B che ne segue riguarda una copia gia' verificata, e lo scambio la ricontrolla.",
+  "Ricevuta presente ma copia provvisoria cambiata dopo: preverify_swap rifa' elenco, albero e sha256 e rifiuta prima di qualunque rinomina, per tutte le voci (righe 365-369). Lo prova l'autotest 5.",
+  "Manifest rimasti in $OUT senza copia provvisoria: la voce diventa X (riga 184) e il copy non riparte.",
+  "Sorgente che cambia durante la copia: lo sha256 della sorgente e' preso prima di cp, quindi una modifica fra hash e cp fa fallire il confronto della riga 263; dopo cp si ricontrollano elenco e dimensioni (righe 265-267).",
+  "Due swap contemporanei: ognuno vede l'altro RUNNING e rifiuta, salvo un RESTORE_SWAP_IGNORE_REGEX che li escluda (righe 159-162).",
+  "Nomi con spazi: gestiti in listing, hashes, folders e nell'autotest ('b c.bin'). Nomi con caratteri di controllo: rifiutati alla riga 120. Link o file speciali dentro la sorgente: rifiutati alla riga 119.",
+  "RESTORE_ITEMS strani: le voci si confrontano solo per uguaglianza esatta e tra virgolette con l'ultimo componente dell'elenco chiuso; voce sconosciuta, ripetuta o vuota dà uscita 2 (righe 636-647); un '/' o un '*' non trova nessuna voce.",
+  "Garanzia (5) sulle variabili RESTORE_TEST_CORRUPT, RESTORE_TEST_FREE_KB, RESTORE_TEST_RUNNING e RESTORE_TEST_RUNNING_FAIL: hanno effetto solo con TEST=1 (righe 149, 155-157, 168, 245). st_run le toglie tutte ai figli dell'autotest (righe 439-440). RESTORE_TEST_ROOT non puo' contenere '..' e deve avere il segnaposto (righe 653-657).",
+  "Garanzia (6) regge: con EXPECTED_SCRIPT_SHA256 vuoto, copy e swap escono con 2 (riga 676); se e' diverso escono con 2 (riga 673); se lo script e' letto da stdin SELF_SHA vale 'non disponibile' e lo sha256 non coincide. Il controllo avviene prima dell'autotest e di ogni scrittura.",
+  "Garanzia (4): a parte il log SLURM in wearusfm_runs/logs (righe 10-11) e la cartella dell'autotest sotto $TMPDIR, lo script scrive solo in $OUT, $OUT/vecchi_link e nelle copie provvisoria accanto ai link.",
+  "Lettura della quota: `tr '\\n' ' '` regge l'andata a capo dopo un nome di file system lungo; un valore '123*' viene letto da awk come 123; quota a zero o non leggibile ferma il copy (righe 150, 286).",
+  "Autotest su strumenti GNU (dalla lettura, non eseguito): i messaggi cercati con grep, `sort -z`, `xargs -0`, `find -exec {} +` (con stato d'uscita diverso da zero se un comando fallisce) e `env -u` sono compatibili."
+ ],
+ "non_controllato": [
+  "Nome e formato dei manifest storici in $REF (storage_move_20261106/<tag>.source.sha256): non ho trovato nel worktree ne' lo script del 06/11 ne' i manifest. Se il nome e' diverso, la riga 234 salta il confronto in silenzio ('nessun manifest storico'), contro quanto dice il LEGGIMI alla riga 45. Se e' diverso il formato (percorsi senza './', altro ordinamento), il copy si ferma con 'LA SORGENTE NON COINCIDE', un messaggio fuorviante.",
+  "PROJECT_ID=20147512 e il formato reale di `lfs quota -q -p` su Leonardo (colonna $3 = soft).",
+  "Se SLURM consegna lo script letto da stdin identico byte per byte nello spool (lo sha256 dipende da questo).",
+  "Valore di TMPDIR sui nodi di lrd_all_serial ereditato con --export=ALL: la riga 683 non toglie TMPDIR, a differenza del comando 0b sul login.",
+  "Se i link su $WORK sono assoluti o relativi, e se le cartelle genitore (per esempio passo6) su $WORK sono cartelle vere (vedi R3 e R5).",
+  "Durata reale su Lustre dentro il limite di 1 ora: autotest, piu' due letture complete di 34,8 GiB e una copia.",
+  "Esecuzione effettiva con bash e strumenti GNU: per divieto non ho eseguito nulla."
+ ]
+}

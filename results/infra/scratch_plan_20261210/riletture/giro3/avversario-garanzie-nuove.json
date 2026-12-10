@@ -1,0 +1,81 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R1-G5",
+   "gravita": "importante",
+   "dove": "restore_scratch_to_work.sbatch righe 61-66 (intestazione), 94-100 (controllo), 236-242 (blocking_jobs); stampa_comandi.sh righe 11-13 e 23-29",
+   "problema": "La promessa «non puo' accettare qualunque nome» non regge. Il controllo prova l'espressione su due sole stringhe, \"\" e \"x\". Esistono espressioni che passano tutti e due i controlli (caratteri ammessi da stampa_comandi.sh, ^ iniziale, nessun riscontro su \"\" o \"x\") e che spengono il cancello. Esempi: (a) `^CONTRAST-LONG-|-`: la seconda alternativa e' un solo trattino senza ancora, quindi viene ignorato ogni job con '-' nel nome, cioe' praticamente tutti gli ID del submitter, salvo quelli della campagna; (b) `^[^x]` oppure `^..`: accettano ogni nome che non comincia con x, oppure lungo almeno due caratteri; (c) l'errore piu' probabile per sbaglio, `^CONTRAST-LONG-|TCN-`: chi scrive crede che la ^ valga per tutte le alternative, invece in ERE vale solo per la prima, e `TCN-` viene cercato in qualunque punto del nome. I job della campagna continuano a bloccare (riga 241, `$2 ~ camp`), ma per gli altri job il cancello si allarga in silenzio.",
+   "correzione": "Sostituire l'espressione regolare con un elenco di prefissi letterali, per esempio RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-:finto_, confrontato in awk con `index($2, p) == 1` per ogni prefisso, e rifiutare i prefissi vuoti o piu' corti di 4 caratteri. Se si tiene l'ERE: rifiutare ogni `|` che non sia seguito subito da `^` (o accettare solo la forma `^(alt1|alt2)...` senza `|` fuori dalle parentesi) e aggiungere alle prove stringhe come \"-\", \"A\", \"Z9\", \"a-b\", \"INFRA-X-1\", che non devono dare riscontro. Lo stesso controllo va in stampa_comandi.sh righe 25-28."
+  },
+  {
+   "id": "R2-G2",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 32-33 (intestazione), 388-389, 404-419",
+   "problema": "Detto con precisione, la rilettura dopo la copia confronta solo l'elenco dei file regolari con le dimensioni (listing) e gli sha256 dei file regolari (hashes). Restano fuori: (1) un link simbolico, una fifo o un altro file speciale comparso nella sorgente dopo src_problem (riga 297) e prima che cp lo legga. `cp -R` lo copia come link, ma ne' listing ne' hashes ne' folders lo vedono, ne' sulla sorgente ne' sulla copia; la copia viene dichiarata verificata e il link finisce poi su WORK con lo scambio (anche preverify_swap righe 488-493 guarda solo file e cartelle); (2) una cartella vuota creata nella sorgente dopo che cp ha letto la cartella che la contiene, perche' source.dirs non viene riletto dopo la copia; (3) i cambi di soli metadati (modo, mtime), che la ricevuta (riga 435) dichiara «conservati» senza averli controllati sui dati veri. Contenuti e file regolari invece sono coperti.",
+   "correzione": "Dopo la copia: rieseguire src_problem sulla sorgente; controllare che `find \"$stage\" -mindepth 1 ! -type f ! -type d` sia vuoto; rifare `folders \"$src\"` e confrontarlo con $ATT/$tag.source.dirs. In alternativa, correggere la frase dell'intestazione: «elenco dei file regolari e sha256»."
+  },
+  {
+   "id": "R3-G7",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 44-47 (intestazione), 122-125, 511-517, 534-535, 384-389",
+   "problema": "La frase sull'istante che resta e' incompleta. Fra controllo e rinomina c'e' anche questo caso: se un altro processo crea un FILE o un link (non solo una cartella vuota) in $aside prima della riga 517, oppure in $dst prima della riga 535, `mv -T` del link lo sostituisce con rename(2) e quel file va perso. Il commento alle righe 122-125 lo dice, l'intestazione no. Lo stesso vale per la copia: fra il controllo alla riga 384 e `cp -R -p` alla riga 388, se $stage compare come link a una cartella, GNU cp copia DENTRO la destinazione del link e sovrascrive i file con lo stesso nome. Il confronto successivo lo scopre, ma la scrittura fuori posto e' gia' avvenuta.",
+   "correzione": "Allineare l'intestazione: «una cartella vuota, un file o un link creati proprio in quell'istante possono essere sostituiti». Per la copia, prendere il nome in modo atomico con `mkdir -- \"$stage\"`, che fallisce se esiste gia', e poi copiare con `cp -R -p -T -- \"$src\" \"$stage\"` (GNU); sul Mac si mantiene il ramo attuale."
+  },
+  {
+   "id": "R4-G8",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 147-152, 1041-1044, 1000-1006, 397-398, 462-464",
+   "problema": "(1) in_real_areas riconosce un'area vera solo se il percorso, com'e' scritto o risolto con `pwd -P`, comincia con «/leonardo». Se sul cluster il percorso fisico di /leonardo_work non cominciasse con /leonardo (non verificato), un link verso le aree vere non verrebbe riconosciuto. In quel caso il controllo della riga 1002 fallirebbe e ogni copy e swap uscirebbe con 4. (2) Il controllo copre la radice di prova e le sue quattro parti, non i livelli sotto. Una cartella di prova costruita a mano, con `scratch/wearusfm_runs` come link a $SCRATCH vero, passa i controlli. A quel punto i rami di prova srcchange, srcrewrite e srcshrink (righe 397-398, 463) scrivono o cancellano a.json e nuovo_durante.json dentro la sorgente vera. Si puo' fare solo fuori da SLURM, dove riga 1037 non ferma, e di proposito. sbatch --export=ALL invece non basta a passare in modo prova: SLURM_JOB_ID c'e' sempre nel job.",
+   "correzione": "In in_real_areas, confrontare il percorso fisico anche con `phys /leonardo_work` e `phys /leonardo_scratch` (quando esistono), non solo con la stringa /leonardo. Nei rami di prova che scrivono nella sorgente (righe 397-398, 463), controllare prima che `phys \"$src\"` stia sotto `phys \"$RESTORE_TEST_ROOT\"`, altrimenti uscire con 2."
+  },
+  {
+   "id": "R5-G4",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 343, 368-371, 454-460",
+   "problema": "Il tetto di 50 GiB e la soglia della quota si calcolano una sola volta, su NEED_KB del preflight. Il nuovo controllo prima di ogni voce confronta i byte solo dove sono fissati, cioe' le quattro voci di passo6. Per le cinque voci con byte 0 (contrastive_* e finetune15), file cresciuti fra i controlli iniziali e la copia, a parita' di numero, non vengono ricontati rispetto al tetto o alla quota.",
+   "correzione": "In copy_one, dopo il calcolo di b (riga 364), tenere una somma progressiva dei kB copiati e fermarsi con 1 se supera MAX_COPY_KB o se `free_preflight - somma < MIN_FREE_KB`."
+  },
+  {
+   "id": "R6-G9",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 74-75, 1062-1070; prova_secco.py righe 231-234",
+   "problema": "Con lo script letto da stdin, SELF_SHA vale «non disponibile ...» e non coincide mai con uno sha256 di 64 cifre. copy e swap escono quindi sempre con 2 alla riga 1063 e il ramo «AUTOTEST impossibile ... exit 4» alla riga 1070 non si raggiunge mai. Il risultato e' sicuro (nessuna operazione), ma il codice che si vede non corrisponde a quello che descrive. La prova a secco «copy con lo script letto da stdin: rifiutato (codice 2)» passa grazie al confronto dello sha256, non a quel ramo. Gli altri codici tornano: voce X -> 1 (righe 446, 568), cancello o coda muta -> 3 (righe 448, 452, 571, 578), autotest fallito o mktemp fallito -> 4 (righe 688, 1009, 1074). Un job ucciso al limite di tempo esce con 143 o 137, codici non elencati nell'intestazione.",
+   "correzione": "Spostare il controllo della riga 1070 prima di quello dello sha256 (righe 1062-1064), oppure togliere il ramo e scrivere nell'intestazione «script letto da stdin: 2». Aggiungere nell'elenco dei codici: «altro (137/143): job interrotto dal sistema, leggere il log e lo stato delle voci con il dry-run»."
+  },
+  {
+   "id": "R7-P3",
+   "gravita": "minore",
+   "dove": "prova_secco.py righe 344-362",
+   "problema": "L'asserzione «nessuna voce STORAGE-RESTORE nel registro comune» guarda solo i NOMI delle voci nella cartella ~/wearusfm_local/jobs. Non guarda le righe di ledger.tsv. Se il submitter scrivesse per errore una riga STORAGE-RESTORE-* nel ledger vero, il controllo passerebbe e uscirebbe solo una «nota» che attribuisce il cambiamento a «un'altra sessione». Una riga cosi' renderebbe poi gia' usati gli ID logici veri.",
+   "correzione": "Aggiungere un controllo bloccante: nessuna riga di ledger.tsv contiene «STORAGE-RESTORE-» (letto prima e dopo, e confrontato). Lasciare la nota solo per cambiamenti che non riguardano quegli ID."
+  }
+ ],
+ "controllato": [
+  "Letti per intero: lo script (1085 righe), il diff della seconda revisione (486 righe), stampa_comandi.sh, prova_secco.py; nel log del 06/11 le righe 1-140, 140-510 e 600-829 (le sezioni MANIFESTS di step1_downstream_0910, step1_random_20261014_r3, step2a_20261014 e l'inizio di step2c_1410).",
+  "Quota (G4): con l'uscita vera di `lfs quota -q -p` (log righe 8-9 e 31-32: percorso su una riga, poi `1048865868  1073741824  0  - ...`), dopo `tr '\\n' ' '` il campo $2 e' il valore usato e $3 la quota (1073741824). Il campo limite e' 0 e non viene usato. Il formato regge, l'asterisco viene gestito e i valori fra parentesi quadre o la quota a 0 fanno fallire la lettura. La pipeline con pipefail ferma la copia anche se lfs restituisce un codice d'errore.",
+  "G3 e manifest storici: i manifest del 06/11 hanno il formato `<64 hex><due spazi>./percorso` (log righe 173-210 e 337-360), compatibile con `cut -c67-` e con `cmp` contro hashes(). L'ordine e' quello di byte (LC_ALL=C): in step2c `RW/provenance.json` sta prima di `branches_init/` (maiuscole prima delle minuscole) e `RPW.json` < `RPW/` < `RPW0` (log righe 694-709). Quindi nessun rifiuto ingiustificato per ordine diverso. I nomi `<tag>.source.sha256` coincidono con tag_of.",
+  "G3: con require, un manifest assente o con un altro elenco rifiuta gia' nel preflight (righe 325-339). Con ifpresent, un manifest presente ma diverso viene rifiutato comunque (righe 330, 336, 374-376).",
+  "G1: il confronto con file e byte attesi viene rifatto in copy_one (righe 368-371) e src_problem viene rieseguito attraverso state_of nel ciclo di main_copy (riga 466). Fra quel controllo e cp passa una lettura sha256 intera, ma i cambiamenti in quell'intervallo li scoprono il confronto copia/sorgente e la rilettura.",
+  "G6: con TEST=0, tutte le scritture sui percorsi veri sono queste: mkdir di OUT/tentativi e ATT, cp -R -p verso $stage su WORK, write_new con noclobber in OUT, mkdir di vecchi_link, i tre mv -T nella stessa cartella o sullo stesso FS. Nessun rm, dd, chmod o ln sui percorsi veri. Tutti i rami RESTORE_TEST_* sono dentro `[ \"$TEST\" = 1 ]` o in free_kb, queue_lines, expect_of, quota_line, MAX_COPY_KB, sempre sotto TEST=1. rm -rf solo sulla cartella dell'autotest con segnaposto (riga 1010).",
+  "G8: con `sbatch --export=ALL` il modo prova non si raggiunge (riga 1037, SLURM_JOB_ID sempre presente nel job). L'autotest interno toglie SLURM_JOB_ID solo ai figli, che lavorano dentro $sb.",
+  "Possibili fallimenti dell'autotest su Linux, esaminati uno per uno: `ls -ld | cut -c1-10` (SELinux/ACL esclusi), `env -u`, mv -T, `kill -KILL` -> 137, gawk con alternativa vuota o parentesi non chiusa (rifiuto in tutti e due i casi), \"100*\" in aritmetica gawk = 100, `mktemp -d`, `cp -p /etc/hosts`, il blocco solo-cluster righe 1000-1006 (in sola lettura anche se la guardia fallisse). Non ho trovato un controllo che fallisca su GNU per differenze di strumenti.",
+  "Stati e messaggi dei casi nuovi s3e, s6b, s7e, s7f, s7g, s10, s10c, s10d, sezione 12: seguiti a mano sul codice; i codici attesi corrispondono ai rami.",
+  "P1: con le aree assenti, percorso_vero_qui non scrive fuori dalla cartella della prova. L'autotest va in TMPDIR=tmp_copy, il preflight rifiuta le 9 voci (phys di W vuoto) prima di qualunque mkdir, lfs e squeue non partono o non esistono. L'unica scrittura possibile fuori e' il ripiego su /tmp se mktemp fallisse in tmp_copy. Se le cartelle esistessero, la funzione si ferma con un controllo FALLITO, che e' visibile e non passa a vuoto. I controlli richiedono codici e testi precisi e l'ordine autotest-prima-dei-dati.",
+  "P2: `bash -n -c` e `zsh -n -c` analizzano soltanto. In locale si eseguono solo le parti remote (dry-run con bash -s e autotest), con la riga ssh mai eseguita. Il submitter riceve `--ssh` finto.",
+  "P3: le asserzioni di catena verificano quello che dicono: codici, link e cartelle vere per gruppo, 9 vecchi link, sorgenti intatte (18 file), contenuti uguali, ricevute.",
+  "Tempo: con il ritmo del job del 06/11 (circa 58 GB letti e scritti in 265 s), le circa 4 letture e 1 scrittura di 34,8 GiB stanno dentro l'ora con margine."
+ ],
+ "non_controllato": [
+  "Percorso fisico (`pwd -P`) di /leonardo_work e /leonardo_scratch sul cluster: se non comincia con /leonardo, il controllo della riga 1002 fallisce e ogni job esce con 4 (vedi R4).",
+  "Che la cartella REF=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_move_20261106 contenga davvero i file `<tag>.source.sha256`: il log mostra i nomi dei manifest, non la cartella in cui stanno.",
+  "Numero di file attesi per le cinque voci del 02/12 (275/129/76/19/110) e testo dei loro link su WORK; presenza di link simbolici o file speciali dentro le sorgenti contrastive_*, che farebbe rifiutare tutta la copia (src_problem, N_X>0).",
+  "Che `wearusfm_runs` e `results` su WORK siano cartelle vere e non link (altrimenti state_of rifiuta, righe 283-288).",
+  "Comportamento di `squeue -o %j` senza larghezza (troncamento dei nomi): se tronca, il risultato va nella direzione sicura per le espressioni con $, ma non l'ho verificato.",
+  "submit_job.py: non l'ho letto. Non so se, oltre all'invio con `--ssh`, chiami ssh per altro (riconciliazione, controlli preliminari) o se scriva nel ledger vero nonostante `--registro`.",
+  "Se `zsh -n -c` esegue comunque ~/.zshenv (file di avvio dell'utente).",
+  "Il valore di ATTESO_PIANO in stampa_comandi.sh (8c84e550...) rispetto allo sha256 dello script com'e' ora: non posso calcolarlo senza eseguire comandi. Con lo script modificato e non committato, lo stampatore rifiuta finche' il pin non viene aggiornato.",
+  "Il resto del log del 06/11 (righe 510-600 e oltre 829), compreso il manifest source.sha256 completo di step2c_1410 (ho letto copy.sha256 fino alla riga 829).",
+  "Valore di TMPDIR nei job di lrd_all_serial e spazio libero in /tmp sui nodi di login usati come nodi seriali (il job del 06/11 e' girato su login13)."
+ ]
+}

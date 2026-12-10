@@ -1,0 +1,221 @@
+{
+ "cartelle": [
+  {
+   "cartella": "wearusfm_runs/results/contrastive_targets_20261118",
+   "contenuto": "Uscite della linea 3 (audit CPU, calibrazione, cuda.json, benchmark C0/CN/CR, reload, cn_restart_probe_20261121). Copiata su $SCRATCH il 02/12 (275 file), originale rimosso da Simone, al suo posto su $WORK c'è un link. 7790 MiB (letture_leonardo_5).",
+   "lettori": "1) Campagna contrastive-long-20261203 (contrastive_long_jobs.py, ramo origin/claude/contrastive-long-binding-20261203): passa a contrastive_run.py `--audit-report history[\"audit\"][\"path\"]` (riga 209), cioè il percorso $WORK /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json, preso da releases/benchmark_20261121/benchmark_<arm>.job.json:30. Il controllo è solo sul contenuto: contrastive_run.py:201 `release.get(\"audit_sha256\") != sha(audit_path)`, poi validate_audit e validate_audit_accounting (sha256). Calibrazione e riepiloghi dei benchmark si leggono dalla copia nel repo (results/infra/..., contrastive_long_jobs.py:19-24 e 208-215), non da questa cartella. 2) Diagnostica CN restart (scripts/diagnostics/contrastive_cn_restart.py, riga 113): fork e riferimenti con percorso $WORK, fissati in cn_restart_probe_20261121/plan.json:18-28, controllati con checked_pin (sha256). 3) Letture storiche: contrastive_benchmark_readout.py (righe 428 e 436-440). Nessun lettore usa il percorso $SCRATCH: in tutti i rami consultati non ho trovato occorrenze di 'leonardo_scratch...contrastive_targets_20261118'.",
+   "scrittori": "Nessun job attivo trovato. Potenziali scrittori attraverso il link: contrastive_cn_restart.py, che scrive in plan[\"output\"] (= $WORK/.../contrastive_targets_20261118/cn_restart_probe_20261121) e rifiuta un'uscita che esiste già (righe 113-115); la prova è stata fatta (rilascio b58a66f6 del 27/11, report in training_release_20261203/cn_restart_report.json.gz). contrastive_targets_plan.py:12 fissa ROOT_OUT su questa cartella, ma secondo la sua docstring rigenera solo piani: «never release or submit them». La campagna lunga scrive altrove: RUNS su $SCRATCH/wearusfm_runs/contrastive_targets_long_20261203 e ARCHIVE su $WORK/wearusfm_runs/archive/... (contrastive_long_jobs.py:31-32).",
+   "job_previsti": "La campagna contrastive-long-20261203 la usa: tre fasi a 5.000 passi in coda il 04/12 (LEGGIMI §7) e fasi di continuazione a 19.618 (CELLS, contrastive_long_jobs.py:26). Ogni fase rilegge audit.json attraverso il link su $WORK. Il percorso non è fissato nel piano congelato (training_proposal_20261202/plan.json non contiene percorsi assoluti: git grep 'leonardo_work|leonardo_scratch' non trova nulla). Viene dal job.json storico, che fissa percorso $WORK, sha256 e byte (benchmark_C0.job.json:29-32). Lo stato delle fasi dopo il 04/12: non trovato nei registri.",
+   "rischi_dello_scambio": "Basso, se fatto senza job in esecuzione. Tutti i controlli fra un job e l'altro guardano sha256 e byte. Il percorso registrato è quello di $WORK, che resta uguale, e non ho trovato confronti su inode, device o ctime. Se lo scambio avvenisse durante una fase, i file riaperti dopo la rinomina sarebbero la copia su $WORK con gli stessi byte, quindi i controlli sul contenuto passerebbero (deduzione). Va comunque evitato. Prima dello scambio la copia temporanea occupa circa 7,6 GiB in più su $WORK. Se la pulizia di $SCRATCH cancella dei file prima dello scambio: audit.json mancante fa fallire sha() alla validazione di contrastive_run.py:201, prima del training (deduzione); dei checkpoint di benchmark e reload si perde l'unica copia. Una cancellazione parziale verrebbe copiata così com'è, se la verifica confronta solo $SCRATCH con la copia.",
+   "prove": [
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/release/contrastive_long_jobs.py",
+     "riga": "209",
+     "citazione": "\"--audit-report\", history[\"audit\"][\"path\"]"
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:results/infra/contrastive_targets_20261118/releases/benchmark_20261121/benchmark_C0.job.json",
+     "riga": "30",
+     "citazione": "\"path\": \"/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json\""
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/contrastive_run.py",
+     "riga": "201",
+     "citazione": "if audit_path is None or release.get(\"audit_sha256\") != sha(audit_path):"
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/diagnostics/contrastive_cn_restart.py",
+     "riga": "113-115",
+     "citazione": "if (root.parent != Path(os.environ[\"WORK\"]).resolve() / \"wearusfm_runs/results/contrastive_targets_20261118\" ... or root.exists() or root.is_symlink()):"
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/release/contrastive_long_jobs.py",
+     "riga": "31-32",
+     "citazione": "RUNS = SCRATCH / \"wearusfm_runs/contrastive_targets_long_20261203\""
+    },
+    {
+     "fonte": "a32ec6fe (origin/claude/scaling-49046-ops-20261123):docs/claude_GPT_shared",
+     "riga": "6401-6404",
+     "citazione": "Simone ha poi eseguito lui la rimozione degli originali lasciando un link sullo stesso percorso"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/contrastive_common_diagnostics_20261118",
+   "contenuto": "Rapporti delle diagnostiche comuni della linea 3 del 18-19/11 (celle cuda, resume_CN, resume_CR). Copiata su $SCRATCH il 02/12 (129 file), con link su $WORK. 3547 MiB.",
+   "lettori": "Solo letture storiche: submission_plan.json:147-149 indica i report $WORK/.../contrastive_common_diagnostics_20261118/{cuda,resume_CN,resume_CR}/report.json. Nel codice della campagna lunga e nel suo pacchetto di rilascio non ho trovato lettori (git grep -c su results/infra/contrastive_targets_20261118 e scripts del ramo contrastive-long-binding: l'unica occorrenza è lo sbatch che scrive).",
+   "scrittori": "scripts/slurm/diagnose_contrastive_common.sbatch:30 scrive in output=\"$WORK/wearusfm_runs/results/contrastive_common_diagnostics_20261118/$DIAGNOSTIC_CELL\", cioè attraverso il link. Rifiuta una cella che esiste già (riga 43: `[[ ! -e \"$output\" && ! -L \"$output\" ]]`) e poi fa `mkdir -p \"$(dirname -- \"$output\")\"`. Le tre celle risultano eseguite. Un job futuro con una cella nuova (oggi lo script accetta solo cuda, resume_CN e resume_CR) scriverebbe su $SCRATCH prima dello scambio e su $WORK dopo. Nessun invio previsto trovato.",
+   "job_previsti": "Nessuno trovato dopo il 03/12.",
+   "rischi_dello_scambio": "Nessun controllo fra job su percorso risolto, inode o ctime trovato. Se $SCRATCH perde la cartella prima dello scambio, i rapporti storici si perdono (le prove sintetiche restano nel repo in results/infra/contrastive_comparison_20261116/common_state_diagnostics_20261118/). Con il link pendente, un nuovo invio fallirebbe al mkdir -p (deduzione).",
+   "prove": [
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/slurm/diagnose_contrastive_common.sbatch",
+     "riga": "30",
+     "citazione": "output=\"$WORK/wearusfm_runs/results/contrastive_common_diagnostics_20261118/$DIAGNOSTIC_CELL\""
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/slurm/diagnose_contrastive_common.sbatch",
+     "riga": "43-44",
+     "citazione": "[[ ! -e \"$output\" && ! -L \"$output\" ]]"
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:results/infra/contrastive_comparison_20261116/common_state_diagnostics_20261118/submission_plan.json",
+     "riga": "147",
+     "citazione": "\"cuda\": \"/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_common_diagnostics_20261118/cuda/report.json"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/contrastive_preflight_20261118_bf16",
+   "contenuto": "Preflight e benchmark bf16 della linea 3 del 18/11, con checkpoint CN e CR. Copiata su $SCRATCH il 02/12 (76 file), con link su $WORK. 2700 MiB.",
+   "lettori": "Storici: le diagnostiche comuni del 18/11 fissavano i checkpoint con percorso $WORK (resources.json:55 e 60; submission_plan.json:206 e 211: .../contrastive_preflight_20261118_bf16/benchmark/{CN,CR}/checkpoint.pt). Nel codice della campagna lunga non ho trovato lettori (nessuna occorrenza in scripts e in results/infra/contrastive_targets_20261118 del ramo contrastive-long-binding).",
+   "scrittori": "Nessuno trovato.",
+   "job_previsti": "Nessuno trovato.",
+   "rischi_dello_scambio": "Nessun controllo fra job trovato. Se $SCRATCH la cancella prima dello scambio, si perdono i checkpoint storici del preflight: in repo restano solo hash e log (benchmarks_completed_bf16_20261118/remote_hashes.txt, verified_files.json).",
+   "prove": [
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:results/infra/contrastive_comparison_20261116/common_state_diagnostics_20261118/resources.json",
+     "riga": "55",
+     "citazione": "\"path\": \"/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_preflight_20261118_bf16/benchmark/CN/checkpoint.pt"
+    },
+    {
+     "fonte": "a32ec6fe:scripts/slurm/copy_results_work_to_scratch_20261202.sbatch",
+     "riga": "16",
+     "citazione": "DIRS=(contrastive_targets_20261118 contrastive_common_diagnostics_20261118 contrastive_preflight_20261118_bf16 contrastive_preflight_20261118_mmap finetune15_20261105)"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/contrastive_preflight_20261118_mmap",
+   "contenuto": "Preflight mmap della linea 3 del 18/11. Copiata su $SCRATCH il 02/12 (19 file), con link su $WORK. 437 MiB.",
+   "lettori": "Non trovato. Con git grep 'contrastive_preflight_20261118' risultano solo prove e log storici sotto results/infra/contrastive_comparison_20261116, nessuno script o configurazione attiva.",
+   "scrittori": "Nessuno trovato.",
+   "job_previsti": "Nessuno trovato.",
+   "rischi_dello_scambio": "Nessuno trovato nel codice. Se la cartella viene cancellata prima dello scambio, si perde l'unica copia.",
+   "prove": [
+    {
+     "fonte": "a32ec6fe:docs/claude_GPT_shared",
+     "riga": "6401-6403",
+     "citazione": "con indice sha256 di tutti i file identico (275/129/76/19/110 file)"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/finetune15_20261105",
+   "contenuto": "Uscite di EPN15 (linea 2, consolidamento): benchmark e 24 fit, conclusi il 06/11. Copiata su $SCRATCH il 02/12 con rsync -a (110 file), con link su $WORK. 2625 MiB. È la prima a scadere se la pulizia guarda la data di modifica: dal 15/12.",
+   "lettori": "scripts/consolidation_finetune15.py (lo stesso su origin/main, real-pose-paired e pose-temponet) con il percorso fisso $WORK /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/finetune15_20261105 (riga 282). prior_candidate (righe 255-270) rilegge la ricevuta e candidate_0.json di un job precedente. consolidation_ft15_report.py legge solo il piano locale (riga 28).",
+   "scrittori": "consolidation_finetune15.py execute: oggi qualunque nuova uscita è RIFIUTATA, perché la riga 285 richiede `not any(path.is_symlink() for path in args.out.parents)` e la radice è un link dal 02/12. Dopo lo scambio un nuovo fit tornerebbe ammesso e scriverebbe su $WORK (deduzione). La campagna risulta conclusa (registro del 06/11: «0 problemi su 24 cartelle»); nessun reinvio previsto trovato.",
+   "job_previsti": "Nessuno trovato dopo il 03/12.",
+   "rischi_dello_scambio": "Fra un job e l'altro: la riga 267 confronta `Path(result[\"checkpoint\"]).resolve() == (prior_dir / \"candidate_0.pt\").resolve()`. result[\"checkpoint\"] è stato scritto con path.resolve() nel job precedente (riga 242), il 05-06/11, quando la cartella era vera su $WORK, quindi registra un percorso /leonardo_work. Le due parti vengono risolte al momento del confronto: prima e dopo lo scambio puntano allo stesso posto, quindi il controllo passa (deduzione). T.P.file_identity (tokenizer_preflight.py:43-51) registra percorso risolto, inode, mtime_ns e ctime_ns, ma qui viene confrontato solo dentro lo stesso job (righe 257 e 269, 276 e 438). Uno scambio durante un job di questo tipo lo farebbe fallire con «receipt changed during read» o «input changed while hashing». Se la pulizia arriva prima dello scambio: si perdono le predizioni OOF e i checkpoint originali; in repo ci sono solo i piani e le validazioni (results/infra/finetune15_20261105/), il README di final/ non è su origin/main (non trovato).",
+   "prove": [
+    {
+     "fonte": "origin/main:scripts/consolidation_finetune15.py",
+     "riga": "282-285",
+     "citazione": "not any(path.is_symlink() for path in args.out.parents), \"outputs must use the persistent fifteen-epoch namespace\""
+    },
+    {
+     "fonte": "origin/main:scripts/consolidation_finetune15.py",
+     "riga": "267",
+     "citazione": "T.require(Path(result[\"checkpoint\"]).resolve() == (prior_dir / \"candidate_0.pt\").resolve(), \"foreign checkpoint path\")"
+    },
+    {
+     "fonte": "origin/main:scripts/tokenizer_preflight.py",
+     "riga": "50-51",
+     "citazione": "return {\"path\": str(path.resolve()), \"sha256\": digest, \"bytes\": after.st_size, \"inode\": after.st_ino, \"mtime_ns\": ..., \"ctime_ns\": ...}"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "16-17",
+     "citazione": "**dal 15/12** per i 110 file di `finetune15_20261105` se conta la data di modifica"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/passo6/step2c_1410",
+   "contenuto": "Cache delle feature della valutazione 2C di ottobre: 201 file, 13.864.508.239 byte. Spostata su $SCRATCH il 06/11 (job 63695632) con link su $WORK. Sul registro del 05/11 risulta 12,91 GiB.",
+   "lettori": "spectral_diagnostic.sbatch:22 `EVAL_ROOT=\"${EVAL_ROOT:-/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2c_1410}\"` (percorso $WORK); spectral_diagnostic.py --eval-root; step2c_cpu_chain.sh:14 e step2c_gpu_chain.sh:18 (EVAL=... $WORK). Uguali su main, scaling-49046-ops, real-pose-paired e pose-temponet. Nessun lettore con percorso $SCRATCH.",
+   "scrittori": "Le catene 2C di ottobre (step2c_cpu_chain.sh e step2c_gpu_chain.sh) scrivevano in EVAL attraverso questo percorso; sono storiche. spectral_diagnostic.sbatch rifiuta rapporti dentro EVAL_ROOT (righe 26-28). Nessun invio attuale trovato.",
+   "job_previsti": "Nessuno trovato dopo il 03/12. Le ultime citazioni nel registro sono di ottobre e novembre.",
+   "rischi_dello_scambio": "Nessun controllo fra job su inode, ctime o percorso risolto trovato in spectral_diagnostic.py o branch_pilot.py: le uniche resolve() sono su ROOT (righe 45 e 30). La cartella padre passo6 è vera su $WORK e contiene file letti dalla linea 3 (derived_v1_1/manifest_v1_1_nested_1.json.gz, loader_59623700/session_scales.json, window_seconds_59425316.json: benchmark_C0.job.json:9-17): lo scambio deve toccare solo il link della sottocartella. Se la pulizia arriva prima dello scambio: le feature si rigenerano solo con calcolo. Il manifest sha256 per file del 06/11 è nel repo (5ecead9) e serve a verificare la copia.",
+   "prove": [
+    {
+     "fonte": "5ecead9 (origin/worktree-claude-training-engine):results/infra/storage_move_20261106/outcome_october_20261106.log",
+     "riga": "10-13",
+     "citazione": "SPOSTATO: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2c_1410 -> /leonardo_scratch/... (al vecchio percorso resta un link)"
+    },
+    {
+     "fonte": "origin/main:scripts/slurm/spectral_diagnostic.sbatch",
+     "riga": "22",
+     "citazione": "EVAL_ROOT=\"${EVAL_ROOT:-/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2c_1410}\""
+    },
+    {
+     "fonte": "origin/main:scripts/slurm/step2c_cpu_chain.sh",
+     "riga": "14",
+     "citazione": "EVAL=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2c_1410"
+    },
+    {
+     "fonte": "origin/main:docs/claude_GPT_shared",
+     "riga": "7966",
+     "citazione": "18,56 GiB di feature di sonda di ottobre (`step2c_1410` 12,91; `step1_downstream_0910` 2,28;"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/passo6/step1_downstream_0910",
+   "contenuto": "Cache della tranche downstream del passo 1 (p1 e p2, quattro teacher): 37 file, 2.443.563.572 byte. Spostata su $SCRATCH il 06/11 con link su $WORK. 2,28 GiB secondo il registro.",
+   "lettori": "spectral_diagnostic.sbatch:23 (DOWNSTREAM_ROOT, $WORK); branch_pilot_cpu.sbatch:38 (`--downstream-root /leonardo_work/.../passo6/step1_downstream_0910`); step2c_cpu_chain.sh:13 e step2c_gpu_chain.sh:17 (DOWN=, $WORK). Tutti con percorso $WORK.",
+   "scrittori": "Nessuno trovato. spectral_diagnostic.sbatch rifiuta rapporti dentro DOWNSTREAM_ROOT (righe 26-28).",
+   "job_previsti": "Nessuno trovato dopo il 03/12.",
+   "rischi_dello_scambio": "Nessun controllo fra job trovato. Se la pulizia arriva prima dello scambio: si perde l'unica copia, rigenerabile solo con calcolo. Il manifest sha256 per file è in 5ecead9.",
+   "prove": [
+    {
+     "fonte": "origin/main:scripts/slurm/branch_pilot_cpu.sbatch",
+     "riga": "38",
+     "citazione": "--downstream-root /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step1_downstream_0910"
+    },
+    {
+     "fonte": "5ecead9:results/infra/storage_move_20261106/outcome_october_20261106.log",
+     "riga": "14-17",
+     "citazione": "sorgente (cartella): 37 file, 2443563572 byte"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/passo6/step1_random_20261014_r3",
+   "contenuto": "Feature del downstream con teacher casuale (14/10): 23 file, 1.676.205.962 byte. Spostata su $SCRATCH il 06/11 con link su $WORK. 1,56 GiB secondo il registro.",
+   "lettori": "Non trovato in src, scripts o configs (git grep su origin/main e sui rami di linea 2 e linea 1). Citata solo nei documenti (docs/step1_random_downstream.md, registro).",
+   "scrittori": "Nessuno trovato.",
+   "job_previsti": "Nessuno trovato.",
+   "rischi_dello_scambio": "Nessuno nel codice. Se la pulizia arriva prima dello scambio, si perde l'unica copia; il manifest sha256 per file è in 5ecead9.",
+   "prove": [
+    {
+     "fonte": "5ecead9:results/infra/storage_move_20261106/outcome_october_20261106.log",
+     "riga": "18-21",
+     "citazione": "sorgente (cartella): 23 file, 1676205962 byte"
+    }
+   ]
+  },
+  {
+   "cartella": "wearusfm_runs/results/passo6/step2a_20261014",
+   "contenuto": "Feature e confronto della sonda 2A (14/10): 41 file, 1.422.892.105 byte. Spostata su $SCRATCH il 06/11 con link su $WORK. 1,33 GiB secondo il registro.",
+   "lettori": "Non trovato negli script attuali. step2c_cpu_chain.sh accetta solo un argomento facoltativo «STEP2A=<cartella del 2A concluso>» (riga 6), storico.",
+   "scrittori": "Nessuno trovato. È stata creata nell'ottobre 2026 in $WORK/wearusfm_runs/results/passo6/step2a_20261014 (registro, riga 948).",
+   "job_previsti": "Nessuno trovato.",
+   "rischi_dello_scambio": "Nessuno nel codice. Se la pulizia arriva prima dello scambio, si perde l'unica copia; il manifest sha256 per file è in 5ecead9.",
+   "prove": [
+    {
+     "fonte": "origin/main:docs/claude_GPT_shared",
+     "riga": "948",
+     "citazione": "$WORK/wearusfm_runs/results/passo6/step2a_20261014"
+    },
+    {
+     "fonte": "5ecead9:results/infra/storage_move_20261106/outcome_october_20261106.log",
+     "riga": "22-25",
+     "citazione": "sorgente (cartella): 41 file, 1422892105 byte"
+    }
+   ]
+  }
+ ],
+ "percorsi_risolti": "Che cosa ho trovato (con prove):\n1) contrastive_release.py:34-37 (ramo contrastive-long-binding), funzione pin(): scrive nel pin il percorso risolto, `path = Path(path).resolve(strict=True)`. checked_pin (righe 40-51) però confronta solo sha256 e byte, mai il percorso. I job.json storici della linea 3 registrano percorsi /leonardo_work (benchmark_C0.job.json:30-55): sono stati scritti prima del 02/12, quando le cartelle erano vere su $WORK. In nessun ramo ho trovato percorsi registrati in /leonardo_scratch per queste nove cartelle.\n2) contrastive_benchmark_readout.py:428 confronta `rank_exit_path.resolve() != Path(reported_rank_exit).resolve()`: risolve entrambe le parti al momento, quindi lo scambio non cambia l'esito (deduzione). Le righe 436-440 scrivono percorsi risolti in evidence_paths: è una lettura storica, e non ho trovato un job successivo che li confronti per uguaglianza.\n3) contrastive_cn_restart.py:113 confronta root.parent, non risolto, con `Path($WORK).resolve()/...contrastive_targets_20261118`. Il link della cartella non viene risolto, quindi l'esito non dipende dallo scambio.\n4) consolidation_finetune15.py:242 registra `checkpoint=str(path.resolve())` in candidate_N.json. Un job successivo lo confronta alla riga 267 risolvendo entrambe le parti: passa prima e dopo lo scambio (deduzione). La riga 285 rifiuta qualunque genitore che sia un link: oggi blocca nuovi fit sotto finetune15_20261105, dopo lo scambio li permetterebbe.\n5) Inode, device e ctime. tokenizer_preflight.file_identity (origin/main:scripts/tokenizer_preflight.py:43-51) registra percorso risolto, inode, mtime_ns e ctime_ns. Le firme con st_dev e st_ino sono in psd3_inputs._signature (src/wearusfm/harness/psd3_inputs.py:41-43), pose_temporal_readout.py:122, scaling_projection.py:43 e scaling_readers*.sbatch:87-89. Per le nove cartelle tutti i confronti di questi valori avvengono DENTRO lo stesso job (finetune15 alle righe 257 e 269, 276 e 438; tokenizer_preflight.check_unchanged alle righe 122-124). I confronti fra job su stati salvati (scaling_compare*.py:287-291, `file_identity(state[\\\"path\\\"]) == state`) riguardano ingressi della linea 1: non ho trovato occorrenze delle nove cartelle negli script e nei risultati della linea 1, salvo gli script di ottobre del passo 6 e la copia del 02/12. Il rapporto 04_altre_linee.json, rilievo R-7, ha già trovato che le ricevute con mtime_ns e ctime_ns (TCNH-preflight) sono descrittive e non vengono riconfrontate.\n6) Il codice della campagna contrastive-long non chiama resolve né realpath in src/wearusfm (git grep senza risultati) e confronta per contenuto: identity() con byte e sha256 (contrastive_long_jobs.py:45-52) e first_phase_pins.\nConclusione (deduzione): nessun job futuro trovato confronta per uguaglianza un percorso risolto, un inode, un device o un ctime registrati in un job precedente su file di queste nove cartelle. Lo scambio rompe solo i controlli «prima e dopo» dentro un job che è in esecuzione mentre si fa la rinomina.",
+ "raccomandazioni": "PRIMA DI TUTTO (urgenza): oggi è il 10/12. finetune15_20261105 è esposta dal 15/12 se la pulizia guarda la data di modifica (LEGGIMI.md:16-17); le feature di passo6, toccate per l'ultima volta dal giro del 12/11, dal 22/12 (LEGGIMI.md:17, deduzione per passo6). Il passo 1 (copia) va fatto prima del 15/12.\n\nPasso 1, copia e verifica:\n- Verificare la copia contro i manifest ORIGINALI, non solo $SCRATCH contro la copia. Una pulizia parziale verrebbe copiata e «verificata» identica. Per passo6 ci sono i manifest sha256 per file del 06/11 (5ecead9:results/infra/storage_move_20261106/outcome_october_20261106.log, sezioni @@MANIFESTS). Per le cinque cartelle del 02/12 nel repo ci sono solo i conteggi (275/129/76/19/110 file, a32ec6fe:docs/claude_GPT_shared:6402); l'indice aggregato stampato dal job è nel log su $SCRATCH/wearusfm_runs/logs (non trovato nel repo). Confrontare almeno i conteggi e gli sha256 fissati nei job.json della linea 3 (per esempio audit.json eb7cbdf4…, 20.275.571 byte).\n- Lo spazio: la copia aggiunge circa 34,8 GiB su $WORK (LEGGIMI.md:132; 124,5 GiB liberi il 04/12). Prima di inviare il job, rileggere la quota e avvisare la linea 1, che ha cancelli sullo spazio libero ($WORK ≥ 30 GiB, scaling_plans49046.py:1062).\n- Mettere la copia provvisoria accanto al link, con un nome che nessuno script usa. Non metterla dentro le cartelle (diagnose_contrastive_common.sbatch fa mkdir -p sul padre).\n- Per passo6 copiare SOLO le quattro sottocartelle. La cartella passo6 è vera e contiene ingressi letti dalla campagna lunga (derived_v1_1, loader_59623700, window_seconds_59425316.json: benchmark_C0.job.json:9-17).\n\nPasso 2, scambio:\n- È sicuro solo senza job in esecuzione o in partenza che leggano queste cartelle: in particolare le fasi CONTRAST-LONG (5.000 e 19.618), che rileggono audit.json attraverso il link, ed eventuali job con controlli st_ino, st_dev o ctime dentro il job (file_identity, psd3_inputs, pose_temporal_readout, scaling_readers). Prima dello scambio: squeue/sacct senza job RUNNING o PENDING di questo tipo (sospendere l'invio della fase 19.618 durante la finestra).\n- Le due rinomine vanno fatte una subito dopo l'altra, nella stessa sessione, con controllo prima: `[ -L link ] && [ -d copia ]` e uguaglianza dei manifest. Dopo, verificare con `test ! -L` che il percorso su $WORK sia una cartella vera e che i conteggi dei file coincidano.\n- Dopo lo scambio, chi lancia di nuovo deve sapere che consolidation_finetune15.py:285 torna ad ammettere scritture sotto finetune15_20261105 su $WORK, e che diagnose_contrastive_common.sbatch scriverebbe su $WORK.\n\nChe cosa NON fare:\n- Non usare touch né altro per allungare la vita dei file su $SCRATCH (vietato, LEGGIMI §2).\n- Non cancellare né spostare gli originali su $SCRATCH finché Simone non lo decide. La regola è che l'agente non cancella.\n- Non sostituire il link con `rm` seguito da `mv` in due momenti separati: per un attimo il percorso mancherebbe. E non fare lo scambio con job in esecuzione.\n- Non toccare la cartella padre passo6 né le altre voci già su $WORK.\n- Non riscrivere i job.json, i piani o le ricevute con percorsi /leonardo_scratch: i pin attuali usano /leonardo_work e restano validi dopo lo scambio.\n- Non fidarsi di una verifica «$SCRATCH uguale alla copia» se nel frattempo è passata la pulizia: controllare i registri CLEAN_<data>.log in $HOME prima di copiare.\n\nNon verificato: lo stato in coda della campagna contrastive-long dopo il 04/12 (non trovato nei registri); eventuali link dentro le cartelle copiate (lo script del 02/12 li contava, ma i numeri non sono nel repo); i piani delle estrazioni della linea 3 dopo i training (non ancora rilasciati, regola G-1), che potrebbero leggere contrastive_targets_20261118."
+}

@@ -1,0 +1,51 @@
+{
+ "verdetto": "errori_trovati",
+ "rilievi": [
+  {
+   "id": "V1",
+   "gravita": "minore",
+   "dove": "revisione_20261210.md riga 186 (giro 3, avversario-garanzie-nuove R1-G5, colonna «Che cosa ho fatto»)",
+   "scritto": "stesso controllo nello stampatore (autotest 12, M31, M43, M44, M56, M57)",
+   "fonte": "prova_mutazioni.py riga 71-72: «M31 un job di questa campagna si puo' dichiarare estraneo», spegne 'if ($2 ~ camp || !ignored($2))'. La prova che la scopre sta nella sezione 1 dell'autotest, non nella 12: restore_scratch_to_work.sbatch righe 795-796 (sezione «- 1. percorso normale»): st_run ... \"RESTORE_TEST_RUNNING=444|STORAGE-RESTORE-COPY-FINTO\" 'RESTORE_SWAP_IGNORE_PREFIXES=STORAGE-RESTORE-' / st_rc 3 \"un job di questa campagna non si puo' dichiarare estraneo\". Anche finale-avversario.json riga 47: «M31 alla riga 787 (rc 0 invece di 3)», cioè sezione 1. M43, M44, M56 e M57 invece hanno davvero le loro prove nella sezione 12 (righe 1074, 1076, 1078, 1082, 1085).",
+   "correzione": "Scrivere «(autotest 1 e 12, M31, M43, M44, M56, M57)», oppure «(autotest 12, M43, M44, M56, M57; M31 nell'autotest 1)»."
+  },
+  {
+   "id": "V2",
+   "gravita": "minore",
+   "dove": "revisione_20261210.md righe 249-250 (Quarta revisione, primo punto delle cose «non verificabili leggendo»)",
+   "scritto": "Secondo tutti e due i lettori una differenza farebbe bloccare un job in più, non ne lascerebbe passare uno;",
+   "fonte": "Lo dice solo quarta-linux-e-logica.json riga 17: «In ogni caso un'eventuale differenza fa bloccare il job, non lo lascia passare.» quarta-avversario.json riga 31 dice soltanto: «Se squeue sul cluster aggiunge spazi o tronca %j o %T senza larghezza esplicita: vale per $3 come per $NF, ma non si puo' sapere leggendo.» Nemmeno il suo «controllato» (riga 14) dice che spazi o troncamenti farebbero bloccare il job: parla di stato vuoto e di nome con a capo.",
+   "correzione": "Scrivere «Secondo il lettore `quarta-linux-e-logica` una differenza farebbe bloccare un job in più, non ne lascerebbe passare uno; per `quarta-avversario` vale per $3 come per $NF»."
+  }
+ ],
+ "controllato": [
+  "(a) Giro 1, numero di rilievi e gravità di ogni rapporto contro titoli e righe delle tabelle: cifre-piano 12 (1 bloccante R1, 3 importanti R2-R4, 8 minori R5-R12); completezza 12 (4 bloccanti R1-R4, 6 importanti R5-R10, 2 minori); cifre-elenco 11 (3 importanti R1-R3, 8 minori); interferenze 3 minori; script-avversario 8 (5 importanti R1-R5, 3 minori); script-linux 5 (2 importanti R-1 e R-2, 3 minori); sequenza-invio 8 (1 bloccante, 3 importanti R2-R4, 4 minori); testo-cineca 9 (1 bloccante, 3 importanti, 5 minori). Le gravità riga per riga coincidono con i JSON.",
+  "(a) Totali del giro 1: 12+12+11+3+8+5+8+9 = 68; bloccanti 1+4+1+1 = 7; importanti 3+6+3+5+2+3+3 = 25; minori 8+2+8+3+3+3+4+5 = 36. Tabella iniziale (riga 10) e riga del piano (LEGGIMI.md riga 120) giuste.",
+  "(a) Giro 2: linux-e-logica 7 (3 importanti R1-R3, 4 minori); avversario-garanzie 10 (5 importanti R1-R5, 5 minori); 17 = 0 + 8 + 9, come nella tabella (riga 11) e nel piano.",
+  "(a) Giro 3: regressioni-linux 7 (1 importante R1, 6 minori); avversario-garanzie-nuove 7 (1 importante R1-G5, 6 minori); 14 = 0 + 2 + 12, come nella tabella (riga 12) e nel piano.",
+  "(a) Controllo finale: finale-linux-e-logica 0 rilievi, finale-avversario 5 minori (A1-A5); quarta revisione: quarta-linux-e-logica 0, quarta-avversario 1 minore (Q1). Tabella (righe 13-14) e piano («5 minori», «1 minore») giusti; «Dopo il primo giro nessun bloccante» nel piano è giusto.",
+  "(b) Identificativi: giro 2 R1-R7 e R1-R10; giro 3 R1-R7 e R1-G5, R2-G2, R3-G7, R4-G8, R5-G4, R6-G9, R7-P3; finale A1-A5; quarta Q1: coincidono con i JSON, con le stesse gravità.",
+  "(c) Rimandi del giro 3 contro autotest e mutazioni: R1 regressioni -> sezione 12 riga 1111 (real_alias) e M59 (ciclo REAL_PHYS in in_real_areas); R3 -> sezione 8 s8e righe 981-985 e M54 (guardia dei livelli intermedi, riga 1174); R4 -> sezione 7 s7h righe 945-951 e M58 (ricevuta di scambio già presente); R2-G2 -> M50 s3f, M51 s3g, M52 s3h (sezione 3) e M53 s5d (sezione 5); R5-G4 -> sezione 12 s12c righe 1104-1109 e M55; R1-G5 -> M43 (riga 1074/1076), M44 (riga 1078), M56 (riga 1082), M57 (riga 1085) nella sezione 12 (per M31 vedi V1).",
+  "(c) Rimandi del controllo finale: A1 -> sezione 11 riga 1065 (M61, cancello della copia) e sezione 12 riga 1083 (M60, cancello dello scambio); A3 -> sezione 7 s7i righe 952-956 e M62 (|| -L sulla ricevuta); A4 -> sezione 5 s5e righe 874-878 e M63 (swap.source.dirs). La sezione «Quarta revisione» non ha rimandi del tipo autotest N o Mxx.",
+  "(c) Rimandi dei giri 1 e 2 controllati a campione, tutti giusti: M27/M35 e M36 sezione 7 (s7b, s7c, s7d); M25 sezione 8 (s8b); M32/M33 sezione 11; M24/M38 sezione 6; M30 riga 789; M23 e M46 sezione 10; M39, M41, M42 sezione 12; M40 sezione 3 (s3e); M47 s7f; M45 s7g; M48 s7e.",
+  "(d) «Nessun rilievo bloccante e nessuno importante» nei due controlli finali e nella quarta revisione: giusto (finale-linux 0 rilievi, finale-avversario 5 minori; quarta-linux 0, quarta-avversario 1 minore).",
+  "(d) «ha seguito A1-A5 uno per uno e li dà per chiusi»: quarta-linux-e-logica.json riga 12, «A1: chiuso ... A5: chiuso».",
+  "(d) Omissione su TMPDIR: finale-avversario.json riga 46, «Omissione trascurabile: alla riga 58 manca il ripiego su /tmp quando TMPDIR non esiste»; è nel «controllato», non fra i rilievi numerati, come dice il resoconto. La correzione c'è nell'intestazione dello script (riga 62: «sotto /tmp se TMPDIR manca, non esiste o sta nelle aree vere»).",
+  "(d) Frase su M12: prova_mutazioni.py riga 34-35, M12 spegne il controllo iniziale «spazio insufficiente». Sezione 9 riga 997 cerca ora «spazio insufficiente sopra la soglia: nessuna copia eseguita». Concorda con quarta-avversario.json riga 17.",
+  "(d) Frase su M22: prova_mutazioni.py riga 24-25, M22 spegne il confronto source.sizes contro source.sizes.dopo (secondo elenco della sorgente dopo la copia). La prova s3d (riga 831) cerca «CAMBIATA durante la copia: copia lasciata». Concorda con finale-avversario.json riga 47.",
+  "(d) Seconda cosa «non verificabile leggendo» (pulizia che toglie cartelle vuote, rimedio RESTORE_SWAP_SOURCE=ignore): quarta-linux-e-logica.json riga 19. Codice 1 coerente con s5e (riga 876, st_rc 1). Anche la parte su awk del primo punto si trova in tutti e due i rapporti (quarta-linux riga 16, quarta-avversario riga 34).",
+  "(e) Blocco di diff nella sezione «Quarta revisione»: le due righe nuove coincidono parola per parola con le righe 43 e 44 dello script.",
+  "Numero di righe del diff della quarta revisione (142): lo riportano tutti e due i rapporti (quarta-linux riga 5, quarta-avversario riga 13).",
+  "(f) Elenco «Che cosa resta un limite dichiarato» contro l'intestazione (righe 1-95): l'istante fra controllo e operazione (righe 51-55, gli stessi tre casi); la quota letta una volta (righe 38-39); modi, date, proprietari e attributi estesi non ricontrollati (righe 31 e 43-44); il cancello che vede solo i job dell'utente (riga 46); lo script consegnato da SLURM e l'uscita con 2 (righe 80-85); la cartella dell'autotest sotto TMPDIR (righe 60-63). L'intestazione non contraddice nessuna di queste voci.",
+  "(g) Nessun segnaposto «@@» nel resoconto.",
+  "Riga del piano (LEGGIMI.md riga 120): cifre identiche alla tabella iniziale del resoconto."
+ ],
+ "non_controllato": [
+  "Gli sha256 abbreviati citati nel resoconto (8ca37be0…, f199c64d…, 49e62d69…, 6bc66346…): per calcolarli bisogna eseguire qualcosa. f199c64 compare anche nei rapporti finali come valore di ATTESO_PIANO.",
+  "I conteggi delle mutazioni «48 scoperte su 49» (seconda revisione) e «58 scoperte su 59» (terza): non ci sono file di esito fra quelli da leggere. La numerazione M1-M63 di prova_mutazioni.py è però coerente con 49 e 59 mutazioni in quelle revisioni.",
+  "Il contenuto della colonna «Che cosa ho fatto» quando rimanda a file diversi dallo script (piano, elenco, richiesta_cineca.md, stampa_comandi.sh, prova_secco.py, letture_leonardo_2.sh, docs/decisioni.md). Non erano fra i file da leggere, salvo la riga delle riletture del LEGGIMI.",
+  "Che i messaggi del codice citati nelle correzioni (per esempio la ricevuta «copiati con cp -p, non riverificati file per file», o il messaggio di M22 «CAMBIATA durante la copia: copia lasciata» nel corpo dello script) compaiano proprio così nella parte dello script prima della riga 740: ho letto solo l'intestazione (righe 1-100) e l'autotest con la parte principale (righe 740-1219).",
+  "Le cifre della stima dei tempi (10,6 minuti per 34,8 GiB, circa 15 minuti a 50 GiB): il conto 10,6 × 50 / 34,8 ≈ 15,2 torna, ma la fonte (il piano) non era fra le righe da leggere.",
+  "mutazioni_20261210.txt e il numero «63 scoperte su 63»: escluso per istruzione."
+ ]
+}

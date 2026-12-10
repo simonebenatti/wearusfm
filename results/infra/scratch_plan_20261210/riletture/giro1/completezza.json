@@ -1,0 +1,136 @@
+{
+ "verdetto": "rilievi_bloccanti",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "bloccante",
+   "dove": "LEGGIMI.md righe 64-67 e 179-180 (tabella delle prove e dei file); cartella results/infra/scratch_plan_20261210/",
+   "problema": "Tre delle quattro prove citate come evidenza non esistono nella cartella: mutazioni_20261210.txt, prova_secco_20261210.txt, revisione_20261210.md. Non esiste nemmeno letture_leonardo_1.sh, che elenco_scratch.md cita come fonte delle date cartella per cartella. Simone firmerebbe su prove che non può leggere.",
+   "prova": "Read su .../scratch_plan_20261210/mutazioni_20261210.txt, prova_secco_20261210.txt, revisione_20261210.md, letture_leonardo_1.sh: «File does not exist». LEGGIMI r.65: «l'autotest ne scopre 20 su 20 | `mutazioni_20261210.txt`»; r.66: «i due comandi sono accettati ... | `prova_secco_20261210.txt`»; elenco_scratch.md r.15: «(`letture_leonardo_1.sh`, sezione 7)».",
+   "correzione": "Aggiungere i tre file con l'uscita vera (rifacendo mutazioni e prova a secco sulla versione finale dello script) oppure togliere le righe dalla tabella e da §7. In elenco_scratch.md r.15 sostituire letture_leonardo_1.sh con il file che esiste (letture_leonardo_2.sh, sezione 4, che legge atime_min/mtime_min delle nove voci) o aggiungere lo script.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R2",
+   "gravita": "bloccante",
+   "dove": "stampa_comandi.sh riga 7; LEGGIMI.md righe 52, 64, 92-93, 122-123; git status",
+   "problema": "La firma «copre ... lo script al commit indicato da `stampa_comandi.sh`», però lo sha256 approvato non è fissato e lo script non è in nessun commit. Il numero dei controlli dell'autotest non è lo stesso nei due documenti: 112 nel LEGGIMI, 115 nel file dell'autotest. Lo script quindi è cambiato dopo che la tabella è stata scritta, e le mutazioni («20 su 20») si riferiscono a una versione non identificata.",
+   "prova": "stampa_comandi.sh r.7: «ATTESO_PIANO=SHA256_DA_FISSARE»; r.10 rifiuta qualunque sha diverso. LEGGIMI r.64: «112 controlli su 112»; autotest_mac_20261210.txt r.127: «AUTOTEST: 115 controlli riusciti, 0 falliti». Git status iniziale: «?? scripts/slurm/restore_scratch_to_work.sbatch», «?? results/infra/scratch_plan_20261210/».",
+   "correzione": "Committare lo script. Scrivere nel LEGGIMI e in ATTESO_PIANO lo sha256 completo e lo SHA del commit. Rifare autotest e mutazioni su quel file e mettere i loro conteggi nella tabella. Solo allora chiedere la firma sul valore esplicito.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R3",
+   "gravita": "bloccante",
+   "dove": "LEGGIMI.md righe 86-89, 105, 122-123 e 143; stampa_comandi.sh righe 34-41",
+   "problema": "Il perimetro della firma e il preventivo non corrispondono ai comandi che verranno stampati. Il LEGGIMI parla di «fino a tre job swap», con ID ...-a1/-a2/-a3, e di un massimo di 8 core-ore. stampa_comandi.sh produce invece tre tentativi PER GRUPPO su due gruppi, cioè fino a 6 job di scambio con ID diversi (-g1-aN, -g2-aN). Il massimo reale è 7 job × 2 core-ore = 14 core-ore.",
+   "prova": "LEGGIMI r.122: «un job `copy` e fino a tre job `swap`»; r.105: «In tutto al massimo 8 core-ore (una copia e tre tentativi di scambio)»; r.86: «STORAGE-RESTORE-SWAP-20261210-a1». stampa_comandi.sh r.35: «--id STORAGE-RESTORE-SWAP-20261210-g1-a$n» e r.40: «...-g2-a$n», ciascuno dentro «for n in 1 2 3».",
+   "correzione": "Scegliere un solo schema. Se sono due gruppi, scrivere nel LEGGIMI «fino a sei job swap (tre per gruppo), al massimo 14 core-ore», con gli ID -g1-a1…-g2-a3, nella sezione firma, nel preventivo e nella decisione 1. Altrimenti limitare stampa_comandi a tre tentativi in tutto.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R4",
+   "gravita": "bloccante",
+   "dove": "richiesta_cineca.md righe 59-62 e 101-103 (paragrafo di trasparenza); docs/decisioni.md righe 1045-1046",
+   "problema": "Il paragrafo «per trasparenza» che Claude raccomanda di inviare a CINECA è incompleto rispetto al registro. Il 01/10 non c'è stato solo il job: 37 file sono stati toccati a mano dal nodo di login. Inoltre scrive «abbiamo eseguito ... un job», mentre il registro mostra una regola D9 con giri pianificati ogni 21 giorni. Simone manderebbe a CINECA una dichiarazione che il nostro registro smentisce.",
+   "prova": "decisioni.md r.1045: «i 37 file gia' scaduti (tar di emg2qwerty, `.mat` di DB8) toccati subito dal login node; poi il job 59105021». richiesta_cineca.md r.61: «abbiamo eseguito tre volte (1 e 15 ottobre, 12 novembre) un job che aggiornava le date di questi file».",
+   "correzione": "Riscrivere il paragrafo in italiano e in inglese: «il 1 ottobre abbiamo aggiornato a mano dal nodo di login le date di 37 file e poi, il 1 e 15 ottobre e il 12 novembre, con un job, quelle delle cartelle del progetto». Nella scelta 2 di §«Tre scelte tue» dire che la versione corta omette il passaggio dal login.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R5",
+   "gravita": "importante",
+   "dove": "richiesta_cineca.md righe 7-12 e 16-19; citazioni_cineca_esito_20261210.txt riga 32",
+   "problema": "Dalla pagina ISCRA la bozza cita solo la frase favorevole alla richiesta per e-mail. Omette la frase della stessa pagina, già raccolta, secondo cui lo spazio disco va chiesto con un progetto Class D. Simone decide se mandare la richiesta senza sapere che CINECA potrebbe rispondere con un rinvio al Class D.",
+   "prova": "citazioni_cineca_esito_20261210.txt r.32: «ISCRA applicants MUST apply for disk space trough the CLASSD ISCRA Projects» (iscra-users-guidelines). richiesta_cineca.md cita da quella pagina solo «If special storage requirements are necessary please mention only request for SCRATCH and/or WORK area...».",
+   "correzione": "Riportare la frase in «A chi e come» e aggiungere fra le scelte di Simone: chiedere l'estensione di $WORK come richiesta principale oppure aprire subito anche un Class D. Nel testo, il Class D non va presentato solo come domanda per i grezzi.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R6",
+   "gravita": "importante",
+   "dove": "LEGGIMI.md righe 128-129; richiesta_cineca.md righe 26-29 e 67-70; elenco_scratch.md sezioni F e G",
+   "problema": "Ciò che «deve durare» (793,8 GiB) è definito in modo contraddittorio. Il LEGGIMI e la lettera a CINECA ci mettono tutto wearusfm_runs (374,3 GiB) e SEEDS. L'elenco invece classifica SEEDS come riscaricabile, circa 171 GiB di cache come rigenerabili con calcolo e diag (30,2 GiB) come non classificata. La dimensione richiesta (2 TiB) poggia su una somma che i nostri documenti non giustificano.",
+   "prova": "LEGGIMI r.129: «ci stanno i 793,8 GiB che devono durare: corpus processato, risultati e checkpoint, SEEDS»; elenco_scratch.md r.116: «55,6 GiB. Si riscarica»; r.121: «Cache e feature che si rifanno con calcolo: circa 171 GiB»; r.152: «non la classifico».",
+   "correzione": "Nella lettera e nel LEGGIMI separare «unico» (A + B + C, circa 153 GiB più il processato) da «rigenerabile con costo» (G, SEEDS, diag). Ricalcolare la richiesta oppure dichiarare in modo esplicito che comprende anche le cache per risparmiare calcolo.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R7",
+   "gravita": "importante",
+   "dove": "LEGGIMI.md §5 (decisioni 1-7) e §2 «Se qualcosa va storto» righe 112-116",
+   "problema": "Mancano decisioni che il piano dà per scontate: (a) chi cancella le copie provvisorie fallite e i vecchi link in vecchi_link/ («non la cancello io», senza dire chi); (b) che cosa si fa dei 34,8 GiB rimasti doppi su SCRATCH dopo lo scambio, lasciati alla pulizia in modo implicito; (c) che cosa succede al piano se il progetto finisce il 07/01/2027, quando l'estensione chiesta vale «fino alla fine del progetto» e SEEDS è esposto dall'11/01; (d) che cosa fanno da subito le linee che scrivono su SCRATCH per l'istruzione del 27/11. La (d) è chiusa dentro la decisione 3, che unisce due scelte e non si risolve con un sì o un no.",
+   "prova": "LEGGIMI r.113: «finché qualcuno non decide: non la cancello io»; r.116: «La sorgente su `$SCRATCH` resta finché la pulizia di CINECA non la toglie»; r.147-149 (decisione 3: sospensione D9 + regola nuova + istruzione del 27/11); richiesta_cineca.md r.75: «fino alla fine del progetto».",
+   "correzione": "Aggiungere decisioni sì/no separate: 3a sospendere D9; 3b regola «unico su $WORK a fine job» per le linee; 8 «le copie provvisorie fallite le cancella Simone a mano dopo l'ispezione»; 9 «dopo lo scambio le sorgenti su SCRATCH si lasciano scadere (nessuna cancellazione)»; 10 «se il progetto non è prorogato, entro il 07/01 ...».",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R8",
+   "gravita": "importante",
+   "dove": "LEGGIMI.md §1 punto 2 e §5; elenco_scratch.md sezioni B, D, E, G, I",
+   "problema": "Dal 22/12 il piano non protegge e non indica come rischio accettato (nessuna decisione lo chiede): i grezzi (1.119,7 GiB, «tutti esposti dal 22/12»); la parte del processato non letta dal 12/11, la cui perdita rompe manifest-v1; diag (30,2 GiB); le cache G; i checkpoint B. Per questi ultimi il secondo job non è pronto e richiede il login aperto. Manca anche il caso in cui Leonardo resti chiuso oltre il 22/12 con la pulizia attiva.",
+   "prova": "elenco_scratch.md r.95: «Nessuno è stato letto dopo il 12/11: sono tutti esposti dal 22/12»; r.75: «la parte in uso resta viva da sola» (la parte non in uso non è trattata); r.78: «il loader si fermerebbe e servirebbe un manifest nuovo»; LEGGIMI r.166: «Non so se durante la sospensione sia attiva»; r.168-169: job per runs/ non preparato.",
+   "correzione": "Aggiungere al LEGGIMI una tabella «esposto dal 22/12, non protetto da questo piano» con GiB, costo per riottenerlo e la richiesta esplicita a Simone di accettarne il rischio, voce per voce o in blocco. Aggiungere la condotta se il login è ancora chiuso al 22/12 (data mover sì/no).",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R9",
+   "gravita": "importante",
+   "dove": "restore_scratch_to_work.sbatch righe 353, 373, 377, 398; LEGGIMI.md righe 83, 144-146; stampa_comandi.sh righe 24 e 30-41",
+   "problema": "La decisione 2 promette che i nomi dei job dell'altro progetto «restano nella ricevuta su $WORK, non nel repo». Però il passo 3 porta le ricevute sul Mac, e i log del job e il dry-run dal login stampano i nomi di TUTTI i job in esecuzione. Inoltre stampa_comandi non prevede RESTORE_SWAP_IGNORE_REGEX: se Simone dice sì, la regex che contiene il prefisso dell'altro progetto finirebbe nel comando del submitter (dedotto: anche nel ledger, che viene copiato nel repo).",
+   "prova": "sbatch r.373: «sed 's/^/   in esecuzione: /'»; r.398: «job dell'utente in esecuzione ora (swap si fermerebbe):»; r.353: «job in esecuzione dichiarati estranei ...: ${IGNORED_NAMES:-nessuno}» nella ricevuta; LEGGIMI r.83: «porto sul Mac ricevute e manifest».",
+   "correzione": "Nel LEGGIMI: le ricevute di scambio e i log si filtrano prima del commit, come fa letture_leonardo_2.sh sezione 6, oppure non si committano. Il dry-run su login va rediretto in un file locale non committato. Se la decisione 2 è sì, aggiungere a stampa_comandi la regex senza virgole e verificare che il ledger copiato nel repo non la contenga.",
+   "sicurezza": "dedotto"
+  },
+  {
+   "id": "R10",
+   "gravita": "importante",
+   "dove": "LEGGIMI.md §2 «Preventivo» righe 95-108; CLAUDE.md sezioni «Progetto FM sEMG» e «Leonardo»",
+   "problema": "Il preventivo non dice quanto resta del budget del passo: non esiste un budget registrato per la campagna infra_storage_20261210 («il saldo del progetto non l'ho potuto rileggere»). Le soglie del job (MIN_FREE_KB = 40 GiB lasciati liberi, conteggi e byte attesi delle nove voci, criteri di accettazione) non risultano registrate in docs/decisioni.md prima del lancio, come le regole chiedono.",
+   "prova": "CLAUDE.md: «Ogni richiesta di conferma per un job dichiara ... quanto resta del budget del passo» e «ogni soglia sperimentale si scrive in `docs/decisioni.md` e si committa PRIMA di lanciare»; sbatch r.89: «MIN_FREE_KB=41943040   # 40 GiB»; LEGGIMI r.106: «il saldo del progetto non l'ho potuto rileggere».",
+   "correzione": "Aggiungere a docs/decisioni.md, nello stesso commit dello script, una voce con: budget della campagna (per esempio «tetto 14 core-ore CPU, 0 GPU-ore»), residuo dopo l'invio, soglia dei 40 GiB, criteri di riuscita del passo 3 e regola dei tre tentativi. Citarla nel LEGGIMI.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R11",
+   "gravita": "minore",
+   "dove": "LEGGIMI.md righe 55-58, 86-88; CLAUDE.md tabella delle linee",
+   "problema": "Lo scambio del gruppo 2 cambia gli ingressi della campagna in corso della linea 3, il cui operatore è GPT. Il piano lo affida a un «d'accordo con il suo operatore» senza dire chi è l'operatore di questo job infrastrutturale, né come e dove si registra l'accordo. Due effetti sul comportamento del codice di altre linee (consolidation_finetune15.py accetterebbe la scrittura; diagnose_contrastive_common.sbatch scriverebbe su $WORK) sono descritti ma non sono presentati come decisione.",
+   "prova": "LEGGIMI r.57-58: «`consolidation_finetune15.py` oggi rifiuta di scrivere ... e dopo lo accetterebbe; `diagnose_contrastive_common.sbatch` scriverebbe su `$WORK` invece che su `$SCRATCH`»; r.87-88: «d'accordo con il suo operatore».",
+   "correzione": "Scrivere «operatore del job: Claude (infrastruttura, nessuna linea)», chiedere a GPT logcontrast una voce di registro con la finestra concordata per il gruppo 2 e aggiungere una decisione sì/no sui due cambi di comportamento.",
+   "sicurezza": "verificato_sul_file"
+  },
+  {
+   "id": "R12",
+   "gravita": "minore",
+   "dove": "LEGGIMI.md e elenco_scratch.md, passim",
+   "problema": "Sigle e riferimenti non spiegati costringono a chiedere: D9, D3, 2C, passo6, T100-G/L/LQ, T25-L, EPN15, R3c, B19618, manifest-v1, SEEDS, «cancello della linea 1», «data mover», «ricevuta», `saldo -b`. Mancano anche il significato dei codici d'uscita (sono solo nello script) e il punto in cui leggere le date cartella per cartella.",
+   "prova": "LEGGIMI r.108: «(il cancello della linea 1 ne chiede 30)»; r.147: «regola D9»; elenco_scratch.md r.29: «checkpoint di 2C»; r.52: «`pilot_posa` (R3c, B19618)».",
+   "correzione": "Aggiungere in testa al LEGGIMI un glossario di una riga per sigla e una riga con i codici 0-4 del job.",
+   "sicurezza": "verificato_sul_file"
+  }
+ ],
+ "controllato": [
+  "Uscite del job fuori dalla working tree del repo: log in /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs (sbatch r.10-11), ricevute in $WORK/wearusfm_runs/results/storage_restore_20261210 (r.662), copie provvisorie accanto ai link sotto wearusfm_runs/results",
+  "Nessun touch nello script: copy usa cp -R -p e swap solo mv; la sorgente su SCRATCH non viene rinominata né rimossa (sbatch r.242, 336-338)",
+  "Nessun retry automatico: fermata alla prima voce fallita (r.294, 382) e codici d'uscita distinti (r.56-57)",
+  "Risorse dichiarate coerenti fra LEGGIMI, intestazione SBATCH e stampa_comandi: lrd_all_serial, 2 CPU, 4G, 1 h, 0 GPU-ore, --no-requeue",
+  "Soglia di spazio: 34,8 + 40 = 74,8 GiB (LEGGIMI r.79) coerente con MIN_FREE_KB=41943040 kB",
+  "Date di esposizione: 12/11 + 40 giorni = 22/12; mtime 05/11 + 40 giorni = 15/12; accesso 02/12 + 40 giorni = 11/01, coerenti con la nota del 04/12",
+  "Numeri della lettera a CINECA (363,9 / 374,3 / 55,6 / 1.119,7 / 1.913,6; 899,5 e 124,5 GiB) coerenti con la nota del 04/12 §4",
+  "Elenco chiuso delle nove voci identico fra sbatch (ALL_SPECS), letture_leonardo_2.sh §4 e gruppi G1/G2 di stampa_comandi",
+  "Autotest Mac: 115 controlli su 115 nel file autotest_mac_20261210.txt",
+  "Cancellazioni dell'agente limitate ai temporanei dell'autotest (rm -rf del sandbox protetto da segnaposto, r.626; rm -f del file temporaneo in /tmp nel passo 0b)",
+  "Citazioni CINECA: 43 righe TROVATA nel file citazioni_cineca_esito_20261210.txt",
+  "Regola D9 in decisioni.md r.1332 e origine del 01/10 (r.1035-1050) lette"
+ ],
+ "non_controllato": [
+  "Comportamento dello script su Linux/GNU/Lustre e dalla copia nello spool di SLURM (non eseguibile qui; nessuna esecuzione per i divieti)",
+  "Contenuto di rapporti_agenti/ e di citazioni_cineca.json (non letti)",
+  "Se il submitter scrive nel ledger la stringa --export completa (scripts/submit_job.py non letto): il rilievo R9 sulla regex nel ledger è dedotto",
+  "Stato reale su Leonardo (link, quota, nuove uscite dal 04/12): login chiuso, nessun accesso per divieto",
+  "Se le letture di verifica (sha256 della sorgente in copy e swap, sha256sum di pose_stats.json in letture_leonardo_2.sh) siano considerate da CINECA metodi «simili» a touch: aggiornano l'accesso come effetto secondario, la guida non ne parla",
+  "Contenuto di docs/fatti_da_verificare.md e del registro condiviso (non richiesti)",
+  "Esistenza dei manifest del 06/11 in $WORK/wearusfm_runs/results/storage_move_20261106 con i nomi che lo script si aspetta (tag con '__')"
+ ]
+}

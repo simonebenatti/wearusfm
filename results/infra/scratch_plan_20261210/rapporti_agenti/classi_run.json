@@ -1,0 +1,936 @@
+{
+ "voci": [
+  {
+   "percorso": "wearusfm_runs/runs",
+   "mib": 121250,
+   "che_cosa": "Cartella dei run di training (checkpoint, ricevute, log dei run) messa su $SCRATCH dal 04/10, quando $WORK era pieno. Il 04/12 conteneva 462 file. Run che i documenti collocano su $SCRATCH/wearusfm_runs/runs (elenco ricavato dai percorsi citati; che ognuno ci sia ancora non è verificato): sanity_0410; rvq_diag_channel_0410; w1_psd_0710; step1_smoke_0710; w1_collaudo_0710; step1_ab_0810; w1gd_1410; w1cat_1510; w1pf_1510; w1cal; w1arm; w1arm_collaudo; infra1_ddp_1210; pilot_obiettivi; pilot_obiettivi_collaudo; pilot_posa; pilot_posa_collaudo; tokenizer_20261102; tokenizer_20261103 (T100-G, T100-L, T25-L); consolidation_20261104/T100-G; logsquare_20261104; logsquare_20261105 (T100-LQ); scaling_300m_20261104 (T100-G-300M-5000, -19618-from5000 nelle versioni base, v2 e v3, production_memory_v1); scaling_49046_20261118 (T100-G-300M-39237, T100-G-300M-49046). Per i run scritti come su $WORK vedi le voci step2c_1410 e sanity_0310. Il peso di ogni run non è scritto (non trovato); unica stima: w1cal «3 x 1,4 GB di checkpoint».",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Solo in parte. Su $WORK ci sono le copie persistenti dei checkpoint 30M T100-G (dosi 19.618, 39.237 e 49.046, più 30.000) e i tre checkpoint del 300M (19.618, 39.237 e 49.046) in $WORK/wearusfm_runs/results/scaling_49046_20261118/archive. Per tutti gli altri run: nessuna copia trovata.",
+   "come_si_riottiene": "Non si riottiene: bisognerebbe ripetere i training. Le voci per run qui sotto riportano copie e costi quando sono scritti.",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1594",
+     "citazione": "`$SCRATCH/wearusfm_runs/runs/`**: fuori dal repo, senza quota, cancellazione automatica a 40 giorni"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/letture_leonardo_3_20261204.txt",
+     "riga": "79",
+     "citazione": "wearusfm_runs/runs: file=462"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "125",
+     "citazione": "Uscite dei job dal 27/11 («le prossime cose salvale su scratch») e cartelle di run: da classificare linea per linea"
+    }
+   ],
+   "letto_da": "Linea 1: il 300M a 49.046 «letto dal percorso di training su SCRATCH» (catena conclusa il 03/12). Linea 2 (protocollo appaiato sulla posa reale): il 30M a 49.046 (sha bfa6141f), di cui esiste una copia su $WORK. Per gli altri run nessun job corrente trovato.",
+   "costo_o_tempo": "Vedi le voci per run",
+   "linea_o_proprietario": "Più linee (vedi le voci per run)",
+   "dubbi": "L'elenco viene dai percorsi citati nei documenti, non da un ls della cartella. Alcuni run (collaudi, tentativi falliti) potrebbero essere stati cancellati o non aver mai scritto nulla."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/scaling_49046_20261118",
+   "mib": 0,
+   "che_cosa": "Training del 300M (T100-G-300M), segmenti 39.237 e 49.046 della linea 1 (scaling, dose 49.046), di novembre 2026.",
+   "classe": "gia_copiato_altrove",
+   "copia_altrove": "Su $WORK/wearusfm_runs/results/scaling_49046_20261118/archive ci sono tre checkpoint (19.618, 39.237 e 49.046) da 4.673.783.740 byte; lo sha256 del 49.046 coincide con quello della ricevuta.",
+   "come_si_riottiene": "Dall'archivio su $WORK, per i soli checkpoint. Eventuali altri file del run (stato del run, log) non risultano copiati.",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "6410",
+     "citazione": "tre checkpoint (19.618, 39.237, 49.046) da 4.673.783.740 byte su `$WORK/wearusfm_runs/results/scaling_49046_20261118/archive`"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "6411",
+     "citazione": "300M letto dal percorso di training su SCRATCH"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "6455",
+     "citazione": "Linea 1 (dose 49.046): catena operativa CONCLUSA, confronto finale raccolto"
+    }
+   ],
+   "letto_da": "Le estrazioni della linea 1 del 02/12 hanno letto il percorso su SCRATCH; la catena è conclusa il 03/12. Nessun job successivo trovato.",
+   "costo_o_tempo": "Per il reinvio del segmento 2: «10 ore, 4 GPU». Il totale in GPU-ore del 300M non è stato trovato.",
+   "linea_o_proprietario": "Linea 1 (scaling 30M/300M), operatore Claude",
+   "dubbi": "Che l'archivio contenga proprio il 19.618 del 300M (e non quello del 30M) è una mia deduzione dal contesto. Se servono file del run diversi dai checkpoint, chiedere alla linea 1."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/scaling_300m_20261104",
+   "mib": 0,
+   "che_cosa": "Training del 300M del 04-08/11: T100-G-300M-5000 (run scientifico a 5000 passi), T100-G-300M-19618-from5000 nelle versioni base, v2 e v3 (continuazioni), production_memory_v1.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Il checkpoint 19.618 del 300M è probabilmente nell'archivio $WORK/.../scaling_49046_20261118/archive (deduzione). Per il 5000 e per gli altri tentativi nessuna copia trovata.",
+   "come_si_riottiene": "Solo ripetendo il training.",
+   "prove": [
+    {
+     "fonte": "docs/scaling_300m_scientific5000_execution_20261104.md (origin/main)",
+     "riga": "61",
+     "citazione": "Run: `/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/scaling_300m_20261104/T100-G-300M-5000`"
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "6846",
+     "citazione": "training fallito 0,228 GPU-ore e 1,82 core-ore (tetto del training 59 GPU-ore)"
+    }
+   ],
+   "letto_da": "non trovato (nessun job corrente)",
+   "costo_o_tempo": "Tetto del training 59 GPU-ore (riferito alla continuazione 19.618); costo effettivo del 5000 non trovato",
+   "linea_o_proprietario": "Linea 1 (scaling)",
+   "dubbi": "Chiedere alla linea 1 se il 300M-5000 e le versioni v1 e v2 servono ancora o si possono lasciare scadere."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/consolidation_20261104",
+   "mib": 0,
+   "che_cosa": "Continuazione del teacher 30M T100-G (consolidamento lungo) fino a 49.046 passi, novembre 2026. È il «30M» della linea 1.",
+   "classe": "gia_copiato_altrove",
+   "copia_altrove": "Su $WORK/wearusfm_runs/results/consolidation_20261104/continuation/checkpoints ci sono le copie persistenti 19.618, 39.237 e 49.046 (sha bfa6141f…), da 454.381.728 byte ciascuna.",
+   "come_si_riottiene": "Dalla copia su $WORK, verificata con gli hash.",
+   "prove": [
+    {
+     "fonte": "results/infra/consolidation_20261104/continuation_plan.json (origin/main)",
+     "riga": "32",
+     "citazione": "\"persistent_root\": \"/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/consolidation_20261104/continuation/checkpoints\""
+    },
+    {
+     "fonte": "docs/consolidation_long_execution_20261105.md (origin/claude/consolidation-long-exec-20261105)",
+     "riga": "23",
+     "citazione": "Hash riletti sulle copie persistenti in WORK, identici alle ricevute del runtime17dd455."
+    },
+    {
+     "fonte": "docs/consolidation_long_execution_20261105.md (origin/claude/consolidation-long-exec-20261105)",
+     "riga": "20",
+     "citazione": "totale25,283333GPUh"
+    }
+   ],
+   "letto_da": "Linea 2, protocollo appaiato WearUsFM/TEMPONet sulla posa reale (checkpoint sha bfa6141f); linea 1, controllo 30M.",
+   "costo_o_tempo": "25,28 GPU-ore (i tre segmenti)",
+   "linea_o_proprietario": "Linea 2 (consolidamento lungo) e linea 1",
+   "dubbi": "Le ricevute puntano al percorso su SCRATCH (receipt 49046, riga 7): se un job futuro rilegge quel percorso, va reindirizzato alla copia su $WORK."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/tokenizer_20261103",
+   "mib": 0,
+   "che_cosa": "Training dei bracci del tokenizer del 03/11: T100-G, T100-L, T25-L. Il checkpoint 19.618 di T100-G è il punto di partenza del consolidamento a 30M.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Il checkpoint 19.618 di T100-G ha una copia persistente su $WORK (checkpoint_step0019618.pt della continuazione: deduzione dalla tabella delle copie). Per T100-L e T25-L nessuna copia trovata.",
+   "come_si_riottiene": "Solo ripetendo il training.",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "7071",
+     "citazione": "`$SCRATCH/wearusfm_runs/runs/tokenizer_20261103/<braccio>/`: scratch a cancellazione automatica dopo 40 giorni (dal 03/11: 13/12/2026)"
+    },
+    {
+     "fonte": "results/infra/consolidation_long_20261105/continuation/30000/launch.json (origin/main)",
+     "riga": "82",
+     "citazione": "runs/tokenizer_20261103/T100-G/checkpoint_step0019618.pt"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Linea tokenizer / scaling (Claude e GPT)",
+   "dubbi": "Chiedere alla linea tokenizer se T100-L e T25-L servono ancora."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/tokenizer_20261102",
+   "mib": 0,
+   "che_cosa": "Run T100-G, T100-L e T25-L del 02/11 (tentativo che precede tokenizer_20261103), citati nel confronto frontend_window100.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo il training",
+   "prove": [
+    {
+     "fonte": "results/infra/frontend_window100_20261102/comparison_configurations.json (origin/main)",
+     "riga": "25",
+     "citazione": "sbenatti/wearusfm_runs/runs/tokenizer_20261102/T25-L"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Linea tokenizer",
+   "dubbi": "Non è chiaro se questi run siano stati conclusi o sostituiti da quelli del 03/11."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/logsquare_20261104",
+   "mib": 0,
+   "che_cosa": "Training T100-LQ (log-square) del 04/11. È fallito: nel repo c'è la cartella failure_63532335_20261105.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Non serve rifarlo se è stato superato dal run del 05/11 (deduzione)",
+   "prove": [
+    {
+     "fonte": "docs/logsquare_training_execution_20261104.md (origin/main)",
+     "riga": "62",
+     "citazione": "wearusfm_runs/runs/logsquare_20261104/T100-LQ"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Linea logsquare",
+   "dubbi": "Confermare con la linea logsquare che il run è stato abbandonato."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/logsquare_20261105",
+   "mib": 0,
+   "che_cosa": "Training T100-LQ del 05/11, completato a 5000 passi, poi valutato (logsquare_evaluation_20261105).",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo il training",
+   "prove": [
+    {
+     "fonte": "results/infra/logsquare_evaluation_20261104/extraction_plan.json (origin/main)",
+     "riga": "100",
+     "citazione": "sbenatti/wearusfm_runs/runs/logsquare_20261105/T100-LQ"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Linea logsquare",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/pilot_obiettivi",
+   "mib": 0,
+   "che_cosa": "Pilot degli obiettivi, 24-25/10: 4 tronchi a 30M (R0, R1, R2, R5) a 49.046 passi e 4 rami a 1 epoca.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo i training",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "3449",
+     "citazione": "run e checkpoint su `$SCRATCH/wearusfm_runs/runs/pilot_obiettivi/`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "48 GPU-ora prenotate per ogni tronco e 9 per ogni ramo (prenotazioni, non consuntivo)",
+   "linea_o_proprietario": "Pilot obiettivi (Claude, ottobre)",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/pilot_posa",
+   "mib": 0,
+   "che_cosa": "Pilot della posa, 26-29/10: run PILOT-POSA-R3C-ancore-30M-s0 e braccio B (b19618).",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo i training",
+   "prove": [
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "635",
+     "citazione": "sbenatti/wearusfm_runs/runs/pilot_posa/PILOT-POSA-R3C-ancore-30M-s0"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Pilot posa (Claude)",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/w1arm",
+   "mib": 0,
+   "che_cosa": "Bracci della finestra 1 (W1ARM-*-30M-s0), 21-22/10.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo i training",
+   "prove": [
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "312",
+     "citazione": "sbenatti/wearusfm_runs/runs/w1arm/W1ARM-A-30M-s0"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Finestra 1 (Claude)",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/w1cal",
+   "mib": 0,
+   "che_cosa": "Run della calibrazione C1-C4, 16-22/10.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo i training",
+   "prove": [
+    {
+     "fonte": "docs/calibrazione_c1_c4_piano.md (origin/main)",
+     "riga": "62",
+     "citazione": "| Run | `$SCRATCH/wearusfm_runs/runs/w1cal/<run>` | 3 x 1,4 GB di checkpoint |"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Calibrazione finestra 1",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/sanity_0410",
+   "mib": 0,
+   "che_cosa": "Sanity JEPA vero del 04/10 (job 59318048, 10.000 passi). Il teacher EMA finale è la baseline dello step 1 (sha fa7b5a7a…).",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo il training",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1668",
+     "citazione": "**Sanity JEPA vero sottomesso: job 59318048**"
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1594",
+     "citazione": "cancellazione automatica a 40 giorni, che per un sanity non pesa"
+    }
+   ],
+   "letto_da": "non trovato (era l'ingresso di p1_sanity_0410, p2_sanity_0410 e step1_probe_sanity_0410_0810)",
+   "costo_o_tempo": "«sanity (~7)» GPU-ore (stima)",
+   "linea_o_proprietario": "Passo 5-6 (Claude, ottobre)",
+   "dubbi": "La decisione del 04/10 lo dichiara sacrificabile; chiedere a Simone se vale ancora."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/step1_ab_0810",
+   "mib": 0,
+   "che_cosa": "I quattro teacher dell'A/B dello step 1, 08/10 (per esempio B_seed0).",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Solo ripetendo i training",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "578",
+     "citazione": "quattro teacher dell'A/B stanno in `$SCRATCH/wearusfm_runs/runs/step1_ab_0810`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Step 1",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/w1cat_1510",
+   "mib": 0,
+   "che_cosa": "Collaudo delle catene w1cat-T e w1cat-B, 15/10 (sono l'ingresso di w1sel_1610).",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo il collaudo",
+   "prove": [
+    {
+     "fonte": "results/infra/w1cat_estimate_20261015.json (origin/main)",
+     "riga": "34",
+     "citazione": "runs/w1cat_1510/w1cat-T"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Finestra 1",
+   "dubbi": "È un collaudo: probabilmente non serve conservarlo (deduzione)."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/w1gd_1410",
+   "mib": 0,
+   "che_cosa": "Collaudo w1gd del 14/10 (data_b32).",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo il collaudo",
+   "prove": [
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "170",
+     "citazione": "sbenatti/wearusfm_runs/runs/w1gd_1410/data_b32"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Finestra 1",
+   "dubbi": "È un collaudo"
+  },
+  {
+   "percorso": "wearusfm_runs/runs/w1pf_1510",
+   "mib": 0,
+   "che_cosa": "Collaudo w1pf del 15/10 (audit_b64a2).",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo il collaudo",
+   "prove": [
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "186",
+     "citazione": "sbenatti/wearusfm_runs/runs/w1pf_1510/audit_b64a2"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Finestra 1",
+   "dubbi": "È un collaudo"
+  },
+  {
+   "percorso": "wearusfm_runs/runs/w1_psd_0710",
+   "mib": 0,
+   "che_cosa": "Collaudo PSD del 07/10 (≤0,5 GPU-ore). Nella stessa famiglia di collaudi del 07/10 ci sono anche step1_smoke_0710 e w1_collaudo_0710.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo il collaudo",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "2196",
+     "citazione": "RunPSD:`/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/w1_psd_0710/`."
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "2197",
+     "citazione": "RunSmoke:`/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/step1_smoke_0710/`."
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "2088",
+     "citazione": "`$SCRATCH/wearusfm_runs/runs/w1_collaudo_0710`. In dipendenza `afterok` dal job delle scale."
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "≤0,5 GPU-ore (tetto del collaudo PSD)",
+   "linea_o_proprietario": "Finestra 1 / step 1",
+   "dubbi": "Collaudi: probabilmente sacrificabili (deduzione)"
+  },
+  {
+   "percorso": "wearusfm_runs/runs/rvq_diag_channel_0410",
+   "mib": 0,
+   "che_cosa": "Diagnosi dell'RVQ per canale del 04/10.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo la diagnosi",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1685",
+     "citazione": "Cartella `$SCRATCH/wearusfm_runs/runs/rvq_diag_channel_0410`."
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Passo 6",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/runs/infra1_ddp_1210",
+   "mib": 0,
+   "che_cosa": "Collaudo dell'infrastruttura GPU 1 (DDP), 12/10.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "Il rapporto è nel repo: results/infra/collaudo_infra_gpu_1_1210.json (origin/main)",
+   "come_si_riottiene": "Ripetendo il collaudo",
+   "prove": [
+    {
+     "fonte": "docs/collaudo_infra_gpu_1.md (origin/main)",
+     "citazione": "wearusfm_runs/runs/infra1_ddp_1210"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Infrastruttura",
+   "dubbi": "Numero di riga non annotato. È un collaudo: probabilmente sacrificabile."
+  },
+  {
+   "percorso": "wearusfm_runs/runs/pilot_obiettivi_collaudo",
+   "mib": 0,
+   "che_cosa": "Collaudi del pilot degli obiettivi (PILOTC-*), del pilot della posa (pilot_posa_collaudo, PILOTC-POSA-R3-30M-s0) e dei bracci (w1arm_collaudo, W1ARMC-*), ottobre. Sotto questo percorso sono raccolte tre cartelle: anche runs/pilot_posa_collaudo e runs/w1arm_collaudo.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Ripetendo i collaudi",
+   "prove": [
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "512",
+     "citazione": "runs/pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0"
+    },
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "654",
+     "citazione": "runs/pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0"
+    },
+    {
+     "fonte": "results/infra/coordinamento_claude/ledger_copia.tsv (origin/main)",
+     "riga": "308",
+     "citazione": "runs/w1arm_collaudo/W1ARMC-JEPA-only-30M-s0"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Pilot (Claude)",
+   "dubbi": "Collaudi: probabilmente sacrificabili (deduzione)"
+  },
+  {
+   "percorso": "wearusfm_runs/runs/step2c_1410",
+   "mib": 0,
+   "che_cosa": "Checkpoint dello step 2c del 14/10 (2,15 GiB, di cui 0,43 del collaudo). Per i documenti sta su $WORK, NON su $SCRATCH. Lo stesso vale per sanity_0310 e sanity_0310_c3 (il sanity del 03/10).",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "Il run stesso è su $WORK/wearusfm_runs/runs/step2c_1410: 87 citazioni con prefisso $WORK, nessuna con prefisso $SCRATCH",
+   "come_si_riottiene": "Non riguarda $SCRATCH",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "7968",
+     "citazione": "`wearusfm_runs/runs/step2c_1410`, 2,15 GiB di checkpoint, di cui 0,43 del collaudo"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1402",
+     "citazione": "cartella `$WORK/wearusfm_runs/runs/sanity_0310/`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Step 2c",
+   "dubbi": "L'inventario della riga 7968 è un inventario di $WORK (deduzione dal contesto). Se c'è anche una copia su $SCRATCH, non è documentata."
+  },
+  {
+   "percorso": "wearusfm_runs/diag",
+   "mib": 30896,
+   "che_cosa": "Diagnosi della linea 1 (scaling 300M), dall'08/11. Contiene fixedeval_19618_20261108_gpu (4,4 GB di copie del checkpoint) e le fixture della diagnosi d'identità di P1 del 16/11 (scaling_p1_identity_20261116_v1, al massimo 32 GB di fixture scritte). Il 04/12 c'erano 26 file, il più vecchio dell'08/11.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "I dump piccoli sono su $WORK/wearusfm_runs/diag/scaling_300m_20261104/fixedeval_19618_20261108{,_b,_c} (419 MB). Rapporti ed eventi della diagnosi P1 sono nel repo: results/infra/scaling_300m_20261104/p1_recovery_20261116/evidence (ramo scaling).",
+   "come_si_riottiene": "Sono copie di checkpoint e fixture sintetiche: si rifanno rilanciando la diagnostica (scripts/scaling_p1_identity_diagnostic.py, scripts/scaling_p1_diagnostic_launch.py). Le conclusioni sono già registrate.",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "6845",
+     "citazione": "`$SCRATCH/wearusfm_runs/diag/.../fixedeval_19618_20261108_gpu` (4,4 GB, copie del checkpoint; cancellazione automatica a 40 giorni)"
+    },
+    {
+     "fonte": "docs/reviews/scaling_p1_identity_diagnostic_protocol_20261116.md (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "28",
+     "citazione": "Directory nuova sotto SCRATCH/`wearusfm_runs/diag`, massimo 32 GB di"
+    },
+    {
+     "fonte": "scripts/scaling_p1_collect_run.py (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "17",
+     "citazione": "wearusfm_runs/diag/scaling_p1_identity_20261116_v1"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "Diagnosi dell'08/11: 0,153 GPU-ore. Diagnostica P1: tetto 0,5 GPU-ore.",
+   "linea_o_proprietario": "Linea 1 (scaling), Claude e GPT",
+   "dubbi": "4,4 GB + 32 GB non fanno i 30,2 GiB misurati: il contenuto esatto non è verificato. Chiedere conferma alla linea 1 prima di considerarla sacrificabile."
+  },
+  {
+   "percorso": "wearusfm_runs/pilot_obiettivi_20261024",
+   "mib": 20719,
+   "che_cosa": "Cache delle feature P1/P2 estratte dai checkpoint_postdecay dei tronchi del pilot degli obiettivi (25/10), per braccio ed epoca (features/<braccio>-e2/<p1|p2>).",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "I rapporti delle sonde sono su $WORK/wearusfm_runs/results/pilot_obiettivi_20261024/, sul Mac in ~/wearusfm_local/pilot_obiettivi_20261024/ e nel repo in results/pilot_obiettivi_20261024. Le feature stesse non hanno copia.",
+   "come_si_riottiene": "Rifacendo le estrazioni con scripts/channel_readout.py (checkout 705ec04) dai checkpoint in runs/pilot_obiettivi, che però sono anch'essi solo su $SCRATCH.",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared (origin/main)",
+     "riga": "3555",
+     "citazione": "`$SCRATCH/wearusfm_runs/pilot_obiettivi_20261024/features/`, rapporti in `$WORK/wearusfm_runs/results/pilot_obiettivi_20261024/`."
+    },
+    {
+     "fonte": "docs/claude_GPT_shared (origin/main)",
+     "riga": "3675",
+     "citazione": "Fuori da Git: rapporti e OOF in `~/wearusfm_local/pilot_obiettivi_20261024/`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "Estrazioni: tetto 1 h (P1) e 1 h 30 (P2) per braccio; il consuntivo totale non è stato trovato",
+   "linea_o_proprietario": "Pilot obiettivi (Claude)",
+   "dubbi": "Si rigenera solo finché esistono i checkpoint in runs/pilot_obiettivi."
+  },
+  {
+   "percorso": "wearusfm_runs/readout_canale_20261023",
+   "mib": 10360,
+   "che_cosa": "Cache delle feature P1/P2 per checkpoint del readout per canale (23/10; bracci A s0/s1 e ancore-only s0/s1).",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Rapporti e OOF sul Mac (~/wearusfm_local/readout_canale_20261023/); confronti, consuntivo e README nel repo (results/readout_canale_20261023).",
+   "come_si_riottiene": "Rifacendo le 8 estrazioni con scripts/channel_readout.py (deploy/readout-canale-20261023 = 6242bc3) dai checkpoint dei bracci in runs/w1arm (deduzione).",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "4141",
+     "citazione": "**2,74 GPU-ora** in tutto (tetto 10,0, attese 4,6)"
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "4142",
+     "citazione": "e P2 per checkpoint su `$SCRATCH/wearusfm_runs/readout_canale_20261023/features/`"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared (origin/main)",
+     "riga": "3515",
+     "citazione": "rapporti delle sonde e OOF restano fuori da Git in `~/wearusfm_local/readout_canale_20261023/`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "2,74 GPU-ore (estrazioni)",
+   "linea_o_proprietario": "Readout per canale (Claude, 23/10)",
+   "dubbi": "Che i checkpoint d'origine siano in runs/w1arm è una deduzione."
+  },
+  {
+   "percorso": "wearusfm_runs/pilot_posa_20261026",
+   "mib": 9945,
+   "che_cosa": "Cache delle feature del pilot della posa (26-27/10): features/R3c-e{1,2}/p{1,2}. Il 04/12 c'erano 14 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Confronti e metadati delle estrazioni nel repo: results/infra/pilot_posa/ (confronti/, b19618_20261029/final/extraction_metadata). Le feature non hanno copia.",
+   "come_si_riottiene": "Rifacendo le 4 estrazioni dai checkpoint in runs/pilot_posa",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared (origin/main)",
+     "riga": "4091",
+     "citazione": "Le 4 estrazioni sono COMPLETED alle 12:14 (P1 13 min 45, P2 28 min; ~1,4 GPU-ora, come nel pilot"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "~1,4 GPU-ore",
+   "linea_o_proprietario": "Pilot posa (Claude)",
+   "dubbi": "Si rigenera solo finché esistono i checkpoint in runs/pilot_posa."
+  },
+  {
+   "percorso": "wearusfm_runs/temponet_db8",
+   "mib": 9193,
+   "che_cosa": "Cache .npy della replica TEMPONet su NinaPro DB8 (09/11): cache_v1 (parziale, non usata) e cache_v2. Il 04/12 c'erano 257 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Modelli e predizioni su $WORK/wearusfm_runs/temponet_db8/full_20261109 (56 MB); ricevute nel repo in results/temponet_db8/full_20261109/. La cache non ha copia.",
+   "come_si_riottiene": "scripts/slurm/temponet_db8_cache.sbatch dal raw di DB8 (lrd_all_serial, 8 CPU, 1 h)",
+   "prove": [
+    {
+     "fonte": "docs/temponet_db8_replication.md",
+     "riga": "137",
+     "citazione": "cache in `$SCRATCH/wearusfm_runs/temponet_db8/cache_v1` (rigenerabile dal raw)"
+    },
+    {
+     "fonte": "docs/temponet_db8_replication.md",
+     "riga": "134",
+     "citazione": "`lrd_all_serial`, 8 CPU, 1 h | 8 core-ore, 0 GPU-ore"
+    },
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "8453",
+     "citazione": "`$SCRATCH/wearusfm_runs/temponet_db8/cache_v1` (parziale: non si usa)"
+    }
+   ],
+   "letto_da": "non trovato (la replica è conclusa; nessun job della replica in coda)",
+   "costo_o_tempo": "≤8 core-ore, 0 GPU-ore",
+   "linea_o_proprietario": "TEMPONet (Claude, ramo claude/temponet-db8-20261109)",
+   "dubbi": "Il raw di DB8 è anch'esso su $SCRATCH (data/raw/ninapro): se sparisse, servirebbe prima riscaricarlo."
+  },
+  {
+   "percorso": "wearusfm_runs/temponet_emg2pose",
+   "mib": 6478,
+   "che_cosa": "Bersagli del passo 0 di TEMPONet su emg2pose (11/11): eval_targets_20261111 (tratti senza fallimenti e angoli esatti negli istanti di valutazione, float32, «~7,8 GB»). Il 04/12 c'erano 11.068 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Il manifest è nel repo (results/temponet_emg2pose/eval_targets_20261111/manifest.json). Il modello e le cartelle di training e valutazione sono su $WORK (5,5 MB). I bersagli non hanno copia.",
+   "come_si_riottiene": "scripts/slurm/emg2pose_eval_targets.sbatch dal tar di emg2pose (su $SCRATCH/data/raw/emg2pose)",
+   "prove": [
+    {
+     "fonte": "docs/temponet_emg2pose_plan.md",
+     "riga": "244",
+     "citazione": "Bersagli del passo 0 su `$SCRATCH`, rigenerabili e soggetti alla cancellazione a 40 giorni."
+    },
+    {
+     "fonte": "docs/temponet_emg2pose_plan.md",
+     "riga": "240",
+     "citazione": "**4,583 core-ore sul tetto di 10**: passo 0 4,522 su 5,7"
+    }
+   ],
+   "letto_da": "Letto da tutte le valutazioni TEMPONet su emg2pose (eval, loss_study, seeds_study: targets_manifest). Uso futuro possibile nel protocollo appaiato sulla posa reale (linea 2), da verificare.",
+   "costo_o_tempo": "4,522 core-ore (passo 0), 0 GPU-ore",
+   "linea_o_proprietario": "TEMPONet (Claude)",
+   "dubbi": "Chiedere alla linea 2 (GPT, real-pose-paired) e alla sessione temponet-residual se rileggeranno questi bersagli."
+  },
+  {
+   "percorso": "wearusfm_runs/w1arm",
+   "mib": 3879,
+   "che_cosa": "Cache delle feature (features/) della valutazione dei bracci della finestra 1 (21-22/10). Il 04/12 c'erano 40 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Rapporti su $WORK/wearusfm_runs/results/w1arm; catene e decisioni nel repo (results/infra/w1arm_20261021, w1arm_campaign_eval_20261022.json)",
+   "come_si_riottiene": "Rifacendo le estrazioni dai checkpoint in runs/w1arm",
+   "prove": [
+    {
+     "fonte": "results/infra/w1arm_20261021/valutazione/valutazione_objective.json (origin/main)",
+     "citazione": "sbenatti/wearusfm_runs/w1arm/features"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Finestra 1",
+   "dubbi": "Numero di riga non annotato"
+  },
+  {
+   "percorso": "wearusfm_runs/w1cal",
+   "mib": 2022,
+   "che_cosa": "Cache delle feature della calibrazione C1-C4 (16-22/10). Il 04/12 c'erano 21 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Rapporti su $WORK/wearusfm_runs/results/w1cal/; ricevute nel repo (results/infra/w1cal_*)",
+   "come_si_riottiene": "Rifacendo le estrazioni dai checkpoint in runs/w1cal",
+   "prove": [
+    {
+     "fonte": "docs/calibrazione_c1_c4_piano.md (origin/main)",
+     "riga": "63",
+     "citazione": "| Feature / rapporti | `$SCRATCH/wearusfm_runs/w1cal/features/`, `$WORK/wearusfm_runs/results/w1cal/` |"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Calibrazione finestra 1",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/anchor_candidates",
+   "mib": 1171,
+   "che_cosa": "Unità estratte dal checkpoint del sanity al passo 5.850 per confrontare i target candidati (04/10): units_ckpt_latest.npz (613 MB). Il 04/12 c'erano 4 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Il report delle sonde è sul Mac (~/wearusfm_local/reports/passo6/anchor_candidates/). I dati estratti non hanno copia.",
+   "come_si_riottiene": "anchor_candidates.sbatch (1 GPU, 30 min), da un checkpoint del sanity_0410",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1761",
+     "citazione": "`$SCRATCH/wearusfm_runs/anchor_candidates/units_ckpt_latest.npz`. **Costo 0,37 GPU-ora.**"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "0,37 GPU-ore",
+   "linea_o_proprietario": "Passo 6 (Claude, 04/10)",
+   "dubbi": "Il checkpoint intermedio (5.850) potrebbe non esserci più nel sanity: in quel caso non si rigenera identico."
+  },
+  {
+   "percorso": "wearusfm_runs/emg2pose_reference",
+   "mib": 832,
+   "che_cosa": "Sottoinsieme di riferimento di emg2pose (16 utenti x 3 registrazioni, seme 0; 48 file .hdf5) estratto dal tar completo per il passo 1-bis/V2.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "L'elenco dei file è su $WORK/wearusfm_runs/results/step1bis/emg2pose_reference_files.txt; i dati no.",
+   "come_si_riottiene": "scripts/slurm/extract_emg2pose_reference.sbatch (lrd_all_serial, 2 CPU, ≤3 h) dal tar $SCRATCH/data/raw/emg2pose/emg2pose_dataset.tar",
+   "prove": [
+    {
+     "fonte": "scripts/slurm/extract_emg2pose_reference.sbatch (origin/main)",
+     "riga": "26",
+     "citazione": "OUT=\"$SCRATCH/wearusfm_runs/emg2pose_reference\""
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1046",
+     "citazione": "i **48 file di riferimento di emg2pose per V2** (`wearusfm_runs/emg2pose_reference`)"
+    }
+   ],
+   "letto_da": "scripts/slurm/step1bis.sbatch (EMG2POSE_DIR predefinito); job correnti non trovati",
+   "costo_o_tempo": "≤3 h su CPU seriale (tetto), 0 GPU-ore",
+   "linea_o_proprietario": "Passo 1-bis",
+   "dubbi": "Il tar d'origine è anch'esso solo su $SCRATCH."
+  },
+  {
+   "percorso": "wearusfm_runs/step3",
+   "mib": 752,
+   "che_cosa": "Feature del gate D8 dello step 3 (gate_<jobid>_features). Il 04/12 c'erano 14 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Gli esiti del gate sono nel repo: results/step3/gate_59087481.json, gate_62154852.json, RIEPILOGO.md",
+   "come_si_riottiene": "scripts/slurm/gate_d8.sbatch",
+   "prove": [
+    {
+     "fonte": "scripts/slurm/gate_d8.sbatch (origin/main)",
+     "riga": "36",
+     "citazione": "--work \"$SCRATCH/wearusfm_runs/step3/gate_${SLURM_JOB_ID}_features\""
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Step 3",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/emg2pose_mini",
+   "mib": 618,
+   "che_cosa": "emg2pose-mini, dataset pubblico di Meta con un solo utente (31 file; le date del 21/05/2024 sono quelle conservate dall'estrazione). Serviva al sanity del passo 1-bis.",
+   "classe": "riscaricabile",
+   "copia_altrove": "Su $WORK/data/raw/emg2pose_mini c'è almeno emg2pose_metadata.csv, letto da molti script. Che ci sia anche il tar mini non è verificato.",
+   "come_si_riottiene": "scripts/slurm/download_small_public.sbatch: https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar, poi estrazione. Download diretto senza registrazione.",
+   "prove": [
+    {
+     "fonte": "scripts/slurm/download_small_public.sbatch (origin/main)",
+     "riga": "58",
+     "citazione": "fetch \"https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar\""
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1047",
+     "citazione": "e i 31 di `emg2pose_mini`, con date del 21/05/2024 (conservate dall'estrazione)"
+    }
+   ],
+   "letto_da": "non trovato (gli script leggono il CSV su $WORK, non questa cartella)",
+   "costo_o_tempo": "non trovato (minuti, deduzione)",
+   "linea_o_proprietario": "Passo 1-bis",
+   "dubbi": "Come sia stata creata la copia sotto wearusfm_runs non è documentato."
+  },
+  {
+   "percorso": "wearusfm_runs/w1sel_1610",
+   "mib": 486,
+   "che_cosa": "Feature della selezione w1sel (16/10) dai post-decay del collaudo delle catene w1cat-T e w1cat-B. Il 04/12 c'erano 6 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Rapporti su $WORK/wearusfm_runs/results/infra/w1sel_1610/; nel repo results/infra/w1sel_1610 e w1sel_20261016.json",
+   "come_si_riottiene": "Rifacendo le estrazioni dai checkpoint in runs/w1cat_1510 (1 GPU, QoS di debug, 30 min ciascuna)",
+   "prove": [
+    {
+     "fonte": "docs/calibrazione_c1_c4_selezione.md (origin/main)",
+     "riga": "129",
+     "citazione": "Feature in `$SCRATCH/wearusfm_runs/w1sel_1610/`, rapporti in"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "2 estrazioni da ≤30 min su 1 GPU (tetto)",
+   "linea_o_proprietario": "Finestra 1",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/p1_sanity_0410",
+   "mib": 302,
+   "che_cosa": "Uscite del collaudo di P1 sul checkpoint finale del sanity_0410 (04-05/10). Il 04/12 c'erano 4 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "nessuna trovata (l'esito è scritto in docs/decisioni.md)",
+   "come_si_riottiene": "Rifacendo l'estrazione P1 da runs/sanity_0410",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1958",
+     "citazione": "Uscite in `$SCRATCH/wearusfm_runs/p1_sanity_0410/` e `p2_sanity_0410/`."
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1993",
+     "citazione": "**Costi:** P1 + P2 0,92 GPU-ora"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "0,92 GPU-ore insieme a P2",
+   "linea_o_proprietario": "Passo 5 (chiuso il 05/10)",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/p2_sanity_0410",
+   "mib": 282,
+   "che_cosa": "Uscite del collaudo di P2 sul checkpoint finale del sanity_0410 (04-05/10). Il 04/12 c'erano 3 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Rifacendo l'estrazione P2 da runs/sanity_0410",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "1958",
+     "citazione": "Uscite in `$SCRATCH/wearusfm_runs/p1_sanity_0410/` e `p2_sanity_0410/`."
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "0,92 GPU-ore insieme a P1",
+   "linea_o_proprietario": "Passo 5",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/rami_diagnostica_20261021",
+   "mib": 65,
+   "che_cosa": "Rapporti delle sonde della diagnostica dei rami PSD e wavelet (21/10, campagne rami-diag-20261021 e 20261021b). Il 04/12 c'erano 33 file.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nel repo ci sono solo piani e catene (results/rami_diagnostica/). Copie dei rapporti: nessuna trovata.",
+   "come_si_riottiene": "Solo rilanciando le sonde CPU (tetti fino a ~441 core-ore)",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "3693",
+     "citazione": "Rapporti in `$SCRATCH/wearusfm_runs/rami_diagnostica_20261021`."
+    },
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "3725",
+     "citazione": "tetto ~441 core-ora"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "tetto ~441 core-ore (opzione B), 0 GPU-ore",
+   "linea_o_proprietario": "Diagnostica dei rami (Claude, 21/10)",
+   "dubbi": "Chiedere se i rapporti sono stati copiati sul Mac (~/wearusfm_local): non trovato."
+  },
+  {
+   "percorso": "wearusfm_runs/baseline_td_20261023",
+   "mib": 55,
+   "che_cosa": "Rapporti p1/p2 della baseline classica nel dominio del tempo (23/10, job 61972380 e 61972407). Il 04/12 c'erano 11 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Nel repo ci sono i comandi (results/infra/baseline_td_20261023/comandi.txt) e i confronti td_vs_A_pool_p{1,2}.json in results/readout_canale_20261023/confronti. I rapporti stessi non hanno copia trovata.",
+   "come_si_riottiene": "Ripetendo i job p1/p2 su CPU seriale (deploy/baseline-td-20261023 = 56984cf)",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md (origin/main)",
+     "riga": "4028",
+     "citazione": "(CPU seriale, tetto 48 core-ora, stima ~20, 0 GPU-ora), rapporti in `$SCRATCH/wearusfm_runs/baseline_td_20261023/`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "stima ~20 core-ore, 0 GPU-ore",
+   "linea_o_proprietario": "Baseline classica (Claude, 23/10)",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/step1_probe_sanity_0410_0810",
+   "mib": 29,
+   "che_cosa": "features.npz della sonda spettrale congelata dello step 1 sul teacher di sanity_0410 (08/10). Il 04/12 c'era 1 file.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Il report è su $WORK/wearusfm_runs/results/passo6/step1_probe_sanity_0410_0810/report.json; il riepilogo è nel repo (results/passo6/step1_frozen_probe_20261008.json).",
+   "come_si_riottiene": "Rifacendo l'estrazione da runs/sanity_0410",
+   "prove": [
+    {
+     "fonte": "results/passo6/step1_frozen_probe_20261008.json (origin/main)",
+     "riga": "23",
+     "citazione": "wearusfm_runs/step1_probe_sanity_0410_0810/features.npz"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Step 1",
+   "dubbi": ""
+  },
+  {
+   "percorso": "wearusfm_runs/logs",
+   "mib": 1,
+   "che_cosa": "Log SLURM dei job che dal 27/11 scrivono su $SCRATCH: copia WORK→SCRATCH del 02/12, D3 e fase 3 della diagnostica temporale TCN. Cartella modificata il 04/12 alle 15:53.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "In parte: le prove raccolte dalle linee sono nel repo (per esempio results/infra/scaling_49046_20261118/evidence). Una copia completa non è stata trovata.",
+   "come_si_riottiene": "Non si rigenerano",
+   "prove": [
+    {
+     "fonte": "scripts/slurm/copy_results_work_to_scratch_20261202.sbatch (origin/claude/scaling-49046-ops-20261123)",
+     "riga": "8",
+     "citazione": "#SBATCH -o /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs/copy_work_scratch_20261202_%j.out"
+    },
+    {
+     "fonte": "docs/tcn_temporal_diag_protocol_20261122.md (origin/codex/real-pose-paired-20261202)",
+     "riga": "344",
+     "citazione": "sotto `/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs`"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "Linea 1 (copia del 02/12) e TCN (D3)",
+   "dubbi": "Chiedere alle linee se i log sono già raccolti nel repo."
+  },
+  {
+   "percorso": "wearusfm_runs/q_sample",
+   "mib": 1,
+   "che_cosa": "Cartella vuota (0 file il 12/11 e il 04/12). La sua origine non è stata trovata nei documenti.",
+   "classe": "da_chiedere_alla_linea",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "Niente da riottenere (è vuota)",
+   "prove": [
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/letture_leonardo_3_20261204.txt",
+     "riga": "78",
+     "citazione": "wearusfm_runs/q_sample: file=0"
+    }
+   ],
+   "letto_da": "non trovato",
+   "costo_o_tempo": "non trovato",
+   "linea_o_proprietario": "non trovato",
+   "dubbi": "Nessuna perdita possibile"
+  }
+ ],
+ "note_generali": "Ho classificato le 21 cartelle di $SCRATCH/wearusfm_runs (tutte tranne results/). Le perdite vere sarebbero i checkpoint di training in runs/ (121.250 MiB): sono quasi tutti solo su $SCRATCH, nessun documento ne riporta il peso run per run e le cache di feature si rifanno solo da quei checkpoint.\n\n**runs/.** Per i run con il peso scritto, i documenti dicono che esiste una copia su $WORK solo per due gruppi (vedi sotto). L'elenco dei run viene dai percorsi citati nei registri, non da un ls della cartella: che ognuno ci sia ancora non è verificato. Il 04/12 la cartella conteneva 462 file.\n- **Copiati su $WORK:**\n  - i checkpoint del 30M T100-G a 19.618, 39.237 e 49.046 passi (più il 30.000), con hash verificati;\n  - i tre checkpoint del 300M (19.618, 39.237, 49.046) nell'archivio di scaling_49046_20261118.\n- **Senza copia trovata, e rifarli vuol dire ripetere i training:**\n  - scaling_300m_20261104: il 300M a 5000 passi e le continuazioni nelle versioni base, v2 e v3;\n  - T100-L e T25-L di tokenizer_20261103;\n  - logsquare_20261105;\n  - pilot_obiettivi: prenotate 48 GPU-ore per ognuno dei 4 tronchi e 9 per ognuno dei 4 rami;\n  - pilot_posa, w1arm, w1cal, step1_ab_0810;\n  - sanity_0410 (~7 GPU-ore). La decisione del 04/10 lo considerava sacrificabile.\n- **Collaudi e tentativi falliti:** da chiedere alle linee.\n- **Cosa si legge oggi:**\n  - «300M letto dal percorso di training su SCRATCH» riguarda le estrazioni della linea 1 del 02/12. La catena si è chiusa il 03/12 e i checkpoint hanno una copia su $WORK.\n  - Il 30M a 49.046 passi (sha bfa6141f) è l'ingresso del protocollo appaiato della linea 2. Ha una copia su $WORK, ma le ricevute puntano ancora al percorso su $SCRATCH.\n- **Non su $SCRATCH:** step2c_1410 e il sanity del 03/10 (sanity_0310, sanity_0310_c3) stanno su $WORK secondo i documenti.\n\n**Cache delle feature.** Le estrazioni di pilot_obiettivi, readout_canale (2,74 GPU-ore), pilot_posa (~1,4 GPU-ore), w1arm, w1cal, w1sel, anchor_candidates (0,37 GPU-ore), p1/p2_sanity (0,92 GPU-ore), step3 e step1_probe si rifanno solo se esistono ancora i checkpoint in runs/. I rapporti sono già su $WORK, sul Mac o nel repo.\n\n**Cache di TEMPONet.**\n- temponet_db8: si rifà dal raw di DB8 in ≤8 core-ore.\n- temponet_emg2pose: bersagli del passo 0, rifatti in 4,5 core-ore dal tar di emg2pose. Il tar però è anch'esso solo su $SCRATCH. Le valutazioni TEMPONet su emg2pose leggono questi bersagli: chiedere alla linea 2 e alla sessione temponet-residual se li useranno ancora.\n\n**Copie uniche di rapporti.** I rapporti di rami_diagnostica_20261021 non hanno copia trovata (rifarli costa fino a ~441 core-ore). Per baseline_td i rapporti non sono stati trovati altrove, ma i confronti che li usano sono nel repo.\n\n**Riscaricabile.** Solo emg2pose_mini, dall'indirizzo S3 pubblico di Meta (scripts/slurm/download_small_public.sbatch).\n\n**Da chiarire.**\n- **diag (30.896 MiB):** dovrebbe contenere copie di checkpoint (4,4 GB) e fixture della diagnosi d'identità di P1 (al massimo 32 GB). La somma non torna con la misura: va confermato dalla linea 1 prima di considerarla sacrificabile.\n- **q_sample:** è vuota e la sua origine non è documentata.\n- **logs:** contiene i log dei job dal 27/11; non ho verificato se le linee li hanno già raccolti nel repo.\n\nLe citazioni marcate origin/main o con altri riferimenti remoti vengono da git grep su quei rami; le righe di decisioni.md sono quelle di origin/main, uguali nel worktree nei punti che ho confrontato. Tre prove non hanno il numero di riga (infra1_ddp_1210, w1arm, valutazione_objective.json)."
+}

@@ -1,0 +1,452 @@
+{
+ "note_generali": "Fonti principali, tutte lette nel worktree salvo dove indicato: docs/dataset_access.md (tabella «Stato dell'ingest», righe 121-150), results/passo2/*_ingest_report_summary.json (job e elapsed_s), scripts/slurm/ingest_*.sbatch (radici dei grezzi e delle uscite), docs/decisioni.md (cancellazione dei grezzi da $WORK il 04/10, manifest-v1, scritture QC nei sidecar), results/infra/scratch_refresh_20261204/ (dimensioni e date del 04/12).\n\nFatti comuni a tutte le voci (scritti nei documenti):\n(1) Tutto il processato grande sta solo su $SCRATCH. La tabella di dataset_access.md:124 distingue «P» = $SCRATCH/data/processed da «W» = $WORK/data/processed. Il «processato piccolo» su $WORK contiene capgmyo, grabmyo, putemg, csl_hdemg, camargo2021 e ninapro_db5 (dataset_access.md:131-135 e 142). Il registro (origin/main:docs/claude_GPT_shared:7972) gli dà 44,75 GiB, «ingressi del manifest». Nessuna delle 13 voci dell'elenco è su $WORK.\n(2) I grezzi da cui si rifanno 11 voci su 13 stanno anch'essi solo su $SCRATCH: emg2pose, emg2qwerty e Hyser sono stati scaricati lì direttamente (dataset_access.md:89-93), e ninapro e kaifosh hanno perso gli originali su $WORK il 04/10. decisioni.md:1659-1660: «Gli originali grezzi dei 7 dataset ora esistono solo su `$SCRATCH`». Fa eccezione zhang2026, con i grezzi su $WORK/data/raw/zhang2026 (ingest_zhang2026.sbatch:27). emg2pose_pose ed emg2pose usano anche il CSV $WORK/data/raw/emg2pose_mini/emg2pose_metadata.csv. Dal 04/12 tutti i file di data/raw hanno l'accesso più vecchio al 12/11 (LEGGIMI.md, tabella §3). Quindi i grezzi sono esposti alla pulizia insieme al processato, dal 22/12 secondo la nota. Se spariscono entrambi, la strada diventa «riscarica + reingest».\n(3) Il manifest congelato manifest-v1 (job 59253155, decisioni.md:1341) usa i 12 dataset non-posa dell'elenco: compaiono tutti in splits/v1/splits_v1.json. Il loader controlla, per ogni sessione, che lo sha256 del metadata.json coincida con il `sidecar_sha256` della riga del manifest (decisioni.md:1448), altrimenti si ferma.\n(4) Dopo l'ingest, scripts/qc_relative_check.py --apply ha riscritto i sidecar di emg2pose (59204293), emg2qwerty (59133395), NinaPro DB8 (59092325) e, con il job 59077887, di Hyser, DB3 e DB4. Il campo `qc_revisions` contiene la data di scrittura, presa da `dt.datetime.now` (qc_relative_check.py:193).\nDEDUZIONE MIA, non scritta nei documenti: una rigenerazione, anche con lo stesso codice, produrrebbe sidecar con una data diversa, quindi con sha256 diverso da quello registrato in manifest-v1. I training e le valutazioni che usano manifest-v1 si fermerebbero. Rigenerare richiederebbe di ricostruire o rifirmare il manifest, oppure di ripristinare i sidecar originali, di cui non è documentata nessuna copia. Per lo stesso motivo pose_stats.json di emg2pose_pose contiene `generated_unix` (src/wearusfm/ingest/emg2pose_pose.py:395) e cambierebbe sha256 rispetto a 757f2aee..., valore citato dalla linea della posa.\n(5) Copie altrove: nei documenti nessuna copia del processato risulta su $WORK, sul Mac o nel repo. Sul Mac (~/wearusfm_local/reports/) e nel repo (results/passo2/) ci sono solo i report di ingest. LEGGIMI.md §5 conferma: «Processato grande e cache: rigenerabili dai grezzi o dai checkpoint, con calcolo».\n(6) Costi: per gli ingest di settembre-ottobre i documenti non riportano core-ore. Riporto `elapsed_s` dai riepiloghi e i core dagli sbatch (tutti --cpus-per-task=2, CPU, 0 GPU). L'unico consuntivo esplicito è quello di emg2pose_pose: 3,9 core-ore.\n(7) Chi legge oggi: i tre training CONTRAST-LONG-*-5000-20261203, in coda il 04/12 (letture_leonardo_4_20261204.txt, sezione 6), ricevono manifest e radici da `history`. Che fra le radici ci sia $SCRATCH/data/processed è una mia deduzione: lo indicano tutti gli altri launcher del repo. Il campione del 04/12 mostra accessi al 29/11 per emg2pose, emg2pose_pose, emg2qwerty, hyser, ninapro_db10, db4, db7 e db8, e nessun accesso dopo il 12/11 per kaifosh, db2, db3, db6 e zhang2026.\nDa chiedere a Simone: se a una rigenerazione con sidecar diversi preferisce un ripristino dei sidecar, e se la copia dei grezzi unici (zhang2026 escluso) su $WORK, oppure una richiesta di quota, abbia la precedenza sul processato.",
+ "voci": [
+  {
+   "percorso": "data/processed/emg2pose",
+   "mib": 93547,
+   "che_cosa": "emg2pose processato (int16 a memoria mappata + metadata.json per sessione): 25.253 registrazioni, 193 utenti, 422,7 h, 16 canali. Ingest con scripts/ingest_meta_bracelet.py (scripts/slurm/ingest_emg2pose.sbatch), job 59094585 + 59094713 + 59103492 (01/10/2026). Sidecar riscritti dopo l'ingest da qc_relative_check --apply (job 59204293: 2.786 tratti costanti in 576 sessioni).",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1); linee della posa (pose_b19618, pose_e3_b, valutazioni della posa); linea temponet (temponet_emg2pose)",
+   "letto_da": "manifest-v1 e training che lo usano (CONTRAST-LONG-*-20261203 in coda il 04/12, deduzione); scripts/slurm/temponet_emg2pose.sbatch:60; pose_eval_extract.sbatch, pose_audit.sbatch, emg2pose_eval_targets.sbatch; origin/codex/real-pose-paired-20261202: pose_b19618_eval.sbatch, pose_e3_b_extract.sbatch, pose_eval_b_guarded.sbatch. Campione del 04/12: accessi al 19, 22 e 29/11.",
+   "copia_altrove": "nessuna trovata (sul Mac solo i report: ~/wearusfm_local/reports/emg2pose/)",
+   "come_si_riottiene": "Rifare l'ingest con scripts/slurm/ingest_emg2pose.sbatch dal tar $SCRATCH/data/raw/emg2pose/emg2pose_dataset.tar (anche questo solo su $SCRATCH, 431 GiB) e dal CSV su $WORK/data/raw/emg2pose_mini, poi ripetere qc_relative_check --only emg2pose --apply (3 h 40). Se il tar non c'è più, si riscarica da S3 pubblico senza registrazione (download_emg2pose_full.sbatch, 462.824.048.640 byte).",
+   "costo_o_tempo": "elapsed_s 12754,8 nel riepilogo dei 3 job, 2 CPU, 0 GPU; scrittura QC 59204293: 3 h 40 min, CPU",
+   "dubbi": "DEDUZIONE: i sidecar rigenerati avrebbero una data di qc_revisions nuova, quindi uno sha256 diverso da manifest-v1, e il loader si fermerebbe. Serve quindi un manifest nuovo o un ripristino. Il grezzo è esposto alla pulizia come il processato.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "148",
+     "citazione": "P/emg2pose | ingerito (job 59094585 + 59094713 + 59103492, 01/10/2026): 25.253 registrazioni"
+    },
+    {
+     "fonte": "results/passo2/emg2pose_ingest_report_summary.json",
+     "riga": "31-32",
+     "citazione": "\"output_size\": \"92G (in $SCRATCH/data/processed/emg2pose, non in $WORK)\" ... \"elapsed_s\": 12754.827"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_emg2pose.sbatch",
+     "riga": "27-30",
+     "citazione": "python3 scripts/ingest_meta_bracelet.py ... --tar \"$SCRATCH/data/raw/emg2pose/emg2pose_dataset.tar\" --csv \"$WORK/data/raw/emg2pose_mini/emg2pose_metadata.csv\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1147",
+     "citazione": "Scrittura su emg2pose fatta (job 59204293, 3 h 40 min, exit 0"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1448",
+     "citazione": "il loader controlla che il `metadata.json` di ogni sessione abbia lo `sidecar_sha256` della riga di `manifest-v1`"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "15",
+     "citazione": "Nessuna: accesso libero via S3 | HDF5 | 462.824.048.640 byte (~431 GiB)"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/emg2pose_pose",
+   "mib": 12316,
+   "che_cosa": "Bersagli di posa di emg2pose (giunti a 200 Hz, regola di validità con margine M = 280 firmato da Simone il 27/10) più pose_stats.json sullo split train (sha256 757f2aee...). Ingest scripts/ingest_emg2pose_pose.py (scripts/slurm/ingest_emg2pose_pose.sbatch), job 62410740 del 27/10/2026, dal checkout 41f6ac1.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "linea della posa (pilot_posa / R3, pose_b19618, real-pose-paired); linea temponet (temponet_emg2pose)",
+   "letto_da": "scripts/slurm/temponet_emg2pose.sbatch:61; origin/codex/real-pose-paired-20261202: pose_b19618_continue.sbatch:87, pose_b19618_eval.sbatch:123, pose_b19618_preflight.sbatch:57 (pose_stats.json), pose_e3_b_extract.sbatch:92, pose_eval_b_guarded.sbatch:77. Campione del 04/12: accesso al 29/11.",
+   "copia_altrove": "nessuna trovata (sul Mac in ~/wearusfm_local/pilot_posa/ solo il rapporto da 27 MB e il log)",
+   "come_si_riottiene": "Rifare ingest_emg2pose_pose.sbatch --skip-existing --zero-margin-samples 280 --no-measure --stats dal tar grezzo $SCRATCH/data/raw/emg2pose/emg2pose_dataset.tar (solo su $SCRATCH) e dal CSV su $WORK. Se il tar non c'è più, prima va riscaricato emg2pose da S3.",
+   "costo_o_tempo": "1 h 57 di parete su 2 core = 3,9 core-ore, 0 GPU-ora (job 62410740)",
+   "dubbi": "DEDUZIONE: pose_stats.json contiene `generated_unix` (src/wearusfm/ingest/emg2pose_pose.py:395), quindi un nuovo ingest avrebbe sha256 diverso da 757f2aee..., valore citato in summary e provenienza dei run della posa. Va chiesto alla linea della posa se i suoi controlli confrontano quello sha.",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "4784-4785",
+     "citazione": "ingest intero della posa [4] COMPLETATO (job 62410740, 27/10/2026, 11:33-13:30) ... 3,9 core-ore, 0 GPU-ora"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "4757-4762",
+     "citazione": "`ingest_emg2pose_pose.sbatch --skip-existing --zero-margin-samples 280 --no-measure --stats` ... Uscita: `$SCRATCH/data/processed/emg2pose_pose/`"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_emg2pose_pose.sbatch",
+     "riga": "32-34",
+     "citazione": "--tar \"$SCRATCH/data/raw/emg2pose/emg2pose_dataset.tar\" --csv \"$WORK/data/raw/emg2pose_mini/emg2pose_metadata.csv\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "4788",
+     "citazione": "sha256 del file 757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/emg2qwerty",
+   "mib": 152589,
+   "che_cosa": "emg2qwerty processato: 1135 registrazioni, 108 utenti, 346,1 h, 32 canali. Ingest scripts/ingest_meta_bracelet.py (ingest_emg2qwerty.sbatch), job 59081795 + 59082182 (01/10/2026). Sidecar riscritti dopo l'ingest: 189 tratti costanti, job 59133395.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1); codici RVQ del passo 6",
+   "letto_da": "manifest-v1 e training che lo usano (CONTRAST-LONG in coda il 04/12, deduzione); precompute_rvq_codes.sbatch. Campione del 04/12: accessi al 12/11 e al 29/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_emg2qwerty.sbatch dal tar $SCRATCH/data/raw/emg2qwerty/emg2qwerty-data-2021-08.tar.gz (solo su $SCRATCH), poi qc_relative_check --only emg2qwerty --apply. Il grezzo si riscarica da S3 pubblico senza registrazione (download_emg2qwerty.sbatch, 308.382.645.571 byte); il repo GitHub è archiviato.",
+   "costo_o_tempo": "elapsed_s 5600,4 (2 job, 2 CPU, 0 GPU); scrittura QC 59133395: 1 h 42 min",
+   "dubbi": "DEDUZIONE: come per emg2pose, sidecar con data QC nuova, quindi sha256 diverso da manifest-v1. Il tar grezzo ha mtime del 2021: era già stato trovato «esposto» il 01/10.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "149",
+     "citazione": "P/emg2qwerty | ingerito (job 59081795 + 59082182, 01/10/2026): 1135 registrazioni, 108 utenti, 346,1 h"
+    },
+    {
+     "fonte": "results/passo2/emg2qwerty_ingest_report_summary.json",
+     "riga": "26-27",
+     "citazione": "\"output_size\": \"150G (in $SCRATCH/data/processed/emg2qwerty, non in $WORK)\", \"elapsed_s\": 5600.42"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_emg2qwerty.sbatch",
+     "riga": "29",
+     "citazione": "--tar \"$SCRATCH/data/raw/emg2qwerty/emg2qwerty-data-2021-08.tar.gz\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1110",
+     "citazione": "Fatto (job 59133395, 1 h 42 min, exit 0): 189 tratti scritti in 14 sessioni"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "16",
+     "citazione": "Nessuna: accesso libero via S3 (repository archived, read-only)"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/hyser",
+   "mib": 72877,
+   "che_cosa": "Hyser HD-sEMG processato: 20 soggetti, 20,2 h, 256 canali, solo i file *_raw_*. Ingest scripts/ingest_hyser.py (ingest_hyser.sbatch), job 59054442. Buchi scritti nei sidecar dal job 59077887.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 e training che lo usano (deduzione). Campione del 04/12: accesso al 29/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_hyser.sbatch da $SCRATCH/data/raw/hyser (solo su $SCRATCH), poi riscrittura dei buchi con qc_relative_check --only hyser --apply. Il grezzo si riscarica da PhysioNet, open access (download_physionet.sbatch, 135,2 GB compressi).",
+   "costo_o_tempo": "elapsed_s 5131,8 (2 CPU, 0 GPU)",
+   "dubbi": "DEDUZIONE: sidecar con data QC nuova, quindi sha256 diverso da manifest-v1.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "146",
+     "citazione": "P/hyser | ingerito (job 59054442): 20 soggetti, 20,2 h, 256 canali, 0 scartati; solo `*_raw_*`; 72 GB"
+    },
+    {
+     "fonte": "results/passo2/hyser_ingest_report_summary.json",
+     "riga": "3, 48-49",
+     "citazione": "\"job\": 59054442 ... \"output_size\": \"72G (in $SCRATCH/data/processed/hyser, non in $WORK)\", \"elapsed_s\": 5131.8"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_hyser.sbatch",
+     "riga": "27",
+     "citazione": "--raw-root \"$SCRATCH/data/raw/hyser\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "871, 876",
+     "citazione": "scrittura dei buchi nei sidecar di Camargo, Hyser, NinaPro DB3 e DB4 ... dopo la scrittura dei buchi (job 59077887)"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "11",
+     "citazione": "Nessuna: open access PhysioNet | WFDB (.dat, .hea) | 135.2 GB (compressed)"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/kaifosh",
+   "mib": 14052,
+   "che_cosa": "Kaifosh «Discrete Gestures» processato: 100 registrazioni, 63,9 h, solo EMG (etichette non lette). Ingest scripts/ingest_kaifosh.py (ingest_kaifosh.sbatch), job 59049424.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1); cancello D8 / benchmark",
+   "letto_da": "manifest-v1 (deduzione); scripts/slurm/gate_d8.sbatch:30; voce del registro su Kaifosh letto dal codice 705ec04 (origin/claude/contrastive-long-binding-20261203:docs/claude_GPT_shared:4394). Campione del 04/12: nessun accesso dopo il 12/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_kaifosh.sbatch da $SCRATCH/data/raw/kaifosh_discrete_gestures. Gli originali su $WORK sono stati tolti il 04/10, quindi il grezzo esiste solo su $SCRATCH. Si riscarica da S3 pubblico fb-ctrl-oss, senza autenticazione (download_kaifosh.sbatch, 33.361.018.880 byte). Licenza CC-BY-NC-4.0.",
+   "costo_o_tempo": "elapsed_s 490,7 (2 CPU, 0 GPU)",
+   "dubbi": "Non risulta nessuna scrittura QC successiva: la rigenerazione dovrebbe dare sidecar uguali, ma non è verificato.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "136",
+     "citazione": "P/kaifosh | ingerito: 100 registrazioni, 63,9 h, 0 canali scartati; solo EMG"
+    },
+    {
+     "fonte": "results/passo2/kaifosh_ingest_report_summary.json",
+     "riga": "28-30",
+     "citazione": "\"output_size\": \"14G (in $SCRATCH/data/processed/kaifosh, non in $WORK)\", \"job\": 59049424, \"elapsed_s\": 490.66"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_kaifosh.sbatch",
+     "riga": "28",
+     "citazione": "RAW=\"$SCRATCH/data/raw/kaifosh_discrete_gestures\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1659-1660",
+     "citazione": "Gli originali grezzi dei 7 dataset ora esistono solo su `$SCRATCH`"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "18",
+     "citazione": "Nessuna: accesso libero via S3 diretto (bucket `fb-ctrl-oss`"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db10",
+   "mib": 8840,
+   "che_cosa": "NinaPro DB10 processato (solo MDS1): 45 soggetti, 15 amputati, 56,2 h, 12 canali a 1926 Hz. Ingest scripts/ingest_ninapro_db10.py (ingest_ninapro_db10.sbatch), job 59101101 + 59103914 (01/10/2026).",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1); test degli amputati (asse 5)",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: accessi al 12/11 e al 29/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_db10.sbatch da $SCRATCH/data/raw/ninapro/DB10 (243 .mat, solo su $SCRATCH). Il grezzo si riscarica da ninapro.hevs.ch senza registrazione (download_db10.sbatch).",
+   "costo_o_tempo": "elapsed_s 443,3 (2 CPU, 16 GB, 0 GPU)",
+   "dubbi": "Non risulta nessuna scrittura QC successiva sui sidecar.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "145",
+     "citazione": "P/ninapro_db10 | ingerito (job 59101101 + 59103914, 01/10/2026): solo MDS1, 45 soggetti"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db10_ingest_report_summary.json",
+     "riga": "136-137",
+     "citazione": "\"output_size\": \"8.7G (in $SCRATCH/data/processed/ninapro_db10, non in $WORK)\" ... \"elapsed_s\": 443.35"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_ninapro_db10.sbatch",
+     "riga": "28",
+     "citazione": "--raw-root \"$SCRATCH/data/raw/ninapro\""
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1045",
+     "citazione": "il raw di emg2qwerty, emg2pose, DB8 e DB10 e quasi tutto il processato stanno SOLO su $SCRATCH"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db2",
+   "mib": 4761,
+   "che_cosa": "NinaPro DB2 processato: 40 soggetti, 28,8 h. Ingest scripts/ingest_ninapro_std.py (ingest_ninapro_std.sbatch), job 59051290.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: nessun accesso dopo il 12/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_std.sbatch da $SCRATCH/data/raw/ninapro. Gli originali su $WORK sono stati tolti il 04/10 (job 59310213). Il grezzo si riscarica da ninapro.hevs.ch senza registrazione (download_ninapro.sbatch).",
+   "costo_o_tempo": "elapsed_s 350,6 (2 CPU, 0 GPU)",
+   "dubbi": "Non risulta nessuna scrittura QC successiva.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "139",
+     "citazione": "P/ninapro_db2 | ingerito: 40 soggetti, 28,8 h"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db2_ingest_report_summary.json",
+     "riga": "70-72",
+     "citazione": "\"output_size\": \"4.7G (in $SCRATCH/data/processed/ninapro_db2)\", \"job\": 59051290, \"elapsed_s\": 350.57"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "1657-1660",
+     "citazione": "ninapro tolto da `$WORK` (job 59310213 lanciato da Simone"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "7",
+     "citazione": "Corretto il 21/09/2026: nessuna registrazione."
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db3",
+   "mib": 1259,
+   "che_cosa": "NinaPro DB3 processato: 11 amputati, 7,6 h, 4 canali scartati. Ingest ingest_ninapro_std.py, job 59050443. Buchi scritti nei sidecar dal job 59077887.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1); test degli amputati",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: nessun accesso dopo il 12/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_std.sbatch da $SCRATCH/data/raw/ninapro (solo su $SCRATCH), poi qc_relative_check --only ninapro_db3 --apply. Il grezzo si riscarica da ninapro.hevs.ch.",
+   "costo_o_tempo": "elapsed_s 97,7 (2 CPU, 0 GPU)",
+   "dubbi": "DEDUZIONE: sidecar con data QC nuova, quindi sha256 diverso da manifest-v1.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "138",
+     "citazione": "P/ninapro_db3 | ingerito: 11 amputati (anatomia nominale), 7,6 h; 4 canali scartati"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db3_ingest_report_summary.json",
+     "riga": "52-54",
+     "citazione": "\"job\": 59050443, \"elapsed_s\": 97.7"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "871",
+     "citazione": "scrittura dei buchi nei sidecar di Camargo, Hyser, NinaPro DB3 e DB4"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db4",
+   "mib": 1255,
+   "che_cosa": "NinaPro DB4 processato: 10 soggetti, 7,6 h. Ingest ingest_ninapro_std.py, job 59050122. Buchi scritti nei sidecar dal job 59077887.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: accessi al 12/11 e al 29/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_std.sbatch da $SCRATCH/data/raw/ninapro, poi qc_relative_check --only ninapro_db4 --apply. Il grezzo si riscarica da ninapro.hevs.ch. Licenza CC BY-ND 4.0.",
+   "costo_o_tempo": "elapsed_s 60,3 (2 CPU, 0 GPU)",
+   "dubbi": "DEDUZIONE: sidecar con data QC nuova, quindi sha256 diverso da manifest-v1.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "137",
+     "citazione": "P/ninapro_db4 | ingerito: 10 soggetti, 7,6 h"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db4_ingest_report_summary.json",
+     "riga": "37-39",
+     "citazione": "\"output_size\": \"1.3G (in $SCRATCH/data/processed/ninapro_db4, non in $WORK)\", \"job\": 59050122"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "871",
+     "citazione": "scrittura dei buchi nei sidecar di Camargo, Hyser, NinaPro DB3 e DB4"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db6",
+   "mib": 4333,
+   "che_cosa": "NinaPro DB6 processato: 10 soggetti x 10 sessioni, 19,7 h. Ingest scripts/ingest_ninapro_db6.py (ingest_ninapro_db6.sbatch), job 59051338.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: nessun accesso dopo il 12/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_db6.sbatch da $SCRATCH/data/raw/ninapro (solo su $SCRATCH). Il grezzo si riscarica da ninapro.hevs.ch.",
+   "costo_o_tempo": "elapsed_s 221,2 (2 CPU, 0 GPU)",
+   "dubbi": "Non risulta nessuna scrittura QC successiva.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "140",
+     "citazione": "P/ninapro_db6 | ingerito: 10 soggetti x 10 sessioni (giorno/ora), 19,7 h"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db6_ingest_report_summary.json",
+     "riga": "34-36",
+     "citazione": "\"output_size\": \"4.3G (in $SCRATCH/data/processed/ninapro_db6)\", \"job\": 59051338"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_ninapro_db6.sbatch",
+     "riga": "26",
+     "citazione": "--raw-root \"$SCRATCH/data/raw/ninapro\""
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db7",
+   "mib": 2209,
+   "che_cosa": "NinaPro DB7 processato: 22 soggetti, 13,4 h. Ingest ingest_ninapro_std.py, job 59051339.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: accessi al 12/11 e al 29/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_std.sbatch da $SCRATCH/data/raw/ninapro. Il grezzo si riscarica da ninapro.hevs.ch.",
+   "costo_o_tempo": "elapsed_s 223,2 (2 CPU, 0 GPU)",
+   "dubbi": "Non risulta nessuna scrittura QC successiva.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "141",
+     "citazione": "P/ninapro_db7 | ingerito: 22 soggetti (21 e 22 amputati), 13,4 h"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db7_ingest_report_summary.json",
+     "riga": "51-53",
+     "citazione": "\"output_size\": \"2.2G (in $SCRATCH/data/processed/ninapro_db7)\", \"job\": 59051339"
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/ninapro_db8",
+   "mib": 1870,
+   "che_cosa": "NinaPro DB8 processato: 12 soggetti, 8,5 h, opzione A (griglia 2 kHz). Ingest scripts/ingest_ninapro_db8.py (ingest_ninapro_db8.sbatch), job 59087988 + 59089180. Buchi scritti nei sidecar dal job 59092325.",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 (deduzione). La linea temponet_db8 legge il grezzo, non questo processato (temponet_db8_cache.sbatch:29). Campione del 04/12: accessi al 12/11 e al 29/11.",
+   "copia_altrove": "nessuna trovata",
+   "come_si_riottiene": "ingest_ninapro_db8.sbatch da $SCRATCH/data/raw/ninapro/DB8 (36 .mat, 24 GiB, solo su $SCRATCH), poi qc_relative_check --apply sui buchi. Il grezzo si riscarica da ninapro.hevs.ch.",
+   "costo_o_tempo": "elapsed_s 91,5 (2 CPU, 8 GB, 0 GPU)",
+   "dubbi": "DEDUZIONE: sidecar con data QC nuova, quindi sha256 diverso da manifest-v1. I .mat grezzi hanno mtime del 2019.",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "144",
+     "citazione": "P/ninapro_db8 | ingerito (job 59087988 + 59089180, 01/10/2026) ... buchi segnati nei sidecar ... job 59092325"
+    },
+    {
+     "fonte": "results/passo2/ninapro_db8_ingest_report_summary.json",
+     "riga": "51-52",
+     "citazione": "\"output_size\": \"1.9G (in $SCRATCH/data/processed/ninapro_db8, non in $WORK)\", \"elapsed_s\": 91.46"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "995",
+     "citazione": "Applicato (job 59092325, 01/10/2026): buchi scritti in 9 sessioni, 9 copie di sicurezza."
+    },
+    {
+     "fonte": "scripts/slurm/temponet_db8_cache.sbatch",
+     "riga": "29",
+     "citazione": "python3 scripts/temponet_db8_cache.py --raw-root \"$SCRATCH/data/raw/ninapro\""
+    }
+   ]
+  },
+  {
+   "percorso": "data/processed/zhang2026",
+   "mib": 2741,
+   "che_cosa": "Zhang et al. 2026 processato: 62 soggetti, 124 sessioni, 610 sequenze, 24,9 h, 8 canali a 2 kHz. Ingest scripts/ingest_zhang2026.py (ingest_zhang2026.sbatch), job 59094136 + 59094690 + 59095327 (01/10/2026).",
+   "classe": "rigenerabile_con_calcolo",
+   "linea_o_proprietario": "pretraining comune (manifest-v1)",
+   "letto_da": "manifest-v1 (deduzione). Campione del 04/12: nessun accesso dopo il 12/11.",
+   "copia_altrove": "nessuna trovata (il grezzo, non il processato, è su $WORK)",
+   "come_si_riottiene": "ingest_zhang2026.sbatch dai grezzi su $WORK/data/raw/zhang2026, area permanente. Il registro definisce questi grezzi «non riottenibili»: il download da Dataverse è bloccato da anti-bot e fu fatto a mano dal browser del Mac.",
+   "costo_o_tempo": "elapsed_s 1082,0 (3 job, 2 CPU, 8 GB, 0 GPU)",
+   "dubbi": "È l'unica voce con i grezzi su area permanente. Non risulta nessuna scrittura QC successiva: la V2 su Zhang non aveva nulla da scrivere (decisioni.md:1082, «non c'e' nulla da scrivere»).",
+   "prove": [
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "147",
+     "citazione": "P/zhang2026 | ingerito (job 59094136 + 59094690 + 59095327, 01/10/2026): 62 soggetti, 124 sessioni"
+    },
+    {
+     "fonte": "scripts/slurm/ingest_zhang2026.sbatch",
+     "riga": "27",
+     "citazione": "--raw-root \"$WORK/data/raw/zhang2026\""
+    },
+    {
+     "fonte": "results/passo2/zhang2026_ingest_report_summary.json",
+     "riga": "46-47",
+     "citazione": "\"output_size\": \"2.7G (in $SCRATCH/data/processed/zhang2026, non in $WORK)\", \"elapsed_s\": 1082.03"
+    },
+    {
+     "fonte": "origin/main:docs/claude_GPT_shared",
+     "riga": "7972-7973",
+     "citazione": "`zhang2026`, `csl_hdemg` e `camargo2021_emg_converted` (non riottenibili)"
+    },
+    {
+     "fonte": "docs/dataset_access.md",
+     "riga": "111",
+     "citazione": "Download bloccato da anti-bot (BotStopper/Anubis di Techaro)"
+    }
+   ]
+  }
+ ]
+}

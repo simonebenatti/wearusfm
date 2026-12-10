@@ -1,0 +1,76 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "importante",
+   "dove": "restore_scratch_to_work.sbatch righe 147-152 (in_real_areas), 1000-1006 (blocco solo sul cluster), 1042-1044",
+   "problema": "Il riconoscimento delle aree vere attraverso un link si basa su una sola ipotesi, mai verificata: che `pwd -P` di /leonardo_work restituisca un percorso che comincia con /leonardo. Se /leonardo_work fosse un link verso un altro prefisso (per esempio /lustre/... o /gpfs/...), oppure se `cd -P /leonardo_work` fallisse per i permessi, phys restituirebbe un altro prefisso o niente. In quel caso alla riga 1043 il controllo non scatta e il dry-run della riga 1002 prosegue fino alla preflight. La preflight rifiuta le voci perche' /leonardo_work/wearusfm_runs non esiste, quindi il dry-run esce con 1 invece che con 2. st_rc 2 fallisce e l'autotest esce con 4 a OGNI lancio, sia nel job sia nel comando 0b. Nelle aree vere non viene scritto nulla: il dry-run fa solo letture e la riga 1004 toglie comunque il link. Pero' il job si bloccherebbe sempre, e la guardia nuova non proteggerebbe da quello per cui e' stata scritta. Sul Mac il ramo `[ -d /leonardo_work ]` non gira mai, quindi i 249 controlli riusciti non dicono nulla su questo punto. Se l'ipotesi e' falsa il rilievo diventa bloccante.",
+   "correzione": "Prima di firmare, leggere sul nodo di login, in sola lettura: `cd -P /leonardo_work && pwd -P` e `cd -P /leonardo_scratch/large/userexternal/sbenatti && pwd -P`. Meglio ancora, rendere in_real_areas indipendente dal prefisso: calcolare una sola volta RW=$(phys /leonardo_work) e RS=$(phys /leonardo_scratch), e considerare area vera anche un p che sia uguale a \"$RW\" o \"$RS\" oppure che cominci con \"$RW/\" o \"$RS/\" (solo se RW o RS non sono vuoti). Poi eseguire il comando 0b (autotest sul login) prima del job di copia: e' il primo posto in cui girano i tre controlli del cluster."
+  },
+  {
+   "id": "R2",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch riga 98; stampa_comandi.sh riga 27",
+   "problema": "Il controllo prova l'espressione solo su \"\" e su \"x\". Cosi' si accettano espressioni troppo larghe, come `^[A-Z]` o `^[A-Z0-9]`, che dichiarerebbero estranei quasi tutti i job del progetto (gli ID logici sono maiuscoli: INFRA-..., CONTRAST-LONG-...). La garanzia dell'intestazione (righe 63-64, «non puo' accettare qualunque nome») regge solo in senso letterale. In pratica resta affidata all'approvazione di Simone.",
+   "correzione": "Provare l'espressione anche su una serie fissa di nomi che non devono passare, per esempio \"A\", \"Z9\", \"INFRA-SONDA\", \"x_y\", \"restore\", e rifiutarla se ne accetta almeno uno. Lo stesso elenco va in stampa_comandi.sh. Le due espressioni di prova_secco.py (`^CONTRAST-LONG-` e `^(finto_|prova[0-9]+_)`) restano valide."
+  },
+  {
+   "id": "R3",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 1041-1044, insieme alle righe 397-398 (srcchange, srcrewrite) e 462-463 (srcshrink)",
+   "problema": "Nella cartella di prova le alterazioni scrivono o cancellano in \"$S/<voce>\". La guardia nuova controlla solo la radice e le sue quattro parti, non le cartelle intermedie: un link `scratch/wearusfm_runs -> /leonardo_scratch/...` passerebbe. src_problem rifiuta la voce solo se e' essa stessa un link. Con RESTORE_TEST_CORRUPT=srcrewrite o srcshrink, `dd` o `rm` agirebbero su un a.json nelle aree vere. Serve un uso manuale sbagliato: l'autotest non costruisce mai un albero cosi', e dentro un job SLURM la cartella di prova e' vietata (riga 1037).",
+   "correzione": "Nella cartella di prova, in state_of (oppure prima di ogni alterazione), rifiutare se in_real_areas \"$S/$rel\", in_real_areas \"$(dirname \"$W/$rel\")\" o in_real_areas \"$OUT\" (quando esiste). In alternativa, all'avvio rifiutare se `find \"$RESTORE_TEST_ROOT\" -type l` trova un link il cui testo comincia con /leonardo."
+  },
+  {
+   "id": "R4",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 280-300 (state_of, ramo link) e 507-513, 551-560 (swap_one)",
+   "problema": "Se esiste gia' $OUT/<tag>.swap.receipt.txt mentre la voce e' in stato B, lo scambio parte lo stesso. Succede per esempio dopo il «ripristino manuale» che la ricevuta stessa suggerisce. Lo scambio esegue le due rinomine, poi write_new fallisce perche' il file esiste, e done_msg dice «NON c'e' la ricevuta dello scambio», che e' falso. Al dry-run successivo la voce risulta SCAMBIATA grazie alla ricevuta VECCHIA. I dati non si guastano: la copia e' verificata e l'elenco viene confrontato. Pero' lo stato descritto e' sbagliato.",
+   "correzione": "In swap_one, prima di `trap '' TERM INT HUP`, aggiungere: `if [ -e \"$OUT/$tag.swap.receipt.txt\" ]; then echo \"RIFIUTATO: esiste gia' la ricevuta dello scambio\"; return 1; fi`. In alternativa, in state_of (ramo link con copia provvisoria) mettere ST_MSG se quella ricevuta esiste."
+  },
+  {
+   "id": "R5",
+   "gravita": "minore",
+   "dove": "stampa_comandi.sh righe 25-28 contro restore_scratch_to_work.sbatch riga 98",
+   "problema": "Lo stampatore prova l'espressione con l'awk di BSD del Mac, il job con gawk. Un'espressione accettata da uno e rifiutata dall'altro non fa danni (al peggio il job esce con 2 e nulla cambia), ma costa un tentativo dei tre previsti per gruppo.",
+   "correzione": "Nel commento dello stampatore, limitare le espressioni ammesse alle ERE POSIX senza intervalli {n,m} e senza classi o escape specifiche di un solo awk. Oppure far provare l'espressione al dry-run sul login (comando 0) con RESTORE_SWAP_IGNORE_REGEX impostata, prima dell'invio."
+  },
+  {
+   "id": "R6",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 32-36, 118 (MAX_COPY_KB) e 416-419",
+   "problema": "Ogni voce ora richiede una lettura completa in piu' della sorgente (secondo sha256): quattro passate invece di tre (sha256 sorgente, cp, sha256 copia, sha256 sorgente). Il tetto di 50 GiB e il limite di un'ora sono motivati con una stima dei tempi per 34,8 GiB che, a quanto risulta dal testo, non e' stata rifatta.",
+   "correzione": "Rifare la stima con quattro passate, per esempio a partire dal job del 06/11 (19,4 GB in 4:25). Se il margine scende sotto il doppio, alzare --time o abbassare MAX_COPY_KB."
+  },
+  {
+   "id": "R7",
+   "gravita": "minore",
+   "dove": "stampa_comandi.sh riga 16 (ATTESO_PIANO)",
+   "problema": "ATTESO_PIANO vale ancora 8c84e550…, il valore del file descritto nel piano. Questa revisione cambia lo script, quindi lo stampatore rifiutera' di stampare i comandi finche' la costante non viene aggiornata allo sha256 della versione che verra' firmata. Il comportamento e' voluto, ma va ricordato insieme alla firma.",
+   "correzione": "Aggiornare ATTESO_PIANO nello stesso commit dello script, dopo la rilettura, e rieseguire prova_secco.py."
+  }
+ ],
+ "controllato": [
+  "A, controllo dell'espressione (riga 98). Con gawk, un'espressione dinamica non valida come \"^(JOB\" e' un errore fatale: gawk esce con 2 e `|| { ...; exit 2; }` scatta. \"^JOB-FINTO|\": GNU regex accetta l'alternativa vuota e la fa corrispondere alla stringa vuota, quindi exit 1 e il job esce con 2; se invece la rifiutasse uscirebbe con 2 lo stesso. `exit (cond) ? 1 : 0` e' una ternaria valida nella grammatica di gawk (exit seguito da un'espressione). \"^\" e \"^.\" sono rifiutate; \".*\" lo e' gia' dal case. I cinque casi della sezione 12 (righe 969-977) danno lo stesso codice con gawk e con l'awk di BSD.",
+  "A, quota_free (righe 208-210) con l'uscita vera del 06/11 (log, righe 8-9 e 31-32). Unite le righe con tr, i campi sono: $1 il percorso, $2 1048865868 (usati), $3 1073741824 (quota), $4 0 (limite rigido). Lo script usa giustamente $3: quota meno usati, 24875956 kB alla riga 9. I casi di prova delle righe 980, 983 e 984 si comportano allo stesso modo con gawk (prefisso numerico di \"100*\" e printf %.0f esatto per 999999999899).",
+  "A: `printf '%064d' 0` (builtin di bash, 64 zeri), `sed \"1s/^[0-9a-f]*/.../\"` e `sed '1d'` con GNU sed, `dd bs=1 count=1 conv=notrunc` (s3e e s5), `mktemp -d <base>/restore_selftest.XXXXXX` e `tr '\\\\0' '\\\\n'`: stesso comportamento su GNU e su BSD per gli usi del file. `test -f` in s7e riguarda un file normale, non un link. In s7e e s7g non si arriva mai a un `mv -T` sopra una destinazione esistente: s7e si ferma alla riga 511, s7g alla riga 534 prima del mv.",
+  "B: rilette una per una le righe nuove dell'autotest (767-770, 806-812, 840-859, 935-955, 967-1006). Nessun controllo dipende da differenze GNU/BSD: i grep usano testi letterali (il ^ di \"deve cominciare con ^\" non e' in testa, quindi in BRE e' letterale), readlink senza -f restituisce il testo del link, il messaggio \"ORA HA 2 file\" e' passato da `tr -d ' '`, e il numero della riga 985 e' esatto in doppia precisione.",
+  "C: il blocco solo sul cluster crea soltanto dentro $sb (mkdir, segnaposto, link). Il dry-run esce prima di qualunque lettura sulle aree vere se la guardia scatta. Se non scatta, fa solo letture (preflight e quota finta), e la riga 1004 toglie il link in ogni caso. Se fallisce: ST_FAIL>0, run_selftest restituisce 4, il job esce con 4 alle righe 1072-1074 senza fare nulla, e la cartella resta in /tmp senza il link. La riga 1005 riesce sempre, perche' il controllo e' sul testo (/leonardo*).",
+  "D, preflight. I manifest *.source.sha256 letti (step1_downstream_0910 per intero, step1_random_20261014_r3 per intero, step2a_20261014 per intero, step2c_1410 fino alla riga 779 del log) hanno 64 caratteri esadecimali, due spazi e un percorso che comincia con ./, quindi `cut -c67-` restituisce il percorso. L'ordine e' quello per byte (C): '.' prima di '/', e 'R' prima di 'b', come in `./p1/A_seed0/RW/...` prima di `./p1/A_seed0/branches_init/...`. Coincide con `sort -z` con LC_ALL=C. Nessun nome con spazi o barre rovesciate. Le sostituzioni $(...) tolgono gli a capo finali da entrambe le parti. Con questi file non ho trovato falsi rifiuti.",
+  "D, copy_one: `cmp` fra il manifest storico e l'uscita di hashes(). Il formato e' lo stesso di GNU sha256sum su `find . -type f -print0 | sort -z`, con un a capo finale in entrambi. I conteggi 37/23/41 coincidono con ALL_SPECS.",
+  "E, swap_one. Ho seguito a mano tutti i return: righe 511-513 (prima della trap), 517, 525-528, 531-538, 546-547, 549-550, 560 e 561. In ogni ramo successivo alla riga 516 c'e' `trap - TERM INT HUP`. Il ramo nuovo della riga 534 dice dove sono il link e la copia. Ogni scrittura o cancellazione nuova sui percorsi (srcrewrite, srcshrink, swapfailbusy, postswap) avviene solo con `[ \"$TEST\" = 1 ]`, e TEST=1 e' impossibile dentro un job SLURM (riga 1037). Nel modo vero c'e' una sola scrittura nuova: $ATT/<tag>.source.sha256.dopo, nei file di lavoro su $OUT.",
+  "F: forced=0 e' inizializzata nella dichiarazione local. done_msg viene letta solo dopo l'assegnazione della riga 542. In preflight, en, eb e refdiff sono azzerate a ogni giro (riga 319) ed exp e' assegnata prima dell'uso. In copy_one, exp, en ed eb sono assegnate alla riga 368 prima dell'uso. Con set -u non c'e' nessuna lettura prima dell'assegnazione.",
+  "Cancello: `squeue -a` aggiunge solo le partizioni nascoste e non cambia il formato '%i|%j|%T'. L'autotest dentro il job toglie RESTORE_SWAP_IGNORE_REGEX (riga 1072) e st_run toglie anche le due variabili di prova nuove (riga 658).",
+  "stampa_comandi.sh e prova_secco.py: stessa regola di controllo dell'espressione. La prova a secco verifica il rifiuto di virgola, alternativa vuota, espressione senza ancora, sola ancora e parentesi non chiusa (righe 161-170)."
+ ],
+ "non_controllato": [
+  "Se /leonardo_work e /leonardo_scratch/large/userexternal/sbenatti sono cartelle o link, e che cosa restituisce `pwd -P` sul cluster: e' la premessa del rilievo R1 e va letta sul nodo di login.",
+  "Il valore di TMPDIR dentro un job lrd_all_serial su Leonardo, e se /tmp sui nodi di calcolo e' a sua volta un link (il controllo della riga 996 dipende da questo).",
+  "Il comportamento esatto di gawk 4.2 sull'espressione \"^JOB-FINTO|\" (accettata con un'alternativa vuota oppure rifiutata come non valida): in entrambi i casi il job esce con 2, ma non l'ho provato.",
+  "Le righe del log oltre la 779: il resto del manifest step2c_1410.source.sha256 (201 righe) e gli eventuali manifest successivi. Non ho verificato che nessun nome contenga una barra rovesciata, che GNU sha256sum segnalerebbe con un \\\\ in testa alla riga, spostando `cut -c67-`.",
+  "La durata reale delle quattro passate di lettura per 34,8 GiB su Lustre con 2 CPU e 4 GB (rilievo R6).",
+  "Lo sha256 attuale dello script e l'esito di prova_secco.py su questa revisione: non ho eseguito nulla.",
+  "Il comportamento di `bash \"$SELF\"` quando SELF e' lo script nello spool di slurmd (permessi e leggibilita' per l'autotest dentro il job): non fa parte di questa revisione e non l'ho verificato."
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "fatti": [
+  {
+   "domanda": "1a. Data mover Leonardo: nome host",
+   "risposta": "Alias data.leonardo.cineca.it (schema generale data.<cluster_name>.cineca.it).",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "alias: data.leonardo.cineca.it"
+  },
+  {
+   "domanda": "1b. Data mover: comandi ammessi",
+   "risposta": "scp, rsync, sftp, wget, curl, rclone, s3 e aws s3.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "The only available commands are scp, rsync, sftp, wget, curl, rclone, s3 and aws s3."
+  },
+  {
+   "domanda": "1c. Data mover: rsync fra due cluster CINECA passando dal data mover",
+   "risposta": "Documentato solo come trasferimento fra DUE CLUSTER (cluster_name_1 e cluster_name_2), con ssh -xt verso il data mover del primo e rsync -PravzHS verso il data mover del secondo, percorsi assoluti. Un esempio specifico scratch->work sullo stesso cluster NON è stato visto nella pagina. Il WebFetch ha dato il comando in due pezzi (uno stesso comando, supera il limite del riassuntore): da riverificare sulla pagina che sia una riga unica e che le due parti siano letterali.",
+   "stato": "ambiguo",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "ssh -xt <username>@data.<cluster_name_1>.cineca.it rsync -PravzHS"
+  },
+  {
+   "domanda": "1d. Data mover: niente shell",
+   "risposta": "La shell non è disponibile, niente sessioni interattive.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "By construction, the shell is not available, so it is not possible to open interactive sessions."
+  },
+  {
+   "domanda": "1e. Data mover: variabili d'ambiente non definite ($HOME, $WORK, $CINECA_SCRATCH)",
+   "risposta": "Non definite durante l'accesso al data mover: servono percorsi assoluti. Citazione da riverificare (il riassuntore potrebbe aver omesso parole fra le virgolette).",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "the environment variables $HOME, $WORK and $CINECA_SCRATCH (as well as ~ or * ) are not defined."
+  },
+  {
+   "domanda": "1f. Data mover: limiti di tempo",
+   "risposta": "Nessun limite di tempo CPU sui data mover (10 minuti sui login node).",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "First of all, on datamovers, there is no CPU time limit, that allows long data transfers."
+  },
+  {
+   "domanda": "1g. Data mover: autenticazione",
+   "risposta": "Publickey con certificati SSH ottenuti via 2FA; esiste anche host-based, non abilitata dentro un job batch. Citazioni da riverificare.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "The host-based authentication is not enabled inside a job batch."
+  },
+  {
+   "domanda": "1h. Data mover: divieto di $HOME",
+   "risposta": "Non ho una frase che dica che $HOME non si può usare sul data mover; la pagina dice solo che $HOME non è definita come variabile (percorsi assoluti). Non cercato in modo esaustivo il testo 'HOME' oltre alla frase sulle variabili.",
+   "stato": "non_trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html"
+  },
+  {
+   "domanda": "2a. Help Desk: indirizzo/modulo per estensione quota $WORK",
+   "risposta": "Per $WORK la guida rimanda all'Help Desk. La pagina user-support/help-desk invia le richieste per e-mail (indirizzo offuscato Cloudflare nel testo, non letto da quella pagina); la guida docs users_account indica superc@cineca.it per le richieste di supporto. Nessun modulo/ticket dedicato descritto. Citazioni da riverificare.",
+   "stato": "ambiguo",
+   "url": "https://www.hpc.cineca.it/user-support/help-desk/",
+   "citazione_esatta": "Please send requests by e-mail to"
+  },
+  {
+   "domanda": "2b. Help Desk: indirizzo e-mail in chiaro",
+   "risposta": "superc@cineca.it compare in chiaro nella guida docs (users_account), non nella pagina hpc.cineca.it help-desk.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/general/users_account.html",
+   "citazione_esatta": "For any issues in finding the collaborator, please write to superc@cineca.it"
+  },
+  {
+   "domanda": "2c. Informazioni da includere nella richiesta",
+   "risposta": "Sistema in cui è avvenuto il problema, username/account, descrizione dettagliata, eventuali messaggi di errore. Citazioni singole da riverificare (il riassuntore le ha frammentate).",
+   "stato": "trovato",
+   "url": "https://www.hpc.cineca.it/user-support/help-desk/",
+   "citazione_esatta": "describe your problem as carefully as possible and be sure to enter the following information:"
+  },
+  {
+   "domanda": "3a. $WORK: quota predefinita ed estensioni",
+   "risposta": "1 TB per progetto; estensioni valutabili dall'Help Desk se motivate.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "The default quota is 1 TB per project, but extensions can be considered by the Help Desk if motivated."
+  },
+  {
+   "domanda": "3b. $WORK: permanenza dopo la fine del progetto",
+   "risposta": "6 mesi dopo la fine del progetto, poi cancellati.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Files in $WORK will be conserved up to 6 months after the project end, and then they will be cancelled."
+  },
+  {
+   "domanda": "4a. $DRES: che cos'è",
+   "risposta": "Area di repository per lavoro collaborativo fra progetti e piattaforme; tipi FS (disco, montato solo sui login node), ARCH (nastro), REPO (iRODS); nessun backup.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "This is a repository area for collaborative work among different projects and across platforms."
+  },
+  {
+   "domanda": "4b. $DRES: come si chiede",
+   "risposta": "Richiesta esplicita, non inclusa nel progetto: contattare lo user support. Per ISCRA: DRES/TAPE tramite progetto ISCRA Class D (vedi domanda 9).",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "You need to explicitly ask for this kind of resource: it does not come as part of a project contact the user support."
+  },
+  {
+   "domanda": "4c. $DRES: conservazione",
+   "risposta": "6 mesi dopo il completamento del DRES, poi cancellati.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Files in DRES will be conserved up to 6 months after DRES completion, then they will be cancelled."
+  },
+  {
+   "domanda": "4d. $DRES: leggibile dai nodi di calcolo",
+   "risposta": "No.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "compute nodes cannot access to data in $DRES."
+  },
+  {
+   "domanda": "4e. $DRES: dimensione tipica e costo",
+   "risposta": "Dimensione: 'Quota based on needs.' (nessun valore tipico). Costo: non trovato nella pagina (cercato nel testo della sezione $DRES; il riassuntore non ne riporta).",
+   "stato": "ambiguo",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Quota based on needs."
+  },
+  {
+   "domanda": "5. $FAST (solo Leonardo): quota e permanenza",
+   "risposta": "Quota fissa 1 TB per progetto, nessuna estensione; file conservati 6 mesi dopo la fine del progetto.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "The fixed quota is 1 TB per project, and due to the total dimension of the storage, extensions cannot be considered."
+  },
+  {
+   "domanda": "5b. $FAST: permanenza",
+   "risposta": "6 mesi dopo la fine del progetto.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Files in $FAST will be conserved up to 6 months after the project end, and then they will be cancelled."
+  },
+  {
+   "domanda": "6a. $SCRATCH: criterio dei 40 giorni (accesso o modifica) e frequenza",
+   "risposta": "Criterio: accesso ('not accessed'), non modifica; procedura giornaliera.",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "files are daily cancelled by an automatic procedure if not accessed for more than 40 days."
+  },
+  {
+   "domanda": "6b. $SCRATCH: file che elenca i cancellati",
+   "risposta": "File nella $HOME, nome CLEAN_<yyyymmdd>.log (nome dato dal riassuntore; la frase sul nome va riverificata).",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "In each user’s home directory ($HOME) a file lists all deleted files for a given day."
+  },
+  {
+   "domanda": "6c. $SCRATCH: divieto di touch",
+   "risposta": "Avvertimento contro touch o metodi simili per estendere la conservazione oltre 40 giorni; secondo il riassuntore, monitorato e possibili restrizioni fino al ban (frase sul ban non citata letteralmente: da riverificare).",
+   "stato": "trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Users are warned against using “touch” commands or similar methods"
+  },
+  {
+   "domanda": "6d. Consiglio CINECA per dati che devono vivere oltre 40 giorni",
+   "risposta": "Nessuna frase esplicita su dove spostarli. La pagina descrive $WORK come area principale per i file di lavoro e ricorda il backup a carico dell'utente. Non una raccomandazione diretta per i dati di scratch.",
+   "stato": "ambiguo",
+   "url": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+   "citazione_esatta": "Users have responsibility to backup their important data !!!"
+  },
+  {
+   "domanda": "7a. Avviso del 9 dicembre 2026: contenuto",
+   "risposta": "Titolo 'Leonardo & G100: Access suspended due to a security vulnerability', 9 dicembre 2026. Accesso ai nodi di login sospeso; prenotazione su tutti i nodi di calcolo che impedisce l'avvio di nuovi job (nulla di esplicito su job già in esecuzione/in coda); dati accessibili tramite data mover. Solo la frase sui dati è stata riportata tra virgolette dal riassuntore; le altre sono parafrasi: da riverificare.",
+   "stato": "trovato",
+   "url": "https://www.hpc.cineca.it/newsletter/leonardo-g100-access-suspended-due-to-a-security-vulnerability/",
+   "citazione_esatta": "Access to users’ data remains available through the cluster data movers."
+  },
+  {
+   "domanda": "7b. Avvisi successivi: 'back in production'",
+   "risposta": "Titolo 'Leonardo, G100, Pitagora, EFGW back in production'. DATA NON TROVATA nel contenuto della pagina (cercati published/datetime/December/2026). Non si può attribuire a questa vicenda con certezza: potrebbe riferirsi a un incidente precedente (il testo parla di 'reported security vulnerability' patchata, senza reboot). Il risultato di ricerca la elenca per prima dopo l'avviso del 9/12.",
+   "stato": "ambiguo",
+   "url": "https://www.hpc.cineca.it/newsletter/leonardo-g100-pitagora-efgw-back-in-production/",
+   "citazione_esatta": "The reported security vulnerability has been successfully patched on all clusters, which are now fully back in production."
+  },
+  {
+   "domanda": "7c. Avviso 'Temporary suspension of access to Leonardo, G100, Pitagora, EFGW login nodes'",
+   "risposta": "Titolo trovato, data non riportata nella pagina. Sospensione immediata dell'accesso ai login node per una vulnerabilità. Non si sa se sia anteriore o posteriore al 9/12.",
+   "stato": "ambiguo",
+   "url": "https://www.hpc.cineca.it/newsletter/temporary-suspension-of-access-to-leonardo-g100-pitagora-efgw-login-nodes/",
+   "citazione_esatta": "As a precautionary measure, access to the login nodes will be disabled effective immediately."
+  },
+  {
+   "domanda": "7d. Elenco news di hpc.cineca.it per 9-10 dicembre 2026",
+   "risposta": "La pagina https://www.hpc.cineca.it/news/ elenca solo fino al 23 aprile 2026; /newsletter/ non mostra voci; /center-news/ dà 404. Nessun avviso datato 10 dicembre 2026 trovato; la ricerca web non ha trovato un avviso di ripristino datato per l'incidente del 9/12.",
+   "stato": "non_trovato",
+   "url": "https://www.hpc.cineca.it/news/"
+  },
+  {
+   "domanda": "8a. lrd_all_serial: limiti",
+   "risposta": "QoS normal, max 4 core (8 core logici) per job, walltime 04:00:00, MaxTRES per utente 1 nodo / 4 core (30800 MB), nessuna GPU, Hyperthreading x2, Budget Free. Valori riportati da riassunto della tabella, nessuna cella citata alla lettera: da riverificare sulla tabella.",
+   "stato": "ambiguo",
+   "url": "https://docs.hpc.cineca.it/hpc/leonardo.html"
+  },
+  {
+   "domanda": "8b. lrd_all_serial: su quali nodi gira (nodi di login?)",
+   "risposta": "Non trovato nel testo letto. La pagina cita un 'nodo seriale' con SSD locali per $TMPDIR (plugin job_container/tmpfs) ma il riassuntore non ha riportato frasi su login node come host dei job seriali.",
+   "stato": "non_trovato",
+   "url": "https://docs.hpc.cineca.it/hpc/leonardo.html"
+  },
+  {
+   "domanda": "9a. ISCRA: storage incluso / aggiuntivo",
+   "risposta": "Storage speciale: solo richiesta esplicita per SCRATCH e/o WORK, assegnata dopo l'avvio e solo su richiesta. Lo spazio disco va chiesto con progetti ISCRA Class D (fino a 50 TB File System e/o 100 TB Archive); DRES/TAPE solo tramite Class D. Quanto storage sia incluso in un ISCRA B: non trovato (la pagina project-size non menziona storage per B e C, salvo cloud).",
+   "stato": "ambiguo",
+   "url": "https://www.hpc.cineca.it/hpc-access/access-cineca-resources/iscra-projects/iscra-users-guidelines/",
+   "citazione_esatta": "ISCRA applicants MUST apply for disk space trough the CLASSD ISCRA Projects"
+  },
+  {
+   "domanda": "9b. ISCRA Class D: dimensione e durata",
+   "risposta": "Fino a 50 TB su File System e/o 100 TB di Archive; durata massima 36 mesi; un solo Class D attivo per utente.",
+   "stato": "trovato",
+   "url": "https://www.hpc.cineca.it/hpc-access/access-cineca-resources/iscra-projects/iscra-project-size/",
+   "citazione_esatta": "A “Class D” project requests: up to 50 TB of data storage on File System and/or 100 TB of Archive."
+  },
+  {
+   "domanda": "9c. ISCRA: DRES/TAPE",
+   "risposta": "Richiesti tramite progetto ISCRA Class D.",
+   "stato": "trovato",
+   "url": "https://www.hpc.cineca.it/hpc-access/access-cineca-resources/iscra-projects/iscra-users-guidelines/",
+   "citazione_esatta": "DRES or TAPE resources MUST be requested trough an ISCRA ClassD project"
+  }
+ ],
+ "note": "Attenzione: WebFetch riassume e non restituisce il testo originale. Le citazioni sono quelle fornite dal riassuntore fra virgolette: tutte da ricontrollare con scripts/check_quotes.py. Le frasi che mi sono sembrate troncate o ricostruite sono segnalate \"da riverificare\". Punti non risolti: (1) data degli avvisi 'back in production' e 'Temporary suspension' non trovata, quindi non si sa se riguardino l'incidente del 9/12 o uno precedente; (2) l'esempio rsync fra due cluster non è stato visto in forma esatta e intera, e un esempio scratch->work sullo stesso cluster non è stato visto; (3) indirizzo e-mail dell'Help Desk letto solo in docs/general/users_account.html (superc@cineca.it), offuscato su hpc.cineca.it; (4) lrd_all_serial: i limiti sono un riassunto della tabella e non è stato trovato nulla sui nodi di login; (5) il nome del file CLEAN_<yyyymmdd>.log viene dal riassuntore, non da una citazione. Stato 'raccolto' da assegnare solo dopo il controllo delle citazioni."
+}

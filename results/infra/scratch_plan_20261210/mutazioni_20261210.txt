@@ -1,0 +1,226 @@
+script: scripts/slurm/restore_scratch_to_work.sbatch
+sha256 dello script integro: 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3
+script integro: codice 0; AUTOTEST: 291 controlli riusciti, 0 falliti
+M1 copia senza conservare modi e date: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  copy: data di modifica conservata (la copia non e' piu' nuova)
+M2 confronto sha256 della copia disattivato: codice 4, controlli falliti 7 -> scoperta
+      FALLITO  copy con copia alterata (content): codice 0, atteso 1
+      FALLITO  content: scoperta dal confronto degli sha256
+      FALLITO  content: nessuna ricevuta per la voce alterata
+M3 confronto di elenco e dimensioni della copia disattivato: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  size: scoperta dal confronto di elenco e dimensioni
+      FALLITO  missing: scoperta dal confronto di elenco e dimensioni
+M22 sorgente cambiata durante la copia non controllata: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  sorgente cambiata durante la copia: scoperta dal secondo elenco della sorgente
+M18 la copia finisce al posto del link (scambio dentro copy): codice 4, controlli falliti 94 -> scoperta
+      FALLITO  copy: tutte le copie provvisorie esistono
+      FALLITO  copy: i link restano link
+      FALLITO  copy: contenuto uguale (prima voce)
+M7 numero di file atteso non controllato: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  attese: il rifiuto dice quanti file
+M8 byte attesi non controllati: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  attese: il rifiuto nomina i byte
+M12 quota non controllata: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  quota: fermata dal controllo iniziale, prima di qualunque voce
+M13 link dentro la sorgente accettato: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  copy con un link comparso nella sorgente durante la copia: codice 0, atteso 1
+      FALLITO  link comparso nella sorgente: lo dice
+      FALLITO  link comparso nella sorgente: nessuna ricevuta
+M14 manifest storico non confrontato: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con un manifest storico diverso in uno sha256: codice 0, atteso 1
+      FALLITO  manifest diverso: lo dice
+      FALLITO  manifest diverso: nessuna copia provvisoria per quella voce
+M23 manifest storico assente accettato per passo6: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  dry-run con un manifest storico assente: codice 0, atteso 1
+      FALLITO  il dry-run lo dice
+      FALLITO  manifest assente: nessuna copia provvisoria creata
+M10 link che porta altrove accettato: codice 4, controlli falliti 9 -> scoperta
+      FALLITO  swap con sorgente sparita e link ripuntato altrove: rifiutato anche con ignore: codice 0, atteso 1
+      FALLITO  link ripuntato: lo dice
+      FALLITO  link ripuntato: resta com'e'
+M24 testo del link registrato alla copia non accettato (sorgente cancellata, link relativo): codice 4, controlli falliti 5 -> scoperta
+      FALLITO  swap con RESTORE_SWAP_SOURCE=ignore: codice 1, atteso 0
+      FALLITO  ignore: la prima voce e' una cartella vera
+      FALLITO  ignore: contenuto giusto
+M11 tentativo non concluso trattato come copia verificata: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  copy dopo un tentativo fallito: rifiutato (serve una decisione): codice 0, atteso 1
+      FALLITO  il rifiuto nomina il tentativo non concluso
+M25 cartella vera su WORK senza ricevuta trattata come gia' scambiata: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con una voce gia' cartella vera e senza ricevuta: rifiutato: codice 0, atteso 1
+      FALLITO  voce gia' vera: lo dice
+      FALLITO  voce gia' vera: nessuna copia provvisoria creata
+M26 cartella genitrice fuori da WORK accettata: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  copy con una cartella genitrice che porta fuori da WORK: codice 0, atteso 1
+      FALLITO  genitrice fuori da WORK: lo dice
+      FALLITO  genitrice fuori da WORK: nessuna copia creata la' fuori
+M27 scambio interrotto fra le due rinomine non riconosciuto: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  lo stato interrotto viene riconosciuto e dice come tornare a prima
+M4 cancello dei job dello scambio disattivato: codice 4, controlli falliti 18 -> scoperta
+      FALLITO  swap con un job in esecuzione: rifiutato: codice 0, atteso 3
+      FALLITO  rifiutato subito, prima dei controlli costosi
+      FALLITO  swap rifiutato: i link restano
+M5 coda muta trattata come coda libera (scambio): codice 4, controlli falliti 8 -> scoperta
+      FALLITO  swap con la coda che non risponde: rifiutato: codice 0, atteso 3
+      FALLITO  coda muta: i link restano
+      FALLITO  swap con un job comparso dopo i controlli: rifiutato: codice 0, atteso 3
+M28 primo cancello (prima dei controlli costosi) tolto: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  rifiutato subito, prima dei controlli costosi
+M29 secondo cancello (subito prima dello scambio) tolto: codice 4, controlli falliti 5 -> scoperta
+      FALLITO  swap con un job comparso dopo i controlli: rifiutato: codice 0, atteso 3
+      FALLITO  secondo cancello: i link restano
+      FALLITO  un job di questa campagna non si puo' dichiarare estraneo: codice 0, atteso 3
+M30 i job in coda non fermano lo scambio: codice 4, controlli falliti 9 -> scoperta
+      FALLITO  swap con un job in coda: rifiutato: codice 0, atteso 3
+      FALLITO  swap con la coda che non risponde: rifiutato: codice 0, atteso 3
+      FALLITO  coda muta: i link restano
+M31 un job di questa campagna si puo' dichiarare estraneo: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  un job di questa campagna non si puo' dichiarare estraneo: codice 0, atteso 3
+      FALLITO  campagna: i link restano
+      FALLITO  swap: ricevuta con il job dichiarato estraneo
+M32 cancello della copia (job della campagna) disattivato: codice 4, controlli falliti 7 -> scoperta
+      FALLITO  copy con un altro job della campagna in esecuzione: rifiutato: codice 0, atteso 3
+      FALLITO  campagna: nessuna copia provvisoria creata
+      FALLITO  campagna: nulla scritto
+M33 coda muta trattata come coda libera (copia): codice 4, controlli falliti 2 -> scoperta
+      FALLITO  copy con la coda che non risponde: rifiutato: codice 0, atteso 3
+      FALLITO  coda muta: nessuna copia provvisoria creata
+M6 sorgente mai controllata prima dello scambio: codice 4, controlli falliti 9 -> scoperta
+      FALLITO  swap con sorgente cambiata: codice 0, atteso 1
+      FALLITO  sorgente cambiata: tutti i link restano
+      FALLITO  sorgente cambiata: tutte le copie restano
+M15 copia riverificata solo nelle dimensioni prima dello scambio: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  swap con copia alterata dopo la verifica: codice 0, atteso 1
+      FALLITO  copia alterata: tutti i link restano
+M34 manifest non confrontati con la ricevuta della copia: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  swap con un manifest alterato dopo la copia: codice 0, atteso 1
+      FALLITO  manifest alterato: scoperto dal confronto con la ricevuta
+      FALLITO  manifest alterato: tutti i link restano
+M16 voci non copiate ammesse allo scambio: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  swap di tutte quando alcune non sono copiate: rifiutato: codice 0, atteso 1
+      FALLITO  il rifiuto lo dice
+M9 link non ripristinato dopo una rinomina fallita: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  rinomina fallita: tutti i link sono al loro posto
+      FALLITO  rinomina fallita: nessun link lasciato in archivio
+      FALLITO  swap dopo il ripristino: codice 1, atteso 0
+M35 segnali non ignorati fra le due rinomine: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  swap con SIGTERM fra le due rinomine: il segnale non lo ferma li': codice 143, atteso 0
+      FALLITO  SIGTERM: tutte le voci sono cartelle vere
+M36 percorso ricreato fra le due rinomine non controllato: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  percorso ricreato: lo dice
+      FALLITO  percorso ricreato: la copia verificata e' intatta
+      FALLITO  il rifiuto descrive la situazione
+M17 voce fuori elenco accettata: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  voce fuori dall'elenco chiuso insieme a una valida: codice 0, atteso 2
+      FALLITO  il rifiuto nomina la voce
+M21 i due punti non separano le voci di RESTORE_ITEMS: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  due voci separate da due punti: codice 2, atteso 0
+      FALLITO  i due punti separano le voci
+M19 sha256 atteso dello script non richiesto: codice 4, controlli falliti 6 -> scoperta
+      FALLITO  copy senza lo sha256 atteso dello script: codice 0, atteso 2
+      FALLITO  il rifiuto chiede lo sha256 atteso
+      FALLITO  senza sha256 atteso: nessuna copia provvisoria creata
+M20 sha256 atteso dello script non confrontato: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con uno sha256 atteso diverso da quello del file: codice 0, atteso 2
+      FALLITO  il rifiuto mostra i due sha256
+      FALLITO  sha256 diverso: nessuna copia provvisoria creata
+M37 cartella di prova accettata dentro un job SLURM: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  cartella di prova dentro un job SLURM: rifiutata: codice 1, atteso 2
+M38 link ripuntato altrove accettato quando la sorgente non c'e' piu': codice 4, controlli falliti 5 -> scoperta
+      FALLITO  swap con sorgente sparita e link ripuntato altrove: rifiutato anche con ignore: codice 0, atteso 1
+      FALLITO  link ripuntato: lo dice
+      FALLITO  link ripuntato: resta com'e'
+M39 file e byte attesi non ricontrollati subito prima di copiare la voce: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con un file della sorgente sparito dopo i controlli iniziali: codice 0, atteso 1
+      FALLITO  file sparito: scoperto subito prima di copiare la voce
+      FALLITO  file sparito: nessuna copia provvisoria creata
+M40 sorgente non riletta (sha256) dopo la copia: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con un file della sorgente riscritto durante la copia, stessa dimensione: codice 0, atteso 1
+      FALLITO  file riscritto: scoperto rileggendo la sorgente
+      FALLITO  file riscritto: nessuna ricevuta
+M41 valori della quota fra parentesi quadre accettati: codice 4, controlli falliti 11 -> scoperta
+      FALLITO  copy con gli usati della quota fra parentesi quadre (valore inaffidabile): codice 0, atteso 1
+      FALLITO  quota inaffidabile: lo dice
+      FALLITO  quota inaffidabile: nessuna copia provvisoria creata
+M42 tetto dei byte da copiare non controllato: codice 4, controlli falliti 5 -> scoperta
+      FALLITO  tetto dei byte: lo dice
+      FALLITO  tetto dei byte: nessuna copia provvisoria creata
+      FALLITO  copy con un file della sorgente sparito dopo i controlli iniziali: codice 0, atteso 1
+M43 prefisso dei job estranei vuoto o piu' corto di 4 caratteri ammesso: codice 4, controlli falliti 9 -> scoperta
+      FALLITO  elenco con un prefisso vuoto (accetterebbe ogni job): rifiutato: codice 3, atteso 2
+      FALLITO  prefisso piu' corto di 4 caratteri: rifiutato: codice 0, atteso 2
+      FALLITO  il rifiuto dice che e' troppo corto
+M44 caratteri da espressione regolare ammessi nei prefissi dei job estranei: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  prefisso scritto come un'espressione regolare: rifiutato: codice 3, atteso 2
+      FALLITO  il rifiuto nomina i caratteri non ammessi
+M45 link rimesso sopra un percorso ricreato da altri: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  percorso occupato: lo dice e non rimette il link
+      FALLITO  percorso occupato: quello che altri hanno creato non e' stato sostituito dal link
+      FALLITO  percorso occupato: il link e' in archivio
+M46 manifest storico con un altro elenco di file accettato dai controlli iniziali: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  manifest diverso: il rifiuto arriva dai controlli iniziali
+      FALLITO  dry-run con un manifest storico a cui manca un file: codice 0, atteso 1
+      FALLITO  il dry-run lo dice
+M47 elenco finale dopo lo scambio non controllato: codice 4, controlli falliti 6 -> scoperta
+      FALLITO  swap con una scrittura nella cartella subito dopo le due rinomine: codice 0, atteso 1
+      FALLITO  dopo le due rinomine: il messaggio dice che sono avvenute e come tornare a prima
+      FALLITO  dopo le due rinomine: nessuna ricevuta di scambio
+M48 archivio dei vecchi link gia' occupato non controllato: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  swap con l'archivio dei vecchi link gia' occupato da quel nome: rifiutato: codice 0, atteso 1
+      FALLITO  archivio occupato: lo dice
+      FALLITO  archivio occupato: tutti i link restano
+M49 percorso scritto sotto le aree vere non riconosciuto: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  un percorso scritto sotto /leonardo e' riconosciuto come area vera
+M50 link o file speciali dentro la copia non controllati: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con un link finito dentro la copia: codice 0, atteso 1
+      FALLITO  link nella copia: lo dice
+      FALLITO  link nella copia: nessuna ricevuta
+M51 albero delle cartelle della sorgente non riletto dopo la copia: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con una cartella comparsa nella sorgente durante la copia: codice 0, atteso 1
+      FALLITO  cartella comparsa: scoperta rileggendo l'albero della sorgente
+      FALLITO  cartella comparsa: nessuna ricevuta
+M52 link e file speciali della sorgente non ricontrollati dopo la copia: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con un link comparso nella sorgente durante la copia: codice 0, atteso 1
+      FALLITO  link comparso nella sorgente: lo dice
+      FALLITO  link comparso nella sorgente: nessuna ricevuta
+M53 link o file speciali dentro la copia non controllati prima dello scambio: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  swap con un link comparso nella copia dopo la verifica: codice 0, atteso 1
+      FALLITO  link nella copia dopo la verifica: lo dice
+      FALLITO  link nella copia dopo la verifica: tutti i link restano
+M54 cartella di prova con un livello intermedio che porta fuori accettata: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  cartella di prova con le sorgenti fuori, raggiunte da un link intermedio: rifiutata: codice 1, atteso 2
+      FALLITO  sorgenti fuori dalla cartella di prova: lo dice
+      FALLITO  sorgenti fuori dalla cartella di prova: il file la' fuori non e' stato toccato
+M55 tetto e soglia della quota non ricontrollati voce per voce: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  copy con un file cresciuto dopo i controlli iniziali, oltre il tetto: codice 0, atteso 1
+      FALLITO  file cresciuto: scoperto ricontando voce per voce
+      FALLITO  file cresciuto: l'ultima voce non e' stata copiata
+M56 prefisso dei job estranei cercato in qualunque punto del nome: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  il prefisso vale solo all'inizio del nome: un job che lo contiene piu' avanti blocca: codice 0, atteso 3
+      FALLITO  job in esecuzione con |COMPLETING nel nome: lo stato e' l'ultimo campo, il job blocca: codice 0, atteso 3
+      FALLITO  cancello: i link restano
+M57 solo il primo prefisso dei job estranei viene considerato: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  due prefissi, due job dichiarati estranei: lo scambio procede: codice 3, atteso 0
+      FALLITO  due prefissi: tutte le voci sono cartelle vere
+      FALLITO  due prefissi: la ricevuta nomina anche il secondo job
+M58 scambio ammesso con una vecchia ricevuta di scambio gia' presente: codice 4, controlli falliti 5 -> scoperta
+      FALLITO  ripristino manuale: lo dice
+      FALLITO  ripristino manuale: la voce resta un link
+      FALLITO  ripristino manuale: la copia resta dov'e'
+M59 area vera con un altro prefisso fisico non riconosciuta: codice 4, controlli falliti 1 -> scoperta
+      FALLITO  un link verso un'area vera con un altro prefisso fisico e' riconosciuto
+M60 cancello dello scambio: stato letto dal terzo campo invece che dall'ultimo: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  job in esecuzione con |COMPLETING nel nome: lo stato e' l'ultimo campo, il job blocca: codice 0, atteso 3
+      FALLITO  cancello: i link restano
+      FALLITO  due prefissi: la ricevuta nomina anche il secondo job
+M61 cancello della copia: stato letto dal terzo campo invece che dall'ultimo: codice 4, controlli falliti 4 -> scoperta
+      FALLITO  copy con un job della campagna in esecuzione che ha |PENDING nel nome: lo stato e' l'ultimo campo, rifiutato: codice 0, atteso 3
+      FALLITO  campagna, nome con la barra verticale: nessuna copia provvisoria creata
+      FALLITO  copy con la coda che non risponde: rifiutato: codice 0, atteso 3
+M62 link rotto al posto della ricevuta dello scambio non visto: codice 4, controlli falliti 2 -> scoperta
+      FALLITO  link rotto al posto della ricevuta: lo dice
+      FALLITO  link rotto al posto della ricevuta: la voce resta un link
+M63 albero delle cartelle della sorgente non ricontrollato prima dello scambio: codice 4, controlli falliti 3 -> scoperta
+      FALLITO  swap con una cartella vuota comparsa nella sorgente dopo la copia: codice 0, atteso 1
+      FALLITO  cartella comparsa dopo la copia: lo dice
+      FALLITO  cartella comparsa dopo la copia: tutti i link restano
+mutazioni scoperte: 63 su 63

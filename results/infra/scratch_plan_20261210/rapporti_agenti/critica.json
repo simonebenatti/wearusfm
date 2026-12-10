@@ -1,0 +1,159 @@
+{
+ "mancanti": [
+  "wearusfm_runs/CONTRAST-LONG-checkout-20261203_66101553.err (1 MiB, riga 7 di letture_leonardo_5_20261204.txt): nessuna voce lo classifica",
+  "wearusfm_runs/CONTRAST-LONG-checkout-20261203_66101553.out (1 MiB, riga 8): nessuna voce lo classifica (sono log del checkout dei training CONTRAST-LONG in coda il 04/12)",
+  "wearusfm_runs/results (163964 MiB, riga 20) non ha una voce propria. La somma delle 18 sottovoci classificate fa circa 163972 MiB, quindi il contenuto risulta coperto (deduzione dai numeri dell'elenco). Lo segnalo solo perché nessuna voce dichiara che la cartella madre non contiene altro"
+ ],
+ "senza_prova": [
+  {
+   "voce": "data/processed/emg2pose",
+   "affermazione": "mib: 93547",
+   "perche": "Nell'elenco del 04/12 la voce è 'data/processed/emg2pose|non letto|240' (riga 67 di letture_leonardo_5_20261204.txt). Il numero non viene da lì e viola la regola di riportare solo le dimensioni dell'elenco. LEGGIMI.md riga 108 dà 91,4 GiB da un'altra lettura, letture_leonardo_5b, che non è nell'elenco ricevuto."
+  },
+  {
+   "voce": "data/processed/emg2pose_pose",
+   "affermazione": "letto_da: temponet_emg2pose e i job della posa di real-pose-paired (manca ogni lettore della linea 3)",
+   "perche": "Omissione grave. In origin/worktree-claude-training-engine:docs/reviews/claude_review_contrastive_long_release_20261203_evidence/leonardo/letture_20261203.out.txt, righe 16-21, '== ingressi congelati delle sei celle' comprende anche '/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json'. Quindi i training CONTRAST-LONG, in coda il 04/12, hanno fra gli ingressi congelati un file che esiste solo su $SCRATCH. Insieme alla deduzione della voce stessa (generated_unix, verificato in src/wearusfm/ingest/emg2pose_pose.py:395), una rigenerazione darebbe uno sha256 diverso e farebbe fallire il controllo d'ingresso. La voce non lo dice."
+  },
+  {
+   "voce": "data/processed/ninapro_db10",
+   "affermazione": "Il grezzo si riscarica da ninapro.hevs.ch senza registrazione (download_db10.sbatch)",
+   "perche": "Il fatto è falso. scripts/slurm/download_db10.sbatch, riga 12: 'NinaPro DB10 = MeganePro (Harvard Dataverse, CC BY 4.0, nessun guestbook)'. Anche la voce data/raw/ninapro dice Harvard Dataverse."
+  },
+  {
+   "voce": "wearusfm_runs/results/consolidation_long_20261105",
+   "affermazione": "copia completa su $WORK verificata (gia_copiato_altrove)",
+   "perche": "La verifica esiste ma è del 07/11 (ricevuta di origin/claude/consolidation-long-exec-20261105, riga 4: 'file: 354; byte: 21062138097; sha256 identici'). Dopo non c'è nessuna rilettura: LEGGIMI.md riga 115 dice '(dal registro e dalla memoria; riletti oggi solo i cinque link del 02/12)'. Intanto $WORK è sceso da 994,5 a 899,5 GiB senza una spiegazione scritta (LEGGIMI riga 92). Che la copia esista ancora oggi non è provato: prima di contarci va riletta su Leonardo."
+  },
+  {
+   "voce": "data/raw/neurorvq_checkpoint",
+   "affermazione": "gia_copiato_altrove: $WORK/models/*.pt con gli stessi sha256",
+   "perche": "La prova è verificata (origin/worktree-claude-training-engine:docs/claude_GPT_shared, riga 7363: '`$WORK/models/*.pt` intatti, stessi sha256'), ma è del 06/11 e dopo nessuno l'ha riletta. Il rischio è basso, perché il file si riscarica anche da HuggingFace (download_small_public.sbatch, righe 69-72)."
+  },
+  {
+   "voce": "data/raw/camargo2021_emg_only",
+   "affermazione": "prova docs/claude_GPT_shared, riga 7976-7977 ('... (non riottenibili)')",
+   "perche": "La citazione sta alla riga 7973 (git grep su HEAD), non alla 7976-7977."
+  },
+  {
+   "voce": "wearusfm_runs/runs",
+   "affermazione": "prova letture_leonardo_3_20261204.txt, riga 79: 'wearusfm_runs/runs: file=462'",
+   "perche": "La riga 79 è 'external/NeuroRVQ_926e770: file=96'. La citazione giusta è alla riga 70."
+  },
+  {
+   "voce": "data/processed/hyser, ninapro_db3, emg2pose, pose_slots_20261102, tokenizer_*, scaling_300m_20261105",
+   "affermazione": "numeri di riga di docs/decisioni.md: 876, 1147, 5747, 5864, 5946, 6396",
+   "perche": "Nel worktree il testo citato sta una riga più in basso: 877 (job 59077887), 1148 ('Scrittura su emg2pose fatta'; la 1147 parla del job 59204297), 5748 (1,155556 GPU-ore; la 5747 è vuota), 5863 (1,5225), 5947 (108,333333), 6397 (4,853333). I contenuti esistono: sono errori di riferimento, non di sostanza."
+  },
+  {
+   "voce": "wearusfm_runs/diag",
+   "affermazione": "Sono copie di checkpoint e fixture sintetiche: si rifanno rilanciando la diagnostica",
+   "perche": "La voce stessa ammette che 4,4 GB più 32 GB non danno i 30896 MiB misurati e che il contenuto non è verificato. Dire che è rigenerabile non ha una prova sul contenuto reale."
+  },
+  {
+   "voce": "wearusfm_runs/results/contrastive_preflight_20261118_bf16",
+   "affermazione": "Consumato 1,075556 GPU-ore e 17,297778 core-ore (preflight bf16)",
+   "perche": "In origin/claude/contrastive-long-binding-20261203:docs/decisioni.md, righe 7976-7978, il consumo segue un elenco (digest, manifest, coorte, release, uscite). Che riguardi solo il preflight bf16 e non tutta la fase dell'emendamento non è chiaro dal testo."
+  },
+  {
+   "voce": "wearusfm_runs/emg2pose_mini",
+   "affermazione": "riscaricabile come estrazione di emg2pose_dataset_mini.tar",
+   "perche": "Non c'è una prova che i 31 file della cartella siano proprio l'estrazione del tar mini: la voce stessa dice che come sia stata creata non è documentato. decisioni.md (origin/main) riga 1047 attesta solo il numero dei file e la data."
+  }
+ ],
+ "contraddizioni": [
+  {
+   "voce": "wearusfm_runs/runs/scaling_300m_20261104 contro wearusfm_runs/results/scaling_300m_20261104",
+   "descrizione": "La voce dei run dice che il checkpoint 19.618 del 300M è 'probabilmente nell'archivio (deduzione)' e classifica la cartella copia_unica_non_rigenerabile. La voce dei risultati lo dà per archiviato. Il fatto è documentato: il piano d'archivio indica proprio la v3 come sorgente, e il rapporto dà sha256 d7ebe9d8... per checkpoint_19618.pt, con complete true.",
+   "prova": "origin/claude/scaling-49046-ops-20261123:results/infra/scaling_49046_20261118/evaluation/training/archive_plan.json, riga 8: \"source\": \".../runs/scaling_300m_20261104/T100-G-300M-19618-from5000-v3/checkpoint_step0019618.pt\"; evidence/archive/report.json: \"complete\": true"
+  },
+  {
+   "voce": "wearusfm_runs/results/scaling_49046_20261118 contro wearusfm_runs/runs/consolidation_20261104",
+   "descrizione": "La prima voce scrive che dove stia il checkpoint 30M a 49.046 (sha bfa6141f) 'non l'ho verificato'. La seconda lo colloca fra le copie persistenti su $WORK, e il documento lo conferma.",
+   "prova": "origin/claude/consolidation-long-exec-20261105:docs/consolidation_long_execution_20261105.md, riga 30: '|49.046|checkpoint_postdecay.pt|bfa6141fc2ed6505...|', riga 23: 'Hash riletti sulle copie persistenti in WORK'"
+  },
+  {
+   "voce": "data/processed/ninapro_db10 contro data/raw/ninapro",
+   "descrizione": "Fonte del grezzo DB10: la prima voce dice ninapro.hevs.ch, la seconda (correttamente) Harvard Dataverse.",
+   "prova": "scripts/slurm/download_db10.sbatch, riga 12: 'NinaPro DB10 = MeganePro (Harvard Dataverse, CC BY 4.0, nessun guestbook)'"
+  },
+  {
+   "voce": "wearusfm_runs/results/passo6",
+   "descrizione": "La voce è classificata copia_unica_non_rigenerabile, ma il registro la definisce dati derivati rigenerabili con calcolo. I checkpoint di runs/step2c_1410, da cui viene la parte più grande (step2c_1410, 12,91 GiB), stanno su $WORK, come dice la voce runs/step2c_1410.",
+   "prova": "docs/claude_GPT_shared, righe 7964-7966: 'Candidati che chiedono una decisione scientifica (dati derivati, rigenerabili solo con calcolo): `wearusfm_runs/results/passo6`, 18,56 GiB ... (`step2c_1410` 12,91'"
+  },
+  {
+   "voce": "classi incoerenti fra voci simili",
+   "descrizione": "wearusfm_runs/rami_diagnostica_20261021 (sonde solo CPU, rilanciabili) è copia_unica_non_rigenerabile, mentre wearusfm_runs/baseline_td_20261023 (rapporti CPU, rilanciabili) e le cartelle logsquare, pose_slots e tokenizer (estrazioni GPU) sono rigenerabile_con_calcolo. Anche le quattro cartelle contrastive e finetune15 ('bisognerebbe ripetere') sono copia_unica_non_rigenerabile: il criterio cambia da voce a voce.",
+   "prova": "docs/decisioni.md (origin/main), riga 3725: 'tetto ~441 core-ora' (rami); riga 4028: '(CPU seriale, tetto 48 core-ora, stima ~20, 0 GPU-ora)' (baseline_td)"
+  },
+  {
+   "voce": "data/raw/* (regola D9) contro dataset_access.md e il registro SEEDS",
+   "descrizione": "Nessun conflitto nella classificazione. Però decisioni.md e il registro SEEDS prescrivono ancora i rinfreschi come unica protezione ('il rinfresco ogni 21 giorni ... e' l'unica protezione dal purge'; per SEEDS 'includerli nei rinfreschi'), e il 04/12 i rinfreschi sono stati sospesi. Le voci riscaricabili dovrebbero dire che dal 12/11 (data di accesso di tutto data/raw) la protezione non c'è più.",
+   "prova": "docs/decisioni.md, righe 1661-1662; origin/claude/seeds-ratelimit-20261202:docs/claude_GPT_shared, riga 8532: 'soggetto a purge a 40 giorni: includerli nei rinfreschi'"
+  }
+ ],
+ "classi_da_rivedere": [
+  {
+   "voce": "wearusfm_runs/results/tokenizer_probe_20261103",
+   "classe_proposta": "rigenerabile_con_calcolo (con la sola sottocartella 19618/T100-G già copiata)",
+   "motivo": "La classe gia_copiato_altrove vale per 23 MB su 70 MiB. Per il resto la voce stessa dice 'nessuna copia trovata'. Una classe che copre tutta la voce con una copia parziale è un errore grave.",
+   "prova": "origin/claude/consolidation-long-exec-20261105:docs/decisioni.md, righe 6809-6814: perimetro '.../tokenizer_probe_20261103/19618/T100-G' (26 file, 23.981.927 byte)"
+  },
+  {
+   "voce": "wearusfm_runs/runs/scaling_49046_20261118",
+   "classe_proposta": "parzialmente copiato: checkpoint copiati, resto del run da chiedere alla linea 1",
+   "motivo": "Su $WORK sono archiviati solo checkpoint_predecay.pt (39.237) e checkpoint_postdecay.pt (49.046), non tutta la cartella del run (stato, log, altri checkpoint). gia_copiato_altrove sull'intera cartella è sovrastimato.",
+   "prova": "origin/claude/scaling-49046-ops-20261123:results/infra/scaling_49046_20261118/evaluation/training/archive_plan.json, righe 14 e 20: '.../T100-G-300M-39237/checkpoint_predecay.pt', '.../T100-G-300M-49046/checkpoint_postdecay.pt'"
+  },
+  {
+   "voce": "wearusfm_runs/runs/consolidation_20261104",
+   "classe_proposta": "parzialmente copiato (quattro checkpoint protetti) più da_chiedere_alla_linea per il resto",
+   "motivo": "Su $WORK ci sono solo gli step protetti, non tutto il run. Le ricevute puntano a SCRATCH (lo dice la voce stessa).",
+   "prova": "origin/main:results/infra/consolidation_20261104/continuation_plan.json, righe 31-37: 'persistent_root' ... 'protected_steps': [19618, 30000, 39237, 49046]"
+  },
+  {
+   "voce": "wearusfm_runs/runs/scaling_300m_20261104",
+   "classe_proposta": "parzialmente copiato (19.618 v3 archiviato), copia_unica per 300M-5000 e per i tentativi v1/v2",
+   "motivo": "Il checkpoint 19.618 v3 è archiviato e verificato su $WORK, non 'probabilmente'.",
+   "prova": "archive_plan.json, riga 8 (vedi le contraddizioni); evidence/archive/report.json: \"sources_unchanged\": true"
+  },
+  {
+   "voce": "wearusfm_runs/results/passo6",
+   "classe_proposta": "rigenerabile_con_calcolo (almeno step2c_1410, dai checkpoint su $WORK), da confermare per le altre tre sottocartelle",
+   "motivo": "Il registro la definisce derivata e rigenerabile. I checkpoint d'origine di 2C stanno sull'area permanente.",
+   "prova": "docs/claude_GPT_shared, righe 7964-7967"
+  },
+  {
+   "voce": "wearusfm_runs/diag",
+   "classe_proposta": "da_chiedere_alla_linea",
+   "motivo": "Il contenuto non è verificato (36,4 GB stimati contro 30,2 GiB misurati). La classe rigenerabile non ha basi.",
+   "prova": "la voce stessa, campo 'dubbi'; elenco del 04/12, riga 9: 'wearusfm_runs/diag|30896|0'"
+  },
+  {
+   "voce": "data/processed/emg2pose_pose",
+   "classe_proposta": "rigenerabile_con_calcolo ma NON equivalente (va trattato come copia unica per pose_stats.json finché i training CONTRAST-LONG sono vivi)",
+   "motivo": "pose_stats.json è fra gli ingressi congelati dei sei training contrastivi lunghi, controllati per sha256. Un file rigenerato ha generated_unix diverso, quindi uno sha diverso. Copiarlo su $WORK costerebbe 7.377 byte.",
+   "prova": "origin/worktree-claude-training-engine:docs/reviews/claude_review_contrastive_long_release_20261203_evidence/leonardo/letture_20261203.out.txt, riga 21: '7377 2026-11-12 15:38 /leonardo_scratch/.../data/processed/emg2pose_pose/pose_stats.json'; src/wearusfm/ingest/emg2pose_pose.py:395 'generated_unix': time.time()"
+  },
+  {
+   "voce": "data/processed/* con sidecar riscritti dal QC (emg2pose, emg2qwerty, hyser, ninapro_db3, ninapro_db4, ninapro_db8)",
+   "classe_proposta": "rigenerabile_con_calcolo ma non identico a manifest-v1",
+   "motivo": "Lo deducono le voci stesse: la rigenerazione darebbe sidecar_sha256 diversi da quelli di manifest-v1 e il loader si fermerebbe. La classe dovrebbe dire che serve un manifest nuovo, cioè una decisione, e non solo calcolo.",
+   "prova": "docs/decisioni.md, riga 1448: 'il loader controlla che il `metadata.json` di ogni sessione abbia lo `sidecar_sha256` della riga di `manifest-v1`'; scripts/qc_relative_check.py, righe 129 e 153 (voce in qc_revisions)"
+  },
+  {
+   "voce": "cache rigenerabili solo da checkpoint che stanno anch'essi su $SCRATCH (results/logsquare_evaluation_*, results/pilot_posa, results/pose_slots_20261102, results/scaling_300m_20261105, results/tokenizer_evaluation_20261103 per T25-L/T100-L, pilot_obiettivi_20261024, pilot_posa_20261026, readout_canale_20261023, w1arm, w1cal, w1sel_1610, p1/p2_sanity_0410, step1_probe_sanity_0410_0810, anchor_candidates)",
+   "classe_proposta": "rigenerabile_con_calcolo condizionata: da marcare come dipendente da voci copia_unica_non_rigenerabile su $SCRATCH",
+   "motivo": "Se la pulizia colpisce la cartella runs (accesso più vecchio 12/11), queste cache diventano non rigenerabili. Solo alcune voci lo scrivono (logsquare, pilot_posa, pose_slots); w1arm, w1cal, w1sel, p1/p2_sanity, step1_probe e anchor_candidates no.",
+   "prova": "LEGGIMI.md, riga 79: 'wearusfm_runs | 13.865 | 0 | 05/11 | 12/11 | 12/11'"
+  },
+  {
+   "voce": "wearusfm_runs/results/contrastive_*_20261118, finetune15_20261105, rami_diagnostica_20261021",
+   "classe_proposta": "uniformare il criterio (rigenerabile_con_calcolo con costo GPU/CPU, oppure copia_unica per tutte le uscite che richiedono di rifare i job)",
+   "motivo": "Il criterio non è coerente con le voci logsquare, pose_slots e tokenizer, che hanno la stessa natura (uscite di job ripetibili) e sono classificate rigenerabili.",
+   "prova": "LEGGIMI.md, riga 116: 'Processato grande e cache: rigenerabili dai grezzi o dai checkpoint, con calcolo.'"
+  }
+ ],
+ "giudizio": "La classificazione copre tutte le voci dell'elenco del 04/12 tranne i due log del checkout CONTRAST-LONG (.err e .out). Le prove delle voci \"riscaricabile\" sono in generale solide: URL e destinazioni degli script di scaricamento corrispondono (download_camargo:24, download_small_public:33/50/58, download_physionet:15/49/53-54, download_kaifosh:39, download_putemg:26, download_emg2pose_full:27, download_emg2qwerty:20, download_ninapro:22, download_db10:15). Le prove di copia per consolidation_long (ricevuta del job 63781257) e neurorvq (sha del 06/11) sono vere, ma non sono state rilette dopo il 07/11 e il 06/11.\n\nProblemi gravi:\n1. Quattro voci \"gia_copiato_altrove\" coprono più di quanto è stato copiato: tokenizer_probe (23 MB su 70 MiB), runs/scaling_49046, runs/consolidation_20261104 e, all'opposto, runs/scaling_300m_20261104, che sottovaluta una copia documentata.\n2. Su emg2pose_pose manca il lettore più delicato: pose_stats.json è un ingresso congelato, controllato per sha, dei training CONTRAST-LONG, ed esiste solo su $SCRATCH.\n3. Per DB10 è indicata una fonte di scaricamento sbagliata (ninapro.hevs.ch invece di Harvard Dataverse).\n4. La dimensione di data/processed/emg2pose non viene dall'elenco (\"non letto\").\n5. passo6 ha una classe in contrasto con il registro.\n\nA margine ci sono diversi numeri di riga sbagliati di una riga: il contenuto c'è, i riferimenti no. Molte voci \"rigenerabile_con_calcolo\" dipendono da checkpoint che stanno anch'essi solo su $SCRATCH, e non tutte lo dichiarano.\n\nHo controllato aprendo file e riga 30 prove circa, fra cui tutte quelle \"gia_copiato_altrove\"."
+}

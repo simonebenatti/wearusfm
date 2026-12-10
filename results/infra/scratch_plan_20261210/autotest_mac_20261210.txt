@@ -1,0 +1,307 @@
+AUTOTEST in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/tmp_autotest/restore_selftest.k0Hvwx (Darwin, bash 3.2.57(1)-release, sha256sum, mv senza -T)
+AUTOTEST dello script con sha256 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3
+AUTOTEST: percorsi fisici delle aree vere su questa macchina: nessuno (le aree non esistono qui)
+- 1. percorso normale: dry-run, copy, cancelli dello scambio, swap, ripetizioni
+  ok       dry-run su albero nuovo (codice 0)
+  ok       dry-run non scrive nulla
+  ok       dry-run: i link restano
+  ok       dry-run: dice che il manifest storico c'e'
+  ok       dry-run: mostra il testo dei link
+  ok       copy (codice 0)
+  ok       copy: tutte le copie provvisorie esistono
+  ok       copy: i link restano link
+  ok       copy: contenuto uguale (prima voce)
+  ok       copy: contenuto uguale (file con spazio, ultima voce)
+  ok       copy: cartella vuota conservata
+  ok       copy: ricevuta scritta
+  ok       copy: testo del link registrato
+  ok       copy: la ricevuta di una voce di passo6 nomina il manifest storico
+  ok       copy: modo della cartella conservato
+  ok       copy: data di modifica conservata (la copia non e' piu' nuova)
+  ok       copy: data di modifica conservata (la copia non e' piu' vecchia)
+  ok       copy: il file di prova ha davvero una data vecchia
+  ok       copy ripetuto: niente da copiare (codice 0)
+  ok       copy ripetuto lo dice
+  ok       dry-run dopo la copia (codice 0)
+  ok       swap con un job in esecuzione: rifiutato (codice 3)
+  ok       rifiutato subito, prima dei controlli costosi
+  ok       swap rifiutato: i link restano
+  ok       swap rifiutato: le copie restano
+  ok       swap con un job in coda: rifiutato (codice 3)
+  ok       swap con la coda che non risponde: rifiutato (codice 3)
+  ok       coda muta: i link restano
+  ok       swap con un job comparso dopo i controlli: rifiutato (codice 3)
+  ok       il secondo cancello arriva dopo i controlli
+  ok       secondo cancello: i link restano
+  ok       un job di questa campagna non si puo' dichiarare estraneo (codice 3)
+  ok       campagna: i link restano
+  ok       swap con un job dichiarato estraneo e uno che sta solo chiudendo (codice 0)
+  ok       swap: cartelle vere, contenuto uguale, vecchi link conservati, sorgenti intatte
+  ok       swap: ricevuta con il job dichiarato estraneo
+  ok       swap ripetuto: niente da scambiare (codice 0)
+  ok       dopo lo swap ripetuto nulla e' cambiato
+  ok       copy dopo lo scambio: niente da copiare (codice 0)
+  ok       dry-run dopo lo scambio (codice 0)
+  ok       dry-run dopo lo scambio: elenco uguale al manifest
+- 2. copia alterata nel contenuto: scoperta, link intatti, ci si ferma alla prima voce
+  ok       copy con copia alterata (content) (codice 1)
+  ok       content: scoperta dal confronto degli sha256
+  ok       content: i link restano
+  ok       content: nessuna ricevuta per la voce alterata
+  ok       content: nessun manifest definitivo per la voce alterata
+  ok       content: le voci successive non sono state copiate
+  ok       copy dopo un tentativo fallito: rifiutato (serve una decisione) (codice 1)
+  ok       il rifiuto nomina il tentativo non concluso
+  ok       swap dopo un tentativo fallito: rifiutato (codice 1)
+  ok       dopo il rifiuto i link restano
+- 3. copia alterata nella dimensione, con un file in meno, finita dentro una cartella creata da altri, o sorgente che cambia intanto
+  ok       copy con copia alterata (size) (codice 1)
+  ok       size: scoperta dal confronto di elenco e dimensioni
+  ok       size: i link restano
+  ok       copy con un file mancante nella copia (codice 1)
+  ok       missing: scoperta dal confronto di elenco e dimensioni
+  ok       missing: i link restano
+  ok       copy finita dentro una cartella provvisoria creata da altri (codice 1)
+  ok       copia annidata: scoperta, nessuna ricevuta
+  ok       copia annidata: i link restano
+  ok       copy con la sorgente che cambia durante la copia (codice 1)
+  ok       sorgente cambiata durante la copia: scoperta dal secondo elenco della sorgente
+  ok       sorgente cambiata durante la copia: nessuna ricevuta
+  ok       copy con un file della sorgente riscritto durante la copia, stessa dimensione (codice 1)
+  ok       file riscritto: scoperto rileggendo la sorgente
+  ok       file riscritto: nessuna ricevuta
+  ok       file riscritto: i link restano
+  ok       copy con un link finito dentro la copia (codice 1)
+  ok       link nella copia: lo dice
+  ok       link nella copia: nessuna ricevuta
+  ok       copy con una cartella comparsa nella sorgente durante la copia (codice 1)
+  ok       cartella comparsa: scoperta rileggendo l'albero della sorgente
+  ok       cartella comparsa: nessuna ricevuta
+  ok       copy con un link comparso nella sorgente durante la copia (codice 1)
+  ok       link comparso nella sorgente: lo dice
+  ok       link comparso nella sorgente: nessuna ricevuta
+- 4. sorgente cambiata dopo la copia: lo scambio si ferma prima di toccare qualunque voce
+  ok       copy (codice 0)
+  ok       swap con sorgente cambiata (codice 1)
+  ok       sorgente cambiata: tutti i link restano
+  ok       sorgente cambiata: tutte le copie restano
+  ok       il rifiuto lo dice
+- 5. copia provvisoria o manifest alterati dopo la verifica: lo scambio li scopre
+  ok       copy (codice 0)
+  ok       swap con copia alterata dopo la verifica (codice 1)
+  ok       copia alterata: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con un manifest alterato dopo la copia (codice 1)
+  ok       manifest alterato: scoperto dal confronto con la ricevuta
+  ok       manifest alterato: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con una ricevuta troncata (codice 1)
+  ok       ricevuta troncata: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con un link comparso nella copia dopo la verifica (codice 1)
+  ok       link nella copia dopo la verifica: lo dice
+  ok       link nella copia dopo la verifica: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con una cartella vuota comparsa nella sorgente dopo la copia (codice 1)
+  ok       cartella comparsa dopo la copia: lo dice
+  ok       cartella comparsa dopo la copia: tutti i link restano
+- 6. sorgente cancellata dopo la copia verificata (pulizia), anche con un link relativo: swap rifiuta, poi riesce con RESTORE_SWAP_SOURCE=ignore
+  ok       copy (una voce ha un link relativo) (codice 0)
+  ok       swap con sorgente sparita: rifiutato (codice 1)
+  ok       sorgente sparita: i link restano
+  ok       swap con RESTORE_SWAP_SOURCE=ignore (codice 0)
+  ok       ignore: la prima voce e' una cartella vera
+  ok       ignore: contenuto giusto
+  ok       ignore: la voce con il link relativo e' scambiata
+  ok       ignore: anche l'ultima voce e' scambiata
+  ok       copy (codice 0)
+  ok       swap con sorgente sparita e link ripuntato altrove: rifiutato anche con ignore (codice 1)
+  ok       link ripuntato: lo dice
+  ok       link ripuntato: resta com'e'
+  ok       link ripuntato: niente in archivio
+  ok       link ripuntato: le altre voci restano link
+- 7. scambio che fallisce o viene interrotto a meta'
+  ok       copy (codice 0)
+  ok       swap con rinomina fallita (codice 1)
+  ok       rinomina fallita: tutti i link sono al loro posto
+  ok       rinomina fallita: le copie restano
+  ok       rinomina fallita: nessun link lasciato in archivio
+  ok       swap dopo il ripristino (codice 0)
+  ok       dopo il ripristino lo scambio riesce
+  ok       copy (codice 0)
+  ok       swap con SIGTERM fra le due rinomine: il segnale non lo ferma li' (codice 0)
+  ok       SIGTERM: tutte le voci sono cartelle vere
+  ok       copy (codice 0)
+  ok       swap ucciso (SIGKILL) fra le due rinomine (codice 137)
+  ok       dry-run dopo lo scambio interrotto (codice 1)
+  ok       lo stato interrotto viene riconosciuto e dice come tornare a prima
+  ok       swap dopo lo scambio interrotto: rifiutato (codice 1)
+  ok       swap dopo aver rimesso il link a mano (codice 0)
+  ok       dopo il ripristino a mano lo scambio riesce
+  ok       copy (codice 0)
+  ok       swap con il percorso ricreato da altri fra le due rinomine (codice 1)
+  ok       percorso ricreato: lo dice
+  ok       percorso ricreato: la copia verificata e' intatta
+  ok       percorso ricreato: il link e' in archivio
+  ok       dry-run dopo il percorso ricreato (codice 1)
+  ok       il rifiuto descrive la situazione
+  ok       copy (codice 0)
+  ok       swap con l'archivio dei vecchi link gia' occupato da quel nome: rifiutato (codice 1)
+  ok       archivio occupato: lo dice
+  ok       archivio occupato: tutti i link restano
+  ok       archivio occupato: il file che c'era non e' stato sostituito
+  ok       copy (codice 0)
+  ok       swap con una scrittura nella cartella subito dopo le due rinomine (codice 1)
+  ok       dopo le due rinomine: il messaggio dice che sono avvenute e come tornare a prima
+  ok       dopo le due rinomine: la prima voce e' una cartella vera
+  ok       dopo le due rinomine: nessuna ricevuta di scambio
+  ok       dopo le due rinomine: le voci successive restano link
+  ok       dry-run dopo uno scambio senza ricevuta (codice 1)
+  ok       lo scambio senza ricevuta viene riconosciuto
+  ok       copy (codice 0)
+  ok       swap con rinomina fallita e percorso ricreato da altri in quell'istante (codice 1)
+  ok       percorso occupato: lo dice e non rimette il link
+  ok       percorso occupato: quello che altri hanno creato non e' stato sostituito dal link
+  ok       percorso occupato: il link e' in archivio
+  ok       percorso occupato: la copia verificata e' intatta
+  ok       copy (codice 0)
+  ok       swap di una voce (codice 0)
+  ok       swap dopo un ripristino manuale, con la vecchia ricevuta dello scambio ancora li': rifiutato (codice 1)
+  ok       ripristino manuale: lo dice
+  ok       ripristino manuale: la voce resta un link
+  ok       ripristino manuale: la copia resta dov'e'
+  ok       copy (codice 0)
+  ok       swap con un link rotto al posto della ricevuta dello scambio: rifiutato (codice 1)
+  ok       link rotto al posto della ricevuta: lo dice
+  ok       link rotto al posto della ricevuta: la voce resta un link
+- 8. situazioni non previste su WORK: ogni voce coinvolta viene rifiutata e nulla parte
+  ok       dry-run con un link che porta altrove (codice 1)
+  ok       copy con un link che porta altrove (codice 1)
+  ok       link altrove: nessuna copia provvisoria creata
+  ok       link altrove: nessun manifest scritto
+  ok       copy con una voce gia' cartella vera e senza ricevuta: rifiutato (codice 1)
+  ok       voce gia' vera: lo dice
+  ok       voce gia' vera: non toccata
+  ok       voce gia' vera: nessun file aggiunto
+  ok       voce gia' vera: nessuna copia provvisoria creata
+  ok       copy di un'altra voce, scelta con RESTORE_ITEMS (codice 0)
+  ok       copy con un link dentro una sorgente (codice 1)
+  ok       link dentro la sorgente: nessuna copia provvisoria creata
+  ok       copy con una cartella genitrice che porta fuori da WORK (codice 1)
+  ok       genitrice fuori da WORK: lo dice
+  ok       genitrice fuori da WORK: nessuna copia creata la' fuori
+  ok       genitrice fuori da WORK: nessuna copia provvisoria nemmeno per le altre voci
+  ok       cartella di prova dentro un job SLURM: rifiutata (codice 2)
+  ok       cartella di prova con le sorgenti fuori, raggiunte da un link intermedio: rifiutata (codice 2)
+  ok       sorgenti fuori dalla cartella di prova: lo dice
+  ok       sorgenti fuori dalla cartella di prova: il file la' fuori non e' stato toccato
+- 9. attese, quota, sottoinsieme, uso non valido
+  ok       copy con un numero di file diverso dall'atteso (codice 1)
+  ok       attese: il rifiuto dice quanti file
+  ok       attese: nessuna copia provvisoria creata
+  ok       copy con byte diversi dagli attesi (codice 1)
+  ok       attese: il rifiuto nomina i byte
+  ok       copy con quota insufficiente (codice 1)
+  ok       quota: fermata dal controllo iniziale, prima di qualunque voce
+  ok       quota: nessuna copia provvisoria creata
+  ok       copy di una sola voce (RESTORE_ITEMS) (codice 0)
+  ok       sottoinsieme: la voce scelta e' copiata
+  ok       sottoinsieme: le altre no
+  ok       swap di una sola voce (codice 0)
+  ok       sottoinsieme: la voce scelta e' una cartella vera
+  ok       sottoinsieme: le altre restano link
+  ok       swap di tutte quando alcune non sono copiate: rifiutato (codice 1)
+  ok       il rifiuto lo dice
+  ok       copy delle voci rimaste (codice 0)
+  ok       swap delle voci rimaste (codice 0)
+  ok       alla fine tutte le voci sono cartelle vere
+  ok       voce fuori dall'elenco chiuso (codice 2)
+  ok       voce fuori dall'elenco chiuso insieme a una valida (codice 2)
+  ok       il rifiuto nomina la voce
+  ok       voce ripetuta (codice 2)
+  ok       due voci separate da due punti (codice 0)
+  ok       i due punti separano le voci
+  ok       voce ripetuta, separata da due punti (codice 2)
+  ok       modo non valido (codice 2)
+  ok       copy senza lo sha256 atteso dello script (codice 2)
+  ok       il rifiuto chiede lo sha256 atteso
+  ok       senza sha256 atteso: nessuna copia provvisoria creata
+  ok       copy con uno sha256 atteso diverso da quello del file (codice 2)
+  ok       il rifiuto mostra i due sha256
+  ok       sha256 diverso: nessuna copia provvisoria creata
+  ok       dry-run senza lo sha256 atteso (solo letture) (codice 0)
+  ok       copy con lo sha256 giusto (codice 0)
+  ok       swap senza lo sha256 atteso dello script (codice 2)
+  ok       swap senza sha256 atteso: i link restano
+- 10. manifest storico del 06/11: assente ci si ferma, diverso ci si ferma, e un tentativo fermato non blocca il successivo
+  ok       dry-run con un manifest storico assente (codice 1)
+  ok       il dry-run lo dice
+  ok       copy con un manifest storico assente (codice 1)
+  ok       manifest assente: nessuna copia provvisoria creata
+  ok       manifest assente: nulla scritto
+  ok       copy con un manifest storico diverso in uno sha256 (codice 1)
+  ok       manifest diverso: lo dice
+  ok       manifest diverso: nessuna copia provvisoria per quella voce
+  ok       manifest diverso: le voci precedenti sono copiate
+  ok       copy dopo aver rimesso il manifest giusto: il tentativo fermato non blocca (codice 0)
+  ok       alla fine tutte le copie provvisorie esistono
+  ok       copy senza manifest storico, con RESTORE_REF_MANIFEST=ifpresent (codice 0)
+  ok       la ricevuta dice che il confronto con il 06/11 non c'e' stato
+  ok       copy con un manifest storico che elenca altri file, per una voce che non lo richiede (codice 1)
+  ok       manifest diverso: nessuna copia provvisoria
+  ok       manifest diverso: il rifiuto arriva dai controlli iniziali
+  ok       dry-run con un manifest storico a cui manca un file (codice 1)
+  ok       il dry-run lo dice
+  ok       copy con un manifest storico a cui manca un file: rifiutata prima di copiare qualunque voce (codice 1)
+  ok       manifest con un altro elenco: nessuna copia provvisoria creata
+- 11. cancello della copia: solo i job di questa campagna la fermano
+  ok       copy con un altro job della campagna in esecuzione: rifiutato (codice 3)
+  ok       campagna: nessuna copia provvisoria creata
+  ok       campagna: nulla scritto
+  ok       copy con un job della campagna in esecuzione che ha |PENDING nel nome: lo stato e' l'ultimo campo, rifiutato (codice 3)
+  ok       campagna, nome con la barra verticale: nessuna copia provvisoria creata
+  ok       copy con la coda che non risponde: rifiutato (codice 3)
+  ok       coda muta: nessuna copia provvisoria creata
+  ok       copy con job estranei alla campagna in esecuzione (codice 0)
+  ok       la copia non aspetta gli altri job
+- 12. guardie: prefissi dei job estranei, quota inaffidabile, tetto dei byte, sorgente che cambia dopo i controlli iniziali, aree vere
+  ok       copy (codice 0)
+  ok       elenco con un prefisso vuoto (accetterebbe ogni job): rifiutato (codice 2)
+  ok       prefisso vuoto: i link restano
+  ok       prefisso piu' corto di 4 caratteri: rifiutato (codice 2)
+  ok       il rifiuto dice che e' troppo corto
+  ok       prefisso scritto come un'espressione regolare: rifiutato (codice 2)
+  ok       il rifiuto nomina i caratteri non ammessi
+  ok       dopo i rifiuti i link restano
+  ok       prefisso valido che non nomina il job attivo: il cancello rifiuta (codice 3)
+  ok       il prefisso vale solo all'inizio del nome: un job che lo contiene piu' avanti blocca (codice 3)
+  ok       job in esecuzione con |COMPLETING nel nome: lo stato e' l'ultimo campo, il job blocca (codice 3)
+  ok       cancello: i link restano
+  ok       due prefissi, due job dichiarati estranei: lo scambio procede (codice 0)
+  ok       due prefissi: tutte le voci sono cartelle vere
+  ok       due prefissi: la ricevuta nomina anche il secondo job
+  ok       copy con gli usati della quota fra parentesi quadre (valore inaffidabile) (codice 1)
+  ok       quota inaffidabile: lo dice
+  ok       quota inaffidabile: nessuna copia provvisoria creata
+  ok       copy con la quota fra parentesi quadre (codice 1)
+  ok       dry-run con la quota su due righe e l'asterisco degli usati oltre la quota (codice 0)
+  ok       quota su due righe: letta
+  ok       copy con piu' byte del tetto su cui e' stimato il tempo (codice 1)
+  ok       tetto dei byte: lo dice
+  ok       tetto dei byte: nessuna copia provvisoria creata
+  ok       dry-run con piu' byte del tetto (codice 0)
+  ok       tetto dei byte: il dry-run avvisa
+  ok       copy con un file della sorgente sparito dopo i controlli iniziali (codice 1)
+  ok       file sparito: scoperto subito prima di copiare la voce
+  ok       file sparito: nessuna copia provvisoria creata
+  ok       copy con un file cresciuto dopo i controlli iniziali, oltre il tetto (codice 1)
+  ok       file cresciuto: scoperto ricontando voce per voce
+  ok       file cresciuto: la prima voce era stata copiata
+  ok       file cresciuto: l'ultima voce non e' stata copiata
+  ok       un percorso scritto sotto /leonardo e' riconosciuto come area vera
+  ok       un link verso un'area vera con un altro prefisso fisico e' riconosciuto
+  ok       la cartella dell'autotest non e' un'area vera
+  ok       TMPDIR nelle aree vere: l'autotest userebbe /tmp
+  ok       TMPDIR che non esiste: l'autotest userebbe /tmp
+  ok       TMPDIR normale: l'autotest la usa
+AUTOTEST: 291 controlli riusciti, 0 falliti

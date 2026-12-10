@@ -1,0 +1,215 @@
+PROVA A SECCO in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/prova_secco_5
+script: scripts/slurm/restore_scratch_to_work.sbatch; sha256 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3; commit che lo contiene 05934fb5c5cb8295c9cf8e0633d0dca160a99fd5; voci dell'elenco chiuso: 9
+  ok       l'elenco chiuso dello script ha nove voci
+- scenario «senza_prefissi»: comandi eseguiti con bash; prefissi dei job estranei: nessuno (gruppo 1), nessuno (gruppo 2)
+  ok       senza_prefissi: lo stampatore finisce con 0
+  ok       senza_prefissi: lo stampatore dichiara sha256 e commit dello script
+  ok       senza_prefissi: otto comandi di invio stampati
+  ok       senza_prefissi: i due gruppi coprono le nove voci dell'elenco chiuso dello script, senza ripetizioni
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-COPY-20261210-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #0: il submitter accetta il comando (STORAGE-RESTORE-COPY-20261210-a1: sottomesso, job 99999900)
+  ok       senza_prefissi #0: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-COPY-20261210-a1 --comment=wearusfm:STORAGE-RESTORE-COPY-20261210-a1 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #0: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #0: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #0: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_MODE)
+  ok       senza_prefissi #0: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #0: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-COPY-20261210-a2 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #1: il submitter accetta il comando (STORAGE-RESTORE-COPY-20261210-a2: sottomesso, job 99999901)
+  ok       senza_prefissi #1: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-COPY-20261210-a2 --comment=wearusfm:STORAGE-RESTORE-COPY-20261210-a2 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #1: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #1: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #1: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_MODE)
+  ok       senza_prefissi #1: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #1: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g1-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #2: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g1-a1: sottomesso, job 99999902)
+  ok       senza_prefissi #2: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g1-a1 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g1-a1 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #2: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #2: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #2: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE)
+  ok       senza_prefissi #2: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #2: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g1-a2 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #3: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g1-a2: sottomesso, job 99999903)
+  ok       senza_prefissi #3: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g1-a2 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g1-a2 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #3: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #3: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #3: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE)
+  ok       senza_prefissi #3: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #3: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g1-a3 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #4: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g1-a3: sottomesso, job 99999904)
+  ok       senza_prefissi #4: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g1-a3 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g1-a3 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #4: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #4: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #4: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE)
+  ok       senza_prefissi #4: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #4: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g2-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #5: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g2-a1: sottomesso, job 99999905)
+  ok       senza_prefissi #5: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g2-a1 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g2-a1 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #5: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #5: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #5: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE)
+  ok       senza_prefissi #5: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #5: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g2-a2 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #6: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g2-a2: sottomesso, job 99999906)
+  ok       senza_prefissi #6: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g2-a2 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g2-a2 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #6: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #6: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #6: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE)
+  ok       senza_prefissi #6: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #6: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g2-a3 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       senza_prefissi #7: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g2-a3: sottomesso, job 99999907)
+  ok       senza_prefissi #7: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g2-a3 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g2-a3 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       senza_prefissi #7: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       senza_prefissi #7: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       senza_prefissi #7: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE)
+  ok       senza_prefissi #7: lo script arriva a sbatch identico al file del repo
+  ok       senza_prefissi #7: il submitter registra lo sha256 dello script e il commit
+  ok       senza_prefissi: il registro temporaneo ha otto job sottomessi
+- scenario «con_prefissi»: comandi eseguiti con zsh; prefissi dei job estranei: CONTRAST-LONG- (gruppo 1), finto_:prova12_ (gruppo 2)
+  ok       con_prefissi: lo stampatore finisce con 0
+  ok       con_prefissi: lo stampatore dichiara sha256 e commit dello script
+  ok       con_prefissi: otto comandi di invio stampati
+  ok       con_prefissi: i due gruppi coprono le nove voci dell'elenco chiuso dello script, senza ripetizioni
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-COPY-20261210-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #0: il submitter accetta il comando (STORAGE-RESTORE-COPY-20261210-a1: sottomesso, job 99999900)
+  ok       con_prefissi #0: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-COPY-20261210-a1 --comment=wearusfm:STORAGE-RESTORE-COPY-20261210-a1 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #0: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #0: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #0: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_MODE)
+  ok       con_prefissi #0: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #0: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-COPY-20261210-a2 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #1: il submitter accetta il comando (STORAGE-RESTORE-COPY-20261210-a2: sottomesso, job 99999901)
+  ok       con_prefissi #1: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-COPY-20261210-a2 --comment=wearusfm:STORAGE-RESTORE-COPY-20261210-a2 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #1: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #1: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #1: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_MODE)
+  ok       con_prefissi #1: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #1: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g1-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #2: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g1-a1: sottomesso, job 99999902)
+  ok       con_prefissi #2: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g1-a1 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g1-a1 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #2: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #2: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #2: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE, RESTORE_SWAP_IGNORE_PREFIXES)
+  ok       con_prefissi #2: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #2: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g1-a2 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #3: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g1-a2: sottomesso, job 99999903)
+  ok       con_prefissi #3: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g1-a2 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g1-a2 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #3: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #3: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #3: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE, RESTORE_SWAP_IGNORE_PREFIXES)
+  ok       con_prefissi #3: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #3: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g1-a3 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #4: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g1-a3: sottomesso, job 99999904)
+  ok       con_prefissi #4: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g1-a3 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g1-a3 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=finetune15_20261105:step2c_1410:step1_downstream_0910:step1_random_20261014_r3:step2a_20261014,RESTORE_SWAP_IGNORE_PREFIXES=CONTRAST-LONG-,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #4: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #4: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #4: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE, RESTORE_SWAP_IGNORE_PREFIXES)
+  ok       con_prefissi #4: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #4: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g2-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,RESTORE_SWAP_IGNORE_PREFIXES=finto_:prova12_,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #5: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g2-a1: sottomesso, job 99999905)
+  ok       con_prefissi #5: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g2-a1 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g2-a1 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,RESTORE_SWAP_IGNORE_PREFIXES=finto_:prova12_,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #5: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #5: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #5: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE, RESTORE_SWAP_IGNORE_PREFIXES)
+  ok       con_prefissi #5: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #5: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g2-a2 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,RESTORE_SWAP_IGNORE_PREFIXES=finto_:prova12_,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #6: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g2-a2: sottomesso, job 99999906)
+  ok       con_prefissi #6: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g2-a2 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g2-a2 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,RESTORE_SWAP_IGNORE_PREFIXES=finto_:prova12_,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #6: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #6: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #6: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE, RESTORE_SWAP_IGNORE_PREFIXES)
+  ok       con_prefissi #6: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #6: il submitter registra lo sha256 dello script e il commit
+    comando stampato: python3 scripts/submit_job.py --id STORAGE-RESTORE-SWAP-20261210-g2-a3 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,RESTORE_SWAP_IGNORE_PREFIXES=finto_:prova12_,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'
+  ok       con_prefissi #7: il submitter accetta il comando (STORAGE-RESTORE-SWAP-20261210-g2-a3: sottomesso, job 99999907)
+  ok       con_prefissi #7: l'ssh riceve un solo argomento (il comando remoto)
+    comando remoto:   sbatch --parsable --job-name=STORAGE-RESTORE-SWAP-20261210-g2-a3 --comment=wearusfm:STORAGE-RESTORE-SWAP-20261210-g2-a3 --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue --export=ALL,RESTORE_MODE=swap,RESTORE_ITEMS=contrastive_targets_20261118:contrastive_common_diagnostics_20261118:contrastive_preflight_20261118_bf16:contrastive_preflight_20261118_mmap,RESTORE_SWAP_IGNORE_PREFIXES=finto_:prova12_,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5
+  ok       con_prefissi #7: sbatch, nome del job e commento sono quelli dell'ID logico
+  ok       con_prefissi #7: risorse (seriale, 2 CPU, 4 GB, 1 ora, senza requeue)
+  ok       con_prefissi #7: variabili di --export esattamente quelle attese (EXPECTED_SCRIPT_SHA256, EXPECTED_SHA, RESTORE_ITEMS, RESTORE_MODE, RESTORE_SWAP_IGNORE_PREFIXES)
+  ok       con_prefissi #7: lo script arriva a sbatch identico al file del repo
+  ok       con_prefissi #7: il submitter registra lo sha256 dello script e il commit
+  ok       con_prefissi: il registro temporaneo ha otto job sottomessi
+- lo stampatore rifiuta gli elenchi di prefissi dei job estranei non ammessi
+  ok       prefissi «CONTRAST-LONG-,TCN-» per il gruppo 1 (una virgola): rifiutati, nessun comando stampato
+  ok       prefissi «CONTRAST-LONG-,TCN-» per il gruppo 2 (una virgola): rifiutati, nessun comando stampato
+  ok       prefissi «CONTRAST-LONG-:» per il gruppo 1 (un prefisso vuoto, che accetterebbe ogni job): rifiutati, nessun comando stampato
+  ok       prefissi «CONTRAST-LONG-:» per il gruppo 2 (un prefisso vuoto, che accetterebbe ogni job): rifiutati, nessun comando stampato
+  ok       prefissi «TCN» per il gruppo 1 (un prefisso di tre caratteri): rifiutati, nessun comando stampato
+  ok       prefissi «TCN» per il gruppo 2 (un prefisso di tre caratteri): rifiutati, nessun comando stampato
+  ok       prefissi «^CONTRAST-LONG-» per il gruppo 1 (un carattere da espressione regolare): rifiutati, nessun comando stampato
+  ok       prefissi «^CONTRAST-LONG-» per il gruppo 2 (un carattere da espressione regolare): rifiutati, nessun comando stampato
+  ok       prefissi «CONTRAST LONG-» per il gruppo 1 (uno spazio): rifiutati, nessun comando stampato
+  ok       prefissi «CONTRAST LONG-» per il gruppo 2 (uno spazio): rifiutati, nessun comando stampato
+- comandi 0 e 0b: sintassi, ed esecuzione qui del comando che andrebbe al nodo di login
+  ok       due comandi ssh stampati (0: dry-run, 0b: autotest)
+    comando stampato: ssh -o BatchMode=yes leonardo 'RESTORE_MODE=dry-run bash -s' < scripts/slurm/restore_scratch_to_work.sbatch
+  ok       comando 0: sintassi accettata da bash
+  ok       comando 0: sintassi accettata da zsh
+  ok       comando 0: ssh senza richieste interattive, un solo comando remoto, lo script del repo su stdin
+    comando stampato: ssh -o BatchMode=yes leonardo 'f=$(mktemp /tmp/restore_script.XXXXXX) && cat > "$f" && env -u TMPDIR RESTORE_MODE=selftest bash "$f"; rc=$?; rm -f -- "$f"; exit $rc' < scripts/slurm/restore_scratch_to_work.sbatch
+  ok       comando 0b: sintassi accettata da bash
+  ok       comando 0b: sintassi accettata da zsh
+  ok       comando 0b: ssh senza richieste interattive, un solo comando remoto, lo script del repo su stdin
+  ok       comando 0: il comando remoto e' il dry-run con lo script letto da stdin
+  ok       comando 0 eseguito qui: codice 1, nove voci rifiutate (le aree di Leonardo qui non esistono), nessuna scrittura
+  ok       comando 0: lo script letto da stdin non ha uno sha256 e il dry-run lo dice
+  ok       comando 0: il dry-run non esegue l'autotest
+  ok       comando 0b: file temporaneo sotto /tmp e TMPDIR tolta, una volta ciascuno
+  ok       comando 0b eseguito qui (file temporaneo e autotest nella cartella della prova): codice 0, 291 controlli riusciti, 0 falliti
+  ok       comando 0b: il file temporaneo dello script e' stato tolto
+  ok       comando 0b: la cartella dell'autotest riuscito e' stata tolta
+- modo copy SENZA cartella di prova, su questa macchina dove le aree di Leonardo non esistono
+  ok       su questa macchina /leonardo_work e /leonardo_scratch non esistono (altrimenti questa parte non gira)
+  ok       copy con lo sha256 giusto: il job esegue l'autotest e solo dopo guarda i dati veri (qui assenti: nove voci rifiutate, codice 1)
+  ok       copy con lo script letto da stdin: rifiutato (codice 2), nessun autotest, nessuna operazione
+  ok       copy con uno sha256 atteso diverso: rifiutato (codice 2) prima dell'autotest
+  ok       lo script contiene una sola volta il confronto degli sha256 della copia (serve a costruire uno script rotto)
+  ok       copy con uno script rotto (confronto degli sha256 tolto) e il suo sha256: l'autotest fallisce e il job esce con 4 senza guardare i dati veri
+  ok       dopo queste prove le aree di Leonardo continuano a non esistere su questa macchina
+- catena intera: lo script ricevuto dal finto sbatch gira su un albero finto con le variabili dei comandi stampati
+  ok       copia: codice 0 anche con una fase della linea 3 in attesa (la copia non aspetta gli altri job)
+  ok       copia: nove «COPIA VERIFICATA», le nove voci restano link
+  ok       la ricevuta della copia dice che la sorgente e' stata riletta dopo la copia e trovata uguale
+  ok       gruppo 1 senza prefissi, fase della linea 3 in attesa: rifiutato (codice 3), nulla cambia
+  ok       gruppo 1 con il prefisso CONTRAST-LONG-: scambiato (codice 0)
+  ok       dopo il gruppo 1: le sue cinque voci sono cartelle vere, le quattro del gruppo 2 restano link
+  ok       gruppo 2 con una fase della linea 3 in attesa: rifiutato (codice 3), le quattro restano link
+  ok       gruppo 2 con soli job dichiarati estranei (prefissi finto_:prova12_): scambiato (codice 0)
+  ok       alla fine le nove voci sono cartelle vere e i nove vecchi link sono conservati
+  ok       la ricevuta dello scambio nomina i job dichiarati estranei
+  ok       le sorgenti finte sono intatte: stessi file e stesso contenuto (sha256) di quando sono state create
+  ok       le cartelle vere su work hanno gli stessi file e lo stesso contenuto delle sorgenti
+  ok       lettura finale (dry-run): codice 0 e nove voci «SCAMBIATA»
+  ok       quota nel formato vero di `lfs quota -q -p` (uscita del 06/11, percorso e numeri su due righe): 24875956 kB liberi
+  ok       il ledger comune (/Users/simonebenatti/wearusfm_local/jobs/ledger.tsv) non ha righe nuove di questa campagna (STORAGE-RESTORE-*: 0 prima, 0 dopo)
+  ok       il registro comune non ha voci nuove di questa campagna (0 prima, 0 dopo)
+  nota     ledger comune identico prima e dopo la prova (sha256 a4465ce7fc97cfc4ab095f50dc42b07dcc035b35ce45d27e59926aa670836580)
+PROVA A SECCO: 171 controlli riusciti, 0 falliti

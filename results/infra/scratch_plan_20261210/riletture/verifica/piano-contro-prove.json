@@ -1,0 +1,56 @@
+{
+ "verdetto": "errori_trovati",
+ "rilievi": [
+  {
+   "id": "V1",
+   "gravita": "minore",
+   "dove": "LEGGIMI.md riga 82-83 (sezione 2, «Garanzie scritte nel codice, con i loro limiti»)",
+   "scritto": "Su questo ramo del repo il nome della copia provvisoria e quello dell'archivio dei link compaiono solo in questo script.",
+   "fonte": "letture_leonardo_2.sh riga 65: «if [ -e \"$W/$rel.__copia_work_20261210\" ]; then c=\"copia provvisoria PRESENTE\"; ...» e riga 37: «conta \"$W/wearusfm_runs/results/storage_restore_20261210\" ...». Il suffisso della copia provvisoria compare quindi anche in un altro file del ramo. Le letture però si limitano a controllare che il nome esista, non lo creano.",
+   "correzione": "«Su questo ramo del repo nessun altro codice crea il nome della copia provvisoria o quello dell'archivio dei link (le letture di letture_leonardo_2.sh controllano solo se esistono).»"
+  }
+ ],
+ "controllato": [
+  "(a) Commit 05934fb5c5cb8295c9cf8e0633d0dca160a99fd5 e sha256 6bc66346…0ad3 (LEGGIMI righe 26-27): coincidono con prova_secco_20261210.txt riga 2, con autotest_mac_20261210.txt riga 2 (solo sha256) e con ATTESO_PIANO in stampa_comandi.sh riga 18.",
+  "(b) 291 controlli riusciti e 0 falliti sul Mac: autotest_mac_20261210.txt riga 307 («AUTOTEST: 291 controlli riusciti, 0 falliti»). Lo conferma anche prova_secco riga 186.",
+  "(b) 295 attesi sul cluster = 291 + 4. Nello script, il blocco «solo sul cluster» di /leonardo_work ha 3 controlli (st_rc riga 1118, st_check righe 1119 e 1121), quello di REAL_S_ROOT ne ha 1 (st_rc riga 1125). La frase «quattro in più» torna anche con stampa_comandi.sh riga 56.",
+  "(b) 63 mutazioni: la lista MUTAZIONI di prova_mutazioni.py ha 63 voci, M1-M63 senza buchi né ripetizioni. L'esito «63 su 63» non l'ho controllato: il file è escluso.",
+  "(b) 171 controlli della prova a secco: prova_secco riga 215. Ho ricontato le righe «ok» e il totale torna: 1 + 61 + 61 + 10 + 15 + 7 + 16 = 171.",
+  "(b) 40 controlli del formato, 0 falliti: manifest_0611_formato_20261210.txt, righe 2-41 (40 righe «ok») e riga 42 «controlli falliti: 0».",
+  "(b) Cifre delle riletture contro la tabella di revisione_20261210.md, righe 10-14: 68 (7, 25, 36), 17 (0, 8, 9), 14 (0, 2, 12), controllo finale 5 minori, quarta revisione 1 minore. Le somme tornano. Anche «tre giri e due controlli finali» torna.",
+  "(c) Tetto di 50 GiB: MAX_COPY_KB=52428800 = 50 × 1048576 (riga 136). Soglia di 40 GiB: MIN_FREE_KB=41943040 = 40 × 1048576 (riga 135).",
+  "(c) Nome della copia provvisoria `<nome>.__copia_work_20261210`: STAGE_SUFFIX alla riga 133.",
+  "(c) Cartella dei vecchi link `storage_restore_20261210/vecchi_link/`: OUT alla riga 1182 e aside=\"$OUT/vecchi_link/$tag\" alla riga 311.",
+  "(c) Codici d'uscita 0/1/2/3/4/137-143: tabella del piano (righe 184-191) contro l'intestazione dello script (righe 83-86). Il codice 2 per un prefisso non ammesso torna con le righe 72 e 112-113.",
+  "(c) Le opzioni RESTORE_SWAP_SOURCE=ignore, RESTORE_REF_MANIFEST=ifpresent e RESTORE_SWAP_IGNORE_PREFIXES esistono con quei valori (righe 69-79 e 101-116).",
+  "(c) L'istante fra controllo e rinomina, la rinomina della link/copia sopra un file o una cartella vuota e `cp` dentro una cartella già creata: LEGGIMI righe 78-82 contro lo script righe 50-55.",
+  "(c) Quota letta una volta, tetto e soglia ricontrollati voce per voce: LEGGIMI righe 71-72 contro lo script righe 38-39 e 404-409.",
+  "(c) Che cosa ricontrolla lo scambio (ricevuta, copia, sorgente; elenco, dimensioni, albero, sha256) e il doppio cancello: LEGGIMI righe 63-66 contro lo script righe 42-48.",
+  "(c) Lo sha256 è obbligatorio per copy e swap, e c'è l'autotest prima dei dati veri con uscita 4: script righe 1195-1208.",
+  "(d) ID dei job STORAGE-RESTORE-COPY-20261210-a1/a2 e -SWAP-20261210-g1/g2-a1..a3: stampa_comandi.sh righe 47 e 63-76, e prova_secco righe 9-75.",
+  "(d) Tentativi: copia 2, ciascun gruppo 3, in tutto 8 job: stampa_comandi.sh righe 63 e 72-76; prova_secco righe 7 e 81.",
+  "(d) Gruppi: G1 ha 5 voci (finetune15_20261105 e le quattro di passo6), G2 ne ha 4 (contrastive_*): stampa_comandi.sh righe 42-43.",
+  "(d) lrd_all_serial, 2 CPU, 4G, 01:00:00, --no-requeue: #SBATCH righe 3-8 e variabile comune di stampa_comandi.sh riga 39. La direttiva #SBATCH non ha --no-requeue, ma il comando lo passa.",
+  "(d) Conti: 8 × 2 = 16 core-ore; 34,8 + 40 = 74,8; 124,5 - 34,8 = 89,7; 89,7 - 40 = 49,7. Tutti giusti.",
+  "(d) Tempi: 18,1 GiB × 4 passaggi in 265 s fanno circa 0,273 GiB/s; 34,8 × 5 = 174 GiB, cioè circa 637 s, cioè circa 10,6 minuti. Il conto torna, e con circa 80 s di autotest fa i circa 12-13 minuti scritti nel piano. I 18,1 GiB tornano con la somma dei byte fissati per passo6 in ALL_SPECS: 19.407.169.878 B ≈ 18,07 GiB.",
+  "(e) Nove voci, con nomi uguali ad ALL_SPECS (righe 120-130). 911 file = 275 + 129 + 76 + 19 + 110 + 201 + 37 + 23 + 41.",
+  "(e) File e byte di passo6 in ALL_SPECS coincidono con manifest_0611_formato (37/2443563572, 23/1676205962, 41/1422892105, 201/13864508239).",
+  "(f) Avviso pubblicato il 2026-12-09T19:29:01+00:00, cioè 20:29 ora italiana (UTC+1): giusto. Porta 22 di login.leonardo «NON RISPONDE»: stato_accesso_20261210.txt righe 2 e 5.",
+  "(f) Precedente di luglio: 22/07 18:41:51 UTC e 23/07 17:41:49 UTC, cioè 20:41 e 19:41 in ora legale (UTC+2), circa 23 ore: citazioni_cineca_esito righe 29 e 32. La frase dell'avviso «A reservation has been applied…» c'è (riga 24).",
+  "(f) 61 frasi CINECA ritrovate: citazioni_cineca_esito_20261210.txt riga 62 («citazioni trovate: 61; non trovate: 0»).",
+  "(g) Esistono tutti i file della sezione 9 che ho aperto: richiesta_cineca.md, elenco_scratch.md, stampa_comandi.sh, letture_leonardo_2.sh, autotest_mac_20261210.txt, prova_mutazioni.py, prova_secco.py, prova_secco_20261210.txt, controlla_manifest_0611.py, manifest_0611_formato_20261210.txt, revisione_20261210.md, citazioni_cineca.json, controlla_citazioni.py, citazioni_cineca_esito_20261210.txt, stato_accesso.sh, stato_accesso_20261210.txt. riletture/ e rapporti_agenti/ esistono come cartelle (Read restituisce EISDIR).",
+  "(h) Ho letto LEGGIMI.md per intero: non ci sono stringhe «@@», e nessuna frase parla di un'espressione regolare per i job estranei come di una cosa in uso. Il piano parla solo di prefissi.",
+  "Passo 0: tutti i contenuti attesi sono presenti in letture_leonardo_2.sh (quota, nove link, manifest del 06/11, gruppi, link e file speciali, percorsi fisici, run).",
+  "Passi 1, 3 e 6: le etichette «DA COPIARE», «COPIA VERIFICATA» e «SCAMBIATA» esistono nello script (righe 376 e 381, stringa di M18)."
+ ],
+ "non_controllato": [
+  "mutazioni_20261210.txt e l'esito «63 scoperte su 63»: file escluso dall'incarico.",
+  "I singoli 291 «ok» dell'autotest: ho letto solo le prime 5 righe e la parte finale, non li ho contati riga per riga.",
+  "34,8 GiB in totale e i 2,6 GiB di finetune15: per le cinque voci del 02/12 ALL_SPECS non fissa i byte (0), e i pesi del 04/12 stanno in elenco_scratch.md, che non ho confrontato.",
+  "124,5 GiB liberi il 04/12, 1.913,6 GiB, 118,4 GiB e le altre cifre delle sezioni 4-5: fuori dalle sezioni assegnate, oppure con la fonte in file che non mi sono stati dati.",
+  "La durata dei due scambi (circa 5 e circa 4 minuti): nei file che ho letto non c'è una base per verificarla.",
+  "La soglia di 30 GiB della linea 1 (scaling_plans49046.py), le date D9 (03/10, ogni 21 giorni) e il job 65934853: i file sorgente non sono nell'elenco.",
+  "Lo sha256 di audit.json fissato dalla linea 3 e i tre effetti sul codice di altre linee: file non nell'elenco.",
+  "Il comportamento reale su Linux, Lustre e SLURM: si potrebbe sapere solo eseguendo qualcosa sul cluster."
+ ]
+}

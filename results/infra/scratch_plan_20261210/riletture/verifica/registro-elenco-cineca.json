@@ -1,0 +1,62 @@
+{
+ "verdetto": "errori_trovati",
+ "rilievi": [
+  {
+   "id": "V2-1",
+   "gravita": "errore",
+   "dove": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/voci_registro.txt, righe 37-38 (seconda voce)",
+   "scritto": "Secondo i documenti hanno una copia su `$WORK` solo i quattro passi protetti del 30M T100-G, i due checkpoint del 300M a 39.237 e 49.046 e il 19.618 della v3.",
+   "fonte": "elenco_scratch.md riga 56: «| `tokenizer_20261103` (T100-G, T100-L, T25-L) | 3 | T100-G 19.618 sì (da confermare) | T100-L e T25-L senza copia |»; e riga 152: «come sopra; T100-G 19.618 è già su `$WORK`». La sezione B dell'elenco quindi indica una quarta copia su $WORK, cosa che il «solo» della voce esclude.",
+   "correzione": "Aggiungere alla frase: «… e il 19.618 della v3; il T100-G 19.618 di `tokenizer_20261103` risulta copiato, da confermare.»"
+  }
+ ],
+ "controllato": [
+  "Commit 05934fb5c5cb8295c9cf8e0633d0dca160a99fd5 e sha256 6bc66346…0ad3: voce 1 riga 9 = LEGGIMI righe 26-27 = prova_secco_20261210.txt riga 2",
+  "34,8 GiB e 911 file: somma delle nove righe della sezione A di elenco_scratch.md (GiB 7,6+3,5+2,6+0,4+2,6+12,9+2,3+1,6+1,3 = 34,8; file 275+129+76+19+110+201+37+23+41 = 911); intestazione A riga 24; LEGGIMI riga 51",
+  "Le quattro di passo6 = 18,1 GiB (12,9+2,3+1,6+1,3), elenco riga 42",
+  "Autotest 291 riusciti, 0 falliti: autotest_mac_20261210.txt riga 307; LEGGIMI riga 116",
+  "Prova a secco 171 riusciti, 0 falliti, ledger comune senza righe STORAGE-RESTORE-*: prova_secco_20261210.txt righe 212 e 215; LEGGIMI riga 118",
+  "Formato elenchi del 06/11: 40 righe che cominciano con «ok» (righe 2-41) e «controlli falliti: 0» (riga 42) in manifest_0611_formato_20261210.txt; LEGGIMI riga 119",
+  "Riletture 68 (7, 25, 36), 17 (0, 8, 9), 14 (0, 2, 12), controllo finale 5 minori, rilettura della quarta 1 minore, nessun bloccante dopo il primo giro: revisione_20261210.md righe 10-14 e LEGGIMI riga 120; somme di riga corrette",
+  "Preventivo 2 CPU, 4 GB, 1 ora, senza requeue, lrd_all_serial: prova_secco righe 9, 14 e altre; LEGGIMI riga 162",
+  "8 job = 2 copie + 3 + 3 scambi; 8 × 2 core-ore = 16 core-ore; 0 GPU-ore: LEGGIMI righe 164-168; prova_secco «otto comandi di invio stampati» (riga 7)",
+  "Soglia 40 GiB, tetto 50 GiB: LEGGIMI righe 70 e 172-173",
+  "Job 63695632 del 06/11, 18,1 GiB in 4 min 25 s: LEGGIMI riga 178",
+  "793,9 = 363,9 + 374,3 + 55,6 (793,8 sulle cifre arrotondate; 812.934 MiB / 1.024 = 793,9; la tolleranza di una cifra è dichiarata in elenco riga 182 e in richiesta riga 45)",
+  "1.913,6 = 1.119,7 + 363,9 + 55,6 + 374,3 + 0,004 (1.913,5 sugli arrotondati; 1.959.513 MiB / 1.024 = 1.913,6): elenco riga 185, richiesta righe 43 e 45",
+  "1.119,7 GiB di grezzi: elenco sezione E, richiesta righe 42 e 124, LEGGIMI riga 224",
+  "61 frasi CINECA ritrovate: citazioni_cineca_esito_20261210.txt riga 62 («citazioni trovate: 61; non trovate: 0»); richiesta riga 5",
+  "118,4 GiB e 462 file di runs: elenco riga 45; LEGGIMI riga 236",
+  "124,5 GiB liberi il 04/12: richiesta riga 47 (899,5 usati su 1.024); elenco riga 66",
+  "171,1 GiB della sezione G: somma delle righe = 170,97 sulle cifre arrotondate, elenco riga 189 dichiara 171,1 dai MiB; results = 34,8 + 105,7 + 19,6 + 0,04 = 160,1; wearusfm_runs = 160,1 + 118,4 + 30,2 + 65,6 = 374,3",
+  "363,9 (sezione D) e 30,2 (diag, sezione I): elenco righe 81 e 172",
+  "Date: 22/12 e 12/11 (elenco riga 14), 04/12 (elenco riga 4), 07/01/2027 da saldo -b del 15/10 (richiesta riga 80, LEGGIMI righe 232 e 300)",
+  "Ultimo controllo dell'accesso alle 18:32: stato_accesso_20261210.txt riga 1 (18:32:44 CET); porta 22 del login non risponde, data mover accetta (righe 2-3)",
+  "Titolo dell'avviso CINECA e frase sulla reservation: citazioni_cineca_esito righe 22 e 24; pubblicazione 09/12 19:29 UTC = 20:29 ora italiana (riga 27)",
+  "Sei dataset con sidecar non identici: elenco tabella D (emg2qwerty, emg2pose, hyser, ninapro_db3, db4, db8)",
+  "pose_stats.json, ingresso congelato delle celle CONTRAST-LONG, sha256 diverso se rigenerato: elenco riga 72",
+  "Nomi e affermazioni dei tre effetti dello scambio (consolidation_finetune15.py, diagnose_contrastive_common.sbatch, contrastive_job.py, contrastive_targets_20261118): voce 2 righe 48-51 = LEGGIMI righe 103-106",
+  "Copia che non aspetta nessuno; swap rifiutato con qualunque job attivo o in coda; prefissi approvati da Simone: LEGGIMI righe 62, 65 e 270-274",
+  "diag: rifacibile secondo i documenti, contenuto non verificato, serve la conferma della linea 1: elenco righe 172-175, LEGGIMI riga 252",
+  "Proposta D9 punto 9 sospesa: LEGGIMI riga 279-281 = voce 2 righe 56-57",
+  "Sezione 3 del piano: 1→2 TB, 793,9, consiglio sui grezzi, chiarimento sulla data: richiesta righe 118-127; cinque scelte (strada, quanto, paragrafo di trasparenza, fine del progetto, chi firma) = richiesta righe 66-85",
+  "2 TB proposti, 1,5 minimo, 3 con i grezzi: richiesta righe 69-71; conti 899,5+793,9 = 1.693,4 (restano 354,6 ≈ 355), 899,5+517,3 = 1.416,8 (restano 119,2), 1.693,4+1.119,7 = 2.813,1 (restano 258,9 ≈ 259); 517,3 = 153,4 + 363,9; 153,4 ≈ 34,8+118,4+0,16; 201,3 = 171,1+30,2",
+  "(e) Due strade CINECA, Help Desk motivato e Class D per i progetti B: LEGGIMI righe 226-228 = richiesta righe 11-23 e citazioni righe 4, 36 e 38",
+  "Sezione 4 del piano: lettere A-I e pesi (A 34,8; B 118,4; C 0,16; D 363,9; E 1.119,7; F 55,6; G 171,1; H già su WORK; I da chiedere alle linee) = intestazioni delle sezioni di elenco_scratch.md",
+  "Sezione 5: 49,7 = 124,5 − 34,8 − 40; corpus in circa 15 ore di job (somma della colonna D ≈ 14 h 44 min); circa 26 GPU-ore delle cache (somma delle GPU-ore scritte in G, compresi i 7 prenotati, ≈ 25,95); SEEDS esposto dall'11/01 (ultimo accesso 02/12 + 40 giorni, elenco riga 135); 9 GiB liberi sul Mac (elenco riga 79); finetune15 2,6 GiB (elenco riga 35)",
+  "«34,8 su 1.913,6» (LEGGIMI riga 44) coerente con elenco righe 24 e 185",
+  "Date della sezione 6: 15/12 per finetune15 se conta la modifica (elenco riga 17); lunedì 14/12 corretto (il 10/12/2026 è giovedì, il 14/12 è lunedì); sei mesi su $WORK dopo la fine del progetto (citazioni riga 5)",
+  "(d) Stato: «nessun job inviato», «firma non ancora data», data mover non usato per la chiave non nota, script mai eseguito su Linux: coerenti con LEGGIMI righe 3, 20, 122-125 e 260-261"
+ ],
+ "non_controllato": [
+  "mutazioni_20261210.txt e il conteggio «63 su 63»: esclusi dall'incarico",
+  "Contenuto e sha256 reali di scripts/slurm/restore_scratch_to_work.sbatch e presenza nel commit 05934fb5: servirebbe git o sha256sum; ho confrontato solo i valori fra i documenti",
+  "Pesi, conteggi di file, date di accesso e quota su Leonardo (letture del 04/12 in ../scratch_refresh_20261204/LEGGIMI.md): file non compreso nell'elenco da leggere e cluster chiuso",
+  "Dati del job 63695632 (18,1 GiB in 4 min 25 s): la fonte primaria non era fra i file da leggere",
+  "Data 07/01/2027 nel file ../saldo_20261015.txt e righe di docs/decisioni.md citate nella bozza: file non compresi nell'elenco",
+  "Tre effetti dello scambio sul codice delle altre linee (consolidation_finetune15.py, diagnose_contrastive_common.sbatch, contrastive_job.py, contrastive_long_evidence.py riga 213): ho controllato solo che piano e voce dicano lo stesso, non il codice",
+  "Citazione di Simone «Sì, prepara il piano» e il testo del messaggio di Claude: nessuna trascrizione della conversazione fra i file",
+  "Sezioni del resoconto delle riletture oltre la tabella iniziale: escluse dall'incarico",
+  "Sorgenti delle frasi CINECA sulle pagine web: ho usato solo l'esito registrato, senza accesso alla rete"
+ ]
+}

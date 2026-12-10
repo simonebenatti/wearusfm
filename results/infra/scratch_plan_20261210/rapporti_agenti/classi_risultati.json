@@ -1,0 +1,498 @@
+{
+ "voci": [
+  {
+   "percorso": "wearusfm_runs/results/consolidation_long_20261105",
+   "mib": 20089,
+   "che_cosa": "Radice LONG_ROOT della valutazione lunga del 30M T100-G a 19.618, 39.237 e 49.046: cache di posa (pre/lat), cache di classificazione, OOF, report, audit, manifest, sintesi (354 file al 07/11).",
+   "linea_o_proprietario": "Linea 2 (valutazione lunga); operatore Claude (sottochat 2) dal 05/11 sera; review scientifica GPT consolidamento.",
+   "classe": "gia_copiato_altrove",
+   "copia_altrove": "$WORK/wearusfm_runs/results/consolidation_long_20261105, copia completa verificata con sha256 il 07/11 (job 63781257); manifest e ricevuta nel repo, ramo origin/claude/consolidation-long-exec-20261105, results/infra/consolidation_long_20261105/preservation/",
+   "come_si_riottiene": "Dalla copia su $WORK (stessi byte, date conservate). I piani congelati nominano però i percorsi su $SCRATCH: chi li rilegge dovrà puntare alla copia su $WORK.",
+   "costo_o_tempo": "Copia: 156 s, 0,087 core-ore. Consuntivo della linea 2 al 07/11: 3,374 GPU-ore e 176,832 core-ore (consolidation-long-exec, decisioni.md, voce del 07/11)",
+   "letto_da": "Prompt GPT del 16/11 sulla testa TEMPONet: cita le cache del lungo come dati per una prova a encoder congelato, indicando la copia su $WORK. Nessun job in coda che le legga: non trovato.",
+   "prove": [
+    {
+     "fonte": "origin/claude/consolidation-long-exec-20261105:results/infra/consolidation_long_20261105/preservation/wearusfm_runs_results_consolidation_long_20261105.receipt.txt",
+     "riga": "1-4",
+     "citazione": "file: 354; byte: 21062138097; sha256 identici; modi e date conservati; originale non toccato"
+    },
+    {
+     "fonte": "origin/claude/consolidation-long-exec-20261105:docs/decisioni.md",
+     "riga": "6782",
+     "citazione": "copia dell'intera LONG_ROOT su `$WORK` eseguita e verificata (job 63781257, `COMPLETED 0:0`)"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "126",
+     "citazione": "`results/consolidation_long_20261105` (19,6 GiB) ha già una copia verificata su `$WORK` dal 07/11."
+    },
+    {
+     "fonte": "origin/main:docs/prompt_gpt_temponet_testa_fm_20261116.md",
+     "riga": "126",
+     "citazione": "Copia verificata su `$WORK/wearusfm_runs/results/consolidation_long_20261105`"
+    },
+    {
+     "fonte": "origin/claude/consolidation-long-exec-20261105:docs/decisioni.md",
+     "riga": "6729-6731",
+     "citazione": "(1) valutazione lunga chiusa come eseguita e verificata"
+    }
+   ],
+   "dubbi": "Che la copia su $WORK esista ancora oggi non l'ho verificato: l'ultima lettura documentata è del 07/11. Fra il 02/12 (994,5 GiB) e il 04/12 (899,5 GiB) $WORK è sceso di circa 95 GiB e nel registro non ho trovato perché. Questa è una mia deduzione dai due numeri, non è scritta da nessuna parte. Da ricontrollare su Leonardo."
+  },
+  {
+   "percorso": "wearusfm_runs/results/contrastive_common_diagnostics_20261118",
+   "mib": 3547,
+   "che_cosa": "Uscite dei diagnostici comuni della linea 3: 24 backward a peso zero e due celle CN/CR con prosecuzione e doppia ripresa da un checkpoint comune al passo 580. Contengono quindi checkpoint di ripresa e ricevute (129 file al 02/12).",
+   "linea_o_proprietario": "Linea 3 (contrastiva RMS100/fast125); protocollo di GPT, invii di 3-launcher.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nessuna copia trovata. Su $WORK c'è solo un link che punta a $SCRATCH, spostato il 02/12.",
+   "come_si_riottiene": "Non si riottiene: bisognerebbe ripetere i diagnostici, al massimo 6 GPU-ore secondo il preventivo del 18/11.",
+   "costo_o_tempo": "Preventivo: «massimo 6 GPU-ore aggiuntive» (contrastive-long-binding, decisioni.md, voce del 18/11). Consuntivo: non trovato.",
+   "letto_da": "scripts/slurm/diagnose_contrastive_common.sbatch ci scrive (riga 30). Nessun lettore corrente o in coda trovato.",
+   "prove": [
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:docs/claude_GPT_shared",
+     "riga": "6401",
+     "citazione": "ha copiato su `$SCRATCH/wearusfm_runs/results/` cinque cartelle"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/letture_leonardo_5_20261204.txt",
+     "riga": "50",
+     "citazione": "contrastive_common_diagnostics_20261118 -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_common_diagnostics_20261118"
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:docs/decisioni.md",
+     "riga": "8240-8247",
+     "citazione": "due celle CN/CR con prosecuzione e doppia ripresa da un checkpoint comune al passo 580"
+    }
+   ],
+   "dubbi": "Il contenuto file per file non l'ho letto. Che ci siano checkpoint lo deduco dal protocollo («doppia ripresa da un checkpoint comune»)."
+  },
+  {
+   "percorso": "wearusfm_runs/results/contrastive_preflight_20261118_bf16",
+   "mib": 2700,
+   "che_cosa": "Uscite del preflight bf16 della linea 3 dopo l'emendamento della soglia bf16 (coorte calibrated_cohort_20261118_bf16): ricevute, rapporti ed eventuali checkpoint di prova (76 file al 02/12).",
+   "linea_o_proprietario": "Linea 3 (contrastiva); correzione di Claude, deploy e invii di GPT/3-launcher.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nessuna copia trovata. Su $WORK c'è solo un link che punta a $SCRATCH, spostato il 02/12.",
+   "come_si_riottiene": "Non si riottiene: bisognerebbe ripetere il preflight bf16.",
+   "costo_o_tempo": "Consumato 1,075556 GPU-ore e 17,297778 core-ore (contrastive-long-binding, decisioni.md, riga 7977-7978)",
+   "letto_da": "Non trovato (nessun lettore corrente o in coda individuato).",
+   "prove": [
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:docs/decisioni.md",
+     "riga": "7977",
+     "citazione": "uscite contrastive_preflight_20261118_bf16"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/letture_leonardo_5_20261204.txt",
+     "riga": "51",
+     "citazione": "contrastive_preflight_20261118_bf16 -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_bf16"
+    }
+   ],
+   "dubbi": "Il contenuto dettagliato non l'ho verificato."
+  },
+  {
+   "percorso": "wearusfm_runs/results/contrastive_preflight_20261118_mmap",
+   "mib": 437,
+   "che_cosa": "Uscite del preflight con variante mmap della linea 3 (19 file al 02/12). Il deploy corrispondente è leonardo/deploy/contrastive-v2-20261118-mmap.",
+   "linea_o_proprietario": "Linea 3 (contrastiva); invii di GPT/3-launcher.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nessuna copia trovata. Su $WORK c'è solo un link che punta a $SCRATCH, spostato il 02/12.",
+   "come_si_riottiene": "Non si riottiene: bisognerebbe ripetere il preflight.",
+   "costo_o_tempo": "Non trovato",
+   "letto_da": "Non trovato",
+   "prove": [
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/letture_leonardo_5_20261204.txt",
+     "riga": "52",
+     "citazione": "contrastive_preflight_20261118_mmap -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_mmap"
+    },
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:docs/claude_GPT_shared",
+     "riga": "6401-6402",
+     "citazione": "indice sha256 di tutti i file identico (275/129/76/19/110 file)"
+    }
+   ],
+   "dubbi": "Del contenuto e del costo non ho trovato una descrizione specifica."
+  },
+  {
+   "percorso": "wearusfm_runs/results/contrastive_targets_20261118",
+   "mib": 7790,
+   "che_cosa": "Radice della campagna RMS100/fast125: audit (audit.json), calibrazione, collaudo CUDA, benchmark C0/CN/CR con checkpoint a 544 e a 576, riprese, readout (275 file al 02/12).",
+   "linea_o_proprietario": "Linea 3 (contrastiva); GPT scientifico, invii di 3-launcher; training lunghi affidati alla chat Claude «0- leggi le tabelline».",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nessuna copia trovata. Su $WORK c'è solo un link che punta a $SCRATCH, spostato il 02/12. Le evidenze piccole sono nel repo (results/infra/contrastive_targets_20261118/ sui rami della linea 3).",
+   "come_si_riottiene": "Non si riottiene: bisognerebbe ripetere audit, calibrazione e benchmark.",
+   "costo_o_tempo": "Non trovato un consuntivo complessivo. Tetto firmato della fase targets: «18 GPU-ore / 169,6 core-ore» (contrastive-long-binding, claude_GPT_shared, riga 395).",
+   "letto_da": "I sei training CONTRAST-LONG-*-20261203 (tre in attesa il 04/12) hanno fra gli «ingressi congelati delle sei celle» $WORK/wearusfm_runs/results/contrastive_targets_20261118/audit.json, cioè questo file attraverso il link. Lo legge anche scripts/diagnostics/contrastive_cn_restart.py.",
+   "prove": [
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/reviews/claude_review_contrastive_long_release_20261203_evidence/leonardo/letture_20261203.out.txt",
+     "riga": "16-17",
+     "citazione": "== ingressi congelati delle sei celle / 20275571 2026-11-20 13:16 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "153",
+     "citazione": "in coda solo i tre training `CONTRAST-LONG-*-5000-20261203`"
+    },
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/claude_GPT_shared",
+     "riga": "8377",
+     "citazione": "checkpoint a 544 e a 576 presenti per i tre bracci"
+    },
+    {
+     "fonte": "origin/claude/contrastive-long-binding-20261203:scripts/contrastive_targets_plan.py",
+     "riga": "104",
+     "citazione": "'stages':['audit','calibration','cuda','full','reloads','readout']"
+    }
+   ],
+   "dubbi": "Che i checkpoint a 544 e 576 stiano proprio in questa cartella è una mia deduzione (la voce non dice il percorso). Se audit.json sparisce prima di una fase dei training lunghi, il controllo d'ingresso fallisce. Va chiesto a GPT o alla linea 3 se servono altri file della cartella."
+  },
+  {
+   "percorso": "wearusfm_runs/results/finetune15_20261105",
+   "mib": 2625,
+   "che_cosa": "Uscite dei 24 fit EPN15 (frozen/finetune/scratch, 4 fold, C0/C1) con i checkpoint candidati (solo i pesi del modello selezionato) e le relative ricevute (110 file).",
+   "linea_o_proprietario": "Linea 2 (EPN15); inviati da GPT consolidamento, operatore Claude (sottochat 2) dal 05/11 sera.",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nessuna copia trovata. Su $WORK c'è solo un link che punta a $SCRATCH, spostato il 02/12. Benchmark, piano e invii sono nel repo, in results/infra/finetune15_20261105/.",
+   "come_si_riottiene": "Non si riottiene: bisognerebbe ripetere la matrice EPN15, conclusa il 06/11.",
+   "costo_o_tempo": "197,272500 GPU-ore e 1.578,211667 core-ore (consolidation-long-exec, decisioni.md, riga 6566-6567)",
+   "letto_da": "Non trovato",
+   "prove": [
+    {
+     "fonte": "origin/claude/consolidation-long-exec-20261105:docs/decisioni.md",
+     "riga": "6566",
+     "citazione": "**197,272500 GPU-ore / 1.578,211667 core-ore** su un tetto di 304,5"
+    },
+    {
+     "fonte": "results/infra/finetune15_20261105/plan.json",
+     "citazione": "candidate checkpoint has selected model weights, not full optimizer, schedule and RNG state"
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "16",
+     "citazione": "**dal 15/12** per i 110 file di `finetune15_20261105` se conta la data di modifica"
+    }
+   ],
+   "dubbi": "La lettura scientifica di EPN15 è inclusa nella firma del 07/11 solo come «prova sul teacher 19.618». Il contenuto file per file non l'ho letto."
+  },
+  {
+   "percorso": "wearusfm_runs/results/logsquare_evaluation_20261105",
+   "mib": 2621,
+   "che_cosa": "Estrazione di posa del T100-LQ (log-quadratico) a 5.000 passi: cache train_subset.npz e val.npz con provenienze.",
+   "linea_o_proprietario": "Linea 3 (tokenizer log-quadratico T100-LQ); operatore GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Ricevute, provenienze e verifiche nel repo (results/infra/logsquare_evaluation_20261105/ e .../logsquare_evaluation_20261107/completed_pose5000/ su origin/codex/tokenizer-logcontrast-20261104). Le cache npz: nessuna copia trovata.",
+   "come_si_riottiene": "Rifare l'estrazione con scripts/slurm del pacchetto LOGSQ (deploy logsquare-pose-5000-20261105) a partire da runs/logsquare_20261105/T100-LQ/checkpoint_step0005000.pt. Quel checkpoint risulta anch'esso solo su $SCRATCH.",
+   "costo_o_tempo": "Le estrazioni dell'intera campagna: 1,739444 GPU-ore (codex/tokenizer-logcontrast, claude_GPT_shared, voce del 07/11)",
+   "letto_da": "Non trovato (campagna conclusa il 07/11)",
+   "prove": [
+    {
+     "fonte": "docs/logsquare_extraction_execution_20261105.md",
+     "riga": "17",
+     "citazione": "`/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/logsquare_evaluation_20261105/5000/pose`"
+    },
+    {
+     "fonte": "origin/codex/tokenizer-logcontrast-20261104:docs/claude_GPT_shared",
+     "riga": "373-376",
+     "citazione": "campagna T100-LQ conclusa ... Originali, audit, OOF candidate, log, hash e accounting archiviati in results/infra/logsquare_evaluation_20261107/final"
+    },
+    {
+     "fonte": "origin/codex/tokenizer-logcontrast-20261104:docs/claude_GPT_shared",
+     "citazione": "estrazioni 1,739444 GPU-ore contabilizzate separatamente"
+    }
+   ],
+   "dubbi": "Si rigenera solo se il checkpoint in runs/logsquare_20261105 (su $SCRATCH) sopravvive: va chiesto a GPT o alla linea 3 se va copiato. Una firma di Simone sulla lettura LQ non l'ho trovata."
+  },
+  {
+   "percorso": "wearusfm_runs/results/logsquare_evaluation_20261107",
+   "mib": 5209,
+   "che_cosa": "Estrazioni T100-LQ a 19.618 (posa, P1, P2: cache npz) e uscite dei lettori CPU (ridge, fit, compare).",
+   "linea_o_proprietario": "Linea 3 (log-quadratico); operatore GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Report, OOF candidate, audit, log e hash nel repo: results/infra/logsquare_evaluation_20261107/final e completed_* su origin/codex/tokenizer-logcontrast-20261104. Le cache npz: nessuna copia trovata.",
+   "come_si_riottiene": "Estrazioni dal checkpoint runs/logsquare_20261105/T100-LQ/checkpoint_step0019618.pt (solo su $SCRATCH), poi i lettori CPU dei pacchetti logsquare-cpu-a/b-20261107.",
+   "costo_o_tempo": "Estrazioni 1,739444 GPU-ore; CPU 13,143333 core-ore (codex/tokenizer-logcontrast, claude_GPT_shared, riga 381-383)",
+   "letto_da": "La review della comparazione contrastiva del 16/11 legge solo la copia nel repo del report (report.json.gz). Nessun job corrente trovato.",
+   "prove": [
+    {
+     "fonte": "origin/codex/tokenizer-logcontrast-20261104:docs/claude_GPT_shared",
+     "riga": "373-377",
+     "citazione": "Tutti i 16 job CPU scientifici e i due checkout COMPLETED 0:0"
+    },
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/reviews/claude_review_contrastive_comparison_20261116_evidence/mie/rule_real_widths.py",
+     "riga": "6",
+     "citazione": "results/infra/logsquare_evaluation_20261107/final/classification/report.json.gz (nel repository, ramo di GPT)"
+    }
+   ],
+   "dubbi": "Come per la cartella del 05/11: dipende da checkpoint che stanno solo su $SCRATCH."
+  },
+  {
+   "percorso": "wearusfm_runs/results/passo6",
+   "mib": 18510,
+   "che_cosa": "Le quattro cartelle di feature di sonda di ottobre spostate da $WORK il 06/11: step2c_1410 (201 file), step1_downstream_0910 (37), step1_random_20261014_r3 (23), step2a_20261014 (41). Nel registro sono 302 file, 18,07 GiB.",
+   "linea_o_proprietario": "Lavori di ottobre (passo 6, step 1/2a/2c); spostamento deciso da Simone ed eseguito da Claude (job 63695632).",
+   "classe": "copia_unica_non_rigenerabile",
+   "copia_altrove": "Nessuna copia trovata. Su $WORK resta un link (non riletto il 04/12).",
+   "come_si_riottiene": "Non si riottiene senza rifare le estrazioni di ottobre. I checkpoint di runs/step2c_1410 sono su $WORK, ma un costo complessivo di rigenerazione non l'ho trovato.",
+   "costo_o_tempo": "Solo per 2C: «2,487 GPU-ora (19,9 ore locali); con il collaudo 2,91» (docs/decisioni.md, riga 2794). Per le altre cartelle: non trovato.",
+   "letto_da": "Storicamente rami diagnostica («Solo cache gia' estratte (2C `step2c_1410`, tranche downstream `step1_downstream_0910`)», decisioni.md riga 3580 sui rami GPT). Lettori correnti o in coda: non trovati. Gli ingressi dei training lunghi stanno in altre sottocartelle di passo6 rimaste su $WORK (derived_v1_1, loader_59623700).",
+   "prove": [
+    {
+     "fonte": "origin/worktree-claude-training-engine:docs/claude_GPT_shared",
+     "riga": "7397-7407",
+     "citazione": "«Sì, spostale». Vale per le quattro cartelle della domanda; il resto di `passo6` non si tocca."
+    },
+    {
+     "fonte": "results/infra/scratch_refresh_20261204/LEGGIMI.md",
+     "riga": "121",
+     "citazione": "Feature di sonda di ottobre in `results/passo6`: 18,1 GiB, spostate il 06/11, link da `$WORK`"
+    }
+   ],
+   "dubbi": "Che la cartella su $SCRATCH contenga solo le quattro sottocartelle lo deduco dalla dimensione, non da un elenco letto."
+  },
+  {
+   "percorso": "wearusfm_runs/results/pilot_posa",
+   "mib": 14424,
+   "che_cosa": "Feature e cache del pilota di posa di fine ottobre: B5000 (student E1E2/E3: val.npz, train_subset.npz, ridge_predictions.npz da 714 MB), B19618 (pose train/val), uscite delle sonde di convergenza.",
+   "linea_o_proprietario": "Lavori di ottobre (pilota posa R3/R3c/B); GPT, con tranche eseguite da Claude (E3 R3c, sonde di convergenza).",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "In parte: alcuni report JSON su $WORK/wearusfm_runs/results/pilot_posa/ (per esempio B5000_student_E3_20261028.json) e nel repo results/infra/pilot_posa/. Le cache npz: nessuna copia trovata.",
+   "come_si_riottiene": "Estrazioni con scripts/slurm/pose_e3_b_extract.sbatch e simili, dai checkpoint in runs/pilot_posa/ (anch'essi su $SCRATCH).",
+   "costo_o_tempo": "Estrazione train «1 A100/8 core/40 min = 0,6667 GPU-ore» (scaling-49046-ops, claude_GPT_shared, riga 5647). Totale della cartella: non trovato.",
+   "letto_da": "La valutazione lunga (chiusa) usava B19618 pose train/val come artefatti storici. Il default di scripts/probe_convergence.py punta a pilot_posa/B19618_20261028. Job in coda: non trovato.",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "4687",
+     "citazione": "`ridge_predictions.npz` (714 MB) su $SCRATCH"
+    },
+    {
+     "fonte": "results/infra/consolidation_long_20261105/historical_artifacts_verification.json",
+     "citazione": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/pilot_posa/B19618_20261028/B/pose/train_subset.npz"
+    },
+    {
+     "fonte": "scripts/probe_convergence.py",
+     "riga": "1031",
+     "citazione": "default=\"/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/pilot_posa/B19618_20261028\""
+    }
+   ],
+   "dubbi": "Si rigenera solo se restano i checkpoint in runs/pilot_posa, anch'essi su $SCRATCH e fuori da questo elenco. Il pilota è chiuso, ma la sua lettura è citata in decisioni firmate: va chiesto a GPT se le cache servono ancora."
+  },
+  {
+   "percorso": "wearusfm_runs/results/pose_slots_20261102",
+   "mib": 8427,
+   "che_cosa": "Punto 6a/6b (media e slot): estrazioni B e R3c student 19.618 con cache grandi per i lettori M384/M48/S384/S720, benchmark e report.",
+   "linea_o_proprietario": "Lavori di fine ottobre/inizio novembre (punto 6 dopo il pilota posa); operatore GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Report, log, ricevute e sintesi nel repo: results/infra/pose_slots_20261102/ (summary.json, projections.npz, execution/). Le cache: nessuna copia trovata.",
+   "come_si_riottiene": "scripts/slurm/pose_slots.sbatch e scripts/pose_slot_plan.py, dai checkpoint runs/pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028 e PILOT-POSA-R3C-ancore-30M-s0 (su $SCRATCH).",
+   "costo_o_tempo": "1,155556 GPU-ore e 10,254444 core-ore (docs/decisioni.md, riga 5747)",
+   "letto_da": "Non trovato (chiuso il 02/11: «chiudere 6a/6b; non attivare automaticamente 6c»)",
+   "prove": [
+    {
+     "fonte": "scripts/slurm/pose_slots.sbatch",
+     "riga": "29",
+     "citazione": "output_root='/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/pose_slots_20261102'"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "5747",
+     "citazione": "Consuntivo **1,155556 GPU-ore e 10,254444 core-ore** ... Report, log, ricevute e sintesi nel repository"
+    }
+   ],
+   "dubbi": "Dipende dai checkpoint del pilota posa, che stanno su $SCRATCH."
+  },
+  {
+   "percorso": "wearusfm_runs/results/pose_temponet_diag_20261123",
+   "mib": 38,
+   "che_cosa": "D3 dell'esplorazione weight decay della testa TCN (d3t, d3l, d3s): stati .pt dei modelli, JSON per dose, ricevute, indicatori di stadio. Ospiterebbe anche la fase 3, mai inviata.",
+   "linea_o_proprietario": "Linea 2 (testa TCN / TEMPONet su emg2pose); operatore Claude.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "JSON, log e sintesi raccolti nel repo: results/infra/tcn_temporal_diag_20261122/ (remote/d3*, logs/, summary.txt), commit 2f3bafb0 su origin/claude/tcn-temporal-diag-20261122. Gli stati .pt: nessuna copia trovata.",
+   "come_si_riottiene": "Rilanciare D3 con scripts/tcn_temporal_diag (codice 5cb223ac). Le 16 celle erano state riprodotte esattamente. Servono gli ingressi D0 su $WORK e emg2pose processato su $SCRATCH.",
+   "costo_o_tempo": "2,389 GPU-ore misurate su 4,98 prenotate (docs/claude_GPT_shared, riga 9162)",
+   "letto_da": "La fase 3 scriverebbe e leggerebbe qui (scripts/tcn_temporal_diag/__main__.py, riga 58, su origin/codex/real-pose-paired-20261202), ma non è stata proposta né inviata. La decisione sul passo dopo D3 è passata a GPT il 02/12. Job in coda: non trovato.",
+   "prove": [
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "9162-9163",
+     "citazione": "Stati `.pt` su `$SCRATCH`, 38 MB."
+    },
+    {
+     "fonte": "docs/claude_GPT_shared",
+     "riga": "9158",
+     "citazione": "La fase 3 non è stata inviata; la linea torna a Simone con la curva"
+    }
+   ],
+   "dubbi": "La linea non è chiusa (decisione di GPT pendente). Va chiesto alla linea 2 (Claude TCN/GPT) se il seguito riparte dagli stati .pt di D3: in quel caso, visto che pesano 38 MB, conviene copiarli."
+  },
+  {
+   "percorso": "wearusfm_runs/results/scaling_300m_20261104",
+   "mib": 20433,
+   "che_cosa": "Sezione su $SCRATCH della campagna 300M: continuazione 5.000→19.618 (continuation19618_v1/v2/v3 con config, receipt, summary, training.log, rank_*.json, identity precheck) e valutazione a 19.618 del 300M (evaluation19618_v1/T100-G-300M: cache di posa, P1, P2 e lettori). Le ricevute del 5.000 (preflight, scientific5000_v1) sono invece su $WORK, in una cartella con lo stesso nome.",
+   "linea_o_proprietario": "Linea 1 (scaling 30M/300M); continuazione 19.618 di Claude (dal 06/11), valutazione 19.618 del launcher 1-30/300 di GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Il checkpoint 19.618 del 300M (in runs/, non qui) è archiviato su $WORK/wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_19618.pt. Evidenze nel repo: results/infra/scaling_300m_20261104/continuation19618_20261106/ (ramo scaling-49046-ops). Le cache di evaluation19618_v1: nessuna copia trovata.",
+   "come_si_riottiene": "Estrazioni a 19.618 dal checkpoint archiviato su $WORK, con il pacchetto di valutazione della linea 1.",
+   "costo_o_tempo": "Costo delle estrazioni 19.618 del 300M: non trovato.",
+   "letto_da": "Non trovato. La valutazione 49.046 rilegge le estrazioni del 30M «accettate il 21/11», che stanno in scaling_49046_20261118.",
+   "prove": [
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:results/infra/scaling_49046_20261118/evaluation/training/archive_plan.json",
+     "riga": "8",
+     "citazione": "\"source\": \"/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/scaling_300m_20261104/T100-G-300M-19618-from5000-v3/checkpoint_step0019618.pt\""
+    },
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:docs/claude_GPT_shared",
+     "riga": "253",
+     "citazione": "Confronto **64785568 COMPLETED 0:0 in 199 s**, report raccolto e validato."
+    },
+    {
+     "fonte": "origin/main:docs/scaling_300m_scientific5000_execution_20261104.md",
+     "riga": "62",
+     "citazione": "Ricevute: `/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/scaling_300m_20261104/scientific5000_v1`."
+    }
+   ],
+   "dubbi": "L'elenco delle sottocartelle l'ho ricostruito dai percorsi citati nel repo, non da una lettura su Leonardo. Il confronto a 19.618 è concluso (18/11); una firma esplicita non l'ho cercata a fondo."
+  },
+  {
+   "percorso": "wearusfm_runs/results/scaling_300m_20261105",
+   "mib": 14227,
+   "che_cosa": "Valutazione della linea 1 a 5.000: cache di estrazione T100-G-300M e T100-G-30M (posa train_subset/val, P1, P2 con epn612, uci_emg, ninapro), uscite CPU (pose_validate/benchmark/ridge, probe_benchmark, recuperi EPN/UCI, 14 shard di probe_fits).",
+   "linea_o_proprietario": "Linea 1 (scaling); operatore GPT scaling.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Ricevute e report raccolti nel repo: results/infra/scaling_300m_20261104/ (pose_completed_20261105, classification_completed_20261105, cpu_*). Le cache: nessuna copia trovata.",
+   "come_si_riottiene": "Estrazioni a 5.000 dai checkpoint runs/scaling_300m_20261104/T100-G-300M-5000/checkpoint_step0005000.pt (solo su $SCRATCH, non archiviato) e dal 30M, poi i lettori CPU.",
+   "costo_o_tempo": "Cinque estrazioni: 4,853333 GPU-ore e 38,826667 core-ore (origin/main, docs/decisioni.md, voce del 05/11 «estrazioni scaling concluse»). Fit CPU: tetto 310 core-ore.",
+   "letto_da": "Non trovato",
+   "prove": [
+    {
+     "fonte": "docs/scaling_300m_extractions_execution_20261105.md",
+     "riga": "45",
+     "citazione": "`/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/scaling_300m_20261105/5000/`"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "6396-6397",
+     "citazione": "Le cinque estrazioni totalizzano 4,853333 GPU-ore e 38,826667 core-ore"
+    },
+    {
+     "fonte": "origin/main:results/infra/scaling_300m_20261104/classification_completed_20261105/T100-G-300M/p1/receipt_summary.json",
+     "riga": "70",
+     "citazione": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/runs/scaling_300m_20261104/T100-G-300M-5000/checkpoint_step0005000.pt"
+    }
+   ],
+   "dubbi": "Il checkpoint 300M a 5.000 non risulta tra i tre archiviati su $WORK (19.618, 39.237, 49.046): senza di esso il 300M a 5.000 non si rigenera. Va chiesto alla linea 1."
+  },
+  {
+   "percorso": "wearusfm_runs/results/scaling_49046_20261118",
+   "mib": 16822,
+   "che_cosa": "Campagna 49.046 della linea 1: training/39237 e training/49046 (ricevute, riepiloghi) ed evaluation/ (estrazioni del 30M accettate il 21/11 e del 300M a 49.046: cache di posa, P1, P2, lettori, fit, aggregati, confronto). I checkpoint di training stanno in runs/scaling_49046_20261118, non qui.",
+   "linea_o_proprietario": "Linea 1 (scaling 300M dose 49.046); operatore Claude (ops dal 23/11), scienza GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "I tre checkpoint 300M (19.618, 39.237, 49.046) sono archiviati e verificati su $WORK/wearusfm_runs/results/scaling_49046_20261118/archive (job 65935308). Le evidenze sono raccolte nel repo in results/infra/scaling_49046_20261118/evaluation/evidence/ (ramo scaling-49046-ops). Le cache di evaluation/: nessuna copia trovata.",
+   "come_si_riottiene": "Estrazioni dal checkpoint 49.046 archiviato su $WORK, con l'adattatore control30m_ops e i piani in evaluation/; poi lettori, fit e confronto.",
+   "costo_o_tempo": "Estrazioni del 300M: 2,5 + 2 + 2,5 GPU-ore prenotate (ops, claude_GPT_shared, riga 6418). Budget CPU dei lettori 347,8 core-ore, tetto 400. Training segmento 2: 32,08 GPU-ore (non serve rifarlo).",
+   "letto_da": "Non trovato: catena operativa conclusa il 03/12. La lettura scientifica spetta a GPT e a Simone e non è ancora firmata.",
+   "prove": [
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:docs/claude_GPT_shared",
+     "riga": "6410",
+     "citazione": "tre checkpoint (19.618, 39.237, 49.046) da 4.673.783.740 byte su `$WORK/wearusfm_runs/results/scaling_49046_20261118/archive`"
+    },
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:results/infra/scaling_49046_20261118/evaluation/evidence/archive/report.json",
+     "riga": "29-30",
+     "citazione": "\"retention\": \"WORK; no automatic scratch purge\", \"sources_unchanged\": true"
+    },
+    {
+     "fonte": "origin/claude/scaling-49046-ops-20261123:docs/claude_GPT_shared",
+     "riga": "6453-6457",
+     "citazione": "catena operativa CONCLUSA, confronto finale raccolto ... Non ho letto ne' interpretato punteggi"
+    }
+   ],
+   "dubbi": "Il checkpoint 30M a 49.046 (sha256 bfa6141f…) non fa parte dell'archivio 300M: dove stia non l'ho verificato. Va chiesto alla linea 1 se le cache servono alla lettura scientifica ancora aperta."
+  },
+  {
+   "percorso": "wearusfm_runs/results/tokenizer_evaluation_20261103",
+   "mib": 23488,
+   "che_cosa": "Estrazioni della campagna tokenizer (T25-L, T100-L, T100-G) a 5.000 e 19.618: cache di posa (teacher) e di classificazione P1 (ninapro_db2/3/6) e P2 (epn612, uci_emg), con provenienze. Dodici estrazioni.",
+   "linea_o_proprietario": "Linea 3, campagna tokenizer del 03-04/11; operatore GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Ricevute, verifiche e report CPU nel repo: results/infra/tokenizer_evaluation_20261103/ (completed_5000, completed_19618, cpu_*, probe_cpu_19618). Le cache npz: nessuna copia trovata. La copia del 07/11 su $WORK riguarda solo tokenizer_probe T100-G 19.618.",
+   "come_si_riottiene": "scripts/tokenizer_evaluation.py (--stage extract-pose|extract-classification) dai checkpoint runs/tokenizer_20261103/<braccio>/checkpoint_step000{5000,19618}.pt (nei piani su $SCRATCH).",
+   "costo_o_tempo": "Estrazioni a 5.000: 1,5225 GPU-ore (docs/decisioni.md, riga 5864). Le nove a 19.618: 3,581111 GPU-ore (riga 5944).",
+   "letto_da": "La valutazione lunga (chiusa e firmata il 07/11) ha riusato le cache T100-G 19.618 P1/P2 come artefatti storici. Lettori correnti: non trovati.",
+   "prove": [
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "6016",
+     "citazione": "Tokenizer: confronto completo letto, campagna chiusa"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "5944",
+     "citazione": "Tutti9jobGPU19618 COMPLETED0:0,3,581111GPUh/6. Matrice12estrazioni finita."
+    },
+    {
+     "fonte": "results/infra/consolidation_long_20261105/historical_artifacts_verification.json",
+     "citazione": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/tokenizer_evaluation_20261103/19618/T100-G/p1/ninapro_db2.npz"
+    }
+   ],
+   "dubbi": "Dove stiano i checkpoint non è chiaro. I piani citano runs/tokenizer_20261103 su $SCRATCH, mentre decisioni.md (consolidation-long-exec, riga 6757-6758) dice «checkpoint e ricevute su `$WORK` gia' persistenti» per T100-G. Se T25-L e T100-L esistono solo su $SCRATCH, i loro bracci non si rigenerano. Va chiesto a GPT o alla linea 3."
+  },
+  {
+   "percorso": "wearusfm_runs/results/tokenizer_pose_readout_20261103",
+   "mib": 2515,
+   "che_cosa": "Lettori di posa CPU della campagna tokenizer (validate, benchmark, ridge a tre bracci con crop6) a 5.000 e 19.618: report e predizioni.",
+   "linea_o_proprietario": "Linea 3, campagna tokenizer; operatore GPT.",
+   "classe": "rigenerabile_con_calcolo",
+   "copia_altrove": "Report e verifiche nel repo: results/infra/tokenizer_evaluation_20261103/cpu_5000, cpu_19618, pose_readout_verification_*.json. Le predizioni grandi: nessuna copia trovata.",
+   "come_si_riottiene": "scripts/tokenizer_pose_readout.py (validate|benchmark|ridge|compare) con i piani pose_readout_plan_*.json, a partire dalle cache di tokenizer_evaluation_20261103 (anch'esse su $SCRATCH).",
+   "costo_o_tempo": "Solo CPU. Fase di analisi a 5.000: «7coreh di analisi già riservate» (docs/decisioni.md, riga 5866). Budget 19.618: 108,333333 core-ore per l'intera fase lettori (riga 5946).",
+   "letto_da": "Non trovato",
+   "prove": [
+    {
+     "fonte": "docs/tokenizer_pose_cpu_19618_execution_20261104.md",
+     "riga": "78",
+     "citazione": "ridge /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/tokenizer_pose_readout_20261103/19618/ridge"
+    },
+    {
+     "fonte": "docs/decisioni.md",
+     "riga": "6016",
+     "citazione": "Tokenizer: confronto completo letto, campagna chiusa"
+    }
+   ],
+   "dubbi": "Si rigenera solo se le cache di tokenizer_evaluation_20261103 restano o si rifanno."
+  },
+  {
+   "percorso": "wearusfm_runs/results/tokenizer_probe_20261103",
+   "mib": 70,
+   "che_cosa": "Sonde di classificazione della campagna tokenizer (fit-shard, aggregati, compare): report p1/p2.json, OOF, audit per braccio e dose. T100-G 19.618 è di 26 file, 23 MB.",
+   "linea_o_proprietario": "Linea 3, campagna tokenizer; operatore GPT. Copia della dipendenza T100-G fatta da Claude (linea 2).",
+   "classe": "gia_copiato_altrove",
+   "copia_altrove": "Solo la sottocartella 19618/T100-G: copiata e verificata su $WORK/wearusfm_runs/results/tokenizer_probe_20261103/19618/T100-G il 07/11 (job 63785874). Il resto della cartella (circa 47 MB, mia deduzione dalla differenza): nessuna copia trovata. Dei report aggregati c'è traccia nel repo in results/infra/tokenizer_evaluation_20261103/probe_cpu_19618.",
+   "come_si_riottiene": "T100-G 19.618 dalla copia su $WORK. Il resto con scripts/tokenizer_probe.py dalle cache di tokenizer_evaluation_20261103 (solo CPU).",
+   "costo_o_tempo": "Sonde: «Consuntivo sonde41,871667coreh su101, 0GPU aggiuntive» (docs/decisioni.md, riga 6024)",
+   "letto_da": "La valutazione lunga (chiusa) ha riusato p1.json e p2.json di T100-G 19.618. Altri lettori: non trovati.",
+   "prove": [
+    {
+     "fonte": "origin/claude/consolidation-long-exec-20261105:docs/decisioni.md",
+     "riga": "6841",
+     "citazione": "copia in /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/tokenizer_probe_20261103/19618/T100-G, originale"
+    },
+    {
+     "fonte": "origin/claude/consolidation-long-exec-20261105:docs/decisioni.md",
+     "riga": "6811-6814",
+     "citazione": "26 file, 6 cartelle, nessun link, 23.981.927 byte"
+    }
+   ],
+   "dubbi": "La classe vale solo per T100-G 19.618. Per gli altri bracci e dosi la cartella è rigenerabile_con_calcolo (solo CPU), purché restino le cache di tokenizer_evaluation_20261103."
+  }
+ ],
+ "note_generali": "Ho controllato tutte e 18 le cartelle in sola lettura (Read, grep e git show/grep sui rami indicati); non ho usato ssh e non ho scritto nulla. Cinque risultati pesano più degli altri:\n\n1) La nota del 04/12 non elenca un caso che conta: contrastive_targets_20261118 è copia unica su $SCRATCH (link da $WORK) e contiene audit.json, che i sei training CONTRAST-LONG-*-20261203 dichiarano tra gli «ingressi congelati delle sei celle» (letture del 03/12, ramo worktree-claude-training-engine). Se il file venisse cancellato, i training della linea 3 in coda o le fasi successive perderebbero un ingresso.\n\n2) Molte cartelle sono rigenerabili solo con un'altra parte di $SCRATCH: wearusfm_runs/runs/, che non è in questo elenco. Lì stanno i checkpoint di pilot_posa, tokenizer_20261103, logsquare_20261105 e del 300M a 5.000. Su $WORK sono archiviati solo i tre checkpoint 300M (19.618, 39.237, 49.046) e, secondo il registro, i T100-G 30M. Se runs/ venisse cancellata insieme alle feature, quelle feature passerebbero di fatto a «non rigenerabili». Va classificata anche runs/.\n\n3) Copie su $WORK verificate dai documenti: consolidation_long_20261105 intera (job 63781257, 07/11), tokenizer_probe_20261103/19618/T100-G (job 63785874, 07/11) e l'archivio dei checkpoint di scaling_49046_20261118 (job 65935308, 02/12). Le cartelle di risultati scaling_49046_20261118 e scaling_300m_20261104 su $SCRATCH non sono copiate: contengono ricevute, log e cache, e i checkpoint stanno in runs/. Che queste copie su $WORK esistano ancora oggi non l'ho verificato: fra il 02/12 e il 04/12 $WORK è passato da 994,5 a 899,5 GiB usati e il registro non dice perché (mia deduzione dai due valori).\n\n4) Campagne concluse con report già nel repo, dove su $SCRATCH restano solo le cache: tokenizer (chiusa il 04/11), log-quadratico (chiuso il 07/11), pose_slots (02/11), scaling 5.000 e 19.618, EPN15 (06/11), valutazione lunga (firmata il 07/11). Campagne ancora aperte: linea 3 contrastiva (training lunghi in coda il 04/12), linea 1 a 49.046 (catena operativa conclusa il 03/12, lettura scientifica non firmata), TCN D3 (decisione passata a GPT il 02/12).\n\n5) Contraddizione da chiarire con GPT o la linea 3: per i checkpoint tokenizer T100-G, decisioni.md (consolidation-long-exec, riga 6757-6758) dice «su $WORK gia' persistenti», mentre i piani di estrazione puntano a runs/tokenizer_20261103 su $SCRATCH.\n\nDimensioni in MiB tutte dall'elenco ricevuto; le cifre in GiB e i conteggi dei file vengono dalle voci di registro citate."
+}

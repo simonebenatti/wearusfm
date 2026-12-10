@@ -1,0 +1,112 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "R1",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 315-319, 335, 359-361, 377 (testo della ricevuta); 430-439 (unico punto che poi lo scopre)",
+   "problema": "G6 non regge cosi' come e' scritta. Il controllo «la sorgente non e' cambiata durante la copia» confronta solo l'elenco dei file e le dimensioni (listing), non il contenuto ne' la data di modifica. Se un file della sorgente viene riscritto con lo stesso numero di byte DOPO che cp lo ha letto (riga 335) ma prima della riga 359, la copia viene dichiarata verificata. La ricevuta dice «sha256 identici fra sorgente e copia», ma la copia e' identica solo alla sorgente com'era al momento degli sha256 della riga 319.",
+   "scenario": "La copia non aspetta gli altri job (riga 34, cancello solo per i job della campagna). 1) Il job di copia calcola lo sha256 di contrastive_targets_20261118 (riga 319). 2) cp legge last.pt (riga 335). 3) Un job della linea 3 riscrive last.pt attraverso il link: un checkpoint di torch con le stesse forme ha la stessa dimensione. 4) Alle righe 359-361 il secondo elenco e' uguale: viene scritta la ricevuta COPIA_VERIFICATA. Con lo swap in modo require la differenza viene scoperta alle righe 438-439. Con RESTORE_SWAP_SOURCE=ignore (il caso previsto dopo la pulizia) no: la cartella vera messa su WORK contiene la versione vecchia del file.",
+   "correzione": "Dopo la riga 361 aggiungere un controllo delle date, poco costoso e uguale su GNU e BSD: `[ -z \"$(find \"$src\" -newer \"$ATT/$tag.source.sizes\" | head -n 1)\" ] || { echo \"LA SORGENTE E' CAMBIATA durante la copia (date di modifica): copia lasciata in $stage\"; return 1; }`. Il file source.sizes viene scritto alla riga 315, prima degli sha256 e della copia. In alternativa si rifanno gli sha256 della sorgente al posto del secondo elenco, a costo di una lettura in piu'."
+  },
+  {
+   "id": "R2",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 474, 475-476, 486, 510",
+   "problema": "G4 ha un'eccezione non dichiarata. Se uno dei controlli dopo la seconda rinomina fallisce (stato finale alla riga 474, elenco finale alle righe 475-476, scrittura della ricevuta alla riga 486), lo scambio e' gia' avvenuto: cartella vera al posto del link, vecchio link in vecchi_link, nessuna ricevuta. Lo stato poi viene riconosciuto (riga 264), quindi non ci sono danni. Ma i messaggi delle righe 474 e 476 non dicono che lo scambio e' avvenuto e non danno il comando di ripristino. In piu' la riga 510 stampa «le voci successive restano con il link», che lascia pensare che anche questa voce lo abbia. Nessun controllo dell'autotest copre questi percorsi.",
+   "scenario": "Swap del gruppo 1. Dopo `mv -T stage dst`, listing \"$dst\" fallisce per un errore di lettura su Lustre, oppure l'elenco risulta diverso. Il log dice «ELENCO FINALE diverso dal manifest: <dst>» e poi «mi fermo alla prima voce fallita: le voci successive restano con il link». L'operatore legge «fallito» e pensa che il percorso sia rimasto un link, mentre e' gia' una cartella vera senza ricevuta. Il prossimo dry-run lo rivela (riga 264), ma intanto il messaggio ha indotto in errore.",
+   "correzione": "Nei tre rami (righe 474, 476, 486) stampare la stessa frase: «lo scambio E' AVVENUTO: cartella vera in $dst, vecchio link in $aside, nessuna ricevuta; per tornare a prima: mv -- '$dst' '$stage' && mv -- '$aside' '$dst'». Aggiungere all'autotest un caso (per esempio RESTORE_TEST_CORRUPT=postswap, che aggiunge un file in $dst dopo la rinomina) che si aspetta il codice 1, il messaggio e il rifiuto al dry-run successivo con «scambio avvenuto senza ricevuta»."
+  },
+  {
+   "id": "R3",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 196-201 (blocking_jobs), 219-224; results/infra/scratch_plan_20261210/stampa_comandi.sh righe 22-25",
+   "problema": "G5 cede se l'espressione dei job estranei accetta qualunque nome. Il filtro dei caratteri di stampa_comandi lascia passare espressioni come `.*`, `^`, `x*`, `^CONTRAST-LONG-|` (alternativa vuota finale) o `()`. Lo script non controlla che l'espressione non accetti tutto. Il risultato e' che ogni job attivo dell'utente, tranne quelli della campagna, viene dichiarato estraneo e il cancello dello scambio non serve piu'.",
+   "scenario": "L'operatore scrive REGEX_ESTRANEI_G1='^CONTRAST-LONG-|' (un `|` di troppo; i caratteri sono tutti ammessi). Il comando passa il filtro, la prova a secco non lo vede (prova solo la virgola) e il job viene inviato. In blocking_jobs, `$2 !~ ign` e' falso per ogni nome, perche' l'alternativa vuota accetta tutto. Una valutazione della linea 2 in esecuzione, che legge finetune15_20261105, viene ignorata. Il percorso cambia sotto di lei (inode diverso) e il job si ferma. Lo si scopre solo dopo, leggendo l'elenco «dichiarati estranei» nella ricevuta.",
+   "correzione": "Nello script, all'inizio di main_swap (o in blocking_jobs, nel blocco BEGIN), rifiutare con codice 2 un'espressione che accetta la stringa vuota o un nome neutro: `if [ -n \"${RESTORE_SWAP_IGNORE_REGEX:-}\" ] && awk 'BEGIN { r = ENVIRON[\"RESTORE_SWAP_IGNORE_REGEX\"]; exit !(\"\" ~ r || \"x\" ~ r) }'; then echo \"RESTORE_SWAP_IGNORE_REGEX accetta qualunque nome\"; exit 2; fi`. Fare lo stesso controllo in stampa_comandi.sh e aggiungere un caso all'autotest."
+  },
+  {
+   "id": "R4",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 606, 881, 909-910; results/infra/scratch_plan_20261210/stampa_comandi.sh riga 47",
+   "problema": "L'autotest sul nodo di login e quello dentro il job non usano la stessa cartella temporanea. La prova sul login toglie TMPDIR (`env -u TMPDIR`, quindi usa /tmp). Il job invece esegue l'autotest (riga 909) con il TMPDIR che eredita, anche dalla shell di login attraverso `--export=ALL`. Se nel job TMPDIR comincia con /leonardo (per esempio una cartella su scratch), l'albero finto nasce li'. Allora ogni esecuzione annidata viene rifiutata dalla guardia della riga 881 con codice 2, l'autotest fallisce e il job esce con 4. La prova sul login non puo' scoprirlo, perche' usa /tmp. Se il TMPDIR reale fosse cosi', rientrerebbe nella definizione di «bloccante» (job che non funziona su Linux senza che le due prove lo mostrino). Il valore reale non e' verificabile leggendo, per questo lo classifico «importante».",
+   "scenario": "Il job di copia parte con TMPDIR=/leonardo_scratch/... ereditato. mktemp riesce, st_tree crea l'albero, ma tutte le esecuzioni st_run restituiscono 2. Il risultato e' «AUTOTEST FALLITO» ed exit 4, senza danni ai dati. Restano pero' una cartella restore_selftest.* lasciata «per l'ispezione» nell'area vera e un tentativo bruciato che nessuna prova preliminare aveva previsto.",
+   "correzione": "Alla riga 909 aggiungere `-u TMPDIR` (job e prova sul login usano allora /tmp nello stesso modo). In alternativa togliere `env -u TMPDIR` dal comando 0b, cosi' la prova sul login usa lo stesso TMPDIR del job. Aggiungere a letture_leonardo_2.sh una riga `echo \"TMPDIR=${TMPDIR-}\"`."
+  },
+  {
+   "id": "R5",
+   "gravita": "importante",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch riga 150 (link_ok, ramo della ricevuta); autotest, sezione 6, righe 710-720",
+   "problema": "Valutazione P1 (G9): manca un controllo che puo' toccare un percorso vero. Quando la sorgente non esiste piu', link_ok accetta il link solo se il suo testo coincide con quello registrato alla copia. L'autotest prova solo il caso positivo (sezione 6, mutazione M24); il rifiuto non e' provato da nessun controllo, cioe' il caso di sorgente cancellata e link nel frattempo ripuntato altrove. Un difetto in quel ramo (per esempio `[ -n \"$rec\" ] && [ -f \"$rec\" ]` senza il confronto del testo) farebbe sostituire un link che oggi porta a un'altra cartella.",
+   "scenario": "Dopo una copia verificata, la pulizia cancella la sorgente su SCRATCH. Qualcuno ripunta il link su WORK a un nuovo run. L'operatore lancia lo swap con RESTORE_SWAP_SOURCE=ignore. Con un difetto in quel ramo, lo scambio sposterebbe il link nuovo in vecchi_link e al suo posto metterebbe la copia vecchia. Nessuno dei 185 controlli fallirebbe.",
+   "correzione": "Nella sezione 6, dopo `rm -rf` delle sorgenti, ripuntare un link (`rm -f -- \"$r/work/$R1\"; ln -s \"$r/altrove\" \"$r/work/$R1\"`). Poi `st_run \"$r\" swap RESTORE_SWAP_SOURCE=ignore` deve dare codice 1, il link deve restare `is_link` verso altrove e non deve esserci nessuna voce in vecchi_link."
+  },
+  {
+   "id": "R6",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 877-883",
+   "problema": "G8: la guardia sulla cartella di prova e' solo sul testo. `//leonardo_work/...` passa il controllo `/leonardo*`. Una cartella di prova in /tmp le cui sottocartelle work e scratch sono link alle aree vere passa tutte le guardie. In modo prova (TEST=1) la coda e la quota sono finte, e RESTORE_TEST_CORRUPT=srcchange scrive dentro \"$src\" (riga 344).",
+   "scenario": "Sul nodo di login, fuori da SLURM, qualcuno prepara /tmp/x con .cartella_di_prova, con work -> /leonardo_work/IscrB_WearUsFM e scratch -> /leonardo_scratch/large/userexternal/sbenatti, e lancia una copia con RESTORE_TEST_ROOT=/tmp/x e RESTORE_TEST_CORRUPT=srcchange. link_ok passa per il confronto dei percorsi fisici e lo script scrive nuovo_durante.json nella sorgente vera, senza cancello dei job. Serve un'azione deliberata, per questo e' minore.",
+   "correzione": "Nel ramo di prova, dopo la riga 883, rifiutare con codice 2 se il percorso fisico di RESTORE_TEST_ROOT, di $S o di $W comincia con /leonardo, per esempio `for d in \"$RESTORE_TEST_ROOT\" \"$S\" \"$W\"; do case \"$(phys \"$d\")\" in /leonardo*) echo \"RESTORE_TEST_ROOT porta alle aree vere\"; exit 2 ;; esac; done`."
+  },
+  {
+   "id": "R7",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 466-469",
+   "problema": "G2: nel ripristino dopo una seconda rinomina fallita, `mv -T -- \"$aside\" \"$dst\"` (GNU) sostituisce in silenzio un file o un link che un altro processo ha creato in $dst dopo il controllo della riga 461. In quel caso qualcosa sui percorsi veri viene sovrascritto.",
+   "scenario": "Fra le righe 461 e 466 un processo crea un file in $dst. La rinomina della copia fallisce (una cartella non si sposta su un file). Il ripristino alla riga 468 rinomina il link sopra quel file e lo cancella. La finestra e' di pochi istanti.",
+   "correzione": "Prima della riga 468 controllare `[ -e \"$dst\" ] || [ -L \"$dst\" ]`. Se e' vero, non ripristinare e stampare il ramo «NON RIPRISTINATO» con le posizioni del link e della copia."
+  },
+  {
+   "id": "R8",
+   "gravita": "minore",
+   "dove": "scripts/slurm/restore_scratch_to_work.sbatch righe 285-293 (preflight) e 321-323 (copy_one)",
+   "problema": "Il dry-run controlla solo che il manifest del 06/11 esista. Se esiste ma ha un formato diverso (percorsi assoluti, un altro ordine dovuto alla localizzazione), la copia lo scopre solo nel job, dopo aver copiato le cinque voci che vengono prima nell'elenco, e si ferma con codice 1. Non c'e' un'opzione per proseguire senza cambiare lo script (ifpresent vale solo se il manifest manca).",
+   "scenario": "Il manifest del 06/11 ha righe del tipo `hash  /leonardo_scratch/.../file`. Il dry-run dice «manifest storico presente». Il job copia le quattro contrastive e finetune15, poi su step2c_1410 si ferma. Le quattro cartelle di passo6 restano non copiabili finche' non si fa una nuova versione dello script e una nuova rilettura.",
+   "correzione": "In preflight, per lo stato A con manifest presente, confrontare senza calcolare sha256 la colonna dei percorsi del manifest (`cut -c67-`) con `(cd \"$S/$rel\" && find . -type f -print0 | sort -z | tr '\\0' '\\n')`. Se differiscono, stato X con il messaggio «formato o elenco del manifest storico diversi»."
+  },
+  {
+   "id": "R9",
+   "gravita": "minore",
+   "dove": "results/infra/scratch_plan_20261210/letture_leonardo_2.sh righe 14-19",
+   "problema": "P3: niente scrive sul cluster. La sezione 1 pero' percorre per intero $S/wearusfm_runs/runs tre volte (conteggio, elenco completo, aggregato) e stampa ogni file, senza limite di tempo. Questa cartella non e' fra le «poche centinaia di file» dichiarate alla riga 3 e la sua dimensione non e' fissata. Sul nodo di login c'e' un limite di 10 minuti di CPU per processo.",
+   "scenario": "Se runs contiene centinaia di migliaia di file, i tre find piu' sort e awk possono consumare minuti di CPU sul login e produrre un'uscita enorme da ripulire prima di poterla committare.",
+   "correzione": "Un solo find con -printf passato ad awk per il conteggio e l'aggregato, l'elenco completo solo con `| head -n 2000`, e ogni find dentro `timeout 300`."
+  },
+  {
+   "id": "R10",
+   "gravita": "minore",
+   "dove": "results/infra/scratch_plan_20261210/prova_secco.py righe 94, 206; stampa_comandi.sh righe 42, 47; restore_scratch_to_work.sbatch righe 447, 906-913",
+   "problema": "Valutazione P1/P2: alcune parti non sono controllate. (a) La prova a secco prende solo le righe che cominciano con `python3 scripts/submit_job.py` e quindi non prova ne' controlla i comandi 0 (dry-run) e 0b (autotest sul login). (b) «le sorgenti finte sono intatte» verifica solo che i file esistano, non il contenuto. (c) L'esecuzione dell'autotest dentro il job (righe 906-913, con il rifiuto dello script letto da stdin) avviene solo con TEST=0: non la esercitano ne' l'autotest ne' la catena della prova a secco. (d) Il rifiuto per «esiste gia' $aside» (riga 447) non ha un controllo. Nessuno di questi punti cambia da solo un percorso vero.",
+   "scenario": "Un errore di virgolette nel comando 0b, o un `if !` perso alla riga 909, passerebbe tutte le prove sul Mac. Il secondo farebbe partire copy e swap senza autotest.",
+   "correzione": "Nella prova a secco, eseguire anche le righe che cominciano con `ssh -o BatchMode=yes leonardo` con un ssh finto che lancia il comando in locale, e confrontare il contenuto dei file sorgente con quello scritto da albero_finto. Per (c), un controllo nella catena con TEST=0 non e' possibile senza le aree vere: basta citarlo come limite dichiarato."
+  }
+ ],
+ "controllato": [
+  "G1: righe 113-137, 310-383, 412-441, 443-488. Sulla sorgente ($S/$rel) agiscono solo find, wc, sha256sum e cp -R -p, tutti in lettura. Le scritture in $src (riga 344) e le rimozioni (righe 343, 851) avvengono solo con TEST=1 o dentro la cartella mktemp. Le rinomine (righe 453, 466, 468) toccano solo $dst, $aside e $stage. Nessun controesempio, salvo il caso costruito di R6.",
+  "G2: write_new (riga 130, set -C) per i manifest (365), copy.link (368) e le ricevute (381, 486). $ATT e' nuova (mkdir senza -p, righe 400 e 497). Nessun rm sui percorsi veri. L'unico controesempio e' la corsa di R7.",
+  "G3: copy crea solo $stage accanto al link e i file in $OUT. Link e sorgente non vengono toccati (provato anche da all_links dopo la copia, righe 623-624).",
+  "G4: l'ordine fra le due rinomine e' corretto: trap '' TERM INT HUP prima della prima mv, controllo che $dst sia ancora assente (461), ripristino se la seconda fallisce (466-469). SIG_IGN passa anche ai figli (mv). Lo stato dopo un SIGKILL e' riconosciuto alla riga 268. L'eccezione dopo la seconda rinomina e' in R2.",
+  "G5: blocking_jobs esclude solo questo job ($1 != me) e i COMPLETING. I job della campagna bloccano sempre ($2 ~ camp viene valutato prima dell'espressione). Se squeue fallisce, la pipeline fallisce, gate restituisce 3 e lo stesso succede con un'espressione ERE non valida (awk termina con errore). Il cancello si controlla due volte (righe 496 e 503). Il limite e' in R3.",
+  "G6: il listing (byte e percorso, sort -k2 con LC_ALL=C), l'albero delle cartelle (folders) e gli sha256 (find -print0 | sort -z | xargs -0) si confrontano con cmp. Il numero di sha256 deve essere uguale al numero di file (320). Il manifest del 06/11 si confronta prima della copia (321-329). I nomi con caratteri di controllo e i link sono rifiutati (136-137). Il limite e' in R1.",
+  "G7: righe 892 e 899-904. Uno sha256 diverso, o lo script letto da stdin ('non disponibile'), dà exit 2 prima di qualunque scrittura. copy e swap senza EXPECTED_SCRIPT_SHA256 danno exit 2. Il modo selftest non ha il controllo ma lavora solo sotto mktemp.",
+  "G8: RESTORE_TEST_ROOT viene rifiutata dentro SLURM (878) prima di ogni scrittura. Il run_selftest crea tutto sotto mktemp -d e cancella solo */restore_selftest.* con il segnaposto. L'eccezione costruita e' in R6.",
+  "G9: in state_of ogni ramo non previsto (link altrove, copia provvisoria senza ricevuta, file in $OUT senza copia, cartella vera senza ricevuta, scambio interrotto, cartella genitrice fuori da WORK fisicamente) porta a ST=X. In preflight basta N_X>0 per bloccare tutto prima di qualunque scrittura (388, 493).",
+  "G10: la copia rifiuta se un altro job della campagna e' in esecuzione, lo scambio rifiuta con un job della campagna in qualunque stato. Due job che partono insieme si vedono a vicenda e si rifiutano entrambi. $ATT e' diversa per ogni job e i manifest definitivi non vengono mai sovrascritti (write_new).",
+  "P2: stampa_comandi produce ID STORAGE-RESTORE-* compatibili con CAMPAIGN_JOBS. I nomi delle variabili (RESTORE_MODE, RESTORE_ITEMS, RESTORE_SWAP_IGNORE_REGEX, EXPECTED_SCRIPT_SHA256, EXPECTED_SHA) coincidono con quelli letti dallo script. I gruppi G1 (5) e G2 (4) coprono le nove voci senza ripetizioni e usano i due punti come separatore. submit_job.py quota ogni argomento con shlex.quote e manda il testo dello script su stdin. Nessun carattere ammesso dal filtro rompe il comando (gli apici sono esclusi, le virgole rifiutate), ma il filtro lascia passare espressioni che accettano tutto (R3).",
+  "P2: i controlli della prova a secco possono fallire davvero (confrontano i comandi remoti, le variabili di --export, i byte dello script ricevuto, il registro temporaneo, la catena eseguita con lo script ricevuto). La lista dei gruppi scritta dentro prova_secco e' legata ai comandi stampati attraverso il confronto delle variabili (riga 132).",
+  "P3: letture_leonardo_2.sh contiene solo find, ls, wc, head, grep, sha256sum, scontrol show e readlink. Nessuna redirezione verso file del cluster, nessun mkdir, touch, rm o mv.",
+  "Mutazioni: le 37 descritte corrispondono a controlli presenti nel codice dell'autotest."
+ ],
+ "non_controllato": [
+  "Valore reale di TMPDIR nei job lrd_all_serial e sul nodo di login di Leonardo (vedi R4).",
+  "Formato dell'uscita di `lfs quota -q -p 20147512` sul cluster (posizione delle colonne quota e usati, asterisco oltre la soglia): il dry-run la stampa, ma leggendo non si puo' confermare.",
+  "Formato e ordine delle righe dei manifest del 06/11 (job 63695632): dipende da come li ha scritti quel job (vedi R8).",
+  "Dimensione in byte delle cinque voci senza byte fissati (le quattro contrastive e finetune15) e quindi se un'ora basta per autotest, sha256 della sorgente, cp e sha256 della copia.",
+  "Comportamento di cp -R -p, di mv -T e della rinomina fra cartelle diverse (vecchi_link) su Lustre con piu' MDT e quote di progetto.",
+  "Se altri job o script del progetto scorrono con caratteri jolly results/* o passo6/* e prenderebbero le cartelle «.__copia_work_20261210» comparse accanto ai link (G3 in senso largo).",
+  "Dimensione dell'albero $S/wearusfm_runs/runs letto dalla sezione 1 di letture_leonardo_2.sh.",
+  "Il file autotest_mac_20261210.txt non l'ho letto riga per riga: ho guardato il codice dell'autotest e i riepiloghi delle mutazioni e della prova a secco.",
+  "Che sbatch consegni lo script identico e che $0 nel job sia un file leggibile: limite gia' dichiarato."
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "verdetto": "nessun_rilievo_bloccante",
+ "rilievi": [
+  {
+   "id": "A1",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 262-267 (blocking_jobs), 273-277 (campaign_running), 284-288 (ignored_jobs); 249 (squeue -o '%i|%j|%T')",
+   "problema": "Lo stato del job si prende dal campo $3. Se il nome di un job contiene «|», lo stato preso e' un pezzo del nome. Un job IN ESECUZIONE chiamato per esempio «x|COMPLETING» produce i campi id, «x», «COMPLETING», «RUNNING»: il campo $3 vale COMPLETING, quindi `next` e il job non blocca lo scambio. Allo stesso modo un job della campagna chiamato «STORAGE-RESTORE-X|PENDING» non ferma la copia. Il controllo dei prefissi invece resta sicuro: $2 e' sempre un inizio del nome vero, quindi `index($2, p) == 1` vale solo se anche il nome intero comincia con p. Spazi e altri caratteri speciali non contano, perche' la divisione si fa solo su «|». Serve un nome di job scelto apposta, quindi il rischio e' basso.",
+   "correzione": "Nelle tre funzioni awk prendere lo stato dall'ultimo campo: `st = (NF >= 3 && $NF != \"\") ? $NF : \"RUNNING\"`. squeue stampa sempre lo stato per ultimo. Le code finte dell'autotest («id|nome» e «id|nome|stato») continuano a funzionare."
+  },
+  {
+   "id": "A2",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 48-51 (intestazione, R3-G7)",
+   "problema": "Per R3-G7 la frase non e' ancora esatta del tutto. (1) Per la copia nomina solo «un link a una cartella con il nome della copia provvisoria». Se nell'istante fra il controllo e la copia qualcuno crea una cartella vera con quel nome (anche vuota), `cp -R` copia lo stesso DENTRO quella cartella. E' proprio il caso che prova s3c (prestage, riga 418), e l'intestazione non lo dice. (2) «una cartella VUOTA, un file o un link, la rinomina di GNU li sostituisce» mette insieme casi diversi. La rinomina del link (righe 567 e 585) puo' sostituire un file o un link, ma non una cartella (rename(2) da' EISDIR). La rinomina della copia (riga 581) puo' sostituire solo una cartella vuota (con un file o un link da' ENOTDIR). L'errore va nella direzione prudente, ma la frase non descrive con esattezza che cosa succede.",
+   "correzione": "Riscrivere cosi': «se proprio li' un altro processo crea quel nome: la rinomina del link sostituisce un file o un link, quella della copia una cartella vuota; se il nome e' quello della copia provvisoria ed e' una cartella o un link a una cartella, `cp` copia la' dentro (i confronti successivi lo scoprono, ma la scrittura e' gia' avvenuta)»."
+  },
+  {
+   "id": "A3",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch riga 316 (state_of), riga 610 (write_new della ricevuta dello scambio)",
+   "problema": "Il rifiuto nuovo usa solo `[ -e ... ]`. Un link rotto con il nome della ricevuta ($OUT/<tag>.swap.receipt.txt) non viene visto: la voce resta in stato B e lo scambio esegue le due rinomine. Poi write_new, che usa noclobber cioe' O_EXCL, non riesce a creare il file sopra il link e la voce resta scambiata senza ricevuta. Ci vuole un link creato apposta in $OUT, quindi il caso e' improbabile. Il resto dello script controlla sempre `-e || -L`. Il messaggio dice solo «serve una decisione», non che cosa fare.",
+   "correzione": "Riga 316: `if [ -e \"$OUT/$tag.swap.receipt.txt\" ] || [ -L \"$OUT/$tag.swap.receipt.txt\" ]; then`. Aggiungere al messaggio: «controllare la copia provvisoria e spostare la vecchia ricevuta fuori da $OUT prima di riprovare»."
+  },
+  {
+   "id": "A4",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 548-553 (preverify_swap, parte sulla sorgente); intestazione riga 41",
+   "problema": "Questa revisione rilegge l'albero delle cartelle della sorgente dopo la copia (righe 455-457). Prima dello scambio, pero', la sorgente si confronta solo per elenco dei file, sha256 e src_problem, non con $OUT/<tag>.source.dirs. Se dopo la copia verificata un job crea attraverso il link una cartella vuota, lo scambio non se ne accorge e quella cartella si perde. L'intestazione (riga 41) dice invece «sorgente contro i manifest della copia».",
+   "correzione": "Dopo la riga 551 aggiungere: `{ folders \"$src\" > \"$ATT/$tag.swap.source.dirs\" && cmp -s \"$OUT/$tag.source.dirs\" \"$ATT/$tag.swap.source.dirs\"; } || { echo \"LA SORGENTE su SCRATCH e' cambiata dopo la copia (albero delle cartelle): serve una decisione\"; return 1; }`. Oppure scrivere nell'intestazione che nello scambio l'albero della sorgente non viene ricontrollato."
+  },
+  {
+   "id": "A5",
+   "gravita": "minore",
+   "dove": "restore_scratch_to_work.sbatch righe 37-38 (intestazione) e 401-402",
+   "problema": "«tetto e soglia della quota si ricontrollano voce per voce sui byte letti in quel momento» si puo' leggere come se la quota venisse riletta. Il codice invece la legge una volta sola (FREE_START_KB, riga 506) e poi toglie i kB gia' copiati. Lo spazio occupato intanto da altri utenti della quota condivisa (11 utenti) non entra nel ricontrollo.",
+   "correzione": "Riscrivere cosi': «tetto e soglia si ricontrollano voce per voce con i byte della sorgente letti in quel momento, rispetto alla quota letta all'inizio (non riletta)»."
+  }
+ ],
+ "controllato": [
+  "Letti per intero: lo script (righe 1-1196), il diff (509 righe), i due rapporti del terzo giro, stampa_comandi.sh, prova_secco.py, prova_mutazioni.py e letture_leonardo_2.sh.",
+  "(a) Validazione dei prefissi alle righe 103-112. In stampa_comandi.sh (righe 25-35) gli stessi due pattern di case, nello stesso ordine; LC_ALL=C e' esportata prima in tutti e due i file (riga 93 dello script, riga 16 dello stampatore). La divisione sui due punti si comporta allo stesso modo nella shell e in awk (split su ':'); awk salta comunque i prefissi vuoti. `index(name, pre[i]) == 1` e' un confronto letterale sull'inizio del nome. Con caratteri ammessi solo fra [A-Za-z0-9_.-] non ho trovato un valore che renda estraneo un job il cui nome non comincia con il prefisso. I job della campagna bloccano sempre, perche' `$2 ~ camp ||` viene prima di ignored(), alla riga 266. Con nomi che contengono «|» il prefisso resta sicuro; lo stato no (vedi A1).",
+  "(b) Ordine dei controlli dopo la copia (righe 440-463): link o file speciali nella copia, poi elenco, albero e sha256 della copia contro la sorgente letta prima, poi elenco, albero, src_problem e sha256 della sorgente riletta. Casi seguiti uno per uno: link o fifo comparso prima che cp legga la cartella (preso alla riga 440), comparso dopo (riga 458), comparso e poi sparito (riga 440); cartella vuota comparsa prima della lettura di cp (riga 447) o dopo (riga 456); file riscritto con la stessa dimensione prima della lettura di cp (riga 450) o dopo (riga 462); nome con caratteri di controllo (src_problem e poi l'elenco). Non ho trovato un caso che arrivi a «COPIA VERIFICATA». I modi non vengono riverificati, e l'intestazione e la ricevuta lo dichiarano.",
+  "(c) Il nuovo rifiuto di state_of alla riga 316 viene prima del controllo della copia provvisoria, quindi vale per copy, swap e dry-run. Ho seguito s7h (righe 932-938): rc 1, messaggio, voce ancora link, copia al suo posto. Resta aperto solo il caso del link rotto (A3).",
+  "(d) Guardia della cartella di prova (righe 1135-1154). Ogni scrittura delle prove RESTORE_TEST_CORRUPT avviene in $src = $S/<voce> (foglia e cartella madre controllate fisicamente), in $stage e $dst (cartella madre su work controllata) oppure in $S/${SPECS[0]} (srcshrink, srcgrow; voce in SPECS). Un link dentro la sorgente fa rifiutare la voce gia' nei controlli iniziali, prima di srcshrink e srcgrow. Il caso «/» (phys vuoto) riguarda solo percorsi che non esistono o non si leggono, che poi vengono rifiutati. s8d continua a passare, perche' `fuori` sta dentro $r. s8e e' rifiutato con 2 prima di qualunque scrittura. Non ho trovato una cartella di prova costruita a mano che faccia scrivere le prove fuori o nelle aree vere. OUT e REF sono controllati solo come «non aree vere», ma le prove RESTORE_TEST_CORRUPT non ci scrivono.",
+  "(e) Intestazione, righe 1-95, confrontata con il codice: modi, sha256 obbligatorio, codici 0/1/2/3/4 e 137/143, stdin uguale a 2 (SELF_SHA «non disponibile» non coincide mai con uno sha256 atteso), autotest prima dei dati, prefissi. Scostamenti in A2, A4 e A5. Omissione trascurabile: alla riga 58 manca il ripiego su /tmp quando TMPDIR non esiste.",
+  "(f) prova_mutazioni.py. Stringhe «old» di M31, M43, M44 e M50-M59 confrontate con il testo dello script: ciascuna compare una sola volta, alle righe 266, 108, 109, 440-441, 456, 459, 543, 1152, 401, 254 (index), 254 (for), 316 e 172. Ogni mutazione spegne una sola guardia. Prova che la scopre: M31 alla riga 787 (rc 0 invece di 3); M43 alle righe 1053 e 1055; M44 alla riga 1057 (rc 3 invece di 2); M50 con s3f; M51 con s3g; M52 con s3h; M53 con s5d; M54 con s8e (rc 1 invece di 2, e il file la' fuori viene toccato); M55 con s12c (senza il ricontrollo le 9 voci vengono copiate, rc 0); M56 alla riga 1061; M57 alla riga 1063 (PROVA-2 blocca); M58 con s7h (rc 1 lo stesso, ma falliscono il messaggio, is_link e is_realdir); M59 con real_alias. Secondo la lettura, nessuna di queste sfugge all'autotest. M22 e' ancora scoperta perche' il messaggio atteso da s3d («CAMBIATA durante la copia: copia lasciata») non compare nel messaggio sullo sha256.",
+  "s12c su Linux: anche con un /etc/hosts grande, NEED_KB = 9*kb1 sta entro il tetto e la prima voce, cresciuta di 2 KB, fa superare il tetto solo alla nona voce. Le attese (R1 copiata, R9 no) valgono in tutti e due i casi.",
+  "(g) stampa_comandi.sh e prova_secco.py. Corrispondono RESTORE_SWAP_IGNORE_PREFIXES nell'export, «prefissi non ammessi» nei due messaggi dello stampatore, «9 voci rifiutate: nessuna copia eseguita» (riga 491), «rifiutate=9; nessuna scrittura» (riga 661), «sha256 dello script: non disponibile (script letto da stdin)» (riga 1169), «AUTOTEST FALLITO: nessuna operazione sui dati veri» (riga 1185), «sorgente riletta dopo la copia e trovata uguale» (riga 479) e «quota di progetto di WORK: 24875956 kB liberi» (riga 645; 1073741824 - 1048865868 = 24875956). Il controllo del ledger per righe STORAGE-RESTORE- chiude R7-P3. «Quattro controlli in piu' sul cluster»: s12v (3) + s12w (1) = 4. L'unico residuo e' REGEX_ESTRANEI in ambiente_pulito, innocuo.",
+  "(h) letture_leonardo_2.sh: solo letture (find, stat, ls, readlink, lfs quota, sha256sum di un file, scontrol). Le righe nuove: `cd -P` dentro una sostituzione di comando (la directory corrente non cambia), due find con timeout 60 su cartelle di poche centinaia di file, uno stat. Peso trascurabile sul login.",
+  "(i) Rilievi del rapporto avversario: R1-G5 chiuso (prefissi letterali); R2-G2 chiuso (righe 440, 455-459, ricevuta riga 479); R3-G7 chiuso in parte (A2); R4-G8 chiuso (REAL_PHYS e controllo dei livelli intermedi); R5-G4 chiuso (DONE_KB e FREE_START_KB; vedi A5 per la frase); R6-G9 chiuso (ramo tolto, codici nell'intestazione); R7-P3 chiuso. Rapporto delle regressioni Linux: R1 affrontato (REAL_PHYS, stampa nel log, letture dei percorsi fisici); R2 e R5 superati dai prefissi; R3 e R4 chiusi; R7: ATTESO_PIANO cambiato in f199c64..., ma non verificato (vedi sotto).",
+  "Costrutti nuovi su bash 4/5 e GNU: assegnazione ad array con l'indice ${#arr[@]}, `${arr[@]+...}` con set -u, array in una subshell, funzione awk definita dopo BEGIN nello stesso programma, `head -c`, `find ! -type f ! -type d`, case con `?|??|???`. Non ho trovato nulla che su Linux si comporti diversamente dal Mac."
+ ],
+ "non_controllato": [
+  "Che ATTESO_PIANO (f199c64deb1f...) sia lo sha256 della terza revisione: non si puo' calcolare senza eseguire. Lo script risulta modificato e non committato (git status iniziale), quindi lo stampatore oggi rifiuta.",
+  "Esito reale dell'autotest e di prova_mutazioni.py sulla terza revisione: la scoperta di ogni mutazione l'ho dedotta leggendo, non eseguendo.",
+  "Comportamento esatto di bash con noclobber sopra un link rotto (A3): dedotto dalla semantica di O_EXCL, non provato.",
+  "Messaggi e codici di GNU mv -T e GNU cp -R con una destinazione creata nell'istante critico (A2): dedotti dalla semantica di rename(2) e cp, non provati.",
+  "Se `squeue -o '%j'` senza larghezza tronca i nomi lunghi sul cluster, e quale awk (gawk, mawk) c'e' sui nodi seriali.",
+  "Percorsi fisici reali di /leonardo_work e /leonardo_scratch, e TMPDIR nei job lrd_all_serial: si leggono solo sul cluster (letture_leonardo_2.sh, sezione 4).",
+  "Dimensione di /etc/hosts sui nodi: incide su tempo e spazio dell'autotest (codice non toccato da questa revisione).",
+  "Il comportamento di submit_job.py: non era fra i file da leggere."
+ ]
+}
