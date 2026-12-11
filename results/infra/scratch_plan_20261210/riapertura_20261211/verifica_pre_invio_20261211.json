@@ -1,0 +1,267 @@
+{
+ "passo0": {
+  "verdetto": "CONFORME",
+  "controlli": [
+   {
+    "criterio": "a) quota WORK: GiB liberi >= 74,8",
+    "esito": "OK",
+    "prova": "Righe 5-6 dell'uscita: 946093616 kB usati, 1073741824 kB di limite (soft). Liberi 127648208 kB / 1048576 = 121,73 GiB, cioe' sopra 74,8. Le colonne di `lfs quota -q` sono kbytes, quota, limit: la lettura dei campi 2 e 3 dello script (riga 16 di letture_leonardo_2.sh) e' coerente con questa riga. Non ho potuto vedere come il job li legge."
+   },
+   {
+    "criterio": "b) nove voci: link verso lo stesso percorso relativo sotto SCRATCH, nessuna copia provvisoria",
+    "esito": "OK",
+    "prova": "Righe 642, 645, 648, 651, 654, 657, 660, 663, 666. Ciascuna dice 'WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/<stesso nome>' (per le quattro di passo6 compare anche 'passo6/'). Ciascuna dice 'nessuna copia provvisoria'."
+   },
+   {
+    "criterio": "c) manifest sha256 del 06/11 presenti e righe uguali ai file di sorgente",
+    "esito": "OK",
+    "prova": "Righe 615, 618, 621, 624: step2c_1410 righe=201, step1_downstream_0910 righe=37, step1_random_20261014_r3 righe=23, step2a_20261014 righe=41. Nessun 'MANIFEST ASSENTE'. File di sorgente (righe 657, 660, 663, 666): 201, 37, 23, 41, quindi uguali."
+   },
+   {
+    "criterio": "d) gruppo sorgente = gruppo della cartella WORK; un solo gruppo dentro",
+    "esito": "OK",
+    "prova": "Righe 644, 647, 650, 653, 656, 659, 662, 665, 668. Per tutte e nove: sorgente sbenatti:interactive, cartella su WORK sbenatti:interactive, e dentro un solo gruppo 'interactive'. Conteggi dei gruppi: 293, 139, 88, 24, 153, 260, 48, 30, 56. Ognuno e' uguale a file piu' cartelle della riga precedente (275+18, 129+10, 76+12, 19+5, 110+43, 201+59, 37+11, 23+7, 41+15), quindi non c'e' nessun altro gruppo."
+   },
+   {
+    "criterio": "e) zero link o file speciali nella sorgente",
+    "esito": "OK",
+    "prova": "Righe 643, 646, 649, 652, 655, 658, 661, 664, 667: 'link o file speciali nella sorgente (attesi 0): 0' in tutte e nove."
+   },
+   {
+    "criterio": "f) cartelle contenitrici vere con percorso fisico sotto /leonardo_work; aree vere con prefisso /leonardo",
+    "esito": "OK",
+    "prova": "Righe 630-633: WORK, wearusfm_runs, results e passo6 sono 'cartella vera' con percorso fisico sotto /leonardo_work/IscrB_WearUsFM. Righe 636-641: /leonardo_work, /leonardo_scratch e le aree SCRATCH sono cartelle vere con percorso fisico che comincia con /leonardo."
+   },
+   {
+    "criterio": "g) cartella logs vera e scrivibile; storage_restore_20261210 ASSENTE",
+    "esito": "OK",
+    "prova": "Riga 628: 'logs|cartella vera|scrivibile=si'. Riga 575: 'results/storage_restore_20261210 (...)|ASSENTE'."
+   },
+   {
+    "criterio": "h) somma dei file delle nove sorgenti = 911",
+    "esito": "OK",
+    "prova": "Righe 642-666: 275+129=404; +76=480; +19=499; +110=609; +201=810; +37=847; +23=870; +41=911. La somma e' 911."
+   },
+   {
+    "criterio": "i) altre cose inattese nell'uscita",
+    "esito": "OK",
+    "prova": "Nessuna tocca le nove cartelle. Per la partizione lrd_all_serial c'e' un solo punto non chiaro, il primo elemento qui sotto. Dettagli nel campo 'inattesi'."
+   }
+  ],
+  "inattesi": [
+   "Riga 8: 486 file nei run contro i 462 del 04/12, cioe' 24 in piu'. Le righe 521-522 (per run) mostrano che i 24 sono i due run scaling_49046_20261118/T100-G-300M-39237 e T100-G-300M-49046, 12 file ciascuno, con date di modifica del 22/11 e del 29/11 (righe 226-249 dell'elenco). Sono 24 file in piu' nei run, fuori dalle nove cartelle (che stanno sotto wearusfm_runs/results). Dall'uscita non risulta altro che lo spieghi: non so se il 462 del 04/12 li escludesse.",
+   "Sezione 2 (righe 560-568): uscite nuove dal 04/12 sotto wearusfm_runs. Sono la cartella contrastive_targets_long_20261203 (modifica 05/12), sei file CONTRAST-LONG-{C0,CN,CR}-5000-20261203_661017xx .err/.out (job 66101775, 66101777, 66101801) e la cartella logs (modifica 04/12). Nessuna e' tra le nove. Sono uscite della linea 3 e non compaiono nell'elenco A.",
+   "Sezione 6 (righe 680-688): nessuna prenotazione nomina lrd_all_serial. Quelle con partizione sono boost_usr_prod (righe 681, 683-686, 688) e dcgp_usr_prod (righe 682, 687). Riga 680: prenotazione ACTIVE con 8 nodi e 'PartitionName=(null)', fino al 22/07/2027. Dall'uscita non si capisce se riguardi lrd_all_serial, perche' lo script stampa solo inizio, fine, numero di nodi, partizione e stato. Sono ACTIVE e di data recente (11/12) le due righe 687 (213 nodi dcgp, fino al 21/03/2027) e 688 (77 nodi boost, fino al 21/03/2027). Non e' una manutenzione dentro la finestra di una notte. Le righe 684-686 (15, 16, 17/12) sono INACTIVE.",
+   "Atime minimo delle quattro cartelle di passo6 al 12/11/2026 (righe 657-666), cioe' esposte alla cancellazione a 40 giorni dal 22/12. Le cinque cartelle della linea 3 e EPN15 hanno atime minimo 02/12/2026 (righe 642-654). Dall'uscita la data di modifica di finetune15_20261105 risulta 05/11/2026 (riga 654).",
+   "Sezione 3 (righe 570-574): i conteggi corrispondono ai valori attesi dove l'etichetta li dichiara. consolidation_long 354 file e 21062138097 byte, tokenizer_probe T100-G 26 file. Le altre sono 4 file (consolidation continuation) e 4 file (scaling_49046 archive), con 36 file in storage_move. Mancano valori attesi da confrontare.",
+   "Riga 676-678: la sezione 5 e' coerente. Il log del 02/12 dice 'verificati=5 problemi=0 su 5', con 275, 129, 76, 19 e 110 file, gli stessi conteggi di oggi per le cinque cartelle. pose_stats.json 7377 byte, sha256 che comincia con 757f2aee, uguale al valore citato in elenco_scratch.md riga 72."
+  ],
+  "note": "Letto tutto il file di 690 righe (due Read: 1-428 e 429-690), piu' letture_leonardo_2.sh e la sezione A di elenco_scratch.md (righe 24-39, che indica 911 file totali e i conteggi per cartella: 275, 129, 76, 19, 110, 201, 37, 23, 41, tutti uguali a quelli di oggi). Non ho letto decisioni.md ne' LEGGIMI.md: i criteri sono quelli che mi hai dato nel compito. Il giudizio vale solo per il passo 0."
+ },
+ "passo1": {
+  "verdetto": "DUBBIO",
+  "controlli": [
+   {
+    "criterio": "a) nove voci DA COPIARE, nessun altro stato, riepilogo coerente",
+    "esito": "OK",
+    "prova": "dryrun righe 6-14: nove righe 'voce ...: DA COPIARE', nessuna in altro stato. Riga 17: 'da copiare=9 copiate=0 scambiate=0 rifiutate=0; nessuna scrittura'. Riga 1: 'voci scelte: 9 su 9'."
+   },
+   {
+    "criterio": "b) soglie di quota",
+    "esito": "OK",
+    "prova": "Riga 15: 127648208 kB liberi (127648208/1048576 = 121,73 GiB, >= 74,8); chiesti 36457257 kB (34,77 GiB, <= 52428800); resterebbero 91190951 kB (86,97 GiB, >= 41943040). Aritmetica: 127648208 - 36457257 = 91190951. Controllo con riga 5: 1073741824 - 946093616 = 127648208."
+   },
+   {
+    "criterio": "c) file attesi = letti; passo6 anche byte e elenco storico",
+    "esito": "OK",
+    "prova": "Righe 6-14: i file letti sono uguali agli attesi in tutte e nove (275, 129, 76, 19, 110, 201, 37, 23, 41). Righe 11-14 (passo6): byte letti = byte attesi (13864508239, 2443563572, 1676205962, 1422892105) e 'manifest storico presente (201/37/23/41 righe, stesso elenco di file)'. Per le cinque non-passo6 gli attesi sono 0 byte ('0 = non fissati', 'manifest storico non previsto'): nessun confronto sui byte possibile, e il piano non lo richiede."
+   },
+   {
+    "criterio": "d) somme byte e file, confronto con kB chiesti, sezione A e sezione 4",
+    "esito": "OK",
+    "prova": "Byte: 8166716065+3718236491+2830777503+457833545+2751492803+13864508239+2443563572+1676205962+1422892105 = 37332226285 byte = 36457252,2 kB (kB = byte/1024). Riga 15 dice 36457257: scarto di circa 5 kB, entro l'arrotondamento per voce (nove voci). In GiB: 34,77, coerente con 34,8 di elenco_scratch.md riga 24. File: 275+129+76+19+110+201+37+23+41 = 911, uguale a elenco_scratch.md riga 24. Letture sezione 4 (righe 642, 645, 648, 651, 654, 657, 660, 663, 666): 'file=' 275, 129, 76, 19, 110, 201, 37, 23, 41, tutti uguali al dry-run. GiB per voce da byte/2^30: 7,61; 3,46; 2,64; 0,43; 2,56; 12,91; 2,28; 1,56; 1,33, coerenti con la colonna GiB di elenco_scratch.md righe 31-39 (7,6; 3,5; 2,6; 0,4; 2,6; 12,9; 2,3; 1,6; 1,3)."
+   },
+   {
+    "criterio": "e) riga 'nessun altro job attivo'",
+    "esito": "OK",
+    "prova": "Riga 16: 'nessun altro job dell'utente attivo ora'."
+   },
+   {
+    "criterio": "f) quota prima e dopo identiche",
+    "esito": "OK",
+    "prova": "Riga 5 e riga 19: '/leonardo_work/IscrB_WearUsFM  946093616  1073741824  0  -  1010560  0  0  -', identiche ai caratteri letti. Coerente con 'nessuna scrittura' (riga 17)."
+   },
+   {
+    "criterio": "g) avvisi, errori, righe inattese",
+    "esito": "DUBBIO",
+    "prova": "Nessun avviso o errore. Anomalia alla riga 2: 'commit atteso: ; sha256 dello script: non disponibile (script letto da stdin)'. Il commit atteso e' vuoto e lo sha256 dello script non e' stato stampato. Questo dry-run quindi non prova che lo script eseguito sia quello congelato in decisioni.md riga 8248-8249 (sha256 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3). Dai tre file non posso verificarlo. Riga 2 riporta l'ID 'prova1540685' su login02, 2026-12-11 19:59:31 CET. Le righe 3, 6-14 sono coerenti con la sezione 4 (stesso link -> SCRATCH, nessuna copia provvisoria)."
+   }
+  ],
+  "inattesi": [
+   "Riga 2 del dry-run: 'commit atteso: ;' vuoto e 'sha256 dello script: non disponibile (script letto da stdin)'. L'identita' dello script rispetto allo sha256 congelato non e' provata da questa uscita.",
+   "Per le cinque voci non-passo6 i byte attesi sono 0 ('non fissati'): il controllo sui byte c'e' solo per le quattro di passo6; per le altre il controllo e' solo sul numero di file."
+  ],
+  "note": "Tutti i criteri numerici (a, b, c, d, e, f) tornano. Il dubbio e' solo sull'identita' dello script (riga 2 dell'uscita). Controlli fatti solo con Read, nessun comando eseguito. Non ho letto lo script restore_scratch_to_work.sbatch: il significato delle righe l'ho preso dal loro testo."
+ },
+ "passo2": {
+  "verdetto": "CONFORME",
+  "controlli": [
+   {
+    "criterio": "a) Ultima riga carattere per carattere",
+    "esito": "OK",
+    "prova": "autotest_login_20261211.txt riga 311: \"AUTOTEST: 295 controlli riusciti, 0 falliti\". Coincide con il criterio del punto 7, passo 2. È l'ultima riga di contenuto: la riga 312 è vuota solo perché il file finisce con un a capo. Lo script la stampa alla riga 1129 con echo \"AUTOTEST: $ST_PASS controlli riusciti, $ST_FAIL falliti\"."
+   },
+   {
+    "criterio": "b) Conteggio dei controlli riusciti e assenza di fallimenti",
+    "esito": "OK",
+    "prova": "Le righe 5-310 sono 306. Di queste 11 sono intestazioni di sezione che iniziano con \"- \" (righe 46, 57, 83, 89, 108, 123, 177, 198, 236, 257, 267). Restano 306-11 = 295 righe, tutte nel formato \"  ok       <nome>\". Con la riga 4 le intestazioni sono 12, cioè le sezioni 1-12. Lo script stampa un controllo fallito con il prefisso \"  FALLITO  \" (st_ko, riga 677 dello script). In caso di fallimento stamperebbe anche \"AUTOTEST FALLITO: cartella lasciata per l'ispezione\" (riga 1130 dello script). Nessuna riga 1-311 dell'uscita inizia con \"  FALLITO\", e \"AUTOTEST FALLITO\" non compare. Il contatore dichiarato (295) coincide con il mio conteggio riga per riga."
+   },
+   {
+    "criterio": "c) Intestazione: sha256, sistema, bash",
+    "esito": "OK",
+    "prova": "Riga 2: \"AUTOTEST dello script con sha256 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3\", uguale al valore atteso. È uguale anche a quello della riga 2 dell'autotest del Mac. Riga 1: \"AUTOTEST in /tmp/restore_selftest.Dzuyxa (Linux, bash 4.4.20(1)-release, sha256sum, mv -T)\". Sistema Linux, bash 4.4.20(1)-release, sha256sum, mv con -T (GNU). Riga 3: \"percorsi fisici delle aree vere su questa macchina: /leonardo_work /leonardo_scratch /leonardo_work/IscrB_WearUsFM /leonardo_scratch/large/userexternal/sbenatti\". Quindi le aree vere esistono e il loro percorso fisico non ha un altro prefisso."
+   },
+   {
+    "criterio": "d) Cartella di prova sotto /tmp",
+    "esito": "OK",
+    "prova": "Riga 1: la cartella è /tmp/restore_selftest.Dzuyxa. Nessun percorso /leonardo_work o /leonardo_scratch compare nelle righe 1 e 2. Compare solo nella riga 3, dove sono elencate le aree vere. Le righe 303-306 riportano ok per \"la cartella dell'autotest non e' un'area vera\" e per i controlli su TMPDIR."
+   },
+   {
+    "criterio": "e) Confronto dei nomi con il Mac",
+    "esito": "OK",
+    "prova": "Nel confronto riga per riga, le righe 1-306 (da \"dry-run su albero nuovo\" a \"TMPDIR normale: l'autotest la usa\") hanno gli stessi nomi, con le stesse ripetizioni e nello stesso ordine, e la stessa numerazione, nei due file. Il Mac ha 291 controlli (file Mac riga 307), il login 295. Le uniche righe in più sono le 307-310 del login: (1) riga 307 \"cartella di prova con un link verso le aree vere: rifiutata (codice 2)\"; (2) riga 308 \"il rifiuto lo dice\"; (3) riga 309 \"TMPDIR dentro le aree vere (cartella che esiste): l'autotest userebbe /tmp\"; (4) riga 310 \"cartella di prova con un link verso lo scratch vero: rifiutata (codice 2)\". Sono controlli che hanno senso solo sul cluster. Nello script i primi tre sono nel blocco \"if [ -d /leonardo_work ]\" (righe 1116-1122, commento \"solo sul cluster\", test con ln -s /leonardo_work, in sola lettura) e il quarto in \"if [ -d \\\"$REAL_S_ROOT\\\" ]\" (righe 1123-1127). Il piano (LEGGIMI.md riga 155) dice «quattro in più del Mac: girano solo sul cluster». Nota: il nome \"il rifiuto lo dice\" compare anche nel Mac (righe 88 e 214), quindi non è un nome nuovo. È una ripetizione in più, e va contata come tale. Nessun altro nome è presente da una parte sola."
+   },
+   {
+    "criterio": "f) Righe inattese (errori di shell, avvisi, command not found, Permission denied)",
+    "esito": "OK",
+    "prova": "Ho letto tutte le 311 righe. Ognuna è una di queste: l'intestazione (righe 1-3), una intestazione di sezione \"- N. ...\" (12 righe), un controllo \"  ok       ...\" (295 righe), oppure l'ultima riga (311). Non compaiono \"command not found\", \"Permission denied\", \"warning\", \"No such file\", messaggi di bash o righe vuote intermedie."
+   }
+  ],
+  "inattesi": [
+   "Nessuna riga inattesa nell'uscita del login.",
+   "Il file non dice se i file temporanei (script e cartella finta in /tmp) siano stati poi rimossi. Il piano (riga 155) prevede che li tolga, e lo script rimuove la cartella solo se non ci sono fallimenti (riga 1131). Dall'uscita non si può verificare e non rientra nei criteri del passo 2.",
+   "Il confronto riga per riga fra i due file l'ho fatto leggendoli entrambi per intero. Le sezioni 1-12 e le righe 301-306 combaciano in testo e numerazione."
+  ],
+  "note": "Passo 2 conforme al criterio firmato in tutti i controlli a)-f). Ho letto autotest_login_20261211.txt per intero (311 righe), l'autotest del Mac, lo script (stampa di ok/FALLITO, riga finale e blocchi solo-cluster) e la sezione 2 del piano (LEGGIMI.md, riga 155). Non ho riletto le righe 8239-8291 di docs/decisioni.md: il criterio «295 controlli riusciti, 0 falliti» l'ho preso dalla consegna e dal piano (riga 155). Il confronto dei nomi con il Mac l'ho fatto leggendo i due elenchi affiancati, non con uno strumento di diff, perché avevo solo Read a disposizione. Nessuna modifica proposta.\""
+ },
+ "comando": {
+  "verdetto": "CONFORME",
+  "controlli": [
+   {
+    "criterio": "a) Comando da eseguire uguale a quello stampato per COPY-a1, salvo l'aggiunta di --ssh",
+    "esito": "OK",
+    "prova": "comando_invio_a1_20261211.txt r.4 contro comandi_stampati_20261211.txt r.18, confrontati parola per parola. L'unica differenza è l'inserimento di `--ssh 'bash /Users/simonebenatti/wearusfm_local/scratch_plan_20261210/sshl.sh'` fra `python3 scripts/submit_job.py` e `--id`. Gli argomenti dopo `--id` sono identici e nello stesso ordine: ID STORAGE-RESTORE-COPY-20261210-a1, --agente claude, --campagna infra_storage_20261210, --gpu-ore 0, --script-stdin scripts/slurm/restore_scratch_to_work.sbatch, gli argomenti di sbatch e l'export fra apici singoli, con sha256 e commit uguali carattere per carattere. Limite: ho confrontato il testo a vista con Read, senza un diff a byte, quindi spazi o caratteri invisibili non sono esclusi."
+   },
+   {
+    "criterio": "b) Corrispondenza con la voce firmata, punti 1-5 e 10",
+    "esito": "OK",
+    "prova": "Script scripts/slurm/restore_scratch_to_work.sbatch, sha256 6bc66346…0ad3 e commit 05934fb5c5cb8295c9cf8e0633d0dca160a99fd5: coincidono con decisioni.md r.8248-8249. ID STORAGE-RESTORE-COPY-20261210-a1 e campagna infra_storage_20261210: coincidono con r.8252. Agente claude: r.8254 («operatore Claude»). Risorse --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue e --gpu-ore 0: coincidono con r.8256 e r.8258. RESTORE_MODE=copy. Nella riga di comando non compaiono RESTORE_SWAP_SOURCE, RESTORE_REF_MANIFEST, RESTORE_SWAP_IGNORE_PREFIXES né RESTORE_ITEMS (r.8282-8283). Lo script non ha --gres (sbatch r.2-11), quindi nessuna GPU. Unica cosa non prevista dalla firma: l'aggiunta di --ssh. Il punto 3 (r.8255) dice «i comandi sono quelli stampati da stampa_comandi.sh», e --ssh non è fra questi; non cambia la riga sbatch (vedi c)."
+   },
+   {
+    "criterio": "c) Effetto di --ssh nel submitter",
+    "esito": "OK",
+    "prova": "submit_job.py r.317: `--ssh` ha come predefinito \"ssh leonardo\". r.321: `ssh = shlex.split(args.ssh)`, cioè ['bash', '/Users/.../sshl.sh']. La lista si usa solo come prefisso in run_remote (r.174, `[*ssh, remote]`), sia nell'invio (r.233) sia nella riconciliazione (r.278-279). Non entra nella riga sbatch, nello stato né nel ledger: lo stato salva `sbatch: full` (r.227), non il comando ssh."
+   },
+   {
+    "criterio": "c) Riga sbatch costruita e modo in cui passa lo script",
+    "esito": "OK",
+    "prova": "r.224: `full = [\"sbatch\", \"--parsable\", f\"--job-name={args.id}\", f\"--comment=wearusfm:{args.id}\", *dep, *sbatch_args]`. Senza --dopo, `dep` è vuoto (r.208). r.200-201 tolgono un \"--\" iniziale. r.204 rifiuta --job-name, -J e --comment passati dall'utente. Lo script si legge con read_text (r.219), deve cominciare con '#!' (r.220) e va sullo stdin di ssh (r.174, input=stdin), cioè a sbatch senza file. Lo stato registra script_stdin_sha256, calcolato sul testo letto (r.230)."
+   },
+   {
+    "criterio": "c) La stringa di --export arriva intatta",
+    "esito": "OK",
+    "prova": "r.233: il comando remoto è `\" \".join(shlex.quote(x) for x in full)`. La stringa contiene solo lettere, cifre, '-', '=', ',' e '_': per shlex.quote sono tutti caratteri sicuri, quindi la stringa non viene quotata ed è un unico token senza spazi. Le virgole separano le tre variabili come previsto da sbatch. RESTORE_ITEMS non è presente, quindi la nota sulla virgola dello script (sbatch r.66-68) qui non si applica. Il wrapper inoltra l'argomento unico con \"$@\" (sshl.sh r.8). Ragionamento sul comportamento di shlex.quote, non eseguito."
+   },
+   {
+    "criterio": "c) Ledger ed esiti sottomesso, rifiutato, ambiguo",
+    "esito": "OK",
+    "prova": "r.108-109: il ledger riceve una riga per ogni transizione tranne in_sottomissione, quindi una riga «prenotato» (r.231) e una con l'esito (r.235). Colonne (r.48 e r.119-120): quando, id, agente, campagna, stato, job_slurm, gpu_ore_stimate, codice_sha (preso da EXPECTED_SHA, r.190-195), comando (la riga sbatch, non quotata). Il ledger è quello comune: --registro non è passato, quindi vale DEFAULT_DIR ~/wearusfm_local/jobs (r.47 e r.316). Esiti in classify (r.181-187): «sottomesso» se l'uscita è 0 e lo stdout ha una sola riga non vuota che corrisponde a `^(\\d+)(;[\\w.-]+)?$`. «Rifiutato» se l'uscita non è None, 0 o 255, lo stderr contiene \"sbatch: error\" e nessuna riga è un ID. In tutti gli altri casi «ambiguo»: timeout di 120 s (r.318), uscita 255 di ssh, uscita illeggibile. Un ambiguo non si rilancia e va chiarito con --riconcilia (r.12-18 e r.158-161)."
+   },
+   {
+    "criterio": "d) Il wrapper sshl.sh restringe soltanto e passa argomenti e stdin invariati",
+    "esito": "DUBBIO",
+    "prova": "r.8: `exec ssh -o BatchMode=yes -o ProxyCommand=none -o ControlMaster=no -o StrictHostKeyChecking=yes -o ConnectTimeout=30 leonardo \"$@\"`. Le opzioni restringono: nessuna domanda, nessun ProxyCommand, chiave dell'host obbligatoriamente nota, timeout di connessione. Non c'è ForwardAgent né altro che allarghi. Gli argomenti passano con \"$@\" e lo stdin passa intatto grazie a exec. Dubbio sulla connessione condivisa: ControlMaster=no impedisce di aprirne una nuova, ma ControlPath non è impostato a none. Se ~/.ssh/config definisce un ControlPath per leonardo con un master già aperto, ssh lo riusa. Il commento di r.5 dice solo «non lascia connessioni condivise aperte». Non ho letto ~/.ssh/config perché è fuori dai file assegnati. Una mia nota di memoria dice che ControlPath=none fallisce, quindi la scelta sembra voluta."
+   },
+   {
+    "criterio": "e) Intestazione #SBATCH e confronto con la riga di comando",
+    "esito": "OK",
+    "prova": "sbatch r.2-11: -A IscrB_WearUsFM, -p lrd_all_serial, --nodes=1, --ntasks=1, --cpus-per-task=2, --mem=4G, --time=01:00:00, -J restore_scratch_to_work, -o ed -e /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/restore_scratch_to_work_%j.out, cioè fuori dalla working tree. Nessun contrasto con la riga di comando: le risorse sono uguali, la riga di comando aggiunge --no-requeue, e il --job-name del submitter prevale su -J. Anche il nome predefinito restore_scratch_to_work rientra in CAMPAIGN_JOBS (r.137). Non verificabile dai file: che la cartella dei log esista."
+   },
+   {
+    "criterio": "e) Con RESTORE_ITEMS non impostata il modo copy lavora sulle nove voci",
+    "esito": "OK",
+    "prova": "r.1140-1155: se RESTORE_ITEMS è vuota, `SPECS=(\"${ALL_SPECS[@]}\")` (r.1154). Le voci di ALL_SPECS, contate una per una alle r.121-129, sono 9: 4 contrastive_*, finetune15_20261105 e 4 passo6. main_copy le scorre tutte (r.520)."
+   },
+   {
+    "criterio": "e) Senza EXPECTED_SCRIPT_SHA256 giusto il modo copy non parte, e rifà l'autotest prima di toccare i dati",
+    "esito": "OK",
+    "prova": "r.1187: SELF_SHA è lo sha256 del file eseguito, oppure «non disponibile» se lo script è letto da stdin. r.1195-1197: uno sha256 diverso dall'atteso porta a exit 2. r.1198-1200: un modo diverso da dry-run senza EXPECTED_SCRIPT_SHA256 porta a exit 2. r.1202-1208: con TEST=0 e un modo diverso da dry-run, l'autotest gira con `RESTORE_MODE=selftest bash \"$SELF\"`, dopo aver tolto RESTORE_ITEMS, RESTORE_SWAP_*, RESTORE_REF_MANIFEST e RESTORE_TEST_ROOT. Se fallisce, exit 4 prima della lettura della quota (r.1211) e di main_copy (r.1214). Dentro l'autotest st_run toglie SLURM_JOB_ID (r.722), che altrimenti farebbe rifiutare RESTORE_TEST_ROOT (r.1158)."
+   },
+   {
+    "criterio": "e) Cancello dei job nel modo copy",
+    "esito": "OK",
+    "prova": "main_copy r.499-504 usa campaign_running (r.275-283). Blocca, con codice 3, solo se c'è un altro job della campagna (nome che corrisponde a `^(STORAGE-RESTORE-|restore_scratch_to_work)`), diverso da questo job (`$1 != me`, cioè SLURM_JOB_ID) e in uno stato diverso da PENDING e COMPLETING. Anche una coda che non risponde dà 3 (r.499). Gli altri job dell'utente non bloccano la copia. Il cancello viene dopo preflight (r.496-498) e prima di quota e copia: un rifiuto non cambia nulla. È coerente con lo script (r.41) e con il piano (comandi_stampati r.15-17)."
+   }
+  ],
+  "inattesi": [
+   "--ssh è un'aggiunta rispetto ai «comandi stampati» citati dal punto 3 della firma (decisioni.md r.8255). Non tocca la riga sbatch, ma il punto 3 non la prevede alla lettera.",
+   "Con il wrapper, qualunque errore di connessione (chiave dell'host non nota, certificato scaduto, rete) fa uscire ssh con 255, che classify (r.187) registra come «ambiguo» e non come «rifiutato». L'ID a1 si chiarisce allora solo con --riconcilia, con almeno due controlli vuoti a 10 minuti di distanza (r.15-18), prima di poterlo riusare con --dopo-assenza-verificata.",
+   "--export=ALL porta nel job l'ambiente della shell remota non interattiva. Se lì fosse impostata per esempio RESTORE_ITEMS, entrerebbe nel job. Dai file non si può verificare: non ho letto i file d'ambiente remoti.",
+   "L'identità dello script dipende dal fatto che read_text() più l'invio come testo (r.219 e r.174) riproduca i byte del file, cosa che vale se non ci sono CR. In caso contrario il job si ferma da solo con codice 2 (r.1195-1197), senza danni ai dati.",
+   "La riuscita della copia richiede che esista /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs (sbatch r.10-11). Dai file non si verifica."
+  ],
+  "note": "Ho letto solo i file assegnati. Dello sbatch ho letto le righe 1-549, 620-869 e 1080-1219: le parti saltate sono swap_one e casi dell'autotest, che non servono al modo copy. Non ho letto ~/.ssh/config, per cui il punto d) resta DUBBIO sul riuso di un master ssh già aperto."
+ },
+ "critico": {
+  "verdetto": "GO_CON_AVVERTENZE",
+  "motivi_contro": [
+   {
+    "motivo": "Nessuna differenza fra gli esiti dei passi 0, 1 e 2 e quelli attesi; non è un motivo contro l'invio. Passo 1: ho contato 9 righe «DA COPIARE» su 9; il riepilogo dice «da copiare=9 copiate=0 scambiate=0 rifiutate=0». Byte e file delle quattro cartelle di passo6 sono uguali ai valori fissati nello script. Quota: liberi 127648208 kB, cioè circa 121,7 GiB, sopra i 74,8 GiB richiesti. Dopo la copia resterebbero 91190951 kB, sopra la soglia di 41943040. Passo 2: «AUTOTEST: 295 controlli riusciti, 0 falliti», sullo sha256 firmato. Passo 0: nove link verso la sorgente attesa, nessuna copia provvisoria, 0 link o file speciali in ognuna delle nove sorgenti. Gruppo: interactive sia nelle sorgenti sia nella cartella di WORK che le conterrà. I manifest del 06/11 sono presenti, con 201, 37, 23 e 41 righe. La cartella delle ricevute risulta ASSENTE. La cartella dei log è scrivibile.",
+    "gravita": "nota",
+    "prova": "dryrun_login_20261211.txt righe 6-17 (quota alla riga 15); autotest_login_20261211.txt righe 2 e 311; letture_leonardo_2_grezze_20261211.txt righe 575, 615-626, 628 e 642-666; decisioni.md righe 8249 e 8260-8268; restore_scratch_to_work.sbatch righe 126-129"
+   },
+   {
+    "motivo": "Non ho letto per intero le uscite di oggi. Del passo 0 ho letto solo le righe 1-8 e 496-690. Le righe 9-495 (l'elenco dei file su SCRATCH) non le ho controllate. Dell'autotest ho letto le righe 1-15 e 290-311; la riga riassuntiva dice 0 falliti, ma le righe intermedie non le ho controllate una per una.",
+    "gravita": "nota",
+    "prova": "letture_leonardo_2_grezze_20261211.txt righe 9-495 non lette; autotest_login_20261211.txt righe 16-289 non lette"
+   },
+   {
+    "motivo": "I due nodi della partizione seriale non rispondono, quindi il job resterebbe in attesa per un tempo non noto. Quando i nodi tornano, nelle prime ore possono essere instabili. Il job è inviato senza riaccodamento: se il nodo cade o Lustre si blocca durante la copia, il job finisce interrotto dal sistema e può lasciare una copia provvisoria parziale su WORK. Da quel momento lo script rifiuta quella voce («tentativo non concluso»). Per la voce firmata, dopo un codice diverso da 3 o un'interruzione del sistema ci si ferma e si torna da Simone. Il rischio non riguarda i dati (sorgente e link restano intatti). Riguarda l'avanzamento: serve una decisione di Simone, e si consuma il secondo e ultimo tentativo di copia.",
+    "gravita": "avvertenza",
+    "prova": "Fatto aggiuntivo: login08 e login13 «down*», «Not responding» dalle 19:27:44. prima_lettura_20261211.txt riga 50: «lrd_all_serial*|up|4:00:00|2|down*|login[08,13]». comando_invio_a1_20261211.txt riga 4: --no-requeue. decisioni.md righe 8277-8278. LEGGIMI.md righe 202 e 206-208. Script righe 323-325"
+   },
+   {
+    "motivo": "La voce firmata dice che i comandi sono quelli stampati da stampa_comandi.sh. Il comando preparato aggiunge l'opzione --ssh del submitter, che rimanda a sshl.sh. Il file lo dichiara come l'unica aggiunta, e sshl.sh contiene solo opzioni di ssh. Il comando passato a sbatch non cambia, ma alla lettera è una differenza dal testo firmato. Non ho confrontato il comando con l'uscita di stampa_comandi.sh, che non era fra i file da leggere.",
+    "gravita": "nota",
+    "prova": "decisioni.md righe 8254-8255; comando_invio_a1_20261211.txt righe 2-4; sshl.sh riga 8"
+   },
+   {
+    "motivo": "Lo script esce con codice 2 se il file eseguito non ha lo sha256 atteso, compreso il caso in cui lo script venga letto da stdin. Il dry-run di oggi girava da stdin: riporta «sha256 dello script: non disponibile» e «commit atteso:» vuoto, quindi non ha provato che il job ricevuto da SLURM abbia l'identità giusta. Il piano dice che questa consegna non è provata. Se fallisce, il codice 2 non tocca nulla, ma per la voce firmata ci si ferma e si torna da Simone.",
+    "gravita": "nota",
+    "prova": "dryrun_login_20261211.txt riga 2; script righe 83-84, 1187 e 1195-1200; LEGGIMI.md riga 137; decisioni.md righe 8277-8278"
+   },
+   {
+    "motivo": "Il saldo del progetto non risulta riletto. La voce firmata lo dà come non riletto per via del login chiuso, e nelle righe del passo 0 che ho letto non compare. La partizione è «Budget Free» secondo il piano, ma il punto resta aperto.",
+    "gravita": "nota",
+    "prova": "decisioni.md righe 8258-8259; LEGGIMI.md righe 181-182; letture_leonardo_2_grezze_20261211.txt righe 1-8 e 496-690 (nessuna lettura del saldo)"
+   },
+   {
+    "motivo": "Esito che arriverebbe di notte. I certificati ssh scadono alle 00:09 e alle 07:22 del 12/12: se il job parte tardi, per leggere l'esito servirà il rinnovo di Simone. Non è un rischio per i dati, perché non c'è nessuna catena automatica e il passo successivo resta manuale. Ritarda solo la lettura.",
+    "gravita": "nota",
+    "prova": "Fatto aggiuntivo sui certificati; decisioni.md righe 8263-8264"
+   },
+   {
+    "motivo": "Motivo per non aspettare troppo, contrario agli altri. Nelle sorgenti delle quattro cartelle di passo6 il file con l'accesso meno recente risale al 2026-11-12. Con la regola dei 40 giorni la cancellazione si avvicina al 22/12; il calcolo è mio e non l'ho verificato sulla regola CINECA. Un'attesa lunga riduce il margine.",
+    "gravita": "nota",
+    "prova": "letture_leonardo_2_grezze_20261211.txt righe 657, 660, 663 e 666 («atime_min=2026-11-12»); prima_lettura_20261211.txt righe 38-39"
+   },
+   {
+    "motivo": "Domanda 3: nel testo firmato nulla obbliga ad aspettare o a tornare da Simone prima di inviare la copia. Il ritorno da Simone è previsto solo se il passo 0, 1 o 2 non è come atteso, e non è il caso. La coda vuota è un vincolo solo per gli scambi (punto 9). La finestra concordata con la linea 3 vale solo per il passo 5. Nessun punto parla dello stato dei nodi della partizione.",
+    "gravita": "nota",
+    "prova": "decisioni.md righe 8263-8264, 8272-8273, 8275 e 8279-8281"
+   }
+  ],
+  "rivalidazione_al_via": "Che cosa il modo copy ricontrolla quando il job parte, con le righe di restore_scratch_to_work.sbatch:\n(1) sha256 del file che sta eseguendo, confrontato con EXPECTED_SCRIPT_SHA256; se è diverso, o se manca, esce con 2 (righe 1187 e 1195-1200);\n(2) autotest completo sul nodo; se fallisce esce con 4 (righe 1202-1209; cartella finta in selftest_base, righe 179-183);\n(3) percorsi fisici delle aree, letti di nuovo all'avvio (righe 167-170);\n(4) quota stampata nel log (riga 1211);\n(5) controllo iniziale di ogni voce (main_copy riga 496 → preflight righe 347-385 → state_of righe 309-345). Ricontrolla: cartella che contiene la voce fisicamente sotto WORK; link verso la sorgente attesa; nessuna ricevuta di scambio; nessuna copia provvisoria; nessuna ricevuta o manifest con quel nome in OUT (riga 328); niente link, file speciali o caratteri di controllo nella sorgente (src_problem, righe 188-195); numero di file e byte uguali ai valori fissati (righe 365-367); stesso elenco di file del manifest del 06/11 per passo6, che con require deve esserci (righe 357-372). Se anche una sola voce è rifiutata, nessuna copia ed esce con 1 (riga 497);\n(6) cancello della campagna: un altro job STORAGE-RESTORE in esecuzione, o la coda che non risponde, fanno uscire con 3 (righe 499-504, 275-283);\n(7) tetto dei 50 GiB su quanto c'è da copiare (righe 505-507);\n(8) quota letta di nuovo, rifiutata se non è affidabile, e soglia dei 40 GiB liberi dopo la copia (righe 508-511);\n(9) prima di ogni voce: nuovo conteggio di file e byte, poi tetto e soglia ricalcolati sui byte letti in quel momento (righe 394-409), sha256 della sorgente confrontato con il manifest del 06/11 (righe 410-417), copia provvisoria assente (riga 422);\n(10) dopo la copia: elenco, albero e sha256 della copia, che deve contenere solo file normali; poi la sorgente riletta per intero (righe 446-469). Ricevute e manifest si creano solo se non esistono (righe 471-489).\nChe cosa NON rifà:\n(a) la quota è letta una volta sola, all'inizio; durante la copia non viene riletta (righe 39 e 512; LEGGIMI riga 82). Se altri utenti riempiono WORK mentre il job copia, lo script non se ne accorge;\n(b) gruppo, proprietario e permessi delle sorgenti e della cartella che le conterrà: li ha guardati solo il passo 0 (letture righe 644-668); cp -p li copia così come sono e non li verifica file per file (righe 31 e 485);\n(c) se la cartella dei log è scrivibile: c'è solo nel passo 0 (letture riga 628). Il file di uscita lo apre SLURM prima dello script (righe 10-11);\n(d) la data di accesso e la scadenza della pulizia delle sorgenti;\n(e) i job degli altri utenti e gli altri job dell'utente: nel modo copy il cancello guarda solo i job della campagna (righe 41 e 275-283);\n(f) se la durata sta nel limite di un'ora: c'è solo il tetto dei 50 GiB come approssimazione (riga 136); non c'è una stima della velocità del nodo e di Lustre al momento della partenza;\n(g) i file che il passo 0 ha guardato e lo script no: ingresso della linea 3, audit.json e pose_stats.json (letture righe 669-678). Il confronto di audit.json si fa dopo, sul Mac (decisioni.md riga 8269).\nIn pratica i controlli delle 19:59-20:00 che contano per l'integrità della copia (identità del file, stato dei link, sorgenti, manifest, quota, tetto, cancello) li rifà tutti alla partenza. Una sorgente cambiata, o una quota scesa nel frattempo, fanno fermare il job prima di copiare, con codice 1 o 3. Con il codice 1 la voce firmata chiede comunque di tornare da Simone (riga 8278).",
+  "note": "File letti, tutti in sola lettura: decisioni.md righe 8239-8291; LEGGIMI.md righe 57-229; prima_lettura_20261211.txt (tutto); letture_leonardo_2_grezze_20261211.txt righe 1-8 e 496-690; dryrun_login_20261211.txt (tutto); autotest_login_20261211.txt righe 1-15 e 290-311; comando_invio_a1_20261211.txt; sshl.sh; restore_scratch_to_work.sbatch righe 1-699 e 1100-1219. La lista dei controlli della domanda 2 è nel campo rivalidazione_al_via. Nessun motivo bloccante. Le due avvertenze pratiche: i nodi della partizione seriale sono giù e appena tornati possono essere instabili, con il job inviato senza riaccodamento; e un esito diverso da 0 o 3 consuma il tentativo e porta a Simone. Non ho guardato l'uscita di stampa_comandi.sh né le righe intermedie di letture e autotest."
+ }
+}

@@ -1,0 +1,4 @@
+# Comando che Claude intende eseguire dal Mac, dalla radice del worktree, per il passo 3 (NON ancora eseguito quando questo file e' stato scritto).
+# E' il comando stampato da stampa_comandi.sh per STORAGE-RESTORE-COPY-20261210-a1, con una sola aggiunta: l'opzione --ssh del submitter,
+# che cambia il modo di raggiungere il nodo di login (il file sshl.sh nella stessa cartella di questo file) e non il comando sbatch.
+python3 scripts/submit_job.py --ssh 'bash /Users/simonebenatti/wearusfm_local/scratch_plan_20261210/sshl.sh' --id STORAGE-RESTORE-COPY-20261210-a1 --agente claude --campagna infra_storage_20261210 --gpu-ore 0 --script-stdin scripts/slurm/restore_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue '--export=ALL,RESTORE_MODE=copy,EXPECTED_SCRIPT_SHA256=6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3,EXPECTED_SHA=05934fb5c5cb8295c9cf8e0633d0dca160a99fd5'

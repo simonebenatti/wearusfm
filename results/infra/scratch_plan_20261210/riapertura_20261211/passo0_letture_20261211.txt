@@ -1,0 +1,690 @@
+# Letture su Leonardo (sola lettura), 2026-12-11 19:58:45 CET, nodo login02
+## 0) ambiente del nodo di login e quota di progetto di WORK cosi' come la stampa lfs (lo script ne legge i campi 2 e 3)
+TMPDIR nella shell non interattiva del login: /scratch_local
+strumenti: /usr/bin/lfs /usr/bin/squeue /usr/bin/sha256sum /usr/bin/timeout 
+   /leonardo_work/IscrB_WearUsFM
+                   946093616  1073741824       0       - 1010560       0       0       -
+## 1) cartella dei run su SCRATCH (462 file il 04/12): ogni file con byte, data di modifica, data di accesso, percorso
+file totali: 486
+-- elenco (al massimo 2000 righe)
+226	2026-11-12	2026-11-12	consolidation_20261104/T100-G/branch.json
+454381728	2026-11-12	2026-11-12	consolidation_20261104/T100-G/checkpoint_postdecay.pt
+454381728	2026-11-12	2026-11-12	consolidation_20261104/T100-G/checkpoint_predecay.pt
+454381728	2026-11-12	2026-11-12	consolidation_20261104/T100-G/checkpoint.pt
+454381728	2026-11-12	2026-11-12	consolidation_20261104/T100-G/checkpoint_step0030000.pt
+3213	2026-11-12	2026-11-12	consolidation_20261104/T100-G/config.json
+91969	2026-11-12	2026-11-12	consolidation_20261104/T100-G/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	consolidation_20261104/T100-G/fixed_eval_set.json
+45710302	2026-11-12	2026-11-12	consolidation_20261104/T100-G/metrics.jsonl
+1757497	2026-11-12	2026-11-12	consolidation_20261104/T100-G/origin_sessions.json
+21362160	2026-11-12	2026-11-12	consolidation_20261104/T100-G/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	consolidation_20261104/T100-G/pose_panel_set.json
+210	2026-11-12	2026-11-12	consolidation_20261104/T100-G/pose_provenance.json
+2006	2026-11-12	2026-11-12	consolidation_20261104/T100-G/summary.json
+454071288	2026-11-12	2026-11-12	infra1_ddp_1210/checkpoint.pt
+2307	2026-11-12	2026-11-12	infra1_ddp_1210/config.json
+254607	2026-11-12	2026-11-12	infra1_ddp_1210/metrics.jsonl
+484	2026-11-12	2026-11-12	infra1_ddp_1210/summary.json
+454776554	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/checkpoint.pt
+454776554	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/checkpoint_step0005000.pt
+454776554	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/checkpoint_step0019618.pt
+3284	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/config.json
+62325	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/fixed_eval_set.json
+30414080	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/metrics.jsonl
+1757497	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/origin_sessions.json
+14428294	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/pose_panel_set.json
+210	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/pose_provenance.json
+2219	2026-11-12	2026-11-12	logsquare_20261105/T100-LQ/summary.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/checkpoint_predecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/checkpoint.pt
+2834	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/config.json
+2242	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/fixed_eval_set.json
+1078233	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/metrics.jsonl
+545	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0/summary.json
+454350136	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/checkpoint_postdecay.pt
+454350136	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/checkpoint_predecay.pt
+454350136	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/checkpoint.pt
+2840	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/config.json
+1971	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/fixed_eval.jsonl
+22580	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/fixed_eval_set.json
+960376	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/metrics.jsonl
+545	2026-11-12	2026-11-12	pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0/summary.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/checkpoint_predecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/checkpoint.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/checkpoint_step0019618.pt
+2849	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/config.json
+234	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/branch.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/checkpoint.pt
+2837	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/config.json
+6958	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/fixed_eval_set.json
+3885089	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/metrics.jsonl
+545	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0-e1/summary.json
+68849	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/fixed_eval_set.json
+38208052	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/metrics.jsonl
+546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R0-A-30M-s0/summary.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/checkpoint_predecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/checkpoint.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/checkpoint_step0019618.pt
+2849	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/config.json
+240	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/branch.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/checkpoint.pt
+2837	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/config.json
+6855	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/fixed_eval_set.json
+3831376	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/metrics.jsonl
+546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1/summary.json
+67709	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/fixed_eval_set.json
+37661150	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/metrics.jsonl
+546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R1-targetA-30M-s0/summary.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/checkpoint_predecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/checkpoint.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/checkpoint_step0019618.pt
+2848	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/config.json
+240	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/branch.json
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/checkpoint_postdecay.pt
+454073656	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/checkpoint.pt
+2836	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/config.json
+7546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/fixed_eval_set.json
+4164138	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/metrics.jsonl
+546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0-e1/summary.json
+74632	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/fixed_eval_set.json
+40978218	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/metrics.jsonl
+546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R2-regione-30M-s0/summary.json
+454350136	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/checkpoint_postdecay.pt
+454350136	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/checkpoint_predecay.pt
+454350136	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/checkpoint.pt
+454350136	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/checkpoint_step0019618.pt
+2854	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/config.json
+244	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/branch.json
+454350136	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/checkpoint_postdecay.pt
+454350136	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/checkpoint.pt
+2842	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/config.json
+6621	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/fixed_eval.jsonl
+22580	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/fixed_eval_set.json
+3706356	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/metrics.jsonl
+545	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1/summary.json
+65429	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/fixed_eval.jsonl
+22580	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/fixed_eval_set.json
+36448479	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/metrics.jsonl
+546	2026-11-12	2026-11-12	pilot_obiettivi/PILOT-R5-finestra150-30M-s0/summary.json
+454215648	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/checkpoint_postdecay.pt
+454215648	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/checkpoint_predecay.pt
+454215648	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/checkpoint.pt
+3023	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/config.json
+4660	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/fixed_eval_set.json
+1065820	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/metrics.jsonl
+8487	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/pip_freeze_62429050.txt
+210	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/pose_provenance.json
+1519	2026-11-12	2026-11-12	pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0/summary.json
+454215776	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/checkpoint.pt
+454215776	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/checkpoint_step0019618.pt
+3143	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/config.json
+9843	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/continuation_provenance.json
+4483	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/continuation_receipt.json
+45242	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/fixed_eval_set.json
+11980670	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/metrics.jsonl
+8487	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/pip_freeze_62582916.txt
+10509073	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/pose_panel_set.json
+210	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/pose_provenance.json
+2297	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028/summary.json
+454215776	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/checkpoint.pt
+3142	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/config.json
+17108	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/fixed_eval_set.json
+4112243	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/metrics.jsonl
+8487	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/pip_freeze_62523672.txt
+3917267	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/pose_panel_set.json
+210	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/pose_provenance.json
+1888	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028/summary.json
+454073784	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/checkpoint_postdecay.pt
+454073784	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/checkpoint_predecay.pt
+454073784	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/checkpoint.pt
+454073784	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/checkpoint_step0019618.pt
+2964	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/config.json
+240	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/branch.json
+454073784	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/checkpoint_postdecay.pt
+454073784	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/checkpoint.pt
+2952	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/config.json
+6918	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/fixed_eval_set.json
+3860385	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/metrics.jsonl
+8487	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/pip_freeze_62364573.txt
+1456	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1/summary.json
+68360	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/fixed_eval_set.json
+37945317	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/metrics.jsonl
+8487	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/pip_freeze_62364571.txt
+1457	2026-11-12	2026-11-12	pilot_posa/PILOT-POSA-R3C-ancore-30M-s0/summary.json
+504322062	2026-11-12	2026-11-12	rvq_diag_channel_0410/checkpoint.pt
+1603	2026-11-12	2026-11-12	rvq_diag_channel_0410/config.json
+452456	2026-11-12	2026-11-12	rvq_diag_channel_0410/metrics.jsonl
+169	2026-11-12	2026-11-12	rvq_diag_channel_0410/summary.json
+504321998	2026-11-12	2026-11-12	sanity_0410/checkpoint.pt
+1576	2026-11-12	2026-11-12	sanity_0410/config.json
+5974420	2026-11-12	2026-11-12	sanity_0410/metrics.jsonl
+165	2026-11-12	2026-11-12	sanity_0410/summary.json
+4673783740	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/checkpoint.pt
+3213	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/config.json
+3109	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/fixed_eval_set.json
+776654	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/metrics.jsonl
+1757497	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/origin_sessions.json
+8487	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/pip_freeze_s3.txt
+643265	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/pose_panel_set.json
+210	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/pose_provenance.json
+1690	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/summary.json
+414	2026-11-12	2026-11-12	scaling_300m_20261104/production_memory_v1/TECHNICAL_ONLY.json
+4673783740	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/checkpoint.pt
+3215	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/config.json
+1229	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/CONTINUATION.json
+22232	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/fixed_eval_set.json
+1757497	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/origin_sessions.json
+83267	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/pose_panel_set.json
+210	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-19618-from5000/pose_provenance.json
+4673783740	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/checkpoint.pt
+4673783740	2026-11-12	2026-12-02	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/checkpoint_step0019618.pt
+3215	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/config.json
+1229	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/CONTINUATION.json
+45273	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/fixed_eval.jsonl
+22232	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/fixed_eval_set.json
+22671345	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/metrics.jsonl
+1757497	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/origin_sessions.json
+10508083	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/pose_panel.jsonl
+83267	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/pose_panel_set.json
+210	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/pose_provenance.json
+2231	2026-11-12	2026-11-22	scaling_300m_20261104/T100-G-300M-19618-from5000-v3/summary.json
+4673783740	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/checkpoint.pt
+4673783740	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/checkpoint_step0005000.pt
+3214	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/config.json
+17136	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/fixed_eval_set.json
+7765417	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/metrics.jsonl
+1757497	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/origin_sessions.json
+3914601	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/pose_panel_set.json
+210	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/pose_provenance.json
+1824	2026-11-12	2026-11-12	scaling_300m_20261104/T100-G-300M-5000/summary.json
+4673783740	2026-11-22	2026-12-02	scaling_49046_20261118/T100-G-300M-39237/checkpoint_predecay.pt
+4673783740	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/checkpoint.pt
+3215	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/config.json
+889	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/CONTINUATION49046.json
+60798	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/fixed_eval.jsonl
+22232	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/fixed_eval_set.json
+30382726	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/metrics.jsonl
+1757497	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/origin_sessions.json
+14113354	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/pose_panel.jsonl
+83267	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/pose_panel_set.json
+210	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/pose_provenance.json
+2453	2026-11-22	2026-11-29	scaling_49046_20261118/T100-G-300M-39237/summary.json
+4673783740	2026-11-29	2026-12-02	scaling_49046_20261118/T100-G-300M-49046/checkpoint_postdecay.pt
+4673783740	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/checkpoint.pt
+3215	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/config.json
+889	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/CONTINUATION49046.json
+31136	2026-11-29	2026-12-02	scaling_49046_20261118/T100-G-300M-49046/fixed_eval.jsonl
+22232	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/fixed_eval_set.json
+15321337	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/metrics.jsonl
+1757497	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/origin_sessions.json
+7242247	2026-11-29	2026-12-02	scaling_49046_20261118/T100-G-300M-49046/pose_panel.jsonl
+83267	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/pose_panel_set.json
+210	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/pose_provenance.json
+2025	2026-11-29	2026-11-29	scaling_49046_20261118/T100-G-300M-49046/summary.json
+454249146	2026-11-12	2026-11-12	step1_ab_0810/A_seed0/checkpoint.pt
+2310	2026-11-12	2026-11-12	step1_ab_0810/A_seed0/config.json
+2965419	2026-11-12	2026-11-12	step1_ab_0810/A_seed0/metrics.jsonl
+246	2026-11-12	2026-11-12	step1_ab_0810/A_seed0/pairing.json
+2694	2026-11-12	2026-11-12	step1_ab_0810/A_seed0/run_provenance.json
+164	2026-11-12	2026-11-12	step1_ab_0810/A_seed0/summary.json
+454249146	2026-11-12	2026-11-12	step1_ab_0810/A_seed1/checkpoint.pt
+2310	2026-11-12	2026-11-12	step1_ab_0810/A_seed1/config.json
+2965504	2026-11-12	2026-11-12	step1_ab_0810/A_seed1/metrics.jsonl
+246	2026-11-12	2026-11-12	step1_ab_0810/A_seed1/pairing.json
+2694	2026-11-12	2026-11-12	step1_ab_0810/A_seed1/run_provenance.json
+164	2026-11-12	2026-11-12	step1_ab_0810/A_seed1/summary.json
+454447686	2026-11-12	2026-11-12	step1_ab_0810/B_seed0/checkpoint.pt
+2311	2026-11-12	2026-11-12	step1_ab_0810/B_seed0/config.json
+3839516	2026-11-12	2026-11-12	step1_ab_0810/B_seed0/metrics.jsonl
+246	2026-11-12	2026-11-12	step1_ab_0810/B_seed0/pairing.json
+2694	2026-11-12	2026-11-12	step1_ab_0810/B_seed0/run_provenance.json
+164	2026-11-12	2026-11-12	step1_ab_0810/B_seed0/summary.json
+454447686	2026-11-12	2026-11-12	step1_ab_0810/B_seed1/checkpoint.pt
+2311	2026-11-12	2026-11-12	step1_ab_0810/B_seed1/config.json
+3840629	2026-11-12	2026-11-12	step1_ab_0810/B_seed1/metrics.jsonl
+246	2026-11-12	2026-11-12	step1_ab_0810/B_seed1/pairing.json
+2694	2026-11-12	2026-11-12	step1_ab_0810/B_seed1/run_provenance.json
+163	2026-11-12	2026-11-12	step1_ab_0810/B_seed1/summary.json
+454447686	2026-11-12	2026-11-12	step1_smoke_0710/checkpoint.pt
+2286	2026-11-12	2026-11-12	step1_smoke_0710/config.json
+175145	2026-11-12	2026-11-12	step1_smoke_0710/metrics.jsonl
+162	2026-11-12	2026-11-12	step1_smoke_0710/summary.json
+454381728	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/checkpoint.pt
+454381728	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/checkpoint_step0005000.pt
+454381728	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/checkpoint_step0019618.pt
+3213	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/config.json
+62338	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/fixed_eval_set.json
+30421878	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/metrics.jsonl
+1757497	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/origin_sessions.json
+14426197	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/pose_panel_set.json
+210	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/pose_provenance.json
+2220	2026-11-12	2026-11-12	tokenizer_20261103/T100-G/summary.json
+454381728	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/checkpoint.pt
+454381728	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/checkpoint_step0005000.pt
+454381728	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/checkpoint_step0019618.pt
+3217	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/config.json
+62295	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/fixed_eval_set.json
+30412740	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/metrics.jsonl
+1757497	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/origin_sessions.json
+14427450	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/pose_panel_set.json
+210	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/pose_provenance.json
+2219	2026-11-12	2026-11-12	tokenizer_20261103/T100-L/summary.json
+454215840	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/checkpoint.pt
+454215840	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/checkpoint_step0005000.pt
+454215840	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/checkpoint_step0019618.pt
+3216	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/config.json
+62319	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/fixed_eval_set.json
+30413614	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/metrics.jsonl
+1757497	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/origin_sessions.json
+14429546	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/pose_panel.jsonl
+83267	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/pose_panel_set.json
+210	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/pose_provenance.json
+2217	2026-11-12	2026-11-12	tokenizer_20261103/T25-L/summary.json
+454073464	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/checkpoint.pt
+2675	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/config.json
+2063	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/fixed_eval_set.json
+1001038	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/metrics.jsonl
+536	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-ancore-only-30M-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/checkpoint.pt
+2675	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/config.json
+2117	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/fixed_eval_set.json
+1027503	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/metrics.jsonl
+536	2026-11-12	2026-11-12	w1arm_collaudo/W1ARMC-JEPA-only-30M-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/config.json
+137111	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/fixed_eval_set.json
+76409068	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/metrics.jsonl
+535	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/config.json
+137108	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/fixed_eval.jsonl
+23641	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/fixed_eval_set.json
+76398377	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/metrics.jsonl
+536	2026-11-12	2026-11-12	w1arm/W1ARM-A-30M-s1/summary.json
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/config.json
+135745	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/fixed_eval_set.json
+75743276	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/metrics.jsonl
+536	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/config.json
+135756	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/fixed_eval.jsonl
+23641	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/fixed_eval_set.json
+75739076	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/metrics.jsonl
+536	2026-11-12	2026-11-12	w1arm/W1ARM-ancore-only-30M-s1/summary.json
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/config.json
+9937	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/fixed_eval_set.json
+5537093	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/metrics.jsonl
+66	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/STOP
+591	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/config.json
+7085	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/fixed_eval.jsonl
+23641	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/fixed_eval_set.json
+3964530	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/metrics.jsonl
+70	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/STOP
+596	2026-11-12	2026-11-12	w1arm/W1ARM-JEPA-only-30M-s1/summary.json
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/config.json
+34743	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/fixed_eval_set.json
+19104062	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/metrics.jsonl
+537	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0001-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/config.json
+34743	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/fixed_eval_set.json
+19117238	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/metrics.jsonl
+537	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p0003-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/checkpoint.pt
+2676	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/config.json
+34781	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/fixed_eval_set.json
+19092503	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/metrics.jsonl
+537	2026-11-12	2026-11-12	w1cal/W1CAL-C1-30M-lr0p001-s0/summary.json
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/config.json
+34745	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/fixed_eval.jsonl
+23641	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/fixed_eval_set.json
+19098999	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/metrics.jsonl
+534	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0001-s1/summary.json
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/config.json
+34774	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/fixed_eval.jsonl
+23641	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/fixed_eval_set.json
+19110143	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/metrics.jsonl
+533	2026-11-12	2026-11-12	w1cal/W1CAL-C2-30M-lr0p0003-s1/summary.json
+1677437640	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/checkpoint_postdecay.pt
+1677437640	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/checkpoint_predecay.pt
+1677437640	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/checkpoint.pt
+2679	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/config.json
+17355	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/fixed_eval_set.json
+9553609	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/metrics.jsonl
+538	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0001-s0/summary.json
+1677437640	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/checkpoint_postdecay.pt
+1677437640	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/checkpoint_predecay.pt
+1677437640	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/checkpoint.pt
+2679	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/config.json
+17352	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/fixed_eval_set.json
+9557520	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/metrics.jsonl
+538	2026-11-12	2026-11-12	w1cal/W1CAL-C3-100M-lr0p0003-s0/summary.json
+4673295300	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/checkpoint.pt
+2677	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/config.json
+2074	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/fixed_eval.jsonl
+22232	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/fixed_eval_set.json
+1172689	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/metrics.jsonl
+70	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/STOP
+595	2026-11-12	2026-11-12	w1cal/W1CAL-C4-300M-lr0p0001-s0/summary.json
+218	2026-11-12	2026-11-12	w1cat_1510/w1cat-B/branch.json
+454073464	2026-11-12	2026-11-12	w1cat_1510/w1cat-B/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cat_1510/w1cat-B/checkpoint.pt
+2635	2026-11-12	2026-11-12	w1cat_1510/w1cat-B/config.json
+217446	2026-11-12	2026-11-12	w1cat_1510/w1cat-B/metrics.jsonl
+536	2026-11-12	2026-11-12	w1cat_1510/w1cat-B/summary.json
+454073464	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/checkpoint_postdecay.pt
+454073464	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/checkpoint_predecay.pt
+454073464	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/checkpoint.pt
+454073464	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/checkpoint_step0001100.pt
+2646	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/config.json
+1089079	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/metrics.jsonl
+535	2026-11-12	2026-11-12	w1cat_1510/w1cat-T/summary.json
+454047266	2026-11-12	2026-11-12	w1_collaudo_0710/checkpoint.pt
+1892	2026-11-12	2026-11-12	w1_collaudo_0710/config.json
+452546	2026-11-12	2026-11-12	w1_collaudo_0710/metrics.jsonl
+167	2026-11-12	2026-11-12	w1_collaudo_0710/summary.json
+454071608	2026-11-12	2026-11-12	w1gd_1410/data_b32/checkpoint.pt
+2594	2026-11-12	2026-11-12	w1gd_1410/data_b32/config.json
+463149	2026-11-12	2026-11-12	w1gd_1410/data_b32/metrics.jsonl
+491	2026-11-12	2026-11-12	w1gd_1410/data_b32/summary.json
+454071608	2026-11-12	2026-11-12	w1gd_1410/data_b64/checkpoint.pt
+2594	2026-11-12	2026-11-12	w1gd_1410/data_b64/config.json
+466243	2026-11-12	2026-11-12	w1gd_1410/data_b64/metrics.jsonl
+493	2026-11-12	2026-11-12	w1gd_1410/data_b64/summary.json
+1677435784	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b32/checkpoint.pt
+2596	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b32/config.json
+231592	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b32/metrics.jsonl
+493	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b32/summary.json
+1677435784	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b64/checkpoint.pt
+2596	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b64/config.json
+232558	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b64/metrics.jsonl
+492	2026-11-12	2026-11-12	w1gd_1410/tp_100m_b64/summary.json
+4673293380	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b32/checkpoint.pt
+2596	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b32/config.json
+231638	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b32/metrics.jsonl
+491	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b32/summary.json
+4673293380	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b64/checkpoint.pt
+2596	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b64/config.json
+154809	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b64/metrics.jsonl
+492	2026-11-12	2026-11-12	w1gd_1410/tp_300m_b64/summary.json
+454073400	2026-11-12	2026-11-12	w1pf_1510/audit_b64a2/checkpoint.pt
+2638	2026-11-12	2026-11-12	w1pf_1510/audit_b64a2/config.json
+154977	2026-11-12	2026-11-12	w1pf_1510/audit_b64a2/metrics.jsonl
+533	2026-11-12	2026-11-12	w1pf_1510/audit_b64a2/summary.json
+454073400	2026-11-12	2026-11-12	w1pf_1510/data_b32/checkpoint.pt
+2639	2026-11-12	2026-11-12	w1pf_1510/data_b32/config.json
+463782	2026-11-12	2026-11-12	w1pf_1510/data_b32/metrics.jsonl
+532	2026-11-12	2026-11-12	w1pf_1510/data_b32/summary.json
+454073400	2026-11-12	2026-11-12	w1pf_1510/data_b64/checkpoint.pt
+2639	2026-11-12	2026-11-12	w1pf_1510/data_b64/config.json
+466845	2026-11-12	2026-11-12	w1pf_1510/data_b64/metrics.jsonl
+535	2026-11-12	2026-11-12	w1pf_1510/data_b64/summary.json
+454047522	2026-11-12	2026-11-12	w1_psd_0710/checkpoint.pt
+2125	2026-11-12	2026-11-12	w1_psd_0710/config.json
+453278	2026-11-12	2026-11-12	w1_psd_0710/metrics.jsonl
+167	2026-11-12	2026-11-12	w1_psd_0710/summary.json
+-- per run (due livelli): file, byte, accesso piu' vecchio
+consolidation_20261104/T100-G|file=14|byte=1886559994|atime_min=2026-11-12
+infra1_ddp_1210|file=4|byte=454328686|atime_min=2026-11-12
+logsquare_20261105/T100-LQ|file=12|byte=1411103070|atime_min=2026-11-12
+pilot_obiettivi_collaudo/PILOTC-R2-regione-30M-s0|file=8|byte=1363327054|atime_min=2026-11-12
+pilot_obiettivi_collaudo/PILOTC-R5-finestra150-30M-s0|file=8|byte=1364038720|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R0-A-30M-s0-e1|file=8|byte=912065207|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R0-A-30M-s0|file=9|byte=1854597152|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R1-targetA-30M-s0-e1|file=8|byte=912011398|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R1-targetA-30M-s0|file=9|byte=1854049110|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R2-regione-30M-s0-e1|file=8|byte=912344850|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R2-regione-30M-s0|file=9|byte=1857373100|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R5-finestra150-30M-s0-e1|file=8|byte=912439460|atime_min=2026-11-12
+pilot_obiettivi/PILOT-R5-finestra150-30M-s0|file=9|byte=1853940432|atime_min=2026-11-12
+pilot_posa_collaudo/PILOTC-POSA-R3-30M-s0|file=10|byte=1363752895|atime_min=2026-11-12
+pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028|file=13|byte=931100499|atime_min=2026-11-12
+pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028|file=10|byte=462381620|atime_min=2026-11-12
+pilot_posa/PILOT-POSA-R3C-ancore-30M-s0-e1|file=9|byte=912050238|atime_min=2026-11-12
+pilot_posa/PILOT-POSA-R3C-ancore-30M-s0|file=10|byte=1854343953|atime_min=2026-11-12
+rvq_diag_channel_0410|file=4|byte=504776290|atime_min=2026-11-12
+sanity_0410|file=4|byte=510298159|atime_min=2026-11-12
+scaling_300m_20261104/production_memory_v1|file=12|byte=4677083778|atime_min=2026-11-12
+scaling_300m_20261104/T100-G-300M-19618-from5000|file=7|byte=4675651390|atime_min=2026-11-12
+scaling_300m_20261104/T100-G-300M-19618-from5000-v3|file=12|byte=9382662062|atime_min=2026-11-22
+scaling_300m_20261104/T100-G-300M-5000|file=11|byte=9361132878|atime_min=2026-11-12
+scaling_49046_20261118/T100-G-300M-39237|file=12|byte=9393994121|atime_min=2026-11-29
+scaling_49046_20261118/T100-G-300M-49046|file=12|byte=9372031535|atime_min=2026-11-29
+step1_ab_0810/A_seed0|file=6|byte=457219979|atime_min=2026-11-12
+step1_ab_0810/A_seed1|file=6|byte=457220064|atime_min=2026-11-12
+step1_ab_0810/B_seed0|file=6|byte=458292617|atime_min=2026-11-12
+step1_ab_0810/B_seed1|file=6|byte=458293729|atime_min=2026-11-12
+step1_smoke_0710|file=4|byte=454625279|atime_min=2026-11-12
+tokenizer_20261103/T100-G|file=12|byte=1409924236|atime_min=2026-11-12
+tokenizer_20261103/T100-L|file=12|byte=1409916311|atime_min=2026-11-12
+tokenizer_20261103/T25-L|file=12|byte=1409421638|atime_min=2026-11-12
+w1arm_collaudo/W1ARMC-ancore-only-30M-s0|file=8|byte=1363248936|atime_min=2026-11-12
+w1arm_collaudo/W1ARMC-JEPA-only-30M-s0|file=8|byte=1363275455|atime_min=2026-11-12
+w1arm/W1ARM-A-30M-s0|file=8|byte=1438792015|atime_min=2026-11-12
+w1arm/W1ARM-A-30M-s1|file=8|byte=1438782731|atime_min=2026-11-12
+w1arm/W1ARM-ancore-only-30M-s0|file=8|byte=1438124858|atime_min=2026-11-12
+w1arm/W1ARM-ancore-only-30M-s1|file=8|byte=1438122078|atime_min=2026-11-12
+w1arm/W1ARM-JEPA-only-30M-s0|file=7|byte=459646060|atime_min=2026-11-12
+w1arm/W1ARM-JEPA-only-30M-s1|file=7|byte=458072063|atime_min=2026-11-12
+w1cal/W1CAL-C1-30M-lr0p0001-s0|file=8|byte=1381384643|atime_min=2026-11-12
+w1cal/W1CAL-C1-30M-lr0p0003-s0|file=8|byte=1381397819|atime_min=2026-11-12
+w1cal/W1CAL-C1-30M-lr0p001-s0|file=8|byte=1381373121|atime_min=2026-11-12
+w1cal/W1CAL-C2-30M-lr0p0001-s1|file=8|byte=1381380988|atime_min=2026-11-12
+w1cal/W1CAL-C2-30M-lr0p0003-s1|file=8|byte=1381392160|atime_min=2026-11-12
+w1cal/W1CAL-C3-100M-lr0p0001-s0|file=8|byte=5041909333|atime_min=2026-11-12
+w1cal/W1CAL-C3-100M-lr0p0003-s0|file=8|byte=5041913241|atime_min=2026-11-12
+w1cal/W1CAL-C4-300M-lr0p0001-s0|file=7|byte=4674495637|atime_min=2026-11-12
+w1cat_1510/w1cat-B|file=6|byte=908367763|atime_min=2026-11-12
+w1cat_1510/w1cat-T|file=7|byte=1817386116|atime_min=2026-11-12
+w1_collaudo_0710|file=4|byte=454501871|atime_min=2026-11-12
+w1gd_1410/data_b32|file=4|byte=454537842|atime_min=2026-11-12
+w1gd_1410/data_b64|file=4|byte=454540938|atime_min=2026-11-12
+w1gd_1410/tp_100m_b32|file=4|byte=1677670465|atime_min=2026-11-12
+w1gd_1410/tp_100m_b64|file=4|byte=1677671430|atime_min=2026-11-12
+w1gd_1410/tp_300m_b32|file=4|byte=4673528105|atime_min=2026-11-12
+w1gd_1410/tp_300m_b64|file=4|byte=4673451277|atime_min=2026-11-12
+w1pf_1510/audit_b64a2|file=4|byte=454231548|atime_min=2026-11-12
+w1pf_1510/data_b32|file=4|byte=454540353|atime_min=2026-11-12
+w1pf_1510/data_b64|file=4|byte=454543419|atime_min=2026-11-12
+w1_psd_0710|file=4|byte=454503092|atime_min=2026-11-12
+## 2) uscite nuove sotto SCRATCH/wearusfm_runs dal 04/12 (primo livello, tipo e nome, data di modifica)
+d 2026-12-05 contrastive_targets_long_20261203
+f 2026-12-05 CONTRAST-LONG-C0-5000-20261203_66101775.err
+f 2026-12-05 CONTRAST-LONG-C0-5000-20261203_66101775.out
+f 2026-12-05 CONTRAST-LONG-CN-5000-20261203_66101777.err
+f 2026-12-05 CONTRAST-LONG-CN-5000-20261203_66101777.out
+f 2026-12-05 CONTRAST-LONG-CR-5000-20261203_66101801.err
+f 2026-12-05 CONTRAST-LONG-CR-5000-20261203_66101801.out
+d 2026-12-04 logs
+## 3) copie su WORK date per esistenti dal registro: file e byte
+results/consolidation_long_20261105 (attesi 354 file, 21062138097 byte al 07/11)|cartella vera|file=354|byte=21062138097
+results/consolidation_20261104/continuation/checkpoints|cartella vera|file=4|byte=1817526912
+results/scaling_49046_20261118/archive|cartella vera|file=4|byte=14021352649
+results/tokenizer_probe_20261103/19618/T100-G (attesi 26 file)|cartella vera|file=26|byte=23981927
+results/storage_move_20261106 (manifest del 06/11)|cartella vera|file=36|byte=97146
+results/storage_restore_20261210 (ricevute di questo piano: attesa ASSENTE prima del job)|ASSENTE
+models|445073272|NeuroRVQ_EMG_foundation_model_v1.pt
+models|574583162|NeuroRVQ_EMG_tokenizer_v1.pt
+-- manifest del 06/11 che il job di copia confronta per le quattro cartelle di passo6: nomi, righe, prime due righe
+91 Nov 6 18:48 data_raw_epn612_EMG-EPN612_Dataset.zip.copy.sha256
+36 Nov 6 18:48 data_raw_epn612_EMG-EPN612_Dataset.zip.copy.sizes
+91 Nov 6 18:48 data_raw_epn612_EMG-EPN612_Dataset.zip.source.sha256
+36 Nov 6 18:47 data_raw_epn612_EMG-EPN612_Dataset.zip.source.sizes
+201 Nov 6 18:47 data_raw_neurorvq_checkpoint.copy.sha256
+89 Nov 6 18:47 data_raw_neurorvq_checkpoint.copy.sizes
+201 Nov 6 18:47 data_raw_neurorvq_checkpoint.source.sha256
+89 Nov 6 18:47 data_raw_neurorvq_checkpoint.source.sizes
+116 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.copy.dirs
+3380 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.copy.sha256
+1227 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.copy.sizes
+1227 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.link.sizes
+116 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.source.dirs
+3380 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.source.sha256
+1227 Nov 6 20:28 wearusfm_runs_results_passo6_step1_downstream_0910.source.sizes
+84 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.copy.dirs
+2234 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.copy.sha256
+904 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.copy.sizes
+904 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.link.sizes
+84 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.source.dirs
+2234 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.source.sha256
+904 Nov 6 20:28 wearusfm_runs_results_passo6_step1_random_20261014_r3.source.sizes
+156 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.copy.dirs
+3670 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.copy.sha256
+1268 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.copy.sizes
+1268 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.link.sizes
+156 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.source.dirs
+3670 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.source.sha256
+1268 Nov 6 20:28 wearusfm_runs_results_passo6_step2a_20261014.source.sizes
+1108 Nov 6 20:25 wearusfm_runs_results_passo6_step2c_1410.copy.dirs
+19924 Nov 6 20:28 wearusfm_runs_results_passo6_step2c_1410.copy.sha256
+8257 Nov 6 20:25 wearusfm_runs_results_passo6_step2c_1410.copy.sizes
+8257 Nov 6 20:28 wearusfm_runs_results_passo6_step2c_1410.link.sizes
+1108 Nov 6 20:24 wearusfm_runs_results_passo6_step2c_1410.source.dirs
+19924 Nov 6 20:27 wearusfm_runs_results_passo6_step2c_1410.source.sha256
+8257 Nov 6 20:24 wearusfm_runs_results_passo6_step2c_1410.source.sizes
+step2c_1410|righe=201
+   e25721caacf5f3e6ae652f5450795f0771b5551e985764b8153497d7511f5373  ./comparison.json
+   96e9f47df50fe036adf514ad715d1be30d73b44f26970ea51eb732f02c2bc1d4  ./p1/A_seed0/RP.json
+step1_downstream_0910|righe=37
+   7c93c1b700b7462ce46eeb27a3de65abd38d95caef38b6dc03c76520957527c1  ./comparison.json
+   9ce5ce267b748ca768a03d49a4b796f61db3c6ac15fd1c83e72de9e703ce6823  ./p1/A_seed0.json
+step1_random_20261014_r3|righe=23
+   dd1f83ef474a24ea4f01bee844071d219e046ae840b106f721b49584183bb119  ./comparison.json
+   d3bf635d2f7ba6feb3e5a583311da1e1ef7ac0b7cf6c5f0c4fe994960aa87704  ./p1/Random_seed0.json
+step2a_20261014|righe=41
+   1d5f0787d98a6f4d5636ab489fc32655c808bf3ade92c656e12403cf30260252  ./comparison.json
+   5064ec8b7ac9a64aa4ede5b5ccfd1af0c33ba175179591b6ad00cd6361125afc  ./p1/B_seed0/M.json
+-- cartella dei log dei job su WORK (deve essere una cartella vera e scrivibile: il job di copia ci scrive il suo log)
+logs|cartella vera|scrivibile=si
+## 4) le nove voci: cartelle che le contengono su WORK (devono essere cartelle vere sotto WORK), stato del percorso, copie provvisorie
+/leonardo_work/IscrB_WearUsFM|cartella vera|percorso fisico: /leonardo_work/IscrB_WearUsFM
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs|cartella vera|percorso fisico: /leonardo_work/IscrB_WearUsFM/wearusfm_runs
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results|cartella vera|percorso fisico: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6|cartella vera|percorso fisico: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6
+-- percorsi fisici delle aree vere: lo script riconosce un'area vera dal prefisso /leonardo oppure da questi percorsi,
+   che legge da solo a ogni avvio e stampa nel log; se qui non cominciano con /leonardo, il controllo passa da li'
+/leonardo_work|cartella vera|percorso fisico: /leonardo_work
+/leonardo_scratch|cartella vera|percorso fisico: /leonardo_scratch
+/leonardo_scratch/large/userexternal/sbenatti|cartella vera|percorso fisico: /leonardo_scratch/large/userexternal/sbenatti
+/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs|cartella vera|percorso fisico: /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs
+/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results|cartella vera|percorso fisico: /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results
+/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6|cartella vera|percorso fisico: /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6
+wearusfm_runs/results/contrastive_targets_20261118|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_targets_20261118|nessuna copia provvisoria|SCRATCH: file=275 atime_min=2026-12-02 mtime_min=2026-11-20
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 18
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  293 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/contrastive_common_diagnostics_20261118|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_common_diagnostics_20261118|nessuna copia provvisoria|SCRATCH: file=129 atime_min=2026-12-02 mtime_min=2026-11-19
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 10
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  139 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/contrastive_preflight_20261118_bf16|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_bf16|nessuna copia provvisoria|SCRATCH: file=76 atime_min=2026-12-02 mtime_min=2026-11-18
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 12
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  88 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/contrastive_preflight_20261118_mmap|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_mmap|nessuna copia provvisoria|SCRATCH: file=19 atime_min=2026-12-02 mtime_min=2026-11-18
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 5
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  24 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/finetune15_20261105|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/finetune15_20261105|nessuna copia provvisoria|SCRATCH: file=110 atime_min=2026-12-02 mtime_min=2026-11-05
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 43
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  153 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/passo6/step2c_1410|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step2c_1410|nessuna copia provvisoria|SCRATCH: file=201 atime_min=2026-11-12 mtime_min=2026-11-12
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 59
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  260 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/passo6/step1_downstream_0910|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step1_downstream_0910|nessuna copia provvisoria|SCRATCH: file=37 atime_min=2026-11-12 mtime_min=2026-11-12
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 11
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  48 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/passo6/step1_random_20261014_r3|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step1_random_20261014_r3|nessuna copia provvisoria|SCRATCH: file=23 atime_min=2026-11-12 mtime_min=2026-11-12
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 7
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  30 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+wearusfm_runs/results/passo6/step2a_20261014|WORK: link -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step2a_20261014|nessuna copia provvisoria|SCRATCH: file=41 atime_min=2026-11-12 mtime_min=2026-11-12
+   link o file speciali nella sorgente (attesi 0): 0; cartelle: 15
+   proprietario:gruppo e modi: sorgente sbenatti:interactive drwxr-xr-x; gruppi dei file dentro:  56 interactive ; cartella su WORK che la conterra' sbenatti:interactive drwxr-xr-x
+## 5) log del job di copia del 02/12 (indici sha256 per cartella) e ingresso congelato della linea 3
+953 Dec 2 16:01 /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/logs/copy_work_scratch_20261202_65934853.out
+VERIFICATO contrastive_targets_20261118: 275 file, 0 link, indice sha256 6cf401f2121ec18247dfa495b4f6209ad5657261da6c75a8244a2230d7994ccb
+VERIFICATO contrastive_common_diagnostics_20261118: 129 file, 0 link, indice sha256 1279e489c5eae03b040d01f20a88bd21a98c895ccb72816c69a9816638ee9990
+VERIFICATO contrastive_preflight_20261118_bf16: 76 file, 0 link, indice sha256 9c60a4dd08c4ba1b208b740912dd2c6f861b50bd0541a3f59ca3774762171fbd
+VERIFICATO contrastive_preflight_20261118_mmap: 19 file, 0 link, indice sha256 c5d91797437a3b21a022ee84282bd8c6acb8e39e43f6af24cef77c1dddbc1343
+VERIFICATO finetune15_20261105: 110 file, 0 link, indice sha256 115cb585ac4b0e54be13ad9956131a48d5074b0445bef633191cd8a6d3db2287
+=== riepilogo: verificati=5 problemi=0 su 5 ===
+7377 Nov 12 15:38 /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e
+## 6) prenotazioni attive o future che toccano le partizioni usate (solo inizio, fine, numero di nodi, partizione)
+prenotazione: StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 NodeCnt=8 PartitionName=(null) State=ACTIVE
+prenotazione: StartTime=2026-11-18T12:24:21 EndTime=2026-12-18T12:24:21 NodeCnt=8 PartitionName=boost_usr_prod State=ACTIVE
+prenotazione: StartTime=2026-11-27T10:40:05 EndTime=2026-12-12T10:40:05 NodeCnt=1 PartitionName=dcgp_usr_prod State=ACTIVE
+prenotazione: StartTime=2026-12-03T09:00:00 EndTime=2026-12-12T09:00:00 NodeCnt=12 PartitionName=boost_usr_prod State=ACTIVE
+prenotazione: StartTime=2026-12-15T09:00:00 EndTime=2026-12-24T09:00:00 NodeCnt=12 PartitionName=boost_usr_prod State=INACTIVE
+prenotazione: StartTime=2026-12-16T09:00:00 EndTime=2026-12-25T09:00:00 NodeCnt=12 PartitionName=boost_usr_prod State=INACTIVE
+prenotazione: StartTime=2026-12-17T09:00:00 EndTime=2026-12-26T09:00:00 NodeCnt=12 PartitionName=boost_usr_prod State=INACTIVE
+prenotazione: StartTime=2026-12-11T13:01:51 EndTime=2027-03-21T13:01:51 NodeCnt=213 PartitionName=dcgp_usr_prod State=ACTIVE
+prenotazione: StartTime=2026-12-11T15:53:41 EndTime=2027-03-21T15:53:41 NodeCnt=77 PartitionName=boost_usr_prod State=ACTIVE
+
+# fine letture, 2026-12-11 19:59:04 CET

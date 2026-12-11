@@ -1,0 +1,63 @@
+# 2026-12-11 19:58:19 CET nodo login02
+## motd (prime 60 righe)
+Welcome to:      _                                    _
+                | |                                  | |
+                | |     ___  ___  _ __   __ _ _ __ __| | ___
+                | |    / _ \/ _ \| '_ \ / _` | '__/ _` |/ _ \
+                | |___|  __/ (_) | | | | (_| | | | (_| | (_) |
+                |______\___|\___/|_| |_|\__,_|_|  \__,_|\___/
+               
+*********************************************************************************
+* Red Hat Enterprise Linux 8.7 (Ootpa)                                          *
+*                                                                               *
+* Booster module:                                                               *
+* Atos Bull Sequana X2135 "Da Vinci" Blade                                      *
+* 3456 compute nodes with:                                                      *
+*       - 32 cores Ice Lake at 2.60 GHz                                         *
+*       - 4 x NVIDIA Ampere A100 GPUs, 64GB                                     *
+*       - 512 GB RAM                                                            *
+*                                                                               *
+* DataCentric General Purpose module (DCGP):                                    *
+* Atos BullSequana X2140 Blade                                                  *
+* 1536 compute nodes with:                                                      *
+*       - 2x56 cores Intel Sapphire Rapids at 2.00 GHz                          *
+*       - 512 GB RAM                                                            *
+*                                                                               *
+* Internal Network: 200G HDR Infiniband Dragonfly+                              *
+* SLURM 25.05                                                                   *
+*                                                                               *
+* For a guide on Leonardo:                                                      *
+* - https://docs.hpc.cineca.it/hpc/leonardo.html                                *
+* - man leonardo                                                                *
+* For support: superc@cineca.it                                                 *
+*********************************************************************************
+IN EVIDENCE:
+  - A new personal area $PUBLIC is available to share installations and/or
+    data. Please, keep in mind that the $PUBLIC directory is by default open
+    to everybody on the cluster, and your files are visible to all users.
+  - The automatic cleaning procedure for $SCRATCH is active. Each day all files 
+    older than 40 days will be removed.
+  - Foldspace: Browser-based access to compute nodes is now available. https://docs.hpc.cineca.it/foldspace/foldspace.html
+  - Spack module is available to customize your software environment. 
+    "module av spack" to list the available versions and 
+    "module load spack/<version>" to use a specific one
+===============================================================================
+ [01;5;31mWARNING:[0m[01;31m 
+ - The backup service on the $HOME area is temporarily suspended[0m
+===============================================================================
+## job dell utente: conteggio per stato
+## partizione seriale
+lrd_all_serial*|up|4:00:00|2|down*|login[08,13]
+## partizione gpu
+boost_usr_prod|up|14|mix-
+boost_usr_prod|up|9|plnd
+boost_usr_prod|up|1|alloc$
+boost_usr_prod|up|9|maint
+boost_usr_prod|up|9|comp*
+boost_usr_prod|up|16|idle*
+boost_usr_prod|up|13|mix*
+boost_usr_prod|up|66|alloc*
+boost_usr_prod|up|3|down*
+boost_usr_prod|up|5|comp
+boost_usr_prod|up|8|drain
+boost_usr_prod|up|8|resv

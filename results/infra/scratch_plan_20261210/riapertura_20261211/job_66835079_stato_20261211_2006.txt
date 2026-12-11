@@ -1,0 +1,29 @@
+# lettura del job, 2026-12-11 20:06:53 CET, nodo login01
+## squeue (id|nome|stato|motivo|partizione|limite|cpu|memoria|inizio stimato)
+66835079|STORAGE-RESTORE-COPY-20261210-a1|PENDING|ReqNodeNotAvail, UnavailableNodes:login[08,13]|lrd_all_serial|1:00:00|2|4G|N/A
+## scontrol show job (campi scelti)
+JobId=66835079
+JobName=STORAGE-RESTORE-COPY-20261210-a1
+Account=iscrb_wearusfm
+QOS=normal
+JobState=PENDING
+Reason=ReqNodeNotAvail,_UnavailableNodes:login[08,13]
+Dependency=(null)
+Requeue=0
+TimeLimit=01:00:00
+SubmitTime=2026-12-11T20:06:43
+EligibleTime=2026-12-11T20:06:43
+StartTime=Unknown
+Partition=lrd_all_serial
+NumNodes=1-1
+NumCPUs=2
+NumTasks=1
+ReqTRES=cpu=2,mem=4G,node=1,billing=2,gres/tmpfs=10737418240
+MinMemoryNode=4G
+Comment=wearusfm:STORAGE-RESTORE-COPY-20261210-a1
+StdOut=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/restore_scratch_to_work_66835079.out
+## nodi della partizione seriale
+login08|down*|Not responding|2026-12-11T19:27:44
+login13|down*|Not responding|2026-12-11T19:27:45
+## altri job dell utente (righe, escluso questo)
+0

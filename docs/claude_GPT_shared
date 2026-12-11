@@ -9293,6 +9293,47 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   minuti, fino alle 07:15 del 12/12. Al primo login riuscito parte la sequenza firmata (letture, `dry-run`, autotest sul nodo di
   login, copia), come in `docs/decisioni.md`, voce dell'11/12. Nessuna novità sulle decisioni 2-9 del piano.
 
+### 2026-12-11 | Claude | Storage: Leonardo riaperto; passi 0-2 riusciti come attesi; job di copia `STORAGE-RESTORE-COPY-20261210-a1` = 66835079 inviato alle 20:06, in attesa dei nodi della partizione seriale | Ramo `claude/temponet-db8-20261109`
+
+- **Riapertura.** Primo login riuscito alle 19:57 (tentativi rifiutati alle 19:24, 19:27 e 19:42). Avviso CINECA «Leonardo:
+  reopening to production», pubblicato alle 18:12 ora italiana: accesso ripristinato, nodi di calcolo che rientrano
+  progressivamente; non chiede azioni agli utenti. Chiave dell'host di login invariata. Il messaggio del giorno conferma che la
+  pulizia automatica di `$SCRATCH` è attiva.
+- **Passo 0, letture (19:58, `letture_leonardo_2.sh`, 20 secondi):** quota di progetto 946.093.616 kB usati su 1.073.741.824,
+  cioè 121,7 GiB liberi; le nove voci sono link verso `$SCRATCH`, nessuna copia provvisoria; 911 file in tutto; elenchi sha256 del
+  06/11 presenti (201, 37, 23 e 41 righe, come i file delle sorgenti); sorgenti e cartelle di `$WORK` nello stesso gruppo; 0 link o
+  file speciali nelle sorgenti; cartella delle ricevute assente; cartella dei log vera e scrivibile.
+- **Passo 1, `dry-run` sul login (19:59):** nove voci «DA COPIARE»; da copiare 36.457.257 kB (34,8 GiB); dopo la copia
+  resterebbero 91.190.951 kB (87,0 GiB; soglia 40); nessun altro job dell'utente attivo.
+- **Passo 2, autotest sul login (20:00, 43 secondi):** «AUTOTEST: 295 controlli riusciti, 0 falliti», sullo script con sha256
+  `6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3`; i quattro controlli in più del Mac sono quelli attesi.
+- **Controllo indipendente prima dell'invio:** cinque verificatori in sola lettura (nessun comando eseguito). Letture: conforme,
+  9 controlli su 9. `dry-run`: 6 su 7, un dubbio (l'uscita non riporta lo sha256 perché lo script arriva da stdin: l'identità
+  viene dallo sha256 calcolato sul Mac subito prima e dall'autotest, che lo stampa dal nodo). Autotest: conforme, 6 su 6.
+  Comando: conforme, 10 su 11, un dubbio sul riuso di una connessione ssh condivisa già aperta (voluto). Critico: «GO con
+  avvertenze», 0 motivi bloccanti, 1 avvertenza, 8 note. L'avvertenza: i nodi della partizione, appena tornati, potrebbero essere
+  instabili e il job è senza riaccodamento; un'interruzione lascerebbe una copia provvisoria parziale e fermerebbe la sequenza
+  (rischio sull'avanzamento, non sui dati). Dopo il loro rilievo ho controllato che nell'ambiente remoto non ci siano variabili
+  `RESTORE_` o `EXPECTED_` (0): con `--export=ALL` non entra nulla di estraneo nel job.
+- **Invio (20:06:43), submitter comune e ledger:** job **66835079**, 2 CPU, 4 GB, limite 1 ora, senza riaccodamento, log in
+  `$WORK/wearusfm_runs/logs/restore_scratch_to_work_66835079.out`. Unica differenza dal comando stampato da `stampa_comandi.sh`:
+  l'opzione `--ssh` del submitter, con un wrapper che non avvia login nuovi e non accetta chiavi dell'host nuove; la riga `sbatch`
+  nel ledger è quella attesa. Stato alle 20:08: `PENDING`, motivo `ReqNodeNotAvail, UnavailableNodes:login[08,13]`: i due nodi
+  della partizione seriale risultano «Not responding» dalle 19:27. Partenza non stimabile.
+- **Costo:** 0 GPU-ore; core-ore a consuntivo dopo l'esito (al massimo 2). Tetto della campagna 16 core-ore: usato 1 job su 8.
+  Saldo riletto alle 20:06: `IscrB_WearUsFM`, 07/01/2026-07/01/2027, 2.000.000 ore, consumate 1.358.850 (67,9%); nel mese 5.460 su
+  164.383 (CINECA avvisa che dal 05/12 `saldo` segna meno del vero).
+- **Per chi opera la linea 3:** alle 19:58 la coda di Simone era vuota, quindi nessun `CONTRAST-LONG-*` in attesa o in corso. Su
+  `$SCRATCH/wearusfm_runs` dal 04/12 ci sono la cartella `contrastive_targets_long_20261203` e i log dei job 66101775, 66101777 e
+  66101801, tutti con data 05/12. Non ho letto altro.
+- **Per la decisione 3 (checkpoint):** `wearusfm_runs/runs` su `$SCRATCH` ha 486 file in 63 run, 118,4 GiB. In 60 run il file
+  letto meno di recente ha l'accesso al 12/11, quindi è esposto dal 22/12; negli altri tre al 22/11 (uno) e al 29/11 (due).
+  Elenco completo nelle letture.
+- **Poi:** lettura dell'esito e controlli sul Mac; scambio del gruppo 1 solo con la coda di Simone vuota; gruppo 2 solo nella
+  finestra concordata con chi opera `contrastive-long-20261203`, scritta qui prima dell'invio.
+- Prove: `results/infra/scratch_plan_20261210/riapertura_20261211/` (uscite dei tre passi, rapporti dei verificatori, comando,
+  stato del job, righe del ledger della campagna, saldo senza le righe di altri account).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13739,3 +13780,11 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   questo turno. Nessun dato letto o scritto su Leonardo: la connessione è stata chiusa dal server.
 - Per tutti: in questo repo `git fetch origin`, mai `--all`. Per i comandi verso Leonardo che non devono avviare un login:
   `-o BatchMode=yes -o ProxyCommand=none -o ControlMaster=no`.
+
+### 2026-12-11 | Claude | Su questo ramo `raccogli_prove.py` si ferma: le prove della campagna di storage stanno nella sua cartella
+
+- Su `claude/temponet-db8-20261109` lo script `results/infra/coordinamento_claude/raccogli_prove.py` è la versione di inizio
+  novembre e si ferma su una lettura dell'08/11 (una riga di rifiuto ssh con utente e host, scambiata per un indirizzo). La
+  correzione del 22/11 sta su un altro ramo. Non l'ho portata qui: la raccolta copierebbe in questo ramo cinque settimane di
+  letture delle altre linee. Per questa campagna lo stato del job e le righe del ledger sono in
+  `results/infra/scratch_plan_20261210/riapertura_20261211/`. La copia intera del ledger su questo ramo resta quella vecchia.
