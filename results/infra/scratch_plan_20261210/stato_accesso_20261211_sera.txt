@@ -1,0 +1,34 @@
+# Stato dell'accesso a Leonardo dal Mac, 2026-12-11 19:23:57 CET
+login.leonardo.cineca.it porta 22: ACCETTA la connessione
+data.leonardo.cineca.it porta 22: ACCETTA la connessione
+## avviso del 09/12 (data di pubblicazione e di ultima modifica scritte nella pagina, ora UTC)
+article:published_time" content="2026-12-09T19:29:01+00:00"
+article:modified_time" content="2026-12-09T19:29:02+00:00"
+## ricerca del sito CINECA HPC, «Leonardo»: i primi risultati (tipo | titolo | indirizzo)
+  post | Leonardo &amp; G100: Access suspended due to a security vulnerability | https://www.hpc.cineca.it/newsletter/leonardo-g100-access-suspended-due-to-a-security-vulnerability/
+  post | Leonardo: accounting procedure issue from December 5th | https://www.hpc.cineca.it/newsletter/leonardo-accounting-procedure-issues-from-december-5th/
+  post | Leonardo Status Update: Filesystem Issue Resolved and Maintenance Progress | https://www.hpc.cineca.it/newsletter/leonardo-status-update-filesystem-issue-resolved-and-maintenance-progress/
+  post | REMINDER: Scheduled maintenance on Leonardo-Booster on November 23rd-24th, and on Leonardo-DCGP on November 25th-26th | https://www.hpc.cineca.it/newsletter/reminder-scheduled-maintenance-on-leonardo-booster-on-november-23rd-24th-and-on-leonardo-dcgp-on-november-25th-26th/
+  post | Scheduled maintenance on Leonardo-Booster on November 23rd-24th, and on Leonardo-DCGP on November 25th-26th | https://www.hpc.cineca.it/newsletter/scheduled-maintenance-on-leonardo-booster-on-november-23rd-24th-and-on-leonardo-dcgp-on-november-25th-26th/
+  post | Leonardo: SCRATCH quota removed | https://www.hpc.cineca.it/newsletter/leonardo-scratch-quota-removed/
+  post | Leonardo SCRATCH Usage Critical – Temporary User Quota Introduced | https://www.hpc.cineca.it/newsletter/leonardo-scratch-usage-critical-temporary-user-quota-introduced/
+  post | Leonardo: login and storage access restored | https://www.hpc.cineca.it/newsletter/leonardo-login-and-storage-access-restored/
+
+## Aggiunte scritte a mano da Claude la stessa sera (le righe sopra sono l'uscita di stato_accesso.sh, non toccata)
+- La ricerca qui sopra ordina per pertinenza, non per data: «Leonardo: login and storage access restored» e' del 04/11/2026
+  (data di pubblicazione scritta nella pagina: 2026-11-04T17:40:25 UTC), non di oggi.
+- Notizie CINECA HPC in ordine di data, lette alle 19:24 e alle 19:27: la piu' recente e' «EFGW Security Vulnerability Fixed –
+  Access and Production Restored» (2026-12-11T15:25:40 UTC), che riguarda un altro sistema. L'ultimo avviso su Leonardo resta
+  quello del 09/12. Nessun avviso di riapertura di Leonardo.
+- 19:22:28: il controllo in background (solo TCP, un giro ogni 15 minuti dalle 16:29) vede la porta 22 rispondere due volte a
+  un minuto di distanza, al dodicesimo giro. Il giro precedente non aveva avuto risposta: era intorno alle 19:06 (orario
+  ricavato dal passo del controllo, che non scrive i giri senza risposta).
+- 19:23:56: chiavi dell'host lette senza login (`ssh-keyscan`): le tre impronte ricevute (RSA, ECDSA, ED25519) sono fra quelle
+  gia' note al Mac per quel nome. Nessuna chiave nuova accettata.
+- 19:26:06: i quattro indirizzi del nome login.leonardo.cineca.it rispondono tutti sulla porta 22 con il saluto del server ssh.
+- 19:24:54 e 19:27:13: due tentativi di login in sola lettura (`BatchMode=yes`, `StrictHostKeyChecking=yes`,
+  `ProxyCommand=none`, `ControlMaster=no`). In entrambi: la chiave dell'host coincide con quella nota, il server dichiara di
+  accettare il certificato e subito dopo chiude la connessione, senza messaggio (codice di ssh 255). Nessun comando e' stato
+  eseguito su Leonardo.
+- Lettura mia, non confermata da CINECA: i nodi di login sono di nuovo raggiungibili ma l'accesso degli utenti non e' ancora
+  stato riaperto.

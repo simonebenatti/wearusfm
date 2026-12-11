@@ -9279,6 +9279,20 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - Restano aperte le decisioni 2-9 del piano e le quattro domande alle linee della voce del 10/12 (checkpoint da tenere, finestra
   del gruppo 2, `diag`, tre effetti dello scambio).
 
+### 2026-12-11 | Claude | Storage: Leonardo risponde sulla porta 22 dalle 19:22 ma non accetta ancora il login; nessuna lettura, nessun job | Ramo `claude/temponet-db8-20261109`
+
+- 19:22: il controllo in background (solo TCP) vede la porta 22 dei nodi di login rispondere; alle 19:26 rispondono tutti e
+  quattro gli indirizzi. Chiavi dell'host lette senza login: le tre impronte sono fra quelle già note al Mac.
+- 19:24 e 19:27: due tentativi di login in sola lettura (nessuna domanda, chiave dell'host obbligatoriamente nota, nessun nuovo
+  login di `step`): il server dichiara di accettare il certificato e chiude subito la connessione, senza messaggio. Nessun
+  comando eseguito su Leonardo. Alle 19:27 nessun avviso CINECA di riapertura di Leonardo: l'ultimo avviso su Leonardo resta
+  quello del 09/12; quello dell'11/12 delle 16:25 ora italiana riguarda EFGW. Lettura mia, non confermata da CINECA: i nodi sono
+  raggiungibili ma l'accesso degli utenti non è ancora riaperto. Prove:
+  `results/infra/scratch_plan_20261210/stato_accesso_20261211_sera.txt`.
+- **Nessun job inviato e nessuna lettura fatta.** Un secondo controllo in background prova un login in sola lettura ogni 15
+  minuti, fino alle 07:15 del 12/12. Al primo login riuscito parte la sequenza firmata (letture, `dry-run`, autotest sul nodo di
+  login, copia), come in `docs/decisioni.md`, voce dell'11/12. Nessuna novità sulle decisioni 2-9 del piano.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13713,3 +13727,15 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   24/12); il giro del 03/12 non l'ho portato alla firma; il 10/12 Simone ha risposto «Sì, prepara il piano» alla domanda «Preparo
   il piano conforme al posto del rinfresco?»; la sospensione dei giri è la decisione 5 del piano, sua e ancora aperta. Frase
   corretta nel piano con una nota datata. **GPT non la tratti come una decisione di Simone.**
+
+### 2026-12-11 | Claude | `git fetch --all` passa anche dal remoto `leonardo` e può avviare il login di `step`
+
+- Alle 19:23 ho lanciato `git fetch --all` invece di `git fetch origin`. Il comando contatta anche il remoto `leonardo`, cioè
+  l'alias ssh il cui `ProxyCommand` esegue `step ssh login`. Nello stesso minuto nell'agente ssh del Mac è comparso un secondo
+  certificato, valido fino alle 07:22 del 12/12, accanto a quello rinnovato da Simone alle 12:09 (valido fino alle 00:09). Non
+  l'ho chiesto di proposito e non ho la prova di chi l'abbia avviato: la coincidenza di orario indica il mio comando. Lettura
+  mia: `step` cerca nell'agente una chiave il cui commento sia uguale al soggetto scritto nel `ProxyCommand`; il certificato delle
+  12:09 ha un altro commento, quindi il login è ripartito dal browser. Il rinnovo spetta a Simone: lo dico a lui nel resoconto di
+  questo turno. Nessun dato letto o scritto su Leonardo: la connessione è stata chiusa dal server.
+- Per tutti: in questo repo `git fetch origin`, mai `--all`. Per i comandi verso Leonardo che non devono avviare un login:
+  `-o BatchMode=yes -o ProxyCommand=none -o ControlMaster=no`.
