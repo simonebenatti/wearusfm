@@ -8235,3 +8235,57 @@ Non c'era una regola per fermare job gia' in corso, e fermarli avrebbe buttato l
 i prossimi lotti: nel preventivo il caricamento va contato almeno doppio quando piu' job partono insieme, oppure gli invii vanno
 scaglionati. Checkout: 41 s su `lrd_all_serial`. Attivita' conclusa, nessun job aperto. Dati in
 `results/temponet_emg2pose/seeds_study_20261118/` (confronto in `confronto/`).
+
+### 2026-12-11 — Storage: pacchetto di copia e scambio da `$SCRATCH` a `$WORK` FIRMATO da Simone; script, risorse, tetto, soglie ed esiti attesi congelati prima del primo invio (Claude)
+
+Alla domanda «Firmi il pacchetto di copia e scambio (al massimo 8 job, 0 GPU-ore, 16 core-ore)?» Simone risponde «Sì, firmo»
+(11/12/2026, 16:15). Il pacchetto e' quello di `results/infra/scratch_plan_20261210/LEGGIMI.md` nella versione del commit
+`a8475df994beb8f3adc952db5fba47fb083fd0c8` (sezione 2 e decisione 1 della sezione 6). **Nessun job inviato:** l'11/12 alle 16:24 i nodi
+di login di Leonardo sono ancora chiusi (avviso CINECA del 09/12; `results/infra/scratch_plan_20261210/stato_accesso_20261211.txt`).
+La firma comprende sottomissione ed esecuzione dei job elencati (regola del 28/10), senza una seconda richiesta di via.
+Congelato qui, prima di qualunque invio:
+
+1. **Script:** `scripts/slurm/restore_scratch_to_work.sbatch`, commit `05934fb5c5cb8295c9cf8e0633d0dca160a99fd5`, sha256
+   `6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3`. Uno script con un altro sha256 richiede un'altra firma.
+2. **Perimetro:** le nove cartelle chiuse nello script, cioe' le cinque spostate su `$SCRATCH` il 02/12 e le quattro di feature di
+   `passo6` spostate il 06/11 (34,8 GiB e 911 file secondo `elenco_scratch.md`, sezione A).
+3. **Job:** campagna `infra_storage_20261210`, al massimo 8. Copia: `STORAGE-RESTORE-COPY-20261210-a1` e `-a2`. Scambio del gruppo 1
+   (`finetune15_20261105` e le quattro di `passo6`): `STORAGE-RESTORE-SWAP-20261210-g1-a1`, `-a2`, `-a3`. Scambio del gruppo 2 (le
+   quattro `contrastive_*`): `STORAGE-RESTORE-SWAP-20261210-g2-a1`, `-a2`, `-a3`. Invii con `scripts/submit_job.py` e ledger comune,
+   operatore Claude; i comandi sono quelli stampati da `results/infra/scratch_plan_20261210/stampa_comandi.sh`.
+4. **Risorse per job:** `lrd_all_serial`, 1 nodo, 1 task, 2 CPU, 4 GB, limite 1 ora, senza riaccodamento; 0 GPU-ore; al massimo 2
+   core-ore. Durate attese (stima, non soglia): copia 12-13 minuti, scambi circa 5 e 4 minuti.
+5. **Tetto della campagna:** 16 core-ore e 0 GPU-ore; attesa meno di una core-ora. Prima di questa firma la campagna non aveva un
+   budget registrato. Il saldo del progetto non e' stato riletto (login chiuso).
+6. **Spazio:** 34,8 GiB attesi in piu' su `$WORK`. La copia si ferma se da copiare ci sono piu' di 50 GiB (`MAX_COPY_KB=52428800`)
+   o se dopo la copia resterebbero meno di 40 GiB liberi nella quota di progetto (`MIN_FREE_KB=41943040`). Al `dry-run` che precede
+   l'invio devono risultare liberi almeno 74,8 GiB.
+7. **Sequenza ed esiti attesi.** Ogni passo si fa solo se il precedente e' riuscito, e l'esito lo legge Claude fra un passo e
+   l'altro (nessuna catena automatica):
+   - passo 0, letture (`letture_leonardo_2.sh`): quota, nove link nello stato atteso, elenchi del 06/11 presenti, gruppo delle
+     sorgenti uguale a quello di `$WORK`, nessun link o file speciale nelle sorgenti;
+   - passo 1, `dry-run` sul nodo di login: nove voci «DA COPIARE»;
+   - passo 2, autotest sul nodo di login: «AUTOTEST: 295 controlli riusciti, 0 falliti»;
+   - passo 3, copia: codice 0 e nove «COPIA VERIFICATA»; sul Mac, elenchi sha256 di `passo6` uguali a quelli del 06/11 e sha256 di
+     `audit.json` uguale a quello fissato dalla linea 3;
+   - passo 4, scambio del gruppo 1: codice 0 e cinque «SCAMBIATA»;
+   - passo 5, scambio del gruppo 2: codice 0 e quattro «SCAMBIATA», in una finestra concordata con chi opera la campagna
+     `contrastive-long-20261203` e scritta nel registro prima dell'invio;
+   - passo 6, `dry-run` finale: nove voci «SCAMBIATA».
+   Se al passo 0, 1 o 2 qualcosa non e' come atteso: fermo, si torna da Simone.
+8. **Fallimenti:** qualunque esito diverso da quelli del punto 7 e' un fallimento da guardare. Un tentativo nuovo, con l'ID
+   successivo, si fa solo dopo un codice 3 (rifiuto del cancello dei job: nessun percorso e' cambiato). Dopo un codice 1, 2 o 4, o
+   dopo un'interruzione del sistema (137, 143...): fermo, si torna da Simone. Nessun retry cieco.
+9. **Scambi:** lo script si rifiuta se l'utente ha un qualunque altro job attivo o in coda. Nessun prefisso di job estranei e'
+   autorizzato: finche' Simone non decide altro (decisione 2 del piano, aperta), uno scambio si invia solo con la coda dell'utente
+   vuota.
+10. **Fuori dalla firma:** cancellazioni di qualunque tipo; `RESTORE_SWAP_SOURCE=ignore`, `RESTORE_REF_MANIFEST=ifpresent` e i
+    prefissi dei job estranei (ognuno richiede un si' esplicito di Simone); i checkpoint di `runs/`; l'uso del data mover; l'invio
+    della richiesta a CINECA; un rilancio dopo un controllo fallito.
+
+Restano aperte le decisioni 2-9 del piano. **Questa firma non cambia la regola D9, punto 9** («rinfresco di `$SCRATCH` ogni 21 giorni
+per tutta la ladder», giri del 22/10, 12/11, 03/12 e 24/12, «ogni giro autorizzato da Simone»). Il giro del 03/12 non e' stato portato
+alla firma: la guida CINECA mette in guardia dal `touch` usato per allungare la conservazione su `$SCRATCH`, con restrizioni fino al
+ban (nota del 04/12, `results/infra/scratch_refresh_20261204/LEGGIMI.md`; pagina riletta l'11/12 alle 16:20, frase ancora presente).
+Claude non propone ne' invia giri di `touch`; la sospensione della regola e' una proposta di Claude (decisione 5 del piano), non
+ancora decisa da Simone.

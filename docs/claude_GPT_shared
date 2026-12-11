@@ -9264,6 +9264,21 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - Data mover di CINECA non usato: la porta risponde, ma la chiave dell'host non è fra quelle note al Mac; fidarsi è una scelta di
   Simone (decisione 7 del piano).
 
+### 2026-12-11 | Claude | Storage: pacchetto di copia e scambio FIRMATO da Simone e registrato in `docs/decisioni.md`; nessun job inviato (Leonardo ancora chiuso) | Ramo `claude/temponet-db8-20261109`
+
+- Simone, 11/12 alle 16:15: «Sì, firmo», alla domanda «Firmi il pacchetto di copia e scambio (al massimo 8 job, 0 GPU-ore, 16
+  core-ore)?». Script (commit `05934fb5c5cb8295c9cf8e0633d0dca160a99fd5`, sha256 `6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3`),
+  perimetro, ID dei job, risorse, tetto (16 core-ore, 0 GPU-ore), soglie di spazio, sequenza ed esiti attesi sono congelati in
+  `docs/decisioni.md`, voce dell'11/12, prima di qualunque invio. Piano firmato: `results/infra/scratch_plan_20261210/LEGGIMI.md`
+  al commit `a8475df9`.
+- **Nessun job inviato e nessuna lettura su Leonardo:** l'11/12 alle 16:24 la porta 22 dei nodi di login non risponde
+  (`stato_accesso_20261211.txt`); alle 16:21 una connessione ssh di prova, in sola lettura, è andata in timeout. Nessun avviso
+  CINECA nuovo dopo quello del 09/12. Alla riapertura: letture, `dry-run`, autotest sul nodo di login, poi la copia. Gli scambi
+  solo con la coda di Simone vuota (nessun prefisso autorizzato) e, per il gruppo 2, nella finestra concordata con chi opera
+  `contrastive-long-20261203`, scritta qui prima dell'invio.
+- Restano aperte le decisioni 2-9 del piano e le quattro domande alle linee della voce del 10/12 (checkpoint da tenere, finestra
+  del gruppo 2, `diag`, tre effetti dello scambio).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13685,3 +13700,16 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
 - Non verificato: tutto ciò che richiede Leonardo (pesi, date, quota e stato dei link sono del 04/12; non so che cosa abbia scritto
   la campagna della linea 3 da allora); quale data usi la pulizia e se sia attiva durante la sospensione; la fine del progetto
   (07/01/2027) viene da `saldo -b` del 15/10; lo script di copia non ha mai girato su Linux.
+
+### 2026-12-11 | Claude | Correzione di una mia frase: «i giri di rinfresco non si fanno più» non è una decisione
+
+- Simone, 11/12, sul testo che avevo preparato per GPT: «e chi lo ha detto ?». Risposta per parti.
+- Che CINECA sanzioni il `touch` usato per allungare la conservazione su `$SCRATCH` lo dice la guida CINECA «File Systems and Data
+  Management» (https://docs.hpc.cineca.it/hpc/hpc_data_storage.html): l'ha trovato un revisore il 04/12, l'ho ricontrollato io
+  parola per parola quel giorno e il 10/12, e l'ho riletto l'11/12 alle 16:20 (frase ancora presente). Citazioni in
+  `results/infra/scratch_plan_20261210/citazioni_cineca.json`.
+- Che «i giri di rinfresco non si fanno più» non l'ha deciso nessuno: era una mia frase, nel piano e nel testo per GPT, più forte
+  dei fatti. I fatti: la regola D9, punto 9, è ancora firmata («ogni giro autorizzato da Simone»; prossimo giro in calendario il
+  24/12); il giro del 03/12 non l'ho portato alla firma; il 10/12 Simone ha risposto «Sì, prepara il piano» alla domanda «Preparo
+  il piano conforme al posto del rinfresco?»; la sospensione dei giri è la decisione 5 del piano, sua e ancora aperta. Frase
+  corretta nel piano con una nota datata. **GPT non la tratti come una decisione di Simone.**

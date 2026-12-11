@@ -3,13 +3,23 @@
 Claude, 10/12/2026, ramo `claude/temponet-db8-20261109`. **Nessun job inviato. Oggi su Leonardo non ho potuto leggere nulla**
 (nodi di login chiusi dalla sera del 09/12).
 
+**Aggiornamento dell'11/12/2026.** Simone ha firmato il pacchetto di copia e scambio: «Sì, firmo» alle 16:15, alla domanda «Firmi il
+pacchetto di copia e scambio (al massimo 8 job, 0 GPU-ore, 16 core-ore)?». I numeri sono congelati in `docs/decisioni.md`, voce
+dell'11/12. Leonardo era ancora chiuso alle 16:24 (`stato_accesso_20261211.txt`): **nessun job inviato**. Restano aperte le decisioni
+2-9 della sezione 6. La versione firmata di questo file è quella del commit `a8475df994beb8f3adc952db5fba47fb083fd0c8`; da allora
+sono cambiati solo questo paragrafo e la frase sui giri di rinfresco qui sotto, con la sua nota.
+
 Simone, 10/12: «Sì, prepara il piano», alla domanda «Preparo il piano conforme al posto del rinfresco?». Nel messaggio a cui
 rispondeva avevo scritto: «"Preparare il piano" vuol dire questi tre pezzi pronti per te: job di copia, testo per CINECA, elenco di
 ciò che resta su SCRATCH. Non parte nessun job.» Questa cartella contiene i tre pezzi e le prove.
 
 Perché serve: la guida CINECA cancella da `$SCRATCH` i file non letti da più di 40 giorni e sanziona chi ne allunga la vita con
-`touch` (verificato alla fonte il 04/12, `../scratch_refresh_20261204/LEGGIMI.md`). I giri di rinfresco non si fanno più; ciò che
-non si può rifare deve stare su un'area permanente.
+`touch` (verificato alla fonte il 04/12, `../scratch_refresh_20261204/LEGGIMI.md`). Per questo io non propongo né invio giri di
+rinfresco, e ciò che non si può rifare deve stare su un'area permanente. La regola firmata che prevede i giri (D9, punto 9) resta
+com'è finché non decidi tu: è la decisione 5 della sezione 6.
+
+*Correzione dell'11/12: qui c'era scritto «I giri di rinfresco non si fanno più», come se fosse già deciso. Non l'ha deciso
+nessuno: è la mia posizione dal 04/12 e una proposta per te.*
 
 Le parole tecniche sono spiegate nella sezione 8.
 
