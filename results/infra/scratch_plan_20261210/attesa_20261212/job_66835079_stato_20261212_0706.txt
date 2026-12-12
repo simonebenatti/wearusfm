@@ -1,0 +1,19 @@
+2026-12-12 07:06:01 CET
+@@SCONTROL
+   Priority=144142 Nice=0 Account=iscrb_wearusfm QOS=normal
+   JobState=PENDING Reason=ReqNodeNotAvail,_UnavailableNodes:login[08,13] Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A
+   SubmitTime=2026-12-11T20:06:43 EligibleTime=2026-12-11T20:06:43
+   StartTime=Unknown EndTime=Unknown Deadline=N/A
+   Partition=lrd_all_serial AllocNode:Sid=login05-interconnect-1:1596881
+   NumNodes=1-1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=2,mem=4G,node=1,billing=2,gres/tmpfs=10737418240
+@@SQUEUE
+66835079|PENDING|ReqNodeNotAvail, UnavailableNodes:login[08,13]|N/A|144142|2026-12-11T20:06:43
+@@SINFO
+login08|down*|Not responding|2026-12-11T19:27:44
+login13|down*|Not responding|2026-12-11T19:27:45
+@@SINFO_PART
+lrd_all_serial*|up|4:00:00|2|down*
+@@END

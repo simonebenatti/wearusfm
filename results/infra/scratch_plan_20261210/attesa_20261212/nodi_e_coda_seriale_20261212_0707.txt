@@ -1,0 +1,81 @@
+# NOTA: copia filtrata di una lettura in sola lettura sul nodo di login. Tolta la sezione delle prenotazioni
+# (`scontrol show reservation`: nomina altri gruppi; nella lettura grezza nessuna prenotazione nomina login08 o
+# login13) e i codici di colore del terminale nel messaggio del giorno. La lettura grezza resta fuori dal repo.
+2026-12-12 07:07:03 CET
+login02
+@@MOTD
+Welcome to:      _                                    _
+                | |                                  | |
+                | |     ___  ___  _ __   __ _ _ __ __| | ___
+                | |    / _ \/ _ \| '_ \ / _` | '__/ _` |/ _ \
+                | |___|  __/ (_) | | | | (_| | | | (_| | (_) |
+                |______\___|\___/|_| |_|\__,_|_|  \__,_|\___/
+               
+*********************************************************************************
+* Red Hat Enterprise Linux 8.7 (Ootpa)                                          *
+*                                                                               *
+* Booster module:                                                               *
+* Atos Bull Sequana X2135 "Da Vinci" Blade                                      *
+* 3456 compute nodes with:                                                      *
+*       - 32 cores Ice Lake at 2.60 GHz                                         *
+*       - 4 x NVIDIA Ampere A100 GPUs, 64GB                                     *
+*       - 512 GB RAM                                                            *
+*                                                                               *
+* DataCentric General Purpose module (DCGP):                                    *
+* Atos BullSequana X2140 Blade                                                  *
+* 1536 compute nodes with:                                                      *
+*       - 2x56 cores Intel Sapphire Rapids at 2.00 GHz                          *
+*       - 512 GB RAM                                                            *
+*                                                                               *
+* Internal Network: 200G HDR Infiniband Dragonfly+                              *
+* SLURM 25.05                                                                   *
+*                                                                               *
+* For a guide on Leonardo:                                                      *
+* - https://docs.hpc.cineca.it/hpc/leonardo.html                                *
+* - man leonardo                                                                *
+* For support: superc@cineca.it                                                 *
+*********************************************************************************
+IN EVIDENCE:
+  - A new personal area $PUBLIC is available to share installations and/or
+    data. Please, keep in mind that the $PUBLIC directory is by default open
+    to everybody on the cluster, and your files are visible to all users.
+  - The automatic cleaning procedure for $SCRATCH is active. Each day all files 
+    older than 40 days will be removed.
+  - Foldspace: Browser-based access to compute nodes is now available. https://docs.hpc.cineca.it/foldspace/foldspace.html
+  - Spack module is available to customize your software environment. 
+    "module av spack" to list the available versions and 
+    "module load spack/<version>" to use a specific one
+===============================================================================
+ WARNING: 
+ - The backup service on the $HOME area is temporarily suspended
+===============================================================================
+@@NODI
+NodeName=login08 Arch=x86_64 CoresPerSocket=32 
+   State=DOWN+NOT_RESPONDING ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=lrd_all_serial 
+   BootTime=None SlurmdStartTime=2026-12-03T11:48:49
+   LastBusyTime=2026-12-11T19:14:18 ResumeAfterTime=None
+   Reason=Not responding [slurm@2026-12-11T19:27:44]
+NodeName=login13 Arch=x86_64 CoresPerSocket=32 
+   State=DOWN+NOT_RESPONDING ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=lrd_all_serial 
+   BootTime=None SlurmdStartTime=2026-12-03T11:48:50
+   LastBusyTime=2026-12-11T19:14:18 ResumeAfterTime=None
+   Reason=Not responding [slurm@2026-12-11T19:27:45]
+@@PARTIZIONI
+boost_usr_prod|up|1-00:00:00|2977/52/1/3030
+dcgp_usr_prod|up|1-00:00:00|798/537/1/1336
+lrd_all_viz|up|12:00:00|2/1/12/15
+lrd_all_serial*|up|4:00:00|0/0/2/2
+@@CODA_SERIALE
+      9 PENDING|BeginTime
+     43 PENDING|Dependency
+     14 PENDING|JobHeldUser
+      1 PENDING|Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions
+      5 PENDING|None
+     69 PENDING|Priority
+      1 PENDING|ReqNodeNotAvail, Reserved for maintenance
+     52 PENDING|ReqNodeNotAvail, UnavailableNodes:login[08,13]
+@@PRENOTAZIONI
+(sezione omessa: vedi la nota in testa; righe della sezione che nominano nodi di login: 0)
+@@END

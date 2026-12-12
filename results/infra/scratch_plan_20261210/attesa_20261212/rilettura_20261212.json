@@ -1,0 +1,1235 @@
+{
+ "_nota": "Rapporti dei quattro lettori in sola lettura del 12/12 (workflow rilettura-voce-attesa-20261212), sulla bozza CORRETTA dopo il primo giro, sulla nota LEGGIMI.md e sugli strumenti rivisti. Copia filtrata: 0 nomi di altri sistemi e 0 prefissi di job di un altro progetto sostituiti con un segnaposto. `_conteggi` e `_totale` sono calcolati dalle liste dei controlli. Che cosa e' stato corretto dopo: LEGGIMI.md di questa cartella.",
+ "_conteggi": {
+  "voce": {
+   "controlli": 48,
+   "OK": 39,
+   "DUBBIO": 7,
+   "ERRORE": 2
+  },
+  "leggimi": {
+   "controlli": 45,
+   "OK": 37,
+   "DUBBIO": 7,
+   "ERRORE": 1
+  },
+  "attesa": {
+   "controlli": 32,
+   "OK": 17,
+   "DUBBIO": 14,
+   "ERRORE": 1
+  },
+  "comparatore": {
+   "controlli": 24,
+   "OK": 17,
+   "DUBBIO": 7,
+   "ERRORE": 0
+  }
+ },
+ "_totale": {
+  "controlli": 149,
+  "OK": 110,
+  "DUBBIO": 35,
+  "ERRORE": 4
+ },
+ "voce": {
+  "verdetto": "NON_CONFORME",
+  "sintesi": "Totali: 48 controlli, 39 OK, 7 DUBBIO, 2 ERRORE. Tutti i numeri della bozza tornano: 194 = 9+43+14+1+5+69+1+52; quota 946.093.752 su 1.073.741.824 kB, con 127.648.072 kB liberi (121,7 GiB) e 136 kB di differenza dalle 19:58 dell'11/12; boost_usr_prod 2977/52/1/3030; 26 casi di prova; 160 = 115+40+5 (somma delle otto righe della tabella: 160, 115, 40, 5). Gli orari tornano tutti. Il 07:12:40 e il 07:29:37 sono in attesa_20261212.txt, il 07:22:20 e il 07:22:42 anche. Il 18:12 è 17:12:52 UTC più un'ora. Le frasi sul comportamento dello script e su leonardo_watch.py sono confermate dal codice. Il numero 86 degli script non l'ho potuto verificare: non ho un motivo concreto per dubitarne, quindi non l'ho contato fra i controlli. Da correggere prima di pubblicare, in ordine di gravità. (1) Sezione 1, «Cosa ho fatto»: «1 job degli 8 del punto 5» è sbagliato. Il limite di 8 job è al punto 3 del testo firmato (docs/decisioni.md riga 8252). Il punto 5 (riga 8258) parla solo di 16 core-ore e 0 GPU-ore. Anche attesa_20261212/LEGGIMI.md riga 82 ripete «punto 5». (2) attesa_20261212/LEGGIMI.md riga 89 scrive che il job 66191620 è durato «5 minuti». La lettura (job_senza_gpu_su_boost_20261212_0709.txt riga 7) dice 00:00:05, cioè 5 secondi, come nella bozza. La bozza ha ragione, ma LEGGIMI.md è fra le prove da pubblicare e va corretto. (3) Sezione 1, «Se i nodi seriali non tornano»: «se partisse dopo una copia non riuscita farebbe lui un tentativo» vale solo se la copia fallita non ha lasciato nulla (per esempio un codice 3). Se resta una copia provvisoria senza ricevuta, lo script rifiuta con codice 1 (righe 324-325, 497; prova dell'autotest alla riga 815). Va precisato. (4) Sezione 1, «Prossimi passi (quelli firmati)»: la riga nel registro con l'ora prima dello scambio del gruppo 1 non è nel testo firmato. Il punto 7 la chiede solo per il gruppo 2, e LEGGIMI.md riga 114 la presenta come impegno proprio («critico b2»). Va marcata come impegno mio. (5) La frase sul «lunedì 14/12» nel piano (riga 296) è legata alla domanda sul data mover se il login fosse ancora chiuso, e il login è ormai riaperto. Non è un «termine per decidere». (6) Frasi che dicono più di quanto i file provano: «un job di copia per quelli userebbe la stessa partizione» (nessun file lo dice); «ogni job seriale resta in coda» (è un'inferenza dai 194 job in coda); «Budget Free» (viene dal piano, non dalla pagina CINECA); QoS e partizione del job 66191620 (stanno solo nel ramo worktree-claude-training-engine, non nei file che ho letto). Limite della lettura: del file dello script ho letto le righe 1-926 (file letto per intero salvo la parte finale dell'autotest, dopo la riga 926).",
+  "controlli": [
+   {
+    "id": "C01",
+    "affermazione": "Job 66835079 PENDING, motivo ReqNodeNotAvail UnavailableNodes:login[08,13], partenza prevista Unknown",
+    "esito": "OK",
+    "fonte": "results/infra/scratch_plan_20261210/attesa_20261212/job_66835079_stato_20261212_0706.txt righe 4 e 8",
+    "citazione": "JobState=PENDING Reason=ReqNodeNotAvail,_UnavailableNodes:login[08,13]",
+    "nota": "StartTime=Unknown alla riga 8. Anche squeue riga 13."
+   },
+   {
+    "id": "C02",
+    "affermazione": "Mai partito: nessun nodo assegnato, durata 00:00:00",
+    "esito": "OK",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt riga 6",
+    "citazione": "66835079|STORAGE-RESTORE-COPY-20261210-a1|PENDING|0:0|2026-12-11T20:06:43|Unknown|Unknown|00:00:00|0|4G|None assigned|lrd_all_serial",
+    "nota": "Anche TotalCPU 00:00:00 alla riga 9, quindi 0 core-ore."
+   },
+   {
+    "id": "C03",
+    "affermazione": "Log del job e cartella delle ricevute assenti",
+    "esito": "OK",
+    "fonte": "esito_copia...0706.txt righe 14 e 16",
+    "citazione": "ASSENTE: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/restore_scratch_to_work_66835079.out",
+    "nota": "Riga 16: ASSENTE anche la cartella storage_restore_20261210."
+   },
+   {
+    "id": "C04",
+    "affermazione": "Le nove voci sono ancora link verso $SCRATCH; per ogni voce `ls -d <voce>*` restituisce solo il link",
+    "esito": "OK",
+    "fonte": "esito_copia...0706.txt righe 19-37; attesa_20261212/LEGGIMI.md righe 25-30",
+    "citazione": "ACCANTO|wearusfm_runs/results/finetune15_20261105|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/finetune15_20261105",
+    "nota": "Conto: 9 righe VOCE e 9 righe ACCANTO, tutte di tipo link. Il comando `ls -d <voce>*` è descritto in LEGGIMI.md riga 28, non nel file dell'esito."
+   },
+   {
+    "id": "C05",
+    "affermazione": "Quota di progetto 946.093.752 kB usati su 1.073.741.824",
+    "esito": "OK",
+    "fonte": "esito_copia...0706.txt riga 40",
+    "citazione": "946093752  1073741824       0       - 1010578       0       0       -",
+    "nota": "Primo numero = usati, secondo = quota."
+   },
+   {
+    "id": "C06",
+    "affermazione": "121,7 GiB liberi",
+    "esito": "OK",
+    "fonte": "esito_copia...0706.txt riga 40",
+    "citazione": "946093752  1073741824",
+    "nota": "Conto: 1.073.741.824 - 946.093.752 = 127.648.072 kB; diviso 1.048.576 = 121,74 GiB."
+   },
+   {
+    "id": "C07",
+    "affermazione": "136 kB in più della lettura delle 19:58 dell'11/12",
+    "esito": "OK",
+    "fonte": "riapertura_20261211/passo0_letture_20261211.txt riga 6 (letture delle 19:58:45)",
+    "citazione": "946093616  1073741824       0       - 1010560       0       0       -",
+    "nota": "Conto: 946.093.752 - 946.093.616 = 136."
+   },
+   {
+    "id": "C08",
+    "affermazione": "Nella coda dell'utente c'è solo questo job",
+    "esito": "OK",
+    "fonte": "esito_copia...0706.txt righe 11-12",
+    "citazione": "job attivi dell'utente: 1",
+    "nota": "Vale per la lettura delle 07:05:55."
+   },
+   {
+    "id": "C09",
+    "affermazione": "login08 e login13 DOWN+NOT_RESPONDING; «Not responding» dalle 19:27:44 e 19:27:45; LastBusyTime 19:14:18; lrd_all_serial ha solo due nodi",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 53-64; partizioni_e_code_20261212_0707.txt riga 13",
+    "citazione": "Reason=Not responding [slurm@2026-12-11T19:27:44]",
+    "nota": "login13: 19:27:45 (riga 64). LastBusyTime=2026-12-11T19:14:18 su entrambi. Nodes=login[08,13], TotalNodes=2."
+   },
+   {
+    "id": "C10",
+    "affermazione": "Partizione up con 0 nodi in uso, 0 liberi, 2 non disponibili",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt riga 69",
+    "citazione": "lrd_all_serial*|up|4:00:00|0/0/2/2",
+    "nota": "Formato allocati/liberi/altri/totale."
+   },
+   {
+    "id": "C11",
+    "affermazione": "194 job in coda alle 07:07 e nessuno in esecuzione; ripartizione 52/69/43/14/9/5/1/1",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 71-78",
+    "citazione": "     52 PENDING|ReqNodeNotAvail, UnavailableNodes:login[08,13]",
+    "nota": "Conto: 9+43=52; +14=66; +1=67; +5=72; +69=141; +1=142; +52=194. Tutte le righe sono PENDING e i nodi allocati sono 0. Le sei etichette (Priority, Dependency, JobHeldUser, BeginTime, None, Nodes required..., Reserved for maintenance) coincidono con quelle della bozza."
+   },
+   {
+    "id": "C12",
+    "affermazione": "boost_usr_prod 2.977 nodi occupati, 52 liberi, 1 non disponibile su 3.030",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt riga 66",
+    "citazione": "boost_usr_prod|up|1-00:00:00|2977/52/1/3030",
+    "nota": "Conto: 2977+52+1 = 3030."
+   },
+   {
+    "id": "C13",
+    "affermazione": "Nella lettura grezza delle prenotazioni nessuna riga nomina i nodi di login",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 1-3 e 80",
+    "citazione": "(sezione omessa: vedi la nota in testa; righe della sezione che nominano nodi di login: 0)",
+    "nota": "La lettura grezza non è fra le fonti. La copia dice di averla filtrata e di aver contato 0 righe."
+   },
+   {
+    "id": "C14",
+    "affermazione": "Il messaggio del giorno non parla dei nodi; ultimo avviso CINECA «Leonardo: reopening to production» delle 18:12 dell'11/12, riletto alle 07:31",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 6-51; avvisi_cineca_20261212.txt righe 1-5",
+    "citazione": "2026-12-11T17:12:52 UTC | Leonardo: reopening to production",
+    "nota": "17:12:52 UTC = 18:12 ora italiana. Riga 1: «Letto alle 2026-12-12 07:31:00». Riga 5: «Avviso piu' recente di qualunque tipo: 2026-12-11T17:12:52 UTC»."
+   },
+   {
+    "id": "C15",
+    "affermazione": "Titolo e testo: «ancora in coda dopo 11 ore»",
+    "esito": "OK",
+    "fonte": "esito_copia...0706.txt righe 2 e 6",
+    "citazione": "2026-12-11T20:06:43",
+    "nota": "Dall'invio (20:06:43) alle letture delle 07:05:55: 10 h 59 min, cioè circa 11 ore."
+   },
+   {
+    "id": "C16",
+    "affermazione": "La voce firmata non dice che fare di un job che resta in coda; fissa lrd_all_serial (punto 4); mette fuori firma le «cancellazioni di qualunque tipo» (punto 10)",
+    "esito": "OK",
+    "fonte": "docs/decisioni.md righe 8256 e 8282",
+    "citazione": "**Fuori dalla firma:** cancellazioni di qualunque tipo;",
+    "nota": "Riga 8256: «`lrd_all_serial`, 1 nodo, 1 task, 2 CPU, 4 GB, limite 1 ora». Ho letto 8236-8295 e non c'è nessuna disposizione su un job rimasto in coda. Il punto 8 (riga 8276) tratta solo gli esiti di job partiti. La bozza marca la conclusione come «lettura mia»."
+   },
+   {
+    "id": "C17",
+    "affermazione": "«Usato 1 job degli 8 del punto 5»",
+    "esito": "ERRORE",
+    "fonte": "docs/decisioni.md righe 8252 e 8258",
+    "citazione": "3. **Job:** campagna `infra_storage_20261210`, al massimo 8.",
+    "nota": "Il limite di 8 job è al punto 3. Il punto 5 (riga 8258) dice solo «16 core-ore e 0 GPU-ore». Correggere in «punto 3». Lo stesso errore è in attesa_20261212/LEGGIMI.md riga 82."
+   },
+   {
+    "id": "C18",
+    "affermazione": "Il controllo della notte (leonardo_watch.py, una lettura ogni 5 minuti) è uscito con codice 3 dopo il giro delle 07:05:22, al limite di 11 ore, senza errori ssh",
+    "esito": "OK",
+    "fonte": "attesa_notte_20261211_12.txt righe 3-10; scripts/leonardo_watch.py righe 134-137",
+    "citazione": "{\"started\": 1797016030.594197, \"last\": {\"66835079\": \"PENDING|None\"}, \"ssh_failures\": 0}",
+    "nota": "«ogni 300 s», «--max-seconds 39600». Conto: 39600 s = 11 h. Il codice 3 con «ancora in attesa» è alle righe 136-137 dello script. L'uscita dopo il giro delle 07:05:22 torna: a quel giro il tempo dall'avvio è circa 39.492 s, +300 = 39.792, più di 39.600. La bozza non indica l'ora esatta dell'uscita, ed è giusto."
+   },
+   {
+    "id": "C19",
+    "affermazione": "aspetta_esito_job.py: avviato alle 07:12:40 (prima lettura PENDING); dalle 07:22:42 scrive «nessun certificato ssh valido»; riavviato alle 07:29:37; scadenza 07:00 del 13/12; una lettura ogni 5 minuti",
+    "esito": "OK",
+    "fonte": "attesa_20261212.txt righe 1-6; attesa_20261212/LEGGIMI.md righe 34-37",
+    "citazione": "2026-12-12 07:22:42  nessun certificato ssh valido nell'agente: nessun tentativo di login, aspetto il rinnovo",
+    "nota": "Riga 1: «un giro ogni 5 minuti; scadenza 2026-12-13 07:00:00». Riga 3: 07:12:41 PENDING. Riga 5: 07:29:37."
+   },
+   {
+    "id": "C20",
+    "affermazione": "Prova senza Leonardo: 26 casi, 26 come attesi",
+    "esito": "OK",
+    "fonte": "prova_aspetta_esito_20261212.txt riga 28",
+    "citazione": "prova dell'attesa: 26 casi come attesi, 0 no",
+    "nota": "Conto delle righe «ok»: righe 2-27 = 26."
+   },
+   {
+    "id": "C21",
+    "affermazione": "Negli 8 casi senza un certificato utilizzabile il comando ssh non viene mai chiamato",
+    "esito": "OK",
+    "fonte": "prova_aspetta_esito_20261212.txt righe 2-8, 24-27",
+    "citazione": "ok       scaduto: codice 10 (atteso 10); chiamate ssh 0 (attese 0)",
+    "nota": "Conto dei casi con 0 chiamate ssh: 10. Otto riguardano il certificato: scaduto, futuro, in_scadenza, entro_il_margine, senza_scadenza_leggibile, agente_vuoto, solo_chiave, scadenza_passata_senza_certificato. Gli altri due sono job_non_numerico e wrapper_mancante. Che questi otto siano «senza certificato utilizzabile» lo deduco dai nomi, perché lo strumento non è fra le fonti. «ripresa_dopo_il_rinnovo» riga 26: codice 0, 1 chiamata."
+   },
+   {
+    "id": "C22",
+    "affermazione": "Il certificato nell'agente è scaduto alle 07:22:20 e non c'è una connessione condivisa aperta",
+    "esito": "OK",
+    "fonte": "attesa_20261212.txt riga 2; connessione_condivisa_20261212.txt righe 1-3",
+    "citazione": "certificato ssh valido fino alle 2026-12-12 07:22:20: riprendo le letture",
+    "nota": "Riga 3 della prova: «No such file or directory», letto a 07:30:06."
+   },
+   {
+    "id": "C23",
+    "affermazione": "Lo script non controlla né la partizione né il nome del nodo; la partizione sta nell'intestazione (#SBATCH -p) e nella riga di sbatch",
+    "esito": "OK",
+    "fonte": "scripts/slurm/restore_scratch_to_work.sbatch righe 3 e 88-92 (e lettura fino alla riga 926)",
+    "citazione": "#SBATCH -p lrd_all_serial",
+    "nota": "Riga 3. Riga 90 (commento d'uso): «-- --partition=lrd_all_serial». L'hostname compare solo nel log e nelle ricevute (righe 481, 611). Non ho trovato nessun controllo su partizione o nodo. Non ho letto il file dopo la riga 926: sono prove dell'autotest. La riga di sbatch vera sta in stampa_comandi.sh, non fra le fonti."
+   },
+   {
+    "id": "C24",
+    "affermazione": "QoS dell'account: normal, boost_qos_dbg (30 minuti), boost_qos_lprod, boost_qos_bprod (minimo 65 nodi)",
+    "esito": "OK",
+    "fonte": "partizioni_e_code_20261212_0707.txt righe 50-55",
+    "citazione": "boost_qos_bprod|60|1-00:00:00|node=256|||cpu=2080,gres/gpu=260,mem=31280G,node=65|node=256|DenyOnLimit,PartitionMaxNodes",
+    "nota": "Riga 50: «boost_qos_bprod,boost_qos_dbg,boost_qos_lprod,normal». dbg: 00:30:00, meno dell'ora firmata (punto 4: limite 1 ora). Il 65 è nel campo mintres."
+   },
+   {
+    "id": "C25",
+    "affermazione": "Job 66191620 SONDA-SACCT-NODO-20261203: senza GPU, 1 core, 2 GB, 5 secondi, COMPLETED",
+    "esito": "OK",
+    "fonte": "job_senza_gpu_su_boost_20261212_0709.txt riga 7",
+    "citazione": "66191620|SONDA-SACCT-NODO-20261203|billing=1,cpu=1,mem=2G,node=1|COMPLETED|00:00:05|billing=1,cpu=1,mem=2G,node=1",
+    "nota": "Riga 8-9: conteggio 1. Il tempo è 5 secondi, non 5 minuti (vedi C47)."
+   },
+   {
+    "id": "C26",
+    "affermazione": "Il job 66191620 è passato in partizione boost e in boost_qos_dbg (dalla voce del 04/12 su altro ramo, commit 9cd11feb)",
+    "esito": "DUBBIO",
+    "fonte": "job_senza_gpu_su_boost_20261212_0709.txt (sezione CPU_SOLO_BOOST); attesa_20261212/LEGGIMI.md righe 89-91",
+    "citazione": "@@CPU_SOLO_BOOST",
+    "nota": "Nei file letti il nome della sezione fa pensare a boost, ma la QoS non è scritta. Il riferimento al ramo worktree-claude-training-engine e al commit 9cd11feb non è verificabile qui. La bozza lo dichiara come fonte. Resta da leggere in quella voce."
+   },
+   {
+    "id": "C27",
+    "affermazione": "L'autotest non prova lfs e squeue perché in prova quota e coda sono finte; se non rispondono il job si ferma prima di copiare, con codice 1 (quota) o 3 (coda)",
+    "esito": "OK",
+    "fonte": "restore_scratch_to_work.sbatch righe 229, 238-254, 499, 508",
+    "citazione": "free=$(free_kb) || { echo \"FALLITA la lettura della quota (valori assenti o inaffidabili): nessuna copia eseguita\"; return 1; }",
+    "nota": "Riga 499: «la coda non risponde: copia rifiutata, nulla e' cambiato» con return 3. Righe 239-241 e 247-251: `if [ \"$TEST\" = 1 ]` ramo finto."
+   },
+   {
+    "id": "C28",
+    "affermazione": "Un job della campagna in coda blocca lo scambio",
+    "esito": "OK",
+    "fonte": "restore_scratch_to_work.sbatch righe 260-273",
+    "citazione": "if ($2 ~ camp || !ignored($2)) print $2 \" (\" st \")\"",
+    "nota": "Solo COMPLETING è escluso (riga 270): un job PENDING della campagna blocca, e la campagna non si può dichiarare estranea. Il «dopo» riga 295-305 restituisce 3."
+   },
+   {
+    "id": "C29",
+    "affermazione": "Se il job partisse dopo una copia riuscita uscirebbe con 0 e «niente da copiare»",
+    "esito": "OK",
+    "fonte": "restore_scratch_to_work.sbatch riga 498",
+    "citazione": "if [ \"$N_A\" -eq 0 ]; then echo \"=== niente da copiare (copiate=$N_B scambiate=$N_C) ===\"; return 0; fi",
+    "nota": "Dopo una copia verificata le voci sono nello stato B, quindi N_A=0 e N_X=0."
+   },
+   {
+    "id": "C30",
+    "affermazione": "«se partisse dopo una copia non riuscita farebbe lui un tentativo che nessuno ha deciso»",
+    "esito": "DUBBIO",
+    "fonte": "restore_scratch_to_work.sbatch righe 323-326, 497; autotest riga 815",
+    "citazione": "ST_MSG=\"copia provvisoria presente senza ricevuta valida (tentativo non concluso): $stage\"",
+    "nota": "Se la copia fallita ha lasciato una copia provvisoria, lo stato è X e il job esce con 1 («voci rifiutate: nessuna copia eseguita»), senza un nuovo tentativo. La frase è giusta solo se il fallimento non ha lasciato nulla (per esempio un codice 3 o un controllo fermato prima di `cp`, riga 422). Va precisato."
+   },
+   {
+    "id": "C31",
+    "affermazione": "Due job vivi contano 2 degli 8 invii",
+    "esito": "OK",
+    "fonte": "docs/decisioni.md righe 8241, 8252",
+    "citazione": "3. **Job:** campagna `infra_storage_20261210`, al massimo 8.",
+    "nota": "È un'interpretazione sul conteggio, coerente col tetto di 8 job (vedi C17 per il numero del punto)."
+   },
+   {
+    "id": "C32",
+    "affermazione": "«Budget Free» per la partizione seriale sulla pagina CINECA; per boost_usr_prod non è scritto",
+    "esito": "DUBBIO",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md riga 181",
+    "citazione": "Sulla pagina CINECA la partizione seriale è «Budget Free».",
+    "nota": "La frase è nel piano, non nella pagina CINECA, che non ho letto. Che per boost_usr_prod non sia scritto non si può confermare con i file indicati."
+   },
+   {
+    "id": "C33",
+    "affermazione": "Dal 22/12 è esposto ciò che nessuno ha letto dopo il 12/11 (guida CINECA: ultimo accesso a 40 giorni)",
+    "esito": "OK",
+    "fonte": "results/infra/scratch_plan_20261210/elenco_scratch.md righe 12-14; LEGGIMI.md riga 49",
+    "citazione": "ciò che nessun job ha letto da allora è esposto **dal 22/12**",
+    "nota": "Riga 12: «not accessed for more than 40 days». Conto: 12/11 + 40 giorni = 22/12."
+   },
+   {
+    "id": "C34",
+    "affermazione": "Dal 15/12 sarebbe esposta finetune15_20261105 (2,6 GiB; 24 fit, 197,3 GPU-ore) solo se la pulizia guardasse la data di modifica; l'accesso è del 02/12",
+    "esito": "OK",
+    "fonte": "elenco_scratch.md righe 17 e 35; LEGGIMI.md righe 49-50",
+    "citazione": "| `finetune15_20261105` | 2,6 | 110 | 2 (EPN15) | ripetere i 24 fit: 197,3 GPU-ore |",
+    "nota": "Riga 17: modifica del 05/11 (5/11 + 40 = 15/12). LEGGIMI.md riga 50: «la guida dice l'accesso, che è del 02/12»."
+   },
+   {
+    "id": "C35",
+    "affermazione": "Il messaggio del giorno dice «files older than 40 days», senza dire quale data",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 42-43",
+    "citazione": "all files \n    older than 40 days will be removed.",
+    "nota": "La frase va a capo fra «files» e «older»."
+   },
+   {
+    "id": "C36",
+    "affermazione": "Il «lunedì 14/12» è un termine che Claude propone a Simone per decidere",
+    "esito": "DUBBIO",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md righe 295-297",
+    "citazione": "Se **lunedì 14/12** il login è ancora chiuso torno da te con questa sola domanda",
+    "nota": "Nel piano 14/12 è la data in cui Claude torna da Simone sulla sola questione del data mover, se il login fosse ancora chiuso, e non una scadenza per decidere. Il 14/12/2026 è un lunedì, e il login è riaperto dall'11/12. Riformulare."
+   },
+   {
+    "id": "C37",
+    "affermazione": "Prossimi passi: esiti attesi (COMPLETED, codice 0, nove «COPIA VERIFICATA»); controlli sul Mac (sha256 di passo6, audit.json); scambio del gruppo 1 con la coda vuota; gruppo 2 in finestra concordata scritta nel registro; poi dry-run con nove «SCAMBIATA»",
+    "esito": "OK",
+    "fonte": "docs/decisioni.md righe 8263-8274, 8279-8281",
+    "citazione": "passo 3, copia: codice 0 e nove «COPIA VERIFICATA»",
+    "nota": "Punto 7 per i passi 3-6, punto 9 per la coda vuota. «COMPLETED» è aggiunta di stato di sacct, coerente col codice 0."
+   },
+   {
+    "id": "C38",
+    "affermazione": "Scambio del gruppo 1 «con ... una riga nel registro con l'ora prima dell'invio», sotto il titolo «(quelli firmati)»",
+    "esito": "DUBBIO",
+    "fonte": "docs/decisioni.md righe 8271-8273; attesa_20261212/LEGGIMI.md riga 114",
+    "citazione": "passo 5, scambio del gruppo 2: codice 0 e quattro «SCAMBIATA», in una finestra concordata con chi opera la campagna `contrastive-long-20261203` e scritta nel registro prima dell'invio;",
+    "nota": "Nel testo firmato la riga nel registro prima dell'invio è richiesta solo per il gruppo 2. Per il gruppo 1 (riga 8271) non c'è. LEGGIMI.md riga 114 la presenta come un impegno di Claude. Va marcata come impegno proprio, non come passo firmato."
+   },
+   {
+    "id": "C39",
+    "affermazione": "Esito diverso (codice 1, 2 o 4, NODE_FAIL, TIMEOUT, controllo fallito): ci si ferma e si torna da Simone; un nuovo tentativo -a2 solo dopo un codice 3; la copia parziale non la toglie Claude",
+    "esito": "OK",
+    "fonte": "docs/decisioni.md righe 8276-8278, 8282; LEGGIMI.md righe 206-208",
+    "citazione": "Un tentativo nuovo, con l'ID successivo, si fa solo dopo un codice 3",
+    "nota": "Il punto 8 cita «codice 1, 2 o 4» e le interruzioni 137, 143. NODE_FAIL e TIMEOUT sono casi di interruzione del sistema. La copia parziale: «Non la cancello io» (piano riga 207) e cancellazioni fuori firma (punto 10)."
+   },
+   {
+    "id": "C40",
+    "affermazione": "Restano aperte le decisioni 2-9; la 3 (checkpoint di runs/, 118,4 GiB, copie uniche, esposti dal 22/12) è la più urgente",
+    "esito": "OK",
+    "fonte": "docs/decisioni.md riga 8286; LEGGIMI.md righe 286-288",
+    "citazione": "3. **Checkpoint in `runs/`** (118,4 GiB, copie uniche, esposti dal 22/12).",
+    "nota": "Riga 8286: «Restano aperte le decisioni 2-9 del piano». Riga 288: «Dopo la firma è la cosa più urgente»."
+   },
+   {
+    "id": "C41",
+    "affermazione": "«un job di copia per quelli userebbe la stessa partizione»",
+    "esito": "DUBBIO",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md righe 286-288, 313-314",
+    "citazione": "preparo un secondo job per quelli",
+    "nota": "Il piano dice che il secondo job non è stato preparato (riga 313) e non indica la partizione. È un'ipotesi della bozza e va dichiarata come tale."
+   },
+   {
+    "id": "C42",
+    "affermazione": "Verifica: otto verificatori, 160 controlli, 115 confermati, 40 dubbi, 5 errori (2 nella bozza: un orario e la frase sull'autotest; 3 negli strumenti: wrapper ssh mancante, job assente da sacct senza limite, esito del 06/11 mancante)",
+    "esito": "OK",
+    "fonte": "attesa_20261212/LEGGIMI.md righe 47-71; verifica_attesa_20261212.json chiavi _nota e _conteggi",
+    "citazione": "160\ncontrolli, 115 confermati, 40 dubbi, 5 errori.",
+    "nota": "Conto per riga: controlli 33+9+31+29+18+16+5+19 = 160. OK 24+6+24+24+9+15+3+10 = 115. Dubbi 8+3+6+4+7+1+2+9 = 40. Errori 1+0+1+1+2+0+0+0 = 5. Il json concorda, tranne la voce «critico» (10/9/0) che somma 19. Ripartizione 2+3: errori 1-2 sulla bozza, 3-5 sugli strumenti."
+   },
+   {
+    "id": "C43",
+    "affermazione": "Sezione 2: 194 job in coda e nessuno in esecuzione alle 07:07; nessun avviso CINECA fino alle 07:31",
+    "esito": "OK",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 4, 69-78; avvisi_cineca_20261212.txt riga 5",
+    "citazione": "Avviso piu' recente di qualunque tipo: 2026-12-11T17:12:52 UTC.",
+    "nota": "Vedi C11 e C14. L'avviso più recente è la riapertura dell'11/12, che non parla dei nodi seriali."
+   },
+   {
+    "id": "C44",
+    "affermazione": "campaign_checkout.sbatch nomina la partizione alla riga 3",
+    "esito": "OK",
+    "fonte": "scripts/slurm/campaign_checkout.sbatch riga 3",
+    "citazione": "#SBATCH -p lrd_all_serial",
+    "nota": "Il numero 86 degli script non è verificabile con i file indicati. Non ho un motivo concreto per dubitarne e non lo conto fra i controlli."
+   },
+   {
+    "id": "C45",
+    "affermazione": "«Finché dura, qualunque job chiesto lì resta in coda» e, nel titolo, «ogni job seriale resta in coda»",
+    "esito": "DUBBIO",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt righe 53-78",
+    "citazione": "lrd_all_serial*|up|4:00:00|0/0/2/2",
+    "nota": "Con 0 nodi disponibili la conseguenza è probabile, ma i file provano solo che alle 07:07 nessun job girava e 194 aspettavano. È un'inferenza, non una misura. Meglio «alle 07:07 nessun job della partizione era in esecuzione»."
+   },
+   {
+    "id": "C46",
+    "affermazione": "scripts/leonardo_watch.py non guarda la scadenza del certificato; a certificato scaduto fa cinque tentativi falliti poi esce con codice 4 (SSH_FAILURES_MAX = 5)",
+    "esito": "OK",
+    "fonte": "scripts/leonardo_watch.py righe 13, 33, 104-110",
+    "citazione": "SSH_FAILURES_MAX = 5",
+    "nota": "Ho letto tutto il file e non c'è nessun controllo del certificato. Riga 108-110: `if state[\"ssh_failures\"] >= SSH_FAILURES_MAX: ... return 4`. Dalla riga 13 del docstring: «cinque errori ssh di fila: uscita 4». La parola «rifiutati» è una supposizione: il codice conta qualunque errore ssh, anche un timeout (righe 53-54)."
+   },
+   {
+    "id": "C47",
+    "affermazione": "attesa_20261212/LEGGIMI.md riga 89: il job 66191620 è «1 core, 2 GB, 5 minuti»",
+    "esito": "ERRORE",
+    "fonte": "attesa_20261212/job_senza_gpu_su_boost_20261212_0709.txt riga 7",
+    "citazione": "|COMPLETED|00:00:05|",
+    "nota": "La lettura dice 00:00:05, cioè 5 secondi, come nella bozza. L'errore è nel LEGGIMI.md delle prove, che si pubblica insieme alla voce. Correggere in «5 secondi»."
+   },
+   {
+    "id": "C48",
+    "affermazione": "Sezione 1, cinque QoS e limiti: «60-1-00:00:00 ... boost_qos_lprod» citata come QoS dell'account; nessun altro limite affermato nella bozza",
+    "esito": "OK",
+    "fonte": "partizioni_e_code_20261212_0707.txt righe 50-57",
+    "citazione": "boost_qos_lprod|40|4-00:00:00|||||cpu=256,gres/gpu=32,mem=3860G,node=8|DenyOnLimit,PartitionTimeLimit",
+    "nota": "La bozza nomina lprod senza limiti: nessun numero da verificare. lrd_all_serial (riga 57) ha limite 04:00:00 e 2 job in esecuzione, 10 sottomessi per utente, coerenti con il resto."
+   }
+  ]
+ },
+ "leggimi": {
+  "verdetto": "NON_CONFORME",
+  "sintesi": "Totali dei miei controlli: 45, di cui 37 OK, 7 DUBBIO, 1 ERRORE. Il conto dei verificatori nella nota torna: ricontato a mano dal JSON sono 160 controlli, 115 OK, 40 DUBBIO, 5 ERRORE. Tutti e 5 gli errori e tutti i 40 dubbi del JSON compaiono nella nota, quindi non manca nessun id. Nessun id citato manca nel JSON. Quasi tutte le correzioni dichiarate sono vere nei file. Da correggere prima di pubblicare, in ordine di gravità. (1) LEGGIMI.md riga 41 dice che prova_aspetta_esito.py e prova_controlla_esito.py «girano anche da questa cartella». Per prova_controlla_esito.py è falso: usa percorsi relativi alla radice del worktree (righe 18-19 e 34, e la riga 8 dice «dalla radice del worktree»). (2) Per il job 66191620 la nota (riga 90) scrive «5 minuti», mentre la riga letta nel file dice Elapsed 00:00:05 (5 secondi) e la bozza scrive «5 secondi». Chiarire se 5 minuti è il limite di tempo preso dalla voce del 04/12, che non ho potuto leggere. (3) Il tetto «1 job su 8»: la bozza lo attribuisce al «punto 5», il verificatore `firma` (controllo 4) lo riconduce al punto 3. Controllare in docs/decisioni.md. (4) Nel JSON, il testo di sintesi di `firma` dice «5 OK» (sono 6) e quello di `attesa` dice «16 controlli, 6 OK, 8 DUBBIO» (sono 18, 9 OK, 7 DUBBIO). La tabella della nota è giusta. Correggere o annotare il JSON. (5) Nella nota «critico e1» sta fra i cinque errori, ma nel JSON è DUBBIO. (6) La nota non elenca il codice 10 (solo con --giri, serve alle prove). Gli id mancanti sono zero. Non ho potuto verificare con i file indicati: lo sha256 b220d241… di outcome_october_20261106.log, gli elenchi sha256 oltre la riga 40, il «grep -l» sui 86 script, il file comando_invio_a1_20261211.txt, la riga 84 di submission_plan.json, i punti 7-9 della firma e il messaggio per Simone.",
+  "controlli": [
+   {
+    "id": "1",
+    "affermazione": "Tabella: esito_copia_66835079_20261212_0706.txt = lettura dell'esito alle 07:05:55 con esito_copia_remoto.sh",
+    "esito": "OK",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:1-3",
+    "citazione": "2026-12-12 07:05:55 CET",
+    "nota": "Orario e contenuto (sezioni @@QUANDO ... @@END) coincidono con la descrizione."
+   },
+   {
+    "id": "2",
+    "affermazione": "Tabella: job_66835079_stato = scontrol show job, squeue, sinfo dei nodi seriali, 07:06:01",
+    "esito": "OK",
+    "fonte": "attesa_20261212/job_66835079_stato_20261212_0706.txt:1-18",
+    "citazione": "2026-12-12 07:06:01 CET",
+    "nota": "Ci sono le sezioni @@SCONTROL, @@SQUEUE, @@SINFO, @@SINFO_PART."
+   },
+   {
+    "id": "3",
+    "affermazione": "Tabella: nodi_e_coda_seriale = nodi e partizioni, coda di lrd_all_serial per motivo, messaggio del giorno (filtrata), 07:07",
+    "esito": "OK",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:1-4,6-81",
+    "citazione": "2026-12-12 07:07:03 CET",
+    "nota": "Righe 1-3 dichiarano il filtro. Presenti @@MOTD, @@NODI, @@PARTIZIONI, @@CODA_SERIALE."
+   },
+   {
+    "id": "4",
+    "affermazione": "Tabella: partizioni_e_code = configurazione delle partizioni, QoS dell'account, priorità del job (filtrata), 07:07",
+    "esito": "OK",
+    "fonte": "attesa_20261212/partizioni_e_code_20261212_0707.txt:1-6,49-59",
+    "citazione": "2026-12-12 07:07:52 CET",
+    "nota": "Presenti @@PARTIZIONE, @@ASSOC, @@QOS, @@PRIO (riga 59 per il job 66835079)."
+   },
+   {
+    "id": "5",
+    "affermazione": "Tabella: job_senza_gpu_su_boost = job senza GPU di questo progetto già passato su boost_usr_prod",
+    "esito": "DUBBIO",
+    "fonte": "attesa_20261212/job_senza_gpu_su_boost_20261212_0709.txt:6-7",
+    "citazione": "66191620|SONDA-SACCT-NODO-20261203|billing=1,cpu=1,mem=2G,node=1|COMPLETED|00:00:05|billing=1,cpu=1,mem=2G,node=1",
+    "nota": "Orario 07:09:28 e sezione @@STRUMENTI_LOGIN corretti. La partizione boost_usr_prod non compare nella riga: si ricava solo dal titolo @@CPU_SOLO_BOOST. La nota (riga 89-91) rimanda alla voce del 04/12 su un altro ramo (commit 9cd11feb), che non ho tra le fonti."
+   },
+   {
+    "id": "6",
+    "affermazione": "Tabella: avvisi_cineca riletti alle 07:31, solo avvisi che nominano Leonardo",
+    "esito": "OK",
+    "fonte": "attesa_20261212/avvisi_cineca_20261212.txt:1-5",
+    "citazione": "# Letto alle 2026-12-12 07:31:00 (ora locale)",
+    "nota": "Le righe 3 e 4 nominano Leonardo."
+   },
+   {
+    "id": "7",
+    "affermazione": "Tabella: attesa_notte = righe e stato finale del controllo della notte (leonardo_watch.py)",
+    "esito": "OK",
+    "fonte": "attesa_20261212/attesa_notte_20261211_12.txt:1-10",
+    "citazione": "# Attesa della notte fra l'11 e il 12/12: `scripts/leonardo_watch.py`, una lettura `sacct` ogni 5 minuti.",
+    "nota": "Contiene 2 righe scritte dal controllo, lo stato salvato e l'uscita con codice 3."
+   },
+   {
+    "id": "8",
+    "affermazione": "Tabella: attesa_20261212.txt = avvio 07:12:40, certificato scaduto, riavvio 07:29:37",
+    "esito": "OK",
+    "fonte": "attesa_20261212/attesa_20261212.txt:1-6",
+    "citazione": "2026-12-12 07:29:37  attesa avviata: job 66835079; un giro ogni 5 minuti; scadenza 2026-12-13 07:00:00; modo vero (wrapper sshl.sh, certificati dall'agente)",
+    "nota": "Riga 1 avvio 07:12:40; riga 4 (07:22:42) nessun certificato valido; riga 5 riavvio."
+   },
+   {
+    "id": "9",
+    "affermazione": "Tabella: connessione_condivisa = ssh -O check alle 07:30:06, nessuna connessione condivisa aperta",
+    "esito": "OK",
+    "fonte": "attesa_20261212/connessione_condivisa_20261212.txt:1-3",
+    "citazione": "Control socket connect(<cartella dell'utente>/cm-sbenatti@login.leonardo.cineca.it:22): No such file or directory",
+    "nota": "Ora 07:30:06 e codice 255 scritti nella riga 1."
+   },
+   {
+    "id": "10",
+    "affermazione": "Tabella: prova_aspetta_esito = 26 casi, 26 come attesi; prova_controlla_esito = 20 casi, 20 come attesi",
+    "esito": "OK",
+    "fonte": "prova_aspetta_esito_20261212.txt:2-28; prova_controlla_esito_20261212.txt:2-22",
+    "citazione": "prova dell'attesa: 26 casi come attesi, 0 no / prova del controllo: 20 casi come attesi, 0 no",
+    "nota": "Righe di caso: 2-27 = 26; 2-21 = 20. Anche la lista casi in prova_aspetta_esito.py (24 + ripresa + wrapper_mancante = 26) e in prova_controlla_esito.py:172-178 (20) torna."
+   },
+   {
+    "id": "11",
+    "affermazione": "Spiegazione ACCANTO: 9 righe VOCE (tutte link verso SCRATCH), 9 righe ACCANTO che sono i nove link; nessuna copia provvisoria; ls -d <voce>*",
+    "esito": "OK",
+    "fonte": "strumenti/esito_copia_remoto.sh:46-66; esito_copia_66835079_20261212_0706.txt:19-37; restore_scratch_to_work.sbatch:133",
+    "citazione": "ls -d \"$d\"* 2>/dev/null | while IFS= read -r p; do ... echo \"ACCANTO|$rel|$k|$p\"",
+    "nota": "Righe VOCE 20,22,...,36 = 9, tutte 'link|/leonardo_scratch/...'. Righe ACCANTO 21,23,...,37 = 9, percorso su /leonardo_work uguale alla voce, tipo link. STAGE_SUFFIX=\".__copia_work_20261210\" confermato alla riga 133 dello script."
+   },
+   {
+    "id": "12",
+    "affermazione": "Codici di aspetta_esito_job.py: 0, 3, 4, 5, 6, 2 (e 10)",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:13-19,122,131,164,168,172,178,181,185",
+    "citazione": "3  scadenza raggiunta, job non ancora finito / 6  dodici letture riuscite di fila in cui `sacct` non conosce il job",
+    "nota": "Ogni codice corrisponde a un return: 0 riga 164, 3 riga 181, 4 riga 172, 5 riga 178, 6 riga 168, 2 righe 122 e 131, 10 riga 185. La nota (LEGGIMI riga 36-37) non elenca il codice 10 (solo con --giri, prove): omissione, non errore."
+   },
+   {
+    "id": "13",
+    "affermazione": "Argomenti di controlla_esito_copia.py: <esito> <ID logico> <job> <script> <dry-run dell'11/12> <esito del 06/11>",
+    "esito": "OK",
+    "fonte": "strumenti/controlla_esito_copia.py:29",
+    "citazione": "esito_path, logical_id, job_id, sbatch_path, dryrun_path, storico_path = sys.argv[1:7]",
+    "nota": "Sei argomenti, stesso ordine. Non verificabile con i file indicati: 'fissati dal punto 7 della firma' (la docstring riga 4 parla di 'passo 3')."
+   },
+   {
+    "id": "14",
+    "affermazione": "esito_copia_remoto.sh: sola lettura sul nodo di login, non legge nulla su $SCRATCH",
+    "esito": "OK",
+    "fonte": "strumenti/esito_copia_remoto.sh:2-7,46-69",
+    "citazione": "Non legge nulla su $SCRATCH (una lettura li' cambierebbe la data di accesso dei file).",
+    "nota": "Solo date, hostname, sacct, squeue, ls, wc, cat, readlink, lfs quota, tutti su percorsi di WORK."
+   },
+   {
+    "id": "15",
+    "affermazione": "LEGGIMI riga 41: le prove «girano anche da questa cartella»",
+    "esito": "ERRORE",
+    "fonte": "strumenti/prova_controlla_esito.py:8,18-19,34; strumenti/prova_aspetta_esito.py:19-20",
+    "citazione": "Uso, dalla radice del worktree:  python3 prova_controlla_esito.py",
+    "nota": "prova_controlla_esito.py usa percorsi relativi (SBATCH = \"scripts/slurm/...\", DRY = \"results/infra/...\") e alla riga 34 li legge subito: da attesa_20261212/ o da strumenti/ si ferma. Vale solo dalla radice del worktree. prova_aspetta_esito.py invece usa QUI assoluto e funziona da qualunque cartella. Se 'questa cartella' vuol dire altro, la frase va chiarita."
+   },
+   {
+    "id": "16",
+    "affermazione": "Tabella conteggi, verificatore `stato`: 33 controlli, 24 OK, 8 DUBBIO, 1 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave stato",
+    "citazione": "\"_conteggi\": \"stato\": {\"OK\": 24, \"DUBBIO\": 8, \"ERRORE\": 1}",
+    "nota": "Ricontati: id 1-33 = 33. DUBBIO: 4, 10, 17, 21, 28, 29, 30, 32 = 8. ERRORE: 26 = 1. OK = 33-9 = 24."
+   },
+   {
+    "id": "17",
+    "affermazione": "`firma`: 9 controlli, 6 OK, 3 DUBBIO, 0 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave firma",
+    "citazione": "\"firma\": {\"OK\": 6, \"DUBBIO\": 3, \"ERRORE\": 0}",
+    "nota": "Id 1, 2, 3, 4, 5, 6, 7a, 7b, 8 = 9. DUBBIO: 3, 6, 7b = 3. OK: 1, 2, 4, 5, 7a, 8 = 6. Il testo 'sintesi' del JSON dice invece '5 OK' (vedi controllo 43)."
+   },
+   {
+    "id": "18",
+    "affermazione": "`alternativa`: 31 controlli, 24 OK, 6 DUBBIO, 1 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave alternativa",
+    "citazione": "\"alternativa\": {\"OK\": 24, \"DUBBIO\": 6, \"ERRORE\": 1}",
+    "nota": "A1-A6 (6) + B1-B6 (6) + C1-C3 (3) + D1-D5 (5) + E1-E5 (5) + F1-F6 (6) = 31. DUBBIO: A2, A5, B3, E2, E5, F5 = 6. ERRORE: E4 = 1. OK = 31-7 = 24."
+   },
+   {
+    "id": "19",
+    "affermazione": "`comparatore`: 29 controlli, 24 OK, 4 DUBBIO, 1 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave comparatore",
+    "citazione": "\"comparatore\": {\"OK\": 24, \"DUBBIO\": 4, \"ERRORE\": 1}",
+    "nota": "C01-C29 = 29. DUBBIO: C04, C23, C24, C25 = 4. ERRORE: C29 = 1. OK = 24."
+   },
+   {
+    "id": "20",
+    "affermazione": "`attesa`: 18 controlli, 9 OK, 7 DUBBIO, 2 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave attesa",
+    "citazione": "\"attesa\": {\"OK\": 9, \"DUBBIO\": 7, \"ERRORE\": 2}",
+    "nota": "Id 1a-1e (5), 2, 3a-3b, 4a-4b, 5a-5c, 6a-6c, 7a-7b = 18. OK: 1a, 1b, 1c, 2, 3a, 4a, 5a, 6a, 6b = 9. DUBBIO: 1d, 1e, 3b, 4b, 5c, 6c, 7b = 7. ERRORE: 5b, 7a = 2. Il testo 'sintesi' del JSON dice invece '16 controlli, 6 OK, 8 DUBBIO' (controllo 43)."
+   },
+   {
+    "id": "21",
+    "affermazione": "`pulizia`: 16 controlli, 15 OK, 1 DUBBIO, 0 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave pulizia",
+    "citazione": "\"pulizia\": {\"OK\": 15, \"DUBBIO\": 1, \"ERRORE\": 0}",
+    "nota": "16 voci (15 file + bozza). Unico DUBBIO: avvisi_cineca_20261212.txt."
+   },
+   {
+    "id": "22",
+    "affermazione": "`cineca`: 5 controlli, 3 OK, 2 DUBBIO, 0 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave cineca",
+    "citazione": "\"cineca\": {\"OK\": 3, \"DUBBIO\": 2, \"ERRORE\": 0}",
+    "nota": "Id 1-5. DUBBIO: 4 e 5."
+   },
+   {
+    "id": "23",
+    "affermazione": "`critico`: 19 controlli, 10 OK, 9 DUBBIO, 0 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, chiave critico",
+    "citazione": "\"critico\": {\"OK\": 10, \"DUBBIO\": 9, \"ERRORE\": 0}",
+    "nota": "a1-a4, b1, b2, e1, c1, c2, d1, d2, e2-e5, f1-f3, e6 = 19. DUBBIO: a3, a4, b2, e1, c1, d1, d2, e2, e3 = 9. OK: a1, a2, b1, c2, e4, e5, f1, f2, f3, e6 = 10."
+   },
+   {
+    "id": "24",
+    "affermazione": "Totali 160 controlli, 115 OK, 40 DUBBIO, 5 ERRORE",
+    "esito": "OK",
+    "fonte": "verifica_attesa_20261212.json, _conteggi",
+    "citazione": "33+9+31+29+18+16+5+19",
+    "nota": "Controlli: 33+9=42, +31=73, +29=102, +18=120, +16=136, +5=141, +19=160. OK: 24+6+24+24+9+15+3+10=115. DUBBIO: 8+3+6+4+7+1+2+9=40. ERRORE: 1+0+1+1+2+0+0+0=5."
+   },
+   {
+    "id": "25",
+    "affermazione": "I cinque errori sono: stato 26, alternativa E4, attesa 7a, attesa 5b, comparatore C29",
+    "esito": "OK",
+    "fonte": "LEGGIMI.md:63-71; verifica_attesa_20261212.json",
+    "citazione": "1. `stato` 26 ... 5. `comparatore` C29",
+    "nota": "Sono esattamente tutti gli id con esito ERRORE nel JSON (stato 26, alternativa E4, comparatore C29, attesa 5b e 7a). Nessuno manca, nessuno in più."
+   },
+   {
+    "id": "26",
+    "affermazione": "Ogni DUBBIO del JSON compare nella nota",
+    "esito": "OK",
+    "fonte": "LEGGIMI.md:73-117; verifica_attesa_20261212.json",
+    "citazione": "**I dubbi.**",
+    "nota": "Id mancanti: nessuno. stato 4, 10, 17, 21, 28, 29, 30, 32 (righe 75-83); firma 3, 6, 7b (84-86); alternativa A2, A5, B3, E2, F5 (87) ed E5 (89); comparatore C04, C23, C24, C25 (92-99); attesa 1d, 1e, 3b, 4b, 5c, 6c, 7b (100-109); pulizia (110); cineca 4 (111) e 5 (87); critico a3, a4, b2, d1, d2 (112-117), c1 (86), e1 (64), e2 (77), e3 (75). Totale 40. Nessun id citato è assente dal JSON."
+   },
+   {
+    "id": "27",
+    "affermazione": "Il wrapper sshl.sh è in strumenti/",
+    "esito": "OK",
+    "fonte": "strumenti/sshl.sh:1-8",
+    "citazione": "exec ssh -o BatchMode=yes -o ProxyCommand=none -o ControlMaster=no -o StrictHostKeyChecking=yes -o ConnectTimeout=30 leonardo \"$@\"",
+    "nota": "Il file esiste in strumenti/ e viene letto da aspetta_esito_job.py:124."
+   },
+   {
+    "id": "28",
+    "affermazione": "Senza wrapper (e senza --ssh) lo strumento esce con codice 2",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:124-131; prova_aspetta_esito_20261212.txt:27",
+    "citazione": "print(f\"uso non valido: manca il wrapper {wrapper}\") return 2",
+    "nota": "Il caso wrapper_mancante nella prova dà codice 2 e 0 chiamate ssh."
+   },
+   {
+    "id": "29",
+    "affermazione": "Dopo 12 letture senza job esce con codice 6",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:41,165-168; prova_aspetta_esito_20261212.txt:18",
+    "citazione": "ASSENTE_MAX = 12 ... return 6",
+    "nota": "Il caso assente_a_lungo: codice 6, 12 chiamate ssh."
+   },
+   {
+    "id": "30",
+    "affermazione": "Scadenza predefinita 24 ore",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:12,132",
+    "citazione": "scadenza = a.scadenza or (adesso() + datetime.timedelta(hours=24))",
+    "nota": "Anche la docstring riga 12: 'Senza --scadenza vale 24 ore dall'avvio.'"
+   },
+   {
+    "id": "31",
+    "affermazione": "Alla scadenza c'è ancora un ultimo giro",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:151-181",
+    "citazione": "if adesso() >= scadenza:",
+    "nota": "Il confronto con la scadenza sta dopo la lettura ssh dello stesso giro. Il caso scadenza_passata fa 1 chiamata ssh e esce con 3."
+   },
+   {
+    "id": "32",
+    "affermazione": "La prima riga del file di uscita dice il modo",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:148-149; attesa_20261212.txt:1,5",
+    "citazione": "modo vero (wrapper sshl.sh, certificati dall'agente)",
+    "nota": "Il codice scrive il modo come prima riga di ogni avvio. Il file è aperto in append: la riga 1 di attesa_20261212.txt (07:12:40) è della versione vecchia e non ha il modo; lo ha la riga 5 (07:29:37, versione corretta). Vale per i nuovi file, non per quel file."
+   },
+   {
+    "id": "33",
+    "affermazione": "Errore ssh tagliato a 200 caratteri",
+    "esito": "OK",
+    "fonte": "strumenti/aspetta_esito_job.py:175",
+    "citazione": "{utili[-1][:200] if utili else 'nessun messaggio'}",
+    "nota": "Corrisponde."
+   },
+   {
+    "id": "34",
+    "affermazione": "26 casi nella prova; prova estesa con scadenza non leggibile, margine, COMPLETING, TIMEOUT, ripresa dopo il rinnovo, wrapper mancante; negli 8 casi senza certificato utilizzabile ssh mai chiamato (bozza)",
+    "esito": "OK",
+    "fonte": "strumenti/prova_aspetta_esito.py:71-97,123-145; prova_aspetta_esito_20261212.txt",
+    "citazione": "totale = len(casi) + 2",
+    "nota": "24 casi in lista + ripresa + wrapper_mancante = 26. Casi con 0 chiamate e senza certificato: scaduto, futuro, in_scadenza, entro_il_margine, senza_scadenza_leggibile, agente_vuoto, solo_chiave, scadenza_passata_senza_certificato = 8, come scrive la bozza (riga 31-32). Non provati: ssh-add -L e wrapper veri (tutti i casi usano --certificati-da) e risposta oltre 120 s: corretto."
+   },
+   {
+    "id": "35",
+    "affermazione": "avvisi_cineca con soli due avvisi su Leonardo e 4 omessi",
+    "esito": "OK",
+    "fonte": "attesa_20261212/avvisi_cineca_20261212.txt:3-5",
+    "citazione": "# Avvisi negli ultimi 8 articoli: 6; su Leonardo: 2; omessi (altri sistemi o corsi): 4.",
+    "nota": "Due righe di avviso (3 e 4); 2+4 = 6."
+   },
+   {
+    "id": "36",
+    "affermazione": "Il file dei nodi scrive quante righe della sezione omessa nominano nodi di login",
+    "esito": "OK",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:79-80",
+    "citazione": "(sezione omessa: vedi la nota in testa; righe della sezione che nominano nodi di login: 0)",
+    "nota": "Il valore è 0, come scrive la nota."
+   },
+   {
+    "id": "37",
+    "affermazione": "Righe 229, 238-254, 499 e 508 dello script: in prova quota e coda sono finte; se lfs o squeue non rispondono il job si ferma con 1 (riga 508) o 3 (riga 499)",
+    "esito": "OK",
+    "fonte": "scripts/slurm/restore_scratch_to_work.sbatch:229,238-254,499,508",
+    "citazione": "free=$(free_kb) || { echo \"FALLITA la lettura della quota (valori assenti o inaffidabili): nessuna copia eseguita\"; return 1; }",
+    "nota": "229: quota_line con TEST=1 stampa '(prova: quota finta)'. 238-244: free_kb finta; 246-254: queue_lines finta con TEST=1, squeue vera solo alla riga 253. 499: coda muta -> return 3. 508: quota illeggibile -> return 1."
+   },
+   {
+    "id": "38",
+    "affermazione": "La voce di registro contiene le frasi che la nota dice",
+    "esito": "OK",
+    "fonte": "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/bozza_registro_20261212.md:5-67",
+    "citazione": "Avviato alle 07:12:40 (prima lettura: `PENDING`)",
+    "nota": "Presenti: 07:12:40 (non più 07:11); 'ultima volta occupati, `LastBusyTime`'; 'dopo il giro delle 07:05:22'; nessuna riga della prenotazione nomina i nodi di login; 26 casi e 8 senza certificato; TMPDIR, aree montate, squeue, QoS, contabilità, --partition come NON verificati; lettura mia sul punto 10; scadenza 15/12 di finetune15 con condizione; 'una copia parziale ... non la tolgo io'; 86 script (sezione 2); decisione 3 più urgente; 160/115/40/5 con 2+3 errori. Nel titolo e nel corpo c'è ancora 'certificato ssh scaduto alle 07:22' (provato dalla riga 4 di attesa_20261212.txt). 'Prossimi passi (quelli firmati)' non contiene più 'invariati'."
+   },
+   {
+    "id": "39",
+    "affermazione": "Nota riga 90: il job 66191620 è passato su boost_usr_prod (QoS boost_qos_dbg, 1 core, 2 GB, 5 minuti)",
+    "esito": "DUBBIO",
+    "fonte": "job_senza_gpu_su_boost_20261212_0709.txt:7; bozza_registro_20261212.md:40-41",
+    "citazione": "66191620|SONDA-SACCT-NODO-20261203|...|COMPLETED|00:00:05|...",
+    "nota": "La riga letta dà Elapsed 00:00:05, cioè 5 secondi; la bozza scrive '5 secondi'. '5 minuti' può essere il limite di tempo scritto nella voce del 04/12 (non leggibile da me), ma la nota non lo dice. Chiarire 'durata 5 secondi' o 'limite 5 minuti'."
+   },
+   {
+    "id": "40",
+    "affermazione": "Stato 30: il tetto '1 job su 8' è il punto 5 della firma, citato nella voce",
+    "esito": "DUBBIO",
+    "fonte": "bozza_registro_20261212.md:24; LEGGIMI.md:82; verifica_attesa_20261212.json, firma id 4",
+    "citazione": "Usato 1 job degli 8 del punto 5",
+    "nota": "La bozza dice 'punto 5'. Il verificatore `firma` (id 4) intitola lo stesso controllo 'coerente con il punto 3' e cita decisioni.md:8252-8255. docs/decisioni.md non è fra le mie fonti: da confrontare il numero del punto."
+   },
+   {
+    "id": "41",
+    "affermazione": "outcome_october_20261106.log ha sha256 b220d241...cfe80 e contiene gli elenchi sha256 di passo6",
+    "esito": "DUBBIO",
+    "fonte": "strumenti/outcome_october_20261106.log:1-40",
+    "citazione": "63695632|INFRA-move-october-features-to-scratch-20261106|COMPLETED|0:0|2026-11-06T20:24:16|2026-11-06T20:28:41|00:04:25|01:00:00|2|login13",
+    "nota": "Righe 1-40: job 63695632 e spostamento dei 4 passo6 confermati; @@MANIFESTS inizia alla riga 34 con .copy.dirs. Gli elenchi .source.sha256 non compaiono nelle prime 40 righe e lo sha256 del file non si calcola con Read: da verificare."
+   },
+   {
+    "id": "42",
+    "affermazione": "Affermazioni della nota non verificabili con i file indicati",
+    "esito": "DUBBIO",
+    "fonte": "LEGGIMI.md:83,92-93,96-97,114-117",
+    "citazione": "86 script di `scripts/slurm/` nominano la partizione (`grep -l`)",
+    "nota": "Non verificabili: il grep -l sui 86 script; riapertura_20261211/comando_invio_a1_20261211.txt; audit.json alla riga 84 di submission_plan.json (la riga 20 di controlla_esito_copia.py cita invece audit_accounting.json); 'punto 7' della firma; i punti 7, 8, 9; la voce di registro del 10/12; il 'messaggio per Simone'; 'fact-checker' per tutti gli otto."
+   },
+   {
+    "id": "43",
+    "affermazione": "verifica_attesa_20261212.json: i rapporti sono coerenti con i conteggi",
+    "esito": "DUBBIO",
+    "fonte": "verifica_attesa_20261212.json, firma.sintesi e attesa.sintesi",
+    "citazione": "Esito: 5 OK, 3 DUBBIO, 0 ERRORE. / Conteggio: 6 OK, 8 DUBBIO, 2 ERRORE (16 controlli).",
+    "nota": "Le liste dei controlli e _conteggi danno firma 6 OK e attesa 18 controlli, 9 OK, 7 DUBBIO, 2 ERRORE. Il testo di sintesi di questi due rapporti è sbagliato: la tabella della nota è giusta, ma chi apre il JSON trova numeri diversi. Aggiungere una nota nel JSON."
+   },
+   {
+    "id": "44",
+    "affermazione": "Il controllo è cambiato dopo la lettura del verificatore: a capo non tradotti, righe di fallimento più larghe, controllo completo delle ricevute, prova con formati veri",
+    "esito": "OK",
+    "fonte": "strumenti/controlla_esito_copia.py:43,166-168,223-239; strumenti/prova_controlla_esito.py:4-6,34,172-178",
+    "citazione": "with open(path, encoding=\"utf-8\", errors=\"surrogateescape\", newline=\"\\n\")",
+    "nota": "Riga 43: newline=\"\\n\". Righe 166-168: BRUTTE più larga. Righe 228-235: sei punti della ricevuta (stato, job/commit/sha, sorgente, copia, file e byte, sha256 dei sei elenchi). La prova asserisce il suffisso vero dello script (riga 34, confermato in sbatch:133)."
+   },
+   {
+    "id": "45",
+    "affermazione": "Nota riga 64: «`alternativa` E4 (e `critico` e1)» fra i cinque errori",
+    "esito": "DUBBIO",
+    "fonte": "LEGGIMI.md:64; verifica_attesa_20261212.json, critico id e1",
+    "citazione": "\"id\": \"e1\", \"esito\": \"DUBBIO\"",
+    "nota": "`critico` e1 nel JSON è DUBBIO, non ERRORE. Il conto di 5 errori resta giusto perché è tra parentesi, ma la frase fa pensare a un errore in più. Scrivere 'E4 (lo stesso fatto è nel dubbio `critico` e1)'."
+   }
+  ]
+ },
+ "attesa": {
+  "verdetto": "DUBBIO",
+  "sintesi": "Totali: 32 controlli, 17 OK, 14 DUBBIO, 1 ERRORE. Non ho trovato un percorso del codice che chiami ssh senza un certificato valido. L'unica chiamata a ssh è a riga 157, nel ramo che richiede un certificato valido oltre il margine di 90 s (righe 152-157). Il requisito principale è quindi rispettato per costruzione, con le riserve ai punti C04, C06 e C08. Ho letto solo i quattro file indicati e non ho eseguito nulla.\n\nDa correggere prima di pubblicare, in ordine di gravità:\n1. C08: il certificato nell'agente non è legato a quello che ssh usa davvero. Non si controllano CA, principal o Key ID, e ssh potrebbe usare un'altra identità o un altro agente. Va almeno dichiarato nel docstring, meglio un controllo del Key ID o del principal. Nota: la regex di riga 78 non è ancorata, quindi un Key ID costruito ad arte potrebbe essere letto come validità.\n2. C17 (ERRORE): la riga di sacct con «|» nel nome del job viene letta male (riga 104-107) e lo stato risulta sbagliato. Il job 66835079 non ha «|» nel nome, quindi non lo tocca. Per un altro job l'attesa non finirebbe mai e uscirebbe con 3. Rimedio: leggere i campi da destra, con stato = p[-4].\n3. C11: i contatori errori e assenti non si azzerano nei giri senza certificato. Dopo un rinnovo basta un solo errore per uscire con 5. Decidere se azzerarli.\n4. C16: gli stati LAUNCH_FAILED, RECONFIG_FAIL e «CANCELLED+» non sono in FINALI (riga 37). NODE_FAIL e PREEMPTED sono considerati finali anche se il job può essere rimesso in coda.\n5. C19 e C20: eccezioni non gestite. --scadenza con fuso orario dà TypeError a riga 179 e il processo esce con 1, codice non documentato. Lo stesso vale per un errore di scrittura sul file. Inoltre isdigit accetta cifre non ASCII.\n6. C24 e C22: il margine di 90 s non è garantito, come dice già il docstring (righe 23-24). ConnectTimeout non limita l'autenticazione. L'ultima riga di errore ssh finisce nel file di uscita (riga 175).\n7. Prova, C27, C30, C31, C26: il caso ripresa_dopo_il_rinnovo può dare un falso FALLITO con un avvio lento (oltre 1,5 s), ma non vedo vie per un falso OK. Il controllo «senza chiavi» è debole: non cerca seriali o fingerprint e non guarda stderr. Mancano i casi con certificato valido che poi scade durante l'attesa, errori intermittenti e il timeout di 120 s. Il commento a riga 51 della prova («e durante la prova») è sbagliato.\n\nConteggi fatti a mano. I casi nell'elenco `casi` (righe 73-96 della prova) sono 24. Con ripresa_dopo_il_rinnovo (riga 135) e wrapper_mancante (riga 142) fanno 26. Questo coincide con `len(casi)+2` (riga 144) e con le 26 righe «ok» del file di uscita (righe 2-27, riassunto a riga 28).\nCasi con 0 chiamate ssh attese e senza un certificato utilizzabile: 8. Sono scaduto, futuro, in_scadenza, entro_il_margine, senza_scadenza_leggibile, agente_vuoto, solo_chiave e scadenza_passata_senza_certificato. Altri due casi hanno 0 chiamate per un motivo diverso, perché usano un certificato valido: job_non_numerico e wrapper_mancante. Il caso ripresa_dopo_il_rinnovo richiede anche prima==0 con il certificato scaduto (riga 135), ma il suo valore atteso nella colonna è 1.",
+  "controlli": [
+   {
+    "id": "C01",
+    "affermazione": "ssh viene chiamato solo se c'e' un certificato valido oltre il margine",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 152-157, 90-99",
+    "citazione": "if fino is None or (fino - adesso()).total_seconds() < MARGINE_S:",
+    "nota": "L'unica chiamata a ssh e' leggi_job (riga 157), solo nel ramo else. Niente altro percorso la raggiunge. Il comando remoto e' solo sacct (riga 92)."
+   },
+   {
+    "id": "C02",
+    "affermazione": "Un certificato in scadenza entro 90 s e' trattato come non valido",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 39, 85, 153",
+    "citazione": "MARGINE_S = 90",
+    "nota": "fino e' sempre > ora (riga 85), quindi la differenza e' positiva e il confronto con 90 e' corretto."
+   },
+   {
+    "id": "C03",
+    "affermazione": "«Valid: forever» non e' preso per valido",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 78-80",
+    "citazione": "m = re.search(r\"Valid: from (\\S+) to (\\S+)\", k.stdout)",
+    "nota": "Senza «from A to B» la regex non corrisponde e il certificato e' scartato. Provato dal caso senza_scadenza_leggibile (prova riga 77)."
+   },
+   {
+    "id": "C04",
+    "affermazione": "Gli altri formati di Valid («after A», «before B», «from A to forever») sono scartati",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 78-84; prova_aspetta_esito.py riga 54",
+    "nota": "Per codice sono scartati: i primi due non corrispondono alla regex e «to forever» fa ValueError (riga 83). Ma nessun caso della prova li crea. Va bene per sicurezza, non e' provato."
+   },
+   {
+    "id": "C05",
+    "affermazione": "Fuso orario: ssh-keygen stampa ore locali e Python confronta con datetime.now() locale naive",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 45-46, 82, 85; prova righe 29-30, 42",
+    "nota": "Entrambe le parti sono ore locali senza fuso, e la prova firma i certificati con -V in ora locale. Coerente."
+   },
+   {
+    "id": "C06",
+    "affermazione": "Cambio dell'ora legale durante la validita' del certificato",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 85, 153",
+    "nota": "La differenza fra datetime naive ignora il salto d'ora: nella notte del passaggio all'ora legale (prossima 28/03/2027) il tempo residuo e' sovrastimato di 1 h. Nel passaggio all'ora solare l'ora ripetuta e' ambigua. Non riguarda il 12/12; non provato."
+   },
+   {
+    "id": "C07",
+    "affermazione": "Piu' certificati e righe dell'agente non certificato sono gestiti",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 71-86; prova casi due_certificati (riga 93) e solo_chiave (riga 79)",
+    "nota": "Le righe senza «-cert-v01@openssh.com» sono saltate (riga 72). Fra i certificati si prende il piu' lontano fra quelli validi adesso (da <= ora < a), anche con uno scaduto in lista. Non provato un certificato futuro con fine piu' lontana, ma la condizione da <= ora lo esclude."
+   },
+   {
+    "id": "C08",
+    "affermazione": "Il certificato dell'agente e' quello che ssh usa davvero",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 53-87; sshl.sh riga 8",
+    "nota": "Si controlla solo che l'agente (SSH_AUTH_SOCK) abbia un certificato a tempo valido: non CA, principal o Key ID. ssh puo' usare un'altra identita', un IdentityAgent o un CertificateFile del ~/.ssh/config, non visibili qui. La regex di riga 78 non e' ancorata e puo' corrispondere al testo di un Key ID. Il file di config ssh non e' fra i file indicati."
+   },
+   {
+    "id": "C09",
+    "affermazione": "Agente vuoto, non raggiungibile o ssh-add lento non portano a una chiamata ssh",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 60-64",
+    "citazione": "return r.stdout.splitlines() if r.returncode == 0 else []",
+    "nota": "Timeout, OSError e codice diverso da 0 danno lista vuota, quindi nessun certificato. Il percorso vero non e' provato dalla prova (dichiarato, righe 8-9 della prova)."
+   },
+   {
+    "id": "C10",
+    "affermazione": "I contatori errori e assenti si azzerano al momento giusto dopo una lettura riuscita",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 158-168",
+    "citazione": "assenti = assenti + 1 if v[\"stato\"] == \"ASSENTE\" else 0",
+    "nota": "errori va a 0 con rc==0 (riga 159). assenti conta solo le letture riuscite senza il job e si azzera con una lettura riuscita che lo trova. Provati i conteggi 12 e 5 (casi assente_a_lungo, rifiutato, rete)."
+   },
+   {
+    "id": "C11",
+    "affermazione": "I contatori non si azzerano nei giri senza certificato valido",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 150-178",
+    "nota": "errori e assenti restano fermi quando il certificato manca (ramo alle righe 153-154) e assenti anche dopo errori ssh. Con 4 errori, certificato scaduto, rinnovo e 1 errore si esce con 5. E' coerente con «di fila» nel docstring, ma probabilmente non voluto. Non provato."
+   },
+   {
+    "id": "C12",
+    "affermazione": "La scadenza viene valutata dopo il giro, come dice il docstring",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 12, 179-181; prova casi scadenza_passata (riga 94) e scadenza_passata_senza_certificato (riga 95)",
+    "nota": "Con scadenza gia' passata si fa un giro (1 chiamata con certificato valido, 0 senza) e poi codice 3. Corrisponde."
+   },
+   {
+    "id": "C13",
+    "affermazione": "COMPLETING non e' stato finale",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py riga 37; prova riga 87",
+    "nota": "COMPLETING non e' in FINALI. Il caso in_chiusura usa --giri 1, esce con 10 con una chiamata ssh e il testo COMPLETING."
+   },
+   {
+    "id": "C14",
+    "affermazione": "REQUEUED, RESIZING, SUSPENDED sono trattati come non finali",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 37, 162; prova righe 71-97",
+    "nota": "Per codice non sono in FINALI e l'attesa continua. Nessun caso della prova li usa."
+   },
+   {
+    "id": "C15",
+    "affermazione": "«CANCELLED by 123» e' riconosciuto come CANCELLED",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py riga 106; prova riga 84",
+    "citazione": "stato = p[2].split()[0] if p[2].strip() else \"?\"",
+    "nota": "Il caso cancellato verifica «in stato CANCELLED» con codice 0."
+   },
+   {
+    "id": "C16",
+    "affermazione": "La lista FINALI copre gli stati finali; «CANCELLED+» e' gestito",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 37, 106",
+    "nota": "«CANCELLED+» non e' in FINALI e non viene normalizzato: con -P sacct non tronca, quindi di norma non compare, ma non e' provato. Mancano LAUNCH_FAILED e RECONFIG_FAIL: il job resterebbe in attesa fino alla scadenza (codice 3). NODE_FAIL e PREEMPTED sono dati per finali (docstring riga 14) anche se Slurm puo' rimettere il job in coda."
+   },
+   {
+    "id": "C17",
+    "affermazione": "Una riga di sacct con «|» nel nome del job viene letta bene",
+    "esito": "ERRORE",
+    "fonte": "aspetta_esito_job.py righe 102-108",
+    "citazione": "p = riga.split(\"|\")",
+    "nota": "Con «|» nel nome (consentito da Slurm) i campi si spostano: p[2] diventa un pezzo del nome e lo stato e' sbagliato (non finale, quindi attesa fino al codice 3). Nome e durata sono sbagliati. Il job 66835079 non ha «|» nel nome, quindi non lo riguarda. Rimedio: stato = p[-4], nome = «|».join(p[1:-4]). Nessun caso della prova."
+   },
+   {
+    "id": "C18",
+    "affermazione": "Stato vuoto non e' ne' finale ne' assente",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 106, 165",
+    "nota": "Stato vuoto diventa «?»: non e' in FINALI e azzera il contatore assenti. L'attesa continua. Corretto per codice, non provato."
+   },
+   {
+    "id": "C19",
+    "affermazione": "Nessuna eccezione non gestita che faccia morire il processo",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 116, 133, 138, 179, 186",
+    "nota": "--scadenza con fuso (es. «...+01:00») e' accettato da fromisoformat e poi il confronto riga 179 da' TypeError, quindi uscita 1 non documentata. Un errore di scrittura sul file (mkdir o open, righe 133 e 138) fa lo stesso. --ogni «nan» fa fallire sleep. Il docstring non cita il codice 1. Gli esempi normali (scadenza senza fuso) non sono toccati."
+   },
+   {
+    "id": "C20",
+    "affermazione": "Il job id e' validato come numerico",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py riga 121",
+    "citazione": "if not a.job.isdigit() or a.ogni <= 0:",
+    "nota": "str.isdigit() accetta anche cifre non ASCII (per esempio «²»). Il valore finisce nel comando remoto (riga 92). Nessuna iniezione di shell (sono sempre cifre Unicode), ma andrebbe ASCII-only. Rischio basso."
+   },
+   {
+    "id": "C21",
+    "affermazione": "Nel file di uscita del certificato si scrive solo l'ora di fine",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 154, 156",
+    "citazione": "certificato ssh valido fino alle {fino:%Y-%m-%d %H:%M:%S}",
+    "nota": "Nessun altro dato del certificato e' scritto (verificato: righe 149, 154, 156, 161, 163, 167, 171, 175, 177, 180, 184)."
+   },
+   {
+    "id": "C22",
+    "affermazione": "Gli errori ssh riportati non contengono seriali o identita'",
+    "esito": "DUBBIO",
+    "fonte": "aspetta_esito_job.py righe 174-175; docstring righe 20-22",
+    "nota": "Si scrive l'ultima riga non vuota di stderr, fino a 200 caratteri, senza altro filtro delle righe «**». Puo' contenere host o altri messaggi di ssh. Il docstring lo dichiara e dice di rileggere il file. Per il caso chiave host non si scrive stderr (riga 171)."
+   },
+   {
+    "id": "C23",
+    "affermazione": "Il wrapper fa BatchMode, niente ProxyCommand, niente nuova connessione condivisa, chiave host rigida",
+    "esito": "OK",
+    "fonte": "sshl.sh righe 4-8",
+    "citazione": "exec ssh -o BatchMode=yes -o ProxyCommand=none -o ControlMaster=no -o StrictHostKeyChecking=yes -o ConnectTimeout=30 leonardo \"$@\"",
+    "nota": "Corrisponde al docstring (righe 6-7). ControlMaster=no non impedisce di usare una master gia' aperta, ma il docstring dice solo «nuova»."
+   },
+   {
+    "id": "C24",
+    "affermazione": "Il margine di 90 s copre il tempo massimo di connessione (30 s)",
+    "esito": "DUBBIO",
+    "fonte": "sshl.sh riga 8; aspetta_esito_job.py righe 23-24, 94",
+    "nota": "ConnectTimeout=30 limita la connessione, non l'autenticazione, e il timeout complessivo e' 120 s (riga 94). Il docstring ammette che non e' una garanzia stretta. Non e' verificabile con i file indicati."
+   },
+   {
+    "id": "C25",
+    "affermazione": "Il caso entro_il_margine distingue il margine dalla scadenza",
+    "esito": "OK",
+    "fonte": "prova_aspetta_esito.py righe 52, 76",
+    "citazione": "margine = cert(\"margine\", ora - h / 12, ora + 80 * sec)",
+    "nota": "Il certificato e' valido per tutta la prova (80 s, ogni caso dura meno di qualche secondo), quindi solo la regola del margine (90) lo fa scartare. Con MARGINE_S=0 il caso fallirebbe. Il caso oltre_il_margine (300 s, riga 53) conferma che oltre il margine ssh viene chiamato."
+   },
+   {
+    "id": "C26",
+    "affermazione": "Il caso in_scadenza prova un certificato che scade durante la prova",
+    "esito": "DUBBIO",
+    "fonte": "prova_aspetta_esito.py riga 51",
+    "citazione": "quasi = cert(\"quasi\", ora - h / 12, ora + 45 * sec)        # scade entro il margine di 90 s (e durante la prova)",
+    "nota": "Con 45 s e giri da 0,12 s non scade durante la prova: prova la stessa regola del margine di entro_il_margine. Il commento e' impreciso. Nessun caso prova un certificato che scade mentre l'attesa gira."
+   },
+   {
+    "id": "C27",
+    "affermazione": "ripresa_dopo_il_rinnovo non puo' dare falsi esiti per questioni di tempo",
+    "esito": "DUBBIO",
+    "fonte": "prova_aspetta_esito.py righe 123-135",
+    "citazione": "time.sleep(1.5)",
+    "nota": "Falso OK: non ne vedo, perche' servono prima==0 e l'ordine dei tre messaggi (riga 134). Falso FALLITO: possibile se il processo figlio impiega piu' di 1,5 s ad avviarsi o a stampare il primo messaggio: allora il testo «nessun certificato» non c'e' e ordine e' falso. Inoltre ag.write_text (riga 130) non e' atomico: un file letto a meta' viene scartato in sicurezza. Sleep fisso, non attesa del messaggio."
+   },
+   {
+    "id": "C28",
+    "affermazione": "Il conteggio finale (26) corrisponde ai casi nel codice e nel file di uscita",
+    "esito": "OK",
+    "fonte": "prova_aspetta_esito.py righe 71-97, 144; prova_aspetta_esito_20261212.txt righe 2-28",
+    "citazione": "prova dell'attesa: 26 casi come attesi, 0 no",
+    "nota": "Conto a mano: nella lista `casi` 24 voci (righe 73-96) + ripresa_dopo_il_rinnovo + wrapper_mancante = 26, come len(casi)+2. Nel file ci sono 26 righe «ok» (righe 2-27) e il riassunto a riga 28 dice 26."
+   },
+   {
+    "id": "C29",
+    "affermazione": "Quanti casi hanno 0 chiamate ssh attese senza un certificato utilizzabile",
+    "esito": "OK",
+    "fonte": "prova_aspetta_esito.py righe 73-79, 95",
+    "nota": "Sono 8: scaduto, futuro, in_scadenza, entro_il_margine, senza_scadenza_leggibile, agente_vuoto, solo_chiave, scadenza_passata_senza_certificato. Altri due con 0 chiamate hanno un certificato valido (job_non_numerico riga 96, wrapper_mancante riga 142). Il caso ripresa richiede anche prima==0 (riga 135), per un nono controllo di 0 chiamate."
+   },
+   {
+    "id": "C30",
+    "affermazione": "La prova controlla che non escano chiavi, seriali o identita'",
+    "esito": "DUBBIO",
+    "fonte": "prova_aspetta_esito.py righe 104-107",
+    "citazione": "pulito = \"ssh-ed25519\" not in tutto and \"cert-v01\" not in tutto and \"prova\" not in tutto",
+    "nota": "Cerca solo tre stringhe in stdout e file. Non cerca fingerprint «SHA256:», il blob base64, il seriale, e non guarda stderr. Il controllo sull'identita' funziona perche' le prove usano -I prova, ma e' debole per seriali e fingerprint."
+   },
+   {
+    "id": "C31",
+    "affermazione": "La prova copre le transizioni importanti della macchina degli stati",
+    "esito": "DUBBIO",
+    "fonte": "prova_aspetta_esito.py righe 71-97, 123-135",
+    "nota": "Non provati: certificato valido che scade durante l'attesa (solo scaduto→valido), contatori azzeriti da una lettura riuscita fra errori, timeout 120 s, ssh mancante (OSError), stato vuoto, REQUEUED/RESIZING/SUSPENDED, nome con «|». Percorso vero (ssh-add, sshl.sh) non provato, dichiarato a riga 8 della prova."
+   },
+   {
+    "id": "C32",
+    "affermazione": "Docstring e codici d'uscita descrivono il comportamento reale",
+    "esito": "OK",
+    "fonte": "aspetta_esito_job.py righe 13-19, 121-123, 162-186",
+    "citazione": "0  job in uno stato finale",
+    "nota": "0 (riga 164), 3 (181), 4 (172), 5 (178), 6 (168), 2 (123, 131), 10 (185) corrispondono, e tutti hanno un caso nella prova. Manca solo il codice 1 delle eccezioni non gestite (vedi C19)."
+   }
+  ]
+ },
+ "comparatore": {
+  "verdetto": "DUBBIO",
+  "sintesi": "Ho letto per intero controlla_esito_copia.py (268 righe), prova_controlla_esito.py (197 righe), la sua uscita (22 righe) ed esito_copia_remoto.sh (69 righe). Dello script restore_scratch_to_work.sbatch ho letto le righe 1-230, 230-339, 340-528, 700-1133 e 1130-1218. Ho letto anche decisioni.md (righe 8228-8286), l'esito vero del 12/12 alle 07:06, il dry-run dell'11/12 e le prime 60 righe dell'esito del 06/11.\n\nTotali: 24 controlli, 17 OK, 7 DUBBIO, 0 ERRORE.\n\nNon ho trovato falsi successi dimostrabili. Tutti gli esiti cattivi elencati nel compito fanno fallire almeno un controllo: job FAILED o ancora in esecuzione, voce mancante, ricevuta di un altro job, copia diversa dalla sorgente, audit.json con un altro sha256, elenco di passo6 diverso, riepilogo con fallite=1, voce senza copia provvisoria.\n\nNon ho trovato nemmeno falsi fallimenti certi su un esito buono. Ho confrontato carattere per carattere ogni stringa cercata con la riga dello script che la stampa (righe 392, 480-491, 510, 525, 1129, 1190-1191) e con il formato vero di sacct, @@VOCI e @@QUOTA nell'esito delle 07:06.\n\nConteggi fatti a mano. Caso buono: 1+1+5+19+29+5+1+10+9+1 = 81 controlli, uguale all'uscita «81 riusciti». Casi della prova: 2 buoni + 18 alterati = 20, uguale all'uscita «20 casi come attesi».\n\nCose da sistemare prima di pubblicare, in ordine di gravità:\n1. (D1) Il controllo è più severo del testo firmato e può bocciare un esito buono. Per le cinque voci contrastive_* e finetune15, che non hanno byte fissati, pretende gli stessi byte del dry-run dell'11/12 (righe 163, 176, 195, 233). Se un file cambia dimensione senza cambiare numero di file, lo script copia e verifica con codice 0, ma il controllo fallisce in 4-5 punti. Va scritto o reso esplicito.\n2. (D3) Non si può verificare con i file indicati che audit.json sia in cima alla cartella («./audit.json», riga 210). Se sta in una sottocartella, l'esito buono fallisce. Va riletto il percorso in audit_accounting.json della linea 3.\n3. (D2) Il controllo non verifica che la riga «job: …» del log e il nome del blocco del log contengano il job id. Il rischio è basso, perché le ricevute controllano il job id.\n4. (D4) Mancano casi nella prova: autotest con falliti>0 o assente, log ASSENTE (l'esito vero in coda non è fra i casi), stato RUNNING o PENDING, ricevuta con un altro job id, ricevuta di passo6 senza «identica al manifest storico», dimensioni o albero diversi fra sorgente e copia, durata >1 h, manifest in più, due copie provvisorie accanto, quota illeggibile, byte del blocco diversi, riga «=== N voci rifiutate».\n5. (D5) Alcune righe di rumore della prova non sono quelle vere dello script (riga 84 della prova contro riga 376 dello script). Non influiscono sul controllo.\n6. (D6) Il controllo non confronta lo sha256 del file sbatch letto in locale con SCRIPT_SHA. Il rischio è attenuato dal confronto con il dry-run.\n7. (D7) Con argomenti mancanti o file assenti il controllo esce con un traceback (codice 1, quindi senza falso successo), non con un messaggio chiaro.",
+  "controlli": [
+   {
+    "id": "C1",
+    "affermazione": "La stringa cercata «modo: copy; voci scelte: 9 su 9;» (controllo r.146) coincide con quella che stampa lo script.",
+    "esito": "OK",
+    "fonte": "controlla_esito_copia.py r.146; restore_scratch_to_work.sbatch r.1190",
+    "citazione": "echo \"modo: $MODE; voci scelte: ${#SPECS[@]} su ${#ALL_SPECS[@]}; da $S a $W; ricevute in $OUT\"",
+    "nota": "Con MODE=copy e 9 voci su 9 la riga comincia esattamente con il prefisso cercato."
+   },
+   {
+    "id": "C2",
+    "affermazione": "La regex di «COPIA VERIFICATA» (r.156) legge la riga vera dello script e ricava il tag dal nome della ricevuta.",
+    "esito": "OK",
+    "fonte": "controlla_esito_copia.py r.156; sbatch r.491, r.150, r.185",
+    "citazione": "echo \"COPIA VERIFICATA: $n file, $b byte, sha256 identici; copia in $stage; ricevuta $OUT/$tag.copy.receipt.txt\"",
+    "nota": "$b esce da sum_bytes con printf \"%.0f\": è un intero esatto per 13864508239. I percorsi non hanno spazi. Il tag non contiene «/» (tag_of usa tr '/ ' '__'), quindi il gruppo 4 è il tag."
+   },
+   {
+    "id": "C3",
+    "affermazione": "Le righe del riepilogo e della quota cercate nel log (r.165, r.172) coincidono con lo script, e SERVONO_KB vale quanto nel dry-run.",
+    "esito": "OK",
+    "fonte": "sbatch r.510 e r.525; controllo r.165, r.171-176; passo1_dryrun_login_20261211.txt r.15",
+    "citazione": "echo \"quota di progetto di WORK: $free kB liberi, servono $NEED_KB kB, dopo la copia $after kB (soglia $MIN_FREE_KB kB)\"",
+    "nota": "NEED_KB è la somma di (b+1023)/1024 per voce (preflight, r.375), la stessa formula di r.171. Il dry-run riporta «ne chiede 36457257»."
+   },
+   {
+    "id": "C4",
+    "affermazione": "I punti della ricevuta (r.229-237) corrispondono alle righe scritte da copy_one.",
+    "esito": "OK",
+    "fonte": "controllo r.227-237; sbatch r.477-488",
+    "citazione": "echo \"file: $n; byte: $b; sha256 identici fra sorgente e copia; nella copia solo file regolari e cartelle; ...\"",
+    "nota": "Corrispondono la prima riga «stato: COPIA_VERIFICATA», la riga «job: $RUNID su …; commit atteso: …; sha256 dello script: $SELF_SHA», le righe «sorgente: $src», «copia provvisoria: $stage» e «sorgente: identica al manifest storico …». Le somme sha256sum dei sei elenchi hanno il formato «hash  nome» atteso dalla regex di r.227."
+   },
+   {
+    "id": "C5",
+    "affermazione": "I nomi dei blocchi dei manifest attesi dal controllo coincidono con i file scritti in $OUT e letti da esito_copia_remoto.sh.",
+    "esito": "OK",
+    "fonte": "controllo r.26, r.86, r.184; sbatch r.150, r.472-473; esito_copia_remoto.sh r.43-45",
+    "citazione": "tag_of() { printf '%s' \"$1\" | tr '/ ' '__'; }",
+    "nota": "TAG = rel.replace('/','_').replace(' ','_') è equivalente. Il file .copy.link non entra nei glob del lettore. I file .dopo restano in $ATT, non in $OUT."
+   },
+   {
+    "id": "C6",
+    "affermazione": "Il formato di @@VOCI (link verso SCRATCH e copia provvisoria con il suffisso vero) è letto correttamente.",
+    "esito": "OK",
+    "fonte": "controllo r.242-252; esito_copia_remoto.sh r.59-64; esito_copia_66835079_20261212_0706.txt r.20-37; sbatch r.133",
+    "citazione": "VOCE|wearusfm_runs/results/contrastive_targets_20261118|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_targets_20261118",
+    "nota": "Il testo dei link vero è esattamente SCRATCH/rel. Oggi c'è un solo ACCANTO per voce, quindi nessun nome con lo stesso prefisso. La copia provvisoria è W/rel.__copia_work_20261210, cioè lo stesso $stage del log."
+   },
+   {
+    "id": "C7",
+    "affermazione": "sacct: intestazione, nome del job uguale all'ID logico e campi sono nel formato atteso.",
+    "esito": "OK",
+    "fonte": "controllo r.120-135; esito_copia_remoto.sh r.24; esito_copia_66835079_20261212_0706.txt r.5-6; decisioni.md r.8256",
+    "citazione": "66835079|STORAGE-RESTORE-COPY-20261210-a1|PENDING|0:0|2026-12-11T20:06:43|Unknown|Unknown|00:00:00|0|4G|None assigned|lrd_all_serial",
+    "nota": "JobName è l'ID logico. La partizione è lrd_all_serial. Il tetto di 2 core-ore per job e il limite di 1 h coincidono con il punto 4 di decisioni.md."
+   },
+   {
+    "id": "C8",
+    "affermazione": "La lettura di @@QUOTA, con il percorso su una riga e i numeri sulla successiva, funziona sul formato vero.",
+    "esito": "OK",
+    "fonte": "controllo r.254-261; esito vero r.38-40; esito_copia_remoto.sh r.68",
+    "citazione": "                946093752  1073741824       0       - 1010578       0       0       -",
+    "nota": "q[k+1] sono gli usati e q[k+2] la quota soft, gli stessi campi di quota_free dello script (r.235)."
+   },
+   {
+    "id": "C9",
+    "affermazione": "L'autotest scrive nel log solo la riga riassuntiva; le uscite annidate (con COPIA VERIFICATA, riepiloghi, FALLIT…) non finiscono nel log del job.",
+    "esito": "OK",
+    "fonte": "sbatch r.718-727 (st_run) e r.1129-1130; controllo r.147-151",
+    "citazione": "${1+\"$@\"} bash \"$SELF\" > \"$ST_LOG\" 2>&1",
+    "nota": "Le uscite annidate vanno in $ST_LOG sotto la cartella dell'autotest. Riga riassuntiva: «AUTOTEST: $ST_PASS controlli riusciti, $ST_FAIL falliti». Il controllo ne vuole esattamente una, con falliti 0, e analizza solo le righe successive."
+   },
+   {
+    "id": "C10",
+    "affermazione": "Gli esiti cattivi elencati nel compito al punto A fanno fallire almeno un controllo.",
+    "esito": "OK",
+    "fonte": "controllo r.126, r.153, r.160-165, r.185, r.194, r.206, r.211, r.216, r.230, r.251",
+    "citazione": "esito(d.get(\"State\") == \"COMPLETED\" and d.get(\"ExitCode\") == \"0:0\", ...)",
+    "nota": "FAILED, RUNNING o PENDING: r.126. Voce mancante: r.153, 160, 163, 185, 216. Ricevuta di un altro job: r.230 (job id). Copia diversa: r.194. audit.json: r.211. passo6: r.206. fallite=1: r.165. Voce senza copia provvisoria: r.251. Log troncato: r.61-64 o sezione mancante (r.113)."
+   },
+   {
+    "id": "C11",
+    "affermazione": "Le costanti SCRIPT_SHA, COMMIT e AUDIT_SHA sono quelle firmate.",
+    "esito": "OK",
+    "fonte": "controllo r.18-21; decisioni.md r.8248-8249; testo del compito",
+    "citazione": "commit `05934fb5c5cb8295c9cf8e0633d0dca160a99fd5`, sha256 `6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3`",
+    "nota": "AUDIT_SHA eb7cbdf4…54d3 coincide carattere per carattere con il valore del compito. La sua origine in audit_accounting.json non l'ho letta (file non indicato)."
+   },
+   {
+    "id": "C12",
+    "affermazione": "L'ordine delle righe degli elenchi delle dimensioni (sort -k2) e degli sha256 (sort -z) è lo stesso, quindi il confronto dei percorsi a r.195 non boccia un esito buono.",
+    "esito": "OK",
+    "fonte": "sbatch r.97 (LC_ALL=C), r.153, r.157; controllo r.191, r.195",
+    "citazione": "(cd \"$1\" && find . -type f -exec sh -c '...' sh {} + | sort -k2)",
+    "nota": "In locale C la chiave 2 è « ./percorso» fino a fine riga per tutte le righe, quindi l'ordine è quello dei percorsi, come sort -z. La prova passa anche con gli elenchi veri del 06/11 per passo6."
+   },
+   {
+    "id": "C13",
+    "affermazione": "Le righe considerate «di fallimento» (BRUTTE, r.166-168) non colpiscono righe di un esito buono e si applicano solo dopo l'autotest.",
+    "esito": "OK",
+    "fonte": "controllo r.166-170; sbatch r.392-491, r.496-525, r.1211-1217",
+    "citazione": "brutte = [r for r in dopo if re.match(BRUTTE, r)]",
+    "nota": "re.match è ancorato all'inizio della riga. Nessuna riga del percorso buono (voce …, === COPIA, sorgente:, COPIA VERIFICATA, quota, riepilogo) comincia con un'alternativa della lista o contiene Killed, Terminated o CANCELLED."
+   },
+   {
+    "id": "C14",
+    "affermazione": "Numero di controlli nel caso buono: 81.",
+    "esito": "OK",
+    "fonte": "controllo r.81-266; uscita della prova r.2",
+    "citazione": "ok       caso buono: codice 0; controlli: 81 riusciti, 0 falliti; righe FALLITO: 0",
+    "nota": "Conto a mano: ingressi 1 + sezioni 1 + sacct 5 + log 19 (10 generali + 9 per voce) + elenchi 29 (2 + 27) + passo6 5 + audit 1 + ricevute 10 + voci 9 + quota 1 = 81."
+   },
+   {
+    "id": "C15",
+    "affermazione": "La prova ha 20 casi (2 buoni e 18 alterati) e ogni caso alterato fallisce per il motivo indicato.",
+    "esito": "OK",
+    "fonte": "prova_controlla_esito.py r.172-178; prova_controlla_esito_20261212.txt r.2-22",
+    "citazione": "prova del controllo: 20 casi come attesi, 0 no",
+    "nota": "Elenco a r.172-178: None, cr_nel_log + 18 alterati = 20, come le 20 righe dell'uscita. manca_verificata dà 4 fallimenti (n_righe, log per voce, ricevuta, VOCI); ricevuta_mancante ne dà 2; gli altri 1. Ogni FALLITO contiene la parola attesa (r.191)."
+   },
+   {
+    "id": "C16",
+    "affermazione": "Sull'esito vero ancora in coda (log ASSENTE, nessuna ricevuta né manifest) il controllo non va in eccezione.",
+    "esito": "OK",
+    "fonte": "controllo r.141-151, r.186-197, r.223-239; esito vero r.13-18",
+    "citazione": "ASSENTE: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/restore_scratch_to_work_66835079.out",
+    "nota": "Seguito riga per riga: logb vuoto, quindi log=[]. auto vuoto: le f-string sono protette. rr=[]: `bool(rr) and rr[0]` è protetto. man.get restituisce []. Molti FALLITO, codice 1. Non eseguito: verifica a mente."
+   },
+   {
+    "id": "C17",
+    "affermazione": "Le stringhe di riferimento della prova (suffisso, ordine delle somme nella ricevuta, formato del riepilogo e della ricevuta) sono quelle vere dello script.",
+    "esito": "OK",
+    "fonte": "prova r.25, r.30, r.34, r.113, r.122-130, r.141, r.148; sbatch r.133, r.472-488, r.491, r.525",
+    "citazione": "assert f'STAGE_SUFFIX=\"{SUFFISSO}\"' in Path(SBATCH).read_text(encoding=\"utf-8\")",
+    "nota": "L'ordine delle somme nella ricevuta (source.sizes, copy.sizes, source.dirs, copy.dirs, source.sha256, copy.sha256) è quello di r.477. Le righe della ricevuta coincidono con r.480-488."
+   },
+   {
+    "id": "D1",
+    "affermazione": "Il controllo pretende per tutte le voci gli stessi byte del dry-run dell'11/12, ma il testo firmato e lo script non lo richiedono per le cinque voci senza byte fissati.",
+    "esito": "DUBBIO",
+    "fonte": "controllo r.163, r.176, r.195, r.233; sbatch r.121-125 (byte 0 = non fissati), r.400-403; decisioni.md r.8269-8270",
+    "citazione": "esito(v is not None and (v[0], v[1]) == BYTE[rel], ...)",
+    "nota": "Ingresso concreto: un file di contrastive_targets_20261118 riscritto fra l'11/12 e la copia, con lo stesso numero di file e un'altra dimensione. Lo script copia e verifica con codice 0; il controllo dà 4-5 FALLITO (r.163, 176, 195, 233). È un fallimento conservativo, non un falso successo, ma è più severo del punto 7 firmato: va dichiarato o reso esplicito."
+   },
+   {
+    "id": "D2",
+    "affermazione": "Il controllo non verifica che il log letto sia quello del job: non controlla la riga «job: <id>» del log né il nome del blocco (restore_scratch_to_work_<id>.out).",
+    "esito": "DUBBIO",
+    "fonte": "controllo r.141-146; sbatch r.1191; esito_copia_remoto.sh r.13, r.31",
+    "citazione": "esito(any(SCRIPT_SHA in r for r in log), \"log: riporta lo sha256 dello script firmato\")",
+    "nota": "Il percorso del log dipende da J nel lettore remoto, e le ricevute controllano il job id (r.230), quindi non ho un falso successo realistico. Basterebbe aggiungere r.startswith(f\"job: {job_id} su \") per il log e il nome del blocco."
+   },
+   {
+    "id": "D3",
+    "affermazione": "audit.json sta in cima alla cartella contrastive_targets_20261118 («./audit.json»).",
+    "esito": "DUBBIO",
+    "fonte": "controllo r.210-213; prova r.97-98",
+    "citazione": "righe_audit = [r for r in man.get(f\"{AUDIT_TAG}.copy.sha256\", []) if r[66:] == \"./audit.json\"]",
+    "nota": "Non verificabile con i file indicati. Manca results/infra/contrastive_targets_20261118/audit_execution_20261120/audit_accounting.json (commit 08f92811), da cui viene lo sha256. La prova mette audit.json in cima per costruzione. Se il file sta in una sottocartella, un esito buono fallisce (falso fallimento)."
+   },
+   {
+    "id": "D4",
+    "affermazione": "La prova copre gli esiti cattivi realistici.",
+    "esito": "DUBBIO",
+    "fonte": "prova r.172-178",
+    "citazione": "casi = [(None, None), (\"cr_nel_log\", None), (\"sacct\", \"sacct: stato\"), ...",
+    "nota": "Senza caso: autotest con falliti>0 o riga assente; sha256 o commit assenti dal log; log ASSENTE (l'esito vero delle 07:06 non è usato come caso); stato RUNNING o PENDING o TIMEOUT; durata >1 h o partizione diversa; ricevuta con un altro job id; ricevuta di passo6 senza «identica al manifest storico»; source.sizes ≠ copy.sizes; source.dirs ≠ copy.dirs; blocco di manifest in più o mancante; storico del 06/11 senza il blocco; due copie provvisorie accanto; @@QUOTA illeggibile; byte del blocco diversi da quelli dichiarati; sezione ripetuta; riga «=== N voci rifiutate» dopo l'autotest."
+   },
+   {
+    "id": "D5",
+    "affermazione": "Le righe di rumore del log della prova sono nei formati veri dello script, come dice la docstring.",
+    "esito": "DUBBIO",
+    "fonte": "prova r.84 e r.83; sbatch r.361, r.376; dry-run r.11",
+    "citazione": "voce wearusfm_runs/results/passo6/step2c_1410: DA COPIARE (201 file, 13864508239 byte; attesi 201 file, 13864508239 byte; 0 = non fissati; manifest storico presente (201 righe, stesso elenco di file); link -> ...)",
+    "nota": "La prova scrive «attesi {n} file, 0 byte» anche per passo6 e «manifest storico presente» senza «(N righe, stesso elenco di file)». Il controllo non legge queste righe, quindi l'esito non cambia, ma la docstring («formati VERI») non è esatta."
+   },
+   {
+    "id": "D6",
+    "affermazione": "Il controllo usa il file sbatch firmato.",
+    "esito": "DUBBIO",
+    "fonte": "controllo r.29, r.72-75",
+    "citazione": "for riga in leggi(sbatch_path):",
+    "nota": "SPECS si legge dal file locale passato come argomento, senza confrontarne lo sha256 con SCRIPT_SHA. Un file locale modificato cambierebbe le voci attese. Il rischio è attenuato dal confronto con il dry-run (r.81), che vuole stessi nomi e stessi file."
+   },
+   {
+    "id": "D7",
+    "affermazione": "Robustezza: messaggi chiari su ingressi sbagliati.",
+    "esito": "DUBBIO",
+    "fonte": "controllo r.29, r.42-44, r.72, r.89",
+    "citazione": "esito_path, logical_id, job_id, sbatch_path, dryrun_path, storico_path = sys.argv[1:7]",
+    "nota": "Con meno di 6 argomenti c'è ValueError; con un file assente FileNotFoundError: traceback e codice 1. Non c'è falso successo, perché un'eccezione non gestita esce con 1, ma il messaggio non dice che cosa manca."
+   }
+  ]
+ }
+}

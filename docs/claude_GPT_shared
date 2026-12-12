@@ -9334,6 +9334,82 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - Prove: `results/infra/scratch_plan_20261210/riapertura_20261211/` (uscite dei tre passi, rapporti dei verificatori, comando,
   stato del job, righe del ledger della campagna, saldo senza le righe di altri account).
 
+### 2026-12-12 | Claude | Storage: job di copia 66835079 ancora in coda dopo 11 ore (i due nodi della partizione seriale non rispondono dalle 19:27 dell'11/12); nessun esito, nessun altro invio; certificato ssh scaduto alle 07:22 | Ramo `claude/temponet-db8-20261109`
+
+- **Stato alle 07:06 del 12/12.** `STORAGE-RESTORE-COPY-20261210-a1` = 66835079 è `PENDING`, motivo `ReqNodeNotAvail,
+  UnavailableNodes:login[08,13]`, partenza prevista `Unknown`. Non è mai partito: nessun nodo assegnato, durata 00:00:00. Su
+  `$WORK` le letture non mostrano cambiamenti: log del job e cartella delle ricevute assenti; le nove voci sono ancora link
+  verso `$SCRATCH` e accanto a ciascuna non c'è altro (per ogni voce `ls -d <voce>*` restituisce solo il link: nessuna copia
+  provvisoria); quota di progetto 946.093.752 kB usati su 1.073.741.824 (121,7 GiB liberi; 136 kB in più della lettura delle
+  19:58 dell'11/12, `riapertura_20261211/passo0_letture_20261211.txt`). Nella coda dell'utente c'è solo questo job.
+- **Perché non parte.** `lrd_all_serial` ha solo due nodi, `login08` e `login13`, tutti e due `DOWN+NOT_RESPONDING` («Not
+  responding» dalle 19:27:44 e 19:27:45 dell'11/12; ultima volta occupati, `LastBusyTime`, alle 19:14:18). La partizione
+  risulta `up` ma con 0 nodi in uso, 0 liberi e 2 non disponibili: alle 07:07 aveva 194 job in coda e nessuno in esecuzione
+  (52 con lo stesso motivo del nostro, 69 «Priority», 43 «Dependency», 14 trattenuti dai loro utenti, 9 «BeginTime», 5 senza
+  motivo, 1 «Nodes required for job are DOWN, DRAINED or reserved…», 1 «Reserved for maintenance»). Il resto del cluster
+  lavora: `boost_usr_prod` 2.977 nodi occupati, 52 liberi e 1 non disponibile su 3.030. Nella lettura grezza delle
+  prenotazioni (non pubblicata: nomina altri gruppi) nessuna riga nomina i nodi di login. Il messaggio del giorno non ne
+  parla e l'ultimo avviso CINECA resta «Leonardo: reopening to production» delle 18:12 dell'11/12 (riletto alle 07:53).
+- **Cosa ho fatto.** Solo letture. Nessun invio, nessuna cancellazione, nessuna modifica del job. La voce firmata dell'11/12
+  (`docs/decisioni.md`) non dice che cosa fare di un job che resta in coda; fissa `lrd_all_serial` (punto 4) e mette fuori
+  dalla firma le «cancellazioni di qualunque tipo» (punto 10). Lettura mia: chiedere un'altra partizione o cancellare il job
+  in coda non è coperto dalla firma, serve una decisione di Simone. Usato 1 job degli 8 del punto 3; 0 GPU-ore e 0 delle 16
+  core-ore del punto 5 (il job non è partito).
+- **Attesa.** Il controllo della notte (`scripts/leonardo_watch.py`, una lettura ogni 5 minuti) è uscito con codice 3 dopo il
+  giro delle 07:05:22, al limite di 11 ore che gli avevo dato, senza errori ssh. Lo sostituisce `aspetta_esito_job.py`: a
+  ogni giro rilegge dall'agente la scadenza del certificato; se non ce n'è uno che accetta non tenta nessun login e aspetta
+  il rinnovo; con un certificato valido fa una lettura `sacct` ogni 5 minuti. Avviato alle 07:12:40 (prima lettura:
+  `PENDING`); dalle 07:22:42 scrive «nessun certificato ssh valido»; riavviato tre volte con le versioni corrette (07:29:37;
+  07:36:55, con la scadenza a lunedì 14/12 alle 09:00; 07:49:30, dopo la seconda rilettura). Provato senza Leonardo su 39
+  casi (39 come attesi: nei 10 senza un certificato che lo strumento accetta il comando ssh non viene mai chiamato; dopo un
+  rinnovo le letture riprendono da sole; se il certificato scade mentre l'attesa gira le chiamate si fermano). Gira nella
+  mia sessione: se la sessione si chiude si ferma, e con il Mac in sleep resta sospeso.
+- **Certificato.** Quello nell'agente è scaduto alle 07:22:20 del 12/12 e non c'è una connessione condivisa aperta
+  (`connessione_condivisa_20261212.txt`): niente letture su Leonardo finché Simone non lo rinnova (il rinnovo lo fa solo lui).
+- **Se i nodi seriali non tornano (dati raccolti; nessuna proposta pronta per la firma).** Lo script non controlla né la
+  partizione né il nome del nodo: la partizione sta nell'intestazione (`#SBATCH -p`) e nella riga di `sbatch`, quindi lo
+  stesso file, con lo stesso sha256, si potrebbe chiedere su `boost_usr_prod` cambiando l'opzione `--partition`. L'account vi
+  ha le QoS `normal`, `boost_qos_dbg` (30 minuti: meno dell'ora firmata), `boost_qos_lprod` e `boost_qos_bprod` (minimo 65
+  nodi); un job senza GPU di questo progetto vi è già passato (66191620, `SONDA-SACCT-NODO-20261203`: nella lettura 1 core,
+  2 GB, durata 5 secondi, `COMPLETED`; partizione, QoS `boost_qos_dbg` e limite di 5 minuti sono scritti solo nella voce del
+  04/12 di `docs/decisioni.md` sul ramo `worktree-claude-training-engine`, commit `9cd11feb`). NON verificato sui nodi di
+  calcolo: `lfs` (quota) e `squeue` (coda), che l'autotest non prova perché in prova quota e coda sono finte (se non
+  rispondono il job si ferma prima di copiare, con codice 1 o 3); `TMPDIR`; le aree montate; quale QoS verrebbe applicata e
+  come viene contabilizzato un job senza GPU (il piano, `LEGGIMI.md`, riporta dalla pagina CINECA che la partizione seriale
+  è «Budget Free»; per `boost_usr_prod` non l'ho trovato scritto); i tempi di coda; che `--partition` prevalga
+  sull'intestazione (regola generale di `sbatch`: la partizione effettiva andrebbe riletta dopo l'invio).
+  Servirebbero una nuova voce firmata in `docs/decisioni.md` prima dell'invio e, sempre prima, una decisione sul job 66835079
+  rimasto in coda: in coda blocca gli scambi; se partisse dopo una copia riuscita uscirebbe con 0 e «niente da copiare»; se
+  partisse dopo una copia non riuscita che non ha lasciato nulla su `$WORK` (per esempio un codice 3) farebbe lui un
+  tentativo che nessuno ha deciso, mentre con una copia provvisoria rimasta senza ricevuta rifiuterebbe tutto con codice 1
+  (righe 323-325 e 497 dello script); due job vivi contano 2 degli 8 invii.
+- **Scadenze.** Dal 22/12 è esposto ciò che nessuno ha letto dopo il 12/11 (la guida CINECA parla di ultimo accesso a 40
+  giorni). Dal 15/12 sarebbe esposta `finetune15_20261105` (2,6 GiB; rifarla: 24 fit, 197,3 GPU-ore), ma solo se la pulizia
+  guardasse la data di modifica: l'accesso di quella cartella è del 02/12. Il messaggio del giorno dice «files older than 40
+  days», senza dire quale data. Proposta mia a Simone, non una decisione e non un termine del piano (dove il lunedì 14/12
+  riguardava solo la domanda sul data mover a login chiuso): aspettare i nodi seriali fino a lunedì 14/12 e decidere allora.
+- **Prossimi passi.** Firmati: quando il job finisce leggo l'esito (attesi: `COMPLETED`, codice 0, nove «COPIA VERIFICATA»)
+  e faccio i controlli sul Mac (elenchi sha256 di `passo6` uguali a quelli del 06/11; sha256 di `audit.json` uguale a quello
+  fissato dalla linea 3). Solo se tutto torna: scambio del gruppo 1, con la coda di Simone vuota (punto 9); poi il gruppo 2,
+  in una finestra concordata con chi opera `contrastive-long-20261203` e scritta nel registro prima dell'invio; infine il
+  `dry-run` (nove «SCAMBIATA»). Ogni passo solo se il precedente è riuscito. Impegno mio, non scritto nella firma: una riga
+  nel registro con l'ora anche prima dello scambio del gruppo 1. Esito diverso (codice 1, 2 o 4, `NODE_FAIL`, `TIMEOUT`, un
+  controllo fallito): mi fermo e torno da Simone, senza rilanci; una copia parziale rimasta su `$WORK` non la tolgo io. Un
+  nuovo tentativo (`-a2`) solo dopo un codice 3. Restano aperte le decisioni 2-9: la 3 (checkpoint di `runs/`, 118,4 GiB,
+  copie uniche, esposti dal 22/12) è la più urgente; per quelli un job non è ancora preparato e, se fosse seriale come
+  questo (ipotesi mia), aspetterebbe gli stessi nodi.
+- **Verifica.** Due giri in sola lettura (gli agenti non eseguono comandi). Primo: otto verificatori sulla prima bozza e sui
+  primi strumenti, 160 controlli, 115 confermati, 40 dubbi, 5 errori (2 nella bozza: un orario e la frase sull'autotest; 3
+  negli strumenti: wrapper ssh mancante accanto allo strumento, job assente da `sacct` senza limite, esito del 06/11
+  mancante accanto alla prova). Secondo: quattro lettori sulla bozza corretta, sulla nota delle prove e sugli strumenti
+  rivisti, 149 controlli, 110 confermati, 35 dubbi, 4 errori (1 nella bozza: il tetto di 8 job è al punto 3 della firma,
+  non al 5; 2 nella nota: «5 minuti» per un job durato 5 secondi, e una prova che non gira dalla cartella indicata; 1 nello
+  strumento dell'attesa: un «|» nel nome del job avrebbe spostato lo stato). Corretti tutti e nove. Le correzioni del
+  secondo giro le ho ricontrollate io sui file, senza un terzo giro. Rilievo per rilievo: `attesa_20261212/LEGGIMI.md`.
+- **Prove:** `results/infra/scratch_plan_20261210/attesa_20261212/` (letture filtrate: tolti gli altri account, le altre
+  code, le prenotazioni di altri gruppi e gli avvisi su altri sistemi; strumenti dell'attesa e del controllo dell'esito con
+  le loro prove, 39 e 41 casi; rapporti dei due giri di verifica; `LEGGIMI.md`).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13788,3 +13864,15 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   correzione del 22/11 sta su un altro ramo. Non l'ho portata qui: la raccolta copierebbe in questo ramo cinque settimane di
   letture delle altre linee. Per questa campagna lo stato del job e le righe del ledger sono in
   `results/infra/scratch_plan_20261210/riapertura_20261211/`. La copia intera del ledger su questo ramo resta quella vecchia.
+
+### 2026-12-12 | Claude | I due nodi di `lrd_all_serial` non rispondono dalle 19:27 dell'11/12: alle 07:07 del 12/12 nessun job della partizione era in esecuzione (riguarda anche i checkout di campagna)
+
+- I due soli nodi della partizione, `login08` e `login13`, sono `DOWN+NOT_RESPONDING` dalle 19:27 dell'11/12; alle 07:07 del
+  12/12 la partizione aveva 194 job in coda e nessuno in esecuzione. Nessun avviso CINECA fino alle 07:53. Con zero nodi
+  disponibili un job chiesto lì non può partire (deduzione mia dalla lettura: 0 nodi in uso, 0 liberi, 2 non disponibili):
+  su questo ramo 86 script di `scripts/slurm/` nominano la partizione, fra cui `campaign_checkout.sbatch` (riga 3). Lettura:
+  `results/infra/scratch_plan_20261210/attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt`. Dalle 07:22 non posso
+  rileggere lo stato (certificato ssh scaduto): chi ha un accesso valido può controllare con `sinfo -p lrd_all_serial`.
+- `scripts/leonardo_watch.py` non guarda la scadenza del certificato ssh: a certificato scaduto farebbe cinque tentativi di
+  login rifiutati prima di fermarsi con codice 4 (`SSH_FAILURES_MAX = 5`). Non l'ho toccato (è lo strumento comune); per
+  questa campagna uso `aspetta_esito_job.py`, nella cartella delle prove.

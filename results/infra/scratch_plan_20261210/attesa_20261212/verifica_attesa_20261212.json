@@ -1,0 +1,1387 @@
+{
+ "_nota": "Rapporti degli otto verificatori in sola lettura del 12/12 (workflow verifica-attesa-copia-20261212), sulla PRIMA bozza della voce di registro e sulla PRIMA versione degli strumenti. Il testo di sintesi di `firma` e di `attesa` riporta conteggi diversi da quelli delle loro liste di controlli: valgono `_conteggi` e la tabella di LEGGIMI.md. Copia filtrata: 14 nomi di altri sistemi e 5 prefissi di job di un altro progetto sostituiti con un segnaposto. `_conteggi` e `_totale` sono calcolati dalle liste dei controlli. Che cosa e' stato corretto dopo: LEGGIMI.md di questa cartella.",
+ "_conteggi": {
+  "stato": {
+   "controlli": 33,
+   "OK": 24,
+   "DUBBIO": 8,
+   "ERRORE": 1
+  },
+  "firma": {
+   "controlli": 9,
+   "OK": 6,
+   "DUBBIO": 3,
+   "ERRORE": 0
+  },
+  "alternativa": {
+   "controlli": 31,
+   "OK": 24,
+   "DUBBIO": 6,
+   "ERRORE": 1
+  },
+  "comparatore": {
+   "controlli": 29,
+   "OK": 24,
+   "DUBBIO": 4,
+   "ERRORE": 1
+  },
+  "attesa": {
+   "controlli": 18,
+   "OK": 9,
+   "DUBBIO": 7,
+   "ERRORE": 2
+  },
+  "pulizia": {
+   "controlli": 16,
+   "OK": 15,
+   "DUBBIO": 1,
+   "ERRORE": 0
+  },
+  "cineca": {
+   "controlli": 5,
+   "OK": 3,
+   "DUBBIO": 2,
+   "ERRORE": 0
+  },
+  "critico": {
+   "controlli": 19,
+   "OK": 10,
+   "DUBBIO": 9,
+   "ERRORE": 0
+  }
+ },
+ "_totale": {
+  "controlli": 160,
+  "OK": 115,
+  "DUBBIO": 40,
+  "ERRORE": 5
+ },
+ "stato": {
+  "verdetto": "NON_CONFORME",
+  "sintesi": "33 controlli: 24 OK, 8 DUBBIO, 1 ERRORE. Tutti i numeri richiesti tornano. La coda seriale fa 9+43+14+1+5+69+1+52 = 194. La quota in kB differisce di 946093752-946093616 = 136. I GiB liberi sono 127.648.072/1048576 = 121,73. Per boost_usr_prod 2977/52/1/3030 si somma correttamente a 3030. Le ore fra invio e lettura sono 10h59m, cioè «11 ore». L'avviso CINECA delle 17:12:52 UTC è delle 18:12 italiane. L'unico errore è «giro vero alle 07:11»: nel file il giro è alle 07:12:40. I dubbi sono frasi che dicono più delle letture. «Nessuna prenotazione copre i due nodi»: la sezione delle prenotazioni è omessa dal file. «Ultima attività»: è il campo LastBusyTime. Le nove voci «senza copie accanto»: le righe ACCANTO mostrano percorsi, non l'assenza di copie. «Uscito alle 07:05»: il file riporta solo l'aggiornamento dello stato alle 07:05:22. «Connessione condivisa non aperta»: nessuna lettura la prova. «Certificato scaduto alle 07:22» nel titolo: alle letture il certificato era ancora valido. «Usato 1 job su 8»: il limite 8 non è nei file. «Riguarda tutte le linee»: nessuna lettura lo prova. Nel punto «Stato alle 07:06», il file del job (job_66835079_stato_20261212_0706.txt) è letto alle 07:06:01 e quello dell'esito alle 07:05:55: la bozza arrotonda a «07:06», accettabile.",
+  "controlli": [
+   {
+    "id": "1",
+    "esito": "OK",
+    "affermazione": "Job 66835079 PENDING, motivo ReqNodeNotAvail UnavailableNodes:login[08,13], partenza prevista Unknown",
+    "fonte": "results/infra/scratch_plan_20261210/attesa_20261212/job_66835079_stato_20261212_0706.txt:4 e :8",
+    "citazione": "JobState=PENDING Reason=ReqNodeNotAvail,_UnavailableNodes:login[08,13] ... StartTime=Unknown EndTime=Unknown",
+    "nota": "Coincide anche con esito_copia...:12 e squeue riga 13."
+   },
+   {
+    "id": "2",
+    "esito": "OK",
+    "affermazione": "Mai partito: nessun nodo assegnato, durata 00:00:00",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:6",
+    "citazione": "66835079|STORAGE-RESTORE-COPY-20261210-a1|PENDING|0:0|2026-12-11T20:06:43|Unknown|Unknown|00:00:00|0|4G|None assigned|lrd_all_serial",
+    "nota": "Anche Restarts=0 (job_..._stato:5)."
+   },
+   {
+    "id": "3",
+    "esito": "OK",
+    "affermazione": "Log del job e cartella delle ricevute assenti",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:14 e :16",
+    "citazione": "ASSENTE: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/restore_scratch_to_work_66835079.out",
+    "nota": "Stessa dicitura ASSENTE alla riga 16 per la cartella storage_restore_20261210; RECEIPTS e MANIFESTS vuoti (righe 17-18)."
+   },
+   {
+    "id": "4",
+    "esito": "DUBBIO",
+    "affermazione": "Le nove voci sono ancora link verso $SCRATCH senza copie provvisorie accanto; su $WORK non è cambiato nulla",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:19-37",
+    "citazione": "ACCANTO|wearusfm_runs/results/finetune15_20261105|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/finetune15_20261105",
+    "nota": "Le righe VOCE sono 9 e puntano a /leonardo_scratch/... (conteggio esatto). Ma ogni riga ACCANTO riporta un percorso di tipo link su WORK: senza lo script non si capisce se significhi assenza di copie provvisorie. «Non è cambiato nulla» non è provato da una sola lettura. Da verificare sullo script che ha prodotto la sezione @@VOCI."
+   },
+   {
+    "id": "5",
+    "esito": "OK",
+    "affermazione": "Quota di progetto 946.093.752 kB usati su 1.073.741.824",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:40",
+    "citazione": "946093752  1073741824       0       - 1010578       0       0       -",
+    "nota": "Valori coincidenti con la bozza."
+   },
+   {
+    "id": "6",
+    "esito": "OK",
+    "affermazione": "121,7 GiB liberi",
+    "fonte": "esito_copia...:40",
+    "citazione": "946093752  1073741824",
+    "nota": "Conto: 1.073.741.824 - 946.093.752 = 127.648.072 kB; /1.048.576 = 121,73 GiB (121 x 1.048.576 = 126.877.696; resto 770.376 = 0,735). Arrotondato 121,7."
+   },
+   {
+    "id": "7",
+    "esito": "OK",
+    "affermazione": "136 kB in più rispetto alle 19:58 dell'11/12",
+    "fonte": "riapertura_20261211/passo0_letture_20261211.txt:6 e esito_copia...:40",
+    "citazione": "946093616  1073741824",
+    "nota": "Conto: 946.093.752 - 946.093.616 = 136 kB. Lettura delle 19:58:45 (riga 1)."
+   },
+   {
+    "id": "8",
+    "esito": "OK",
+    "affermazione": "Nella coda dell'utente c'è solo questo job",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:11-12",
+    "citazione": "job attivi dell'utente: 1",
+    "nota": "Il job elencato è 66835079."
+   },
+   {
+    "id": "9",
+    "esito": "OK",
+    "affermazione": "login08 e login13 DOWN+NOT_RESPONDING, «Not responding» dalle 19:27:44 e 19:27:45 dell'11/12",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:54,58,60,64",
+    "citazione": "Reason=Not responding [slurm@2026-12-11T19:27:44]",
+    "nota": "login13: [slurm@2026-12-11T19:27:45]. Anche job_..._stato:15-16."
+   },
+   {
+    "id": "10",
+    "esito": "DUBBIO",
+    "affermazione": "«ultima attività alle 19:14:18»",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:57,63",
+    "citazione": "LastBusyTime=2026-12-11T19:14:18",
+    "nota": "L'ora c'è, ma il campo è LastBusyTime (ultima volta con job assegnati), non una «attività» generica. Da riformulare («ultima volta occupati»)."
+   },
+   {
+    "id": "11",
+    "esito": "OK",
+    "affermazione": "Partizione lrd_all_serial up, 0 nodi in uso, 0 liberi, 2 non disponibili",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:69",
+    "citazione": "lrd_all_serial*|up|4:00:00|0/0/2/2",
+    "nota": "A/I/O/T = 0/0/2/2; «non disponibili» è la lettura di O (other), coerente con i due nodi down."
+   },
+   {
+    "id": "12",
+    "esito": "OK",
+    "affermazione": "194 job in coda sulla partizione seriale alle 07:07",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:71-78",
+    "citazione": "69 PENDING|Priority",
+    "nota": "Conto: 9+43=52; +14=66; +1=67; +5=72; +69=141; +1=142; +52=194. Addendi: BeginTime 9, Dependency 43, JobHeldUser 14, Nodes required... 1, None 5, Priority 69, Reserved for maintenance 1, UnavailableNodes 52."
+   },
+   {
+    "id": "13",
+    "esito": "OK",
+    "affermazione": "Nessun job in esecuzione sulla partizione seriale",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:69 e :71-78",
+    "citazione": "lrd_all_serial*|up|4:00:00|0/0/2/2",
+    "nota": "0 nodi allocati e tutte le righe della coda sono PENDING. La prova reggerebbe meglio con un conteggio RUNNING esplicito; non c'è, ma A=0 la rende coerente."
+   },
+   {
+    "id": "14",
+    "esito": "OK",
+    "affermazione": "52 con lo stesso motivo del nostro, 69 Priority, 43 Dependency, 14 trattenuti, 9 BeginTime, 5 senza motivo, 1 Nodes required, 1 Reserved for maintenance",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:71-78",
+    "citazione": "52 PENDING|ReqNodeNotAvail, UnavailableNodes:login[08,13]",
+    "nota": "Tutti gli otto addendi coincidono. «Trattenuti dai loro utenti» interpreta JobHeldUser (riga 73), accettabile."
+   },
+   {
+    "id": "15",
+    "esito": "OK",
+    "affermazione": "boost_usr_prod: 2.977 occupati, 52 liberi, 1 non disponibile su 3.030",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:66",
+    "citazione": "boost_usr_prod|up|1-00:00:00|2977/52/1/3030",
+    "nota": "A/I/O/T = 2977/52/1/3030; 2977+52+1 = 3030."
+   },
+   {
+    "id": "16",
+    "esito": "OK",
+    "affermazione": "«Il resto del cluster lavora»",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:66-68",
+    "citazione": "dcgp_usr_prod|up|1-00:00:00|798/537/1/1336",
+    "nota": "2977 nodi allocati su boost e 798 su dcgp: sostiene la frase come dato sui nodi allocati. Non dice niente sulla coda delle altre partizioni."
+   },
+   {
+    "id": "17",
+    "esito": "DUBBIO",
+    "affermazione": "Nessuna prenotazione copre i due nodi",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:1-3 e :79-80",
+    "citazione": "(sezione omessa: vedi la nota in testa)",
+    "nota": "La lettura delle prenotazioni è stata tolta dal file. Resta solo la nota dell'operatore «nessuna prenotazione copre login08 o login13», non verificabile qui. In più un job in coda ha motivo «Reserved for maintenance» (riga 77). Non provato dai file."
+   },
+   {
+    "id": "18",
+    "esito": "OK",
+    "affermazione": "Il messaggio del giorno non parla del problema",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:6-51",
+    "citazione": "WARNING: - The backup service on the $HOME area is temporarily suspended",
+    "nota": "Il messaggio contiene solo IN EVIDENCE su $PUBLIC, pulizia $SCRATCH, Foldspace, Spack e l'avviso sul backup di $HOME. Nulla su nodi o coda."
+   },
+   {
+    "id": "19",
+    "esito": "OK",
+    "affermazione": "Ultimo avviso CINECA «Leonardo: reopening to production» delle 18:12 dell'11/12, riletto alle 07:14 del 12/12",
+    "fonte": "attesa_20261212/avvisi_cineca_20261212.txt:1 e :3",
+    "citazione": "2026-12-11T17:12:52 UTC | Leonardo: reopening to production",
+    "nota": "17:12:52 UTC + 1 h (CET) = 18:12:52 ora italiana. Lettura «alle 2026-12-12 07:14:38». «Ultimo» vale fra gli avvisi filtrati (/newsletter/); il file ne riporta 6."
+   },
+   {
+    "id": "20",
+    "esito": "OK",
+    "affermazione": "Job ancora in coda «dopo 11 ore»",
+    "fonte": "esito_copia...:6 e :2",
+    "citazione": "Submit 2026-12-11T20:06:43; lettura 2026-12-12 07:05:55 CET",
+    "nota": "Da 20:06:43 a 07:05:55 = 10 h 59 min 12 s; a 07:06:01 = 10 h 59 min 18 s. Arrotondamento a 11 ore corretto."
+   },
+   {
+    "id": "21",
+    "esito": "DUBBIO",
+    "affermazione": "Il controllo della notte è uscito alle 07:05 con codice 3",
+    "fonte": "attesa_20261212/attesa_notte_20261211_12.txt:5-8",
+    "citazione": "file aggiornato il 2026-12-12 alle 07:05:22",
+    "nota": "Il codice 3 e il messaggio sono scritti (riga 8). Ma l'ora di uscita non c'è: 07:05:22 è l'aggiornamento del file di stato all'ultimo giro. Avvio 20:07:10 + 39600 s = 07:07:10, quindi l'uscita è probabilmente dopo le 07:05. Da riformulare o da provare con l'ora di uscita."
+   },
+   {
+    "id": "22",
+    "esito": "OK",
+    "affermazione": "Limite di 11 ore, una lettura ogni 5 minuti, nessun errore ssh",
+    "fonte": "attesa_notte_20261211_12.txt:3,7,9",
+    "citazione": "\"ssh_failures\": 0",
+    "nota": "«ogni 300 s», «--max-seconds 39600» (= 11 h) e «Nessun errore ssh nella notte (`ssh_failures` 0)»."
+   },
+   {
+    "id": "23",
+    "esito": "OK",
+    "affermazione": "aspetta_esito_job.py: un giro ogni 5 minuti fino alle 07:00 del 13/12",
+    "fonte": "attesa_20261212/attesa_20261212_avvio.txt:1",
+    "citazione": "un giro ogni 5 minuti; scadenza 2026-12-13 07:00:00",
+    "nota": "Il comportamento «senza certificato non tenta il login» è sostenuto dalle prove (riga 2-6 di prova_aspetta_esito: 0 chiamate ssh), non dal codice letto qui."
+   },
+   {
+    "id": "24",
+    "esito": "OK",
+    "affermazione": "Prova su 16 casi, 16 come attesi",
+    "fonte": "attesa_20261212/prova_aspetta_esito_20261212.txt:18",
+    "citazione": "prova dell'attesa: 16 casi come attesi, 0 no",
+    "nota": "Righe dei casi: da 2 a 17 = 16."
+   },
+   {
+    "id": "25",
+    "esito": "OK",
+    "affermazione": "5 casi senza certificato valido, con comando ssh mai chiamato",
+    "fonte": "attesa_20261212/prova_aspetta_esito_20261212.txt:2-6",
+    "citazione": "ok       scaduto: codice 10 (atteso 10); chiamate ssh 0 (attese 0)",
+    "nota": "Cinque casi con 0 chiamate e codice 10: scaduto, futuro, in_scadenza, agente_vuoto, solo_chiave (righe 2-6). Altri 2 con 0 chiamate (scadenza_passata riga 16, job_non_numerico riga 17) non riguardano il certificato. L'attribuzione «senza certificato valido» deriva dai nomi dei casi; il file non li definisce."
+   },
+   {
+    "id": "26",
+    "esito": "ERRORE",
+    "affermazione": "«con un giro vero alle 07:11»",
+    "fonte": "attesa_20261212/attesa_20261212_avvio.txt:1-3",
+    "citazione": "2026-12-12 07:12:41  66835079  PENDING         00:00:00  exit 0:0   None                     STORAGE-RESTORE-COPY-20261210-a1",
+    "nota": "Il primo (e unico) giro vero nei file è alle 07:12:40-07:12:41, non alle 07:11. Nessun file mostra una lettura alle 07:11. Correggere in «07:12»."
+   },
+   {
+    "id": "27",
+    "esito": "OK",
+    "affermazione": "Il certificato nell'agente vale fino alle 07:22:20 del 12/12",
+    "fonte": "attesa_20261212/attesa_20261212_avvio.txt:2",
+    "citazione": "certificato ssh valido fino alle 2026-12-12 07:22:20: riprendo le letture",
+    "nota": "Rilevato alle 07:12:40."
+   },
+   {
+    "id": "28",
+    "esito": "DUBBIO",
+    "affermazione": "Non c'è una connessione condivisa aperta",
+    "fonte": "nessuna fra i file indicati",
+    "citazione": "non trovato",
+    "nota": "Cercato nei nove file: nessuna lettura sulla master ssh o sul ControlPath. La frase «lo fa solo lui» (rinnovo di Simone) viene dalle regole del progetto, non dalle letture."
+   },
+   {
+    "id": "29",
+    "esito": "DUBBIO",
+    "affermazione": "Titolo: «certificato ssh scaduto alle 07:22»",
+    "fonte": "attesa_20261212/attesa_20261212_avvio.txt:2",
+    "citazione": "certificato ssh valido fino alle 2026-12-12 07:22:20",
+    "nota": "Alle letture (07:12) il certificato era ancora valido; «scaduto» al passato è vero solo se la voce viene registrata dopo le 07:22:20. Nel corpo la frase «vale fino alle 07:22:20» è corretta."
+   },
+   {
+    "id": "30",
+    "esito": "DUBBIO",
+    "affermazione": "«Usato 1 job su 8»",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:57 (non copre il limite 8)",
+    "citazione": "lrd_all_serial|0|04:00:00|cpu=8,mem=30800M,node=1|2|10||cpu=8,mem=30800M,node=1|DenyOnLimit",
+    "nota": "Le letture danno 1 job attivo (esito:11) e per la QoS seriale 2 job in esecuzione e 10 sottomessi per utente. Il «8» non è in nessuno dei file letti (viene da decisioni.md, non fra le fonti). Il «0 GPU-ore» e «0 core-ore» seguono da Elapsed 00:00:00 e AllocCPUS 0 (esito:6)."
+   },
+   {
+    "id": "31",
+    "esito": "OK",
+    "affermazione": "Sezione 2: alle 07:07 del 12/12 la partizione aveva 194 job in coda e nessuno in esecuzione; nodi DOWN+NOT_RESPONDING dalle 19:27",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:4,54-64,69,71-78",
+    "citazione": "lrd_all_serial*|up|4:00:00|0/0/2/2",
+    "nota": "Ora 07:07:03; vedi controlli 9, 12, 13."
+   },
+   {
+    "id": "32",
+    "esito": "DUBBIO",
+    "affermazione": "Sezione 2: «Riguarda tutte le linee: campaign_checkout.sbatch e gli script seriali girano lì»",
+    "fonte": "partizioni_e_code_20261212_0707.txt:8-19",
+    "citazione": "PartitionName=lrd_all_serial ... Nodes=login[08,13]",
+    "nota": "Le letture mostrano solo che la partizione è ferma; non provano quali job di altre linee vi siano. È deduzione dal codice del repo (non letto qui) e dai 194 job di altri utenti."
+   },
+   {
+    "id": "33",
+    "esito": "OK",
+    "affermazione": "Sezione 2: «Nessun avviso CINECA» sul fermo",
+    "fonte": "attesa_20261212/avvisi_cineca_20261212.txt:3-8",
+    "citazione": "2026-12-11T17:12:52 UTC | Leonardo: reopening to production",
+    "nota": "Nessuno dei 6 titoli riguarda nodi o partizione seriale; l'ultimo è la riapertura (precede il fermo delle 19:27 UTC+1). Valido solo per gli avvisi del feed letto."
+   }
+  ]
+ },
+ "firma": {
+  "verdetto": "DUBBIO",
+  "controlli": [
+   {
+    "id": "1",
+    "esito": "OK",
+    "affermazione": "Il testo firmato non prevede nessuna azione su un job rimasto in coda, ne' una regola su quanto aspettare, su una scadenza o su cosa fare se il job non parte.",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8263-8284 (punti 7-10); /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/LEGGIMI.md:147-202, 296-297",
+    "citazione": "«qualunque esito diverso da quelli del punto 7 e' un fallimento da guardare. Un tentativo nuovo, con l'ID successivo, si fa solo dopo un codice 3 (rifiuto del cancello dei job: nessun percorso e' cambiato).»",
+    "nota": "Ho cercato nei punti 1-10 della voce firmata e nel piano (sequenza, tabella dei codici d'uscita, «Se qualcosa va storto», «Se il login resta chiuso», sezione 6). Non c'e' nessuna regola su job in PENDING, su un tempo massimo d'attesa o su un'altra partizione. I codici d'uscita (0, 1, 2, 3, 4, 137/143) descrivono solo job partiti. L'unica scadenza legata all'attesa e' in LEGGIMI.md:296-297: «Se **lunedì 14/12** il login è ancora chiuso torno da te con questa sola domanda». Riguarda il login chiuso e il data mover, non il job in coda. Il login e' riaperto dall'11/12, quindi quella condizione non e' piu' quella di oggi."
+   },
+   {
+    "id": "2",
+    "esito": "OK",
+    "affermazione": "La partizione lrd_all_serial e' fissata al punto 4 e chiederne un'altra sarebbe fuori dalla firma.",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8254-8256 e 8248-8249; LEGGIMI.md:173",
+    "citazione": "«4. **Risorse per job:** `lrd_all_serial`, 1 nodo, 1 task, 2 CPU, 4 GB, limite 1 ora, senza riaccodamento; 0 GPU-ore; al massimo 2»",
+    "nota": "Il punto 3 aggiunge: «i comandi sono quelli stampati da `results/infra/scratch_plan_20261210/stampa_comandi.sh`». Il piano ripete nella tabella dei numeri vincolanti: «`lrd_all_serial`, 2 CPU, 4 GB, limite 1 ora, senza riaccodamento». Nessuna frase dice espressamente «un'altra partizione e' fuori dalla firma». Lo ricavo dal fatto che partizione e comandi sono congelati. Il punto 10 non nomina le partizioni. Di conseguenza «richiede una decisione di Simone» e' un'inferenza ragionevole, non una citazione. Non ho letto lo script: l'affermazione della bozza «stesso sha256 cambiando solo --partition» non e' verificata qui. Il punto 1 dice: «Uno script con un altro sha256 richiede un'altra firma.»"
+   },
+   {
+    "id": "3",
+    "esito": "DUBBIO",
+    "affermazione": "Cancellare il job in coda (scancel) e' fuori dalla firma (punto 10, «cancellazioni di qualunque tipo»).",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8282-8284; LEGGIMI.md:226-228, 86, 99-100, 298-299",
+    "citazione": "«10. **Fuori dalla firma:** cancellazioni di qualunque tipo; `RESTORE_SWAP_SOURCE=ignore`, `RESTORE_REF_MANIFEST=ifpresent` e i prefissi dei job estranei (ognuno richiede un si' esplicito di Simone); i checkpoint di `runs/`; l'uso del data mover; l'invio della richiesta a CINECA; un rilancio dopo un controllo fallito.»",
+    "nota": "La frase letta alla lettera copre «cancellazioni di qualunque tipo», senza dire di cosa, quindi include anche un job. Il contesto pero' e' soprattutto sui dati. Il piano scrive: «Lo script non cancella nulla sui percorsi veri» (riga 86). Scrive anche «non cancello nulla» (riga 298, decisione 8). Per le copie provvisorie fallite dice: «Non la cancello io: la togli tu dopo averla guardata». Quindi la frase potrebbe voler dire solo cancellazione di dati. Lo `scancel` e' nominato nel piano solo come segnale che interrompe il job (riga 99 e tabella dei codici). Non e' mai trattato come azione dell'operatore. Ambiguo: lo scancel di un job e' probabilmente fuori dalla firma (la lettura prudente e' che «qualunque tipo» includa i job). Il testo non lo dice esplicitamente. Inoltre, cancellare e rimandare non rientra nel tentativo nuovo del punto 8, ammesso solo dopo un codice 3."
+   },
+   {
+    "id": "4",
+    "esito": "OK",
+    "affermazione": "«Usato 1 job su 8» e' coerente con il punto 3: un job in coda mai partito conta fra gli 8.",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8252-8255 e 8241; LEGGIMI.md:175-179",
+    "citazione": "«Job:** campagna `infra_storage_20261210`, al massimo 8. Copia: `STORAGE-RESTORE-COPY-20261210-a1` e `-a2`. Scambio del gruppo 1 [...]: `STORAGE-RESTORE-SWAP-20261210-g1-a1`, `-a2`, `-a3`. [...] Scambio del gruppo 2 [...]: `STORAGE-RESTORE-SWAP-20261210-g2-a1`, `-a2`, `-a3`.»",
+    "nota": "Conto: copia 2 + gruppo 1 3 + gruppo 2 3 = 8. Il job 66835079 e' `STORAGE-RESTORE-COPY-20261210-a1`, quindi e' uno degli 8 ID. Il tetto e' «al massimo 8 job» con invii tramite `scripts/submit_job.py`, cioe' conta gli invii. Il testo non dice se un job mai partito consuma il tentativo. Per un tetto di invii si' (ID e ledger gia' presi). Il costo in core-ore resta 0 perche' non e' partito. «0 core-ore finora» e' coerente col tetto di 16 core-ore. Il piano dice «Tentativi al massimo | 2 (`-a1`, `-a2`)» per la copia (riga 175), quindi restano `-a2`, ma solo dopo un codice 3."
+   },
+   {
+    "id": "5",
+    "esito": "OK",
+    "affermazione": "Servirebbe una nuova voce firmata in docs/decisioni.md prima dell'invio per un'altra partizione: coerente con le regole del testo firmato e con «le soglie si congelano prima di guardare».",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8246-8247, 8249, 8282-8284; LEGGIMI.md:167-169; CLAUDE.md del progetto (sezione «Progetto FM sEMG»)",
+    "citazione": "«Congelato qui, prima di qualunque invio:» (decisioni.md:8246-8247); «Con la tua firma li scrivo in `docs/decisioni.md` e li committo **prima** del primo invio.» (LEGGIMI.md:169); «Le soglie si congelano prima di guardare: ogni soglia sperimentale si scrive in `docs/decisioni.md` e si committa PRIMA di lanciare l'esperimento che la usa.» (CLAUDE.md)",
+    "nota": "Partizione e risorse sono tra i numeri congelati e resi vincolanti dalla firma prima dell'invio. Cambiarli e' un cambio di quel pacchetto. Per i job in generale il progetto richiede preventivo, risorse e costo CPU approvati: «Anche i job CPU di deployment richiedono risorse, durata massima e costo CPU approvati» (CLAUDE.md). La regola sulle «soglie» e' scritta per le soglie sperimentali. Qui si applica per analogia (risorse e tetto congelati prima dell'invio). Nel testo firmato non c'e' una regola esplicita sul «nuovo pacchetto». La bozza non dice che la voce vada firmata da Simone: «voce firmata» e' ambiguo (firmata da Simone, non solo scritta da Claude). Va chiarito, non e' un errore."
+   },
+   {
+    "id": "6",
+    "esito": "DUBBIO",
+    "affermazione": "I «Prossimi passi, invariati» della bozza corrispondono ai passi 3-6 e ai punti 8-9 del testo firmato.",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8263-8281; LEGGIMI.md:151-159; bozza_registro_20261212.md:38-39",
+    "citazione": "Bozza: «All'esito del job: controlli sul Mac, poi scambio del gruppo 1 solo con la coda di Simone vuota; gruppo 2 solo in una finestra concordata con chi opera `contrastive-long-20261203`. Restano aperte le decisioni 2-9.» Firmato: «passo 5, scambio del gruppo 2: codice 0 e quattro «SCAMBIATA», in una finestra concordata con chi opera la campagna `contrastive-long-20261203` e scritta nel registro prima dell'invio;»",
+    "nota": "Differenze di sostanza. (a) La bozza omette «e scritta nel registro prima dell'invio» per la finestra del gruppo 2. (b) Omette «Ogni passo si fa solo se il precedente e' riuscito, e l'esito lo legge Claude fra un passo e l'altro (nessuna catena automatica)». (c) Omette l'esito atteso: codice 0 e nove «COPIA VERIFICATA». (d) Omette i controlli concreti sul Mac, cioe' elenchi sha256 di `passo6` uguali a quelli del 06/11 e sha256 di `audit.json` uguale a quello della linea 3. (e) Omette il passo 6, `dry-run` finale con nove «SCAMBIATA». (f) Omette il punto 8: nuovo tentativo solo dopo il codice 3. (g) Chiama «invariati» i passi, ma la stessa bozza (righe 35-37) aggiunge la cancellazione del job in coda e un'altra partizione, che nel testo firmato non ci sono. Il resto e' coerente. Il gruppo 1 solo a coda vuota corrisponde al punto 9: «uno scambio si invia solo con la coda dell'utente vuota». Le decisioni 2-9 aperte corrispondono a «Restano aperte le decisioni 2-9 del piano». Sono omissioni di sintesi, non contraddizioni, ma la parola «invariati» le rende un riassunto incompleto."
+   },
+   {
+    "id": "7a",
+    "esito": "OK",
+    "affermazione": "La data «22/12» della bozza («dal 22/12 è esposto ciò che nessuno ha letto dopo il 12/11») e' quella del piano.",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/LEGGIMI.md:49-50 e 252-255",
+    "citazione": "«Dal **22/12** è esposto ciò che nessuno ha letto dopo il 12/11.» (riga 49-50). «Le date valgono se la pulizia guarda l'ultimo accesso, come dice il testo della guida, e per ciò che nessuno ha letto dopo il\n12/11. Quali file siano stati letti da allora non lo so: l'ultima lettura è del 04/12.» (righe 254-255)",
+    "nota": "La frase della bozza e' quasi identica a quella del piano. La condizione del piano e' che la pulizia guardi l'ultimo accesso. Controllo del conto: 12/11 + 40 giorni = 22/12 (18 giorni fino al 30/11, piu' 22 = 22/12). Il piano non dice quali file siano stati letti dopo il 12/11."
+   },
+   {
+    "id": "7b",
+    "esito": "DUBBIO",
+    "affermazione": "«Scadenza che conta: dal 22/12»: non ci sono scadenze piu' vicine per le nove cartelle (per esempio 15/12 per finetune15_20261105).",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/LEGGIMI.md:50-52 e 295-297; bozza_registro_20261212.md:36-37",
+    "citazione": "«Dal **15/12** sarebbe esposta la cartella `finetune15_20261105`, ma solo se la pulizia guardasse la data di modifica: la guida dice l'accesso, che è del 02/12.» (LEGGIMI.md:50-52). «dal 15/12 `finetune15_20261105` potrebbe essere esposta.» (LEGGIMI.md:296-297)",
+    "nota": "Il piano ha una scadenza piu' vicina, il 15/12, ma solo se la pulizia guarda la data di modifica e non l'accesso. `finetune15_20261105` fa parte del gruppo 1 del perimetro delle nove cartelle. La bozza scrive solo il 22/12 e non riporta il 15/12 ne' la sua condizione. Conto: 05/11 + 40 giorni = 15/12 (25 giorni fino al 30/11, piu' 15). Il piano dice anche che SEEDS e' esposto dall'11/01 (riga 264). Non e' una delle nove cartelle. Il piano non dice una data per altre cartelle fra le nove. Non e' un errore di fatto, ma la bozza omette la scadenza condizionale piu' vicina, che il piano ritiene abbastanza importante da legarvi la domanda del 14/12."
+   },
+   {
+    "id": "8",
+    "esito": "OK",
+    "affermazione": "Il testo firmato non OBBLIGA a fare adesso nulla che la bozza non riporti.",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:8239-8291; LEGGIMI.md:147-166, 219-224, 296-297",
+    "citazione": "«Se al passo 0, 1 o 2 qualcosa non e' come atteso: fermo, si torna da Simone.» (decisioni.md:8275). «qualunque esito diverso da quelli del punto 7 e' un fallimento da guardare.» (decisioni.md:8276-8277)",
+    "nota": "Ho cercato in decisioni.md e nel piano obblighi con scadenza oggi. Non ne ho trovati. Gli obblighi condizionati a un esito (fermo dopo un codice 1/2/4/137/143, finestra scritta nel registro prima dell'invio del gruppo 2, voce prima dell'invio) scattano solo a job partito o prima di un invio futuro. La condizione del 14/12 riguarda il login chiuso, che ora e' aperto. Il «prima di qualunque invio» e' gia' soddisfatto (voce 7fe73fb5 prima dell'invio del 66835079 alle 20:06). Il piano dice solo di segnalare a GPT gli effetti dopo lo scambio (righe 112-119), senza data. Nota: non ho potuto controllare i fatti sul cluster, ne' lo stato reale del job; i dati della bozza (PENDING, nodi giu', quota) non sono verificabili da questi tre file."
+   }
+  ],
+  "sintesi": "Esito: 5 OK, 3 DUBBIO, 0 ERRORE. Nella bozza non ci sono errori di fatto, ma tre punti vanno sistemati. Il confronto riguarda solo la voce firmata dell'11/12 (decisioni.md:8239-8291) e il piano LEGGIMI.md. Lo stato del cluster descritto nella bozza (job PENDING, nodi giu', quota) non e' verificabile da questi file.\n\nConfermati:\n- Il testo firmato non ha nessuna regola su un job in coda, sull'attesa o su cosa fare se non parte.\n- `lrd_all_serial` e' fissata al punto 4, insieme ai comandi stampati del punto 3. Che un'altra partizione sia fuori dalla firma e' pero' un'inferenza, non una frase del testo.\n- «1 job su 8» e' coerente: l'ID `-a1` e' uno degli 8 (2 + 3 + 3 = 8) e il tetto conta gli invii.\n- La nuova voce prima dell'invio e' coerente con «congelato prima di qualunque invio». Va chiarito che la firma e' di Simone.\n- Il 22/12 e' la data del piano. Il conto 12/11 + 40 giorni = 22/12 torna.\n- Il testo firmato non impone nessuna azione immediata che la bozza ometta.\n\nDa correggere o decidere:\n1. DUBBIO sulle cancellazioni (punto 3). Il punto 10 dice «cancellazioni di qualunque tipo» e non precisa se parla di dati o di job. Il contesto e' prevalentemente sui dati, ma la frase letterale include anche un job. Lo scancel e' quindi probabilmente fuori dalla firma, ma il testo non lo dice. Meglio scriverlo come «fuori dalla firma salvo diversa decisione di Simone» e non come fatto certo.\n2. DUBBIO su «Prossimi passi, invariati» (punto 6). Mancano la finestra del gruppo 2 «scritta nel registro prima dell'invio», la regola che ogni passo parte solo se il precedente e' riuscito e che l'esito lo legge Claude, gli esiti attesi (codice 0 e nove «COPIA VERIFICATA»), i controlli sul Mac, il `dry-run` finale, il nuovo tentativo solo dopo il codice 3. Inoltre la bozza stessa aggiunge un'altra partizione e una cancellazione, che nel firmato non ci sono, quindi «invariati» e' fuorviante.\n3. DUBBIO su «Scadenza che conta: dal 22/12» (punto 7b). Il piano scrive anche: «Dal 15/12 sarebbe esposta la cartella `finetune15_20261105`, ma solo se la pulizia guardasse la data di modifica: la guida dice l'accesso, che è del 02/12». Quella cartella e' fra le nove, nel gruppo 1. Va aggiunta con la sua condizione."
+ },
+ "alternativa": {
+  "verdetto": "NON_CONFORME",
+  "controlli": [
+   {
+    "id": "A1",
+    "esito": "OK",
+    "affermazione": "L'unico legame con la partizione seriale nel file è la direttiva d'intestazione. Il nome del nodo non viene mai controllato: hostname finisce solo nel log e nelle ricevute. Su un nodo di calcolo cambierebbe soltanto il nome stampato (lrdn... invece di login..).",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/scripts/slurm/restore_scratch_to_work.sbatch:3; :90; :481; :611; :1191",
+    "citazione": ":3 \"#SBATCH -p lrd_all_serial\"; :481 \"echo \\\"job: $RUNID su $(hostname), ...\"",
+    "nota": "Ho letto tutte le righe da 1 a 1219. Non ho trovato confronti con login08 o login13, né condizioni sul nome dell'host. La riga 90 è solo un commento d'uso che ripete --partition=lrd_all_serial; non ho letto stampa_comandi.sh, che non era fra i percorsi indicati."
+   },
+   {
+    "id": "A2",
+    "esito": "DUBBIO",
+    "affermazione": "L'autotest scrive in $TMPDIR e, se TMPDIR manca, non esiste o sta nelle aree vere, in /tmp. Se mktemp fallisce su tutti e due, il job esce con 4 prima di toccare i dati. Non si sa che cosa valga TMPDIR sui nodi boost, né quanto spazio abbia /tmp.",
+    "fonte": "restore_scratch_to_work.sbatch:179-183; :752-753; :1204-1208; partizioni_e_code_20261212_0707.txt:19 e :33",
+    "citazione": ":180 \"local b=\\\"${TMPDIR:-/tmp}\\\"\"; :753 \"{ echo \\\"AUTOTEST: mktemp fallito (TMPDIR=${TMPDIR:-non impostata})\\\"; return 4; }\"; :1207 \"echo \\\"=== AUTOTEST FALLITO: nessuna operazione sui dati veri ===\\\"; exit 4\"",
+    "nota": "Fra le TRES di lrd_all_serial c'è gres/tmpfs, fra quelle di boost_usr_prod no (riga 19 contro riga 33). L'albero finto contiene pochi KB, quindi il rischio è basso, ma dal codice non si può verificare."
+   },
+   {
+    "id": "A3",
+    "esito": "OK",
+    "affermazione": "Lo script usa una sola variabile SLURM, SLURM_JOB_ID: per il nome della cartella del tentativo, per escludere se stesso dai cancelli della coda e per vietare la cartella di prova dentro un job. Funziona allo stesso modo su qualunque partizione.",
+    "fonte": "restore_scratch_to_work.sbatch:145; :267; :278; :1158; :1185",
+    "citazione": ":145 \"RUNID=\\\"${SLURM_JOB_ID:-${RESTORE_TEST_RUNID:-prova$$}}\\\"\"; :1185 \"ATT=\\\"$OUT/tentativi/$RUNID\\\"\"",
+    "nota": "Per USER c'è il ripiego su id -un (riga 253). Non ho trovato altre variabili SLURM_* nel file."
+   },
+   {
+    "id": "A4",
+    "esito": "OK",
+    "affermazione": "Lo script non carica moduli, non usa internet e non usa python. Usa solo strumenti di shell e bash.",
+    "fonte": "restore_scratch_to_work.sbatch:1-1219 (letto per intero)",
+    "citazione": ":1206 \"RESTORE_MODE=selftest bash \\\"$SELF\\\"; then\"",
+    "nota": "Precisazione negativa: ho letto tutte le 1219 righe e non contengono 'module', curl, wget, pip o python."
+   },
+   {
+    "id": "A5",
+    "esito": "DUBBIO",
+    "affermazione": "Lo script dà per scontato che i nodi montino /leonardo_work e /leonardo_scratch/large, compreso il percorso del log dell'intestazione.",
+    "fonte": "restore_scratch_to_work.sbatch:10-11; :131-132",
+    "citazione": ":131 \"REAL_S_ROOT=/leonardo_scratch/large/userexternal/sbenatti\"; :132 \"REAL_W_ROOT=/leonardo_work/IscrB_WearUsFM\"",
+    "nota": "Dal codice non si può verificare. Se una delle due aree mancasse, state_of rifiuterebbe le voci (riga 313: «la cartella che contiene la voce su WORK non si legge») e il job uscirebbe con 1 senza copiare."
+   },
+   {
+    "id": "A6",
+    "esito": "OK",
+    "affermazione": "L'autotest copia /etc/hosts per avere un file con una data vecchia. Se sul nodo /etc/hosts mancasse, il primo albero finto non verrebbe creato e il job uscirebbe con 4.",
+    "fonte": "restore_scratch_to_work.sbatch:708; :763",
+    "citazione": ":708 \"cp -p /etc/hosts \\\"$root/scratch/$rel/vecchio.txt\\\" || return 1\"; :763 \"st_tree \\\"$r\\\" || { echo \\\"AUTOTEST: albero finto non creato\\\"; return 4; }\"",
+    "nota": ""
+   },
+   {
+    "id": "B1",
+    "esito": "OK",
+    "affermazione": "In modo copy, se lfs non c'è o la quota non si legge con certezza, il job si ferma prima di copiare con codice 1. A quel punto su WORK non ha scritto nulla, a parte il log di SLURM: la cartella del tentativo si crea dopo, alla riga 513. La quota_line iniziale non viene controllata: stampa l'errore e il job va avanti.",
+    "fonte": "restore_scratch_to_work.sbatch:243; :235; :508; :513; :1211",
+    "citazione": ":508 \"free=$(free_kb) || { echo \\\"FALLITA la lettura della quota (valori assenti o inaffidabili): nessuna copia eseguita\\\"; return 1; }\"",
+    "nota": "Con set -o pipefail (riga 96), lfs assente rende la pipeline di free_kb diversa da zero. Se invece lfs risponde 0 ma non stampa nulla, free è vuoto, after diventa negativo e il job si ferma comunque con 1 alla riga 511 («spazio insufficiente»). Prima di free_kb il job ha già fatto l'autotest, il preflight in sola lettura e il cancello della campagna. In modo swap lfs serve solo per la quota_line informativa (righe 1211 e 1217): lo scambio non controlla la quota."
+   },
+   {
+    "id": "B2",
+    "esito": "OK",
+    "affermazione": "Se squeue manca o esce con un codice diverso da zero, copy rifiuta con 3 e swap rifiuta con 3, senza scritture. Unico punto scoperto: se squeue esce con 0 e un'uscita vuota, i cancelli passano.",
+    "fonte": "restore_scratch_to_work.sbatch:253; :277; :499; :266; :298; :629; :636",
+    "citazione": ":499 \"names=$(campaign_running) || { echo \\\"=== la coda non risponde: copia rifiutata, nulla e' cambiato ===\\\"; return 3; }\"; :298 \"names=$(blocking_jobs \\\"$1\\\") || { echo \\\"=== la coda non risponde: scambio rifiutato, nessun percorso e' cambiato ===\\\"; return 3; }\"",
+    "nota": "Nello swap il cancello early (629) viene prima del mkdir della riga 630."
+   },
+   {
+    "id": "B3",
+    "esito": "DUBBIO",
+    "affermazione": "Non è dimostrato che squeue risponda da un nodo di calcolo di boost_usr_prod.",
+    "fonte": "job_senza_gpu_su_boost_20261212_0709.txt:7",
+    "citazione": "\"66191620|SONDA-SACCT-NODO-20261203|billing=1,cpu=1,mem=2G,node=1|COMPLETED|00:00:05|billing=1,cpu=1,mem=2G,node=1\"",
+    "nota": "Il nome della sonda richiama sacct, non squeue, e la riga non riporta né la partizione né i comandi provati. Se squeue non risponde, l'effetto è sicuro: uscita con 3 (B2)."
+   },
+   {
+    "id": "B4",
+    "esito": "OK",
+    "affermazione": "Se sha256sum manca, lo script ripiega su shasum -a 256. Se mancano tutti e due, SELF_SHA risulta vuoto, diverso dall'atteso, e il job esce con 2 senza alcuna operazione.",
+    "fonte": "restore_scratch_to_work.sbatch:139; :1187; :1195-1196",
+    "citazione": ":1196 \"echo \\\"=== lo script eseguito ha sha256 $SELF_SHA, atteso $EXPECTED_SCRIPT_SHA256: nessuna operazione ===\\\"; exit 2\"",
+    "nota": "Il file delle letture mostra /usr/bin/sha256sum solo sul nodo di login (job_senza_gpu_su_boost_20261212_0709.txt:12), non sui nodi di calcolo."
+   },
+   {
+    "id": "B5",
+    "esito": "OK",
+    "affermazione": "Durante la copia, un errore di cp, find, cmp o awk ferma il job con 1, ma la cartella provvisoria può essere già stata scritta. Al tentativo successivo quella voce viene rifiutata (stato X) e serve una decisione.",
+    "fonte": "restore_scratch_to_work.sbatch:426-427; :449-469; :325; :497",
+    "citazione": ":427 \"|| { echo \\\"FALLITA la copia: copia parziale lasciata in $stage per l'ispezione; sorgente e link intatti\\\"; return 1; }\"; :325 \"else ST_MSG=\\\"copia provvisoria presente senza ricevuta valida (tentativo non concluso): $stage\\\"; fi\"",
+    "nota": "mkdir, readlink, mktemp, mv: la riga 513 esce con 1 se non riesce a creare ATT; mv nello swap è gestito alle righe 575 e 589-596. GNU mv con -T viene rilevato alla riga 144."
+   },
+   {
+    "id": "B6",
+    "esito": "OK",
+    "affermazione": "Lo script non usa stat né rsync. Il file delle letture li elenca fra gli strumenti di login, ma per lo script non servono.",
+    "fonte": "restore_scratch_to_work.sbatch:1-1219; job_senza_gpu_su_boost_20261212_0709.txt:13 e :16",
+    "citazione": ":144 \"if mv --version >/dev/null 2>&1; then MV_T=\\\"-T\\\"; else MV_T=\\\"\\\"; fi\"",
+    "nota": "Precisazione negativa: ho cercato in tutto il file e non ci sono chiamate a stat o rsync. Usa invece find, sort, xargs, wc, awk, tr, cut, head, grep, sed, cmp, cp, mkdir, readlink, dirname, date, hostname, cat, ls, env, mktemp, uname, e nel solo autotest anche ln, chmod, dd e rm."
+   },
+   {
+    "id": "C1",
+    "esito": "OK",
+    "affermazione": "copy e swap rieseguono lo stesso file in modo selftest prima di qualunque lettura della quota o dei dati veri. Se l'autotest fallisce, il job esce con 4.",
+    "fonte": "restore_scratch_to_work.sbatch:1202-1209",
+    "citazione": ":1204 \"echo \\\"--- autotest in cartella finta: stesso file, stesse funzioni, strumenti di questo nodo (TMPDIR=${TMPDIR:-non impostata})\\\"\"",
+    "nota": "Gli strumenti provati sul nodo sono sha256sum/shasum, find, sort, xargs, cp -R -p, mv -T, cmp, awk, grep, mkdir, readlink, mktemp, ln e dd (righe 699-1127)."
+   },
+   {
+    "id": "C2",
+    "esito": "OK",
+    "affermazione": "L'autotest non prova né lfs né squeue: con TEST=1 la quota e la coda sono finte e vengono dalle variabili RESTORE_TEST_*.",
+    "fonte": "restore_scratch_to_work.sbatch:229; :239-242; :247-252",
+    "citazione": ":229 \"quota_line() { if [ \\\"$TEST\\\" = 1 ]; then echo \\\"(prova: quota finta)\\\"; ...\"; :248 \"if [ \\\"${RESTORE_TEST_RUNNING_FAIL:-0}\\\" = 1 ]; then return 1; fi\"",
+    "nota": "Vengono provate soltanto le reazioni dello script a una quota inaffidabile e a una coda muta (righe 790, 1067, 1089-1092), non gli strumenti veri."
+   },
+   {
+    "id": "C3",
+    "esito": "OK",
+    "affermazione": "L'autotest gira sotto TMPDIR o /tmp, non su Lustre. Il comportamento di cp -p e di mv -T su /leonardo_work quindi non viene provato. Le sole prove sulle aree vere sono dry-run in sola lettura, con un link verso /leonardo_work o verso SCRATCH, e girano solo se quelle cartelle esistono.",
+    "fonte": "restore_scratch_to_work.sbatch:752; :1116-1127",
+    "citazione": ":1116 \"if [ -d /leonardo_work ]; then  # solo sul cluster: una cartella di prova che porta alle aree vere attraverso un link (sola lettura)\"",
+    "nota": ""
+   },
+   {
+    "id": "D1",
+    "esito": "OK",
+    "affermazione": "Un secondo job di copia può girare mentre 66835079 è PENDING, perché il cancello della copia esclude i job della campagna in stato PENDING.",
+    "fonte": "restore_scratch_to_work.sbatch:281; :1069",
+    "citazione": ":281 \"if (st != \\\"PENDING\\\" && st != \\\"COMPLETING\\\") print $2 \\\" (\\\" st \\\")\\\"\"; :1069 \"st_rc 0 \\\"copy con job estranei alla campagna in esecuzione\\\"\"",
+    "nota": "La prova della riga 1069 contiene proprio '222|STORAGE-RESTORE-SWAP-FINTO|PENDING' e finisce con codice 0. Il nome viene confrontato con CAMPAIGN_JOBS (riga 137), che copre sia STORAGE-RESTORE-* sia restore_scratch_to_work."
+   },
+   {
+    "id": "D2",
+    "esito": "OK",
+    "affermazione": "Se 66835079 parte mentre l'altro job sta copiando, non scrive nulla su WORK oltre al suo log ed esce con 1 oppure con 3, a seconda del momento. Con 3 se l'altro non ha ancora creato copie provvisorie: tutte le voci sono A e il cancello vede l'altro job in esecuzione. Con 1 se esiste già una copia provvisoria senza ricevuta: stato X, «N voci rifiutate: nessuna copia eseguita».",
+    "fonte": "restore_scratch_to_work.sbatch:497; :499-503; :323-325",
+    "citazione": ":497 \"if [ \\\"$N_X\\\" -gt 0 ]; then echo \\\"=== $N_X voci rifiutate: nessuna copia eseguita ===\\\"; return 1; fi\"; :501 \"echo \\\"=== un altro job di questa campagna e' in esecuzione: copia rifiutata, nulla e' cambiato ===\\\"\"",
+    "nota": "Prima del rifiuto 66835079 esegue l'autotest (in TMPDIR) e la quota_line. Il preflight viene prima del cancello, ed è per questo che il codice dipende dal momento. Il cancello si controlla una volta sola (riga 499): se i due job lo raggiungono quasi insieme, possono rifiutare tutti e due con 3, senza scritture."
+   },
+   {
+    "id": "D3",
+    "esito": "OK",
+    "affermazione": "Se 66835079 parte dopo che il secondo job ha finito bene (nove voci in stato B), in modo copy stampa per ogni voce «COPIATA e verificata, in attesa dello scambio», poi «=== niente da copiare (copiate=9 scambiate=0) ===», ed esce con 0. Non crea ATT e non scrive né sovrascrive niente su WORK, a parte il proprio log di SLURM.",
+    "fonte": "restore_scratch_to_work.sbatch:324; :377; :498; :1218",
+    "citazione": ":498 \"if [ \\\"$N_A\\\" -eq 0 ]; then echo \\\"=== niente da copiare (copiate=$N_B scambiate=$N_C) ===\\\"; return 0; fi\"",
+    "nota": "La prova alle righe 782-783 conferma l'esito «copy ripetuto: niente da copiare» con codice 0. Il return avviene prima del mkdir della riga 513."
+   },
+   {
+    "id": "D4",
+    "esito": "OK",
+    "affermazione": "Un job della campagna in stato PENDING blocca lo scambio, in tutti e due i cancelli (early e late). I job della campagna non si possono dichiarare estranei.",
+    "fonte": "restore_scratch_to_work.sbatch:260-272; :789; :795-796",
+    "citazione": ":271 \"if ($2 ~ camp || !ignored($2)) print $2 \\\" (\\\" st \\\")\\\"\"; :796 \"st_rc 3 \\\"un job di questa campagna non si puo' dichiarare estraneo\\\"\"",
+    "nota": "In blocking_jobs vengono esclusi solo questo job e i job in COMPLETING (righe 268 e 270), non quelli in PENDING. La prova della riga 789 ('222|IN-CODA|PENDING') deve finire con codice 3."
+   },
+   {
+    "id": "D5",
+    "esito": "OK",
+    "affermazione": "Se 66835079 parte durante uno scambio, in modo copy non trova nulla da copiare: le voci sono B o C. Esce con 0, oppure con 1 se trova una voce a metà fra le due rinomine (X, «scambio interrotto fra le due rinomine») o già rinominata ma ancora senza ricevuta (X). In nessun caso scrive. Dopo uno scambio riuscito stampa «niente da copiare (copiate=0 scambiate=9)» ed esce con 0. Il preflight sulle voci C legge soltanto.",
+    "fonte": "restore_scratch_to_work.sbatch:333-343; :378-381; :497-498",
+    "citazione": ":341 \"ST_MSG=\\\"scambio interrotto fra le due rinomine: il link e' in $aside, la copia verificata in $stage; per tornare a prima: mv -- '$aside' '$dst'\\\"\"",
+    "nota": "In pratica il caso «durante lo scambio» richiede che 66835079 non risultasse attivo al cancello late dello scambio (riga 636), altrimenti lo scambio avrebbe rifiutato con 3. La prova della riga 804 conferma: «copy dopo lo scambio: niente da copiare», codice 0."
+   },
+   {
+    "id": "E1",
+    "esito": "OK",
+    "affermazione": "Bozza: «un job della campagna in coda blocca lo scambio». È vero secondo il codice.",
+    "fonte": "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/bozza_registro_20261212.md:36-37; restore_scratch_to_work.sbatch:46-48; :271",
+    "citazione": "bozza:36-37 \"(un job della campagna in coda blocca lo\n  scambio)\"; script:46 \"Rifiuta se un altro job dell'utente e' attivo (in esecuzione, in avvio o in\"",
+    "nota": "Il cancello blocca anche ogni altro job dell'utente in coda, salvo i prefissi dichiarati estranei."
+   },
+   {
+    "id": "E2",
+    "esito": "DUBBIO",
+    "affermazione": "Che --partition sulla riga di sbatch prevalga su «#SBATCH -p lrd_all_serial» è la regola generale di sbatch, ma il codice letto non la dimostra.",
+    "fonte": "restore_scratch_to_work.sbatch:3; :90",
+    "citazione": ":3 \"#SBATCH -p lrd_all_serial\"",
+    "nota": "Il file non controlla la partizione in nessun punto, quindi su boost girerebbe senza differenze di logica. Non ho consultato la documentazione SLURM perché il compito non lo chiedeva; dopo l'invio la partizione effettiva va letta con squeue/sacct."
+   },
+   {
+    "id": "E3",
+    "esito": "OK",
+    "affermazione": "Lo sha256 viene calcolato sul contenuto del file in esecuzione ($0, cioè la copia dello script che sbatch ha ricevuto su stdin), non sulle opzioni della riga di comando. Cambiare solo --partition non lo modifica.",
+    "fonte": "restore_scratch_to_work.sbatch:146; :1187; :1195",
+    "citazione": ":1187 \"if [ -f \\\"$SELF\\\" ] && [ -r \\\"$SELF\\\" ]; then SELF_SHA=$($SHA_CMD \\\"$SELF\\\" | cut -d' ' -f1); ...\"",
+    "nota": "Vale solo se si passa lo stesso file senza modifiche e con lo stesso EXPECTED_SCRIPT_SHA256 in --export."
+   },
+   {
+    "id": "E4",
+    "esito": "ERRORE",
+    "affermazione": "Bozza: «gli strumenti sui nodi di calcolo (`lfs` per la quota; l'autotest del job li proverebbe prima di toccare i dati)». È falso per lfs, e lo stesso vale per squeue: nell'autotest quota e coda sono finte.",
+    "fonte": "bozza_registro_20261212.md:34-35; restore_scratch_to_work.sbatch:229; :239-242; :247-252",
+    "citazione": "bozza:34-35 \"Non verificato: gli strumenti sui nodi di calcolo (`lfs` per la quota; l'autotest del job li\n  proverebbe prima di toccare i dati)\"; script:241 \"echo \\\"${RESTORE_TEST_FREE_KB:-999999999999}\\\"; return 0\"",
+    "nota": "La conseguenza pratica resta innocua: senza lfs la copia si ferma con 1 prima di scrivere (B1), senza squeue con 3 (B2). Però a fermarla non è l'autotest, che esce con 4. La frase va corretta."
+   },
+   {
+    "id": "E5",
+    "esito": "DUBBIO",
+    "affermazione": "Bozza: il job senza GPU 66191620 «vi è già passato», cioè su boost_usr_prod. Nella riga di prova la partizione non compare: si ricava solo dall'intestazione della sezione.",
+    "fonte": "job_senza_gpu_su_boost_20261212_0709.txt:6-7",
+    "citazione": ":6 \"@@CPU_SOLO_BOOST\"; :7 \"66191620|SONDA-SACCT-NODO-20261203|billing=1,cpu=1,mem=2G,node=1|COMPLETED|00:00:05|billing=1,cpu=1,mem=2G,node=1\"",
+    "nota": "CPU 1, memoria 2G, COMPLETED e 00:00:05 corrispondono alla bozza. La partizione va riletta (sacct -o Partition)."
+   },
+   {
+    "id": "F1",
+    "esito": "OK",
+    "affermazione": "Rischio non nominato dalla bozza: il limite di un'ora comprende anche l'autotest ed è stimato su 34,8 GiB, con tempi misurati altrove. Se il job va in TIMEOUT durante la copia non c'è trap: resta una copia provvisoria senza ricevuta, la voce diventa X al tentativo successivo e serve una decisione. Nello scambio, fra le due rinomine i segnali sono ignorati, ma il SIGKILL finale no.",
+    "fonte": "restore_scratch_to_work.sbatch:8; :37; :136; :574; :325; :911-913",
+    "citazione": ":136 \"MAX_COPY_KB=52428800   # 50 GiB in kB: oltre, la stima dei tempi (34,8 GiB attesi, limite di un'ora) non vale e copy si ferma\"",
+    "nota": "Il throughput Lustre da un nodo boost non è misurato nei file letti. boost_usr_prod ha MaxTime=1-00:00:00 (partizioni_e_code_20261212_0707.txt:26), quindi il tetto non è un vincolo."
+   },
+   {
+    "id": "F2",
+    "esito": "OK",
+    "affermazione": "La memoria predefinita per CPU è diversa (3850 sulla seriale, 15400 su boost). Con --mem=4G esplicito, nell'intestazione e nella riga d'uso, non conta, ma va mantenuto: senza, 2 CPU su boost chiederebbero 30800 MB.",
+    "fonte": "partizioni_e_code_20261212_0707.txt:18; :32; restore_scratch_to_work.sbatch:7; :91",
+    "citazione": "partizioni:18 \"DefMemPerCPU=3850 MaxMemPerNode=UNLIMITED\"; partizioni:32 \"DefMemPerCPU=15400 MaxMemPerNode=UNLIMITED\"; script:7 \"#SBATCH --mem=4G\"",
+    "nota": "Conto: 2 × 15400 = 30800 MB."
+   },
+   {
+    "id": "F3",
+    "esito": "OK",
+    "affermazione": "Rischio non nominato: se 66835079 parte dopo una copia riuscita del secondo job, esce con 0 (COMPLETED) senza aver copiato nulla. Lo strumento di attesa, che segue l'esito proprio di 66835079, lo leggerebbe come un esito riuscito.",
+    "fonte": "restore_scratch_to_work.sbatch:498; bozza_registro_20261212.md:24-27",
+    "citazione": "script:498 \"=== niente da copiare (copiate=$N_B scambiate=$N_C) ===\"",
+    "nota": "L'esito va letto dal log («niente da copiare»), non dal solo stato di sacct."
+   },
+   {
+    "id": "F4",
+    "esito": "OK",
+    "affermazione": "Rischio non nominato: se il secondo job si ferma prima di creare la copia provvisoria di una voce (sorgente cambiata, quota, tetto, coda muta), le voci restano A. Quando i nodi seriali tornano, 66835079 le copierebbe di sua iniziativa: di fatto un nuovo tentativo non deciso. Inoltre due job della campagna vivi insieme contano 2 degli 8 invii.",
+    "fonte": "restore_scratch_to_work.sbatch:402; :408; :499; :331; bozza_registro_20261212.md:21",
+    "citazione": "script:56 \"Un controllo fallito ferma il job con un codice diverso da zero e lascia tutto dov'e' per l'ispezione: nessun retry\"; bozza:21 \"Usato 1 job su 8\"",
+    "nota": "Per evitarlo bisogna decidere su 66835079 prima dell'invio alternativo, non solo prima degli scambi. La bozza nomina la cancellazione solo «prima degli scambi» (righe 36-37)."
+   },
+   {
+    "id": "F5",
+    "esito": "DUBBIO",
+    "affermazione": "La riga di comando non indica --qos. Su boost_usr_prod l'account ha normal, boost_qos_dbg, boost_qos_lprod e boost_qos_bprod; quale QoS verrebbe applicata d'ufficio non risulta dai file letti.",
+    "fonte": "partizioni_e_code_20261212_0707.txt:50; :24; restore_scratch_to_work.sbatch:90-92",
+    "citazione": "partizioni:50 \"iscrb_wearusfm||boost_qos_bprod,boost_qos_dbg,boost_qos_lprod,normal|||\"",
+    "nota": "boost_qos_bprod impone un minimo di 65 nodi (riga 53, mintres node=65). La QoS va dichiarata o verificata prima dell'invio."
+   },
+   {
+    "id": "F6",
+    "esito": "OK",
+    "affermazione": "La riga d'uso contiene --no-requeue, che va mantenuto: su una partizione grande un nodo che cade non deve far ripartire da solo una copia a metà.",
+    "fonte": "restore_scratch_to_work.sbatch:91",
+    "citazione": ":91 \"--cpus-per-task=2 --mem=4G --time=01:00:00 --no-requeue \\\\\"",
+    "nota": "La bozza dice «cambiando solo --partition»: tutte le altre opzioni, --no-requeue compreso, restano identiche."
+   }
+  ],
+  "sintesi": "Ho letto per intero lo script (righe 1-1219), la bozza e i due file delle letture, senza eseguire nulla. Risultato: 31 controlli, 24 OK, 6 DUBBIO, 1 ERRORE.\n\nLo script non dipende né dal nome del nodo né dalla partizione: la partizione compare solo nella riga 3 dell'intestazione e il nome dell'host finisce solo nei log. Usa una sola variabile SLURM, SLURM_JOB_ID. Non carica moduli, non usa python e non va su internet. Restano da verificare TMPDIR e /tmp sui nodi boost (se mancano, l'autotest esce con 4 senza toccare i dati) e il montaggio delle aree.\n\nlfs assente o quota illeggibile: copy si ferma con 1 prima di scrivere su WORK (riga 508; la riga 513 viene dopo). squeue muto: copy e swap rifiutano con 3. Non è dimostrato che squeue funzioni da un nodo boost.\n\nL'autotest prova gli strumenti di file del nodo, ma lfs e squeue sono finti (righe 229, 239-242, 247-252). Per questo la frase della bozza «l'autotest del job li proverebbe» è un ERRORE (E4), anche se le conseguenze restano innocue (B1 e B2).\n\nConvivenza con 66835079:\n- Un secondo job di copia può girare mentre 66835079 è PENDING (riga 281).\n- Se 66835079 parte durante la copia dell'altro, esce con 3 o con 1 senza scrivere.\n- Se parte dopo una copia riuscita, stampa «niente da copiare (copiate=9 scambiate=0)» ed esce con 0 senza scrivere.\n- Un job della campagna PENDING blocca lo scambio (righe 271 e 789-796): la frase della bozza è vera.\n- Se parte durante o dopo uno scambio, esce con 0 o con 1, senza scritture.\n\nLo sha256 è calcolato sul file e non cambia con la riga di comando (OK). Che --partition prevalga su #SBATCH -p è la regola generale di sbatch, ma dal codice non si dimostra (DUBBIO). Che 66191620 sia passato proprio su boost si ricava dall'intestazione della sezione, non dalla riga del job (DUBBIO).\n\nRischi che la bozza non nomina:\n- Un'ora di limite che comprende anche l'autotest; un TIMEOUT durante la copia lascia una copia provvisoria senza ricevuta.\n- --mem=4G va mantenuto: senza, la memoria predefinita di boost darebbe 2 × 15400 = 30800 MB.\n- Un'uscita 0 di 66835079 può essere scambiata per una copia riuscita.\n- Se il secondo job si ferma prima della copia provvisoria, 66835079 diventerebbe un nuovo tentativo implicito, quindi bisogna decidere su di lui prima dell'invio alternativo e non solo prima degli scambi; due job vivi contano 2 degli 8 invii.\n- La QoS non è indicata.\n- --no-requeue va mantenuto.\n\nVerdetto NON_CONFORME per la sola frase E4 della bozza."
+ },
+ "comparatore": {
+  "verdetto": "DUBBIO",
+  "controlli": [
+   {
+    "id": "C01",
+    "esito": "OK",
+    "affermazione": "Riga dell'autotest: il controllo cerca re.match(r\"AUTOTEST: (\\d+) controlli riusciti, (\\d+) falliti\") e ne vuole esattamente una",
+    "fonte": "controlla_esito_copia.py:146-149; restore_scratch_to_work.sbatch:1129; passo2_autotest_login_20261211.txt:311",
+    "citazione": "echo \"AUTOTEST: $ST_PASS controlli riusciti, $ST_FAIL falliti\" | riga vera: \"AUTOTEST: 295 controlli riusciti, 0 falliti\"",
+    "nota": "Combacia parola per parola. Le altre righe che cominciano con «AUTOTEST» (sbatch:758-760, per esempio «AUTOTEST: percorsi fisici ...») non hanno cifre dopo «AUTOTEST: » e la regex non le prende, quindi la riga resta una sola. Le uscite delle prove interne vanno in $ST_LOG (sbatch:725 «> \"$ST_LOG\" 2>&1»), non nel log del job."
+   },
+   {
+    "id": "C02",
+    "esito": "OK",
+    "affermazione": "Riga del modo: il controllo cerca le righe che cominciano con \"modo: copy; voci scelte: 9 su 9;\"",
+    "fonte": "controlla_esito_copia.py:145; restore_scratch_to_work.sbatch:1190; passo1_dryrun_login_20261211.txt:1",
+    "citazione": "echo \"modo: $MODE; voci scelte: ${#SPECS[@]} su ${#ALL_SPECS[@]}; da $S a $W; ricevute in $OUT\"",
+    "nota": "Con 9 voci viene «modo: copy; voci scelte: 9 su 9; da ...». Il prefisso combacia, punto e virgola compresi. La riga sta PRIMA dell'autotest, ma il controllo la cerca in tutto il log con any()."
+   },
+   {
+    "id": "C03",
+    "esito": "OK",
+    "affermazione": "Lo sha256 dello script compare nel log (SCRIPT_SHA = 6bc66346...0ad3)",
+    "fonte": "controlla_esito_copia.py:17,143; restore_scratch_to_work.sbatch:1187,1191,759; passo2_autotest_login_20261211.txt:2; stampa_comandi.sh:18",
+    "citazione": "\"AUTOTEST dello script con sha256 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3\"",
+    "nota": "La riga «job: ... sha256 dello script: $SELF_SHA» (sbatch:1191) e l'intestazione dell'autotest portano lo sha256. Il valore coincide con quello dell'autotest dell'11/12 e con ATTESO_PIANO in stampa_comandi.sh."
+   },
+   {
+    "id": "C04",
+    "esito": "DUBBIO",
+    "affermazione": "Il commit 05934fb5c5cb8295c9cf8e0633d0dca160a99fd5 compare nel log",
+    "fonte": "controlla_esito_copia.py:18,144; restore_scratch_to_work.sbatch:1191; stampa_comandi.sh:22,40",
+    "citazione": "COMMIT=$(git log -1 --format=%H -- \"$SCRIPT\") ... pin=\"EXPECTED_SCRIPT_SHA256=$SHA,EXPECTED_SHA=$COMMIT\"",
+    "nota": "Il meccanismo torna: il comando passa lo SHA completo (%H) e lo script lo scrive in «commit atteso: ${EXPECTED_SHA:-}». Ho potuto confrontare solo le prime 8 cifre (05934fb5 nella lista dei commit recenti). Non ho visto il comando realmente inviato per il job 66835079, quindi non so se EXPECTED_SHA era proprio questo valore di 40 caratteri."
+   },
+   {
+    "id": "C05",
+    "esito": "OK",
+    "affermazione": "Righe «=== COPIA <percorso>» nell'ordine di ALL_SPECS",
+    "fonte": "controlla_esito_copia.py:151-152; restore_scratch_to_work.sbatch:392,520-524",
+    "citazione": "echo \"=== COPIA $rel\"",
+    "nota": "Combacia: «=== COPIA » seguito dal percorso relativo, cioè il primo campo di SPECS, nello stesso ordine. Le righe dello scambio («=== CONTROLLO PRIMA DELLO SCAMBIO», «=== SCAMBIO») non cominciano con «=== COPIA »."
+   },
+   {
+    "id": "C06",
+    "esito": "OK",
+    "affermazione": "Righe «COPIA VERIFICATA: N file, B byte, sha256 identici; copia in <cartella>; ricevuta <file>»",
+    "fonte": "controlla_esito_copia.py:155; restore_scratch_to_work.sbatch:491",
+    "citazione": "echo \"COPIA VERIFICATA: $n file, $b byte, sha256 identici; copia in $stage; ricevuta $OUT/$tag.copy.receipt.txt\"",
+    "nota": "La regex «COPIA VERIFICATA: (\\d+) file, (\\d+) byte, sha256 identici; copia in (\\S+); ricevuta \\S+/([^/\\s]+)\\.copy\\.receipt\\.txt$» combacia con virgole, punti e virgola e spazi. $stage non contiene spazi (sbatch:390, STAGE_SUFFIX sbatch:133); il gruppo 4 restituisce il tag."
+   },
+   {
+    "id": "C07",
+    "esito": "OK",
+    "affermazione": "Riga di riepilogo «=== riepilogo (copy): copiate e verificate=9 fallite=0 su 9 da copiare;»",
+    "fonte": "controlla_esito_copia.py:163-164; restore_scratch_to_work.sbatch:525",
+    "citazione": "echo \"=== riepilogo (copy): copiate e verificate=$ok fallite=$bad su $N_A da copiare; $(date '+%H:%M:%S') ===\"",
+    "nota": "Il prefisso combacia esattamente con ok=9, bad=0, N_A=9."
+   },
+   {
+    "id": "C08",
+    "esito": "OK",
+    "affermazione": "Le righe di fallimento (regex «FALLIT|LA SORGENTE NON COINCIDE|SHA256 .*INCOMPLETI|=== mi fermo» all'inizio della riga) non scattano su un log buono",
+    "fonte": "controlla_esito_copia.py:165; restore_scratch_to_work.sbatch:392-491,496-526,1211,1217",
+    "citazione": "echo \"=== mi fermo alla prima voce fallita: le voci successive non vengono copiate ===\"",
+    "nota": "In un log buono, dopo l'autotest vengono: «--- quota ...», la riga di lfs, «voce ...: DA COPIARE», «quota di progetto di WORK: ...», «=== COPIA», «sorgente: ...», «COPIA VERIFICATA», il riepilogo e «--- quota ... dopo». Nessuna comincia con quei prefissi. Altri messaggi di errore («DIFFERENZE ...», «LA SORGENTE E' CAMBIATA ...», «RIFIUTATO ...») non sono nella regex, ma arrivano sempre insieme a «=== mi fermo», a fallite=1 e a meno di 9 COPIA VERIFICATA: vengono comunque scoperti."
+   },
+   {
+    "id": "C09",
+    "esito": "OK",
+    "affermazione": "Prima riga della ricevuta e contenuto della ricevuta",
+    "fonte": "restore_scratch_to_work.sbatch:480-488; controlla_esito_copia.py:205-209",
+    "citazione": "echo \"stato: COPIA_VERIFICATA\"",
+    "nota": "Lo script scrive come prima riga «stato: COPIA_VERIFICATA». Il controllo NON la cerca: verifica solo i nomi delle 9 ricevute e la frase delle voci di passo6. Non ci sono differenze di formato, ma la prima riga, «file: n; byte: b» e i sei sha256 dei manifest nella ricevuta non vengono controllati (debolezza, non errore)."
+   },
+   {
+    "id": "C10",
+    "esito": "OK",
+    "affermazione": "Frase «identica al manifest storico» nelle ricevute di passo6",
+    "fonte": "controlla_esito_copia.py:209; restore_scratch_to_work.sbatch:415,486",
+    "citazione": "ref_note=\"identica al manifest storico $REF/$tag.source.sha256\" ... echo \"sorgente: $ref_note\"",
+    "nota": "La ricevuta contiene «sorgente: identica al manifest storico /leonardo_work/.../storage_move_20261106/<tag>.source.sha256». La sottostringa cercata c'è, in ASCII e senza accenti. Lo conferma anche l'autotest (sbatch:777)."
+   },
+   {
+    "id": "C11",
+    "esito": "OK",
+    "affermazione": "Formato delle righe *.sha256: «<64 hex>  ./percorso»",
+    "fonte": "controlla_esito_copia.py:180-181; restore_scratch_to_work.sbatch:156-158,139",
+    "citazione": "(cd \"$1\" && find . -type f -print0 | sort -z | xargs -0 $SHA_CMD)",
+    "nota": "sha256sum stampa «hash, due spazi, nome» e il nome comincia con «./» perché viene da find . (r[66:] = 64+2). Eccezione teorica: sha256sum antepone «\\» ai nomi con barra rovescia. I nomi con caratteri di controllo sono già esclusi (sbatch:193)."
+   },
+   {
+    "id": "C12",
+    "esito": "OK",
+    "affermazione": "Formato delle righe *.sizes: «<byte> ./percorso»",
+    "fonte": "controlla_esito_copia.py:182-183; restore_scratch_to_work.sbatch:152-154",
+    "citazione": "printf \"%s %s\\n\" \"${s##* }\" \"$f\"",
+    "nota": "Byte, uno spazio, percorso «./...»: combacia con la regex «\\d+ \\./.+»."
+   },
+   {
+    "id": "C13",
+    "esito": "OK",
+    "affermazione": "Stesso ordine dei percorsi fra sizes e sha256 (il controllo li confronta riga per riga)",
+    "fonte": "controlla_esito_copia.py:185; restore_scratch_to_work.sbatch:97,153,157",
+    "citazione": "... | sort -k2)  /  find . -type f -print0 | sort -z | xargs -0 $SHA_CMD",
+    "nota": "Con LC_ALL=C esportato (sbatch:97), sort -k2 ordina sulla chiave « ./percorso» fino a fine riga, spazi nei nomi compresi, e sort -z ordina «./percorso». L'ordine per byte è lo stesso e i percorsi sono unici, quindi non ci sono pareggi. Ragionamento sul codice, non provato su un log vero."
+   },
+   {
+    "id": "C14",
+    "esito": "OK",
+    "affermazione": "Manifest *.dirs",
+    "fonte": "controlla_esito_copia.py:187; restore_scratch_to_work.sbatch:160-162",
+    "citazione": "(cd \"$1\" && find . -type d | sort)",
+    "nota": "Il controllo confronta solo che sorgente e copia siano uguali e che il blocco esista. Il formato (prima riga «.») non viene letto, quindi non può discordare."
+   },
+   {
+    "id": "C15",
+    "esito": "OK",
+    "affermazione": "Nomi di ricevute e manifest costruiti con tag_of",
+    "fonte": "controlla_esito_copia.py:85,174,206; restore_scratch_to_work.sbatch:150,472-475,489",
+    "citazione": "tag_of() { printf '%s' \"$1\" | tr '/ ' '__'; }",
+    "nota": "Python: rel.replace(\"/\",\"_\").replace(\" \",\"_\") equivale a tr '/ ' '__'. Gli stessi suffissi .source/.copy .sha256/.sizes/.dirs e .copy.receipt.txt; AUDIT_TAG «wearusfm_runs_results_contrastive_targets_20261118» combacia."
+   },
+   {
+    "id": "C16",
+    "esito": "OK",
+    "affermazione": "Suffisso della copia provvisoria e confronto con ACCANTO",
+    "fonte": "controlla_esito_copia.py:220-221; restore_scratch_to_work.sbatch:133,390; esito_copia_remoto.sh:58-64",
+    "citazione": "STAGE_SUFFIX=\".__copia_work_20261210\"",
+    "nota": "Il controllo non scrive il suffisso nel codice: confronta l'unica voce ACCANTO di tipo «cartella» con il percorso «copia in» del log. Entrambi valgono /leonardo_work/IscrB_WearUsFM/<rel>.__copia_work_20261210, perché W è uguale nel lettore e nello script. Nessuna voce è prefisso di un'altra, quindi il glob \"$d\"* non prende cartelle estranee (verificato sui 9 nomi)."
+   },
+   {
+    "id": "C17",
+    "esito": "OK",
+    "affermazione": "Contenuto di $OUT/tentativi e di $OUT/*.copy.link dopo un job riuscito",
+    "fonte": "restore_scratch_to_work.sbatch:458-469,476,513,1185; controlla_esito_copia.py (nessun uso di sez[\"@@OUT\"])",
+    "citazione": "{ mkdir -p -- \"$OUT/tentativi\" && mkdir -- \"$ATT\"; }",
+    "nota": "Dopo un job riuscito $OUT/tentativi/66835079/ conserva i file di lavoro (.sizes, .dirs, .sha256, *.dopo) e in $OUT restano i nove <tag>.copy.link. Il lettore elenca @@OUT ma il controllo non lo legge: non fallisce per questi file e non li verifica. I glob del lettore (*.receipt.txt e *.<estensione>, esito_copia_remoto.sh:41,44) non prendono né i .copy.link né i file in tentativi/."
+   },
+   {
+    "id": "C18",
+    "esito": "OK",
+    "affermazione": "Intestazioni dei blocchi «## nome (N bytes, M lines)» e conteggio dei byte",
+    "fonte": "esito_copia_remoto.sh:15-18; controlla_esito_copia.py:26,46-66",
+    "citazione": "echo \"## $(basename \"$1\") ($(wc -c < \"$1\") bytes, $(wc -l < \"$1\") lines)\"",
+    "nota": "Il formato combacia con INTESTAZIONE. La somma len(riga)+1 è uguale a wc -c quando il file finisce con un a capo, ed è così per log (sbatch:1217), ricevute (printf '%s\\n') e manifest. I nomi dei file non hanno spazi."
+   },
+   {
+    "id": "C19",
+    "esito": "OK",
+    "affermazione": "Intestazione e campi di sacct",
+    "fonte": "esito_copia_remoto.sh:24; controlla_esito_copia.py:119-134; esito_copia_66835079_20261212_0706.txt:5-6",
+    "citazione": "JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|AllocCPUS|ReqMem|NodeList|Partition",
+    "nota": "L'esito vero mostra la stessa intestazione e JobName = STORAGE-RESTORE-COPY-20261210-a1 per intero (con -P non viene troncato). Partizione lrd_all_serial. Elapsed nel formato HH:MM:SS che la regex legge."
+   },
+   {
+    "id": "C20",
+    "esito": "OK",
+    "affermazione": "Lettura della quota (percorso su una riga, numeri sulla riga dopo)",
+    "fonte": "esito_copia_remoto.sh:68; controlla_esito_copia.py:224-229; esito_copia_66835079_20261212_0706.txt:39-40; restore_scratch_to_work.sbatch:235",
+    "citazione": "/leonardo_work/IscrB_WearUsFM / 946093752  1073741824       0       - 1010578 ...",
+    "nota": "Il controllo calcola il secondo numero dopo il percorso (quota) meno il primo (usati), come quota_free nello script ($3 - $2). Sull'esito vero: 1073741824 - 946093752 = 127648072 kB. La quota è condivisa con altri utenti, quindi la soglia di 40 GiB dipende anche da loro."
+   },
+   {
+    "id": "C21",
+    "esito": "OK",
+    "affermazione": "Regex del dry-run «voce (\\S+): DA COPIARE \\((\\d+) file, (\\d+) byte; »",
+    "fonte": "controlla_esito_copia.py:77; restore_scratch_to_work.sbatch:376; passo1_dryrun_login_20261211.txt:6-14",
+    "citazione": "voce wearusfm_runs/results/passo6/step2c_1410: DA COPIARE (201 file, 13864508239 byte; attesi 201 file, ...",
+    "nota": "Combacia con le 9 righe vere del dry-run dell'11/12."
+   },
+   {
+    "id": "C22",
+    "esito": "OK",
+    "affermazione": "Regex delle voci fissate nello script",
+    "fonte": "controlla_esito_copia.py:72; restore_scratch_to_work.sbatch:120-130",
+    "citazione": "\"wearusfm_runs/results/passo6/step2c_1410|201|13864508239\"",
+    "nota": "Prende le 9 righe di ALL_SPECS. Non ho letto le righe 839-1099; se altre righe combaciassero, il controllo len(SPECS)==9 fallirebbe in modo visibile, non passerebbe in silenzio."
+   },
+   {
+    "id": "C23",
+    "esito": "DUBBIO",
+    "affermazione": "Elenchi di passo6 confrontati con i blocchi @@MANIFESTS di outcome_october_20261106.log",
+    "fonte": "controlla_esito_copia.py:87-101,189-197; prova_controlla_esito.py:17,58",
+    "citazione": "STORICO = QUI / \"outcome_october_20261106.log\"",
+    "nota": "Non ho trovato il file: non esiste in strumenti/outcome_october_20261106.log, né in results/infra/storage_move_20261106/ o results/infra/scratch_plan_20261210/. Non posso verificare che i suoi blocchi si chiamino <tag>.source.sha256 e abbiano lo stesso formato del file $REF che lo script confronta con cmp (sbatch:413). Se il log del 06/11 fosse stato letto con un lettore diverso, il controllo fallirebbe su un esito buono."
+   },
+   {
+    "id": "C24",
+    "esito": "DUBBIO",
+    "affermazione": "audit.json sta nella cartella radice di contrastive_targets_20261118 («./audit.json») con sha256 eb7cbdf4...",
+    "fonte": "controlla_esito_copia.py:20,200-201",
+    "citazione": "righe_audit = [r for r in man.get(f\"{AUDIT_TAG}.copy.sha256\", []) if r[66:] == \"./audit.json\"]",
+    "nota": "Non ho letto audit_accounting.json del commit 08f92811: non è nei percorsi assegnati. Se audit.json stesse in una sottocartella, il controllo fallirebbe su un esito buono. La prova su esiti finti mette «./audit.json» per scelta propria (prova:63)."
+   },
+   {
+    "id": "C25",
+    "esito": "DUBBIO",
+    "affermazione": "Byte delle 5 voci senza byte fissati confrontati con il dry-run dell'11/12",
+    "fonte": "controlla_esito_copia.py:162,185; restore_scratch_to_work.sbatch:121-125,400-403",
+    "citazione": "\"wearusfm_runs/results/contrastive_targets_20261118|275|0\"",
+    "nota": "Lo script accetta qualunque numero di byte per le 5 voci con 0 = non fissati. Il controllo invece pretende gli stessi byte del dry-run dell'11/12. Se una di quelle cartelle fosse cambiata di dimensione dopo le 19:59 dell'11/12 senza cambiare il numero di file, una copia verificata dallo script darebbe FALLITO. È un falso fallimento possibile, prudente ma da sapere."
+   },
+   {
+    "id": "C26",
+    "esito": "OK",
+    "affermazione": "(b) Esiti cattivi realistici scoperti",
+    "fonte": "controlla_esito_copia.py:125,152,159,164,166,175,206,221",
+    "citazione": "esito(n_righe == 9 and len(verificate) == 9, ...)",
+    "nota": "Job interrotto: lo stato non è COMPLETED 0:0. Voce saltata: titoli diversi da SPECS. Copia non verificata: meno di 9 COPIA VERIFICATA, fallite=1, «=== mi fermo». Ricevuta mancante: l'insieme delle ricevute è diverso. Manifest mancanti: i blocchi sono diversi da 54 (9 x 6). Non ho trovato un esito cattivo realistico che passi con 0 falliti. Restano non controllati: il contenuto della copia sul disco (il lettore legge solo i manifest scritti dal job), le prime righe delle ricevute e i file .copy.link."
+   },
+   {
+    "id": "C27",
+    "esito": "OK",
+    "affermazione": "(c) Il lettore remoto non legge nulla su $SCRATCH e fa solo letture",
+    "fonte": "esito_copia_remoto.sh:5-6,20-69",
+    "citazione": "if [ -L \"$d\" ]; then echo \"VOCE|$rel|link|$(readlink \"$d\")\"",
+    "nota": "Usa date, hostname, sacct, squeue, ls, wc, cat, readlink e lfs quota, tutti su percorsi di WORK. Sulle voci usa readlink e [ -L ], che non seguono il link. Nel ciclo ACCANTO -L viene provato prima di -d. ls -d con un link come argomento non lo segue (GNU). Nessuna scrittura, nessuna azione sui job."
+   },
+   {
+    "id": "C28",
+    "esito": "OK",
+    "affermazione": "(d) Formati inventati nella prova: suffisso «.restore-in-corso», righe della ricevuta, ordine del log",
+    "fonte": "prova_controlla_esito.py:52-54,80-81; restore_scratch_to_work.sbatch:133,480-488,1190-1211",
+    "citazione": "stage = f\"{W}/{rel}.restore-in-corso\" | ric += blocco(..., [f\"voce: {rel}\", f\"sorgente: {nota}\", f\"file: {n}; byte: {b}\"])",
+    "nota": "Il suffisso e le righe della ricevuta sono inventati (le vere sono «.__copia_work_20261210» e «stato: COPIA_VERIFICATA» ...). Nel log finto l'AUTOTEST viene prima di «modo:», mentre nel vero viene dopo, e mancano le righe «voce ...», «sorgente: ...» e quota. Il controllo però non scrive nel codice né il suffisso né la prima riga, e cerca «modo:» e gli SHA in tutto il log: queste differenze non nascondono un disaccordo col formato vero. Le righe vere in più le ho controllate a mano (C08)."
+   },
+   {
+    "id": "C29",
+    "esito": "ERRORE",
+    "affermazione": "La prova su esiti finti non è eseguibile così com'è: il file storico che apre non c'è",
+    "fonte": "prova_controlla_esito.py:17,34",
+    "citazione": "righe = STORICO.read_text(encoding=\"utf-8\").split(\"\\n\")",
+    "nota": "STORICO = strumenti/outcome_october_20261106.log. La lettura di quel percorso dà «File does not exist», quindi la prova si fermerebbe con FileNotFoundError prima di qualunque caso. Lo stesso vale per il controllo vero se gli si passa quel percorso. O il file va messo lì, o va indicato il percorso giusto. Da riverificare se il file sta altrove e non è stato copiato."
+   }
+  ],
+  "sintesi": "Ho fatto 29 controlli: 24 OK, 4 DUBBIO e 1 ERRORE.\n\nLe stringhe che il controllo cerca combaciano carattere per carattere con le righe dello script in modo copy: AUTOTEST (sbatch:1129), modo (1190), «=== COPIA» (392), COPIA VERIFICATA (491), riepilogo (525), «identica al manifest storico» (415, 486), formati sha256/sizes/dirs (150-162), tag_of e i nomi dei file, suffisso della copia (133). L'esito vero del 12/12 conferma il formato di sacct e della quota.\n\n(a) Falsi fallimenti possibili su un esito buono:\n- Le 5 voci contrastive e finetune15 hanno byte confrontati col dry-run dell'11/12, mentre lo script non li fissa (C25).\n- Il percorso di audit.json e il formato dello storico del 06/11 non sono verificati (C23, C24).\n- Il commit completo è verificabile solo nelle prime 8 cifre (C04).\n\n(b) Non ho trovato un esito cattivo realistico che passi con 0 falliti. Restano non controllati la prima riga «stato: COPIA_VERIFICATA», i .copy.link e $OUT/tentativi, che il controllo ignora senza danno.\n\n(c) Il lettore remoto fa solo letture su WORK. Non segue i link verso SCRATCH.\n\n(d) Il suffisso e le righe della ricevuta della prova sono inventati, ma non nascondono differenze. ERRORE: la prova apre strumenti/outcome_october_20261106.log, che non esiste. Così com'è si ferma subito (C29)."
+ },
+ "attesa": {
+  "verdetto": "DUBBIO",
+  "sintesi": "Conteggio: 6 OK, 8 DUBBIO, 2 ERRORE (16 controlli). Il controllo del certificato prima di ogni chiamata ssh e' ben fatto e conservativo. Formati strani di ssh-keygen, agente vuoto, ssh-add che fallisce e piu' certificati non portano mai a una chiamata senza certificato. Lo stesso vale per righe non certificato e per orari locali coerenti. Sul nodo di login gira solo sacct e il job id e' controllato. Problemi principali. (1) ERRORE: il percorso predefinito del wrapper (QUI/\"sshl.sh\", riga 113) punta a strumenti/sshl.sh, che non esiste. Il wrapper vero e' in riapertura_20261211/sshl.sh. Senza --ssh il programma darebbe 5 errori (bash 127) ed uscirebbe con 4. Il file di avvio mostra pero' una lettura riuscita, quindi la riga di comando vera usava probabilmente --ssh. Non posso verificarlo. (2) ERRORE: un job assente da sacct, o sacct che ritorna 0 senza righe, e' trattato come attesa infinita; senza --scadenza non c'e' nessun limite (riga 105). (3) DUBBIO: cinque errori ssh di fila, anche solo timeout o rete assente, fermano il programma con codice 4, lo stesso della chiave dell'host. In questo modo un'interruzione di 25 minuti fa perdere la fine del job. (4) DUBBIO: il ssh vero non e' mai provato. Mai provati nemmeno il percorso reale di ssh-add -L (tutti i casi usano --certificati-da), i formati «forever/after/before», la scadenza fra controllo e chiamata, i timeout e COMPLETING/REQUEUED. (5) DUBBIO: il messaggio d'errore di ssh stampato alla riga 155 non e' filtrato e puo' contenere nome host o IP. Non puo' contenere materiale del certificato. La prova controlla solo stdout con ssh finti. Il conteggio della prova combacia con il file di uscita: 16 casi ok, 0 no; i casi senza certificato valido con 0 chiamate sono 5 (scaduto, futuro, in_scadenza, agente_vuoto, solo_chiave).",
+  "controlli": [
+   {
+    "id": "1a",
+    "esito": "OK",
+    "affermazione": "Con agente vuoto, ssh-add che fallisce o che va in timeout, il programma non chiama ssh",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/attesa_20261212/strumenti/aspetta_esito_job.py:49-53, 137-138",
+    "citazione": "return r.stdout.splitlines() if r.returncode == 0 else []",
+    "nota": "Ogni fallimento (timeout, OSError, codice diverso da 0) da' lista vuota, quindi fino=None e la riga 137-138 non chiama leggi_job. Se ssh-add -L stampa righe con codice 0 ma l'agente e' un altro rispetto a quello di ssh (IdentityAgent nella config) non si puo' sapere: vedi 1e."
+   },
+   {
+    "id": "1b",
+    "esito": "OK",
+    "affermazione": "Formati di ssh-keygen diversi da «Valid: from X to Y» (forever, after, before) o date non analizzabili non danno mai un certificato valido",
+    "fonte": "aspetta_esito_job.py:67-73",
+    "citazione": "m = re.search(r\"Valid: from (\\S+) to (\\S+)\", k.stdout)  if not m: continue",
+    "nota": "Scelta conservativa: «forever», «after» e «before» non corrispondono alla regex e vengono scartati. fromisoformat fallito (ValueError) scarta. Effetto opposto: un certificato valido in formato inatteso fa aspettare per sempre senza tentativi (nessun rischio di login)."
+   },
+   {
+    "id": "1c",
+    "esito": "OK",
+    "affermazione": "Piu' certificati e righe non certificato: conta solo il piu' lontano fra quelli validi adesso; chiavi semplici e righe senza «-cert-v01@openssh.com» sono scartate",
+    "fonte": "aspetta_esito_job.py:61-62, 74",
+    "citazione": "if da <= ora < a and (migliore is None or a > migliore):",
+    "nota": "Un certificato scaduto accanto a uno valido non conta; uno solo valido basta. Limite: non verifica che sia il certificato CINECA (qualunque certificato a tempo valido nell'agente basta, e un host cert non e' escluso). Con certificato sbagliato gli errori sono comunque limitati a 5."
+   },
+   {
+    "id": "1d",
+    "esito": "DUBBIO",
+    "affermazione": "Il certificato puo' scadere fra il controllo e la chiamata: margine 90 s contro timeout 120 s",
+    "fonte": "aspetta_esito_job.py:29, 83, 137; sshl.sh:8",
+    "citazione": "MARGINE_S = 90 ... timeout=120 ... -o ConnectTimeout=30",
+    "nota": "L'autenticazione avviene di norma pochi secondi dopo la connessione (ConnectTimeout 30 s), quindi il margine di 90 s la copre. Il timeout di 120 s e' piu' lungo del margine: se l'autenticazione tardasse oltre 90 s dopo il controllo, il login partirebbe con certificato scaduto. Rischio basso, ma nessuna garanzia stretta e nessuna prova."
+   },
+   {
+    "id": "1e",
+    "esito": "DUBBIO",
+    "affermazione": "Il wrapper ssh non puo' fare un tentativo di login fuori dal controllo del certificato",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/riapertura_20261211/sshl.sh:8",
+    "citazione": "exec ssh -o BatchMode=yes -o ProxyCommand=none -o ControlMaster=no -o StrictHostKeyChecking=yes -o ConnectTimeout=30 leonardo \"$@\"",
+    "nota": "Il wrapper blocca step ssh login, password, connessioni nuove condivise e chiavi host nuove. Non imposta ControlPath: una master gia' aperta (la memoria del progetto dice che serve ancora le letture dopo la scadenza) verrebbe riusata senza certificato valido. Non e' un tentativo di login. Non ho letto ~/.ssh/config (IdentityAgent, ProxyJump, CertificateFile): non verificabile."
+   },
+   {
+    "id": "2",
+    "esito": "OK",
+    "affermazione": "Gli orari sono coerenti: ssh-keygen stampa ora locale senza fuso e il programma confronta con datetime.now() locale naive. Cambio d'ora e sospensione non danno certificato valido per errore",
+    "fonte": "aspetta_esito_job.py:35, 59-60, 71-74, 133, 137, 163",
+    "citazione": "return datetime.datetime.now() ... time.sleep(a.ogni * 60)",
+    "nota": "Ad ogni giro la scadenza viene riletta e riconfrontata con l'ora attuale, quindi dopo un risveglio dalla sospensione non si usa nessun valore vecchio. Ambiguita' solo nell'ora ripetuta del cambio da legale a solare; la finestra del 12-13 dicembre non contiene cambi d'ora. Il confronto non e' sul fuso: una differenza di fuso fra Mac e ssh-keygen non c'e' perche' lo stesso processo li produce. Dopo il risveglio ssh puo' fallire per rete non ancora su: conta come errore (vedi 7b)."
+   },
+   {
+    "id": "3a",
+    "esito": "OK",
+    "affermazione": "Sul nodo di login viene eseguito solo sacct in lettura; il job id e' validato prima della riga remota",
+    "fonte": "aspetta_esito_job.py:81, 110",
+    "citazione": "remoto = f\"sacct -j {job} -X -n -P -o {CAMPI}\"  /  if not a.job.isdigit() or a.ogni <= 0:",
+    "nota": "Il job id e' controllato con isdigit() prima di arrivare alla riga 81, quindi niente ; | $ spazi o backtick. CAMPI e' una costante. Piccolo difetto: str.isdigit() accetta cifre Unicode (per esempio «²»), non solo 0-9. Non e' un'iniezione di shell ma meglio isascii()."
+   },
+   {
+    "id": "3b",
+    "esito": "DUBBIO",
+    "affermazione": "L'opzione --ssh permette altro: sostituisce tutto il comando locale",
+    "fonte": "aspetta_esito_job.py:106, 113, 83",
+    "citazione": "ap.add_argument(\"--ssh\", default=None, help=\"comando al posto di `bash <questa cartella>/sshl.sh` (serve alle prove)\") ... ssh = shlex.split(a.ssh) if a.ssh else [...]",
+    "nota": "Con --ssh si esegue in locale qualunque comando e il testo remoto viene aggiunto in coda. Anche --certificati-da sostituisce l'agente e quindi aggira il controllo (riga 136, 107). Sono opzioni di prova: serve disciplina dell'operatore. Il file di avvio non riporta la riga di comando usata, quindi non so se il lancio vero le ha usate."
+   },
+   {
+    "id": "4a",
+    "esito": "OK",
+    "affermazione": "Dal certificato viene scritta solo l'ora di fine validita'. Seriali, chiavi, identita' non finiscono mai nell'uscita",
+    "fonte": "aspetta_esito_job.py:138, 140; ssh-keygen output letto alle 64-67 non e' mai stampato",
+    "citazione": "f\"certificato ssh valido fino alle {fino:%Y-%m-%d %H:%M:%S}: riprendo le letture\"",
+    "nota": "k.stdout viene solo analizzato con la regex; k.stderr e le righe dell'agente non sono mai stampati. L'ora di fine appare anche nel file reale: «certificato ssh valido fino alle 2026-12-12 07:22:20» (attesa_20261212_avvio.txt:2)."
+   },
+   {
+    "id": "4b",
+    "esito": "DUBBIO",
+    "affermazione": "Il messaggio d'errore di ssh scritto nell'uscita non e' filtrato e puo' contenere nome host o indirizzo IP",
+    "fonte": "aspetta_esito_job.py:154-155",
+    "citazione": "utili = [x.strip() for x in err.splitlines() if x.strip() and not x.startswith(\"**\")]  scrivi(f\"errore ssh numero {errori} di fila (codice {rc}): {utili[-1] if utili else 'nessun messaggio'}\")",
+    "nota": "Scrive l'ultima riga di stderr (tranne quelle con «**»). Messaggi tipici (Permission denied (publickey)., Connection timed out) sono innocui, ma altri contengono host o IP (per esempio «Connection closed by <IP> port 22»). Non puo' contenere seriali o chiavi: le righe di mismatch di chiave host escono prima (riga 150-152) con solo un messaggio fisso. Anche il nome del job (riga 145, v['nome']) viene dalla risposta remota. La prova (riga 91) controlla solo stdout con ssh finti, non stderr reali ne' il file di uscita."
+   },
+   {
+    "id": "5a",
+    "esito": "OK",
+    "affermazione": "Gli stati finali elencati e il trattamento di «CANCELLED by 123», COMPLETING, REQUEUED",
+    "fonte": "aspetta_esito_job.py:27, 95",
+    "citazione": "FINALI = {\"COMPLETED\", \"FAILED\", \"CANCELLED\", \"TIMEOUT\", \"OUT_OF_MEMORY\", \"NODE_FAIL\", \"PREEMPTED\", \"BOOT_FAIL\", \"DEADLINE\", \"REVOKED\"}  /  stato = p[2].split()[0] ...",
+    "nota": "CANCELLED, NODE_FAIL, TIMEOUT, OUT_OF_MEMORY sono tutti finali e portano a codice 0. «CANCELLED by 123» diventa CANCELLED. COMPLETING, REQUEUED, PENDING, RUNNING, SUSPENDED non sono nell'elenco e quindi si continua ad aspettare (corretto: il job e' ancora vivo o rientrera' in coda). Il codice 0 vale anche per FAILED e CANCELLED: si capisce dal testo «FINITO ... in stato», non dal codice (scelta di progetto, documentata alla riga 12)."
+   },
+   {
+    "id": "5b",
+    "esito": "ERRORE",
+    "affermazione": "Un job assente da sacct, o sacct che risponde 0 senza righe utili, lascia il programma in attesa; senza --scadenza non c'e' fine",
+    "fonte": "aspetta_esito_job.py:97, 105, 133, 146",
+    "citazione": "return {\"nome\": \"\", \"stato\": \"ASSENTE\", ...}  /  ap.add_argument(\"--scadenza\", ... default=None ...)",
+    "nota": "ASSENTE non e' finale e non conta come errore: il ciclo gira finche' c'e' un certificato o fino alla scadenza. Con --scadenza omesso (default None) non esce mai da solo, tranne i 5 errori. Una risposta vuota di sacct con codice 0 (accounting momentaneamente non raggiungibile, job id sbagliato) viene letta come ASSENTE per ore. La prova la tratta come comportamento voluto (caso «assente», codice 10 con --giri 1). Nel lancio vero la scadenza e' impostata (attesa_20261212_avvio.txt:1: «scadenza 2026-12-13T07:00:00»), quindi per ora limitato a circa 24 ore."
+   },
+   {
+    "id": "5c",
+    "esito": "DUBBIO",
+    "affermazione": "I codici di uscita 0, 3, 4, 2, 10 sono corretti e completi",
+    "fonte": "aspetta_esito_job.py:12-13, 111-112, 135, 152, 158, 162",
+    "citazione": "Codici d'uscita: 0 job in uno stato finale; 3 scadenza raggiunta; 4 problema sulla chiave dell'host, oppure cinque errori ssh di fila con un certificato valido; 2 uso non valido; 10 giri di prova esauriti",
+    "nota": "I codici esistono e corrispondono al codice. Lacune: 4 mescola chiave host e cinque errori qualsiasi (timeout, rete, accesso rifiutato); eccezioni non gestite (UnicodeDecodeError con text=True su output non UTF-8, OSError sulla scrittura del file, ValueError di shlex.split con --ssh sbagliato) escono con 1 non documentato. Scaduta la scadenza il programma esce con 3 senza un'ultima lettura (riga 133 prima della lettura): un job finito negli ultimi minuti non viene visto."
+   },
+   {
+    "id": "6a",
+    "esito": "OK",
+    "affermazione": "Il conteggio «16 casi come attesi, 0 no» e «5 casi senza certificato valido con 0 chiamate ssh» combacia con il file di uscita",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/attesa_20261212/prova_aspetta_esito_20261212.txt:2-18",
+    "citazione": "prova dell'attesa: 16 casi come attesi, 0 no",
+    "nota": "Righe 2-17 = 16 righe «ok». Nessuna «FALLITO». I casi senza certificato valido con chiamate attese 0 sono righe 2-6 (scaduto, futuro, in_scadenza, agente_vuoto, solo_chiave) = 5, tutti «chiamate ssh 0 (attese 0)». Altri due casi con 0 chiamate (righe 16 scadenza_passata e 17 job_non_numerico) hanno cause diverse. Il codice ha 16 voci in casi (prova_aspetta_esito.py:62-80): 5+5+6=16."
+   },
+   {
+    "id": "6b",
+    "esito": "OK",
+    "affermazione": "Le chiamate ssh vengono contate davvero: lo ssh finto scrive una riga ad ogni invocazione e il test confronta il numero di righe con l'atteso",
+    "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/attesa_20261212/strumenti/prova_aspetta_esito.py:54-59, 88-89",
+    "citazione": "p.write_text(f\"#!/bin/bash\\necho chiamata >> '{segno}'\\n{corpo}\\n\")  /  ok = r.returncode == atteso and fatte == chiamate and testo in r.stdout",
+    "nota": "Il certificato e' vero (firmato da una CA di prova con ssh-keygen) e passa dalla vera ssh-keygen -L: il controllo del formato e delle date e' provato sul serio. Il conteggio verifica il programma, non il wrapper vero."
+   },
+   {
+    "id": "6c",
+    "esito": "DUBBIO",
+    "affermazione": "Casi importanti non provati",
+    "fonte": "prova_aspetta_esito.py:62-80, 87",
+    "citazione": "\"--certificati-da\", str(ag)",
+    "nota": "Tutti i casi usano --certificati-da: il percorso reale con ssh-add -L (righe_agente righe 49-53) non e' mai provato. Non provati: «Valid: forever/after/before», certificato che scade fra controllo e chiamata, timeout di ssh (rc None) e il suo conteggio, UnicodeDecodeError, COMPLETING/REQUEUED, ripresa dopo il rinnovo del certificato, il file di uscita (si controlla solo stdout, riga 91), il wrapper sshl.sh vero, riga di comando senza --ssh. Il caso «in_scadenza» passerebbe anche se il certificato fosse gia' scaduto (45 s dopo la creazione): non distingue il margine dalla scadenza."
+   },
+   {
+    "id": "7a",
+    "esito": "ERRORE",
+    "affermazione": "Il percorso predefinito del wrapper ssh e' sbagliato",
+    "fonte": "aspetta_esito_job.py:26, 113",
+    "citazione": "QUI = Path(__file__).resolve().parent  /  ssh = shlex.split(a.ssh) if a.ssh else [\"bash\", str(QUI / \"sshl.sh\")]",
+    "nota": "QUI e' attesa_20261212/strumenti. Lo stesso percorso strumenti/sshl.sh non esiste (letto: «File does not exist»). Il wrapper dichiarato e' in riapertura_20261211/sshl.sh. Senza --ssh ogni lettura darebbe errore di bash (file non trovato, codice 127), cioe' 5 errori e uscita 4 dopo circa 20-25 minuti, con un certificato valido. Il lancio vero ha prodotto una lettura valida (attesa_20261212_avvio.txt:3: «PENDING»), quindi quel lancio ha quasi certamente usato --ssh con il percorso giusto; la riga di comando non e' registrata. Il difetto e' latente e la prova non lo vede."
+   },
+   {
+    "id": "7b",
+    "esito": "DUBBIO",
+    "affermazione": "Il programma puo' uscire o perdere la fine del job per errori transitori",
+    "fonte": "aspetta_esito_job.py:30, 142-158, 84-85",
+    "citazione": "ERRORI_MAX = 5  /  errori += 1 ... if errori >= ERRORI_MAX: ... return 4",
+    "nota": "Cinque errori ssh di fila (timeout compresi) a 5 minuti l'uno fermano il programma in circa 25 minuti, con codice 4 uguale a quello di chiave host. Il contatore non si azzera nei giri senza certificato, solo con rc==0. Dopo un risveglio del Mac la rete puo' non essere pronta. Il processo e' in background: nessuna gestione di SIGHUP o riavvio, e nessun segnale diverso dal file di uscita; chi non legge il file non si accorge che l'attesa e' finita senza esito del job."
+   }
+  ]
+ },
+ "pulizia": {
+  "verdetto": "DUBBIO",
+  "controlli": [
+   {
+    "id": "esito_copia_66835079_20261212_0706.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "esito_copia_66835079_20261212_0706.txt:20",
+    "citazione": "VOCE|wearusfm_runs/results/contrastive_targets_20261118|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_targets_20261118",
+    "nota": "Letto per intero (41 righe). Solo il nome utente nei percorsi SCRATCH (ammesso), account IscrB_WearUsFM, nodi login01/login08/login13, partizione lrd_all_serial. Nessuna posta, seriale, altro utente o job estraneo. Un solo job in coda, di questo progetto."
+   },
+   {
+    "id": "job_66835079_stato_20261212_0706.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "job_66835079_stato_20261212_0706.txt:3",
+    "citazione": "Priority=144142 Nice=0 Account=iscrb_wearusfm QOS=normal",
+    "nota": "Letto per intero (19 righe). Solo l'account del progetto; AllocNode login05-interconnect-1 e' un nodo del cluster."
+   },
+   {
+    "id": "nodi_e_coda_seriale_20261212_0707.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato; unico indirizzo di posta e' quello ammesso dell'assistenza CINECA",
+    "fonte": "nodi_e_coda_seriale_20261212_0707.txt:36",
+    "citazione": "* For support: superc@cineca.it",
+    "nota": "Letto per intero (81 righe). L'indirizzo superc@cineca.it sta nel messaggio del giorno ed e' l'eccezione ammessa. Le prenotazioni sono omesse (righe 1-3, 79-80). Coda: solo conteggi per motivo, nessun nome di job o utente. Il banner cita \"$PUBLIC ... all users\" in modo generico."
+   },
+   {
+    "id": "partizioni_e_code_20261212_0707.txt",
+    "esito": "OK",
+    "affermazione": "Solo configurazione pubblica e account del progetto",
+    "fonte": "partizioni_e_code_20261212_0707.txt:50",
+    "citazione": "iscrb_wearusfm||boost_qos_bprod,boost_qos_dbg,boost_qos_lprod,normal|||",
+    "nota": "Letto per intero (60 righe). Una sola riga di account, quella del progetto. Le code sono quelle generali del cluster, nessuna riservata ad altri gruppi. Riga PRIO riferita al job 66835079."
+   },
+   {
+    "id": "job_senza_gpu_su_boost_20261212_0709.txt",
+    "esito": "OK",
+    "affermazione": "Solo job di questo progetto",
+    "fonte": "job_senza_gpu_su_boost_20261212_0709.txt:7",
+    "citazione": "66191620|SONDA-SACCT-NODO-20261203|billing=1,cpu=1,mem=2G,node=1|COMPLETED|00:00:05|billing=1,cpu=1,mem=2G,node=1",
+    "nota": "Letto per intero (17 righe). SONDA-SACCT-NODO-20261203 e' di questo progetto. Il conteggio e' 1; strumenti listati sono comandi di sistema."
+   },
+   {
+    "id": "avvisi_cineca_20261212.txt",
+    "esito": "DUBBIO",
+    "affermazione": "Titoli di avvisi pubblici CINECA che nominano altri progetti, sistemi o gruppi",
+    "fonte": "avvisi_cineca_20261212.txt:5",
+    "citazione": "2026-12-10T10:45:00 UTC | Second [altro sistema] workshop on [altro sistema] and [altro sistema] projects – please register | https://www.hpc.cineca.it/newsletter/second-[altro sistema]-workshop-on-[altro sistema]-and-[altro sistema]-projects-please-register/",
+    "nota": "Letto per intero (8 righe). Nessuna posta, seriale o chiave. Ma le righe 4, 5, 6 e 8 nominano [altro sistema], [altro sistema], '[altro sistema] projects' e [altro sistema], che sono altri sistemi/progetti/comunita' del centro. Sono titoli di newsletter pubbliche, ma la regola vieta nomi di altri progetti: da decidere se tenere solo le righe di Leonardo (3, 7) o omettere i titoli estranei."
+   },
+   {
+    "id": "attesa_notte_20261211_12.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "attesa_notte_20261211_12.txt:4",
+    "citazione": "66835079  PENDING        00:00:00  exit 0:0   None                     STORAGE-RESTORE-COPY-20261210-a1",
+    "nota": "Letto per intero (9 righe). Solo stato del job di questo progetto, timestamp e json di stato senza chiavi."
+   },
+   {
+    "id": "attesa_20261212_avvio.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato; del certificato solo l'ora di fine",
+    "fonte": "attesa_20261212_avvio.txt:2",
+    "citazione": "certificato ssh valido fino alle 2026-12-12 07:22:20: riprendo le letture",
+    "nota": "Letto per intero (3 righe). Nessun seriale, identita' o chiave."
+   },
+   {
+    "id": "prova_aspetta_esito_20261212.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "prova_aspetta_esito_20261212.txt:18",
+    "citazione": "prova dell'attesa: 16 casi come attesi, 0 no",
+    "nota": "Letto per intero (18 righe). Conteggio coerente: 16 righe 'ok' dalla 2 alla 17, 16-0=16. Solo esiti dei casi di prova."
+   },
+   {
+    "id": "prova_controlla_esito_20261212.txt",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "prova_controlla_esito_20261212.txt:12",
+    "citazione": "prova del controllo: 10 casi come attesi, 0 no",
+    "nota": "Letto per intero (12 righe). 10 casi elencati (righe 2-11), coerente."
+   },
+   {
+    "id": "strumenti/esito_copia_remoto.sh",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "strumenti/esito_copia_remoto.sh:68",
+    "citazione": "lfs quota -p 20147512 \"$W\" 2>&1 | tail -n 2",
+    "nota": "Letto per intero (69 righe). Percorsi WORK del progetto, solo comandi di lettura; l'ID di progetto quota e' quello di questo progetto (non verificabile da qui ma non e' un dato personale). Il commento alla riga 7 dice che i nomi degli altri job non escono."
+   },
+   {
+    "id": "strumenti/aspetta_esito_job.py",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato; non scrive materiale di certificato",
+    "fonte": "strumenti/aspetta_esito_job.py:14",
+    "citazione": "Mai seriali, chiavi, identita' o indirizzi: del certificato si scrive solo l'ora di fine validita'.",
+    "nota": "Letto per intero (167 righe). Codice senza credenziali, indirizzi o nomi estranei; solo logica di lettura e ora di fine certificato."
+   },
+   {
+    "id": "strumenti/prova_aspetta_esito.py",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "strumenti/prova_aspetta_esito.py:3",
+    "citazione": "certificati FINTI firmati qui (chiavi di prova create e buttate in una cartella temporanea)",
+    "nota": "Letto per intero (98 righe). Chiavi generate al volo e non salvate; nessun materiale reale nel file. Nome job e id sono di questo progetto."
+   },
+   {
+    "id": "strumenti/controlla_esito_copia.py",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "strumenti/controlla_esito_copia.py:22",
+    "citazione": "SCRATCH = \"/leonardo_scratch/large/userexternal/sbenatti\"",
+    "nota": "Letto per intero (238 righe). Nome utente nel percorso (ammesso); sha256 di script e audit.json sono hash di file del progetto, non seriali di certificati; commit SHA del repo."
+   },
+   {
+    "id": "strumenti/prova_controlla_esito.py",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato",
+    "fonte": "strumenti/prova_controlla_esito.py:19",
+    "citazione": "S = \"/leonardo_scratch/large/userexternal/sbenatti\"",
+    "nota": "Letto per intero (127 righe). Dati finti per i test, percorsi ammessi, nodo login08.leonardo.local e' configurazione pubblica."
+   },
+   {
+    "id": "bozza_registro_20261212.md",
+    "esito": "OK",
+    "affermazione": "Nessun dato riservato; i numeri tornano",
+    "fonte": "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/bozza_registro_20261212.md:14",
+    "citazione": "alle 07:07 aveva 194 job in coda e nessuno in esecuzione (52 con lo stesso motivo del nostro, 69 «Priority», 43 «Dependency», 14 trattenuti dai loro utenti, 9 «BeginTime», 5 senza motivo, 1 «Nodes required for",
+    "nota": "Letta per intero (53 righe). Conti: 52+69+43+14+9+5+1+1 = 194, coincide con nodi_e_coda righe 71-78. Quota: 1.073.741.824-946.093.752 = 127.648.072 kB = 121,73 GiB, coincide con 121,7. 17:12 UTC = 18:12 CET, coincide con l'avviso. Nessuna posta, nome di terzi o altro progetto; non cita le prenotazioni di altri gruppi per nome. Il dettaglio '136 kB in piu' delle 19:58' non e' verificabile da questi file (ma non e' un tema di riservatezza)."
+   }
+  ],
+  "sintesi": "Letti per intero i 15 file piu' la bozza di registro (16 controlli): 15 OK, 1 DUBBIO, 0 ERRORE. Nessun indirizzo di posta oltre a superc@cineca.it (ammesso, nel messaggio del giorno), nessun seriale o chiave, nessun altro account, nessun job con prefissi [prefisso omesso]/[prefisso omesso]/[prefisso omesso]/[prefisso omesso]/[prefisso omesso], nessuna prenotazione nominata, nessun nome di persona terza. L'unico punto dubbio e' avvisi_cineca_20261212.txt: i titoli delle newsletter pubbliche (righe 4-6 e 8) nominano [altro sistema], [altro sistema], [altro sistema] e [altro sistema], cioe' altri sistemi o progetti; conviene tenere solo le righe di Leonardo (3 e 7) o decidere se ammetterli. Verificati a mano i conti della bozza: 194 job in coda e quota libera 121,73 GiB."
+ },
+ "cineca": {
+  "verdetto": "DUBBIO",
+  "controlli": [
+   {
+    "id": "1",
+    "esito": "OK",
+    "affermazione": "L'avviso di riapertura dice che i nodi di calcolo rientrano progressivamente e l'accesso e' ripristinato. Non nomina la partizione seriale ne' i nodi di login e non chiede nulla agli utenti.",
+    "fonte": "https://www.hpc.cineca.it/newsletter/leonardo-reopening-to-production/",
+    "citazione": "The compute nodes are progressively coming back to production. / Access to the cluster has been restored.",
+    "nota": "Le citazioni arrivano da WebFetch, che elabora la pagina: da riverificare sulla pagina parola per parola. Ho notato che il testo non nomina serial, login node o eccezioni, ma la ricerca l'ha fatta il modello di WebFetch, non io sul testo originale. L'ora 17:12 UTC viene dall'elenco JSON (check 2)."
+   },
+   {
+    "id": "2",
+    "esito": "OK",
+    "affermazione": "Nell'elenco dei post (wp-json) l'avviso piu' recente e' proprio 'Leonardo: reopening to production', 2026-12-11T17:12:52 UTC. Nessun post piu' recente, quindi nessun avviso successivo su partizione seriale o nodi di login: non trovato.",
+    "fonte": "https://www.hpc.cineca.it/wp-json/wp/v2/posts?per_page=10&orderby=date&order=desc&_fields=date_gmt,link,title",
+    "citazione": "2026-12-11T17:12:52 | Leonardo: reopening to production",
+    "nota": "Pagine guardate: l'elenco wp-json (10 post, il piu' recente e' quello delle 17:12:52 UTC) e l'avviso stesso. https://www.hpc.cineca.it/center_news/ risponde 404, quindi quella pagina non e' stata verificata. Pagine di stato dei sistemi non guardate. L'elenco copre solo i post del sito, non eventuali avvisi di login o MOTD."
+   },
+   {
+    "id": "3",
+    "esito": "OK",
+    "affermazione": "La documentazione descrive lrd_all_serial: 4 core (8 logici), 30800 MB di RAM, walltime 04:00:00, senza GPU, budget gratuito. Non dice che giri sui nodi di login: i login node compaiono solo per lo spazio temporaneo /scratch_local.",
+    "fonte": "https://docs.hpc.cineca.it/hpc/leonardo.html",
+    "citazione": "Max = 4 cores (8 logical cores) / 1 node / 4 cores (30800 MB RAM) / 04:00:00 / Budget Free",
+    "nota": "Citazioni da WebFetch, da riverificare sulla pagina. Il vincolo 'non dice che gira sui login node' si basa sulla ricerca fatta da WebFetch nella pagina, non su una mia lettura del testo integrale."
+   },
+   {
+    "id": "4",
+    "esito": "DUBBIO",
+    "affermazione": "Il canale generale dell'help desk e' l'e-mail.",
+    "fonte": "https://www.hpc.cineca.it/user-support/help-desk/",
+    "citazione": "Please send requests by e-mail to",
+    "nota": "L'indirizzo e' offuscato e non e' leggibile con WebFetch ('[email protected]'). Il canale (e-mail) e' indicato, l'indirizzo no: non trovato in forma leggibile. Citazione da riverificare."
+   },
+   {
+    "id": "5",
+    "esito": "DUBBIO",
+    "affermazione": "La documentazione non dice se un job solo CPU possa girare su boost_usr_prod senza GPU ne' come vengano contabilizzate le ore-core: non trovato.",
+    "fonte": "https://docs.hpc.cineca.it/hpc/leonardo.html",
+    "citazione": "non trovato",
+    "nota": "Cercato nella pagina leonardo.html: la riga boost_usr_prod riporta solo 'Max = 64 nodes', '24:00:00' e priorita' 40. Il rimando all'Accounting punta a una sezione non presente nella pagina. Non ho aperto altre pagine di docs.hpc.cineca.it (per esempio quella sull'accounting), quindi 'non trovato' vale solo per questa pagina."
+   }
+  ],
+  "sintesi": "Esiti: 3 OK, 2 DUBBIO, 0 ERRORE (totale 5). L'ultimo avviso visto e' 'Leonardo: reopening to production' dell'11/12/2026 alle 17:12:52 UTC. Dice solo che i nodi di calcolo rientrano progressivamente e che l'accesso e' ripristinato. Non nomina la partizione seriale ne' i nodi di login. Dopo quell'avviso non c'e' nulla di piu' recente nell'elenco wp-json. La pagina center_news risponde 404. Le pagine di stato dei sistemi non le ho guardate. La documentazione dice che lrd_all_serial ha 4 core (8 logici), 30800 MB e 4 ore, senza GPU. Non dice che giri sui nodi di login. Su boost_usr_prod solo CPU e sulle ore-core la pagina non dice nulla (non trovato). L'help desk indica l'e-mail, ma l'indirizzo e' offuscato. Tutte le citazioni vengono da WebFetch, che elabora la pagina: vanno confrontate con il testo originale. Non ho eseguito comandi ne' contattato Leonardo."
+ },
+ "critico": {
+  "verdetto": "DUBBIO",
+  "controlli": [
+   {
+    "id": "a1",
+    "esito": "OK",
+    "affermazione": "Il job di copia che parte da solo, senza nessuno che guardi, ricontrolla tutto all'avvio. Corretto.",
+    "fonte": "scripts/slurm/restore_scratch_to_work.sbatch:25-26, 36-41, 494-513, 1194-1209",
+    "citazione": "«Il confronto si fa all'inizio del job e di nuovo subito prima di copiare ogni voce.» (r.25-26); «NON cambia nessun percorso: link e sorgente restano come sono» (r.40)",
+    "nota": "Controllato e giusto. All'avvio il job controlla: sha256 dello script (r.1195), autotest (r.1205-1208), stato di ogni voce (preflight/state_of), file e byte attesi, quota con soglia di 40 GiB (r.508-511), tetto di 50 GiB, altri job della campagna in esecuzione (r.499-504). Se $WORK è cambiato dopo il dry-run dell'11/12 (link diversi, copie provvisorie, quota sotto soglia), il job rifiuta con 1 senza toccare nulla. La copia non cambia nessun percorso."
+   },
+   {
+    "id": "a2",
+    "esito": "OK",
+    "affermazione": "Il job non viene riaccodato, come prevede la firma.",
+    "fonte": "results/infra/scratch_plan_20261210/attesa_20261212/job_66835079_stato_20261212_0706.txt:5; docs/decisioni.md:8256",
+    "citazione": "«Requeue=0 Restarts=0» ; «limite 1 ora, senza riaccodamento»",
+    "nota": "Controllato e giusto."
+   },
+   {
+    "id": "a3",
+    "esito": "DUBBIO",
+    "affermazione": "La bozza descrive solo il caso di esito buono. Non dice cosa succede se un nodo appena tornato cade a metà copia (o con codice 1, 2, 4, 137, 143), cosa che si può scoprire solo dopo il rinnovo del certificato.",
+    "fonte": "docs/decisioni.md:8277-8278; results/infra/scratch_plan_20261210/LEGGIMI.md:206-208; bozza_registro_20261212.md:38-39",
+    "citazione": "«dopo un'interruzione del sistema (137, 143...): fermo, si torna da Simone» ; «la cartella provvisoria resta accanto al link, senza ricevuta [...] Una copia parziale occupa spazio su `$WORK`»",
+    "nota": "AVVERTENZA. Senza riaccodamento, una caduta del nodo lascia su $WORK una copia parziale (fino a 34,8 GiB). Quello spazio è nella quota condivisa da 11 utenti, per giorni, senza che nessuno guardi. Correzione: aggiungere ai «Prossimi passi» la frase «esito diverso da 0 (o NODE_FAIL/TIMEOUT): nessun rilancio, dry-run e ritorno da Simone; la copia parziale la toglie lui». Dirlo a Simone come rischio dell'attesa senza sorveglianza."
+   },
+   {
+    "id": "a4",
+    "esito": "DUBBIO",
+    "affermazione": "Durante la copia la quota non viene riletta: è un rischio quando nessuno guarda.",
+    "fonte": "scripts/slurm/restore_scratch_to_work.sbatch:38-39; attesa_20261212/esito_copia_66835079_20261212_0706.txt:40",
+    "citazione": "«rispetto alla quota letta all'inizio del job (non riletta)» ; «946093752  1073741824»",
+    "nota": "AVVERTENZA. Conto: 1.073.741.824 - 946.093.752 = 127.648.072 kB, cioè 121,7 GiB liberi; dopo la copia 121,7 - 34,8 = 86,9 GiB, sopra la soglia di 40. Se il job parte giorni dopo, la soglia viene ricontrollata all'avvio. Se però altri utenti riempiono $WORK durante i 12-13 minuti della copia, cp può arrivare a EDQUOT anche per loro. È un rischio residuo dello script firmato, non della bozza: va solo detto a Simone."
+   },
+   {
+    "id": "b1",
+    "esito": "OK",
+    "affermazione": "Il punto (5), cioè inviare lo scambio del gruppo 1 dopo un esito buono senza chiedere di nuovo, è dentro la firma, a condizioni precise.",
+    "fonte": "docs/decisioni.md:8245, 8263-8271, 8279-8281",
+    "citazione": "«La firma comprende sottomissione ed esecuzione dei job elencati (regola del 28/10), senza una seconda richiesta di via.» ; «uno scambio si invia solo con la coda dell'utente vuota»",
+    "nota": "NOTA. Condizioni esatte: codice 0 e nove «COPIA VERIFICATA»; sul Mac, elenchi sha256 di passo6 uguali a quelli del 06/11 e sha256 di audit.json uguale a quello fissato dalla linea 3; esito letto da Claude; coda dell'utente vuota, senza prefissi estranei. La bozza (r.38) dice solo «controlli sul Mac»: conviene nominare i due controlli."
+   },
+   {
+    "id": "b2",
+    "esito": "DUBBIO",
+    "affermazione": "Anche dentro la firma, prima dello scambio ci sono buoni motivi per fermarsi un attimo e avvisare.",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md:112-119, 215-217",
+    "citazione": "«Il cancello vede solo i tuoi job. Un job di un altro utente del progetto [...] potrebbe fermarsi con un errore di lettura.» ; «Per questo lo scambio si fa in un momento scelto e in due gruppi.» ; «Li segnalo a GPT nel registro»",
+    "nota": "AVVERTENZA. Il cancello non vede i job degli altri utenti del progetto. Inoltre, dopo lo scambio, consolidation_finetune15.py accetterebbe di scrivere sotto finetune15_20261105. Correzione: prima dello scambio, una voce nel registro con l'ora prevista e l'effetto sul codice di linea 2, se il segnale a GPT non è già stato dato (non l'ho trovato nella bozza). In pratica lo scambio si potrà inviare solo dopo il rinnovo del certificato da parte di Simone, quindi conviene dirgli l'ora prevista in quel momento: è un'informazione, non una nuova richiesta di consenso."
+   },
+   {
+    "id": "e1",
+    "esito": "DUBBIO",
+    "affermazione": "Frase falsa nella bozza: «l'autotest del job li proverebbe prima di toccare i dati», detta di `lfs` per la quota sui nodi di calcolo.",
+    "fonte": "bozza_registro_20261212.md:34-35; scripts/slurm/restore_scratch_to_work.sbatch:229, 238-243, 246-252",
+    "citazione": "«quota_line() { if [ \"$TEST\" = 1 ]; then echo \"(prova: quota finta)\"» ; «if [ \"$TEST\" = 1 ]; then [...] echo \"${RESTORE_TEST_FREE_KB:-999999999999}\"»",
+    "nota": "AVVERTENZA. Nell'autotest la quota e la coda (squeue) sono finte, quindi l'autotest non prova `lfs` né `squeue` sul nodo. Se su boost_usr_prod mancassero, la copia vera uscirebbe con 1 («FALLITA la lettura della quota»): niente danno, ma per il punto 8 è un fallimento che riporta da Simone. Correzione: scrivere «se `lfs` o `squeue` non rispondono il job si ferma con codice 1 prima di copiare (l'autotest non li prova)»."
+   },
+   {
+    "id": "c1",
+    "esito": "DUBBIO",
+    "affermazione": "La bozza cita solo il 22/12 e omette il 15/12 per finetune15_20261105, se la pulizia guardasse la data di modifica. Il messaggio del giorno letto il 12/12 usa proprio la formula ambigua.",
+    "fonte": "results/infra/scratch_plan_20261210/elenco_scratch.md:12-18; LEGGIMI.md:49-50; attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:42-43; bozza_registro_20261212.md:37",
+    "citazione": "«Se contasse la data di modifica: sarebbero esposti dal 15/12 `finetune15_20261105`» ; «Each day all files older than 40 days will be removed.»",
+    "nota": "AVVERTENZA. Conti: 12/11 + 40 giorni = 22/12; 05/11 + 40 giorni = 15/12. La scadenza riguarda solo la COPIA: una volta copiati, i dati sono su $WORK e gli scambi possono aspettare. Correzione: «dal 22/12 (se conta l'accesso) per tutto ciò che nessuno ha letto dopo il 12/11; dal 15/12 finetune15 (2,6 GiB, 24 fit, 197,3 GPU-ore) se contasse la modifica»."
+   },
+   {
+    "id": "c2",
+    "esito": "OK",
+    "affermazione": "«Lunedì 14/12» è una scelta dell'operatore. Ricalca una data del piano, che però era legata a un'altra causa: il login chiuso, non i nodi seriali fermi.",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md:296-297",
+    "citazione": "«Se **lunedì 14/12** il login è ancora chiuso torno da te con questa sola domanda, perché dal 15/12 `finetune15_20261105` potrebbe essere esposta.»",
+    "nota": "NOTA. Va presentata come proposta dell'operatore. È compatibile con le scadenze: il 14/12 è l'ultimo giorno utile prudente per l'ipotesi del 15/12. Per il 22/12 la copia deve finire entro il 21/12; considerando la nuova firma, il rinnovo del certificato e un'attesa ignota su boost_usr_prod, l'ultimo giorno ragionevole per decidere l'alternativa è intorno a venerdì 18/12 (mia stima, non da documento)."
+   },
+   {
+    "id": "d1",
+    "esito": "DUBBIO",
+    "affermazione": "Al messaggio per Simone mancano costi, rischi e cosa deve fare lui e quando.",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md:180-182; docs/decisioni.md:8258-8259; elenco_scratch.md:31-39",
+    "citazione": "«Sulla pagina CINECA la partizione seriale è «Budget Free». Il saldo del progetto non l'ho potuto rileggere» ; «ripetere i 24 fit: 197,3 GPU-ore»",
+    "nota": "AVVERTENZA. Da aggiungere: (1) su boost_usr_prod il job non è più sulla partizione «Budget Free»: costo massimo 2 core-ore per job, saldo non riletto; (2) cosa si perde se le cartelle spariscono (finetune15 197,3 GPU-ore; audit dei contrastive fino a 18 GPU-ore; diagnostici 6 GPU-ore; passo6 da estrarre di nuovo); (3) cosa deve fare lui: rinnovare il certificato quando può (serve per leggere l'esito e per inviare lo scambio) e decidere l'alternativa entro una data esplicita; (4) il programma di attesa non avvisa nessuno, si limita a scrivere un file."
+   },
+   {
+    "id": "d2",
+    "esito": "DUBBIO",
+    "affermazione": "Il messaggio non ricorda che la stessa scadenza riguarda i checkpoint di runs/, oggi senza protezione. Anche il secondo job per salvarli girerebbe sulla partizione ferma.",
+    "fonte": "results/infra/scratch_plan_20261210/LEGGIMI.md:51-53, 286-288",
+    "citazione": "«Checkpoint in `runs/` (118,4 GiB, copie uniche, esposti dal 22/12) [...] Dopo la firma è la cosa più urgente.»",
+    "nota": "AVVERTENZA. La bozza dice solo «Restano aperte le decisioni 2-9». Correzione: una riga per Simone che dica che la decisione 3 è la più urgente e che anche il secondo job dipende da una partizione funzionante."
+   },
+   {
+    "id": "e2",
+    "esito": "DUBBIO",
+    "affermazione": "Alcune affermazioni della bozza non si possono verificare con le letture pubblicate.",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:1-3, 79-80; bozza_registro_20261212.md:10-11, 17, 26-27, 33-34",
+    "citazione": "«(sezione omessa: vedi la nota in testa)»",
+    "nota": "AVVERTENZA minore. Le affermazioni sono: «Nessuna prenotazione copre i due nodi» (sezione tolta dalla copia filtrata); «136 kB in più delle 19:58» (la lettura delle 19:58 non è fra quelle indicate); il job 66191620 passato su boost_usr_prod; «16 casi (16 come attesi)». Correzione: per ciascuna indicare il file di prova, oppure scrivere «lettura grezza non pubblicata»."
+   },
+   {
+    "id": "e3",
+    "esito": "DUBBIO",
+    "affermazione": "Dalle righe ACCANTO non si capisce a colpo d'occhio che non ci sono «copie provvisorie accanto».",
+    "fonte": "attesa_20261212/esito_copia_66835079_20261212_0706.txt:20-37",
+    "citazione": "«ACCANTO|wearusfm_runs/results/contrastive_targets_20261118|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118»",
+    "nota": "AVVERTENZA minore. La riga ACCANTO riporta il percorso della voce stessa, non `<nome>.__copia_work_20261210`. È plausibile che elenchi i nomi con lo stesso prefisso e che quindi abbia trovato solo il link, ma il formato non è documentato nel file e lo strumento di lettura non l'ho trovato. Correzione: aggiungere in testa al file una riga che spieghi il formato."
+   },
+   {
+    "id": "e4",
+    "esito": "OK",
+    "affermazione": "Ho ricontrollato i numeri della bozza sulle letture: corrispondono.",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:53-78; job_66835079_stato_20261212_0706.txt:4-18; esito_copia_66835079_20261212_0706.txt:6, 11-12",
+    "citazione": "«lrd_all_serial*|up|4:00:00|0/0/2/2» ; «boost_usr_prod|up|1-00:00:00|2977/52/1/3030» ; «Reason=Not responding [slurm@2026-12-11T19:27:44]»",
+    "nota": "Controllato e giusto. Coda: 9+43+14+1+5+69+1+52 = 194. Liberi: 121,7 GiB. PENDING con StartTime=Unknown e durata 00:00:00. I nodi non rispondono dalle 19:27:44/45. Un job attivo dell'utente."
+   },
+   {
+    "id": "e5",
+    "esito": "OK",
+    "affermazione": "Nella bozza «ultima attività alle 19:14:18» è un nome impreciso.",
+    "fonte": "attesa_20261212/nodi_e_coda_seriale_20261212_0707.txt:57",
+    "citazione": "«LastBusyTime=2026-12-11T19:14:18»",
+    "nota": "NOTA. È l'ultima volta che il nodo è risultato occupato, non la sua ultima attività. Scrivere «ultimo momento occupato (LastBusyTime)»."
+   },
+   {
+    "id": "f1",
+    "esito": "OK",
+    "affermazione": "Il programma di attesa rispetta le regole: fa solo letture sacct e non tenta il login senza un certificato valido. Però la sua scadenza non coincide con l'attesa fino al 14/12.",
+    "fonte": "attesa_20261212/strumenti/aspetta_esito_job.py:8, 81, 136-138; bozza_registro_20261212.md:26",
+    "citazione": "«Nessuna azione sui job: non cancella, non risottomette, non modifica; sul nodo di login esegue solo `sacct`.» ; «fino alle 07:00 del 13/12»",
+    "nota": "NOTA. Il programma è conforme. Ma esce il 13/12 alle 07:00 con codice 3 senza avvisare nessuno, mentre il piano aspetta fino al 14/12. Correzione: dirlo, oppure allineare la scadenza quando lo si riavvia dopo il rinnovo."
+   },
+   {
+    "id": "f2",
+    "esito": "OK",
+    "affermazione": "Bozza e piano d'azione non violano le regole del progetto.",
+    "fonte": "docs/decisioni.md:8278, 8282-8284; LEGGIMI.md:102-103; bozza_registro_20261212.md:19-22",
+    "citazione": "«Nessun retry cieco.» ; «Fuori dalla firma: cancellazioni di qualunque tipo [...] l'invio della richiesta a CINECA; un rilancio dopo un controllo fallito.»",
+    "nota": "Controllato e giusto. Nessun rilancio, nessuno scancel (lettura prudente del punto 10), nessuna salloc, nessuna modifica di file sotto $WORK, niente touch, nessuna lettura di $SCRATCH (VOCE legge il testo dei link su $WORK). Un solo operatore, Claude (LEGGIMI.md:224). Il suggerimento a Simone di scrivere lui all'assistenza CINECA per i nodi è una sua azione: va tenuto distinto dalla «richiesta a CINECA» sullo spazio, che resta la decisione 4."
+   },
+   {
+    "id": "f3",
+    "esito": "OK",
+    "affermazione": "La bozza ha ragione su due punti: un job della campagna in coda blocca lo scambio, e un'altra partizione o una seconda copia richiedono una nuova firma.",
+    "fonte": "scripts/slurm/restore_scratch_to_work.sbatch:75, 267-272; docs/decisioni.md:8256, 8276-8277",
+    "citazione": "«I job di questa campagna (STORAGE-RESTORE-*) bloccano sempre.» ; «Un tentativo nuovo, con l'ID successivo, si fa solo dopo un codice 3»",
+    "nota": "Controllato e giusto. Una copia -a2 mentre -a1 è in coda non sarebbe un rilancio dopo un codice 3, quindi resta fuori dalla firma. Se poi -a1 partisse dopo una copia riuscita altrove, troverebbe le voci in stato B e uscirebbe con «niente da copiare» (r.498): non fa danni."
+   },
+   {
+    "id": "e6",
+    "esito": "OK",
+    "affermazione": "Il titolo dice «certificato ssh scaduto alle 07:22», ma la bozza è stata scritta prima di quell'ora.",
+    "fonte": "bozza_registro_20261212.md:5, 28",
+    "citazione": "«certificato ssh scaduto alle 07:22» ; «vale fino alle 07:22:20 del 12/12»",
+    "nota": "NOTA. Se la voce si committa prima delle 07:22, scrivere «in scadenza alle 07:22»."
+   }
+  ],
+  "sintesi": "Ho letto in sola lettura: la voce firmata in decisioni.md (righe 8239-8291), LEGGIMI.md ed elenco_scratch.md del piano, lo script (intestazione, copia, autotest e parte principale), le quattro letture del 12/12, aspetta_esito_job.py e la bozza. Nessuna violazione di regole firmate. Lasciare il job in coda è sicuro: all'avvio lo script ricontrolla sha256, autotest, stato delle voci, file e byte, quota con soglia di 40 GiB e job della campagna, e non cambia nessun percorso. Requeue=0 è confermato. Anche il punto (5) è dentro la firma, alle condizioni dei punti 7 e 9: codice 0, nove «COPIA VERIFICATA», i due controlli sha256 sul Mac, coda dell'utente vuota.\n\nCosa va sistemato prima di registrare e scrivere a Simone:\n- la frase falsa sull'autotest, che non prova né `lfs` né `squeue` (e1);\n- il 15/12 di finetune15 omesso: il messaggio del giorno dice «older than 40 days» (c1);\n- manca cosa fare con un esito diverso da 0 o con una copia parziale lasciata senza sorveglianza (a3);\n- mancano costi e budget di boost_usr_prod, cosa si perde, cosa deve fare Simone e entro quando, e il ricordo dei 118,4 GiB di runs/ (d1, d2);\n- prima dello scambio: segnale nel registro e ora prevista (b2);\n- alcune affermazioni non si possono verificare con le letture pubblicate (e2, e3).\n\n«Lunedì 14/12» è una proposta dell'operatore, ripresa dalla decisione 7 del piano, che però riguardava il login chiuso. È l'ultimo giorno prudente se la pulizia guardasse la modifica; per il 22/12 si può decidere fino a circa il 18/12 (stima mia).\n\nConteggi: 0 BLOCCANTI, 9 AVVERTENZE, 5 NOTE; inoltre 5 controlli trovati giusti. Esiti: OK 10, DUBBIO 9, ERRORE 0, su 19 controlli.\nGIUDIZIO: PROCEDERE CON AVVERTENZE"
+ }
+}

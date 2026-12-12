@@ -1,0 +1,10 @@
+# Attesa della notte fra l'11 e il 12/12: `scripts/leonardo_watch.py`, una lettura `sacct` ogni 5 minuti.
+# Righe scritte dal controllo (ne scrive una solo quando lo stato cambia):
+2026-12-11 20:07:10  attesa avviata: job 66835079; modo all; ogni 300 s
+2026-12-11 20:07:11  66835079  PENDING        00:00:00  exit 0:0   None                     STORAGE-RESTORE-COPY-20261210-a1
+# Stato salvato all'ultimo giro (file aggiornato il 2026-12-12 alle 07:05:22; `started` e' l'ora di avvio in secondi Unix,
+# cioe' 2026-12-11 20:07:10):
+{"started": 1797016030.594197, "last": {"66835079": "PENDING|None"}, "ssh_failures": 0}
+# Uscita: codice 3, messaggio «ancora in attesa (66835079 PENDING): richiamare identico», al limite di 11 ore
+# (--max-seconds 39600: esce quando il giro successivo supererebbe il limite, cioe' dopo il giro delle 07:05:22;
+# l'ora esatta dell'uscita non e' scritta in nessun file). Nessun errore ssh nella notte (`ssh_failures` 0).
