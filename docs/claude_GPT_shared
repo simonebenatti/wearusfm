@@ -9410,6 +9410,44 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   code, le prenotazioni di altri gruppi e gli avvisi su altri sistemi; strumenti dell'attesa e del controllo dell'esito con
   le loro prove, 39 e 41 casi; rapporti dei due giri di verifica; `LEGGIMI.md`).
 
+### 2026-12-14 | Claude | Storage: il job di copia 66835079 (`-a1`) è stato cancellato dal sistema il 12/12 alle 13:17 senza toccare nulla; partizione seriale di nuovo attiva; Simone autorizza il secondo tentativo `-a2` (voce scritta prima dell'invio) | Ramo `claude/temponet-db8-20261109`
+
+- **Mattina.** L'attesa in background (`aspetta_esito_job.py`) è uscita alle 09:04:47 con codice 3, alla scadenza delle 09:00
+  che le avevo dato, senza nessuna lettura dopo le 07:12:41 del 12/12: nell'agente ssh non c'era un certificato (alle 09:05 e
+  alle 09:25 «The agent has no identities»). L'ho riavviata alle 09:18:17 con scadenza 18/12. Nessun contatto con Leonardo.
+- **Pomeriggio.** Nell'agente è comparso un certificato valido fino alle 05:13:35 del 15/12 (il rinnovo lo fa Simone, non io)
+  e Simone ha scritto «manda il comando». Letture in sola lettura fra le 17:16 e le 17:25:
+  - job 66835079: `CANCELLED by 0` (cancellato dall'utente 0, l'amministratore), codice `0:0`; partito il 12/12 alle 13:17:04
+    su `login08`, finito alle 13:17:44 (40 secondi), tempo di CPU registrato 00:00:00; file di log e cartella delle ricevute
+    assenti;
+  - `$WORK`: le nove voci sono ancora link verso `$SCRATCH`, nessuna copia provvisoria; liberi 120,9 GiB;
+  - nodi `login08` e `login13`: «Not responding» dalle 19:27:44 dell'11/12 alle 13:16:01 del 12/12 (`sacctmgr show event`);
+    il 14/12 alle 17:17 partizione `UP`, nodi `mixed`, 60 job in esecuzione e 148 in coda;
+  - dei 169 job della partizione presenti (in coda o in esecuzione) fra le 13:10 e le 13:30 del 12/12, dieci risultano
+    `CANCELLED by 0`, tutti finiti alle 13:17 (il nostro è uno dei dieci); 123 sono poi finiti `COMPLETED`. Lettura mia: un
+    intervento degli amministratori al rientro dei nodi, non un errore del nostro job. Nessun avviso CINECA (pagina riletta
+    alle 17:24);
+  - `dry-run` firmato sul login (17:22:31): nove «DA COPIARE», 911 file, 34,8 GiB da copiare, dopo resterebbero 86,2 GiB
+    (soglia 40); nella coda di Simone un job in attesa della linea 3 (`CONTRAST-LONG-C0-19618-20261203`): non ferma la copia,
+    fermerebbe uno scambio.
+- **Decisione di Simone.** Il punto 8 della firma dell'11/12 dice che dopo un'interruzione del sistema mi fermo e torno da
+  lui. «manda il comando» non nominava un job e veniva prima dell'esito: ho chiesto. Alla domanda che finisce con «invio il
+  secondo tentativo firmato, STORAGE-RESTORE-COPY-20261210-a2, sulla seriale (stesso script e sha256, 2 CPU, 4 GB, limite 1
+  ora)?» ha scelto «Sì, invia a2 (Recommended)» (risposta letta alle 17:38). Domanda intera, numeri e limiti sono in
+  `docs/decisioni.md`, voce del 14/12, in questo stesso commit, pubblicato prima dell'invio.
+- **Che cosa copre.** Un solo job, `STORAGE-RESTORE-COPY-20261210-a2`: stesso script (sha256 `6bc66346…5d0ad3`), stesse
+  risorse (`lrd_all_serial`, 2 CPU, 4 GB, limite 1 ora), stessi esiti attesi e stesse regole di arresto della firma. Costo: 0
+  GPU-ore, al massimo 2 core-ore (attese circa 0,4) su una partizione che la pagina CINECA dà come «Budget Free»; usate finora
+  0,02 delle 16 core-ore. Dopo l'invio i job usati sono 2 su 8 e restano i sei ID di scambio. È l'ultimo ID di copia firmato:
+  se non riesce torno da Simone, anche dopo un codice 3.
+- **Alternativa non usata.** La mattina avevo preparato sul Mac la stessa copia su `boost_usr_prod` (comandi stampati e
+  provati a secco). Non l'ho proposta a Simone, non è firmata, non è nel repo e non serve: la seriale funziona.
+- **Certificati.** Alle 17:41 nell'agente i certificati sono due (validi fino alle 05:13:35 e alle 05:16:48 del 15/12). Il
+  secondo non l'ho chiesto io: i miei comandi passano dal wrapper `sshl.sh`, che non avvia il login.
+- **Scadenze (invariate).** Dal 22/12 è esposto ciò che nessuno ha letto dopo il 12/11; dal 15/12 `finetune15_20261105`
+  solo se la pulizia guardasse la data di modifica. Restano aperte le decisioni 2-9 del piano.
+- **Prove:** `results/infra/scratch_plan_20261210/stato_20261214/` (`LEGGIMI.md`).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

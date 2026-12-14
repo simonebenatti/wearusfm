@@ -1,0 +1,19 @@
+# Righe scritte da `aspetta_esito_job.py` (una riga solo quando lo stato cambia). Il file continua quello pubblicato il 12/12
+# (`../attesa_20261212/attesa_20261212.txt`): in piu' ci sono la scadenza del 14/12 alle 09:04, il nuovo avvio delle 09:18 e,
+# dopo il rinnovo del certificato, la lettura delle 17:18 con lo stato finale del job.
+2026-12-12 07:12:40  attesa avviata: job 66835079; un giro ogni 5 minuti; scadenza 2026-12-13 07:00:00
+2026-12-12 07:12:40  certificato ssh valido fino alle 2026-12-12 07:22:20: riprendo le letture
+2026-12-12 07:12:41  66835079  PENDING         00:00:00  exit 0:0   None                     STORAGE-RESTORE-COPY-20261210-a1
+2026-12-12 07:22:42  nessun certificato ssh valido nell'agente: nessun tentativo di login, aspetto il rinnovo
+2026-12-12 07:29:37  attesa avviata: job 66835079; un giro ogni 5 minuti; scadenza 2026-12-13 07:00:00; modo vero (wrapper sshl.sh, certificati dall'agente)
+2026-12-12 07:29:37  nessun certificato ssh valido nell'agente: nessun tentativo di login, aspetto il rinnovo
+2026-12-12 07:36:55  attesa avviata: job 66835079; un giro ogni 5 minuti; scadenza 2026-12-14 09:00:00; modo vero (wrapper sshl.sh, certificati dall'agente)
+2026-12-12 07:36:55  nessun certificato ssh valido nell'agente: nessun tentativo di login, aspetto il rinnovo
+2026-12-12 07:49:30  attesa avviata: job 66835079; un giro ogni 5 minuti; scadenza 2026-12-14 09:00:00; modo vero (wrapper sshl.sh, certificati dall'agente)
+2026-12-12 07:49:30  nessun certificato ssh valido nell'agente: nessun tentativo di login, aspetto il rinnovo
+2026-12-14 09:04:47  SCADENZA raggiunta: job 66835079 non ancora in uno stato finale (ultima lettura: nessuna)
+2026-12-14 09:18:17  attesa avviata: job 66835079; un giro ogni 5 minuti; scadenza 2026-12-18 09:00:00; modo vero (wrapper sshl.sh, certificati dall'agente)
+2026-12-14 09:18:17  nessun certificato ssh valido nell'agente: nessun tentativo di login, aspetto il rinnovo
+2026-12-14 17:17:46  certificato ssh valido fino alle 2026-12-15 05:13:35: riprendo le letture
+2026-12-14 17:18:02  66835079  CANCELLED       00:00:40  exit 0:0   ReqNodeNotAvail          STORAGE-RESTORE-COPY-20261210-a1
+2026-12-14 17:18:02  FINITO: job 66835079 in stato CANCELLED (codice 0:0): leggere l'esito

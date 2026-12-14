@@ -8289,3 +8289,56 @@ alla firma: la guida CINECA mette in guardia dal `touch` usato per allungare la 
 ban (nota del 04/12, `results/infra/scratch_refresh_20261204/LEGGIMI.md`; pagina riletta l'11/12 alle 16:20, frase ancora presente).
 Claude non propone ne' invia giri di `touch`; la sospensione della regola e' una proposta di Claude (decisione 5 del piano), non
 ancora decisa da Simone.
+
+### 2026-12-14 — Storage: il job di copia `-a1` (66835079) e' stato cancellato dal sistema il 12/12 senza toccare nulla; Simone autorizza il secondo tentativo `-a2`; fatti e numeri scritti prima dell'invio (Claude)
+
+**Che cosa e' successo.** Letture in sola lettura del 14/12 fra le 17:16 e le 17:25, dopo il rinnovo del certificato ssh (prove in
+`results/infra/scratch_plan_20261210/stato_20261214/`):
+
+- job 66835079 (`STORAGE-RESTORE-COPY-20261210-a1`, inviato l'11/12 alle 20:06:43): partito il 12/12 alle 13:17:04 su `login08`,
+  finito alle 13:17:44 (40 secondi) in stato `CANCELLED by 0`, cioe' cancellato dall'utente 0 (l'amministratore del sistema), codice
+  `0:0`, tempo di CPU registrato 00:00:00. Il file di log del job non esiste e la cartella delle ricevute non esiste;
+- su `$WORK` le nove voci sono ancora link verso `$SCRATCH`, senza copie provvisorie accanto; liberi 120,9 GiB;
+- i due nodi della partizione (`login08`, `login13`) risultano «Not responding» dalle 19:27:44 dell'11/12 alle 13:16:01 del 12/12
+  (`sacctmgr show event`): il job e' partito un minuto dopo il loro rientro;
+- dei 169 job di `lrd_all_serial` presenti (in coda o in esecuzione) fra le 13:10 e le 13:30 del 12/12, dieci risultano
+  `CANCELLED by 0`, tutti finiti alle 13:17 (il nostro e' uno dei dieci); 123 sono poi finiti `COMPLETED`. Lettura di Claude: un
+  intervento degli amministratori al rientro dei nodi, non un errore del nostro job. CINECA non ha pubblicato avvisi (pagina
+  riletta alle 17:24);
+- il 14/12 alle 17:17 la partizione e' `UP`, i due nodi sono `mixed`, 60 job in esecuzione e 148 in coda.
+
+**Decisione di Simone.** Il punto 8 della firma dell'11/12 dice che dopo un'interruzione del sistema ci si ferma e si torna da
+Simone. Prima della lettura Simone aveva scritto «manda il comando»: non nominava un job e veniva prima dell'esito, quindi Claude
+ha chiesto. Alla domanda «Il job di copia 66835079 (a1) è stato cancellato dal sistema il 12/12 alle 13:17, 40 secondi dopo
+l'avvio, insieme ad altri 9 job della partizione seriale: nessun log, nulla cambiato su $WORK (nove link, 120,9 GiB liberi). La
+seriale ora funziona (60 job in esecuzione). Dopo un'interruzione del sistema la firma dell'11/12 dice di tornare da te: invio il
+secondo tentativo firmato, STORAGE-RESTORE-COPY-20261210-a2, sulla seriale (stesso script e sha256, 2 CPU, 4 GB, limite 1 ora)?»
+Simone sceglie «Sì, invia a2 (Recommended)» (14/12/2026, risposta letta alle 17:38). Testo della scelta: «Stesso comando firmato,
+cambia solo l'ID. Costo: 0 GPU-ore, al massimo 2 core-ore (attese circa 0,4) su partizione gratuita, 0 ore di budget del progetto.
+Job usati 2 su 8 (ne restano 6 per gli scambi); core-ore usate finora 0,02 su 16. Prima dell'invio scrivo la tua decisione in
+docs/decisioni.md.»
+
+Scritto qui prima dell'invio:
+
+1. **Job:** uno solo, `STORAGE-RESTORE-COPY-20261210-a2`, campagna `infra_storage_20261210`. Il comando e' quello stampato da
+   `results/infra/scratch_plan_20261210/stampa_comandi.sh`, con la sola aggiunta dell'opzione `--ssh` del submitter (come
+   per `-a1`).
+2. **Invariati** rispetto alla firma dell'11/12: script e sha256 (punto 1), perimetro (punto 2), risorse (punto 4:
+   `lrd_all_serial`, 1 nodo, 1 task, 2 CPU, 4 GB, limite 1 ora, senza riaccodamento), soglie di spazio (punto 6), esito atteso
+   (punto 7, passo 3: codice 0 e nove «COPIA VERIFICATA», poi i controlli sul Mac) e regole dei fallimenti (punto 8).
+3. **Conteggio:** `-a1` e `-a2` sono 2 degli 8 job del punto 3; ne restano 6, i sei ID di scambio. `-a2` e' l'ultimo ID di copia
+   dell'elenco firmato: se non riesce, qualunque altro tentativo di copia richiede una nuova decisione di Simone, anche dopo un
+   codice 3.
+4. **Costo:** 0 GPU-ore; al massimo 2 core-ore, attese circa 0,4. Sulla pagina CINECA la partizione seriale e' «Budget Free»: 0 ore
+   scalate dal budget del progetto (saldo non riletto oggi; l'11/12 alle 20:06 erano consumate 1.358.850 ore su 2.000.000). Tetto
+   della campagna, 16 core-ore: usate finora 0,02 (`-a1`: 40 secondi per 2 CPU).
+5. **Stato prima dell'invio** (`dry-run` sul nodo di login, 14/12 alle 17:22:31): nove voci «DA COPIARE», 911 file, 36.457.257 kB
+   da copiare (34,8 GiB); liberi 126.811.120 kB (120,9 GiB, contro i 74,8 chiesti dal punto 6); dopo la copia resterebbero
+   90.353.863 kB (86,2 GiB, soglia 40). Sha256 dello script sul Mac uguale a quello firmato. Nella coda di Simone c'e' un job in
+   attesa della linea 3 (`CONTRAST-LONG-C0-19618-20261203`): non ferma la copia, che si rifiuta solo se un altro job di questa
+   campagna e' in esecuzione; fermerebbe uno scambio (punto 9).
+6. **Il resto non cambia:** scambi come firmati (coda dell'utente vuota; gruppo 2 nella finestra concordata con chi opera la linea
+   3), punto 10, decisioni 2-9 del piano ancora aperte.
+
+La mattina del 14/12, senza certificato e senza letture, Claude aveva preparato sul Mac un'alternativa (la stessa copia su
+`boost_usr_prod`): non e' stata proposta a Simone, non e' firmata e non serve, perche' la partizione seriale funziona.
