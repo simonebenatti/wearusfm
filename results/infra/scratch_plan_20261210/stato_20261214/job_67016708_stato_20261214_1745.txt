@@ -1,0 +1,172 @@
+# bash sshl.sh 'bash -s -- 67016708' < esito_copia_remoto.sh  (sola lettura, 20 secondi dopo l'avvio del job)
+# stderr: solo l'avviso di ssh sullo scambio di chiavi (3 righe). Il log e' fermo al punto in cui era l'autotest.
+@@QUANDO
+2026-12-14 17:45:19 CET
+login05
+@@SACCT
+JobID|JobName|State|ExitCode|Submit|Start|End|Elapsed|AllocCPUS|ReqMem|NodeList|Partition
+67016708|STORAGE-RESTORE-COPY-20261210-a2|RUNNING|0:0|2026-12-14T17:44:57|2026-12-14T17:44:59|Unknown|00:00:20|2|4G|login13|lrd_all_serial
+@@SACCT_PASSI
+JobID|State|ExitCode|Elapsed|TotalCPU|MaxRSS
+67016708|RUNNING|0:0|00:00:20|00:00:00|
+67016708.batch|RUNNING|0:0|00:00:20|00:00:00|
+67016708.extern|RUNNING|0:0|00:00:20|00:00:00|
+@@CODA
+job attivi dell'utente: 2
+67016708|RUNNING|None|STORAGE-RESTORE-COPY-20261210-a2
+@@LOG
+## restore_scratch_to_work_67016708.out (7861 bytes, 127 lines)
+modo: copy; voci scelte: 9 su 9; da /leonardo_scratch/large/userexternal/sbenatti a /leonardo_work/IscrB_WearUsFM; ricevute in /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_restore_20261210
+job: 67016708 su login13.leonardo.local, 2026-12-14 17:45:02 CET; commit atteso: 05934fb5c5cb8295c9cf8e0633d0dca160a99fd5; sha256 dello script: 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3
+percorsi fisici delle aree vere su questa macchina: /leonardo_work /leonardo_scratch /leonardo_work/IscrB_WearUsFM /leonardo_scratch/large/userexternal/sbenatti
+--- autotest in cartella finta: stesso file, stesse funzioni, strumenti di questo nodo (TMPDIR=/tmp)
+AUTOTEST in /tmp/restore_selftest.gdmn7d (Linux, bash 4.4.20(1)-release, sha256sum, mv -T)
+AUTOTEST dello script con sha256 6bc66346b95256d4b6ee480a619f23b1d18fbb6989626ac2b0121bc4415d0ad3
+AUTOTEST: percorsi fisici delle aree vere su questa macchina: /leonardo_work /leonardo_scratch /leonardo_work/IscrB_WearUsFM /leonardo_scratch/large/userexternal/sbenatti
+- 1. percorso normale: dry-run, copy, cancelli dello scambio, swap, ripetizioni
+  ok       dry-run su albero nuovo (codice 0)
+  ok       dry-run non scrive nulla
+  ok       dry-run: i link restano
+  ok       dry-run: dice che il manifest storico c'e'
+  ok       dry-run: mostra il testo dei link
+  ok       copy (codice 0)
+  ok       copy: tutte le copie provvisorie esistono
+  ok       copy: i link restano link
+  ok       copy: contenuto uguale (prima voce)
+  ok       copy: contenuto uguale (file con spazio, ultima voce)
+  ok       copy: cartella vuota conservata
+  ok       copy: ricevuta scritta
+  ok       copy: testo del link registrato
+  ok       copy: la ricevuta di una voce di passo6 nomina il manifest storico
+  ok       copy: modo della cartella conservato
+  ok       copy: data di modifica conservata (la copia non e' piu' nuova)
+  ok       copy: data di modifica conservata (la copia non e' piu' vecchia)
+  ok       copy: il file di prova ha davvero una data vecchia
+  ok       copy ripetuto: niente da copiare (codice 0)
+  ok       copy ripetuto lo dice
+  ok       dry-run dopo la copia (codice 0)
+  ok       swap con un job in esecuzione: rifiutato (codice 3)
+  ok       rifiutato subito, prima dei controlli costosi
+  ok       swap rifiutato: i link restano
+  ok       swap rifiutato: le copie restano
+  ok       swap con un job in coda: rifiutato (codice 3)
+  ok       swap con la coda che non risponde: rifiutato (codice 3)
+  ok       coda muta: i link restano
+  ok       swap con un job comparso dopo i controlli: rifiutato (codice 3)
+  ok       il secondo cancello arriva dopo i controlli
+  ok       secondo cancello: i link restano
+  ok       un job di questa campagna non si puo' dichiarare estraneo (codice 3)
+  ok       campagna: i link restano
+  ok       swap con un job dichiarato estraneo e uno che sta solo chiudendo (codice 0)
+  ok       swap: cartelle vere, contenuto uguale, vecchi link conservati, sorgenti intatte
+  ok       swap: ricevuta con il job dichiarato estraneo
+  ok       swap ripetuto: niente da scambiare (codice 0)
+  ok       dopo lo swap ripetuto nulla e' cambiato
+  ok       copy dopo lo scambio: niente da copiare (codice 0)
+  ok       dry-run dopo lo scambio (codice 0)
+  ok       dry-run dopo lo scambio: elenco uguale al manifest
+- 2. copia alterata nel contenuto: scoperta, link intatti, ci si ferma alla prima voce
+  ok       copy con copia alterata (content) (codice 1)
+  ok       content: scoperta dal confronto degli sha256
+  ok       content: i link restano
+  ok       content: nessuna ricevuta per la voce alterata
+  ok       content: nessun manifest definitivo per la voce alterata
+  ok       content: le voci successive non sono state copiate
+  ok       copy dopo un tentativo fallito: rifiutato (serve una decisione) (codice 1)
+  ok       il rifiuto nomina il tentativo non concluso
+  ok       swap dopo un tentativo fallito: rifiutato (codice 1)
+  ok       dopo il rifiuto i link restano
+- 3. copia alterata nella dimensione, con un file in meno, finita dentro una cartella creata da altri, o sorgente che cambia intanto
+  ok       copy con copia alterata (size) (codice 1)
+  ok       size: scoperta dal confronto di elenco e dimensioni
+  ok       size: i link restano
+  ok       copy con un file mancante nella copia (codice 1)
+  ok       missing: scoperta dal confronto di elenco e dimensioni
+  ok       missing: i link restano
+  ok       copy finita dentro una cartella provvisoria creata da altri (codice 1)
+  ok       copia annidata: scoperta, nessuna ricevuta
+  ok       copia annidata: i link restano
+  ok       copy con la sorgente che cambia durante la copia (codice 1)
+  ok       sorgente cambiata durante la copia: scoperta dal secondo elenco della sorgente
+  ok       sorgente cambiata durante la copia: nessuna ricevuta
+  ok       copy con un file della sorgente riscritto durante la copia, stessa dimensione (codice 1)
+  ok       file riscritto: scoperto rileggendo la sorgente
+  ok       file riscritto: nessuna ricevuta
+  ok       file riscritto: i link restano
+  ok       copy con un link finito dentro la copia (codice 1)
+  ok       link nella copia: lo dice
+  ok       link nella copia: nessuna ricevuta
+  ok       copy con una cartella comparsa nella sorgente durante la copia (codice 1)
+  ok       cartella comparsa: scoperta rileggendo l'albero della sorgente
+  ok       cartella comparsa: nessuna ricevuta
+  ok       copy con un link comparso nella sorgente durante la copia (codice 1)
+  ok       link comparso nella sorgente: lo dice
+  ok       link comparso nella sorgente: nessuna ricevuta
+- 4. sorgente cambiata dopo la copia: lo scambio si ferma prima di toccare qualunque voce
+  ok       copy (codice 0)
+  ok       swap con sorgente cambiata (codice 1)
+  ok       sorgente cambiata: tutti i link restano
+  ok       sorgente cambiata: tutte le copie restano
+  ok       il rifiuto lo dice
+- 5. copia provvisoria o manifest alterati dopo la verifica: lo scambio li scopre
+  ok       copy (codice 0)
+  ok       swap con copia alterata dopo la verifica (codice 1)
+  ok       copia alterata: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con un manifest alterato dopo la copia (codice 1)
+  ok       manifest alterato: scoperto dal confronto con la ricevuta
+  ok       manifest alterato: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con una ricevuta troncata (codice 1)
+  ok       ricevuta troncata: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con un link comparso nella copia dopo la verifica (codice 1)
+  ok       link nella copia dopo la verifica: lo dice
+  ok       link nella copia dopo la verifica: tutti i link restano
+  ok       copy (codice 0)
+  ok       swap con una cartella vuota comparsa nella sorgente dopo la copia (codice 1)
+  ok       cartella comparsa dopo la copia: lo dice
+  ok       cartella comparsa dopo la copia: tutti i link restano
+- 6. sorgente cancellata dopo la copia verificata (pulizia), anche con un link relativo: swap rifiuta, poi riesce con RESTORE_SWAP_SOURCE=ignore
+  ok       copy (una voce ha un link relativo) (codice 0)
+  ok       swap con sorgente sparita: rifiutato (codice 1)
+  ok       sorgente sparita: i link restano
+  ok       swap con RESTORE_SWAP_SOURCE=ignore (codice 0)
+  ok       ignore: la prima voce e' una cartella vera
+  ok       ignore: contenuto giusto
+  ok       ignore: la voce con il link relativo e' scambiata
+  ok       ignore: anche l'ultima voce e' scambiata
+  ok       copy (codice 0)
+  ok       swap con sorgente sparita e link ripuntato altrove: rifiutato anche con ignore (codice 1)
+  ok       link ripuntato: lo dice
+  ok       link ripuntato: resta com'e'
+  ok       link ripuntato: niente in archivio
+  ok       link ripuntato: le altre voci restano link
+- 7. scambio che fallisce o viene interrotto a meta'
+@@OUT
+ASSENTE: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_restore_20261210
+@@RECEIPTS
+@@MANIFESTS
+@@VOCI
+VOCE|wearusfm_runs/results/contrastive_targets_20261118|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_targets_20261118
+ACCANTO|wearusfm_runs/results/contrastive_targets_20261118|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118
+VOCE|wearusfm_runs/results/contrastive_common_diagnostics_20261118|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_common_diagnostics_20261118
+ACCANTO|wearusfm_runs/results/contrastive_common_diagnostics_20261118|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_common_diagnostics_20261118
+VOCE|wearusfm_runs/results/contrastive_preflight_20261118_bf16|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_bf16
+ACCANTO|wearusfm_runs/results/contrastive_preflight_20261118_bf16|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_preflight_20261118_bf16
+VOCE|wearusfm_runs/results/contrastive_preflight_20261118_mmap|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_mmap
+ACCANTO|wearusfm_runs/results/contrastive_preflight_20261118_mmap|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_preflight_20261118_mmap
+VOCE|wearusfm_runs/results/finetune15_20261105|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/finetune15_20261105
+ACCANTO|wearusfm_runs/results/finetune15_20261105|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/finetune15_20261105
+VOCE|wearusfm_runs/results/passo6/step2c_1410|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step2c_1410
+ACCANTO|wearusfm_runs/results/passo6/step2c_1410|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2c_1410
+VOCE|wearusfm_runs/results/passo6/step1_downstream_0910|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step1_downstream_0910
+ACCANTO|wearusfm_runs/results/passo6/step1_downstream_0910|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step1_downstream_0910
+VOCE|wearusfm_runs/results/passo6/step1_random_20261014_r3|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step1_random_20261014_r3
+ACCANTO|wearusfm_runs/results/passo6/step1_random_20261014_r3|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step1_random_20261014_r3
+VOCE|wearusfm_runs/results/passo6/step2a_20261014|link|/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step2a_20261014
+ACCANTO|wearusfm_runs/results/passo6/step2a_20261014|link|/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2a_20261014
+@@QUOTA
+/leonardo_work/IscrB_WearUsFM
+                946934932  1073741824       0       - 1010779       0       0       -
+@@END

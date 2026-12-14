@@ -1,5 +1,11 @@
 # Lettura locale sul Mac (`strumenti/leggi_validita_cert.py`): solo la validita', nessun seriale e nessuna chiave.
-# Alle 09:25 l'agente era vuoto (`agente_ssh_20261214.txt`); il certificato e' comparso nel pomeriggio (rinnovo di Simone).
+# Alle 09:25 l'agente era vuoto (`agente_ssh_20261214.txt`); il certificato e' comparso nell'agente nel pomeriggio. Il rinnovo
+# lo fa Simone dal suo terminale: Claude non lo avvia e non lo vede (i suoi comandi passano da `sshl.sh`, che non avvia il
+# login). Lo strumento stampa la scadenza piu' lontana fra i certificati validi in quel momento.
 2026-12-14 17:16:25  certificato ssh valido fino alle 2026-12-15 05:13:35 (mancano 12.0 ore)
 # riletto mentre si preparano queste prove:
-2026-12-14 17:41:07  certificato ssh valido fino alle 2026-12-15 05:16:48 (mancano 11.6 ore)
+2026-12-14 21:04:26  certificato ssh valido fino alle 2026-12-15 05:16:48 (mancano 8.2 ore)
+# Le due scadenze sono diverse: nell'agente i certificati sono due (riga qui sotto: `ssh-add -l`, solo quante identita' e di
+# che tipo). Il secondo e' comparso fra le 17:17:46 (`attesa_20261212_14.txt`: ancora 05:13:35) e le 17:45:33
+# (`attesa_a2_20261214.txt`: 05:16:48). Non l'hanno chiesto i comandi di Claude; chi l'abbia chiesto non risulta da queste letture.
+identita' nell'agente ora: 2, di cui 2 con certificato

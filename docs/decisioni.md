@@ -8342,3 +8342,52 @@ Scritto qui prima dell'invio:
 
 La mattina del 14/12, senza certificato e senza letture, Claude aveva preparato sul Mac un'alternativa (la stessa copia su
 `boost_usr_prod`): non e' stata proposta a Simone, non e' firmata e non serve, perche' la partizione seriale funziona.
+
+### 2026-12-14 — Storage: consuntivo del passo 3; copia `-a2` (67016708) riuscita con nove «COPIA VERIFICATA» e controlli sul Mac riusciti; scambi non inviati (Claude)
+
+- **Invio:** `STORAGE-RESTORE-COPY-20261210-a2` = job 67016708, inviato il 14/12 alle 17:44:57 con il submitter comune, dopo la
+  pubblicazione della voce qui sopra (commit `273fd85a7e856b07feb85395ebcc3697c77d11f7`). Comando: quello stampato dallo
+  stampatore firmato, piu' la sola opzione `--ssh` del submitter.
+- **Esito:** `COMPLETED`, codice `0:0`; su `login13` (`lrd_all_serial`) dalle 17:44:59 alle 17:55:43, cioe' 10 minuti e 44 secondi
+  (stima del punto 4: 12-13 minuti), 2 CPU. Autotest sul nodo: «AUTOTEST: 295 controlli riusciti, 0 falliti». Nove «COPIA
+  VERIFICATA» (911 file, 34,8 GiB, sha256 identici fra sorgente e copia); riepilogo del job: «copiate e verificate=9 fallite=0
+  su 9 da copiare». E' l'esito atteso dal punto 7, passo 3.
+- **Controlli sul Mac** (punto 7, passo 3): `controlla_esito_copia.py`, 84 controlli riusciti e 0 falliti. Fra questi: gli elenchi
+  sha256 delle quattro cartelle di `passo6` uguali a quelli del 06/11, per la sorgente e per la copia; lo sha256 di `audit.json`
+  nella copia uguale a quello fissato dalla linea 3 (`eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3`). Il
+  log e' stato letto anche a occhio.
+- **Che cosa copre «COPIA VERIFICATA»:** per ogni file sha256 e dimensione uguali fra sorgente e copia, stesso albero di
+  cartelle, sorgente riletta uguale dopo la copia. Il confronto con gli elenchi del 06/11 c'e' solo per le quattro cartelle di
+  `passo6`: per le altre cinque un elenco storico non esiste e il log dice «confronto con il 06/11 NON fatto» (per
+  `contrastive_targets_20261118` c'e' il confronto di `audit.json`). Modi e date sono copiati con `cp -p` e non riverificati
+  file per file.
+- **Stato su `$WORK`** (lettura delle 20:02): le nove voci sono ancora link verso `$SCRATCH`, non toccati; accanto a ciascuna c'e'
+  la copia verificata `<voce>.__copia_work_20261210`; nove ricevute con stato `COPIA_VERIFICATA` in
+  `$WORK/wearusfm_runs/results/storage_restore_20261210/`. Quota di progetto: liberi 90.320.316 kB, cioe' 86,1 GiB (soglia 40).
+- **Consuntivo:** `-a2` 0,358 core-ore (644 secondi per 2 CPU) e 0 GPU-ore. Campagna: 0,380 core-ore su 16 (`-a1` 0,022), 0
+  GPU-ore, 2 job su 8.
+- **Osservazione:** `sacct` segna per il job una memoria massima di 4.191.208 kB su 4 GB chiesti (4.194.304 kB). Il job non e'
+  stato interrotto. Lettura di Claude, non verificata: e' la cache dei file contata nel limite. Gli scambi hanno le stesse
+  risorse: da guardare nel loro esito.
+- **Che cosa resta:** gli scambi (passi 4 e 5) e il `dry-run` finale (passo 6). Non sono stati inviati: il punto 9 li ammette solo
+  con la coda di Simone vuota, e alle 20:53 del 14/12 c'e' un job in attesa della linea 3 (67014911,
+  `CONTRAST-LONG-C0-19618-20261203`). Un prefisso di job estranei richiede un si' esplicito di Simone (decisione 2 del piano,
+  aperta); il gruppo 2 richiede anche la finestra concordata con chi opera la linea 3. Finche' uno scambio non e' fatto, quei
+  percorsi restano link verso `$SCRATCH`: i dati sono al sicuro su `$WORK`, ma chi li legge passa ancora da `$SCRATCH`.
+
+**Precisazioni alla voce precedente** (scritta prima dell'invio e lasciata com'e'). Vengono da una rilettura in sola lettura contro
+le prove, fatta dopo l'esito; nessuna cambia i numeri o la decisione:
+
+- `CANCELLED by 0`: `sacct` da' l'identificativo numerico di chi ha cancellato, e 0 e' l'utente `root`. Che sia stato un
+  amministratore, e non un automatismo del sistema, e' una lettura di Claude. Nei passi `.batch` e `.extern` del job la durata
+  segnata e' 00:01:33, piu' dei 40 secondi del job: differenza non spiegata.
+- Nodi: «Not responding» dalle 19:27:44 (`login08`) e dalle 19:27:45 (`login13`) dell'11/12 fino alle 13:16:01 del 12/12, dopo un
+  primo periodo, per entrambi, dalle 18:20:41 alle 19:14:18 dell'11/12.
+- «CINECA non ha pubblicato avvisi» vuol dire: nessun avviso dopo quello di riapertura dell'11/12 (17:12 UTC), fra gli ultimi 12
+  articoli della pagina, letti alle 17:24.
+- L'ora «17:38» della risposta di Simone e' quella vista da Claude nella sessione: nessun file la riporta. Dai file risultano il
+  push della voce alle 17:44:19 (registro locale di git) e la prenotazione di `-a2` nel ledger alle 17:44:55.
+- Il saldo dell'11/12 (1.358.850 ore) viene da `saldo -b`; il piano del 10/12 riporta un avviso CINECA secondo cui dal 5/12 `saldo`
+  mostra consumi piu' bassi del vero. «Budget Free» viene dalla pagina CINECA citata nello stesso piano, non riletta il 14/12.
+
+Prove: `results/infra/scratch_plan_20261210/stato_20261214/` (`LEGGIMI.md`).

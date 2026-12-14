@@ -1,0 +1,10 @@
+# Righe scritte da `aspetta_esito_job.py` per il job 67016708 (una riga solo quando lo stato cambia; un giro ogni 2 minuti).
+# Fra le 17:45 e le 19:28 non ci sono righe: il Mac era in sospensione dalle 17:45:36 (coperchio chiuso), con brevi risvegli;
+# in quello delle 19:28:44 un errore di rete, in quello delle 19:46:31 la lettura finale (`sospensione_mac_20261214.txt`).
+# Le ore di queste righe sono quelle delle letture: il job e' finito alle 17:55:43 (`sacct`), non alle 19:46.
+2026-12-14 17:45:33  attesa avviata: job 67016708; un giro ogni 2 minuti; scadenza 2026-12-15 05:00:00; modo vero (wrapper sshl.sh, certificati dall'agente)
+2026-12-14 17:45:33  certificato ssh valido fino alle 2026-12-15 05:16:48: riprendo le letture
+2026-12-14 17:45:35  67016708  RUNNING         00:00:36  exit 0:0   None                     STORAGE-RESTORE-COPY-20261210-a2
+2026-12-14 19:28:45  errore ssh numero 1 di fila (codice 255): ssh: Could not resolve hostname login.leonardo.cineca.it: nodename nor servname provided, or not known
+2026-12-14 19:46:56  67016708  COMPLETED       00:10:44  exit 0:0   None                     STORAGE-RESTORE-COPY-20261210-a2
+2026-12-14 19:46:56  FINITO: job 67016708 in stato COMPLETED (codice 0:0): leggere l'esito

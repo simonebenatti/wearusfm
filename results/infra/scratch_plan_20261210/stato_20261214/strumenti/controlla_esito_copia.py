@@ -12,11 +12,12 @@ Esce con 0 se tutti i controlli riescono, 1 altrimenti, 2 se mancano argomenti o
 
 Dove e' PIU' SEVERO del testo firmato (un fallimento qui non dice da solo che la copia e' sbagliata: va guardato):
 - per le cinque voci senza byte fissati nello script (le quattro `contrastive_*` e `finetune15_20261105`) pretende gli stessi
-  byte del dry-run dell'11/12; se una cartella e' cambiata fra il dry-run e la copia lo script copia e verifica lo stesso;
+  byte del dry-run del passo 1 passato come argomento (per `-a1` quello dell'11/12, per `-a2` quello del 14/12 alle 17:22);
+  se una cartella e' cambiata fra il dry-run e la copia lo script copia e verifica lo stesso;
 - pretende la partizione `lrd_all_serial` e una durata entro l'ora (risorse del punto 4). Solo con
-  `PARTIZIONE_ATTESA=boost_usr_prod` nell'ambiente pretende invece `boost_usr_prod`: e' la partizione dell'alternativa
-  proposta il 14/12, che NON e' coperta dalla firma dell'11/12 e si usa solo dopo una nuova firma; ogni altro valore
-  della variabile fa uscire con 2;
+  `PARTIZIONE_ATTESA=boost_usr_prod` nell'ambiente pretende invece `boost_usr_prod`: e' la partizione di un'alternativa
+  preparata sul Mac il 14/12, MAI proposta a Simone e non firmata: NON e' coperta dalla firma dell'11/12 e si userebbe
+  solo dopo una nuova firma; ogni altro valore della variabile fa uscire con 2;
 - confronta gli elenchi del 06/11 riga per riga: se differisse solo il formato, vale la riga dello script «sorgente:
   identica al manifest storico» (controllata nelle ricevute) e il confronto si rifa' a mano.
 `audit.json` sta nella radice di `contrastive_targets_20261118` (linea 3, commit 08f92811:

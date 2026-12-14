@@ -1,0 +1,98 @@
+# python3 strumenti/controlla_esito_copia.py esito_copia_67016708_20261214_2002.txt STORAGE-RESTORE-COPY-20261210-a2 67016708 \
+#     scripts/slurm/restore_scratch_to_work.sbatch passo1_dryrun_login_20261214_1722.txt \
+#     ../attesa_20261212/strumenti/outcome_october_20261106.log      -> codice 0
+ok       ingressi: lo script locale ha lo sha256 firmato (6bc66346b95256d4…)
+ok       ingressi: 9 voci fissate nello script, 9 nel dry-run del passo 1, stessi nomi e stessi numeri di file
+ok       ingressi: dove lo script fissa i byte (4 voci su 9) il dry-run da' gli stessi
+ok       esito completo: 11 sezioni su 11 (compresa @@END)
+lettura: 2026-12-14 20:02:34 CET | login07
+ok       sacct: intestazione e una riga (1 righe di dati)
+ok       sacct: job 67016708 con nome STORAGE-RESTORE-COPY-20261210-a2
+ok       sacct: stato COMPLETED, codice 0:0 (attesi COMPLETED e 0:0)
+ok       sacct: partizione lrd_all_serial (attesa lrd_all_serial)
+ok       sacct: durata 00:10:44 su 2 CPU = 0.358 core-ore (tetto 2 per job); inizio 2026-12-14T17:44:59, fine 2026-12-14T17:55:43, nodo login13
+  sacct passi: JobID|State|ExitCode|Elapsed|TotalCPU|MaxRSS
+  sacct passi: 67016708|COMPLETED|0:0|00:10:44|04:31.374|
+  sacct passi: 67016708.batch|COMPLETED|0:0|00:10:44|04:31.374|4191208K
+  sacct passi: 67016708.extern|COMPLETED|0:0|00:10:44|00:00:00|
+ok       log: un blocco, senza righe fuori posto (nessuna)
+ok       log: e' quello del job 67016708 (file restore_scratch_to_work_67016708.out; riga «job: 67016708 su …» presente: True)
+ok       log: riporta lo sha256 dello script firmato
+ok       log: riporta il commit atteso
+ok       log: «modo: copy; voci scelte: 9 su 9»
+ok       log: autotest sul nodo, 295 controlli riusciti, 0 falliti
+ok       log: 9 voci copiate, nell'ordine fissato nello script
+ok       log: 9 righe «COPIA VERIFICATA» (attese 9), 9 voci distinte
+ok       log: wearusfm_runs/results/contrastive_targets_20261118: 275 file, 8166716065 byte (dry-run: 275 file, 8166716065 byte) [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       log: wearusfm_runs/results/contrastive_common_diagnostics_20261118: 129 file, 3718236491 byte (dry-run: 129 file, 3718236491 byte) [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       log: wearusfm_runs/results/contrastive_preflight_20261118_bf16: 76 file, 2830777503 byte (dry-run: 76 file, 2830777503 byte) [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       log: wearusfm_runs/results/contrastive_preflight_20261118_mmap: 19 file, 457833545 byte (dry-run: 19 file, 457833545 byte) [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       log: wearusfm_runs/results/finetune15_20261105: 110 file, 2751492803 byte (dry-run: 110 file, 2751492803 byte) [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       log: wearusfm_runs/results/passo6/step2c_1410: 201 file, 13864508239 byte (dry-run: 201 file, 13864508239 byte)
+ok       log: wearusfm_runs/results/passo6/step1_downstream_0910: 37 file, 2443563572 byte (dry-run: 37 file, 2443563572 byte)
+ok       log: wearusfm_runs/results/passo6/step1_random_20261014_r3: 23 file, 1676205962 byte (dry-run: 23 file, 1676205962 byte)
+ok       log: wearusfm_runs/results/passo6/step2a_20261014: 41 file, 1422892105 byte (dry-run: 41 file, 1422892105 byte)
+ok       log: === riepilogo (copy): copiate e verificate=9 fallite=0 su 9 da copiare; 17:55:43 ===
+ok       log: 0 righe di fallimento dopo l'autotest
+ok       log: quota prima della copia: 126806732 kB liberi, servono 36457257 (dal dry-run 36457257), dopo 90349475, soglia 41943040
+ok       elenchi: blocchi integri (nessun problema)
+ok       elenchi: 54 blocchi, attesi 54 (mancanti [], in piu' [])
+ok       wearusfm_runs/results/contrastive_targets_20261118: 275 sha256 della sorgente (attesi 275), identici a quelli della copia: True
+ok       wearusfm_runs/results/contrastive_targets_20261118: dimensioni di sorgente e copia identiche: True; somma 8166716065 byte (dry-run 8166716065); stessi percorsi degli sha256 [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       wearusfm_runs/results/contrastive_targets_20261118: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/contrastive_common_diagnostics_20261118: 129 sha256 della sorgente (attesi 129), identici a quelli della copia: True
+ok       wearusfm_runs/results/contrastive_common_diagnostics_20261118: dimensioni di sorgente e copia identiche: True; somma 3718236491 byte (dry-run 3718236491); stessi percorsi degli sha256 [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       wearusfm_runs/results/contrastive_common_diagnostics_20261118: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/contrastive_preflight_20261118_bf16: 76 sha256 della sorgente (attesi 76), identici a quelli della copia: True
+ok       wearusfm_runs/results/contrastive_preflight_20261118_bf16: dimensioni di sorgente e copia identiche: True; somma 2830777503 byte (dry-run 2830777503); stessi percorsi degli sha256 [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       wearusfm_runs/results/contrastive_preflight_20261118_bf16: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/contrastive_preflight_20261118_mmap: 19 sha256 della sorgente (attesi 19), identici a quelli della copia: True
+ok       wearusfm_runs/results/contrastive_preflight_20261118_mmap: dimensioni di sorgente e copia identiche: True; somma 457833545 byte (dry-run 457833545); stessi percorsi degli sha256 [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       wearusfm_runs/results/contrastive_preflight_20261118_mmap: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/finetune15_20261105: 110 sha256 della sorgente (attesi 110), identici a quelli della copia: True
+ok       wearusfm_runs/results/finetune15_20261105: dimensioni di sorgente e copia identiche: True; somma 2751492803 byte (dry-run 2751492803); stessi percorsi degli sha256 [byte non fissati nello script: confronto con il dry-run, piu' severo del testo firmato]
+ok       wearusfm_runs/results/finetune15_20261105: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/passo6/step2c_1410: 201 sha256 della sorgente (attesi 201), identici a quelli della copia: True
+ok       wearusfm_runs/results/passo6/step2c_1410: dimensioni di sorgente e copia identiche: True; somma 13864508239 byte (dry-run 13864508239); stessi percorsi degli sha256
+ok       wearusfm_runs/results/passo6/step2c_1410: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/passo6/step1_downstream_0910: 37 sha256 della sorgente (attesi 37), identici a quelli della copia: True
+ok       wearusfm_runs/results/passo6/step1_downstream_0910: dimensioni di sorgente e copia identiche: True; somma 2443563572 byte (dry-run 2443563572); stessi percorsi degli sha256
+ok       wearusfm_runs/results/passo6/step1_downstream_0910: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/passo6/step1_random_20261014_r3: 23 sha256 della sorgente (attesi 23), identici a quelli della copia: True
+ok       wearusfm_runs/results/passo6/step1_random_20261014_r3: dimensioni di sorgente e copia identiche: True; somma 1676205962 byte (dry-run 1676205962); stessi percorsi degli sha256
+ok       wearusfm_runs/results/passo6/step1_random_20261014_r3: albero delle cartelle identico fra sorgente e copia
+ok       wearusfm_runs/results/passo6/step2a_20261014: 41 sha256 della sorgente (attesi 41), identici a quelli della copia: True
+ok       wearusfm_runs/results/passo6/step2a_20261014: dimensioni di sorgente e copia identiche: True; somma 1422892105 byte (dry-run 1422892105); stessi percorsi degli sha256
+ok       wearusfm_runs/results/passo6/step2a_20261014: albero delle cartelle identico fra sorgente e copia
+--- elenchi sha256 di passo6 contro quelli del 06/11
+ok       passo6: 4 cartelle
+ok       wearusfm_runs/results/passo6/step2c_1410: elenco sha256 del 06/11 (201 righe) uguale a sorgente (True) e copia (True) di oggi
+ok       wearusfm_runs/results/passo6/step1_downstream_0910: elenco sha256 del 06/11 (37 righe) uguale a sorgente (True) e copia (True) di oggi
+ok       wearusfm_runs/results/passo6/step1_random_20261014_r3: elenco sha256 del 06/11 (23 righe) uguale a sorgente (True) e copia (True) di oggi
+ok       wearusfm_runs/results/passo6/step2a_20261014: elenco sha256 del 06/11 (41 righe) uguale a sorgente (True) e copia (True) di oggi
+--- audit.json della linea 3
+ok       audit.json nella copia: sha256 eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3 (fissato dalla linea 3: eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3)
+  audit.json nella copia: 20275571 byte (il 20/11 la linea 3 elencava 20275571)
+ok       ricevute: 9 (attese 9 ricevute di copia e nessuna di scambio): ['wearusfm_runs_results_contrastive_common_diagnostics_20261118.copy.receipt.txt', 'wearusfm_runs_results_contrastive_preflight_20261118_bf16.copy.receipt.txt']…
+ok       ricevuta di wearusfm_runs/results/contrastive_targets_20261118: 6 punti su 6
+ok       ricevuta di wearusfm_runs/results/contrastive_common_diagnostics_20261118: 6 punti su 6
+ok       ricevuta di wearusfm_runs/results/contrastive_preflight_20261118_bf16: 6 punti su 6
+ok       ricevuta di wearusfm_runs/results/contrastive_preflight_20261118_mmap: 6 punti su 6
+ok       ricevuta di wearusfm_runs/results/finetune15_20261105: 6 punti su 6
+ok       ricevuta di wearusfm_runs/results/passo6/step2c_1410: 7 punti su 7
+ok       ricevuta di wearusfm_runs/results/passo6/step1_downstream_0910: 7 punti su 7
+ok       ricevuta di wearusfm_runs/results/passo6/step1_random_20261014_r3: 7 punti su 7
+ok       ricevuta di wearusfm_runs/results/passo6/step2a_20261014: 7 punti su 7
+ok       wearusfm_runs/results/contrastive_targets_20261118: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118.__copia_work_20261210']
+ok       wearusfm_runs/results/contrastive_common_diagnostics_20261118: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_common_diagnostics_20261118.__copia_work_20261210']
+ok       wearusfm_runs/results/contrastive_preflight_20261118_bf16: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_preflight_20261118_bf16.__copia_work_20261210']
+ok       wearusfm_runs/results/contrastive_preflight_20261118_mmap: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_preflight_20261118_mmap.__copia_work_20261210']
+ok       wearusfm_runs/results/finetune15_20261105: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/finetune15_20261105.__copia_work_20261210']
+ok       wearusfm_runs/results/passo6/step2c_1410: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2c_1410.__copia_work_20261210']
+ok       wearusfm_runs/results/passo6/step1_downstream_0910: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step1_downstream_0910.__copia_work_20261210']
+ok       wearusfm_runs/results/passo6/step1_random_20261014_r3: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step1_random_20261014_r3.__copia_work_20261210']
+ok       wearusfm_runs/results/passo6/step2a_20261014: su WORK ancora il link verso SCRATCH (link); copia provvisoria accanto: ['/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/step2a_20261014.__copia_work_20261210']
+ok       quota di progetto dopo la copia: 983421508 kB usati su 1073741824; liberi 90320316 kB = 86.14 GiB (soglia 40 GiB)
+  coda: job attivi dell'utente: 1
+consuntivo: 0.358 core-ore, 0 GPU-ore
+controlli: 84 riusciti, 0 falliti

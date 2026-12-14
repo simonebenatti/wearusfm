@@ -2,7 +2,11 @@
 # Lettura, in SOLA LETTURA: quanti job della partizione seriale risultano finiti, e in che stato, attorno al momento in cui
 # il job di copia 66835079 e' stato cancellato (12/12/2026 alle 13:17). Gira sul nodo di login, passato su stdin:
 #   bash sshl.sh 'bash -s' < conta_cancellati_remoto.sh > cancellati_<data>.txt
-# Escono SOLO conteggi per stato e per minuto di fine: nessun nome di job, nessun utente, nessun account.
+# Escono SOLO conteggi per stato e per minuto: nessun nome di job e nessun account. Attenzione: lo stato «CANCELLED by <numero>»
+# porta l'identificativo numerico di chi ha cancellato; quelli diversi da 0 vanno tolti prima di pubblicare l'uscita.
+# Non tocca le aree del progetto: usa un file temporaneo in /tmp del nodo di login e lo toglie alla fine.
+# (Commento corretto dopo l'esecuzione del 14/12 alle 17:24; i comandi sono quelli eseguiti. L'intestazione di
+# @@PARTITI_PER_MINUTO dice «fra le 13:10 e le 13:30» ma il filtro prende i job partiti fra le 13:00 e le 13:59.)
 export LC_ALL=C
 echo "@@QUANDO"
 date '+%Y-%m-%d %H:%M:%S %Z'
