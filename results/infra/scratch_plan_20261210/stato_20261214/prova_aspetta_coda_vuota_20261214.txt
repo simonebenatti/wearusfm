@@ -1,0 +1,31 @@
+# python3 prova_aspetta_coda_vuota.py -> codice 0 (ssh finto: nessun contatto con Leonardo; i certificati sono letti
+# dall'agente vero in un file temporaneo, mai stampati)
+ok      un job della linea 3 in coda: codice 10 (atteso 10), chiamate al finto ssh 6
+ok      coda vuota: codice 0 (atteso 0), chiamate al finto ssh 2
+ok      solo un job in chiusura: codice 0 (atteso 0), chiamate al finto ssh 2
+ok      uscita troncata (manca la riga di chiusura): codice 5 (atteso 5), chiamate al finto ssh 5
+ok      squeue fallisce: codice 5 (atteso 5), chiamate al finto ssh 5
+ok      riga non prevista: codice 5 (atteso 5), chiamate al finto ssh 5
+ok      chiave dell'host cambiata: codice 4 (atteso 4), chiamate al finto ssh 1
+ok      nessun certificato: codice 10 (atteso 10), chiamate al finto ssh 0
+ok      un job, poi nessuno: codice 0 (atteso 0), chiamate al finto ssh 3
+ok      vuota, poi un job, poi vuota due volte: codice 0 (atteso 0), chiamate al finto ssh 4
+ok      job di altri (solo il numero, mai il nome): codice 10 (atteso 10), chiamate al finto ssh 6
+ok      rete assente sette volte (non conta fra gli errori): codice 10 (atteso 10), chiamate al finto ssh 7
+ok      connessione caduta sei volte (non conta fra gli errori): codice 10 (atteso 10), chiamate al finto ssh 6
+ok      rete assente, poi coda vuota: codice 0 (atteso 0), chiamate al finto ssh 3
+ok      vuota, poi rete assente, poi vuota due volte: codice 0 (atteso 0), chiamate al finto ssh 4
+ok      accesso rifiutato cinque volte: codice 5 (atteso 5), chiamate al finto ssh 5
+ok      rifiuti alternati alla rete assente (il conto non si azzera): codice 5 (atteso 5), chiamate al finto ssh 9
+ok      rifiuto seguito da una connessione caduta (conta come rifiuto): codice 5 (atteso 5), chiamate al finto ssh 5
+ok      connessione azzerata dal nodo allo scambio delle chiavi (conta come rifiuto): codice 5 (atteso 5), chiamate al finto ssh 5
+ok      nome del job con la barra verticale: codice 10 (atteso 10), chiamate al finto ssh 6
+ok      riga con due soli campi (stato mancante: vale RUNNING): codice 10 (atteso 10), chiamate al finto ssh 6
+ok      job array in attesa: codice 10 (atteso 10), chiamate al finto ssh 6
+ok      job di questa campagna in coda: codice 10 (atteso 10), chiamate al finto ssh 6
+ok      riga di chiusura ripetuta: codice 5 (atteso 5), chiamate al finto ssh 5
+ok      stato con uno spazio in coda (non e' COMPLETING: il job conta, come nel cancello): codice 10 (atteso 10), chiamate al finto ssh 6
+ok      riga di chiusura con uno spazio in coda (lettura non valida): codice 5 (atteso 5), chiamate al finto ssh 5
+ok      rete giu' al risveglio (non conta fra gli errori): codice 10 (atteso 10), chiamate al finto ssh 6
+ok      agente finto senza ssh finto: codice 2 (atteso 2), nessun file scritto
+prova dell'attesa della coda vuota: 28 casi come attesi, 0 no

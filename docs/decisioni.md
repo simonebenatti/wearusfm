@@ -8391,3 +8391,40 @@ le prove, fatta dopo l'esito; nessuna cambia i numeri o la decisione:
   mostra consumi piu' bassi del vero. «Budget Free» viene dalla pagina CINECA citata nello stesso piano, non riletta il 14/12.
 
 Prove: `results/infra/scratch_plan_20261210/stato_20261214/` (`LEGGIMI.md`).
+
+### 2026-12-14 — Storage: decisione 2 del piano; per gli scambi Simone sceglie «Aspetta coda vuota» (Claude)
+
+Dopo l'esito della copia Claude chiede a Simone: «Come procedo con gli scambi, ora che in coda c'è un job della linea 3?», con due
+risposte: «Aspetta coda vuota» e «Autorizzo il prefisso». Nel messaggio le due strade erano: aspettare la coda vuota (la regola
+gia' firmata, indicata da Claude come quella che farebbe; il gruppo 2 chiede comunque una finestra concordata con la linea 3)
+oppure autorizzare il prefisso `CONTRAST-LONG-` per il solo gruppo 1 (0 GPU-ore, al massimo 2 core-ore). Simone sceglie
+**«Aspetta coda vuota»** (14/12/2026, la sera, dopo la pubblicazione del consuntivo; l'ora non e' in un file). Simone ha detto
+solo questo: i punti 1 e 2 sono la lettura di Claude; il punto 3 raccoglie scelte operative di Claude, non decise da Simone; il
+punto 4 riporta cifre gia' firmate e il consuntivo.
+
+Che cosa vuol dire (lettura di Claude):
+
+1. Vale il punto 9 della firma dell'11/12, senza eccezioni: uno scambio si invia solo con la coda di Simone vuota. **Nessun
+   prefisso di job estranei e' autorizzato.** E' la strada (A) della decisione 2 del piano; la (B) resta fuori dalla firma
+   (punto 10).
+2. Nulla cambia nei numeri firmati: ID, risorse, esiti attesi, regole dei fallimenti, tetto. Lo scambio del gruppo 2 resta legato
+   anche alla finestra concordata con chi opera la linea 3, scritta nel registro prima dell'invio.
+
+Come lo esegue Claude (nel punto 3 intervallo, numero di letture e scadenza sono scelte di Claude, non decisioni di Simone):
+
+3. Letture della coda in sola lettura con il comando del cancello dello script firmato
+   (`squeue -a -h -u <utente> -o '%i|%j|%T'`), ogni 15 minuti e solo mentre nell'agente c'e' un certificato ssh valido: senza
+   certificato nessun tentativo di accesso (il rinnovo lo fa Simone). La coda vale come vuota dopo due letture vuote di fila.
+   A quel punto Claude rilegge lo stato sul nodo di login e invia lo scambio del gruppo 1
+   (`STORAGE-RESTORE-SWAP-20261210-g1-a1`: l'invio e' coperto dalla firma, punti 3 e 7); l'esito lo legge prima di ogni altro
+   passo. Lo strumento dell'attesa legge soltanto e non invia nulla; vive con la sessione di Claude e con il Mac sveglio.
+   L'attesa in corso e' partita il 14/12 alle 23:55:51, con scadenza il 21/12/2026 alle 21:00; alla prima lettura (23:55:53) in
+   coda c'e' un job, `CONTRAST-LONG-C0-19618-20261203`, in attesa. Una prima partenza, alle 23:50:30, e' stata fermata da Claude
+   per correggere lo strumento dopo la rilettura (una sola lettura, coda non vuota).
+4. Costo atteso dello scambio del gruppo 1: 0 GPU-ore, al massimo 2 core-ore (stima del punto 4 della firma: circa 5 minuti).
+   Usate finora 0,380 core-ore su 16; job usati 2 su 8.
+
+Prove in `results/infra/scratch_plan_20261210/stato_20261214/`: lo strumento, la sua prova con un ssh finto (28 casi come attesi,
+0 no), una lettura vera delle 23:44 e le prime righe delle due partenze dell'attesa (`attesa_coda_vuota_avvio_20261214.txt`).
+Due giri di rilettura in sola lettura di questa voce e dello strumento, il secondo sulle sole correzioni: nessun rilievo
+bloccante; cinque minori nel primo e quattro nel secondo, corretti (quelli del secondo senza un terzo giro).

@@ -9487,6 +9487,29 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   `PARTIZIONE_ATTESA` dello strumento di controllo, con tre casi di prova. Il resto è nel consuntivo di `docs/decisioni.md`.
 - **Prove:** `results/infra/scratch_plan_20261210/stato_20261214/` (`LEGGIMI.md`).
 
+### 2026-12-14 | Claude | Storage: Simone sceglie «Aspetta coda vuota» per gli scambi (decisione 2 del piano); nessun prefisso di job estranei; attesa della coda vuota in sola lettura | Ramo `claude/temponet-db8-20261109`
+
+- **Decisione.** Alla mia domanda «Come procedo con gli scambi, ora che in coda c'è un job della linea 3?» Simone ha scelto
+  «Aspetta coda vuota» (l'altra risposta era «Autorizzo il prefisso»). Simone ha detto solo questo. Lettura mia: vale il
+  punto 9 della firma dell'11/12 senza eccezioni, ed è la strada (A) della decisione 2 del piano. Voce in
+  `docs/decisioni.md`, in questo commit.
+- **Che cosa faccio** (scelte operative mie: intervallo, numero di letture e scadenza non li ha decisi Simone). Dalle
+  23:55:51 del 14/12 un'attesa in background legge la coda di Simone in sola lettura ogni 15 minuti (`aspetta_coda_vuota.py`:
+  lo `squeue` del cancello dello script firmato; provato con un ssh finto, 28 casi su 28, e con una lettura vera alle 23:44).
+  Alla prima lettura, 23:55:53, in coda c'è un job: `CONTRAST-LONG-C0-19618-20261203`, in attesa. Legge solo mentre
+  nell'agente c'è un certificato ssh valido (dei due di oggi il più lontano scade alle 05:16:48 del 15/12; dopo resta ferma,
+  senza tentare accessi, finché Simone non lo rinnova) e si chiude il 21/12 alle 21:00. Alla prima coda vuota, confermata da
+  due letture, rileggo lo stato sul nodo di login e invio lo scambio del gruppo 1 (`STORAGE-RESTORE-SWAP-20261210-g1-a1`, già
+  firmato: 0 GPU-ore, al massimo 2 core-ore). L'attesa non invia nulla da sola e vive solo con la mia sessione e con il Mac
+  sveglio. Una prima partenza, alle 23:50:30, l'ho fermata per correggere lo strumento dopo la rilettura.
+- **Linea 3.** Lo scambio del gruppo 2 resta legato alla finestra concordata con voi e scritta qui prima dell'invio. La strada
+  più semplice è farli tutti e due in quella finestra: ditemi quando non avete fasi attive o in coda (stima: 5 e 4 minuti di
+  job, più le letture fra un passo e l'altro). Se la coda di Simone si svuota prima, invio solo lo scambio del gruppo 1
+  (cinque cartelle che, secondo il piano, le vostre fasi non leggono); il gruppo 2 aspetta la finestra.
+- **Riletture.** Due giri in sola lettura su voce e strumento, il secondo sulle sole correzioni: nessun rilievo bloccante;
+  cinque minori nel primo e quattro nel secondo, corretti (quelli del secondo senza un terzo giro).
+- **Nessun job inviato** con questa voce, e nessuna mia azione su `$WORK` dopo la voce precedente.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

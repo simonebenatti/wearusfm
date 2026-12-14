@@ -27,6 +27,12 @@ Campagna `infra_storage_20261210` (ritorno da `$SCRATCH` a `$WORK` di nove carte
   la firma li ammette solo con la coda di Simone vuota, e alle 20:53 c'era un job in attesa della linea 3 (67014911,
   `CONTRAST-LONG-C0-19618-20261203`). Un job con quel nome non c'era alle 17:16 e alle 17:17 (0 job attivi) e c'era alle 17:22
   (prova a secco): non è di questa campagna.
+- **Decisione sugli scambi.** Alla domanda «Come procedo con gli scambi, ora che in coda c'è un job della linea 3?» Simone ha
+  scelto «Aspetta coda vuota» (`docs/decisioni.md`, terza voce del 14/12): nessun prefisso di job estranei. La coda si legge
+  con `strumenti/aspetta_coda_vuota.py`, che non invia nulla: alla prima coda vuota (due letture di fila) rileggo lo stato e
+  invio lo scambio del gruppo 1, già firmato. Intervallo (15 minuti), numero di letture e scadenza (21/12 alle 21:00) sono
+  scelte operative mie, non di Simone. L'attesa in corso è partita alle 23:55:51: in coda c'era ancora lo stesso job della
+  linea 3. Una prima partenza, alle 23:50:30, l'ho fermata per correggere lo strumento dopo la rilettura.
 
 ## File di questa cartella
 
@@ -49,6 +55,9 @@ Campagna `infra_storage_20261210` (ritorno da `$SCRATCH` a `$WORK` di nove carte
 | `controllo_esito_a2_20261214.txt` | Uscita dei controlli sul Mac sull'esito di `-a2`: 84 riusciti, 0 falliti |
 | `coda_utente_20261214_2053.txt` | Coda di Simone alle 20:53: un job in attesa della linea 3 (gli scambi chiedono la coda vuota) |
 | `prova_controlla_esito_20261214.txt` | Prova del controllo dell'esito nella versione di oggi, su esiti finti: 44 casi come attesi, 0 no |
+| `prova_aspetta_coda_vuota_20261214.txt` | Prova dell'attesa della coda vuota con un ssh finto: 28 casi come attesi, 0 no |
+| `coda_utente_20261214_2344.txt` | Una lettura vera della coda fatta con lo strumento dell'attesa (un solo giro): lo stesso job della linea 3, in attesa. Fatta prima delle correzioni allo strumento, che non toccano il comando di lettura |
+| `attesa_coda_vuota_avvio_20261214.txt` | Le prime tre righe (avvio, certificato, prima lettura: lo stesso job in attesa) delle due partenze dell'attesa, entrambe con scadenza il 21/12 alle 21:00: quella delle 23:50:30, fermata per correggere lo strumento, e quella in corso, delle 23:55:51 |
 | `strumenti/` | Gli strumenti nuovi o cambiati oggi (vedi sotto) |
 
 Note sulle letture:
@@ -87,6 +96,8 @@ Note sulle letture:
 | `strumenti/conta_cancellati_remoto.sh` | Conteggi per stato dei job della partizione attorno alle 13:17 del 12/12 (nessun nome) |
 | `strumenti/coda_utente_remoto.sh` | Coda dell'utente: per nome solo i job della linea 3 e di questa campagna, degli altri il conteggio |
 | `strumenti/leggi_validita_cert.py` | Lettura locale della validità del certificato nell'agente. Importa `aspetta_esito_job.py` dalla propria cartella: per lanciarlo dal repo va copiato in `../attesa_20261212/strumenti/`, dove quel file c'è |
+| `strumenti/aspetta_coda_vuota.py` | Aspetta che la coda dell'utente sia vuota: lo `squeue` del cancello dello script firmato, due letture vuote di fila. Senza un certificato valido non tenta accessi; gli errori di rete (solo se lo dice l'ultima riga di stderr e nessuna riga porta un segno di rifiuto del nodo) non contano fra i cinque che la fermano. Legge soltanto, non invia nulla. Importa `aspetta_esito_job.py` dalla propria cartella e usa `sshl.sh` della stessa cartella: eseguito da `~/wearusfm_local/scratch_plan_20261210/`; per lanciarlo dal repo va copiato in `../attesa_20261212/strumenti/`, dove quei due file ci sono |
+| `strumenti/prova_aspetta_coda_vuota.py` | La sua prova con un ssh finto e senza contatti con Leonardo (28 casi). Va nella stessa cartella dello strumento; i casi con certificato chiedono un certificato valido nell'agente |
 | `strumenti/leggi_agente_ssh.sh`, `strumenti/leggi_avvisi_cineca.py` | Agente ssh locale; pagina pubblica degli avvisi |
 | `strumenti/leggi_sospensione_mac.sh` | Lettura locale delle sospensioni e dei risvegli del Mac dal registro di `pmset` |
 | `strumenti/prepara_invio_a2_20261214.py` | Prepara (non esegue) il comando di `-a2` dallo stampatore firmato e lo confronta con quello di `-a1`. Eseguito prima dell'invio da `~/wearusfm_local/scratch_plan_20261210/` (dove stanno anche `sshl.sh` e il comando di `-a1`) con dieci controlli riusciti; dopo l'invio non si può rieseguire (nel ledger la riga di `-a2` ora c'è). Limite: l'ultimo dei dieci controlli viene dopo l'ultimo punto in cui lo strumento si ferma e prima della scrittura del file: se fallisse, il file del comando verrebbe scritto lo stesso e solo l'ultima riga direbbe «PREPARAZIONE FALLITA» |

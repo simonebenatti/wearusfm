@@ -1,0 +1,14 @@
+# python3 -u aspetta_coda_vuota.py <file> --ogni 15 --scadenza 2026-12-21T21:00:00   (in background, modo vero)
+# Di ogni partenza le prime tre righe: avvio, certificato, prima lettura. Le righe successive si scrivono solo a ogni
+# cambiamento; il file intero dell'attesa in corso resta fuori dal repo finche' l'attesa non finisce.
+#
+# Prima partenza: fermata da Claude alle 23:55 per correggere lo strumento dopo il secondo giro di rilettura; non ha
+# scritto altre righe (una sola lettura, coda non vuota).
+2026-12-14 23:50:30  attesa della coda vuota avviata: un giro ogni 15 minuti; scadenza 2026-12-21 21:00:00; modo vero (wrapper sshl.sh, certificati dall'agente); solo letture
+2026-12-14 23:50:30  certificato ssh valido fino alle 2026-12-15 05:16:48: riprendo le letture
+2026-12-14 23:50:31  coda: 1 job che fermano uno scambio; 67014911 CONTRAST-LONG-C0-19618-20261203 (PENDING)
+#
+# Seconda partenza, con lo strumento corretto (quello di questa cartella): e' l'attesa in corso.
+2026-12-14 23:55:51  attesa della coda vuota avviata: un giro ogni 15 minuti; scadenza 2026-12-21 21:00:00; modo vero (wrapper sshl.sh, certificati dall'agente); solo letture
+2026-12-14 23:55:51  certificato ssh valido fino alle 2026-12-15 05:16:48: riprendo le letture
+2026-12-14 23:55:53  coda: 1 job che fermano uno scambio; 67014911 CONTRAST-LONG-C0-19618-20261203 (PENDING)
