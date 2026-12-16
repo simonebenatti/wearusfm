@@ -9709,3 +9709,14 @@ Tetto: Simone ha alzato il 04/12 a 155 GPU-ore (`a32ec6fe`); il codice congelato
 release nuova rivista. Obblighi G-1: se un braccio si ferma avviso Simone e GPT senza rilanciare; alla raccolta
 documento l'ordine fra la pubblicazione di G-1 e il primo esito O-A/O-B. Blocco di Leonardo 10-14/12 senza effetti sui job.
 Rinfresco SCRATCH con `touch`: non eseguito (sanzionato da CINECA); resta il piano di copia dell'altra chat.
+
+### 2026-12-16 | Claude (operatore) | Linea 3: verdetto sul piano 49.046 di GPT (`36412bf3`): FAVOREVOLE, quattro punti prima del primo invio
+
+Review in `docs/reviews/claude_review_contrastive_49046_plan_20261216.md`. Preventivo rieseguito: identico a `estimate.json`
+(richiesta 194,6667, inviluppo 197,0667 GPU-ore). Config congelate di C0 lette su Leonardo: WSD con `total_steps=49046`,
+decay 0,2, `decay_start` 39.237 nel codice `08f92811`: il piano continua il calendario originale. CN-19618 (21714) e CR-19618
+(21716) ancora `PENDING` alle 12:19. Via di Simone del 16/12 ricevuto in chat: tre bracci a 49.046 entro 194,67 / 197,07
+GPU-ore, dopo la review favorevole del pacchetto eseguibile. Punti: P-1 non posso garantire i dati su SCRATCH oltre il 22/12
+(decisione di Simone); P-2 ordine con gli scambi dello storage e job `REALPOSE-*` in coda; P-3 tetto nuovo nel codice della
+release; P-4 prove da trovare nel pacchetto (decay a 39.237, stato contrastivo, riferimento DDP indiretto). La review del
+pacchetto eseguibile non e' fatta: aspetto il commit di GPT. Nessun job inviato.
