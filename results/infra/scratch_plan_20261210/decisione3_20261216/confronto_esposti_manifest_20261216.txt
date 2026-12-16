@@ -1,0 +1,97 @@
+# letture_decisione3_20261216_c.txt
+| Dataset | Split del soggetto nel manifest | File | GiB | Sessioni del manifest toccate |
+|---|---|---:|---:|---:|
+| `emg2qwerty` | pretraining | 2084 | 0.41 | 1035 |
+| `emg2qwerty` | test | 400 | 12.48 | 100 |
+| `hyser` | pretraining | 69 | 0.00 | 66 |
+| `hyser` | test | 112 | 14.20 | 48 |
+| `kaifosh` | benchmark | 200 | 13.72 | 100 |
+| `ninapro_db10` | pretraining | 36 | 0.03 | 36 |
+| `ninapro_db10` | test | 27 | 1.71 | 9 |
+| `ninapro_db2` | test | 24 | 0.93 | 8 |
+| `ninapro_db3` | pretraining | 1 | 0.00 | 1 |
+| `ninapro_db3` | test | 9 | 0.34 | 3 |
+| `ninapro_db4` | pretraining | 15 | 0.00 | 10 |
+| `ninapro_db6` | test | 60 | 0.85 | 20 |
+| `ninapro_db7` | pretraining | 22 | 0.00 | 22 |
+| `ninapro_db8` | pretraining | 21 | 0.00 | 12 |
+| `zhang2026` | pretraining | 481 | 0.00 | 98 |
+| `zhang2026` | test | 181 | 0.56 | 26 |
+
+Tipi di file (cifre sostituite da N), solo le voci sopra 0,01 GiB o sotto «pretraining»:
+   emg2qwerty | pretraining | keystrokes.json: 1035 file, 0.379 GiB
+   emg2qwerty | pretraining | metadata.pre_qc_revision.json: 14 file, 0.000 GiB
+   emg2qwerty | pretraining | prompts.json: 1035 file, 0.028 GiB
+   emg2qwerty | test | data_intN.npy: 100 file, 12.436 GiB
+   emg2qwerty | test | keystrokes.json: 100 file, 0.036 GiB
+   hyser | pretraining | label_dynamic.txt: 32 file, 0.000 GiB
+   hyser | pretraining | label_maintenance.txt: 32 file, 0.000 GiB
+   hyser | pretraining | metadata.pre_qc_revision.json: 5 file, 0.001 GiB
+   hyser | test | data_intN.npy: 48 file, 14.189 GiB
+   hyser | test | metadata.json: 48 file, 0.012 GiB
+   kaifosh | benchmark | data_intN.npy: 100 file, 13.720 GiB
+   ninapro_db10 | pretraining | labels.npz: 36 file, 0.029 GiB
+   ninapro_db10 | test | data_intN.npy: 9 file, 1.705 GiB
+   ninapro_db2 | test | data_intN.npy: 8 file, 0.931 GiB
+   ninapro_db3 | pretraining | metadata.pre_qc_revision.json: 1 file, 0.000 GiB
+   ninapro_db3 | test | data_intN.npy: 3 file, 0.343 GiB
+   ninapro_db4 | pretraining | labels.npz: 10 file, 0.001 GiB
+   ninapro_db4 | pretraining | metadata.pre_qc_revision.json: 5 file, 0.000 GiB
+   ninapro_db6 | test | data_intN.npy: 20 file, 0.852 GiB
+   ninapro_db7 | pretraining | labels.npz: 22 file, 0.002 GiB
+   ninapro_db8 | pretraining | labels.npz: 12 file, 0.002 GiB
+   ninapro_db8 | pretraining | metadata.pre_qc_revision.json: 9 file, 0.000 GiB
+   zhang2026 | pretraining | sequence_N.csv: 481 file, 0.001 GiB
+   zhang2026 | test | data_intN.npy: 26 file, 0.564 GiB
+
+# letture_decisione3_20261216_d.txt
+| Dataset | Split del soggetto nel manifest | File | GiB | Sessioni del manifest toccate |
+|---|---|---:|---:|---:|
+| `emg2pose` | pretraining | 473 | 0.01 | 473 |
+| `emg2pose` | test | 669 | 0.82 | 379 |
+| `emg2pose_pose` | pretraining | 1396 | 0.01 | 1396 |
+| `emg2pose_pose` | pretraining (peso 0) | 62 | 0.00 | 62 |
+| `emg2pose_pose` | test | 18237 | 2.81 | 6079 |
+
+Tipi di file (cifre sostituite da N), solo le voci sopra 0,01 GiB o sotto «pretraining»:
+   emg2pose | pretraining | metadata.pre_qc_revision.json: 473 file, 0.008 GiB
+   emg2pose | test | data_intN.npy: 283 file, 0.818 GiB
+   emg2pose_pose | pretraining | pose_meta.json: 1396 file, 0.007 GiB
+   emg2pose_pose | pretraining (peso 0) | pose_meta.json: 62 file, 0.005 GiB
+   emg2pose_pose | test | pose_Nhz_fN.npy: 6079 file, 2.708 GiB
+   emg2pose_pose | test | pose_meta.json: 6079 file, 0.033 GiB
+   emg2pose_pose | test | pose_valid.npy: 6079 file, 0.068 GiB
+
+Totale per split (GiB): {'benchmark': 13.72, 'pretraining': 0.46, 'pretraining (peso 0)': 0.0, 'test': 34.72}
+Sessioni nel manifest per dataset e split (per confronto):
+   camargo2021 | pretraining: 17
+   camargo2021 | test: 5
+   capgmyo | pretraining: 14
+   capgmyo | test: 4
+   csl_hdemg | pretraining: 20
+   csl_hdemg | test: 5
+   emg2pose | pretraining: 17136
+   emg2pose | test: 8117
+   emg2qwerty | pretraining: 1035
+   emg2qwerty | test: 100
+   grabmyo | pretraining: 102
+   grabmyo | test: 27
+   hyser | pretraining: 192
+   hyser | test: 48
+   kaifosh | benchmark: 100
+   ninapro_db10 | pretraining: 36
+   ninapro_db10 | test: 9
+   ninapro_db2 | pretraining: 32
+   ninapro_db2 | test: 8
+   ninapro_db3 | pretraining: 8
+   ninapro_db3 | test: 3
+   ninapro_db4 | pretraining: 10
+   ninapro_db5 | pretraining: 10
+   ninapro_db6 | pretraining: 80
+   ninapro_db6 | test: 20
+   ninapro_db7 | pretraining: 22
+   ninapro_db8 | pretraining: 12
+   putemg | pretraining: 210
+   putemg | test: 54
+   zhang2026 | pretraining: 98
+   zhang2026 | test: 26

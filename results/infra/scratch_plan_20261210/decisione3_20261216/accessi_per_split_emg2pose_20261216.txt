@@ -1,0 +1,87 @@
+# emg2pose: 51082 file letti; fine in 231 s
+# emg2pose_pose: 75760 file letti; fine in 318 s
+
+| Dataset | Split nel manifest | fino al 12/11: file, GiB | 13/11-30/11: file, GiB | 01/12-14/12: file, GiB | 15/12 e 16/12: file, GiB |
+|---|---|---|---|---|---|
+| `emg2pose` | pretraining | 473, 0.01 | 11674, 18.26 | 3418, 5.77 | 19056, 37.90 |
+| `emg2pose` | pretraining (peso 0) | 0, 0.00 | 122, 0.10 | 2, 0.00 | 0, 0.00 |
+| `emg2pose` | test | 669, 0.82 | 11768, 21.26 | 0, 0.00 | 3900, 7.00 |
+| `emg2pose_pose` | file alla radice del dataset | 0, 0.00 | 0, 0.00 | 0, 0.00 | 1, 0.00 |
+| `emg2pose_pose` | pretraining | 1396, 0.01 | 16253, 2.37 | 5283, 0.77 | 28290, 4.85 |
+| `emg2pose_pose` | pretraining (peso 0) | 62, 0.00 | 124, 0.01 | 0, 0.00 | 0, 0.00 |
+| `emg2pose_pose` | test | 18237, 2.81 | 264, 0.04 | 0, 0.00 | 5850, 0.90 |
+
+Per tipo di file (cifre sostituite da N): data di accesso piu' vecchia; file per fascia (fino al 12/11; 13/11-30/11; 01/12-14/12; 15/12 e 16/12)
+   emg2pose | pretraining | data_intN.npy: piu' vecchia 2026-11-19; file 0 / 5837 / 1709 / 9528; 61.650 GiB
+   emg2pose | pretraining | metadata.json: piu' vecchia 2026-11-19; file 0 / 5837 / 1709 / 9528; 0.278 GiB
+   emg2pose | pretraining | metadata.pre_qc_revision.json: piu' vecchia 2026-11-12; file 473 / 0 / 0 / 0; 0.008 GiB
+   emg2pose | pretraining (peso 0) | data_intN.npy: piu' vecchia 2026-11-19; file 0 / 61 / 1 / 0; 0.100 GiB
+   emg2pose | pretraining (peso 0) | metadata.json: piu' vecchia 2026-11-19; file 0 / 61 / 1 / 0; 0.007 GiB
+   emg2pose | test | data_intN.npy: piu' vecchia 2026-11-12; file 283 / 5884 / 0 / 1950; 28.950 GiB
+   emg2pose | test | metadata.json: piu' vecchia 2026-11-12; file 283 / 5884 / 0 / 1950; 0.133 GiB
+   emg2pose | test | metadata.pre_qc_revision.json: piu' vecchia 2026-11-12; file 103 / 0 / 0 / 0; 0.002 GiB
+   emg2pose_pose | file alla radice del dataset | pose_stats.json: piu' vecchia 2026-12-16; file 0 / 0 / 0 / 1; 0.000 GiB
+   emg2pose_pose | pretraining | pose_Nhz_fN.npy: piu' vecchia 2026-11-19; file 0 / 5883 / 1761 / 9430; 7.708 GiB
+   emg2pose_pose | pretraining | pose_meta.json: piu' vecchia 2026-11-12; file 1396 / 4487 / 1761 / 9430; 0.092 GiB
+   emg2pose_pose | pretraining | pose_valid.npy: piu' vecchia 2026-11-19; file 0 / 5883 / 1761 / 9430; 0.195 GiB
+   emg2pose_pose | pretraining (peso 0) | pose_Nhz_fN.npy: piu' vecchia 2026-11-19; file 0 / 62 / 0 / 0; 0.013 GiB
+   emg2pose_pose | pretraining (peso 0) | pose_meta.json: piu' vecchia 2026-11-12; file 62 / 0 / 0 / 0; 0.005 GiB
+   emg2pose_pose | pretraining (peso 0) | pose_valid.npy: piu' vecchia 2026-11-19; file 0 / 62 / 0 / 0; 0.000 GiB
+   emg2pose_pose | test | pose_Nhz_fN.npy: piu' vecchia 2026-11-12; file 6079 / 88 / 0 / 1950; 3.620 GiB
+   emg2pose_pose | test | pose_meta.json: piu' vecchia 2026-11-12; file 6079 / 88 / 0 / 1950; 0.045 GiB
+   emg2pose_pose | test | pose_valid.npy: piu' vecchia 2026-11-12; file 6079 / 88 / 0 / 1950; 0.091 GiB
+
+Per data di accesso (tutti gli split):
+   emg2pose | 2026-11-12: 1142 file, 0.83 GiB
+   emg2pose | 2026-11-19: 14604 file, 25.40 GiB
+   emg2pose | 2026-11-21: 2 file, 0.00 GiB
+   emg2pose | 2026-11-22: 4097 file, 6.44 GiB
+   emg2pose | 2026-11-25: 43 file, 0.00 GiB
+   emg2pose | 2026-11-29: 4818 file, 7.78 GiB
+   emg2pose | 2026-12-02: 142 file, 0.22 GiB
+   emg2pose | 2026-12-05: 3278 file, 5.55 GiB
+   emg2pose | 2026-12-15: 18146 file, 36.54 GiB
+   emg2pose | 2026-12-16: 4810 file, 8.36 GiB
+   emg2pose_pose | 2026-11-12: 19695 file, 2.82 GiB
+   emg2pose_pose | 2026-11-16: 264 file, 0.04 GiB
+   emg2pose_pose | 2026-11-19: 2916 file, 0.54 GiB
+   emg2pose_pose | 2026-11-21: 3 file, 0.00 GiB
+   emg2pose_pose | 2026-11-22: 6642 file, 0.89 GiB
+   emg2pose_pose | 2026-11-29: 6816 file, 0.95 GiB
+   emg2pose_pose | 2026-12-02: 213 file, 0.03 GiB
+   emg2pose_pose | 2026-12-05: 5070 file, 0.74 GiB
+   emg2pose_pose | 2026-12-15: 26762 file, 4.80 GiB
+   emg2pose_pose | 2026-12-16: 7379 file, 0.96 GiB
+
+| Dataset | Split nel manifest | Ultimo accesso | 40 giorni dopo | File | GiB | Di cui array (`.npy`) |
+|---|---|---|---|---:|---:|---:|
+| `emg2pose` | pretraining | 2026-11-12 | 2026-12-22 | 473 | 0.01 | 0 |
+| `emg2pose` | pretraining | 2026-11-19 | 2026-12-29 | 2714 | 4.03 | 1366 |
+| `emg2pose` | pretraining | 2026-11-21 | 2026-12-31 | 2 | 0.00 | 1 |
+| `emg2pose` | pretraining | 2026-11-22 | 2027-01-01 | 4097 | 6.44 | 2061 |
+| `emg2pose` | pretraining | 2026-11-25 | 2027-01-04 | 43 | 0.00 | 0 |
+| `emg2pose` | pretraining | 2026-11-29 | 2027-01-08 | 4818 | 7.78 | 2409 |
+| `emg2pose` | pretraining | 2026-12-02 | 2027-01-11 | 140 | 0.22 | 70 |
+| `emg2pose` | pretraining | 2026-12-05 | 2027-01-14 | 3278 | 5.55 | 1639 |
+| `emg2pose` | pretraining | 2026-12-15 | 2027-01-24 | 18146 | 36.54 | 9247 |
+| `emg2pose` | pretraining | 2026-12-16 | 2027-01-25 | 910 | 1.36 | 281 |
+| `emg2pose` | pretraining (peso 0) | 2026-11-19 | 2026-12-29 | 122 | 0.10 | 61 |
+| `emg2pose` | pretraining (peso 0) | 2026-12-02 | 2027-01-11 | 2 | 0.00 | 1 |
+| `emg2pose` | test | 2026-11-12 | 2026-12-22 | 669 | 0.82 | 283 |
+| `emg2pose` | test | 2026-11-19 | 2026-12-29 | 11768 | 21.26 | 5884 |
+| `emg2pose` | test | 2026-12-16 | 2027-01-25 | 3900 | 7.00 | 1950 |
+| `emg2pose_pose` | file alla radice del dataset | 2026-12-16 | 2027-01-25 | 1 | 0.00 | 0 |
+| `emg2pose_pose` | pretraining | 2026-11-12 | 2026-12-22 | 1396 | 0.01 | 0 |
+| `emg2pose_pose` | pretraining | 2026-11-19 | 2026-12-29 | 2792 | 0.53 | 2792 |
+| `emg2pose_pose` | pretraining | 2026-11-21 | 2026-12-31 | 3 | 0.00 | 2 |
+| `emg2pose_pose` | pretraining | 2026-11-22 | 2027-01-01 | 6642 | 0.89 | 4428 |
+| `emg2pose_pose` | pretraining | 2026-11-29 | 2027-01-08 | 6816 | 0.95 | 4544 |
+| `emg2pose_pose` | pretraining | 2026-12-02 | 2027-01-11 | 213 | 0.03 | 142 |
+| `emg2pose_pose` | pretraining | 2026-12-05 | 2027-01-14 | 5070 | 0.74 | 3380 |
+| `emg2pose_pose` | pretraining | 2026-12-15 | 2027-01-24 | 26762 | 4.80 | 18059 |
+| `emg2pose_pose` | pretraining | 2026-12-16 | 2027-01-25 | 1528 | 0.05 | 801 |
+| `emg2pose_pose` | pretraining (peso 0) | 2026-11-12 | 2026-12-22 | 62 | 0.00 | 0 |
+| `emg2pose_pose` | pretraining (peso 0) | 2026-11-19 | 2026-12-29 | 124 | 0.01 | 124 |
+| `emg2pose_pose` | test | 2026-11-12 | 2026-12-22 | 18237 | 2.81 | 12158 |
+| `emg2pose_pose` | test | 2026-11-16 | 2026-12-26 | 264 | 0.04 | 176 |
+| `emg2pose_pose` | test | 2026-12-16 | 2027-01-25 | 5850 | 0.90 | 3900 |

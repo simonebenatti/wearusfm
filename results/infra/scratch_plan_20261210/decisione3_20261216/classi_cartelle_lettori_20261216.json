@@ -1,0 +1,392 @@
+{
+ "nota": "Esiti di tre lettori in sola lettura (16/12/2026) sui documenti del repo: che cosa dicono di ogni cartella di runs/. Sono letture di agenti, non decisioni; per sei cartelle di collaudo la prova e' stata trovata dopo, cercando i nomi brevi in docs/decisioni.md (vedi LEGGIMI.md, sezione 4).",
+ "esiti": [
+  {
+   "cartelle": [
+    {
+     "nome": "w1gd_1410",
+     "che_cosa_e": "Non trovato nei documenti letti. I documenti nominano la cartella solo in un elenco di «collaudi» (probabilmente sacrificabili) e non dicono che cosa fosse il run.",
+     "linea_o_periodo": "Ottobre (il suffisso 1410 fa pensare al 14/10, ma è una deduzione dal nome); il documento scrive «varie» alla voce collaudi. Linea non trovata nei documenti letti.",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Non trovato nemmeno nessun uso come sorgente di cache.",
+     "costo_per_rifarlo": "non scritto",
+     "verdetto": "dubbio",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:62 «collaudi (`w1cat_1510`, `w1gd_1410`, `w1pf_1510`, ... ) | varie | no | probabilmente sacrificabili: lo conferma ogni linea»",
+      "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/dossier_runs_20261216/w1gd_1410.txt:4 «results/infra/scratch_plan_20261210/elenco_scratch.md: 1 righe» (unico documento che la nomina)",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:26 «`w1gd_1410` | 12.68 | 24 | 6 | 2026-11-12 | collaudo | 0.00»"
+     ],
+     "note": "Il documento che la chiama collaudo dice «probabilmente» e rimanda a una conferma delle linee, che non trovo. Con 12,68 GiB e 6 run dentro è la cartella più grande della bozza «collaudo», quasi la metà dei 25 GiB. Nessun decisioni.md, registro o ricevuta che la nomini. Prima di lasciarla scadere serve la conferma della linea. Se la classe «collaudo» è solo un'ipotesi, andrebbe corretta in «da chiarire»."
+    },
+    {
+     "nome": "w1cat_1510",
+     "che_cosa_e": "Non trovato nei documenti letti. È citata come collaudo in elenco_scratch.md:62. Alla riga 158 compare invece come sorgente da cui si rifà la cache `w1sel_1610`.",
+     "linea_o_periodo": "Ottobre (il nome suggerisce il 15/10, ma è una deduzione dal nome); la cache `w1sel_1610` è indicata come «ottobre».",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Dipendente indicato dal documento: la cache `w1sel_1610`, che insieme a `w1arm` e `w1cal` pesa 6,2 GiB e si rifà da `runs/w1arm`, `runs/w1cal`, `runs/w1cat_1510`. Non so se la dipendenza da `w1cat_1510` sia davvero esercitata, perché la riga non separa le tre sorgenti.",
+     "costo_per_rifarlo": "non scritto",
+     "verdetto": "dubbio",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:158 «`w1arm`, `w1cal`, `w1sel_1610` | 6,2 | ottobre | `runs/w1arm`, `runs/w1cal`, `runs/w1cat_1510` | non scritto»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:62 «collaudi (`w1cat_1510`, `w1gd_1410`, ... ) | varie | no | probabilmente sacrificabili: lo conferma ogni linea»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:33 «`w1cat_1510` | 2.54 | 13 | 2 | 2026-11-12 | collaudo | 0.00»"
+     ],
+     "note": "La bozza la mette in «collaudo», ma lo stesso elenco_scratch.md la elenca (riga 158) come sorgente di una cache. Le due righe si contraddicono: la classe «collaudo» non è provata. Il dossier di `w1cat_1510` contiene solo righe di elenco_scratch.md, nessuna di decisioni.md o del registro."
+    },
+    {
+     "nome": "w1pf_1510",
+     "che_cosa_e": "Non trovato nei documenti letti. I documenti la nominano solo nell'elenco dei collaudi.",
+     "linea_o_periodo": "Ottobre (il nome suggerisce il 15/10, ma è una deduzione dal nome). Linea non trovata.",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato.",
+     "costo_per_rifarlo": "non scritto",
+     "verdetto": "dubbio",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:62 «collaudi (`w1cat_1510`, `w1gd_1410`, `w1pf_1510`, ... ) | varie | no | probabilmente sacrificabili: lo conferma ogni linea»",
+      "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/dossier_runs_20261216/w1pf_1510.txt:4 «results/infra/scratch_plan_20261210/elenco_scratch.md: 1 righe»"
+     ],
+     "note": "Nessuna prova che fosse un collaudo, una prova tecnica o un run fallito: l'unica fonte è l'elenco, che scrive «probabilmente». Pesa 1,27 GiB (tabella_decisione3_20261216.txt:38). Per la regola del compito non ammette «sacrificabile»."
+    },
+    {
+     "nome": "w1_psd_0710",
+     "che_cosa_e": "Replica della finestra 1 con la PSD fisica corretta (modello sanity da 28,3 M, tutti i dataset, 2000 passi al massimo, 1 GPU in dbg). Era un collaudo autorizzato.",
+     "linea_o_periodo": "Passo 6, finestra 1, 07-08/10/2026 (GPT).",
+     "i_documenti_lo_dicono_sacrificabile": "si",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Calibrazione e split dello Step 1 stanno altrove (`$WORK/.../results/passo6/step1_0710`) e l'esito è riassunto in `results/passo6/step1_validation_20261008.json`. Non ho trovato nessuna cache o lavoro che parta dal checkpoint. Il «prossimo lavoro» (riga 2203) cita una sonda frozen su «checkpoint scelto», senza dire quale.",
+     "costo_per_rifarlo": "~0,438 GPU-ore (job 59638875, 26 min 16 s). Tetto approvato 0,5 GPU-ore.",
+     "verdetto": "sacrificabile",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2147 «### Collaudi autorizzati: protocollo congelato PRIMA del lancio»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2156-2157 «Replica PSD finestra1: sanity 28,3M ... directory NUOVA `$SCRATCH/wearusfm_runs/runs/w1_psd_0710`. <=0,5GPU-ora.»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2178 «PSD 59638875: COMPLETED, exit0:0, 26min16s ... Criterio2 NON superato»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2192 «PSD~0,438GPUh»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2176 «chiude le verifiche CUDA allora ancora da eseguire, NON quelle di qualità»"
+     ],
+     "note": "Classe «collaudo» confermata. 0,42 GiB. Il criterio 2 (attesa sui dati 3,394% contro il 2%) non è superato, ma è un criterio sul loader, non sul checkpoint. Esiti già nel repo."
+    },
+    {
+     "nome": "step1_smoke_0710",
+     "che_cosa_e": "Smoke test dello Step 1: modello sanity con `keep_readout=True`, 200 passi e poi un resume 200->201 nella stessa allocazione. Verifica funzionale di CUDA, bf16, checkpointing e RNG.",
+     "linea_o_periodo": "Passo 6, Step 1 sperimentale, 07-08/10/2026 (GPT).",
+     "i_documenti_lo_dicono_sacrificabile": "si",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Gli esiti sono riassunti in `results/passo6/step1_validation_20261008.json`. La calibrazione (59638890) è un job separato e non ne legge il checkpoint.",
+     "costo_per_rifarlo": "~0,239 GPU-ore (job 59641613, 14 min 19 s). Tetto 0,5 GPU-ore.",
+     "verdetto": "sacrificabile",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2164-2166 «Step1 smoke: sanity con keep_readout=True ... cartella NUOVA `$SCRATCH/wearusfm_runs/runs/step1_smoke_0710`»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2169-2170 «Queste prove sono funzionali, non qualita' dell'apprendimento o non-collasso a regime.»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2187 «Smoke59641613: COMPLETED, exit0:0, 14min19s»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2192 «smoke~0,239GPUh»"
+     ],
+     "note": "Classe «collaudo» confermata. 0,42 GiB. Il riepilogo finale copre solo il resume, non l'intero job (riga 2190). Non è una dipendenza, ma lo segnalo."
+    },
+    {
+     "nome": "rvq_diag_channel_0410",
+     "che_cosa_e": "Diagnostica autorizzata da Simone. Parte dai pesi del sanity e fa circa 600 passi in cui la testa RVQ impara su finestre nascoste per canale (non slab). Serve a capire se il problema dell'ancora RVQ sono gli slab o i codici.",
+     "linea_o_periodo": "Passo 6, 04/10/2026.",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Il verso è invertito: la diagnostica legge il checkpoint del sanity (`--init-from`), che è «da tenere» (`sanity_0410`). L'esito della diagnostica non l'ho trovato nei passaggi letti.",
+     "costo_per_rifarlo": "Massimo 0,5 GPU-ore (4 ore locali), tetto dichiarato. Consuntivo non trovato.",
+     "verdetto": "sacrificabile",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:1679-1681 «Diagnostica autorizzata da Simone ... `--rvq-targets channel`, solo diagnostica: v10 §6.3 lo esclude dal training»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:1684-1685 «costo massimo 0,5 GPU-ora = 4 ore locali ... Cartella `$SCRATCH/wearusfm_runs/runs/rvq_diag_channel_0410`»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:1680 «partendo dai pesi del sanity (`--init-from` del suo checkpoint, che si legge e non si tocca)»"
+     ],
+     "note": "È una prova tecnica a tempo, quindi la classe «collaudo» regge. Verdetto un po' più debole degli altri perché non ho letto l'esito né una dichiarazione che il lavoro sia chiuso. Il checkpoint del sanity (`sanity_0410`) NON va toccato. 0,47 GiB."
+    },
+    {
+     "nome": "infra1_ddp_1210",
+     "che_cosa_e": "Non trovato nei documenti letti. Compare solo nell'elenco dei collaudi.",
+     "linea_o_periodo": "Non trovato (il suffisso 1210 potrebbe indicare il 12/10, ma è una deduzione dal nome).",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato.",
+     "costo_per_rifarlo": "non scritto",
+     "verdetto": "dubbio",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:62 «collaudi (... `rvq_diag_channel_0410`, `infra1_ddp_1210`, `*_collaudo`) | varie | no | probabilmente sacrificabili: lo conferma ogni linea»",
+      "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/dossier_runs_20261216/infra1_ddp_1210.txt:4 «results/infra/scratch_plan_20261210/elenco_scratch.md: 1 righe»"
+     ],
+     "note": "Nessuna prova che fosse un collaudo. Il nome fa pensare a un test infrastrutturale DDP, ma non lo dedurrei. Pesa 0,42 GiB (tabella_decisione3_20261216.txt:44)."
+    },
+    {
+     "nome": "pilot_obiettivi_collaudo",
+     "che_cosa_e": "I documenti letti non la nominano: il dossier dice 0 passaggi. Il nome fa pensare a un collaudo del pilot degli obiettivi, ma è una deduzione.",
+     "linea_o_periodo": "Non trovato nei documenti letti.",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. La cache `pilot_obiettivi_20261024` (20,2 GiB) si rifà da `runs/pilot_obiettivi`, non da questa cartella.",
+     "costo_per_rifarlo": "non scritto",
+     "verdetto": "dubbio",
+     "prove": [
+      "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/dossier_runs_20261216/pilot_obiettivi_collaudo.txt:1 «# Passaggi che nominano `pilot_obiettivi_collaudo` ...» (nessuna riga sotto)",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:153 «`pilot_obiettivi_20261024` | 20,2 | ottobre | `runs/pilot_obiettivi` | non scritto»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:62 «`*_collaudo`» (solo il carattere jolly nell'elenco)"
+     ],
+     "note": "Il nome compare solo come jolly `*_collaudo`. Ho letto soltanto il dossier e le sezioni indicate, non ho una ricerca su tutto il repo. Pesa 2,54 GiB, 16 file, 2 run (tabella_decisione3_20261216.txt:31). Per ora non c'è prova né di collaudo né di dipendenti."
+    },
+    {
+     "nome": "w1arm_collaudo",
+     "che_cosa_e": "Collaudo dei bracci dell'obiettivo (`w1arm-collaudo-v1`): due job da Simone, JEPA-only (61607555) e ancore-only (61607561), 4 GPU e 30 min in dbg, sul checkout `w1cal-20261016`.",
+     "linea_o_periodo": "Finestra 1, bracci dell'obiettivo, 21/10/2026 (la riga del registro è di Claude).",
+     "i_documenti_lo_dicono_sacrificabile": "si",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Esiti e criteri sono nel repo (`results/infra/w1arm_20261021/collaudo/`). I sei run veri stanno in `runs/w1arm` (da tenere), che il 21/10 era «assente» e quindi è una cartella diversa da questa.",
+     "costo_per_rifarlo": "2,39 GPU-ore (due job, 8 criteri su 8 ciascuno).",
+     "verdetto": "sacrificabile",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/claude_GPT_shared:2558 «cartelle `runs/w1arm_collaudo/` e `runs/w1arm/` assenti»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/claude_GPT_shared:2568 «`W1ARMC-JEPA-only-30M-s0-j01` = job 61607555 (`boost_qos_dbg`, 4 GPU, 30 min)»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/claude_GPT_shared:2577 «Collaudo `w1arm-collaudo-v1`: 61607555 (JEPA-only) e 61607561 (ancore-only) COMPLETED, 8 criteri su 8 ciascuno; 2,39 GPU-ora»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/claude_GPT_shared:2575 «Collaudo dei bracci SUPERATO»"
+     ],
+     "note": "Classe «collaudo» confermata dal registro. Dato di cautela: la voce del registro scrive `runs/w1arm_collaudo/`, e non ho letto che i checkpoint del collaudo siano stati riusati. 2,54 GiB, 2 run."
+    },
+    {
+     "nome": "pilot_posa_collaudo",
+     "che_cosa_e": "I documenti letti non la nominano: il dossier dice 0 passaggi. Il nome fa pensare a un collaudo del pilot posa, ma è una deduzione.",
+     "linea_o_periodo": "Non trovato nei documenti letti.",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Le cache `results/pilot_posa` (14,1 GiB), `pose_slots_20261102` (8,2 GiB) e `pilot_posa_20261026` (9,7 GiB) si rifanno da `runs/pilot_posa`, non da questa cartella.",
+     "costo_per_rifarlo": "non scritto",
+     "verdetto": "dubbio",
+     "prove": [
+      "/Users/simonebenatti/wearusfm_local/scratch_plan_20261210/dossier_runs_20261216/pilot_posa_collaudo.txt:1 «# Passaggi che nominano `pilot_posa_collaudo` ...» (nessuna riga sotto)",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/results/infra/scratch_plan_20261210/elenco_scratch.md:147 «`results/pilot_posa` | 14,1 | ottobre | `runs/pilot_posa` | 0,67 GPU-ore per estrazione»"
+     ],
+     "note": "Come `pilot_obiettivi_collaudo`: compare solo come jolly `*_collaudo` (elenco_scratch.md:62). 1,27 GiB, 1 run. Nessuna prova di collaudo né di dipendenti."
+    },
+    {
+     "nome": "w1_collaudo_0710",
+     "che_cosa_e": "Primo collaudo della configurazione della finestra 1: tutte le regole insieme, manifest v1.1, tutti i dataset, preset `sanity` da 28,3 M, 2000 passi al massimo (fermato al 625 dal limite di tempo).",
+     "linea_o_periodo": "Passo 6, finestra 1, 07/10/2026.",
+     "i_documenti_lo_dicono_sacrificabile": "si",
+     "chi_dipende_dai_checkpoint": "Nessuno trovato. Riassunto e criteri sono in `results/passo6/w1_collaudo_59624004.json`, le metriche complete sul Mac in `~/wearusfm_local/reports/w1_collaudo_0710/`. Il registro scrive che i checkpoint restano nella cartella del run, senza dire che qualcuno li usi.",
+     "costo_per_rifarlo": "~0,44 GPU-ore (job 59624004, 26 min 17 s). Tetto 0,5 GPU-ore.",
+     "verdetto": "sacrificabile",
+     "prove": [
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2081 «## Collaudo della configurazione della finestra 1»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2087-2088 «Cartella `$SCRATCH/wearusfm_runs/runs/w1_collaudo_0710`»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2102-2103 «metriche complete sul Mac (`~/wearusfm_local/reports/w1_collaudo_0710/`), checkpoint su Leonardo nella cartella del run»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/decisioni.md:2101 «Costo: ~0,44 GPU-ora»",
+      "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/claude_GPT_shared:237 «~0,44 GPU-ora (passo 6: ~11,4 su 100)»"
+     ],
+     "note": "Classe «collaudo» confermata. 0,42 GiB. Criterio (2) non superato (3,59% contro il 2%), ma riguarda il dataloader, non il checkpoint."
+    }
+   ],
+   "osservazioni_generali": "Quattro cartelle su undici hanno la prova di essere state collaudi o prove tecniche, senza dipendenti trovati: `w1_collaudo_0710`, `w1_psd_0710`, `step1_smoke_0710`, `w1arm_collaudo`. Anche `rvq_diag_channel_0410` è una prova tecnica a tempo, ma di essa non ho letto l'esito, quindi il verdetto è più debole. Insieme pesano circa 4,3 GiB (0,42+0,42+0,42+2,54+0,47), meno di un quinto dei 25 GiB della classe «collaudo». Le altre sei restano senza prova: `w1gd_1410` (12,68 GiB), `w1cat_1510` (2,54), `w1pf_1510` (1,27), `infra1_ddp_1210` (0,42), `pilot_obiettivi_collaudo` (2,54) e `pilot_posa_collaudo` (1,27). Per tutte l'unica fonte è elenco_scratch.md:62, che scrive «probabilmente sacrificabili: lo conferma ogni linea», e nessuna conferma l'ho trovata. Per `pilot_obiettivi_collaudo` e `pilot_posa_collaudo` il nome compare solo come jolly `*_collaudo`, e i dossier dicono 0 passaggi. Il caso più rilevante è `w1cat_1510`: elenco_scratch.md:158 la indica come sorgente della cache `w1sel_1610`, quindi la classe «collaudo» della bozza si contraddice con lo stesso documento. Non ho letto l'esito di `rvq_diag_channel_0410` né i rapporti in `rapporti_agenti/`, perché non ho avuto modo di elencare la cartella con il solo Read e non conoscevo i nomi dei file. Per questo `w1gd_1410`, `w1pf_1510` e `infra1_ddp_1210` potrebbero avere prove nei rapporti che non ho visto. Ho letto in intero elenco_scratch.md e i passaggi di decisioni.md e claude_GPT_shared indicati dai dossier. Non ho ricercato il nome delle cartelle nel resto dei documenti: le affermazioni «nessun dipendente trovato» valgono solo per i passaggi dei dossier e per elenco_scratch.md (sezioni B e G). Costi: i consuntivi sono scritti solo per `w1_collaudo_0710` (~0,44 GPU-ore), `w1_psd_0710` (~0,438), `step1_smoke_0710` (~0,239) e `w1arm_collaudo` (2,39); per `rvq_diag_channel_0410` c'è solo il tetto di 0,5 GPU-ore. In totale i cinque rifacimenti costerebbero circa 3,5-4 GPU-ore.\""
+  },
+  {
+   "cartelle": [
+    {
+     "nome": "scaling_300m_20261104",
+     "che_cosa_e": "Linea 1 (scaling 30M/300M). Training fresco del 300M a 5.000 update (job 63532932, 16,40 GPU-ore, 292 M parametri, 4 GPU) usato per lo screening a 5.000, poi le continuazioni v1-v3 verso 19.618. Nella stessa cartella sta anche il checkpoint tecnico del collaudo S3 (500 update). Il dossier non dice quali dei 4 run della tabella siano quali: l'associazione ai 4 run non e' provata.",
+     "linea_o_periodo": "Linea 1, scaling 300M, 04-06/11/2026",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Cache `results/scaling_300m_20261105` (13,9 GiB): «300M a 5.000, senza copia», da rifare dal checkpoint a 5.000 (elenco_scratch.md:148). `results/scaling_300m_20261104` (20,0 GiB): le cache di `evaluation19618_v1` si rifanno dal 19.618 gia' su WORK (elenco_scratch.md:145), quindi non dipendono da questa cartella. Nessun altro lavoro futuro trovato che richieda il checkpoint a 5.000; non ho trovato scritto se le continuazioni siano partite da quel checkpoint o da un training nuovo.",
+     "costo_per_rifarlo": "Training a 5.000: 16,401111 GPU-ore e 131,208889 core-ore (shared:5964). Estrazioni/cache dai 5.000: 4,85 GPU-ore + 38,8 core-ore (elenco_scratch.md:148). Continuazione fino a 19.618: tetto 59 GPU-ore (elenco_scratch.md:55); il consuntivo non l'ho trovato.",
+     "verdetto": "da_tenere",
+     "prove": [
+      "results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:23 - «`scaling_300m_20261104` | 26.17 | 42 | 4 | 2026-11-12 | da tenere | 8.71» (GiB, file, run, ultimo accesso, classe, gemelli su WORK)",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:55 - «**300M a 5.000 senza copia**; tetto della continuazione 59 GPU-ore»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:55 - «solo il 19.618 della v3 ✔ (`archive_plan.json`)»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:148 - «`results/scaling_300m_20261105` | 13,9 | 1 | **300M a 5.000, senza copia** | 4,85 GPU-ore + 38,8 core-ore»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:145 - «dal checkpoint 19.618 archiviato su `$WORK`. Log e ricevute delle continuazioni v1-v3 non si rifanno: le evidenze sono nel repo»",
+      "docs/claude_GPT_shared:5964 - «**16,401111 GPU-ore e 131,208889 core-ore**, entro 22/176»",
+      "docs/claude_GPT_shared:5967 - «due checkpoint da 4.673.783.740 byte»",
+      "docs/claude_GPT_shared:5985 - «Training fresco, nessun resume dal collaudo S3.»",
+      "docs/claude_GPT_shared:5997 - «Checkpoint tecnico non scaricato né usato»",
+      "docs/claude_GPT_shared:5992 - S3 63527446 «COMPLETED0:0», 1,798889 GPU-ore; quindi il collaudo S3 e' un passo tecnico, ma separato dal run scientifico",
+      "CLAUDE.md (contesto di sessione), sezione linea 1 - «Lo screening a 5.000 (14 fit, sei aggregati e un confronto, tetto 310 core-ore CPU) e' concluso e accettato nella review GPT 5e15009»"
+     ],
+     "note": "Classe della bozza «da tenere» sostanzialmente corretta: il 300M a 5.000 non ha copia e le sue cache (13,9 GiB) si rifanno solo da li'. Possibile alleggerimento: il checkpoint tecnico del collaudo S3 e' un collaudo (shared:5985, 5997) e probabilmente sacrificabile, ma i documenti letti non dicono in quale dei 4 run ne sta ne quanto pesa, e senza `ls` non posso separarlo. I gemelli su WORK (8,71 GiB = due file da 4,35 GiB) sono piu' del solo 19.618 della v3 citato da elenco_scratch.md:55: il confronto e' per nome e byte, non per sha256, e non e' chiaro quali due file siano. Da riverificare con la lettura dei pesi file per file. Posso solo proporre una scelta parziale (tenere il run a 5.000 e le continuazioni non copiate; scartare il collaudo) dopo `ls`."
+    },
+    {
+     "nome": "scaling_49046_20261118",
+     "che_cosa_e": "Linea 1: 300M a 39.237 e 49.046 update. Due checkpoint da 4,67 GB l'uno, gia' archiviati su WORK.",
+     "linea_o_periodo": "Linea 1, scaling 300M, 18/11/2026",
+     "i_documenti_lo_dicono_sacrificabile": "no",
+     "chi_dipende_dai_checkpoint": "`results/scaling_49046_20261118` (16,4 GiB di cache), da rifare dai checkpoint archiviati su WORK (elenco_scratch.md:146), quindi dipende dalla copia su WORK e non da questa cartella. Lettura scientifica non ancora firmata.",
+     "costo_per_rifarlo": "Cache: 7 GPU-ore prenotate, lettori fino a 400 core-ore (elenco_scratch.md:146). Costo del training di 300M a 49.046: non scritto nei documenti letti.",
+     "verdetto": "da_tenere",
+     "prove": [
+      "results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:25 - «`scaling_49046_20261118` | 17.48 | 24 | 2 | 2026-11-29 | da tenere | 17.41» (17,41 di 17,48 GiB sono gemelli di copie su WORK)",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:54 - «sì, i due checkpoint nell'archivio, 4,67 GB l'uno ✔ (`archive_plan.json`) | il resto del run no»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:146 - «checkpoint archiviati su `$WORK` | 7 GPU-ore prenotate, lettori fino a 400 core-ore; lettura scientifica non ancora firmata»",
+      "docs/claude_GPT_shared:13910-13911 - «i due checkpoint del 300M a 39.237 e 49.046»"
+     ],
+     "note": "Il peso quasi tutto ha gia' il gemello su WORK (17,41/17,48 GiB, per nome e byte, non per sha256: da confermare con sha256 prima di rinunciare). Da copiare resterebbero circa 0,07 GiB (stato e log). Se i gemelli sono confermati, la cartella non pesa sul piano; non e' un collaudo ne' un run fallito. Ultimo accesso 29/11, piu' recente degli altri."
+    },
+    {
+     "nome": "consolidation_20261104",
+     "che_cosa_e": "Linea 2 (e 1): continuazione del 30M T100-G da 19.618 fino a 30.000, 39.237 e 49.046 (job CONSOL-G-30000/39237/49046, concatenati), ingressi della valutazione lunga.",
+     "linea_o_periodo": "Linee 2 e 1, consolidamento, 04-05/11/2026",
+     "i_documenti_lo_dicono_sacrificabile": "no",
+     "chi_dipende_dai_checkpoint": "Valutazione lunga (72 fit): il registro indica `results/consolidation_20261104/continuation/checkpoints` (1,69 GiB) come «ingressi della valutazione lunga», «Da non toccare» (shared:7971). Lettori e caches `consolidation_long_20261105` (19,6 GiB) sono gia' copiati su WORK e verificati (elenco_scratch.md:166).",
+     "costo_per_rifarlo": "Training atteso 25,3521 GPU-ore (decisioni.md:6995); «25,28 GPU-ore» in elenco_scratch.md:53; tetto prima tranche 36,5 GPU-ore/292,17 core-ore.",
+     "verdetto": "da_tenere",
+     "prove": [
+      "results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:34 - «`consolidation_20261104` | 1.76 | 14 | 1 | 2026-11-12 | da tenere | 1.69» (1,69 di 1,76 GiB sono gemelli su WORK)",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:53 - «sì, i quattro passi protetti 19.618, 30.000, 39.237, 49.046 ✔ (`continuation_plan.json`) | il resto del run (stato, log) no; 25,28 GPU-ore»",
+      "docs/decisioni.md:6995 - «training atteso25,3521GPUh»",
+      "docs/decisioni.md:6992-6993 - «Cinque ID: checkout CPU, CONSOL-G-30000/39237/49046-20261104 concatenati»",
+      "docs/claude_GPT_shared:7971 - «**Da non toccare:** `results/consolidation_20261104/continuation/checkpoints` (1,69 GiB, ingressi della valutazione lunga)»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:166 - «`results/consolidation_long_20261105`, 19,6 GiB: copia completa verificata con sha256 il 07/11 (354 file)»"
+     ],
+     "note": "Classe «da tenere» corretta come scelta di contenuto, ma il costo di copia e' praticamente nullo: i 4 passi protetti (1,69 GiB) hanno gia' il gemello su WORK; restano ~0,07 GiB di stato e log. Il gemello e' per nome e byte, non per sha256. Ho trovato un riferimento (shared:7971) a una cartella `results/consolidation_20261104/continuation/checkpoints`, che e' sotto `results/`, non sotto `runs/`: che sia la stessa copia di cui parla la tabella non e' provato."
+    },
+    {
+     "nome": "tokenizer_20261103",
+     "che_cosa_e": "Linea 3 (tokenizer): tre training a 19.618 update dei bracci T25-L, T100-L e T100-G (job 63386315, 63386337, 63386403), 28,36 M parametri, 37,46 GPU-ore in tutto. Checkpoint da 454 MB l'uno, con fixed_eval, pose_panel e metrics.",
+     "linea_o_periodo": "Linea 3, tokenizer, 03/11/2026",
+     "i_documenti_lo_dicono_sacrificabile": "no",
+     "chi_dipende_dai_checkpoint": "`results/tokenizer_evaluation_20261103` (22,9 GiB, da `runs/tokenizer_20261103`); `results/tokenizer_pose_readout_20261103` (2,5 GiB, dalle cache della valutazione, solo CPU); `results/tokenizer_probe_20261103` (0,07 GiB, come sopra; il T100-G 19.618 e' gia' su WORK) (elenco_scratch.md:144, 151, 152).",
+     "costo_per_rifarlo": "Training dei tre bracci insieme: 37,46 GPU-ore (shared:7065); per braccio non scritto (Elapsed circa 3 h 05-3 h 09 su 4 GPU, mio calcolo, circa 12,4-12,6 GPU-ore). Rifare la valutazione: 1,52 + 3,58 GPU-ore (elenco_scratch.md:144); probe 41,9 core-ore.",
+     "verdetto": "da_tenere",
+     "prove": [
+      "results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:29 - «`tokenizer_20261103` | 3.94 | 36 | 3 | 2026-11-12 | da tenere | 0.42»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:56 - «T100-G 19.618 sì (da confermare) | T100-L e T25-L senza copia»",
+      "docs/claude_GPT_shared:7065 - «**37,46 GPU-ore** (Elapsed x 4 GPU) sulle 48 prenotate»",
+      "docs/claude_GPT_shared:7063-7064 - «63386315 T25-L COMPLETED 0:0, 03:04:11 ... 63386337 T100-L COMPLETED 0:0, 03:08:49»",
+      "docs/claude_GPT_shared:7070-7071 - «`checkpoint_step0019618.pt` (454 MB ciascuno) ... stanno in `$SCRATCH/wearusfm_runs/runs/tokenizer_20261103/<braccio>/`: scratch a cancellazione automatica dopo 40 giorni»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:144 - «`results/tokenizer_evaluation_20261103` | 22,9 | 3 | `runs/tokenizer_20261103` | 1,52 + 3,58 GPU-ore»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:152 - «come sopra; T100-G 19.618 è già su `$WORK` | 41,9 core-ore»"
+     ],
+     "note": "Classe corretta: training scientifici completi, nessun collaudo. Il gemello su WORK pesa 0,42 GiB, cioe' un solo checkpoint (probabilmente T100-G, come dice elenco_scratch.md; per nome e byte, non per sha256). Mancano le copie di T100-L e T25-L (circa 3,5 GiB da copiare). Non ho trovato nei documenti letti alcuna lettura scientifica che chiami i bracci T25-L/T100-L sacrificabili. Una nota: il T100-G e' anche la base del 30M poi continuato in `consolidation_20261104`; in quel caso il checkpoint 19.618 del consolidamento e' tra i quattro passi protetti."
+    },
+    {
+     "nome": "logsquare_20261105",
+     "che_cosa_e": "Linea 3: training T100-LQ (variante log-quadratica). Un solo run, 12 file, 1,31 GiB. Nessun passaggio dei documenti nomina la cartella con questo nome in decisioni.md o claude_GPT_shared (dossier: 0 righe in quei due file); la descrizione viene solo da elenco_scratch.md.",
+     "linea_o_periodo": "Linea 3, log-quadratico, 05-07/11/2026",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "`results/logsquare_evaluation_20261105` e `_20261107` (7,6 GiB), da `runs/logsquare_20261105` (elenco_scratch.md:150); elenco_scratch.md:57: «serve a rifare le cache `logsquare_evaluation_*`». Nessun lavoro futuro trovato.",
+     "costo_per_rifarlo": "Training: non scritto nei documenti letti. Valutazione e cache: 1,74 GPU-ore + 13,1 core-ore (elenco_scratch.md:150).",
+     "verdetto": "da_tenere",
+     "prove": [
+      "results/infra/scratch_plan_20261210/decisione3_20261216/tabella_decisione3_20261216.txt:36 - «`logsquare_20261105` | 1.31 | 12 | 1 | 2026-11-12 | da tenere | 0.00» (nessun gemello su WORK)",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:57 - «`logsquare_20261105` (T100-LQ) | 3 | no | serve a rifare le cache `logsquare_evaluation_*`»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:150 - «`results/logsquare_evaluation_20261105` e `_20261107` | 7,6 | 3 | `runs/logsquare_20261105` | 1,74 GPU-ore + 13,1 core-ore»",
+      "results/infra/scratch_plan_20261210/dossier_runs_20261216/logsquare_20261105.txt:4-13 - il dossier contiene solo due file (elenco_scratch.md), nessuna riga di decisioni.md o claude_GPT_shared"
+     ],
+     "note": "Non e' un collaudo ne' un run fallito: il run fallito e' un'altra cartella, `logsquare_20261104` (elenco_scratch.md:62, «(fallito)»), non nel mio gruppo. Sono solo 1,31 GiB senza copia: il costo di copiarla e' piccolo rispetto al rischio. Non ho potuto leggere il costo di training, ne' una voce del registro che dica che il run e' concluso e la lettura firmata (la memoria personale dice conclusa il 07/11, ma non e' un documento del repo e non la uso come prova). Se ne vuole una conferma, serve cercare nel registro la voce di T100-LQ."
+    }
+   ],
+   "osservazioni_generali": "Nessuna delle cinque cartelle e' chiamata collaudo, prova, fallita o sacrificabile nei documenti letti; l'unico collaudo trovato e' S3 (500 update, 1,8 GPU-ore), che sta dentro scaling_300m_20261104 (shared:5985, 5997), ma non so in quale dei 4 run ne' quanto pesi. Quindi nessun verdetto «sacrificabile». Sui gemelli su WORK della tabella: sono per nome e byte, non per sha256 (tabella riga 4: i `checkpoint.pt` «forse uguali»); vale la riserva su tutte. Tre cartelle (scaling_49046, consolidation, parte di tokenizer) hanno gia' quasi tutto il peso su WORK, quindi costano poco da «tenere»: restano da copiare solo scaling_300m (circa 17,5 GiB non gemelli), tokenizer (circa 3,5 GiB) e logsquare (1,31 GiB), a patto di non copiare il collaudo S3. Limiti di questa lettura: i rapporti in `rapporti_agenti/` non erano leggibili (non ho trovato i nomi dei file; `04_altre_linee.json` citato in shared:13901 non esiste in questo worktree), le righe del dossier sono poche e non ho potuto cercare per parola nei documenti interi, quindi altre voci del registro su questi run (per esempio il consuntivo delle continuazioni v1-v3 o la chiusura del T100-LQ) possono esistere e non essere state viste."
+  },
+  {
+   "cartelle": [
+    {
+     "nome": "w1cal",
+     "che_cosa_e": "Campagna di calibrazione del learning rate della finestra 1: 8 run (C1 tre LR a 30M, C2 due run al seme 1, C3 due run a mezzo schedule, C4 un 300M a 6.130 passi), tutti dal checkout congelato w1cal-20261016 (72cf24a). Ogni run e' un training vero, non un collaudo.",
+     "linea_o_periodo": "Linea 1 / finestra 1, ottobre 2026 (16-22/10)",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Cache di feature e sonde 'w1arm, w1cal, w1sel_1610' (6,2 GiB, elenco_scratch.md:158, 'Si rifa' da runs/w1cal'). Nessun lavoro futuro che li richieda trovato nei documenti letti. Le decisioni di C1 (finalisti 1e-4 e 3e-4) e i rapporti sono gia' nel repo (decisioni.md:3514-3520).",
+     "costo_per_rifarlo": "Preventivi scritti (non consuntivi per run): C1 ~61 / 79,5 GPU-ora; C2 ~41 / 53; C3 ~41 / 55; C4 ~25,6 / 35. Calibrazione 144,7 GPU-ora usate su 220 al 22/10. Costo di rifare le cache: 'non scritto'.",
+     "verdetto": "dubbio",
+     "prove": [
+      "docs/decisioni.md:3479 «3 run da 24.523 passi (LR 1e-4, 3e-4, 1e-3, seme 0, 30M, un nodo»",
+      "docs/decisioni.md:3514 «C1 decisa con le regole firmate (selezione 61379881, 19/10/2026 16:21): finalisti 1e-4 e 3e-4»",
+      "docs/decisioni.md:3881 «C4: 300M al LR 1e-4 (C3), 0,25 epoche (6.130 passi»",
+      "docs/decisioni.md:3883 «calibrazione (144,7 usate su 220)»",
+      "docs/decisioni.md:3523 «~41 / 53 GPU-ora (424 ore locali)» (preventivo C2)",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:60 «servono a rifare le rispettive cache di feature»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:158 «`runs/w1arm`, `runs/w1cal`, `runs/w1cat_1510` | non scritto»",
+      "tabella_decisione3_20261216.txt:23 «`w1cal` | 20.18 | 63 | 8 | 2026-11-12 | da tenere»"
+     ],
+     "note": "E' la cartella piu' grossa del gruppo (20,18 GiB). I documenti letti non la chiamano mai collaudo, fallita o sacrificabile: sono run di calibrazione veri con esiti registrati. Non trovo pero' un lavoro futuro che richieda i checkpoint (non c'e' una frase tipo 'servono per X'): l'unico dipendente e' la cache rigenerabile. Non ho verificato se la LR scelta sia stata poi usata altrove ne' se la calibrazione sia dichiarata chiusa/superata da una decisione successiva: da leggere in decisioni.md dopo la riga 3900 se si vuole il verdetto sacrificabile. Non trovo prova per cambiare la classe 'da tenere' in 'sacrificabile'."
+    },
+    {
+     "nome": "w1arm",
+     "che_cosa_e": "I 6 run dei bracci d'obiettivo della finestra 1 a 30M (A, JEPA-only, ancore-only; semi 0 e 1), 98.094 passi, un job da 23 h ciascuno, dal checkout w1cal-20261016. Il documento parla di '4 run sani' completati al 22/10.",
+     "linea_o_periodo": "Linea 1 / finestra 1, ottobre 2026 (training 21-22/10)",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Cache 'readout_canale_20261023' (10,1 GiB, elenco_scratch.md:154, 'runs/w1arm (deduzione)') e cache w1arm/w1cal (6,2 GiB, riga 158). Nessun lavoro futuro che li richieda trovato nei documenti letti.",
+     "costo_per_rifarlo": "Consuntivo scritto: 244,2 GPU-ora per tre run (4 GPU x 20 h 17-20 h 26); gli altri non letti. Rifare le estrazioni del readout: 2,74 GPU-ora + 238,9 core-ore di sonde.",
+     "verdetto": "dubbio",
+     "prove": [
+      "docs/decisioni.md:3743 «6 run (A, JEPA-only, ancore-only, semi 0 e 1), 98.094 passi, un job da 23 h ciascuno»",
+      "docs/decisioni.md:3886 «Consuntivo dei tre run con sacct: 244.2 GPU-ora (4 GPU x 20 h 17-20 h 26)»",
+      "docs/claude_GPT_shared:3509 «estrazioni 2,74 GPU-ora (8 job da 1 A100»",
+      "docs/claude_GPT_shared:3510 «sonde 238,9 core-ore (21 sonde x 8 core»",
+      "docs/claude_GPT_shared:3517 «Il checkout di campagna e le cache su $SCRATCH restano (nessuna cancellazione senza Simone; le cache scadono da sole a 40 giorni)»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:154 «`readout_canale_20261023` | 10,1 | ottobre | `runs/w1arm` (deduzione)»"
+     ],
+     "note": "Non e' un collaudo: il collaudo e' `w1arm_collaudo` (cartella separata, SUPERATO, decisioni.md:3779). Il costo di training e' il piu' alto del gruppo (centinaia di GPU-ora, non il solo 244,2 che copre tre run). Le righe 3514-3518 del registro mostrano che le cache del readout scadono da sole e che nessuno ha deciso di conservarle: segnale debole a favore del sacrificio, ma non una frase che lo dica. Il dossier non contiene alcuna lettura 'conclusa/superata' di w1arm: da non trattare come sacrificabile senza che Simone o la linea 1 lo dichiarino. La dicitura 'da tenere' della bozza non e' provata ne' smentita."
+    },
+    {
+     "nome": "pilot_obiettivi",
+     "che_cosa_e": "Pilot degli obiettivi (finestra 1, 30M): 4 tronchi a 49.046 passi (R0-A, R1-targetA, R2-regione, R5-finestra150) e 4 rami a 1 epoca dal checkpoint 19.618 di ciascun tronco; checkpoint su $SCRATCH/wearusfm_runs/runs/pilot_obiettivi/.",
+     "linea_o_periodo": "Linea 1 / finestra 1, ottobre 2026 (via di Simone 25/10)",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Cache 'pilot_obiettivi_20261024' (20,2 GiB, 'runs/pilot_obiettivi', elenco_scratch.md:153). Il tronco R0 (checkpoint postdecay PILOT-R0-A-30M-s0) e' stato riusato come riferimento per E3 su R0 in pilot_posa (decisioni.md:5101, da dossier pilot_posa). Altro lavoro futuro: non trovato nei documenti letti.",
+     "costo_per_rifarlo": "175,6 GPU-ora attese, tetto 228 (4 tronchi x 48 + 4 rami x 9); R1 consuntivo 38,6 GPU-ora. Costo delle cache: 'non scritto'.",
+     "verdetto": "dubbio",
+     "prove": [
+      "docs/claude_GPT_shared:3441 «Via ai 4 training del pilot degli obiettivi (8 job di comandi_training.txt, 175,6 GPU-ora attese, tetto 228)»",
+      "docs/claude_GPT_shared:3449 «run e checkpoint su `$SCRATCH/wearusfm_runs/runs/pilot_obiettivi/`»",
+      "docs/claude_GPT_shared:3523 «38,6 GPU-ora** contro le 48 prenotate»",
+      "docs/claude_GPT_shared:3652 «puntano al `checkpoint_postdecay.pt` del tronco giusto (`runs/pilot_obiettivi/PILOT-R0-A-30M-s0`»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:58 «`pilot_obiettivi` (4 tronchi a 49.046, 4 rami) | ottobre | no | 48 GPU-ore prenotate per tronco»",
+      "tabella_decisione3_20261216.txt:27 «`pilot_obiettivi` | 10.31 | 68 | 8 | 2026-11-12 | da tenere»"
+     ],
+     "note": "Non e' un collaudo. I collaudi di questo pilot sono `pilot_obiettivi_collaudo` (cartella separata). Il dossier non contiene righe di decisioni.md: la lettura finale del pilot (regola §5 firmata il 24/10) non e' stata da me letta, quindi non so se il pilot sia 'superato'. Costo di rifacimento alto (>175 GPU-ora): la bozza 'da tenere' non e' contraddetta."
+    },
+    {
+     "nome": "pilot_posa",
+     "che_cosa_e": "Seconda ondata del pilot: R3c (ancore + testa di posa su emg2pose, senza JEPA; tronco e ramo) e B19618 (student B, collaudo lungo e continuazione a 19.618 passi); R3c e' il tronco usato per le estrazioni E3.",
+     "linea_o_periodo": "Linea 2 / pilot obiettivi seconda ondata, 26-29/10/2026",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Cache `results/pilot_posa` (14,1 GiB), `results/pose_slots_20261102` (8,2 GiB) e `pilot_posa_20261026` (9,7 GiB): tutte 'runs/pilot_posa' (elenco_scratch.md:147,149,155). B19618 e' usato come riferimento di replica del T25-L della linea 3 (shared:7154), ma lo si e' letto da sonde gia' fatte, non risulta che richieda i checkpoint. Altro lavoro futuro: non trovato.",
+     "costo_per_rifarlo": "Scritto: R3c spesa seconda ondata 40,4 GPU-ora (tetto 132,0); collaudo B 4,23778 GPU-ore; tranche B19618 14,622778 GPU-ore; estrazione E3 0,67 GPU-ore di tetto; cache pose_slots 1,16 GPU-ore + 10,3 core-ore.",
+     "verdetto": "dubbio",
+     "prove": [
+      "docs/claude_GPT_shared:3999 «Spesa della seconda ondata: 40,4 GPU-ora (tetto 132,0 con R3c»",
+      "docs/decisioni.md:5182 «Consuntivo: 3.814s di allocazione, 4,23778 GPU-ore, 33,90222 core-ore»",
+      "docs/claude_GPT_shared:5099 «Tranche: 14,622778 GPU-ore / 26,985 core-ore CPU-only»",
+      "docs/claude_GPT_shared:7154 «T25-L e' la stessa ricetta di B19618 (stesso seme e stream»",
+      "docs/claude_GPT_shared:13119 «B19618 completato dal suo checkout congelato»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:59 «`pilot_posa` (R3c, B19618) | ottobre | no | serve a rifare `pilot_posa`, `pose_slots`»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:147 «`results/pilot_posa` | 14,1 | ottobre | `runs/pilot_posa` | 0,67 GPU-ore per estrazione»",
+      "tabella_decisione3_20261216.txt:30 «`pilot_posa` | 3.87 | 42 | 4 | 2026-11-12 | da tenere»"
+     ],
+     "note": "Il registro (decisioni.md:5540) dice che il training a 19.618 e' completo, la catena conclusa e 'nessun vantaggio misurato' sul trasferimento interno (P1/P2): non e' una dichiarazione di sacrificabile. Il collaudo di R3 e' a parte (`pilot_posa_collaudo`). Cartella piccola (3,87 GiB) con costo di rifacimento noto e non trascurabile (decine di GPU-ora): non trovo prova per cambiare la classe."
+    },
+    {
+     "nome": "step1_ab_0810",
+     "che_cosa_e": "I quattro teacher (endpoint 4000 passi, A e B, due semi) del confronto A/B dello step 1 della finestra 1: training 59726054/55/56/58 e 'frozen' 59766817-25, tutti COMPLETED 0:0.",
+     "linea_o_periodo": "Step 1 / passo 6, ottobre 2026 (A/B 08-09/10)",
+     "i_documenti_lo_dicono_sacrificabile": "no",
+     "chi_dipende_dai_checkpoint": "Trovati dipendenti nei documenti: la diagnostica dello stato iniziale (job 60561493, 14/10) legge `runs/step1_ab_0810` («Sola lettura dei run dell'A/B»), e lo step 2C (rami congelati) parte dai quattro teacher «in `$SCRATCH/wearusfm_runs/runs/step1_ab_0810`». Il file elenco_scratch.md:61 scrive invece «nessuna cache associata trovata»: e' incompleto rispetto a queste due righe. Cache associata: non trovata.",
+     "costo_per_rifarlo": "Consuntivo scritto: 16,7847 GPUh (training 15,2558 + extract 1,5289), 0,1311 core-ora.",
+     "verdetto": "da_tenere",
+     "prove": [
+      "docs/decisioni.md:2338 «Training59726054/55/56/58 e frozen59766817-25 tutti COMPLETED0:0»",
+      "docs/decisioni.md:2343 «Costo reale16,7847GPUh (training15,2558+extract1,5289),0,1311core-oraCPU»",
+      "docs/decisioni.md:2344 «Artefatti esterni in step1_ab_0810»",
+      "docs/decisioni.md:2898 «Sola lettura dei run dell'A/B; rapporto in una cartella nuova»",
+      "docs/claude_GPT_shared:578 «i quattro teacher dell'A/B stanno in `$SCRATCH/wearusfm_runs/runs/step1_ab_0810`»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:61 «nessuna cache associata trovata»"
+     ],
+     "note": "Verdetto cautelare, non forte: i due riusi (diagnostica 14/10 e step 2C) sono del 14/10 e non so se quelle tappe siano chiuse. Il costo di rifacimento e' basso (16,8 GPU-ora) e la cartella piccola (1,71 GiB): conservarla e' economico. Non e' un collaudo: l'esito e' registrato come «Esito promettente per la verifica downstream» (decisioni.md:2342). Se Simone volesse sacrificarla, servirebbe una dichiarazione esplicita: non c'e'."
+    },
+    {
+     "nome": "sanity_0410",
+     "che_cosa_e": "Il 'sanity JEPA vero': un run JEPA di 10.000 passi su emg2qwerty con ancora RVQ accesa, job 59318048, sottomesso il 04/10 (preset 'sanity'). Il suo teacher EMA finale (SHA256 fa7b5a7a...) e' la baseline delle prime sonde dello step 1.",
+     "linea_o_periodo": "Passo 6 / step 1, ottobre 2026 (04/10)",
+     "i_documenti_lo_dicono_sacrificabile": "non_detto",
+     "chi_dipende_dai_checkpoint": "Trovati: collaudo di P1 e P2 sul checkpoint finale del sanity (decisioni.md:1955); prima sonda spettrale frozen con baseline sul teacher EMA finale di `sanity_0410` (decisioni.md:2218); cache `anchor_candidates`, `p1_sanity_0410`, `p2_sanity_0410`, `step1_probe_sanity_0410_0810` (1,7 GiB, elenco_scratch.md:159). Lavori futuri: non trovato.",
+     "costo_per_rifarlo": "Preventivo: ~7 GPU-ora attese, massimo 9 (non e' scritto il consuntivo); cache: 0,37 GPU-ore la prima, 0,92 GPU-ore P1 e P2 insieme, la quarta non scritto.",
+     "verdetto": "dubbio",
+     "prove": [
+      "docs/decisioni.md:1601 «scripts/slurm/sanity_jepa.sbatch ... $SCRATCH/wearusfm_runs/runs/sanity_0410 10000»",
+      "docs/decisioni.md:1604 «~7 GPU-ora attese, massimo 9 GPU-ora»",
+      "docs/decisioni.md:1955 «Collaudo di P1 e P2 sul checkpoint finale del sanity (`$SCRATCH/wearusfm_runs/runs/sanity_0410`)»",
+      "docs/decisioni.md:2218 «Baseline proposta: teacher EMA finale di `sanity_0410`, 10.000 passi»",
+      "docs/claude_GPT_shared:9930 «baseline descrittiva sul checkpoint storico `sanity_0410`»",
+      "results/infra/scratch_plan_20261210/elenco_scratch.md:159 «checkpoint di `runs/sanity_0410` | 0,37 GPU-ore la prima; 0,92 GPU-ore P1 e P2 insieme»"
+     ],
+     "note": "Il nome 'sanity' e il registro lo trattano come una prova tecnica di fattibilita' (preset 'sanity'), ma poi le sue stesse sonde sono state usate come baseline; il registro non lo dichiara superato. 'Checkpoint storico' (shared:9930) e' l'unica indicazione di posizione, non un 'sacrificabile'. E' molto piccolo (0,48 GiB, 1 run): il costo di conservarlo e' trascurabile. Se Simone considera la baseline storica chiusa, e' il candidato piu' vicino al sacrificio del gruppo, ma serve una sua dichiarazione."
+    }
+   ],
+   "osservazioni_generali": "Letti: i sei dossier, la tabella dei pesi (tabella_decisione3_20261216.txt), elenco_scratch.md sezioni B (righe 45-66) e G (138-162), e porzioni di decisioni.md e claude_GPT_shared attorno alle righe dei dossier. Percorsi nelle prove: docs/ e results/ sono relativi a /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/. Non ho letto i rapporti in rapporti_agenti/ ne' le decisioni di chiusura delle linee dopo ottobre.\n\n1) Nessuna delle sei cartelle e' chiamata collaudo, fallita o sacrificabile nei documenti letti: i collaudi di queste linee stanno in cartelle separate (`w1arm_collaudo`, `pilot_obiettivi_collaudo`, `pilot_posa_collaudo`, `w1pf_1510` ecc.). Per la regola data, nessuna delle sei puo' dunque essere 'sacrificabile' con prova.\n\n2) Tutte e sei hanno dipendenti che si rifanno dai loro checkpoint (cache in elenco_scratch.md sezione G). Il costo di rifare le cache e' scritto solo in parte: w1arm/w1cal e pilot_obiettivi 'non scritto'.\n\n3) Un errore dell'elenco_scratch.md: la riga 61 dice che per `step1_ab_0810` 'nessuna cache associata trovata', ma decisioni.md:2893-2898 (diagnostica 14/10) e claude_GPT_shared:578 (step 2C) lo usano come ingresso. Per questo lo segnalo 'da_tenere', in contrasto con l'elenco.\n\n4) Costo di rifacimento, dal piu' basso al piu' alto (solo training, dove scritto): sanity_0410 ~7-9 GPU-ora (preventivo); step1_ab_0810 16,8 GPU-ora; pilot_posa ~40+ GPU-ora (R3c) piu' B; pilot_obiettivi 175,6 attese; w1cal ~170 GPU-ora di preventivi sommati C1-C4 (non consuntivo); w1arm >244 GPU-ora (solo tre run).\n\n5) Pesi dalla tabella: w1cal 20,18 GiB; pilot_obiettivi 10,31; w1arm 6,21; pilot_posa 3,87; step1_ab_0810 1,71; sanity_0410 0,48. Le due cartelle piu' pesanti e piu' vecchie come 'periodo' (w1cal, pilot_obiettivi e w1arm) sono anche le meno documentate come 'ancora necessarie' dopo ottobre. Il dossier non mostra alcun riferimento successivo del registro a w1cal e w1arm dopo il 22/10 oltre alle cache: e' un dato negativo (cercato solo nei dossier forniti, non in tutto il repo), non una prova di 'superato'."
+  }
+ ]
+}

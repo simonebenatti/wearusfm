@@ -1,0 +1,39 @@
+| Dataset | Split | Sessioni | GiB attesi di `data_int16.npy` |
+|---|---|---:|---:|
+| `camargo2021` | pretraining | 17 | 1.14 |
+| `camargo2021` | test | 5 | 0.34 |
+| `capgmyo` | pretraining | 14 | 0.27 |
+| `capgmyo` | test | 4 | 0.08 |
+| `csl_hdemg` | pretraining | 20 | 11.15 |
+| `csl_hdemg` | test | 5 | 2.79 |
+| `emg2pose` | pretraining | 17136 | 61.75 |
+| `emg2pose` | test | 8117 | 28.95 |
+| `emg2qwerty` | pretraining | 1035 | 136.08 |
+| `emg2qwerty` | test | 100 | 12.44 |
+| `grabmyo` | pretraining | 102 | 6.48 |
+| `grabmyo` | test | 27 | 1.72 |
+| `hyser` | pretraining | 192 | 56.92 |
+| `hyser` | test | 48 | 14.19 |
+| `kaifosh` | benchmark | 100 | 13.72 |
+| `ninapro_db10` | pretraining | 36 | 6.89 |
+| `ninapro_db10` | test | 9 | 1.70 |
+| `ninapro_db2` | pretraining | 32 | 3.71 |
+| `ninapro_db2` | test | 8 | 0.93 |
+| `ninapro_db3` | pretraining | 8 | 0.88 |
+| `ninapro_db3` | test | 3 | 0.34 |
+| `ninapro_db4` | pretraining | 10 | 1.22 |
+| `ninapro_db5` | pretraining | 10 | 0.19 |
+| `ninapro_db6` | pretraining | 80 | 3.37 |
+| `ninapro_db6` | test | 20 | 0.85 |
+| `ninapro_db7` | pretraining | 22 | 2.15 |
+| `ninapro_db8` | pretraining | 12 | 1.82 |
+| `putemg` | pretraining | 210 | 14.03 |
+| `putemg` | test | 54 | 3.61 |
+| `zhang2026` | pretraining | 98 | 2.11 |
+| `zhang2026` | test | 26 | 0.56 |
+
+totale benchmark: 13.72 GiB
+totale pretraining: 310.17 GiB
+totale test: 68.49 GiB
+test + benchmark dei dataset che stanno su SCRATCH: 73.69 GiB
+dataset del manifest che non stanno in SCRATCH/data/processed: ['camargo2021', 'capgmyo', 'csl_hdemg', 'grabmyo', 'ninapro_db5', 'putemg'], 41.79 GiB

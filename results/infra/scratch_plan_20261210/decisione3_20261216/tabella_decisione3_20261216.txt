@@ -1,0 +1,76 @@
+file 486; byte 127137136861; GiB 118.41
+WORK: usati 936771612 kB su 1073741824; liberi 130.62 GiB | FAST: usati 1022449196 kB su 1073741824; liberi 48.92 GiB
+collaudi: 11 cartelle, 111 file, 25.00 GiB
+gemelli per nome e byte di copie su WORK: 7 file, 14.75 GiB
+`checkpoint.pt` forse uguali a quei gemelli: 4 file, 13.48 GiB
+
+| Opzione | GiB da copiare | Liberi su WORK dopo |
+|---|---:|---:|
+| tutto | 118.4 | 12.2 |
+| tutto meno i collaudi | 93.4 | 37.2 |
+| meno i collaudi e i 7 gemelli per nome | 78.7 | 52.0 |
+| meno i collaudi e gli 11 gemelli (se sha256 conferma i 4 `checkpoint.pt`) | 65.2 | 65.4 |
+
+| Ultimo accesso | File | GiB |
+|---|---:|---:|
+| 2026-11-12 | 450 | 92.19 |
+| 2026-11-22 | 11 | 4.39 |
+| 2026-11-29 | 20 | 8.76 |
+| 2026-12-02 | 5 | 13.07 |
+
+| Cartella | GiB | File | Run dentro | Accesso piu' vecchio | Classe | Di cui gemelli di copie su WORK (GiB) |
+|---|---:|---:|---:|---|---|---:|
+| `scaling_300m_20261104` | 26.17 | 42 | 4 | 2026-11-12 | da tenere | 8.71 |
+| `w1cal` | 20.18 | 63 | 8 | 2026-11-12 | da tenere | 0.00 |
+| `scaling_49046_20261118` | 17.48 | 24 | 2 | 2026-11-29 | da tenere | 17.41 |
+| `w1gd_1410` | 12.68 | 24 | 6 | 2026-11-12 | collaudo | 0.00 |
+| `pilot_obiettivi` | 10.31 | 68 | 8 | 2026-11-12 | da tenere | 0.00 |
+| `w1arm` | 6.21 | 46 | 6 | 2026-11-12 | da tenere | 0.00 |
+| `tokenizer_20261103` | 3.94 | 36 | 3 | 2026-11-12 | da tenere | 0.42 |
+| `pilot_posa` | 3.87 | 42 | 4 | 2026-11-12 | da tenere | 0.00 |
+| `pilot_obiettivi_collaudo` | 2.54 | 16 | 2 | 2026-11-12 | collaudo | 0.00 |
+| `w1arm_collaudo` | 2.54 | 16 | 2 | 2026-11-12 | collaudo | 0.00 |
+| `w1cat_1510` | 2.54 | 13 | 2 | 2026-11-12 | collaudo | 0.00 |
+| `consolidation_20261104` | 1.76 | 14 | 1 | 2026-11-12 | da tenere | 1.69 |
+| `step1_ab_0810` | 1.71 | 24 | 4 | 2026-11-12 | da tenere | 0.00 |
+| `logsquare_20261105` | 1.31 | 12 | 1 | 2026-11-12 | da tenere | 0.00 |
+| `pilot_posa_collaudo` | 1.27 | 10 | 1 | 2026-11-12 | collaudo | 0.00 |
+| `w1pf_1510` | 1.27 | 12 | 3 | 2026-11-12 | collaudo | 0.00 |
+| `sanity_0410` | 0.48 | 4 | 1 | 2026-11-12 | da tenere | 0.00 |
+| `rvq_diag_channel_0410` | 0.47 | 4 | 1 | 2026-11-12 | collaudo | 0.00 |
+| `step1_smoke_0710` | 0.42 | 4 | 1 | 2026-11-12 | collaudo | 0.00 |
+| `w1_psd_0710` | 0.42 | 4 | 1 | 2026-11-12 | collaudo | 0.00 |
+| `w1_collaudo_0710` | 0.42 | 4 | 1 | 2026-11-12 | collaudo | 0.00 |
+| `infra1_ddp_1210` | 0.42 | 4 | 1 | 2026-11-12 | collaudo | 0.00 |
+
+somma delle cartelle «da tenere»: 93.41 GiB; somma dei collaudi: 25.00 GiB; totale 118.41 GiB
+
+| Fascia | Cartelle | File | GiB | Gemelli per nome (GiB) | `checkpoint.pt` forse gemelli (GiB) | Da copiare: minimo-massimo (GiB) |
+|---|---:|---:|---:|---:|---:|---|
+| novembre (linee in corso) | 5 | 128 | 50.65 | 14.75 | 13.48 | 22.42-35.90 |
+| ottobre (finestra 1 e pilot) | 6 | 247 | 42.75 | 0.00 | 0.00 | 42.75-42.75 |
+| collaudi e prove tecniche | 11 | 111 | 25.00 | 0.00 | 0.00 | 25.00-25.00 |
+
+| Pacchetto | Da copiare se sha256 conferma gli 11 gemelli | Se conferma solo i 7 per nome | Se non ne conferma nessuno |
+|---|---:|---:|---:|
+| novembre + ottobre: GiB da copiare | 65.18 | 78.66 | 93.41 |
+| novembre + ottobre: liberi su WORK dopo | 65.45 | 51.97 | 37.22 |
+| solo novembre: GiB da copiare | 22.42 | 35.90 | 50.65 |
+| solo novembre: liberi su WORK dopo | 108.20 | 94.72 | 79.97 |
+
+dati di test, benchmark ed etichette fermi al 12/11: 52510454365 byte, 48.90 GiB
+| Pacchetto | Da copiare: 11 gemelli confermati | 7 confermati | nessuno | Liberi su WORK dopo: 11 | 7 | nessuno |
+|---|---:|---:|---:|---:|---:|---:|
+| A. checkpoint di novembre | 22.42 | 35.90 | 50.65 | 108.20 | 94.72 | 79.97 |
+| B. A + dati di test | 71.33 | 84.81 | 99.56 | 59.30 | 45.82 | 31.07 |
+| C. A + checkpoint di ottobre | 65.18 | 78.66 | 93.41 | 65.45 | 51.97 | 37.22 |
+| D. A + dati di test + checkpoint di ottobre | 114.08 | 127.56 | 142.31 | 16.55 | 3.06 | -11.69 |
+| solo i checkpoint di ottobre | 42.75 | 42.75 | 42.75 | 87.87 | 87.87 | 87.87 |
+| solo i dati di test | 48.90 | 48.90 | 48.90 | 81.72 | 81.72 | 81.72 |
+FAST: liberi 48.92 GiB; dopo i soli checkpoint di ottobre 6.16; dopo i soli dati di test 0.01
+
+ottobre ridotto a un solo stato finale per run: 20794415674 byte, 19.37 GiB (invece di 42.75)
+| Pacchetto | Da copiare: 11 gemelli confermati | 7 confermati | nessuno | Liberi su WORK dopo: 11 | 7 | nessuno |
+|---|---:|---:|---:|---:|---:|---:|
+| E. A + ottobre ridotto | 41.79 | 55.27 | 70.02 | 88.84 | 75.36 | 60.60 |
+| F. A + ottobre ridotto + dati di test | 90.69 | 104.17 | 118.92 | 39.93 | 26.45 | 11.70 |

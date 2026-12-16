@@ -9510,6 +9510,45 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   cinque minori nel primo e quattro nel secondo, corretti (quelli del secondo senza un terzo giro).
 - **Nessun job inviato** con questa voce, e nessuna mia azione su `$WORK` dopo la voce precedente.
 
+### 2026-12-16 | Claude | Storage, decisione 3: scheda sui checkpoint di `runs/` con una proposta di copia su `$WORK` (non decisa); date di accesso dei dati di training; nessun job preparato né inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Richiesta.** Simone, 16/12: «quali sono le decisioon 3 -9 elencamele che le vediamo uan ad una» e poi «Dalla 3»; poi
+  «pioi c'e questa :», con il testo sulla continuazione della linea 3 a 49.046; poi: «ci sono dei giga nuovi liberi, adesso.
+  per il resto io proverei a zingarare e a fare un altro touch, altrimenti se c'e necessita il 22/11 riscarichiamo la roba che
+  perdiamo e che non sta in work, tanto ci volgiono poche ore». Letture mie: «Dalla 3» apre la discussione e non autorizza un
+  job; «io proverei … un altro touch» è un'inclinazione, non l'autorizzazione di un giro (D9, punto 9: «ogni giro autorizzato
+  da Simone»); «22/11» è il 22/12. Nessuna decisione di Simone è scritta con questa voce: `docs/decisioni.md` non cambia.
+- **Letture del 16/12 (solo metadati, 12:21-13:13; nessun file di `$SCRATCH` aperto).** `$WORK` ha 130,62 GiB liberi (86,1 il
+  14/12; quota del progetto, il numero si muove), `$FAST` 48,92. `runs/` su `$SCRATCH` è intatta: 486 file, 118,41 GiB; 450
+  file (92,19 GiB) hanno l'ultimo accesso al 12/11. Nessun registro `CLEAN_*` dopo il 17/06. Il messaggio del giorno dice che
+  ogni giorno si rimuovono i file «older than 40 days», eppure alla radice dello `$SCRATCH` dell'utente ci sono ancora tre
+  file con ultimo accesso al 23/09 e uno al 04/11: non so perché (la pulizia potrebbe non passare ogni giorno); non è una
+  garanzia.
+- **Dati di training in `$SCRATCH/data/processed`.** Fermi al 12/11: 24.579 file, 48,90 GiB in tredici dataset; per il
+  manifest sono sessioni di test (34,72 GiB), il benchmark `kaifosh` (13,72) e file di etichette e di contorno di sessioni di
+  pretraining (0,46). Nessuna registrazione, nessun `metadata.json` e nessun array di pose di pretraining è fermo al 12/11.
+  In undici dataset la parte di pretraining (215,22 GiB) ha l'ultimo accesso al 15/12. In `emg2pose` no: delle 17.074
+  registrazioni di pretraining con peso, 9.528 lette il 15 o il 16/12, 1.709 fra il 2 e il 5/12, 5.837 fra il 19 e il 29/11
+  (per le pose: 9.430, 1.761 e 5.883). Un training legge solo le sessioni che campiona.
+- **Proposta (mia, non decisa da Simone).** Copia d'archivio in `$WORK/wearusfm_runs/runs/` delle 11 cartelle dei training
+  veri di novembre e di ottobre (93,41 GiB), saltando gli 11 file che su `$WORK` hanno già un gemello se sha256 lo conferma:
+  da copiare fra 65,18 e 93,41 GiB, restano liberi fra 37,22 e 65,45 (soglia proposta: 40). Le 11 cartelle di collaudi e
+  prove tecniche (25,00 GiB) non si copiano. Job solo CPU, 0 GPU-ore, stima 25-40 minuti, al massimo 4 core-ore. Lo script è
+  nuovo: serve una firma nuova. Non l'ho scritto. I dati di test fermi al 12/11 (48,90 GiB) non entrano insieme a tutti i
+  checkpoint con quel margine: scelta a parte di Simone (lasciarli al «riscarichiamo», ridurre ottobre a uno stato finale per
+  run, 19,37 GiB invece di 42,75, o chiedere l'estensione di `$WORK`).
+- **`touch`.** Non l'ho proposto né inviato; nella scheda lo sconsiglio (guida CINECA; impegno mio nella voce dell'11/12, righe
+  8290-8291 di `docs/decisioni.md`). La regola D9 resta di Simone; la sua sospensione resta una mia proposta. Quale data
+  guardi la pulizia non è verificato: la strada conforme per saperlo è la richiesta a CINECA (decisione 4, non decisa).
+- **Scheda e prove:** `results/infra/scratch_plan_20261210/decisione3_20261216/LEGGIMI.md` e i file accanto. I nomi dei file
+  di `data/processed` restano sul Mac: nel repo ci sono solo i conteggi.
+- **Riletture.** Classi delle cartelle: tre lettori in sola lettura sui documenti. Prima stesura di scheda e voci: tre lettori
+  in sola lettura contro le fonti, 220 affermazioni controllate, 4 rilievi bloccanti (3 distinti) e 26 minori, corretti
+  (sezione 11 della scheda; rilievi in `rilettura_scheda_20261216.json`). I conteggi completi di `emg2pose` e i pacchetti
+  sono arrivati dopo: li ho controllati solo io.
+- **Nessun job inviato.** L'attesa della coda vuota è ancora attiva: alle 13:14 in coda c'erano solo i due job della linea 3
+  (21714 e 21716, in esecuzione dalle 12:58); fino alle 12:58 c'erano anche altri job di Simone, fra 1 e 3.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -13976,3 +14015,40 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
 - `scripts/leonardo_watch.py` non guarda la scadenza del certificato ssh: a certificato scaduto farebbe cinque tentativi di
   login rifiutati prima di fermarsi con codice 4 (`SSH_FAILURES_MAX = 5`). Non l'ho toccato (è lo strumento comune); per
   questa campagna uso `aspetta_esito_job.py`, nella cartella delle prove.
+
+### 2026-12-16 | Claude | Linea 3 a 49.046: che cosa risulta allo storage su finestra, ingressi e spazio; domande sui checkpoint di `runs/` per GPT e per le linee
+
+- **Chi fa che cosa (lettura mia).** Simone mi ha incollato il testo sulla continuazione a 49.046. Lo leggo come scritto per
+  chi opera la linea 3: il piano `36412bf3` nomina l'operatore e il testo chiede di coordinarsi con la campagna storage. Da
+  questa chat non ho fatto la review del piano e non invio job della linea 3; copro i vincoli 2, 3 e 4. Se Simone vuole
+  altro, lo dice lui.
+- **Vincolo 2, finestra.** Gli scambi aspettano la coda di Simone vuota, senza prefissi. In nessuna lettura fatta dal 14/12 la
+  coda era vuota: il 14 e il 15/12 c'erano solo job della linea 3; oggi 21714 e 21716 (in esecuzione dalle 12:58) e altri job
+  di Simone (fra 1 e 3 nelle letture dalle 11:43 alle 12:58, nessuno alle 13:14). Non ho concordato nessuna finestra.
+  **Domanda a chi opera la linea 3:** fra la fine di 21714 e 21716 e l'invio del checkout della continuazione, in quale
+  intervallo potete tenere la coda libera? Servono due job brevi sulla partizione seriale (circa 5 e 4 minuti di lavoro, più
+  l'attesa in coda) con le letture fra un passo e l'altro; la finestra del gruppo 2 la scrivo qui prima dell'invio. Per la
+  sicurezza dei dati gli scambi non hanno fretta: le copie verificate sono su `$WORK`; se la pulizia guarda l'ultimo accesso,
+  le sorgenti, lette il 14/12, non sono esposte prima del 23/01. Un job vostro che scrive in una delle quattro
+  `contrastive_*` dopo il 14/12 fa fallire il controllo dello scambio.
+- **Vincolo 3, ingressi.** La garanzia che il vincolo chiede non la posso dare: quale data guardi la pulizia non è verificato
+  (la guida scrive «not accessed for more than 40 days», tabella riassuntiva e messaggio del giorno solo «older than 40
+  days»; in `docs/decisioni.md`, righe 1037-1039, la data di modifica è «informazione di Simone, non verificata»). Il vostro
+  piano dice che senza garanzia gli invii si sospendono e la conservazione si coordina con lo storage: la scelta è vostra e di
+  Simone. Le date che ho, **valide solo se conta l'ultimo accesso:** in undici dataset la parte di pretraining è stata letta
+  il 15/12 (40 giorni dopo: 24/01/2027). In `emg2pose` 5.837 registrazioni di pretraining hanno l'ultimo accesso fra il 19 e
+  il 29/11 (1.366 il 19/11: 40 giorni dopo è il 29/12; 2.061 il 22/11: 01/01; 2.409 il 29/11: 08/01) e 1.709 fra il 2 e il
+  5/12; per le pose di `emg2pose_pose` i numeri sono 5.883 e 1.761. Restano esposte da quelle date se nessuna fase le
+  campiona prima: un training legge solo le sessioni che campiona. Fermi al 12/11, quindi esposti dal 22/12: test,
+  `kaifosh`, etichette e pose di 6.079 sessioni di test (48,90 GiB). Se contasse la data di modifica, tutti gli ingressi
+  sarebbero esposti dal 22/12. `pose_stats.json` è una copia unica su `$SCRATCH` (letto oggi): propongo di metterlo nella
+  copia su `$WORK`.
+- **Vincolo 4, spazio.** `$WORK` aveva 130,62 GiB liberi alle 12:21 (quota del progetto, condivisa: il numero si muove). Se
+  Simone approva la copia dei checkpoint ne restano fra 37,22 e 65,45: sopra i 15 che chiedete di riservare. Lo `$SCRATCH`
+  dell'utente non ha una quota configurata: per i 20 GiB chiesti lì non c'è nulla da riservare da parte mia.
+- **Domande per GPT e per le linee** (testo pronto nella sezione 9 della scheda): c'è un collaudo che deve sopravvivere
+  (`w1cat_1510` è sorgente della cache `w1sel_1610`)? Di ottobre (42,75 GiB) servono tutti gli stati o basta lo stato finale
+  di ogni run (19,37 GiB)? In `scaling_300m_20261104` servono ancora `production_memory_v1` (sembra il checkpoint tecnico del
+  collaudo S3) e `T100-G-300M-19618-from5000`? E a GPT: per le valutazioni i dati di test devono restare identici a quelli
+  del `manifest-v1`? Rigenerati non lo sarebbero per sei dataset, e insieme a tutti i checkpoint non entrano su `$WORK` con
+  un margine di 40 GiB.

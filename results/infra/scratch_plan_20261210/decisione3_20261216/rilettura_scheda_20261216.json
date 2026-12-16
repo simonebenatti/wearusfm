@@ -1,0 +1,336 @@
+{
+ "nota": "Esiti di tre lettori in sola lettura (16/12/2026) sulla prima stesura della scheda e delle due voci di registro, contro le fonti. I rilievi sono stati applicati nella stesura pubblicata (LEGGIMI.md, sezione 11); numeri di riga e frasi citate si riferiscono alla prima stesura.",
+ "esiti": [
+  {
+   "affermazioni_controllate": 96,
+   "rilievi": [
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 7, punto «Finestra (vincolo 2)»",
+     "affermazione": "fra 1 e 3 nelle letture dalle 11:43 alle 12:28",
+     "fonte": "docs/claude_GPT_shared riga 14017: «fra 1 e 3 nelle letture di oggi dalle 11:43 alle 12:43». Riga 9540-9541: alle 12:43 c'erano i due job della linea 3 e un altro job.",
+     "problema": "La scheda e la voce di registro danno due orari finali diversi (12:28 e 12:43) per la stessa serie di letture della coda. Nei file di prova c'è solo la lettura delle 12:21-12:22 (letture_runs, sezione 5, due job): la serie 11:43-12:43 non si controlla con i file indicati.",
+     "correzione": "Uniformare i due testi allo stesso orario. Se la serie arriva davvero alle 12:43, scrivere «dalle 11:43 alle 12:43» anche nella scheda."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 5, «Costo stimato»; voce di registro riga 9533 («stima 25-35 minuti»)",
+     "affermazione": "Il 14/12 il job di copia ha copiato e verificato 34,8 GiB in 10 minuti e 44 secondi; a quel ritmo qui servono da 25 a 35 minuti.",
+     "fonte": "Aritmetica sui numeri della stessa scheda: 34,8 GiB / 10,73 min = 3,24 GiB/min. Da copiare 65,18 / 78,66 / 93,41 GiB (tabella_decisione3_20261216.txt righe 54-57). Il messaggio del commit ad895cd6 conferma 10 min 44 s. I 34,8 GiB non sono verificabili con i file indicati.",
+     "problema": "A quel ritmo la copia dura circa 20 minuti (65,18 GiB), 24 minuti (78,66 GiB) e 29 minuti (93,41 GiB). L'intervallo 25-35 non discende dal ritmo dichiarato. Si può giustificare solo con il tempo in più degli sha256 sugli 11 gemelli, ma la scheda non lo dice.",
+     "correzione": "«a quel ritmo servono circa 20-24 minuti (fino a 29 se nessun gemello è confermato), più il tempo degli sha256 sui gemelli: stima 25-35 minuti». Oppure cambiare l'intervallo in «20-30 minuti» in scheda e in registro."
+    },
+    {
+     "gravita": "minore",
+     "dove": "Voce di registro riga 9538-9539 (Riletture)",
+     "affermazione": "un giro di tre lettori in sola lettura contro le fonti (esito nella nota in fondo alla scheda)",
+     "fonte": "LEGGIMI.md righe 1-299: l'ultima sezione è la 10 («File di questa cartella»), non c'è nessuna nota con l'esito di una rilettura.",
+     "problema": "La voce rimanda a una nota che nella scheda non esiste (non è un numero). Il rimando è sbagliato finché la nota non viene aggiunta.",
+     "correzione": "Aggiungere la nota con l'esito in fondo alla scheda prima del commit, oppure togliere «(esito nella nota in fondo alla scheda)»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 3.5, tabella degli split del manifest",
+     "affermazione": "`test` | 31,08 GiB",
+     "fonte": "confronto_esposti_manifest_20261216.txt righe 4-19: test = 12,48+14,20+1,71+0,93+0,34+0,85+0,56 = 31,07. Riga 57: totale test 31,91 che comprende emg2pose (0,82, riga 51), quindi 31,09.",
+     "problema": "La somma dei valori arrotondati dà 31,07, quella a partire dal totale 31,91 dà 31,09. Il 31,08 è compatibile (arrotondamento), ma non si ricava da nessuna delle due. Con 31,08+13,72+0,44 = 45,24 il totale torna.",
+     "correzione": "Nessuna correzione obbligatoria. Per chi rifà la somma a mano si può aggiungere «(somme arrotondate: 31,07-31,09)»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 4, fascia Novembre/Ottobre (tabella)",
+     "affermazione": "Novembre 50,65 GiB; Ottobre 42,75 GiB",
+     "fonte": "tabella_decisione3_20261216.txt righe 23-39: somma delle cartelle di novembre arrotondate 26,17+17,48+3,94+1,76+1,31 = 50,66; ottobre 20,18+10,31+6,21+3,87+1,71+0,48 = 42,76. Righe 46 e 50-51: 50,65 e 42,75.",
+     "problema": "Differenza di 0,01 GiB per arrotondamento sulle cartelle. I totali (93,41; 25,00; 118,41) sono coerenti con i byte. È solo una differenza che chi somma a mano troverà.",
+     "correzione": "Nessuna correzione. Facoltativa la nota «somme dei valori per cartella arrotondate: ±0,01»."
+    }
+   ],
+   "confermati_importanti": [
+    "Quote: WORK 936.771.612 kB su 1.073.741.824 kB, liberi 130,62 GiB (136.970.212 kB / 1.048.576). FAST 1.022.449.196 kB, liberi 48,92 GiB. Progetti 20147512 e 22147512 (letture_runs righe 4 e 6).",
+    "runs/ su SCRATCH: 486 file, 127.137.136.861 byte, 118,41 GiB, 80 cartelle, 0 link. Tabella accessi 450/11/20/5 file con 92,19/4,39/8,76/13,07 GiB: somma 486 file e 118,41 GiB. I conteggi 11, 20 e 5 file tornano con l'elenco file per file (righe 203-214, 226-249).",
+    "Date «esposti dal» (accesso + 40 giorni): 12/11 -> 22/12; 22/11 -> 01/01; 29/11 -> 08/01; 02/12 -> 11/01; 15/12 -> 24/01/2027. Tutte corrette.",
+    "Giorni trascorsi: 23/09 -> 16/12 = 84 giorni; 04/11 -> 16/12 = 42 giorni; 23/09 + 40 giorni = 02/11. Corretti. Prima del 06/11 = 16/12 meno 40 giorni, come in letture_pulizia riga 8.",
+    "CLEAN_*: quattro file (24/04, 18/05, 29/05, 17/06/2026), con 0 righe del progetto (letture_runs righe 545-548; letture_pulizia righe 15-18). Radice dello SCRATCH: tre file con accesso 23/09 e uno al 04/11 (letture_pulizia righe 9-10).",
+    "Gemelli su WORK: 4x454.381.728 + 3x4.673.783.740 byte = 14,75 GiB (7 file). Altri 4 checkpoint.pt = 13,48 GiB. Somma 28,23 GiB per 11 file, divisa per cartella come 8,71+17,41+1,69+0,42.",
+    "Tabella 3.5, riga Somma: letti il 15/12 = 3.050 file e 215,22 GiB; fermi al 12/11 = 3.742 file e 45,24 GiB. Rifatte a mano, riga per riga, su letture_processed_atime: tornano.",
+    "120 file con accesso al 02/12: 32 (db2) + 8 (db3) + 80 (db6) = 120, 0,01 GiB in tutto (solo db6 ha 0,01).",
+    "Split del manifest: 13,72 (kaifosh, 100 sessioni) e 0,44 (pretraining: 0,45 meno 0,01 di emg2pose). Sessioni di test 100/48/9/8/3/20/26 su sette dataset: corrette. 31,08+13,72+0,44 = 45,24. File fermi per dataset coerenti con la tabella: 2.484, 181, 200, 63, 24, 10, 15, 60, 22, 21, 662 = 3.742.",
+    "emg2pose: 51.082 file, 1.142 fermi (669 di test + 473 di pretraining), 379 sessioni di test, 283 data_int16.npy, 0,82+0,01 = 0,83 GiB; 6.598 file visti dal campione, di cui 2.670+212 = 2.882 letti il 15 o il 16/12; manifest 17.136+8.117 = 25.253 sessioni. emg2pose_pose: 75.760 file (= 3x25.253 + 1), almeno 16.991 fermi; zhang2026 662 su 858 e kaifosh 200 su 200 coincidono con le letture a find.",
+    "WORK/wearusfm_runs/runs: 41 file, 2.695.804 kB = 2,57 GiB, tre cartelle di ottobre; nessun nome in comune con le 22 cartelle di SCRATCH.",
+    "Fasce sezione 4: file 128/247/111 e cartelle 5/6/11 (somma 22 cartelle) giusti; GiB 50,65/42,75/25,00 con totale 118,41 e da tenere 93,41. Controllati a campione dai byte: w1cal 20,18; pilot_obiettivi 10,31; production_memory_v1 4,36; from5000 4,35; w1gd 12,68; w1cat 2,54; w1pf 1,27; sanity_0410 0,48.",
+    "Opzioni sezione 5: 93,41-14,75 = 78,66; 93,41-28,23 = 65,18; 50,65-14,75 = 35,90; 50,65-28,23 = 22,42. GiB liberi dopo, dai 130,625 GiB reali: 65,45; 51,97; 37,22; 108,20; 94,72; 79,97; 12,22 (118,41). Tutti corretti, a meno di arrotondamenti.",
+    "«Fra 6,7 e 20,2 GiB»: 51,97-45,24 = 6,73 e 65,45-45,24 = 20,21. Corretto.",
+    "Costo massimo: 2 CPU x 2 ore = 4 core-ore. Job linea 3: 21714 e 21716 PENDING con Submit al 15/12 alle 10:21.",
+    "Citazioni di Simone: nelle due voci di registro e nella scheda le frasi (a) e (c) sono alla lettera, errori di battitura compresi. La scheda riporta (b) solo come «pioi c'e questa :». Il testo di (c) coincide fra scheda (righe 27-28) e registro (righe 9516-9518).",
+    "Numeri uguali fra scheda e le due voci di registro: 130,62 (86,1), 48,92, 486 file, 118,41, 450 file 92,19, 215,22, 45,24, 31,08, 13,72, 0,44, 1.142/51.082, 16.991/75.760, 93,41, 65,18-78,66, 51,97-65,45, 25,00, 42,75, 24/01/2027, 15 GiB da riservare. Nessuna differenza, a parte l'orario della coda segnalato sopra."
+   ],
+   "non_verificabili": [
+    "«86,1 il 14/12» di GiB liberi su WORK: nessuno dei file indicati contiene la lettura del 14/12.",
+    "34,8 GiB copiati il 14/12 (solo i 10 min 44 s si leggono nel messaggio del commit ad895cd6 nel contesto, non nei file indicati).",
+    "«Il dataset emg2pose_pose pesa 12,0 GiB in tutto (lettura del 04/12)» e «I tre del 23/09 c'erano anche il 04/12»: servono le letture del 04/12.",
+    "194,67 GPU-ore autorizzate per la linea 3, 1.119,7 GiB di grezzi pubblici, 364 GiB di dati di training, 0,16 GiB della sezione C di elenco_scratch.md, 244,2 e 175,6 GPU-ore, 98.094 passi: i file indicati non contengono queste fonti.",
+    "«4 tronchi a 49.046» per pilot_obiettivi (sezione 4): l'elenco dei file mostra solo checkpoint_step0019618.pt. Il numero 49.046 non si ricava dai file indicati: da controllare nei documenti di consolidamento.",
+    "Numeri di riga di docs/decisioni.md (8286-8287, 8290-8291, 2909-2919 ecc.) e di ../scratch_refresh_20261204/LEGGIMI.md (righe 26-51, 38-39, 48): file non indicati per questo controllo.",
+    "Orario finale «13:00» delle letture: l'ultima lettura nei file indicati finisce alle 12:50:24 (letture_work_runs). Le altre di sicuro rientrano nella finestra, ma la chiusura alle 13:00 non è documentata.",
+    "Serie di letture della coda «fra 1 e 3 job di Simone dalle 11:43»: nessun file della cartella la contiene."
+   ]
+  },
+  {
+   "affermazioni_controllate": 62,
+   "rilievi": [
+    {
+     "gravita": "bloccante",
+     "dove": "LEGGIMI.md della scheda, sezione 6 (`touch`), punto «Posizione mia», riga 223-224",
+     "affermazione": "«comprese le 194,67 GPU-ore appena autorizzate per la linea 3»",
+     "fonte": "/Users/simonebenatti/wearusfm_local/reviews/contrastive_49046_20261216/piano_36412bf3.md:37 «Tetto proposto delle richieste, con checkout | 194,6667»; riga 49 «Si registra la decisione sul tetto incrementale e si acquisisce la review favorevole di Claude prima del deploy»",
+     "problema": "Nel piano la cifra è un tetto PROPOSTO. La decisione sul tetto non è ancora registrata e la review favorevole non c'è. Le sole parole di Simone del giorno non approvano nessun job. La scheda scrive come autorizzata una proposta.",
+     "correzione": "«comprese le 194,67 GPU-ore di tetto proposte nel piano della linea 3 (non ancora registrate né autorizzate)»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 4, paragrafo «Novembre (da tenere)», righe 147-151",
+     "affermazione": "«dentro c'è anche `production_memory_v1`, 4,36 GiB … Nessun documento letto le chiama collaudo o sacrificabili»",
+     "fonte": "classi_cartelle_lettori_20261216.json, riga 175 (osservazioni_generali del secondo gruppo): «l'unico collaudo trovato e' S3 (500 update, 1,8 GPU-ore), che sta dentro scaling_300m_20261104 (shared:5985, 5997)». In letture_runs_20261216.txt righe 184-195 `scaling_300m_20261104/production_memory_v1` contiene `pip_freeze_s3.txt` e `TECHNICAL_ONLY.json`.",
+     "problema": "I lettori hanno trovato che dentro `scaling_300m_20261104` c'è il checkpoint tecnico del collaudo S3. Non sapevano però in quale dei 4 run stesse. I file letti da me indicano `production_memory_v1` (nomi `s3` e `TECHNICAL_ONLY`). La scheda non lo dice e include la cartella nel pacchetto da copiare (93,41 GiB). La frase «nessun documento li chiama collaudo» vale per le cartelle, ma tace sul collaudo S3 che sta dentro la prima.",
+     "correzione": "Aggiungere: «I lettori hanno trovato dentro `scaling_300m_20261104` il checkpoint tecnico del collaudo S3 (500 update, shared:5985 e 5997). `production_memory_v1` ha `TECHNICAL_ONLY.json` e `pip_freeze_s3.txt`: probabilmente è quello, ma non è provato. La conferma spetta alla linea 1.»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 4, paragrafo «Ottobre», riga 154",
+     "affermazione": "«`w1arm` 6,21 (6 run dei bracci d'obiettivo, 98.094 passi)»",
+     "fonte": "docs/decisioni.md:3742-3743 «6 run (A, JEPA-only, ancore-only, semi 0 e 1), 98.094 passi»; righe 3884-3885 «con A s1 e ancore-only s0 / s1 i 4 run sani sono completi». In letture_runs_20261216.txt righe 362-375 i due run JEPA-only hanno un file `STOP` e nessun `checkpoint_postdecay.pt`.",
+     "problema": "I 98.094 passi sono il piano. Dei 6 run, 4 sono arrivati in fondo. I due JEPA-only sono stati fermati con `STOP`.",
+     "correzione": "«6 run pianificati (98.094 passi); 4 completati, i due JEPA-only fermati con STOP»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 4, tabella «Collaudi», riga `w1cat_1510` (riga 164)",
+     "affermazione": "«i suoi checkpoint sono serviti al collaudo della selezione `w1sel` | righe 3239-3241 e 3415»",
+     "fonte": "docs/decisioni.md:3414-3418 (piano e preventivo del collaudo `w1_selezione_v1`, «Nessun job lanciato»); riga 3420 «Collaudo `w1_selezione_v1` autorizzato e lanciato (16/10/2026) … lancia il collaudo su w1cat»",
+     "problema": "La riga 3415 è il preventivo e dice «Nessun job lanciato». Che il collaudo sia partito sui checkpoint di `w1cat` lo dice la riga 3420. Esito del collaudo di selezione: non l'ho letto.",
+     "correzione": "Citare «righe 3239-3241 e 3420» (3414-3415 per il piano). Dire «sono stati usati dal collaudo lanciato il 16/10», senza «serviti» se l'esito non è stato letto."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 6 (`touch`), riga 227",
+     "affermazione": "«Il resto (grezzi, cache, SEEDS) è ciò che Simone stesso dice di poter riscaricare o rifare»",
+     "fonte": "Parole di Simone del 16/12 (c): «riscarichiamo la roba che perdiamo e che non sta in work, tanto ci volgiono poche ore»",
+     "problema": "Simone non nomina grezzi, cache o SEEDS. Dice «la roba che perdiamo e che non sta in work». L'elenco è una lettura della scheda. Le cache si ricalcolano, non si riscaricano. La sezione 2 della scheda lo tratta come lettura mia; qui è scritto come detto da lui.",
+     "correzione": "«Il resto (grezzi, cache, SEEDS) è ciò che, secondo la mia lettura di «riscarichiamo la roba che perdiamo e che non sta in work», Simone sembra disposto a riscaricare o rifare; è la decisione 6, non decisa.»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 8 (Limiti), riga 256",
+     "affermazione": "«A settembre a Simone risultava la data di modifica (informazione non verificata)»",
+     "fonte": "docs/decisioni.md:1037-1039 «Trovato il 01/10/2026 … se il purge a 40 giorni conta dalla data di modifica (informazione di Simone, non verificata)»; scratch_refresh_20261204/LEGGIMI.md:56-57 «(informazione di Simone, non verificata)»",
+     "problema": "Le fonti non dicono «a settembre» e non dicono che a Simone «risultasse» qualcosa. Registrano il 01/10 un condizionale: «se il purge … conta dalla data di modifica (informazione di Simone, non verificata)». Il mese è un'aggiunta senza fonte.",
+     "correzione": "«Nella voce del 01/10 (`docs/decisioni.md`, righe 1037-1039) la data di modifica è riportata come informazione di Simone, non verificata.»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 7, primo punto (riga 240-241), e seconda voce di registro, riga 14017",
+     "affermazione": "Scheda: «fra 1 e 3 nelle letture dalle 11:43 alle 12:28». Registro: «fra 1 e 3 nelle letture di oggi dalle 11:43 alle 12:43»",
+     "fonte": "Prima voce di registro, riga 9540-9541: «alle 12:43 in coda c'erano i due job della linea 3 … e un altro job di Simone». La fonte delle letture (uscite dell'attesa) non è fra i file che ho letto.",
+     "problema": "Scheda e seconda voce danno due orari finali diversi (12:28 e 12:43) per la stessa serie di letture. La prima voce fa pensare a 12:43. Con i file indicati non posso dire quale sia giusto.",
+     "correzione": "Uniformare i tre testi all'orario dell'ultima lettura che si trova nelle uscite dell'attesa (probabilmente 12:43, se la lettura delle 12:43 esiste)."
+    },
+    {
+     "gravita": "minore",
+     "dove": "Prima voce di registro, riga 9538-9539 (voce che comincia a riga 9513)",
+     "affermazione": "«Scheda e voce: un giro di tre lettori in sola lettura contro le fonti (esito nella nota in fondo alla scheda)»",
+     "fonte": "LEGGIMI.md della scheda, righe 1-299: finisce con le sezioni 8, 9 e 10 e non contiene nessuna nota sull'esito della rilettura",
+     "problema": "Il rimando punta a una nota che nel file non c'è.",
+     "correzione": "Aggiungere in fondo alla scheda la nota con l'esito dei tre lettori, oppure togliere «(esito nella nota in fondo alla scheda)» dalla voce."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 7, voce «Ingressi (vincolo 3)», righe 244-248; seconda voce di registro, righe 14021-14027",
+     "affermazione": "«Una garanzia sul comportamento della pulizia non la può dare nessuno: posso dare le date di accesso»",
+     "fonte": "piano_36412bf3.md:47 «occorre che l'operatore confermi la conservazione per l'intera finestra coda + esecuzione … In assenza di garanzia sospendere gli invii e coordinare la conservazione con chi gestisce lo storage»",
+     "problema": "Il vincolo 3 dice che senza garanzia gli invii della linea 3 vanno sospesi. Le due voci non riportano questa conseguenza. È la parte che interessa a chi opera la linea 3.",
+     "correzione": "Aggiungere: «Il piano (vincolo 3) prevede che, senza garanzia, gli invii della linea 3 si sospendano e la conservazione si coordini con chi gestisce lo storage. La decisione spetta a chi opera la linea 3 e a Simone.»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md della scheda, sezione 4, tabella «Collaudi», righe `w1gd_1410` e `pilot_obiettivi_collaudo`",
+     "affermazione": "Cartella «Dove sta scritto»: `docs/decisioni.md`, righe 2909-2919 e 4282-4283",
+     "fonte": "decisioni.md:2909-2919 (protocollo e esito, il nome `w1gd` compare solo in `results/infra/w1gd_20261015.json`, riga 2919); 4282-4283 (sottomissione); gli esiti di R2 e R5 stanno alle righe 4288-4306",
+     "problema": "I rimandi sono corretti e le descrizioni fedeli. Per `pilot_obiettivi_collaudo` le righe indicate sono la sottomissione. Che i due collaudi siano stati eseguiti e superati sta alle righe 4288-4306.",
+     "correzione": "Per `pilot_obiettivi_collaudo` scrivere «righe 4282-4283 (sottomissione) e 4288-4306 (esiti, R2 e R5 superati)»."
+    }
+   ],
+   "confermati_importanti": [
+    "decisioni.md 8286-8287: la regola D9 punto 9 contiene «ogni giro autorizzato da Simone». Righe 8290-8291: la citazione «Claude non propone ne' invia giri di `touch`; la sospensione della regola e' una proposta di Claude (decisione 5 del piano), non ancora decisa da Simone» è alla lettera.",
+    "Le tre frasi di Simone nella scheda (righe 22-28) e nella prima voce di registro (righe 9515-9518) coincidono alla lettera con (a), (b) e (c), errori di battitura compresi. Le letture mie («22/11» è il 22/12; «Dalla 3» non è un via; il touch è un'inclinazione) sono marcate come tali.",
+    "Le 11 righe della tabella «Collaudi» hanno ciascuna un rimando che regge: 1685 (rvq_diag, diagnostica `--rvq-targets channel`), 2096-2102 (w1_collaudo, job 59624004), 2147-2157 (w1_psd, «Collaudi autorizzati»), 2164-2166 (step1_smoke), 2585-2590 (infra1_ddp, job 60150683, «collaudo GPU»), 2909-2919 (w1gd, prova `w1_gpu_dati_v1`), 3197-3198 (w1pf, SUPERATA), 3239-3241 (w1cat, SUPERATO), 3776-3779 (w1arm_collaudo, SUPERATO), 4282-4283 (collaudi di R2 e R5, 1.300 passi, dbg). Il collaudo di R5 è partito per `afterok` sul gate ed è SUPERATO (righe 4299 e 4303-4306).",
+    "I nomi delle cartelle in letture_runs_20261216.txt coincidono con le descrizioni. `pilot_obiettivi_collaudo` contiene PILOTC-R2 e PILOTC-R5. `w1cat_1510` contiene w1cat-T e w1cat-B. `w1gd_1410` contiene data_b32/b64 e tp_100m/tp_300m. `pilot_posa_collaudo` contiene PILOTC-POSA-R3-30M-s0 con `pip_freeze_62429050.txt`.",
+    "`results/infra/pilot_posa/collaudo_r3_dbg_62429050.json`: `steps` 1300, `passed` false, protocollo `w1arm-collaudo-v1`. Il criterio fallito è `posa_discesa`. La descrizione «1.300 passi, non superato» è esatta.",
+    "Cifre di costo: 244,2 GPU-ore per tre run di `w1arm` in decisioni.md:3886 («Consuntivo dei tre run con sacct: 244.2 GPU-ora»). 175,6 GPU-ore attese per `pilot_obiettivi` in decisioni.md:4309, 4312, 4314 e 4318. Entrambe si trovano in decisioni.md.",
+    "elenco_scratch.md riga 158: `w1sel_1610` ha fra le sorgenti `runs/w1cat_1510` (insieme a w1arm e w1cal). Sezione C: circa 0,16 GiB, `pose_stats.json` (7.377 byte) è «ingresso congelato delle sei celle CONTRAST-LONG». Sezione G: le cache si rifanno dai checkpoint di `runs/`. La sezione B riga 62 chiama i collaudi «probabilmente sacrificabili».",
+    "scratch_plan_20261210/LEGGIMI.md sezione 5: «non identico» per il corpus (riga 260), grezzi 1.119,7 GiB «si riscaricano in alcuni giorni» (riga 261), decisione 4 = richiesta a CINECA con bozza `richiesta_cineca.md`. Decisione 6 = rischi dal 22/12.",
+    "scratch_refresh_20261204/LEGGIMI.md: righe 33-35 (touch «or similar methods», «monitored», «restrictions up to a ban»), 38-39 ($FAST permanente), 48 (HOME/PUBLIC/WORK/FAST non toccate), 51 (avviso: modificare gli access times è «highly prohibited»), 29-31 (ultimo accesso contro «older than 40 days»), 53 (`lrd_all_serial` «Budget Free»). La scheda li riporta fedelmente nelle sezioni 3.1, 6 e 8. Il percorso relativo `../../scratch_refresh_20261204/` è giusto.",
+    "piano_36412bf3.md: nomina «Claude «0- leggi le tabelline»» che «gestisce gli invii» (riga 3). Vincolo 2: coda di Simone vuota senza prefissi e finestra del gruppo 2 scritta nel registro prima (riga 46). Vincolo 3: input prima del 22/12 (riga 47). Vincolo 4: almeno 15 GiB netti su WORK (riga 48). Il totale 194,6667 GPU-ore è alla riga 37, come «tetto proposto».",
+    "Le date di esposizione in 3.2 e le loro scadenze sono giuste: 12/11+40 = 22/12, 22/11+40 = 01/01, 29/11+40 = 08/01, 02/12+40 = 11/01, 15/12+40 = 24/01/2027. I 84 giorni dal 23/09 e i 42 dal 04/11 sono giusti.",
+    "La somma delle fasce (50,65 + 42,75 + 25,00 = 118,40 contro 118,41 per arrotondamento; 128 + 247 + 111 file) coincide con tabella_decisione3_20261216.txt. I 14,75 + 13,48 GiB di gemelli tornano con il totale delle cartelle.",
+    "Le descrizioni delle fasce «novembre» e «ottobre» concordano con i lettori. Gli scritti sono in classi_cartelle_lettori_20261216.json e in letture_runs_20261216.txt. Novembre: scaling_300m 300M a 5.000 senza copia, scaling_49046 con 17,41 GiB già su WORK, consolidation 1,69, tokenizer con un solo gemello, logsquare T100-LQ. Ottobre: w1cal 8 run, pilot_obiettivi 4 tronchi e 4 rami, pilot_posa R3c e B19618, step1_ab 4 teacher, sanity_0410."
+   ],
+   "non_verificabili": [
+    "La citazione «con la campagna storage già approvata» (scheda riga 38, voce 2 riga 14013). Viene dal testo che Simone ha incollato sulla linea 3, che non è fra i file indicati. Il piano_36412bf3.md non la contiene.",
+    "Il commit `36412bf3853a19ece1e18445baf4c8a7b77abb15`, il ramo `origin/codex/contrastive-target-windows-20261118` e il percorso `docs/contrastive_49046_plan_20261216.md` (scheda righe 24-26). Con sola lettura di file locali vedo soltanto la copia `piano_36412bf3.md` e non posso controllare lo SHA.",
+    "«86,1 il 14/12» di spazio libero su WORK (scheda riga 10, voce 1 riga 9521). Le letture del 14/12 non sono fra i file indicati.",
+    "Lo scritto «in attesa dal 15/12» dei job 21714 e 21716: la lettura sacct in letture_runs_20261216.txt righe 552-553 dà submit 2026-12-15T10:21, quindi è coerente. Il numero di altri job di Simone in coda e gli orari delle letture dell'attesa (11:43-12:28 o 12:43) non sono verificabili.",
+    "I tempi stimati di 25-35 minuti per la copia proposta: le cifre sono stime. Il ritmo del 14/12 (34,8 GiB in 10 min 44 s) è nel messaggio di commit ad895cd6. A quel ritmo 65-93 GiB danno circa 20-29 minuti, ma lo script nuovo ha un profilo di letture diverso.",
+    "L'attribuzione dei gemelli (7 per nome, 4 `checkpoint.pt` «forse uguali») alle singole cartelle. Dipende da `strumenti/tabella_decisione3.py`, che non ho letto. L'identità dei gemelli resta da provare con sha256, come dice la scheda.",
+    "La frase «La sanzione cadrebbe sull'utente con cui girano tutte le linee» e la lettura sulla cadenza non documentata della pulizia (22/12 non è una scadenza puntuale). Sono giudizi dell'autore.",
+    "Gli esiti della collaudo di selezione `w1_selezione_v1` e dello stato attuale di `rvq_diag_channel_0410`: non li ho letti.",
+    "Il campione di `emg2pose` e `emg2pose_pose`, i conteggi dei file fermi al 12/11 e il confronto con il manifest (scheda 3.5): le fonti sono i file `letture_processed_atime_20261216.txt` e `confronto_esposti_manifest_20261216.txt`, non assegnati a questo controllo."
+   ]
+  },
+  {
+   "affermazioni_controllate": 62,
+   "rilievi": [
+    {
+     "gravita": "bloccante",
+     "dove": "LEGGIMI.md sezione 6, punto «Posizione mia» (riga 224)",
+     "affermazione": "comprese le 194,67 GPU-ore appena autorizzate per la linea 3",
+     "fonte": "/Users/simonebenatti/wearusfm_local/reviews/contrastive_49046_20261216/piano_36412bf3.md riga 37: «Tetto proposto delle richieste, con checkout | 194,6667»; riga 49 (vincolo 5): «Si registra la decisione sul tetto incrementale e si acquisisce la review favorevole di Claude prima del deploy». Le sole parole di Simone del giorno non autorizzano nulla.",
+     "problema": "Il numero è giusto (194,6667) ma è un tetto PROPOSTO dal piano di GPT, non autorizzato. «Appena autorizzate» attribuisce a Simone un'approvazione che non c'è.",
+     "correzione": "«comprese le 194,67 GPU-ore del tetto proposto dal piano di GPT per la linea 3 (non ancora registrato né approvato)»."
+    },
+    {
+     "gravita": "bloccante",
+     "dove": "LEGGIMI.md sezione 6, terzo punto con «Non serve» (riga 227)",
+     "affermazione": "Il resto (grezzi, cache, SEEDS) è ciò che Simone stesso dice di poter riscaricare o rifare.",
+     "fonte": "Parole di Simone del 16/12 (c): «riscarichiamo la roba che perdiamo e che non sta in work». Non dice «rifare», non nomina cache né SEEDS. La stessa scheda a righe 36-37 dice che la decisione 6 resta sua e non è decisa; piano_scratch LEGGIMI.md riga 293: «Rischi dal 22/12 … li accetti per grezzi, cache, diag e SEEDS?» è ancora aperta.",
+     "problema": "Attribuisce a Simone un'accettazione più larga di quella detta (riscaricare vs anche rifare cache e SEEDS) e contraddice righe 36-37.",
+     "correzione": "«Per il resto (grezzi, cache, SEEDS) Simone ha detto solo “riscarichiamo la roba che perdiamo e che non sta in work”; se accettare la perdita di cache e SEEDS è la decisione 6, non ancora presa.»"
+    },
+    {
+     "gravita": "bloccante",
+     "dove": "claude_GPT_shared, seconda voce, riga 14021-14023 (vincolo 3)",
+     "affermazione": "per la regola scritta da CINECA (40 giorni dall'ultimo accesso) non sono esposte prima del 24/01/2027, e ogni training le rilegge",
+     "fonte": "LEGGIMI.md sezione 8 (righe 254-260): «Le date di esposizione valgono se la pulizia guarda l'ultimo accesso… A settembre a Simone risultava la data di modifica… dal 22/12 sarebbe esposto tutto il corpus, anche la parte che i training leggono». scratch_refresh_20261204/LEGGIMI.md righe 29-31: la tabella dice «older than 40 days» e «Quale data del file system usi la procedura non è scritto». letture_pulizia_20261216.txt riga 13: anche il messaggio del giorno dice solo «older than 40 days».",
+     "problema": "A chi opera la linea 3 la data 24/01/2027 è data come esito della «regola scritta da CINECA», con la condizione solo come parentesi. Manca che la fonte non dice quale data conti, che se conta la modifica tutti gli ingressi sono esposti dal 22/12, e che il piano (vincolo 3) chiede una garanzia che qui non c'è. Nella scheda (righe 120-123) la condizione è solo nella sezione 8, lontano dalla frase.",
+     "correzione": "Voce: «Solo se la pulizia guarda l'ultimo accesso (la guida lo scrive; tabella e messaggio del giorno dicono solo “older than 40 days”; a settembre a Simone risultava la data di modifica): in quel caso non sono esposte prima del 24/01/2027. Se conta la modifica, sono esposte dal 22/12. La condizione non è verificata e non posso dare la garanzia che chiede il vincolo 3.» Nella scheda riga 122: «se la pulizia guarda l'ultimo accesso (sezione 8)» al posto di «per la regola scritta da CINECA»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 3.5 e sezione 7; seconda voce riga 14021-14024",
+     "affermazione": "negli undici dataset l'ultimo accesso è del 15/12 / «emg2pose: 1.142 fermi al 12/11»",
+     "fonte": "letture_processed_atime_20261216.txt righe 24-25, 57, 62, 71: ninapro_db2 32 file, db3 8, db6 80 con accesso 2026-12-02 (esposti dall'11/01); righe 19-25: in emg2pose 3.600 dei 6.598 file visti hanno accesso fra 19/11 e 05/12; righe 31-35 stesso per emg2pose_pose.",
+     "problema": "I 120 file del 02/12 sono 32/8/80, cioè quante sono le sessioni di pretraining di db2/db3/db6 nel manifest: probabile un file per sessione. La scheda li cita senza dire che cosa sono né che sono esposti dall'11/01, e la voce dice «15/12» per tutti. Per emg2pose e emg2pose_pose (ingresso della linea 3) esistono esposizioni intermedie (dal 29/12 al 14/01) non dette, mentre si parla solo di 12/11 e 15/12.",
+     "correzione": "Aggiungere: «120 file piccoli di db2/db3/db6 hanno accesso 02/12 (esposti dall'11/01; tipo non guardato). In emg2pose e emg2pose_pose, oltre ai file fermi al 12/11, molti hanno accesso fra 19/11 e 05/12: esposti fra il 29/12 e il 14/01 (conteggio parziale).»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 3.5, tabella dei tipi (riga 118)",
+     "affermazione": "pretraining | 0,44 | solo file che il pretraining non legge: keystrokes.json e prompts.json di emg2qwerty, labels.npz, label_*.txt, sequence_N.csv, metadata.pre_qc_revision.json",
+     "fonte": "confronto_esposti_manifest_20261216.txt righe 21-44: elenca i tipi e le dimensioni, non dice cosa legge il pretraining.",
+     "problema": "Che quei file non siano letti dal pretraining non è in nessuna prova citata. labels.npz e label_*.txt potrebbero servire a linee con ancore/posa o a sonde. La frase è più forte della prova.",
+     "correzione": "«file di etichette e contorno di sessioni di pretraining; che il pretraining non li legga è una mia lettura, non verificata sul codice.»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 3.4 (righe 82, 87-88); prima voce riga 9524",
+     "affermazione": "«Messaggio del giorno: la pulizia automatica è attiva» / «la pulizia non passa a scadenza fissa»",
+     "fonte": "letture_pulizia_20261216.txt righe 12-13: «The automatic cleaning procedure for $SCRATCH is active. Each day all files older than 40 days will be removed.»; righe 3-7: file con accesso 23/09 (e anche modifica 2016 e cambio di stato 23/09) e 04/11 ancora presenti.",
+     "problema": "Si riporta solo «è attiva» e si omette «Each day…will be removed», che è la frase contro cui si legge l'osservazione. «Non passa a scadenza fissa» afferma un meccanismo; la prova sono 4 file senza nome, che potrebbero essere esenti per altro motivo. Il «Non è una garanzia» c'è, ma la lettura è più forte dei dati.",
+     "correzione": "«Il messaggio del giorno dice che ogni giorno i file più vecchi di 40 giorni sono rimossi; eppure 4 file (3 al 23/09, 1 al 04/11, nomi non guardati) li superano e ci sono ancora. Non so perché; non posso dire che il 22/12 sia una data di cui non preoccuparsi.» Nella voce: «la pulizia potrebbe non passare a scadenza fissa» al posto di «non passa»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 6, punto «Non serve, se conta l'ultimo accesso» (riga 225)",
+     "affermazione": "è ciò che dicono i testi di CINECA: sezione 8",
+     "fonte": "scratch_refresh_20261204/LEGGIMI.md righe 29-31 e 56-57: solo la guida scrive «not accessed for more than 40 days»; la tabella riassuntiva dice «older than 40 days»; «Quale data… non è scritto».",
+     "problema": "«I testi di CINECA» al plurale dice più di quanto dicono: uno solo parla di accesso, gli altri sono ambigui.",
+     "correzione": "«è ciò che scrive la guida (la tabella e il messaggio del giorno dicono solo “older than 40 days”): sezione 8»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 4, Novembre (riga 149-150)",
+     "affermazione": "scaling_49046_20261118 17,48 (17,41 già archiviati su $WORK)",
+     "fonte": "LEGGIMI.md sezione 3.3 (righe 71-76) e tabella_decisione3_20261216.txt righe 4-5, 25: per nome e byte sono solo 3 checkpoint (3×4.673.783.740 = 13,06 GiB); gli altri 4,35 GiB sono fra i 13,48 «forse uguali». Il totale 28,23 = 14,75 + 13,48 torna con 17,41 solo se si somma anche quel checkpoint.pt non provato.",
+     "problema": "Alla riga 149 17,41 è presentato come «già archiviati», mentre l'identità dei gemelli non è provata (sezione 8: «la prova è sha256 nel job»); solo i 4 di consolidation (1,69) e i 3 di archive (13,06) sono identici per nome.",
+     "correzione": "«17,41 con un gemello per byte su $WORK (13,06 per nome, 4,35 solo per byte; identità da provare con sha256)»."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 1 punto 2 (riga 14); prima voce righe 9531-9532; seconda voce righe 14028-14029",
+     "affermazione": "da copiare fra 65,18 e 78,66 GiB, restano liberi fra 51,97 e 65,45",
+     "fonte": "LEGGIMI.md sezione 5 riga 184 e tabella_decisione3 righe 56-57: terzo caso, nessun gemello confermato, 93,41 da copiare e 37,22 liberi.",
+     "problema": "L'intervallo riassunto esclude il caso peggiore, anche se la sezione 5 lo riporta. Nemmeno i 7 «per nome» sono provati da sha256. A chi opera la linea 3 si dice «sopra i 15» con un intervallo troppo stretto (il caso peggiore, 37,22, è comunque sopra 15).",
+     "correzione": "«fra 65,18 e 93,41 GiB a seconda di quanti gemelli sha256 conferma; liberi fra 37,22 e 65,45». Nella seconda voce aggiungere: «la quota è del progetto, condivisa con altri utenti: il numero si muove».\n"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 5, ultimo paragrafo (righe 207-212) e sezione 7 «Spazio»",
+     "affermazione": "lascerebbero su $WORK fra 6,7 e 20,2 GiB liberi",
+     "fonte": "piano_36412bf3.md riga 48 (vincolo 4): riservare almeno 15 GiB netti su WORK e 20 GiB su SCRATCH; piano_scratch LEGGIMI.md righe 183-184: soglia di 40 GiB del job firmato, 30 GiB chiesti dal piano della linea 1.",
+     "problema": "Il minimo 6,7 GiB è sotto i 15 GiB che la linea 3 chiede, sotto i 30 della linea 1 e sotto i 40 della soglia dello script firmato: non lo si dice. La proposta della sezione 5 dice «una soglia scritta prima» ma non ne indica il valore. Il vincolo dei 20 GiB su SCRATCH non è ripreso né nella scheda né nella voce.",
+     "correzione": "Scrivere il valore della soglia (per esempio «almeno 40 GiB liberi dopo la copia») e dire che copiare anche i 45,24 GiB di test porterebbe sotto i 15 GiB della linea 3. Nella voce aggiungere i 20 GiB su SCRATCH."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 5, «Costo stimato» e «Che cosa serve prima dell'invio» (righe 199-205)",
+     "affermazione": "0 GPU-ore… al massimo 4 core-ore",
+     "fonte": "CLAUDE.md del progetto: «Ogni richiesta di conferma per un job dichiara il costo stimato in ore locali e in GPU-ora, e quanto resta del budget del passo». piano_scratch LEGGIMI.md riga 179: tetto 8 job e 16 core-ore, quindi il nuovo job è fuori dal tetto firmato.",
+     "problema": "Il costo CPU è dato (4 core-ore, 0 GPU-ore): bene. Manca quanto resta del budget del passo (job e core-ore usati dai primi due) e quanto vincolerebbe una firma nuova; non compare «ore locali». Non ci sono contraddizioni su destinazione e gemelli; «non serve la coda vuota» e «blocca gli scambi» sono coerenti.",
+     "correzione": "Aggiungere «ore locali = 4 al massimo; della campagna dell'11/12 restano X job e Y core-ore (da rileggere in docs/decisioni.md); il nuovo job ha tetto proprio».\n"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 5 (proposta) e sezione 7 «Ingressi»",
+     "affermazione": "pose_stats.json è una copia unica… la metterei nella copia",
+     "fonte": "letture_processed_atime_20261216.txt righe 29-38 e LEGGIMI.md righe 133-134: emg2pose_pose pesa 12,0 GiB, almeno 16.991 file su 75.760 fermi al 12/11; piano_36412bf3.md riga 47: «In assenza di garanzia sospendere gli invii e coordinare la conservazione».",
+     "problema": "Manca una cosa necessaria: la scheda protegge solo pose_stats.json, mentre l'ingresso posa della linea 3 (emg2pose_pose, 12 GiB, entra comodamente su WORK) resta esposto. Nessun testo dice alla linea 3 che, senza garanzia, il suo stesso vincolo 3 prevede di sospendere gli invii.",
+     "correzione": "Nella voce 2: «Non posso dare la garanzia del vincolo 3: per il vostro piano questo vuol dire sospendere gli invii o proteggere gli ingressi. Opzione da decidere: aggiungere alla copia emg2pose_pose (12,0 GiB).» Nella scheda, elencare l'opzione fra quelle della sezione 5."
+    },
+    {
+     "gravita": "minore",
+     "dove": "seconda voce, riga 14016-14020 (vincolo 2)",
+     "affermazione": "Gli scambi non hanno fretta: le nove cartelle hanno la copia verificata su $WORK, e le sorgenti su $SCRATCH sono state lette dal job di copia il 14/12.",
+     "fonte": "piano_scratch LEGGIMI.md righe 49-50: finetune15 sarebbe esposta dal 15/12 «solo se la pulizia guardasse la data di modifica»; piano_36412bf3.md riga 46: la finestra va concordata con la linea 3 e la coda va lasciata libera anche dal nuovo checkout.",
+     "problema": "«Non hanno fretta» vale solo se conta l'ultimo accesso (stessa condizione, non scritta). Inoltre la voce non pone alla linea 3 la domanda che il vincolo 2 richiede (quando tenere la coda libera): il vincolo dice di non inviare il nuovo checkout fino alla chiusura degli scambi, ma 21714 e 21716 sono già in coda dal 15/12 e la coda con loro non sarà vuota.",
+     "correzione": "«Non hanno fretta se la pulizia guarda l'ultimo accesso. Domanda per voi: in quale finestra potete tenere la coda libera, considerato che 21714 e 21716 sono in coda dal 15/12?»"
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md sezione 7, «Finestra» (riga 241-242)",
+     "affermazione": "fra 1 e 3 nelle letture dalle 11:43 alle 12:28",
+     "fonte": "/Users/simonebenatti/wearusfm_local/logs/attesa_coda_vuota_20261214b.txt righe 9-13: altri 2 (11:43), 1 (11:58), 2 (12:13), 3 (12:28), 1 (12:43); il 14/12 e 15/12 altri: nessuno, solo job della linea 3.",
+     "problema": "La scheda si ferma alle 12:28, la voce a 12:43. Intervallo 1-3 giusto in entrambi. Nessuna lettura con coda vuota: confermato, ma le letture sono rade (14/12 23:55, 15/12 10:26, 16/12 dalle 11:43; buchi per certificato).",
+     "correzione": "«dalle 11:43 alle 12:43» (come la voce); e dire che il 14-15/12 la coda conteneva solo job della linea 3."
+    },
+    {
+     "gravita": "minore",
+     "dove": "LEGGIMI.md riga 18 e riga 221",
+     "affermazione": "«è scritto nella voce firmata l'11/12» / «La voce firmata l'11/12 dice: «Claude non propone ne' invia giri di touch…»",
+     "fonte": "docs/decisioni.md righe 8286-8291 e piano_scratch LEGGIMI.md righe 6-8: la firma di Simone riguarda il pacchetto di copia e scambio (8 job); la frase sul touch è di Claude nella stessa voce e dice «non ancora decisa da Simone».",
+     "problema": "Citazione esatta (righe 8290-8291 verificate), ma «voce firmata» fa pensare che Simone abbia firmato anche la frase. È un impegno di Claude, non una decisione di Simone.",
+     "correzione": "«è scritto da me nella voce dell'11/12 (la firma di Simone copre i job di copia e scambio, non questa frase)»."
+    }
+   ],
+   "confermati_importanti": [
+    "Le tre citazioni di Simone sono riportate alla lettera, errori compresi, sia nella scheda (righe 21-28) sia nella prima voce (righe 9515-9517); «Dalla 3» e «proverei… un altro touch» sono dichiarati lettura mia (scheda righe 30-37, voce righe 9518-9520); nessuna decisione attribuita a Simone nella prima voce.",
+    "Il fatto «nessun data_int16.npy e nessun metadata.json di pretraining fermo al 12/11» è sostenuto da confronto_esposti_manifest_20261216.txt: i tipi di pretraining sono solo keystrokes.json, prompts.json, metadata.pre_qc_revision.json, labels.npz, label_*.txt, sequence_N.csv (righe 22-44); emg2pose pretraining solo metadata.pre_qc_revision.json (riga 54). Vale solo per gli undici dataset più emg2pose, e la scheda lo limita così.",
+    "Conteggi coerenti con letture_processed_atime: fermi al 12/11 3.742 file e 45,24 GiB (somme verificate), letti il 15/12 3.050 file e 215,22 GiB; split 31,08 + 13,72 + 0,44 = 45,24; emg2pose 669+473 = 1.142 file; sessioni 8.117 + 17.136 = 25.253; campione emg2pose 6.598 file con 2.670+212 = 2.882 del 15-16/12.",
+    "Date di esposizione aritmeticamente giuste: 12/11+40 = 22/12, 22/11 = 01/01, 29/11 = 08/01, 02/12 = 11/01, 15/12 = 24/01/2027. Il caso 22/12 «non è una scadenza puntuale» ha come base reale letture_pulizia (tre file al 23/09, uno al 04/11, 84 e 42 giorni, ancora presenti) e CLEAN_* fermi al 17/06 con 0 righe del progetto (letture_runs righe 545-548), ed è accompagnato da «Non è una garanzia» in entrambe le voci.",
+    "Sezione 6 sul touch: citazione di decisioni.md righe 8290-8291 e «ogni giro autorizzato da Simone» (righe 8286-8287) esatte; guida CINECA, avviso «highly prohibited», $FAST permanente e «CLAUDE.md dice ancora il contrario» corrispondono a scratch_refresh_20261204/LEGGIMI.md righe 33-35, 38-39, 48, 51, 55-57. Nessuna proposta di touch.",
+    "Quote, numeri di spazio e opzioni: 936.771.612 kB → 130,62 GiB liberi; FAST 48,92; 486 file/118,41 GiB; fasce 128/247/111 file; somme 93,41 + 25,00; gemelli 7 per nome = 14,75 e 4 forse = 13,48 (totale 28,23 con 17,41+8,71+0,42+1,69); tabelle 65,18/78,66/93,41 e liberi coerenti con tabella_decisione3 (scarti di 0,01 per arrotondamento). 21714/21716 inviati il 15/12 (sacct 10:21).",
+    "Vincoli del piano 36412bf3 riportati bene: vincolo 2 (coda vuota senza prefissi, finestra gruppo 2 scritta prima, nessun accordo ancora preso), vincolo 4 (15 GiB su WORK), «Claude «0- leggi le tabelline»» nominato operatore. Nella coda mai vuota dal 14/12 (altri 1-3 il 16/12), il costo 0 GPU-ore e 4 core-ore (2 CPU × 2 h) è dichiarato e la serie «job nuovo, firma nuova, blocca gli scambi finché in coda» è coerente con piano_scratch LEGGIMI.md righe 75-76, 179, 228."
+   ],
+   "non_verificabili": [
+    "Che il ramo origin/codex/contrastive-target-windows-20261118, lo SHA completo 36412bf3853a19ece1e18445baf4c8a7b77abb15 e il file docs/contrastive_49046_plan_20261216.md siano quelli del piano (nessun accesso a git).",
+    "La frase «con la campagna storage già approvata» citata fra virgolette (scheda riga 38, voce riga 14013): non è nel file piano_36412bf3.md né fra le tre citazioni di Simone; proviene dal testo incollato da Simone, che non ho.",
+    "«Scelta di Simone del 14/12» («Aspetta coda vuota»): non è nei file indicati (solo nel commit 59a79daf e nella memoria).",
+    "Quale job abbia letto i dati il 15/12 e chi abbia letto 668 file di emg2pose/emg2pose_pose con accesso al 16/12 (le code mostrano solo job in attesa della linea 3 e «altri»); che «una fase della linea 3 ha girato quel giorno» non è in nessun file letto.",
+    "Che i 120 file del 02/12 siano file di sessioni di pretraining (supposizione dalle coincidenze 32/8/80) e di quale tipo.",
+    "«Ogni training le rilegge»: non è provato che ogni fase tocchi tutti i file di pretraining nel proprio flusso di dati.",
+    "«A Simone l'ho sconsigliato» (voce riga 9534): al passato; la scheda stessa è lo strumento con cui lo sconsiglia. Non verificabile se sia già stato detto in chat.",
+    "Controllo di sha256 dei 7+4 gemelli, classi delle 22 cartelle, 6 lettori, nomi dei file di data/processed (restano sul Mac), letture_work_runs, confronto sul manifest del 15/10: non ho aperto o non posso rifarli.",
+    "Dove stiano e quando scadano i dati di pretraining dei dataset del manifest che non sono fra gli undici né emg2pose (camargo2021, capgmyo, csl_hdemg, grabmyo, ninapro_db5, putemg: 373 sessioni): nessuno dei due testi li copre.",
+    "Budget residuo della campagna (2 job su 8, 0,38 core-ore su 16: dalla memoria, non dai file letti) e la durata stimata 25-35 minuti (dipende dal ritmo del 14/12, 34,8 GiB in 10 min 44 s, non riletto)."
+   ]
+  }
+ ]
+}

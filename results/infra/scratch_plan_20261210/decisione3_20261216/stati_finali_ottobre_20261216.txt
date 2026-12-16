@@ -1,0 +1,28 @@
+| Cartella | Run con `.pt` | File | GiB in tutto | GiB di un solo stato finale per run |
+|---|---:|---:|---:|---:|
+| `w1cal` | 8 | 63 | 20.18 | 9.59 |
+| `w1arm` | 6 | 46 | 6.21 | 2.54 |
+| `pilot_obiettivi` | 8 | 68 | 10.31 | 3.38 |
+| `pilot_posa` | 4 | 42 | 3.87 | 1.69 |
+| `step1_ab_0810` | 4 | 24 | 1.71 | 1.69 |
+| `sanity_0410` | 1 | 4 | 0.48 | 0.47 |
+| Somma | 31 | 247 | 42.75 | 19.37 |
+byte di un solo stato finale per run: 20794415674
+
+w1cal: checkpoint.pt x8, checkpoint_postdecay.pt x7, checkpoint_predecay.pt x7
+w1arm: checkpoint.pt x6, checkpoint_postdecay.pt x4, checkpoint_predecay.pt x4
+pilot_obiettivi: checkpoint.pt x8, checkpoint_postdecay.pt x8, checkpoint_predecay.pt x4, checkpoint_step0019618.pt x4
+pilot_posa: checkpoint.pt x4, checkpoint_postdecay.pt x2, checkpoint_predecay.pt x1, checkpoint_step0019618.pt x2
+step1_ab_0810: checkpoint.pt x4
+sanity_0410: checkpoint.pt x1
+
+pilot_posa/PILOT-POSA-R3-B-30M-s0-20261028: senza postdecay, preso checkpoint.pt
+pilot_posa/PILOT-POSA-R3-B19618-30M-s0-20261028: senza postdecay, preso checkpoint.pt
+sanity_0410/: senza postdecay, preso checkpoint.pt
+step1_ab_0810/A_seed0: senza postdecay, preso checkpoint.pt
+step1_ab_0810/A_seed1: senza postdecay, preso checkpoint.pt
+step1_ab_0810/B_seed0: senza postdecay, preso checkpoint.pt
+step1_ab_0810/B_seed1: senza postdecay, preso checkpoint.pt
+w1arm/W1ARM-JEPA-only-30M-s0: senza postdecay, preso checkpoint.pt
+w1arm/W1ARM-JEPA-only-30M-s1: senza postdecay, preso checkpoint.pt
+w1cal/W1CAL-C4-300M-lr0p0001-s0: senza postdecay, preso checkpoint.pt
