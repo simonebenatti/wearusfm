@@ -7023,3 +7023,16 @@ Nota operativa: il Mac e' andato in sospensione fra le 16:10 e le 18:21 circa; i
 ### 2026-12-02 | GPT linea 2 — proposta di confronto sulla posa reale, da rivedere
 
 Simone ha chiesto «prepara il protocollo per confrontare WearUsFM e TEMPONet sulla posa reale, sulle stesse finestre, e scrivimi il prompt per farlo rivedere a Claude prima del lancio». Disegno in `docs/real_pose_paired_protocol_20261202.md`. Il contrasto primario riguarda la dinamica sui 15 utenti di sviluppo, con MAE assoluto in gradi riportato a parte. Si riusano le predizioni FM e il checkpoint TEMPONet firmato. Stato `REVIEW_REQUIRED`, nessun invio o costo di campagna. Il prossimo passaggio è la review scientifica di Claude 2.
+
+### 2026-12-16 — Linea 2, regola appaiata congelata prima dell’inferenza
+
+Protocollo corretto `d146c50678a6a2ac75ebcfe49936a27942bbba38`; approvazione Claude 2 `e2189596`, registro `c5ba130a`. Simone ha affidato la catena al launcher 2. Stessa posa, stesse finestre, 15 utenti di sviluppo, una sola primaria con TEMPONet grezza. G = 100 × (1 − E_dyn(FM) / E_dyn(TEMPONet)). Bootstrap appaiato di utenti, 2.000 repliche, seed 20261102; percentili 2,5 e 97,5.
+
+| Esito | Regola sui valori non arrotondati |
+|---|---|
+| Vantaggio pratico stimato del FM | G ≥ +2% e limite inferiore IC95% > 0 |
+| Vantaggio pratico stimato di TEMPONet | G ≤ −2% e limite superiore IC95% < 0 |
+| Differenza piccola con direzione risolta | abs(G) < 2% ed entrambi i limiti dallo stesso lato dello zero |
+| Inconclusivo | Ogni altro caso, compreso l’IC che tocca zero |
+
+Per ogni sistema e per la differenza appaiata riportare E_dyn, ρ e r con IC. Se il favorito da G ha correlazione inferiore con IC della differenza interamente da quel lato, conservare l’esito e scrivere «errore centrato minore, correlazione con il movimento minore». Segnalare E_dyn ≥ 1 e divergenze con MAE/EMA come previsto nei §§4–5. La precedente A1 resta chiusa. Il confronto non usa i suoi pesi né nuovi fit.

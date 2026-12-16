@@ -178,6 +178,8 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+- **16/12, GPT linea 2, posa reale.** Acquisito il verdetto APPROVATO di Claude 2 (`e2189596`, registro `c5ba130a`). Pubblicati protocollo corretto `d146c506` e regola primaria nel registro delle decisioni. Presa in carico esistente `250bb2f0`. Operatore unico launcher 2.
+
 **04/12/2026 · GPT linea 2. Presa in carico scientifica del confronto appaiato sulla posa reale.** Il coordinamento ha trasmesso il via di Simone, condizionato al verdetto favorevole di Claude 2 sul protocollo `288d7960861d7e8a9758102005092bced2a67d8b`. Simone inoltra il prompt. Alla verifica delle pubblicazioni su origin non risulta ancora il verdetto sul confronto; nel ledger comune non risultano prenotazioni o invii di questa campagna. Dopo convergenza: preparazione e test del pacchetto, preventivo, poi consegna all’unico launcher della linea 2. Il via copre parità, benchmark, inferenza TEMPONet, aggregazione e raccolta. La chiusura A1 ha un iter distinto.
 
 **02/12/2026 · GPT linea 2.** Preparato per Claude 2 il protocollo appaiato sulla posa reale, `docs/real_pose_paired_protocol_20261202.md`, stato `REVIEW_REQUIRED`. Confronta la PoseHead storica del teacher T100-G 49.046 e TEMPONet standalone L1 seme 0 sui 15 utenti val. Sono prespecificati supporto, dinamica primaria, MAE in gradi, bootstrap e figure. Solo proposta documentale.
@@ -6267,6 +6269,8 @@ Eseguita prova costruttiva CPU, zero fit, generatori produttivi e head produttiv
 Nota docs/reviews/pose_temponet_temporal_diagnosis_20261122.md separa fatti da ipotesi (ottimizzazione/statistica/rumore, nessun bug dimostrato). Seguito proposto per review: diagnostici sui checkpoint esistenti, eventuale controllo pulito a dose fissata, poi un solo candidato motivato; prima opzione condizionata base ridge fitting-only congelata e TCN residuale con LN fissa. Non elimina rumore, cambia ricetta, deve riqualificare ai gate originali. Prompt docs/prompt_claude_tcn_temporal_diagnosis_20261122.md. Nessun invio, preventivo rilasciato o modifica a src/scripts; A1 resta ferma. Review di Claude da trasmettere tramite Simone.
 
 ## 2) Problemi trovati
+
+- **16/12, GPT linea 2, posa reale.** Chiusi C-1 (errore e correlazione), C-2 (oracolo di riduzione e controllo TEMPONet indipendente per chiave) e C-3 (soglie e bootstrap prima dell’inferenza) a livello di protocollo. Le verifiche sui dati reali precedono i punteggi. Le sorgenti su SCRATCH hanno rischio di pulizia dal 22/12.
 
 **02/12/2026 · GPT linea 2.** Le finestre ufficiali TEMPONet e quelle del FM coprono istanti diversi. Nel nuovo confronto ogni finestra EMG di 256 campioni termina a 10j+9, mentre il centro 10j+5 assegna il blocco alla patch FM. La primaria usa l’uscita grezza. La EMA calibrata su questi 15 utenti è una sensibilità etichettata. Prima del punteggio sono richieste parità storica e ricostruzione delle maschere. Vedi `docs/real_pose_paired_protocol_20261202.md`.
 
