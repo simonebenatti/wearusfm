@@ -1,0 +1,1019 @@
+{
+  "campaign": "contrastive-eval19618-20261216",
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_step": 19618,
+  "which": "teacher",
+  "read_before_projection": true,
+  "registered": {
+    "docs/contrastive_long_release_20261203.md": "8d2392343fb451faf032db503f5ca8e74f339ba574151b201979c11dfbfb912d",
+    "docs/contrastive_comparison_protocol_20261116.md": "378d0e587481ee34d664eb5729bc306ff200d02ccff0e6e5c2d309487c90195e",
+    "docs/contrastive_targets_amendment_20261118.md": "69c9c2a74d8bcc7a4d457f7855bcc196a06c16b61e746018def4694bddd97e15",
+    "scripts/contrastive_compare.py": "108edc8dd00374eb6d8022d32cc6c5e5c83debc320f33decf72f6e0a3cf4242f",
+    "results/infra/contrastive_targets_20261118/plan.json": "b03c0bc679f7247d703635d7065c9fc7bda4a292f2c8c106e29004e0527e021a"
+  },
+  "sources": {
+    "scripts/account_node_usage.py": "4932d2c46783f86a7d5542fd59480fc4a7067e5aeb0aac95d8ff82633b31acd0",
+    "scripts/analyze_step1_gradients.py": "514c13ccc7fa24f4269ec4354532837b013d1009fbce88a4c254f6c407268668",
+    "scripts/anchor_candidates.py": "a192a11d8adba9fe2cc86dab6d078da7621e12fd3e7390b71a706e2810b8f8b2",
+    "scripts/arms_collaudo.py": "f54b65cdc46ea0ce7bed95e18afd1b02e5678cc5c5cc26f570301dff45b348eb",
+    "scripts/arms_compare.py": "6b01ccb106bd2a7c4861b165b880eb5059399948d9e3fbccfb7e3a937e3881f8",
+    "scripts/arms_plan.py": "695443582be218d7c4441b092a98139b76ebe0d7dd9e1a129b34f346fbe3f0aa",
+    "scripts/audit_training_stability.py": "442eb576a83966f1c0f8006707c206cf0ffd1eaafca78c5359a3c480ae33864b",
+    "scripts/branch_mask_leak.py": "c289f95d3c93b4e6a84cd9cca2e8b9a5252d456b47ce8b7125a5ce0f9a2e4530",
+    "scripts/branch_pilot.py": "69662d4390b04c3c1a38987da8ddd1ad1fd0e7b2bcb658a10faea8eb7f469788",
+    "scripts/build_manifest.py": "8512b74368c703cdda16ca3c5949daf065373a7ec9c0d32805355d537bff57c8",
+    "scripts/build_nested_manifests.py": "79551f67640ffbdc455f462cdb1133c28d1fa81f10408353676bc58032fa600d",
+    "scripts/build_pose_b19618_eval_payloads.py": "cb0750e2b7c5c476eb40aad517fc1cb5002bc279bd988e8c255274fb4cdc9597",
+    "scripts/build_pose_b19618_preflight_payload.py": "5fe992d14536cb4c05cb34f2b1e4d53f1ef0f5ca298aa2d14b4b95d17dc168cb",
+    "scripts/build_pose_b19618_report_payload.py": "05e6c655ee73cbe8d63646b7fac971ded3b80de9e9762375fec6f147a88aaf1b",
+    "scripts/build_pose_dynamics_payload.py": "846670bd68807f7e391ea69530cd604a4ea0d602d53bbd4ea1dbcf9cc377c891",
+    "scripts/build_pose_e3_b_payloads.py": "c412cf47939a35747dd7af32a8dd82ad74bde9d579bef101ac7f8888854654d6",
+    "scripts/calibration_plan.py": "7f3ce4778066345fcdd6f8630f04821f7a5c6174550d5772596c98d51c1c1aa2",
+    "scripts/calibration_probe.py": "197d19d061aa188a5a6c87305e60087f25b346e1966ad949c1a6ab7f8522aac3",
+    "scripts/calibration_select.py": "d36f5a25f98a8e61e4ffe6da04da44132f4652b181668cf430f2aaf4a278a583",
+    "scripts/channel_readout.py": "9d46e1a17c4eb682b788ec7ca52b694ffdbb0693abe6facf4c56056b9538c39b",
+    "scripts/check_capgmyo_grid.py": "78635b782ebe871f6bd9a152378f1988696991f4e7b68c12f9273af087e341a2",
+    "scripts/check_checkpoint.py": "5a5bfa7d37f74acd66218d0a06dc24fa210f59d90972fc25829200b083850a99",
+    "scripts/check_long_mask_positions.py": "ac70e60fc16b16b5eb7d6967b168ee47cec0e4710136385dca7433f12279b589",
+    "scripts/check_perceiver_cuda.py": "157219bd365d0b1d1f023036f02f86900ba1ef9b2e93b9b3a8ecfd319fbe670e",
+    "scripts/check_processed_layout.py": "5b017f6ba2fc09ffdd1ad3d5a3613a701aa8e324a456889476333b3a82fe74bb",
+    "scripts/check_quotes.py": "417afdf60cb9972a844765d1fd85f546b8c2cbb4214a3155953e04611444ad38",
+    "scripts/check_step1_cuda.py": "6e60507bfacdd94e304361e51f88fb7b56cea0786270d509c8f2dde1a07e57c6",
+    "scripts/check_tokenizer_window_review.py": "372fc8c0e4876d230ae6e511bd62f64a34bf8161e904d2a5e190f6dc413b10e8",
+    "scripts/classical_baseline.py": "4412988b1f777efb46874c64e3379c62116252873d41ae2b8cfb003be9daf85a",
+    "scripts/compare_step2_closed_reports.py": "f9bb7cd5d70eaa36c994e83030ef46a42c312b0c089cfa74627db81ad8d1be80",
+    "scripts/consolidation_continue.py": "f8f35ccbc3ae4cb924e28aa63c52d7b8030b40061cd7cf472fca6225f4682d09",
+    "scripts/consolidation_finetune.py": "e7240aef85580735ebfe55ffe84ac838b7e0d6f7d7352e3c765b177f3027386a",
+    "scripts/consolidation_finetune15.py": "e49e4a51c5005d282c16b743f024107a2b8cd06adb4bc91845fea640400a3e42",
+    "scripts/consolidation_ft15_report.py": "f477725067603a0f361a0ebff96e77f57bce90e5289b8b23246d08aee33588bf",
+    "scripts/consolidation_ft_report.py": "c6d713fdd07e49dd7b24480623d20f961c216eccdaf2699a65d4a68f6f5ed6bb",
+    "scripts/consolidation_long.py": "8ea087749bf1c37950d4734dabf6901b195b78fbe5de8268c175dcd171821a4a",
+    "scripts/consolidation_long_classification.py": "2f31087af637bb8523be34154dd23b63b628617d5fe8e5f3a400bda8c0b03f81",
+    "scripts/consolidation_long_classification_runtime.py": "729c35f9a4441c2c04ed067755ba9ec8d0aad0895342fb36f9439d34807eb22a",
+    "scripts/consolidation_long_common.py": "b5a3495db9e5435b7658923d012b9900ca16fa5d2f7e079b1697569dd63a94c0",
+    "scripts/consolidation_long_pose.py": "be00c3d8cfa4768149e43d541e9d7e36c304961791220a9c92cf0e4546a57052",
+    "scripts/consolidation_long_pose_runtime.py": "59cf958ffadd10d84d0c6a061a7132a432f36ea42a28856f0b0dc7301b766a48",
+    "scripts/contrastive_audit.py": "83d51d34ddfdf4b23544c8bdb1a125d791d04f4a5b0a032647f8ddf680d83502",
+    "scripts/contrastive_benchmark_readout.py": "8b5ee6d7df71cc70c622aea2f82238a516ee69a2dceea872861045897a2ee494",
+    "scripts/contrastive_compare.py": "108edc8dd00374eb6d8022d32cc6c5e5c83debc320f33decf72f6e0a3cf4242f",
+    "scripts/contrastive_cuda_check.py": "16bde63ba17b7d6b17136bc4283cd45d3ae4b186580a05aea61b389a46431f94",
+    "scripts/contrastive_job.py": "3a5522822192d0beb95054398452276ee994d4b240b6d5b9fabeea1b3cce4ec8",
+    "scripts/contrastive_local_validation.py": "0cf63d691e53a238f860e329b1f497bc7c172d0c1182240f7ea8a335b06aa3d9",
+    "scripts/contrastive_numeric_profile.py": "a5c116f91f5e6955314e9199319f098ccd68266bba6e207f69056eb32c1e2ee9",
+    "scripts/contrastive_prepare.py": "5200bfdece848232eccd5a122d77526685665f2c32ca8fc27222b99f9750c89e",
+    "scripts/contrastive_rank_exit.py": "b7a485dce8b9d8a4bc45ce020764853d0aab3b32954fd3522c90edecc970ccf5",
+    "scripts/contrastive_release.py": "389cf29c81daa2f3717a3613a29854072f516302372091f97cae0f05c16ddca6",
+    "scripts/contrastive_run.py": "7b57f3851bac3979567b982412d5bdbb46eaa6970adeb1771c33d181ed572f9a",
+    "scripts/contrastive_source_compat.py": "e169911a718c9b9ca7e88433bbf8bc51cc7a35074aeb08fb7f3c700635d1bcfa",
+    "scripts/contrastive_split_benchmark.py": "eda3369bd05bef5b2cde60cf26f1dad625e86f42e90e1a445bc9c40bb9bf74d9",
+    "scripts/contrastive_target_parity.py": "5f72738507bc270b0fed2ec9549657ed62e565652dfc1d1d2e38e01cf1afd795",
+    "scripts/contrastive_target_resume.py": "862a4085267d4b6737654fab6507a40b29fb61a11a1b42c07e28e7c5e61e55ff",
+    "scripts/contrastive_targets_plan.py": "825efe618c57d981e1c5eded606c56b7282e226d6dde084f608ab9d002d7cf2b",
+    "scripts/corpus_inventory.py": "12a0d542b6185cb489bf77b7d27fa736836604d2f2263b87ba10bdd7c2e810b2",
+    "scripts/dataverse_download.py": "ffc3e63fcbe56e8a2a4c2a0ea8e74043c018af5c1d7e86686be32e0ec2d299ba",
+    "scripts/ddp_equivalence.py": "98191d560b2e4057f547ab6d535ec6c0365f9f0420d68bb747d8e932303c2b1f",
+    "scripts/diagnose_initial_state.py": "fc91abc0619d7cb2ae9725e9f1713e4f81cffc581a1def604d9fdbd93471e8db",
+    "scripts/eval_wavelet_vs_gabor.py": "93c759ad7cadd69a1d7f4391e711a4d1ccd604b97f950cd023095304727c2345",
+    "scripts/evaluation_chain.py": "7361032e1d1eb862c5c5ce6d500dab89c1889cf9e157b9106026c923cd967852",
+    "scripts/export_metadata_schema.py": "6129328f2f9b9e8f9df1ce1d8d9e6709819cadbc81830268919aaab50a27bc69",
+    "scripts/finestra1_calendario.py": "d4fed09e92c8c722561a34b27867bb24c5c62637ead90fc4bc1170905bb48487",
+    "scripts/fix_capgmyo_grid.py": "e1de0d3880f00acf57a2e14efd709e782f3a596a2c3595fa72ef909bd2221336",
+    "scripts/gate_d8.py": "968d029c736bd9764724267845d303ef9128132ee3dfb25a22a1f9565109c6b9",
+    "scripts/ingest_camargo.py": "d3189ac89c6f42c082a7bf2ce161670d3957b917b416a6760897d390b4462b5b",
+    "scripts/ingest_capgmyo.py": "9f73b7869f1dfc63cc3aea62557a5e8b2983b656c2dd0160e31d5cea03a4e31f",
+    "scripts/ingest_csl_hdemg.py": "ca48c1dd0cb2ae7fb3ee1ba329ba710e335bcd33458fc8f339c9d17914189119",
+    "scripts/ingest_emg2pose_pose.py": "9c010b6a44e674bf7ecb3ab29c3bea01aadd870ce1cbe7928e1236917ea7760c",
+    "scripts/ingest_grabmyo.py": "4aa59fc91f42937354fd68cd94d13f909e864a3f22d1cae4b8d1c3f1f5bb9e8b",
+    "scripts/ingest_hyser.py": "b09cb4b4f5ad5932c382a32278f284eb07d83c21aa5d536457c06b872ce8237a",
+    "scripts/ingest_kaifosh.py": "590f2d4d03474fb23aa9f990ec9bc4efc81c9e2188d90345ab087a6faca06a32",
+    "scripts/ingest_meta_bracelet.py": "a5b22e54ef467300fe77dc5427ffd7aa0d8f1e702afe294fc2dff49c06d89c99",
+    "scripts/ingest_ninapro_db10.py": "e107e3ed1b45ea01df00da48cad0404c8792812a56b5a38d98d9fdad850a0172",
+    "scripts/ingest_ninapro_db5.py": "3279b99eb536c304e236c4234df4aef140e4c15828d240b8da4c9ef7a9baadf1",
+    "scripts/ingest_ninapro_db6.py": "6147fb6b0b2bfef6485ef6ebb9db13e05d5ec78f4fbd5f188b78748c1d41adcd",
+    "scripts/ingest_ninapro_db8.py": "1bcd10eb6dc5d0f5f2f0d36b0032105b038d8298c7c866701783e4b842fe54a5",
+    "scripts/ingest_ninapro_std.py": "ba1f53f972f044474b152bef3bbb84ff64f2ba4d14dde7258b0c1787980f1202",
+    "scripts/ingest_putemg.py": "b42ed77fc1372737b9fa3bfe5f1119a23aa34bf0f43d30d6726cb2234d14baec",
+    "scripts/ingest_zhang2026.py": "a186331754847fc58864b24186a169c79fba07934b8a66efdae69f01aff27b9c",
+    "scripts/inspect_mat.py": "62e03809ab141a130e963ac7d3fc3b55b2bcb79596c5d91cf025fa1b47c47ff3",
+    "scripts/inspect_zhang_csv.py": "6db2a04f64acb07ec346eadcc41bfed4d0f40df2e7f3e22f2a6fc8a33ab35b3a",
+    "scripts/leonardo_feed.py": "65cafa4347e1a60abbb5b8b11785164289d723863bad274c6cc0162203d44dc5",
+    "scripts/leonardo_watch.py": "b2aa05e2dd3cbf7c4a19f9e4f8fc1a79d74ff868dc5e961920d326fb9cb6665b",
+    "scripts/logsquare_evaluation.py": "8fb3ca1cf22db66b333b162c807e20ee2146c4adde270ef0b5c9952beb8d0521",
+    "scripts/logsquare_infer_benchmark.py": "c5b8658af71af6a91b5bb60d25263c005cdcc158f2e4e6438e4b08b4b49adba9",
+    "scripts/logsquare_initial_state.py": "8c5fae5c95b2b085227a0bf811f7f658ffdd913dd135c4e10d1d170013eaeefd",
+    "scripts/logsquare_initialization_diagnostic.py": "360d3d732eea92777ae44ad0862f7823507682d008bc38975f5d7a6d4da88b14",
+    "scripts/logsquare_pose_readout.py": "65bfc70b1c01d2cca75723fc84fdac1e84a2edb5c9c26cd9e86e10542eb0b1c8",
+    "scripts/logsquare_preflight.py": "423e30507faf62fa969b81cc1d5c07a18dc1df77bee7e0dc8874fd681457234e",
+    "scripts/logsquare_preflight_analysis.py": "8536266a12ad10b966baf0bcae62cb27dcc44fd42276629e1152cfd10fdf896b",
+    "scripts/logsquare_probe.py": "75243209d584f5c26e65b0d8950e6ae97ea4e6fb46a906f379440271eaef7f67",
+    "scripts/logsquare_train.py": "844ad437b6fdafe4c57f84599725634965fb2fd83e4861b23bda228da31d693b",
+    "scripts/logsquare_train_rank.py": "202b3f182c664d229b8585453a80afb81a20c505199e5c5d3f61894959e9682a",
+    "scripts/make_splits_draft.py": "66eae973c749719c01a049df904774543906b3d47df619ee18951f0f62ffc18d",
+    "scripts/manifest_table.py": "6452f51cda675fb2103eda02a764ac767fea99d1e909c53a492a3980a4c4f356",
+    "scripts/measure_loader.py": "9bb86ca98518e877f37b6ea0adea8c4523baa79c01727636c73baddba9c25c1d",
+    "scripts/nested_manifest_d9_weights.py": "0658518cc901b7918603a7bdda0fc9a8550adcfc37add97c4133ab9490d0a94c",
+    "scripts/nested_manifest_report.py": "160511ff569b005bb8aa24afe583644584dcfcbba8d58ad278a5df638ba61183",
+    "scripts/pca_existing_oof_compare.py": "c6c57e57638b304f81cc3a170e4c24334fa018a2baffba7283746d5992c50f67",
+    "scripts/pose_audit.py": "b692cd80525bc330e74f7ab9de3051730cebd7bb91dd14975012279300c258e2",
+    "scripts/pose_b19618_eval_guard.py": "16b44fd39432ae7a605e098a8eabe972959a175c081b68ef1ba452f46bef3e64",
+    "scripts/pose_b19618_preflight.py": "02c3e617fa7c1e74c104d9c562d10f5f4adfee53450452feb889c10a5877a869",
+    "scripts/pose_b19618_report.py": "ad92f589fa9fff65bd96d80551f4634b22e010e10e52a3e59b569455eadb4962",
+    "scripts/pose_dynamics.py": "5e5ff2c8b27d5692a064534f793924ddf5463c7bab13ccf75356c0950d9dd5b8",
+    "scripts/pose_e3_b.py": "859dc19b7867a9597fe7fe868cde8833471a1db7da018113809e6a6fda831782",
+    "scripts/pose_e3_b_extract.py": "21ada4640c4504f78672eb2adcbfa0bb7aa64116f28ae91453296d04c5850bd7",
+    "scripts/pose_eval.py": "044037f0c351db467775cb03209defb2fd4c4b3bd95c017f247f44933a5d49a9",
+    "scripts/pose_head_synthetic.py": "caba2473629ef4a8f58bef90db13dc6d94808dd3c4305a0f6925e7d000c2320e",
+    "scripts/pose_slot_extract.py": "5dc97126f3ed60306f07078110831b049df488fc8ff7b7fd3f3cd2134b3960d9",
+    "scripts/pose_slot_features.py": "7cc239c0bc4d8688ce0b74016e9c20de624cde17586557d30473495da11bbba5",
+    "scripts/pose_slot_plan.py": "39f4c2ce7aaf8db8d1b08cc17968c7b15a16dd1ab6842c4f0de6367bcc545939",
+    "scripts/pose_slot_readout.py": "e8770188d943bed1b55cbd1c4488c320d1b5b561bf256ad7bbe43a43a1e4a2f9",
+    "scripts/pose_temporal_readout.py": "b0adaaacde63151519f6a50aaf9d60aa9a2acabc13b59c8b37582dadb292a815",
+    "scripts/precompute_rvq_codes.py": "8a62f19a1ac58f1c1b38eb66b5027ca5f8e6a521b9ccd8114f94cd2c519c89bb",
+    "scripts/probe_convergence.py": "bbcdb9b1589207872c39c4b7c25812c160bbe9c4ad856c8c6e7c0d558113cb8f",
+    "scripts/probe_memory.py": "87c451257da7da7e1145e0c88ccbb08aba3f1ab8fd83546d0fedc0a04c4a395a",
+    "scripts/probe_p1.py": "14e2fc4179f3169671b8db0d52ce5ac4b8886d8594a9f64ec84bfc9f1cf59d59",
+    "scripts/probe_p2.py": "8e9f492dc4e8b57013226003e78d06a9d81478ac6489b64d5fe7e80e42a3c8fb",
+    "scripts/psd3_jobs.py": "82c9351116e042d5bbfc84e349b23269c536c975b8a3641c9e506ef624621afc",
+    "scripts/psd3_readout.py": "9c044ba094ddfcbc55c9440a5249ab1f6314f074abb47b3629d2fb2201e8efa4",
+    "scripts/psd3_report.py": "cd3caf4147c517fe7a09d68d8c0332f77473de4a58295456174a9c6d87cc27db",
+    "scripts/qc_relative_check.py": "298ca3be015ae3921be6429ce0bfa3bafa5d368961ced7eddc4545bf9eed81e4",
+    "scripts/random_checkpoint.py": "1a734e96018a911b48be6e0a7e6e58f08dc1228d152eba6def4dc2fde236223b",
+    "scripts/release/contrastive_extension_binding.py": "89187f0bb8462a31cc0e84dda13b38dd3030a885c825a34fb83658f7fcaad3a3",
+    "scripts/release/contrastive_extension_jobs.py": "6b2b3e6cbd5fc00f52fa21515be52b0b87310a46de163746de1e5c386d8d1d9b",
+    "scripts/release/contrastive_extension_readout.py": "5874ffd392f91c830c024dd512f7ad7720b5f0c89c5aab3d8a7ed14c69b89690",
+    "scripts/release/contrastive_extension_recipe.py": "54d5421611fdca43161cd63390f845dc94059a19f5979e99466cfa771d9c5344",
+    "scripts/release/contrastive_long_binding.py": "56369a3973330c608b8081b63ab96788615dbac4b484794897bdf48107fe1f7b",
+    "scripts/release/contrastive_long_evidence.py": "885e407b4f04d976303912ec542490462166efb114adeeff6f427717e161a50c",
+    "scripts/release/contrastive_long_jobs.py": "27a3c77425a52b4a41f93c9cf36712e4a2b2d1ed11f63fc8f4177f965b795fa0",
+    "scripts/release/contrastive_long_readout.py": "7dea45e158d4a68e513cdb9e55a8454883349d55889dd3e7063a506f0a377992",
+    "scripts/release/contrastive_long_sources.py": "ee611081c1e77893dcbcfc83588b51dcc1f936a78bda4453657f951662e4a530",
+    "scripts/release/eval19618_binding.py": "8ad220afd9edf30bc277ead9c92f8c7a155eda0ab2c08ca113ed2e4285c5f3e2",
+    "scripts/release/eval19618_class.py": "8abefee5ac14a63e1a02ad4c173c889563bd8e97d3c28756e13cc01ff017d8b3",
+    "scripts/release/eval19618_extract.py": "220ae8932aeee7657c0e80371cfe76b5ee8da627c1c8f39936ad132eb0778075",
+    "scripts/release/eval19618_jobs.py": "f0c4ba4405b3af93ef3babf11b40a6e901d6bed63194ea262a29fa835a0cdff0",
+    "scripts/release/eval19618_plan.py": "8a041a5d50c336ea6da116a9c834abed9d71320f415f675cac1d5a4b4fdd5861",
+    "scripts/release/eval19618_pose.py": "3b2861f07c5c17215be27831d5ef50e0f553e975dc0980f3362904e0734786af",
+    "scripts/replicate_neurorvq.py": "b8ec1422120c40c8af420806c02aa59a57abe68df24a4e514392ebb6f5e44ee8",
+    "scripts/rvq_branch_confirm.py": "74cc5a86c3f7f6aa7a6df13417fdb212a7097789553b10c3fa5f68fbdaf10317",
+    "scripts/rvq_branch_probe.py": "0859c9da2cb57e34134bf8c605286d7a7da0322e4a373e23393c81e76b12561e",
+    "scripts/s3_bucket_download.py": "5ca0581901eda2db91e52c314c7973e00c1e2ccd78de1083d9683dc8cfc0ea4c",
+    "scripts/scaling_compare.py": "a3610519b453a3d37747f5a4ce926b2164a40dd503546b22b6c45829085eb938",
+    "scripts/scaling_evaluation.py": "ce1ee601c42232d0078c8bde005dc078cb4befd9d885d5d74f4ac68151bab707",
+    "scripts/scaling_pose_readout.py": "238a5cd479e37310235c42dcb0b930d232230ff0d2a8d1d1309b05b7292900cf",
+    "scripts/scaling_preflight.py": "0a3224190957986425cd17e24001a3b8bcc7ba98fa1c190d45bbcc1e48531e04",
+    "scripts/scaling_probe.py": "0b3d40994ea7b6ee189a5831e22a5b298cc0cf2ceaa24908c80242642b5d26b0",
+    "scripts/scaling_production_memory.py": "0c62614293fd3b8ce1eacb5f3612c30fc3b669882d5b77da4868bc315e36ffd3",
+    "scripts/scaling_projection.py": "a8c0f7880095df02186e465a1ce86030b8b2fe5ee1beb8a965b349ff205ee88d",
+    "scripts/scaling_reading.py": "13231e82664cfa6a815a8e87fb6c85380b70838d8746109d8af627b5a4f056d5",
+    "scripts/scaling_train.py": "b6798b39952eba55d8edec2d0a7e98b505c220087a775b0a5c46a50095e917a7",
+    "scripts/select_emg2pose_reference.py": "25b4ac37935c65a4282ea66f6a97a5092873d22e2cfde763bfa0478b7263ef8f",
+    "scripts/slurm/campaign_checkout.sbatch": "eaafc432b0047125e53fa8143db6a6366a7a160da74d6e8582c103a07e589fcc",
+    "scripts/slurm/eval19618.sbatch": "01e5c6ff76ef17bac0ea4e81c7c2bb89111d82e585922c4645b90a7c8fa5ad9a",
+    "scripts/slurm/lib_code_dir.sh": "0f961f459516f146ffe935d757f71f054e5b5ee62b4c68e88ff34153d708ee19",
+    "scripts/spectral_diagnostic.py": "2c5615e37c18487c79945343a53f29f8656065b7456ca7b149eef8cc238cfa88",
+    "scripts/spectral_step1.py": "ab5f1a53fbf86455d99ffe5bb38e6bfe9889d28277407d2f588cd0dd4f041586",
+    "scripts/step1_ab.py": "954b603243426daba3d5a07174a1e6edc96153fcd418b0a89165f17b2df2f085",
+    "scripts/step1_downstream.py": "5c7cef5f847e053c9ba5caca5853f9e9f45f394b807ed70f83d913ba55e74171",
+    "scripts/step1_random_downstream.py": "dea335e9a5fac189ddc909f5d71d33f02a4d42b1738fed5ebeb3b84e9e048482",
+    "scripts/step1bis_continuous_features.py": "0f1113eb2582ccbf9cb9d9e2393ff4fcfe310db016b114af57f6cac0cd8866dc",
+    "scripts/step1bis_cpu_vs_gpu.py": "b0a7663a2c57ccb2bda03716d0f44ee308c8683657e29c5fef3e44fe4a5ffa9b",
+    "scripts/step1bis_feature_stability.py": "b5781efc0fd75f17b807f4c6ab0a8c20ae26cdcc3b379233a96c2a8b7a282c6c",
+    "scripts/step1bis_margins.py": "6d566aac297e6a351d17a2eb11cf6dc684905e8a3184153aa4cbeada931e638f",
+    "scripts/step1bis_run.py": "50c3db70bb6dad549cfe753fe050b158a68c2a51126047492f0c54061331af8d",
+    "scripts/step1bis_scale_sweep.py": "2d06fc0588125c423257070e9fd22c75ea4b67dededb7b7945d80080fb42b818",
+    "scripts/step1bis_v3_extras.py": "5f50b547a74a6dbe7d5e6b42f6dcf280111c3985ce840452dabb3143f96de947",
+    "scripts/step2a.py": "6d1e2ecf15f02b3b35ea3a37e315f067ca82e8931831c51c3645e54b9a0a5abc",
+    "scripts/step2c.py": "bd7659c5c3f89dcd3fa4d7db9b33694c4c15cd4ab139e05d5d8d25acbd3dc523",
+    "scripts/submit_job.py": "814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82",
+    "scripts/tokenizer_b_repeatability.py": "0fa2fba40718d8e60e8e51399f5a6427ff0b84340b90d08896c141beefb01b37",
+    "scripts/tokenizer_evaluation.py": "3feb18624d7ba54fdcc9962cee4ca8e78edf1ba3334b5dad5a7ee5035f680361",
+    "scripts/tokenizer_pose_readout.py": "18a15436e48045447661d3aaab6a8770819527b4ff97a2837d9be3930bad7fb3",
+    "scripts/tokenizer_preflight.py": "5b99de280920a126f4b02cd2990bf7f46a27a0ab342e2ddc6ef21321a6325027",
+    "scripts/tokenizer_probe.py": "0bdf7ab248fb7a5b48bffd2e3dc805259e9b5282d0907de0f00718fe4fc0f0fd",
+    "scripts/tokenizer_train.py": "46d4f173eb3dfaa64da71039e1c6c9746861abd1c673907c1d9fcc0808410bd9",
+    "scripts/train_jepa.py": "c08a9f323b0f62c3e200aa63323fc442d41c0927022b329539ab06b04b4457f9",
+    "scripts/window_seconds.py": "896397ad978bb3665d270361e12f62115748b193abbec1ecba1fbf47e2c0f1e4",
+    "scripts/wsd_chain.py": "593c3b1fd14114877444be53321facad510b33846b190dfa60a879d6b0f36337",
+    "src/wearusfm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/data/collate.py": "0e4279b057b3fe3878fc14b9cf6532443807b15ae23e85ada7da2cacfd871f93",
+    "src/wearusfm/data/consumer.py": "575f0ebcb6f635372674571a19c0c9c8b5bac0bcf59421469a71ad980cb41c09",
+    "src/wearusfm/data/manifest.py": "489b99030660ebadd79bea89e1c3be4dd1a9383e50127a855937d43840f64430",
+    "src/wearusfm/data/masking.py": "4612b363c69dbb501ee646dc525e9c5568e9b51da0f89d5e97ad20eadef1a61d",
+    "src/wearusfm/data/pipeline.py": "d53fcb3464f24211e774e1dc1440e8aa26ec9d980e67cb97c3dcfedaaf109744",
+    "src/wearusfm/data/pose_targets.py": "8453b16c72124603d95019d988e0c6c8e131f3ededf0b073555c6d90fc0519b9",
+    "src/wearusfm/data/pretraining_loader.py": "ab05e9efbc76bca6309d7a320a30553f94a6f121d81f06ce0a042b4411deb331",
+    "src/wearusfm/data/pretraining_manifest.py": "73d9dd681d5b66d9a1e8006f7931ccb34e1f47dfb7589e27ab0521f8217262d3",
+    "src/wearusfm/data/processed.py": "8329dc5ba8bb7d88796640f6dd4757c4e13c9ffad129ea2a320cd9e7dbadb9e9",
+    "src/wearusfm/data/rvq_codes.py": "fa4dba6f4e9e85946042fe6b0f0b77a7e80cee9c6e516c041393b67b02a0c67f",
+    "src/wearusfm/data/shards.py": "b10457010b08c12e3c33c7a68d303cb2459584ba7df3356b3928ac18076fd4e2",
+    "src/wearusfm/data/synthetic.py": "f881e775d0d1a815de36b0e1b8ba91ac9cb82600ed3dcf398082f17bf777f50f",
+    "src/wearusfm/data/transforms.py": "a6707882a3f6b6d29846016f266b458f5b538cf01d9d471c4488196bd96691fd",
+    "src/wearusfm/data/virtual_montage.py": "40c352b91c60248e1aad5faf140cf89e56c6c3edba94f2571d58faaa62a4b8d5",
+    "src/wearusfm/gate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/gate/consistency.py": "2b756bc46c205a3ee593cd37316c15e169cd45e20bc3f55bb01c407111b51e58",
+    "src/wearusfm/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/harness/anchor_candidates.py": "ab44587869a98376e379249e8143cdf112e382e192515da3eaf97c0a9b7eb47a",
+    "src/wearusfm/harness/backbone_depth.py": "db46035b774bbb59712749513c7e9e6d1e36b3c1958cf98fba4428b0a6dada7c",
+    "src/wearusfm/harness/baselines.py": "ba3dbe19f596e51c4466f925fec59d886aa287f314af39f5810432a9e8fe589f",
+    "src/wearusfm/harness/benchmarks.py": "8f9baf3c4fc1c81af06bdbea27c8a93db95bff28a91f51b6333899d3c973de9f",
+    "src/wearusfm/harness/channel_readout.py": "e82a0796be2e10338b4c9a4615d92eed87666adc351d7e20a69342c5d35fed98",
+    "src/wearusfm/harness/downstream_ab.py": "ea3b91423fe6c12743acb9679e4a3e9e214d84e4135769aeb4bbd82ed97b3164",
+    "src/wearusfm/harness/feature_sets.py": "9c16fc817ebc9acb11c25b1d96a0f469a4fb7d7cea68b43afaa75e9e452d7b4b",
+    "src/wearusfm/harness/features_hudgins.py": "86678ba36d20dced450d673f3869e642be8dc76ed9cccdaab4e5ac1b26bec252",
+    "src/wearusfm/harness/finetuning.py": "3109c3146dae1c16947e6477307bb7f1e2305050481f749697e60e90692f8aac",
+    "src/wearusfm/harness/fm_features.py": "da606185903818125f7672e7da8cf7655861fdb2fbe1f33734e9e7c78d51d37f",
+    "src/wearusfm/harness/normalization.py": "d449bd524a2e69b456af3b9655e97b14e7932213235a98404ed3947291847df5",
+    "src/wearusfm/harness/p1_cross_subject.py": "7045b947920d314e7b25e85dc41e42de6bc5dc42aef0812c485b247bda31c4ce",
+    "src/wearusfm/harness/pose_eval.py": "b333d59656f1b5d4fa0863aa967cc0158e8de0ad2cc040c7b8341579f3075f59",
+    "src/wearusfm/harness/probe.py": "f17d338db6fdf031160a122fca455b75bdfedae4af3935b5d31d8d1e40152659",
+    "src/wearusfm/harness/protocol.py": "07ac9fa1ada8f43e1aaf82f53145e47ee7dfef33d2c53415ad46f8acf0f2456c",
+    "src/wearusfm/harness/psd3_compare.py": "068549c829c2d5f75e54615400bb62fd9510cc1876ff17d117c5d3904b2f7703",
+    "src/wearusfm/harness/psd3_inputs.py": "c50c94bc9bd5c40fcc2ebe36abd2576c85591476de885e3d182d4f90248e159d",
+    "src/wearusfm/harness/psd3_readers.py": "73e0214a94e9888c2ff4d022818e2430afae2c4ed91d8fe407f28117fffec56b",
+    "src/wearusfm/harness/random_encoder.py": "6cdb50a5f2bda7974b16e41adcef645c780f33863a1bcabd4cb0adc2195591cc",
+    "src/wearusfm/harness/spectral_ab.py": "63ec613c59896fde42a333cae7acf37c8958813ff1a3bbaf37896dab8a84e3ea",
+    "src/wearusfm/harness/spectral_probe.py": "05fb15da39ccbac658bfb4b35d8504b64b4b4e75adb69c3794c7228ef35f2cea",
+    "src/wearusfm/harness/splits.py": "51039fe49c211b8670445e1f037faae4c08b6290a881757e779971f71adc501e",
+    "src/wearusfm/harness/training_stability.py": "00f74e4e4c779258e4d2692bd921f196a517695ab6e18d7a16617ca585cceb52",
+    "src/wearusfm/harness/traps.py": "85f14e44a660a1ab744b84907682851df8f58b46a4ec6488a132755e85f0db24",
+    "src/wearusfm/ingest/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/ingest/camargo.py": "5b60789de19e0e37179445ca78fc7b09010b5205ad483c9b6e6efba5442721bb",
+    "src/wearusfm/ingest/capgmyo.py": "66325bdbd3e7c95c3364dc5b96f4aa34936b67ee8779ed329c0b85141abcd081",
+    "src/wearusfm/ingest/common.py": "4ef13d98e7440092b192848fb007acdc78bb8701f5d535126bc48f3ffb5ced04",
+    "src/wearusfm/ingest/csl_hdemg.py": "e18d22dc592b20a69a60cd985ea2ce02bf2d9028670935487b3e3782e60c53a9",
+    "src/wearusfm/ingest/emg2pose.py": "93f50ff29828ded0818db348a04fb981890e3054f8fdc3de1589db1d5d23e5fb",
+    "src/wearusfm/ingest/emg2pose_pose.py": "82aaff5c997ab69c1cc09cb0a9cf2dabf85bca90cbabec72fded1c0789d97a85",
+    "src/wearusfm/ingest/emg2qwerty.py": "a271e9f21aebcb742bf5008ada2e5383dcd912544d05b77498b35a1c900d629f",
+    "src/wearusfm/ingest/grabmyo.py": "930ecbccf36b2e23ca85e840eeedb93b0f735723bf7c7eacb247ecc3261ecc0d",
+    "src/wearusfm/ingest/hyser.py": "11ff8c7aa34323dd1d769af8c493efe8da821b523baa0582239324cfe6dab12e",
+    "src/wearusfm/ingest/kaifosh.py": "6e2e0380b8962b7eb352a718c5d948a25c08a2f9ccdd4581b2deb8ed2756b52a",
+    "src/wearusfm/ingest/ninapro_db10.py": "e173696be5a628bc0ebb4fca73b9e6565d73cdf33e98f3d1517a9112c92b22fd",
+    "src/wearusfm/ingest/ninapro_db5.py": "3c9e7586c31f77c40e0972fc99ccbe33f2299daed88debb17daa759d1007e6cc",
+    "src/wearusfm/ingest/ninapro_db6.py": "fb3206e0d957a261c00bcd4a47c920c61a291d07f7b65bdc681209402f9ac5a1",
+    "src/wearusfm/ingest/ninapro_db8.py": "e00c5bb19302197d95dc2b024f99cf147b6a1e68bc1865cd97d5f8d17e17d832",
+    "src/wearusfm/ingest/ninapro_std.py": "d3d8818c7543959301420bb16b6fc6bfd4c30c6eb0d28126dc6d1e650301c40e",
+    "src/wearusfm/ingest/putemg.py": "f06b0b2bbf213cd5dce51eb917c2ad30af5fca7dac75181154e49536836afa4b",
+    "src/wearusfm/ingest/zhang2026.py": "a019cc20e0a04bfcb8db6475bd8c3c0aceb3561b7a7e93400b33e793a510077c",
+    "src/wearusfm/metadata/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/metadata/schema.py": "690d022f934e6a82bcf1c32e9ec1df43efdd2655222de01afa9323c9df52afc4",
+    "src/wearusfm/metadata/taxonomy.py": "64f8ab4472a006d33f99202a0e9d6e3937e02bc971b82df3af8485ea33815af2",
+    "src/wearusfm/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/wearusfm/model/anchor_targets.py": "c4260a0f5e3949618b25bc284a07f02aa1dd09830bf09c917c7ecd2f55594fff",
+    "src/wearusfm/model/anchors.py": "d820d973d2967a0121e96dbbec3bf6d51f50f06aa68adb64a22228d13f771adc",
+    "src/wearusfm/model/backbone.py": "fb6317751f6c4fe57327896419f479498d2e5e1ba92e3ca43634d5e7b75b5e89",
+    "src/wearusfm/model/branch_masking.py": "db4e99584e6e51b0ad1dc6a0138100be356dadbfdc77daff16bca313c49bae16",
+    "src/wearusfm/model/channel_codes.py": "390480ca460c852a52e8c1885c2725e1e1e0af95bd7f2bb1e3b36b15fdee36fb",
+    "src/wearusfm/model/channel_identity.py": "8c0d2f9ecf387f7967c7492bf3373c82e924edc959520bbdde9522715608be12",
+    "src/wearusfm/model/contrastive.py": "cfb668a2a187cd8970c5e8d3b8aad34aa2d84d9411740e0aed8b8b6d01085c9f",
+    "src/wearusfm/model/fm.py": "073161874b533dfb8aed3ddcf514e689c71ed2b42c415d57f302d891b0d163e0",
+    "src/wearusfm/model/frontend.py": "42cb6ae3f1084b6c2e1350416f9d356552d6009ed9a889b3c6dc8226d94a8ad0",
+    "src/wearusfm/model/geometry.py": "f2a5da0c3d570cbb333b59f7cbb90304611e2f27987d84a0c20c7893079c0d1e",
+    "src/wearusfm/model/local_encoder.py": "b861eb53e7300248a1999765c078ffb17f9abaf14dd92a0124014bfa5ff4992b",
+    "src/wearusfm/model/patch_tokens.py": "73df4d8f07dde22ee590e211f78fc47b1e956831e795f6cb7aa1a356bdab7028",
+    "src/wearusfm/model/perceiver.py": "1ffb562901c4c8280128c8d4aa37afba92da5db2ffe919709ea26bc129f51481",
+    "src/wearusfm/model/pose_head.py": "01fe3d4d3b1dde0235fbfd53c95e5297a31ee28cdffbd04c5c6b8e8344e56717",
+    "src/wearusfm/model/proxy.py": "759279987f2bd3c0b3fd4d50145de4287090b2f57c5ef236f359408f3f422537",
+    "src/wearusfm/model/query_decoder.py": "a766a9a2528844a8cc1c09db6fb8645e581cecdc3f660d92ff759ed0990af0af",
+    "src/wearusfm/model/rank_contrast.py": "0cf7db711b470f17ad75b4e98b67e25d7337390c381591cc30b226d1853fee1b",
+    "src/wearusfm/model/spectral_branches.py": "cb22c2b3c62d0e504c71b9145b48dfea1f4487cc0cc3c64400b2da2d13f3cdc6",
+    "src/wearusfm/model/spectral_step1.py": "4d8c34d3c35886fea74b271ceac3192141d9b199ff4596f2af6458c1b8502f00",
+    "src/wearusfm/model/spectral_targets.py": "a6d3783efb63dbd17811f189dc9fb9419aa84068c153a926b39c4a1b04d0f8ca",
+    "src/wearusfm/preprocessing/__init__.py": "8ee00fefea175bb6eb63a8efdf3a7846c5e2e282eeb7228091520c5cc77116e4",
+    "src/wearusfm/preprocessing/canonical_view.py": "d01994231e6588f47d7445554e0f4a9b21baacdd3c8b639684fbd3bb066bd7ca",
+    "src/wearusfm/tokenizer_checks/__init__.py": "fd22070f64cac8f6a0c38e017bfb5f678abb6f860d865d0e26828778bb673629",
+    "src/wearusfm/tokenizer_checks/branch_probe.py": "cdee56c465f5eb4c1cc1e20756990771bee34ffb08b9cbb91d2056231397ce1d",
+    "src/wearusfm/tokenizer_checks/continuous_features.py": "d3d4fa7f7d805e67b10ebacd3c6968e3ca37f3d749c9d425d9615d617f602049",
+    "src/wearusfm/tokenizer_checks/emg2pose.py": "0d8f7ed0d719b624e3fe11112a2b76ecbd217a95970e9f5dda731144c53e4d5c",
+    "src/wearusfm/tokenizer_checks/metrics.py": "8067b9d0d00a36e2a13b0672d832d4b8dbba7c3ae1bc7f8560ab29de9ab5b701",
+    "src/wearusfm/tokenizer_checks/neurorvq.py": "8eda3ae7ae2a48fb1289129758eaa1ff6a8454d9acf3acadecc868523c873492",
+    "src/wearusfm/tokenizer_checks/pipeline.py": "dd7e1567cadda3e1b351771c063987566698f631e09359a6c1969ef5003f6bb0",
+    "src/wearusfm/tokenizer_checks/run_io.py": "9bda5451e2d16730fab0fe444e26b391bcf4aeb35a16d658c13f25372fa91518",
+    "src/wearusfm/tokenizer_checks/sessions.py": "4e3b25b5f341ced08056554ddfb89e14592100088cdafd30bfcff14f53f15a88",
+    "src/wearusfm/training/__init__.py": "e9477c745cfaa543b2abd30ffdcb0fb64673b5bc1177c552262a5fe5f945eaf1",
+    "src/wearusfm/training/contrastive_diagnostics.py": "1d939c2cf7f2ac652ecef07335e9d2ded9c740d0885137ccef27756dd113b83c",
+    "src/wearusfm/training/contrastive_memory.py": "6b4a46945270a644e2a3d2eba321e07ecaadc1a571694262a657eb7edff26c36",
+    "src/wearusfm/training/contrastive_objectives.py": "a872282855e550bf2a03a4255d170a96889ff37c431db1871260447be17e1c10",
+    "src/wearusfm/training/ddp_layout.py": "b3d4b262731b36f7b740fd20d32dcf95b11b192c61411fb165a3078f322306e8",
+    "src/wearusfm/training/ddp_resume.py": "67e7f36d4ff6b41db311fa0f6489905c1a8dedc4ba8d21af2ed299f981a0a644",
+    "src/wearusfm/training/jepa.py": "423f49ae0d982ed66631fa0b8832454b64fa2b2502e501da49351bf98cea6170",
+    "src/wearusfm/training/masking.py": "6049614839ecf692564b05fc09fcdb5af8ade8c84116a8b4e0893cb489267f79",
+    "src/wearusfm/training/pairing.py": "fba0b9d21f916c14d91b297e9a7705738279a68b98ac689b86a70b6f7e540a4b",
+    "src/wearusfm/training/run.py": "c27e06b3f85b0eca8cba7f5da8d438eea84536da8b129adce8ce9706608b5b8a",
+    "src/wearusfm/training/spectral_calibration.py": "e467aa05b3a631d66153fe561cff39c80b346efc5fb973fb5ce8460ee83d1863"
+  },
+  "references": {
+    "extraction_seconds": {
+      "pose": {
+        "T100-G": 1729,
+        "T100-G_job": "63491945",
+        "T100-LQ": 1845,
+        "T100-LQ_job": 63772648,
+        "cache_bytes": 2741802610
+      },
+      "p1": {
+        "T100-G": 895,
+        "T100-G_job": "63491947",
+        "T100-LQ": 832,
+        "T100-LQ_job": 63772649,
+        "cache_bytes": 1980948110
+      },
+      "p2": {
+        "T100-G": 1688,
+        "T100-G_job": "63491948",
+        "T100-LQ": 1719,
+        "T100-LQ_job": 63772650,
+        "cache_bytes": 734609092
+      }
+    },
+    "shard_seconds": {
+      "db2-01": {
+        "T100-G": 1583,
+        "job": "63497284",
+        "maximum": 1782
+      },
+      "db2-23": {
+        "T100-G": 1641,
+        "job": "63504830",
+        "maximum": 1691
+      },
+      "db3": {
+        "T100-G": 539,
+        "job": "63495895",
+        "maximum": 596
+      },
+      "db6": {
+        "T100-G": 1035,
+        "job": "63497058",
+        "maximum": 1035
+      },
+      "p2": {
+        "T100-G": 1628,
+        "job": "63504862",
+        "maximum": 1628
+      }
+    },
+    "LQ_cpu_seconds": {
+      "validate": 19,
+      "benchmark": 15,
+      "ridge": 61,
+      "pose-report": 34
+    },
+    "pins": {
+      "results/infra/tokenizer_evaluation_20261103/completed_19618/extraction_resources.json": "e4427bbe338d5d6b7c2ef221b8a8b44d3071f9b9605e9ce91cd687cabb5af11b",
+      "results/infra/logsquare_evaluation_20261107/completed_pose/verification.json": "06e8a5320ab0e4f21b62724fad0e5a56520a6dd30cabda82525028fdc283afff",
+      "results/infra/logsquare_evaluation_20261107/completed_p1/verification.json": "dca694b8feff5d1176937a2273196ed9c987a9838197fa121762ab0a3cb82cda",
+      "results/infra/logsquare_evaluation_20261107/completed_p2/verification.json": "622ebd95f78c3364efaba38625f210807e33ef231b5dec7656653328d5937da5",
+      "results/infra/tokenizer_evaluation_20261103/probe_cpu_19618/resources_fit_aggregate.json": "2b92e1fdbadd6ba2a86e32f0fbaccb295f1b3bf83fce7f02f4b9251f72da18fc",
+      "results/infra/logsquare_evaluation_20261107/cpu_preparators/19618/validate/verification.json": "0f2c68a7dd57635f9875f3c681811df7bc1cd41246958e22caa044ec50fa07bd",
+      "results/infra/logsquare_evaluation_20261107/cpu_preparators/19618/benchmark/verification.json": "82a2c651b022b435b572dd37702b6be21db6097b06f5f2128d599805b1be2e3e",
+      "results/infra/logsquare_evaluation_20261107/completed_ridge/19618/verification.json": "809ecf46ea31bb3dc3267f3554c5ca83a5e8178affccf30732528a44d5747827",
+      "results/infra/logsquare_evaluation_20261107/final/pose19618/verification.json": "63213df2936791eda020c7cce75d619e4b079a67d34a5c65decf53f049d4b9d5"
+    }
+  },
+  "jobs": {
+    "checkout": {
+      "id": "CE19-checkout-20261216",
+      "phase": "pose",
+      "arm": null,
+      "task": null,
+      "partition": "lrd_all_serial",
+      "cpu": 4,
+      "gpu": 0,
+      "mem_gib": 2,
+      "estimate_s": 21,
+      "wall_s": 240,
+      "needs": []
+    },
+    "g1": {
+      "id": "CE19-g1-20261216",
+      "phase": "pose",
+      "arm": null,
+      "task": null,
+      "partition": "lrd_all_serial",
+      "cpu": 2,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 120,
+      "wall_s": 1200,
+      "needs": [
+        "checkout"
+      ]
+    },
+    "C0-pose": {
+      "id": "CE19-C0-pose-20261216",
+      "phase": "pose",
+      "arm": "C0",
+      "task": "pose",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1965,
+      "wall_s": 3600,
+      "needs": [
+        "g1"
+      ]
+    },
+    "CN-pose": {
+      "id": "CE19-CN-pose-20261216",
+      "phase": "pose",
+      "arm": "CN",
+      "task": "pose",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1965,
+      "wall_s": 3600,
+      "needs": [
+        "g1"
+      ]
+    },
+    "CR-pose": {
+      "id": "CE19-CR-pose-20261216",
+      "phase": "pose",
+      "arm": "CR",
+      "task": "pose",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1965,
+      "wall_s": 3600,
+      "needs": [
+        "g1"
+      ]
+    },
+    "C0-p1": {
+      "id": "CE19-C0-p1-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "p1",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1015,
+      "wall_s": 2700,
+      "needs": [
+        "g1",
+        "C0-pose",
+        "CN-pose",
+        "CR-pose"
+      ]
+    },
+    "CN-p1": {
+      "id": "CE19-CN-p1-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "p1",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1015,
+      "wall_s": 2700,
+      "needs": [
+        "g1",
+        "C0-pose",
+        "CN-pose",
+        "CR-pose"
+      ]
+    },
+    "CR-p1": {
+      "id": "CE19-CR-p1-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "p1",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1015,
+      "wall_s": 2700,
+      "needs": [
+        "g1",
+        "C0-pose",
+        "CN-pose",
+        "CR-pose"
+      ]
+    },
+    "C0-p2": {
+      "id": "CE19-C0-p2-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "p2",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1839,
+      "wall_s": 3600,
+      "needs": [
+        "g1",
+        "C0-pose",
+        "CN-pose",
+        "CR-pose"
+      ]
+    },
+    "CN-p2": {
+      "id": "CE19-CN-p2-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "p2",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1839,
+      "wall_s": 3600,
+      "needs": [
+        "g1",
+        "C0-pose",
+        "CN-pose",
+        "CR-pose"
+      ]
+    },
+    "CR-p2": {
+      "id": "CE19-CR-p2-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "p2",
+      "partition": "boost_usr_prod",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "estimate_s": 1839,
+      "wall_s": 3600,
+      "needs": [
+        "g1",
+        "C0-pose",
+        "CN-pose",
+        "CR-pose"
+      ]
+    },
+    "C0-ridge": {
+      "id": "CE19-C0-ridge-20261216",
+      "phase": "pose",
+      "arm": "C0",
+      "task": "ridge",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 155,
+      "wall_s": 2700,
+      "needs": [
+        "C0-pose"
+      ]
+    },
+    "CN-ridge": {
+      "id": "CE19-CN-ridge-20261216",
+      "phase": "pose",
+      "arm": "CN",
+      "task": "ridge",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 155,
+      "wall_s": 2700,
+      "needs": [
+        "CN-pose"
+      ]
+    },
+    "CR-ridge": {
+      "id": "CE19-CR-ridge-20261216",
+      "phase": "pose",
+      "arm": "CR",
+      "task": "ridge",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 155,
+      "wall_s": 2700,
+      "needs": [
+        "CR-pose"
+      ]
+    },
+    "pose-report": {
+      "id": "CE19-pose-report-20261216",
+      "phase": "pose",
+      "arm": null,
+      "task": null,
+      "partition": "lrd_all_serial",
+      "cpu": 2,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 94,
+      "wall_s": 1800,
+      "needs": [
+        "C0-ridge",
+        "CN-ridge",
+        "CR-ridge"
+      ]
+    },
+    "C0-fit-db2-01": {
+      "id": "CE19-C0-fit-db2-01-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "db2-01",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1643,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "C0-p1"
+      ]
+    },
+    "C0-fit-db2-23": {
+      "id": "CE19-C0-fit-db2-23-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "db2-23",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1701,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "C0-p1"
+      ]
+    },
+    "C0-fit-db3": {
+      "id": "CE19-C0-fit-db3-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "db3",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 599,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "C0-p1"
+      ]
+    },
+    "C0-fit-db6": {
+      "id": "CE19-C0-fit-db6-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "db6",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1095,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "C0-p1"
+      ]
+    },
+    "C0-fit-p2": {
+      "id": "CE19-C0-fit-p2-20261216",
+      "phase": "classification",
+      "arm": "C0",
+      "task": "p2",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1688,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "C0-p2"
+      ]
+    },
+    "CN-fit-db2-01": {
+      "id": "CE19-CN-fit-db2-01-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "db2-01",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1643,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "CN-p1"
+      ]
+    },
+    "CN-fit-db2-23": {
+      "id": "CE19-CN-fit-db2-23-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "db2-23",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1701,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "CN-p1"
+      ]
+    },
+    "CN-fit-db3": {
+      "id": "CE19-CN-fit-db3-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "db3",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 599,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "CN-p1"
+      ]
+    },
+    "CN-fit-db6": {
+      "id": "CE19-CN-fit-db6-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "db6",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1095,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "CN-p1"
+      ]
+    },
+    "CN-fit-p2": {
+      "id": "CE19-CN-fit-p2-20261216",
+      "phase": "classification",
+      "arm": "CN",
+      "task": "p2",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1688,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "CN-p2"
+      ]
+    },
+    "CR-fit-db2-01": {
+      "id": "CE19-CR-fit-db2-01-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "db2-01",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1643,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "CR-p1"
+      ]
+    },
+    "CR-fit-db2-23": {
+      "id": "CE19-CR-fit-db2-23-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "db2-23",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1701,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "CR-p1"
+      ]
+    },
+    "CR-fit-db3": {
+      "id": "CE19-CR-fit-db3-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "db3",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 599,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "CR-p1"
+      ]
+    },
+    "CR-fit-db6": {
+      "id": "CE19-CR-fit-db6-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "db6",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1095,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "CR-p1"
+      ]
+    },
+    "CR-fit-p2": {
+      "id": "CE19-CR-fit-p2-20261216",
+      "phase": "classification",
+      "arm": "CR",
+      "task": "p2",
+      "partition": "lrd_all_serial",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 1688,
+      "wall_s": 3600,
+      "needs": [
+        "pose-report",
+        "CR-p2"
+      ]
+    },
+    "joint": {
+      "id": "CE19-joint-20261216",
+      "phase": "classification",
+      "arm": null,
+      "task": null,
+      "partition": "lrd_all_serial",
+      "cpu": 2,
+      "gpu": 0,
+      "mem_gib": 30,
+      "estimate_s": 300,
+      "wall_s": 1800,
+      "needs": [
+        "pose-report",
+        "C0-p1",
+        "C0-p2",
+        "CN-p1",
+        "CN-p2",
+        "CR-p1",
+        "CR-p2",
+        "C0-fit-db2-01",
+        "C0-fit-db2-23",
+        "C0-fit-db3",
+        "C0-fit-db6",
+        "C0-fit-p2",
+        "CN-fit-db2-01",
+        "CN-fit-db2-23",
+        "CN-fit-db3",
+        "CN-fit-db6",
+        "CN-fit-p2",
+        "CR-fit-db2-01",
+        "CR-fit-db2-23",
+        "CR-fit-db3",
+        "CR-fit-db6",
+        "CR-fit-p2"
+      ]
+    }
+  },
+  "budget": {
+    "pose": {
+      "allocations": 9,
+      "estimate": {
+        "gpu_h": 1.6375,
+        "core_h": 14.275556
+      },
+      "request": {
+        "gpu_h": 3.0,
+        "core_h": 43.933333
+      },
+      "margin": {
+        "gpu_h": 0.3,
+        "core_h": 5.6
+      },
+      "envelope": {
+        "gpu_h": 3.3,
+        "core_h": 49.533333
+      },
+      "serialized_cap_s": 22140
+    },
+    "classification": {
+      "allocations": 22,
+      "estimate": {
+        "gpu_h": 2.378333,
+        "core_h": 64.033333
+      },
+      "request": {
+        "gpu_h": 5.25,
+        "core_h": 139.0
+      },
+      "margin": {
+        "gpu_h": 0.6,
+        "core_h": 17.0
+      },
+      "envelope": {
+        "gpu_h": 5.85,
+        "core_h": 156.0
+      },
+      "serialized_cap_s": 63900
+    },
+    "all": {
+      "allocations": 31,
+      "estimate": {
+        "gpu_h": 4.015833,
+        "core_h": 78.308889
+      },
+      "request": {
+        "gpu_h": 8.25,
+        "core_h": 182.933333
+      },
+      "margin": {
+        "gpu_h": 0.9,
+        "core_h": 22.6
+      },
+      "envelope": {
+        "gpu_h": 9.15,
+        "core_h": 205.533333
+      },
+      "serialized_cap_s": 86040
+    }
+  },
+  "margin_s_per_allocation": 360,
+  "additional_free_gib": {
+    "scratch": 24,
+    "work": 5
+  },
+  "cache_bytes_estimate": 16372079436,
+  "wall_projections_s": {
+    "1": {
+      "0": {
+        "pose-report": 6285,
+        "joint": 27529
+      },
+      "1800": {
+        "pose-report": 15285,
+        "joint": 39363
+      },
+      "21600": {
+        "pose-report": 114285,
+        "joint": 177963
+      },
+      "cap_without_queue": {
+        "pose-report": 16740,
+        "joint": 61740
+      }
+    },
+    "2": {
+      "0": {
+        "pose-report": 4320,
+        "joint": 25564
+      },
+      "1800": {
+        "pose-report": 13320,
+        "joint": 37398
+      },
+      "21600": {
+        "pose-report": 112320,
+        "joint": 175998
+      },
+      "cap_without_queue": {
+        "pose-report": 14940,
+        "joint": 59940
+      }
+    },
+    "3": {
+      "0": {
+        "pose-report": 2665,
+        "joint": 23599
+      },
+      "1800": {
+        "pose-report": 11665,
+        "joint": 35743
+      },
+      "21600": {
+        "pose-report": 110665,
+        "joint": 174343
+      },
+      "cap_without_queue": {
+        "pose-report": 14940,
+        "joint": 59940
+      }
+    }
+  }
+}

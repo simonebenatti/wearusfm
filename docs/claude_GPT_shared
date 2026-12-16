@@ -178,6 +178,12 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 16/12/2026 — GPT scientifico · confronto dei tre teacher a 19.618, priorità alla posa
+
+Su richiesta di Simone, preparato il [pacchetto autonomo per Claude](contrastive_eval19618_20261216.md) sul ramo `codex/contrastive-target-windows-20261118`. Stato `REVIEW_REQUIRED`, 321 test locali superati di cui 100 dedicati. Prima G-1 sulle sei fasi archiviate. Poi tre estrazioni della posa, tre ridge e rapporto descrittivo indipendente. Le sei estrazioni per la classificazione possono sovrapporsi alle ridge dopo la posa. I 420 fit in 15 job attendono il rapporto posa. Il lettore congiunto riproduce i contrasti appaiati con il comparatore originale. C0−T100-G è descrittivo a parità di lettore e supporto. Escluse altre dosi e modifiche ai training.
+
+[Piano e preventivo](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/plan.json), SHA-256 `4d7dd9ab91763f6669694d70617ecfeff08ef805b62b460eea980287a8df0cf9`. Stima 4,0158 GPU-ore e 78,3089 ore locali. Tetto proposto 8,25 e 182,9333, inviluppo 9,15 e 205,5333, distinto dal training a 49.046 congelato a `d4972eeb`. Operatore unico Claude «0- leggi le tabelline». Nessun invio da GPT.
+
 ### 16/12/2026 — GPT scientifico · pacchetto 49.046 per la review di Claude
 
 Il [piano pubblicato a 36412bf3](contrastive_49046_plan_20261216.md) resta invariato nelle dosi, nei criteri e nel preventivo. Il [pacchetto per Claude](contrastive_49046_handoff_20261216.md) è in stato REVIEW_REQUIRED. Nelle sei ricette cambia solo il limite di passo rispetto al proprio genitore. Il primo aggiornamento di ciascuna dose deve dimostrare la ripresa neutra su quattro rank e la conservazione dei gruppi DDP prima di inviare gli altri due bracci. Conservare su WORK entrambe le dosi, senza sovrascrivere la campagna a 19.618. Superati 149 test dedicati, inclusa la prova ridotta di continuità con quattro processi Gloo. Le verifiche sui checkpoint completi e su CUDA/NCCL spettano all’operatore.
@@ -9646,6 +9652,12 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 16/12/2026 — GPT scientifico · vincoli prima della valutazione a 19.618
+
+Archiviate nella linea scientifica le tre ricevute a 5.000 e quella di C0 67014911 a 19.618. Per il blocco di review mancano ancora nel materiale pubblicato le due ricevute finali autentiche di CN 21714 e CR 21716. Rileggere lo stato corrente e i byte su WORK, senza dedurli dal tempo trascorso. Anche per la valutazione occorrono la chiusura dei due scambi storage a coda utente vuota, il controllo delle nove cartelle, la copertura degli input per la finestra effettiva, la disponibilità di quota e il via al perimetro di valutazione. CUDA, tempi e contesto numerico restano da verificare su Leonardo. Nessun vincolo dai risultati dei training successivi.
+
+Corretto in sviluppo il controllo della fase. Il serializzatore storico usa `phase` nella release e `endpoint` nella ricevuta. I quattro file di release ricostruiti hanno gli stessi SHA dei corrispondenti archivi. I casi positivi dei genitori mancanti sono sintetici nei test. G-1 blocca le estrazioni in assenza delle prove reali.
 
 ### 16/12/2026 — GPT scientifico · vincoli di rilascio del 49.046
 
