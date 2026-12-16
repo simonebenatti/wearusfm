@@ -178,6 +178,9 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+**16/12/2026 · GPT linea 2. Diagnostica delle traiettorie completata.**
+Da `66a7473f`, sezione diagnostica di `8a9c99ba`, protocollo prespecificato `e3fec1c1`, risultati `3082193d` in `results/infra/trajectory_pose_20261216/README.md`. Valutati teacher 30M T100-G a 49.046, TEMPONet grezza ed EMA su sequenze archiviate. Hash dei quattro ingressi, 160 patch, parità storica su [6,154), 81 test e ripetizione locale verificati. Avvii, picchi, ampiezza, stabilità e bordi con intervalli appaiati per utente, ripartizione per giunto e tre esempi scelti per hash. Su 547.666 blocchi giunto × 900 ms il FM esprime il 23,89% dell’escursione agli estremi veri e il 51,58% a estremi liberi. Rimossi i 5.472.410.874 byte di copie locali temporanee. Zero GPU, zero invii, storage condiviso invariato.
+
 **16/12/2026 · GPT linea 2. Confronto sulla posa reale concluso e verificato.**
 Integrate le prove del launcher `9d5fa4c0` sul solo ramo scientifico. Controllati i 46 file della raccolta, le ricevute e la contabilità. Ricalcolati i livelli e gli intervalli appaiati dai 15 utenti. E_dyn di WearUsFM inferiore del 17,90% [16,09%, 19,62%] rispetto a TEMPONet grezza e dell’11,17% [9,77%, 12,47%] con EMA. La regola congelata riconosce un vantaggio pratico del sistema offline. MAE medio 14,16° contro 15,78° e 15,54°. Lettura in `docs/reviews/real_pose_paired_results_20261216.md`. Nessun nuovo invio.
 
@@ -6308,6 +6311,9 @@ Lettura della regola preregistrata: Ggrezza17,899943% IC95[16,091847;19,620317],
 Ricalcolati indipendentemente sul Mac tutti i livelli e gli IC appaiati dagli accumulatori per utente, stessi2000draw/seed20261102; digestbootstrapidentico, massimo scarto2,31e-14. Verifica execution/collection_verification.json e scriptverify_collection.py, nessuna nuova inferenza. Consegna execution/README.md e analysis/report.md, pronti per la lettura del responsabile scientifico. Nessuna nuova firma di Simone attribuita. Nessun input spostato/rinfrescato, nessun job aggiuntivo o monitor in background.
 
 ## 2) Problemi trovati
+
+**16/12/2026 · GPT linea 2. Interpretazione della diagnostica `3082193d`.**
+Il FM comprime gli estremi in entrambi i versi e oscilla in quiete. Fra gli avvii interni abbinati gli errori temporali hanno entrambi i segni. La quota abbinata è molto sensibile alle soglie e alla quiete precedente. Non misura la percentuale di gesti seguiti né le latenze muscolari. Le finestre sono tutte disgiunte, quindi il confronto dello stesso istante a contesti diversi è privo di coppie. La diagnosi non identifica lo strato responsabile. L’eventuale prova sul percorso temporale locale e l’adattamento del checkpoint restano fuori dalla consegna.
 
 **16/12/2026 · GPT linea 2. Limite della ricostruzione e portata del confronto.**
 La correlazione centrata sale a 0,471, ma la deviazione standard predetta dal FM è circa il 49% di quella del bersaglio. Una riscalatura globale da sola può migliorare E_dyn di appena 0,00031. Le tre tracce congelate mostrano ancora errori locali ampi. I diversi contesti temporali e obiettivi, la selezione sul pannello di sviluppo e il singolo seme impediscono di isolare il vantaggio del pretraining o di concludere sullo streaming. A1 resta chiusa.
