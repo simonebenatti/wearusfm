@@ -14,11 +14,13 @@
 | Fase, un job per riga | CPU | GPU | Memoria | Limite | Massimo core-ore | Massimo GPU-ore |
 |---|---:|---:|---:|---:|---:|---:|
 | Checkout | 4 | 0 | 2 GiB | 5 min | 0,333 | 0 |
-| Parità CPU e inventario | 4 | 0 | 20 GiB | 60 min | 4 | 0 |
+| Parità CPU e inventario | 4 | 0 | 20 GiB | 180 min | 12 | 0 |
 | Benchmark e parità originale | 8 | 1 | 32 GiB | 30 min | 4 | 0,5 |
 | Inferenza | 8 | 1 | 32 GiB | 120 min | 16 | 2 |
 | Aggregazione | 4 | 0 | 20 GiB | 60 min | 4 | 0 |
-| **Totale** | | | | | **28,333** | **2,5** |
+| **Totale** | | | | | **36,333** | **2,5** |
+
+La verifica del 16/12 ha ritrovato tutti i 9.750 file con gli stessi byte e inode. La sola lettura dei metadati sul login ha richiesto 767,3 s. Prima del primo invio si estende il limite del preflight da 60 a 180 minuti: il job effettua più passaggi sulle registrazioni oltre a digest e parità. Il massimo sale da 28,333 a 36,333 core-ore. Gli SHA-256 dei contenuti delle sorgenti vengono rilevati nel preflight. Evidenza in `results/infra/real_pose_paired_20261216/source_inventory_metadata.txt`.
 
 Il riferimento storico per 14.838.400 endpoint è 44–139 s di calcolo e circa 170 s di caricamento. Nel pannello reale gli start sono multipli di 400: da j=25 a 769 inclusi sono 745 endpoint per finestra, **13.818.260** in totale. Il tempo end-to-end include digest, chiamate per finestra, EMA e scrittura. Il benchmark su 60 finestre, quattro per utente estratte per hash, misura il tempo fisso più I/O per registrazione, secondi per endpoint e scrittura/hash per finestra. Applicare il fattore 1,5 alla proiezione complessiva: stop se supera 6.900 s o l’80% delle memorie previste. Conservare il risultato del benchmark anche se il gate si ferma.
 

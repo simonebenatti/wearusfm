@@ -15,7 +15,7 @@ def test_launch_limits_unique_ids_and_afterok():
     jobs = PLAN["stages"]
     assert len({j["id"] for j in jobs.values()}) == len(jobs) == 5
     assert sum(j["minutes"] * j["gpus"] for j in jobs.values()) == 150
-    assert sum(j["minutes"] * j["cpus"] for j in jobs.values()) == 1700
+    assert sum(j["minutes"] * j["cpus"] for j in jobs.values()) == 2180
     prev = None
     for name, job in jobs.items():
         args = launch.command(PLAN, name, "a" * 40)
