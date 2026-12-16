@@ -1,0 +1,12 @@
+[
+  {
+    "cmd": "sacct -X -n -P -S 2026-12-16T17:50:00 --name=CE19-C0-pose-20261216 --format=JobID,JobName,State,ExitCode,Submit,Comment",
+    "exit": 0,
+    "output": "110271|CE19-C0-pose-20261216|PENDING|0:0|2026-12-16T18:06:09|\n"
+  },
+  {
+    "cmd": "squeue -h --name=CE19-C0-pose-20261216 -o %i,%j,%T,%V,%k",
+    "exit": 0,
+    "output": "110271,CE19-C0-pose-20261216,PENDING,2026-12-16T18:06:09,wearusfm:CE19-C0-pose-20261216\n"
+  }
+]

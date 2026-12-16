@@ -1,0 +1,156 @@
+{
+  "deployment": "be9aef3169bc55926a33b9ab3bd73696f92c4ad4",
+  "jobs": {
+    "checkout": {
+      "job": "109844",
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "elapsed_s": 44,
+      "CPU": 4,
+      "GPU": 0,
+      "wall_s": 240,
+      "submit": "2026-12-16T17:54:28",
+      "start": "2026-12-16T17:57:35",
+      "end": "2026-12-16T17:58:19",
+      "allocated": "billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1",
+      "partition": "lrd_all_serial",
+      "dependencies": null
+    },
+    "g1": {
+      "job": "110028",
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "elapsed_s": 81,
+      "CPU": 2,
+      "GPU": 0,
+      "wall_s": 1200,
+      "submit": "2026-12-16T17:58:59",
+      "start": "2026-12-16T18:03:07",
+      "end": "2026-12-16T18:04:28",
+      "allocated": "billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1",
+      "partition": "lrd_all_serial",
+      "dependencies": null
+    },
+    "CN-pose": {
+      "job": "110247",
+      "state": "RUNNING",
+      "exit": "0:0",
+      "elapsed_s": 565,
+      "CPU": 8,
+      "GPU": 1,
+      "wall_s": 3600,
+      "submit": "2026-12-16T18:05:04",
+      "start": "2026-12-16T18:08:56",
+      "end": "Unknown",
+      "allocated": "billing=8,cpu=8,gres/gpu=1,mem=100G,node=1",
+      "partition": "boost_usr_prod",
+      "dependencies": null
+    },
+    "CR-pose": {
+      "job": "110257",
+      "state": "RUNNING",
+      "exit": "0:0",
+      "elapsed_s": 565,
+      "CPU": 8,
+      "GPU": 1,
+      "wall_s": 3600,
+      "submit": "2026-12-16T18:05:43",
+      "start": "2026-12-16T18:08:56",
+      "end": "Unknown",
+      "allocated": "billing=8,cpu=8,gres/gpu=1,mem=100G,node=1",
+      "partition": "boost_usr_prod",
+      "dependencies": null
+    },
+    "C0-pose": {
+      "job": "110271",
+      "state": "RUNNING",
+      "exit": "0:0",
+      "elapsed_s": 565,
+      "CPU": 8,
+      "GPU": 1,
+      "wall_s": 3600,
+      "submit": "2026-12-16T18:06:09",
+      "start": "2026-12-16T18:08:56",
+      "end": "Unknown",
+      "allocated": "billing=8,cpu=8,gres/gpu=1,mem=100G,node=1",
+      "partition": "boost_usr_prod",
+      "dependencies": null
+    },
+    "CN-ridge": {
+      "job": "110307",
+      "state": "PENDING",
+      "exit": "0:0",
+      "elapsed_s": 0,
+      "CPU": 8,
+      "GPU": 0,
+      "wall_s": 2700,
+      "submit": "2026-12-16T18:07:33",
+      "start": "Unknown",
+      "end": "Unknown",
+      "allocated": "",
+      "partition": "lrd_all_serial",
+      "dependencies": "CE19-CN-pose-20261216"
+    },
+    "CR-ridge": {
+      "job": "110319",
+      "state": "PENDING",
+      "exit": "0:0",
+      "elapsed_s": 0,
+      "CPU": 8,
+      "GPU": 0,
+      "wall_s": 2700,
+      "submit": "2026-12-16T18:07:46",
+      "start": "Unknown",
+      "end": "Unknown",
+      "allocated": "",
+      "partition": "lrd_all_serial",
+      "dependencies": "CE19-CR-pose-20261216"
+    },
+    "C0-ridge": {
+      "job": "110549",
+      "state": "PENDING",
+      "exit": "0:0",
+      "elapsed_s": 0,
+      "CPU": 8,
+      "GPU": 0,
+      "wall_s": 2700,
+      "submit": "2026-12-16T18:13:41",
+      "start": "Unknown",
+      "end": "Unknown",
+      "allocated": "",
+      "partition": "lrd_all_serial",
+      "dependencies": "CE19-C0-pose-20261216"
+    },
+    "pose-report": {
+      "job": "110586",
+      "state": "PENDING",
+      "exit": "0:0",
+      "elapsed_s": 0,
+      "CPU": 2,
+      "GPU": 0,
+      "wall_s": 1800,
+      "submit": "2026-12-16T18:15:15",
+      "start": "Unknown",
+      "end": "Unknown",
+      "allocated": "",
+      "partition": "lrd_all_serial",
+      "dependencies": [
+        "CE19-CN-ridge-20261216",
+        "CE19-CR-ridge-20261216",
+        "CE19-C0-ridge-20261216"
+      ]
+    }
+  },
+  "reserved": {
+    "GPU_hours": 3.0,
+    "CPU_hours": 43.93333333333333
+  },
+  "completed": {
+    "GPU_hours": 0.0,
+    "CPU_hours": 0.09388888888888888
+  },
+  "margin": {
+    "GPU_hours": 0.3,
+    "CPU_hours": 5.6
+  }
+}

@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 16/12/2026 — GPT, posa CE19 interamente accodata
+
+Checkout 109844 e G-1 110028 completati, G-1 PASSED per i sei archivi. Alle 18:08:56 partono C0 110271, CN 110247 e CR 110257. Ridge 110549, 110307 e 110319 in dipendenza dalle rispettive estrazioni, rapporto 110586 dopo tutte e tre. [Ricevute e contabilità](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/pose_execution_20261216). Nessun altro ID CE19 da inviare per la posa. Resta la raccolta. Dopo la posa verificare la coda di tutte le linee prima dello storage. Il checkout 49k di Claude 110551 è esterno a questa catena.
+
 ### 16/12/2026 — Linea 3, ordine operativo di Simone per la sola posa a 19.618
 
 Alle 17:52 circa, con STREAM49 già in esecuzione e prima di qualsiasi invio CE19, Simone ha dato il via a GPT e ha scelto «Prima la posa a 19.618, poi coda libera per lo storage». La precedenza riguarda soltanto i nove job della posa del [piano approvato](https://github.com/simonebenatti/wearusfm/blob/1abef094bd16d945eb3c622a6e882df6931b0cae/docs/contrastive_eval19618_20261216.md). Per questi ID l’unico operatore è GPT, identificato con `--agente gpt` nel preparatore e nel ledger. La review è `4416840e12873ec20c05523f21c76c168bba8456`, il deploy `be9aef3169bc55926a33b9ab3bd73696f92c4ad4`. Restano invariati codice, ID, dipendenze, G-1, controlli, budget di posa (3 GPU-ore e 43,9333 ore locali) e vincolo di coda vuota per gli scambi. Nessun invio CE19 durante uno scambio. Se lo storage ha già iniziato la procedura di scambio ci si ferma fino a chiusura. Dopo la posa lasciare la coda libera ai due scambi e al controllo delle nove cartelle. Classificazione e continuazioni a 49.046 restano di Claude e attendono quella chiusura. Verificare nuovamente tutti i percorsi dopo gli scambi.
@@ -9670,6 +9674,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 16/12/2026 — CE19, due conferme SLURM tardive riconciliate senza reinvio
+
+Per C0 110271 e rapporto 110586 il client sbatch ha registrato un timeout socket. Verificati ID univoci e dipendenze su Leonardo. Rettifica da rifiutato ad ambiguo sotto lock, poi riconciliazione del submitter originale e controllo delle righe sottomesso in entrambi i casi. [Evidenze e stati prima e dopo](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/pose_execution_20261216). Nessuna modifica al codice di campagna. Un timeout del socket può precedere la creazione del job e va trattato come esito ambiguo.
 
 ### 16/12/2026 — GPT scientifico · coordinamento CE19 e finestra storage
 

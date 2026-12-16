@@ -1,0 +1,26 @@
+{
+  "id": "CE19-checkout-20261216",
+  "agente": "gpt",
+  "campagna": "contrastive-eval19618-20261216",
+  "creato": "2026-12-16T17:54:03+01:00",
+  "codice_sha": "be9aef3169bc55926a33b9ab3bd73696f92c4ad4",
+  "sbatch": [
+    "sbatch",
+    "--parsable",
+    "--job-name=CE19-checkout-20261216",
+    "--comment=wearusfm:CE19-checkout-20261216",
+    "--no-requeue",
+    "--cpus-per-task=4",
+    "--mem=2G",
+    "--time=00:04:00",
+    "--partition=lrd_all_serial",
+    "--output=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.out",
+    "--error=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.err",
+    "--export=ALL,CAMPAIGN=contrastive-eval19618-20261216,CAMPAIGN_SHA=be9aef3169bc55926a33b9ab3bd73696f92c4ad4,EXPECTED_SHA=be9aef3169bc55926a33b9ab3bd73696f92c4ad4"
+  ],
+  "dopo": null,
+  "script_stdin_sha256": "eaafc432b0047125e53fa8143db6a6366a7a160da74d6e8582c103a07e589fcc",
+  "stato": "sottomesso",
+  "job_slurm": 109844,
+  "uscita": 0
+}

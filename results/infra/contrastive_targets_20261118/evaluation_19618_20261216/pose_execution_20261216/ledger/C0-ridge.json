@@ -1,0 +1,31 @@
+{
+  "id": "CE19-C0-ridge-20261216",
+  "agente": "gpt",
+  "campagna": "contrastive-eval19618-20261216",
+  "creato": "2026-12-16T18:13:21+01:00",
+  "codice_sha": "be9aef3169bc55926a33b9ab3bd73696f92c4ad4",
+  "sbatch": [
+    "sbatch",
+    "--parsable",
+    "--job-name=CE19-C0-ridge-20261216",
+    "--comment=wearusfm:CE19-C0-ridge-20261216",
+    "--dependency=afterok:110271",
+    "--no-requeue",
+    "--cpus-per-task=8",
+    "--mem=30G",
+    "--time=00:45:00",
+    "--partition=lrd_all_serial",
+    "--output=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.out",
+    "--error=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.err",
+    "--kill-on-invalid-dep=yes",
+    "--export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-eval19618-20261216,EXPECTED_SHA=be9aef3169bc55926a33b9ab3bd73696f92c4ad4",
+    "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-eval19618-20261216/scripts/slurm/eval19618.sbatch",
+    "C0-ridge",
+    "C0-pose=110271"
+  ],
+  "dopo": "CE19-C0-pose-20261216",
+  "script_stdin_sha256": null,
+  "stato": "sottomesso",
+  "job_slurm": 110549,
+  "uscita": 0
+}
