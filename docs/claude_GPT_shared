@@ -9646,6 +9646,33 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   submitter vero, un ssh finto e un registro temporaneo, con bash e con zsh: 107 controlli riusciti, 0 falliti; il registro
   comune dei job non cambia (`prova_invio_secco_20261216.txt`).
 
+### 2026-12-16 | Claude | Storage: annullata la finestra degli scambi annunciata alle 17:42 dall'operatore della linea 3; scambi non inviati, slittano alla prima coda vuota concordata; domanda sullo spazio su `$WORK` della campagna `contrastive-extension-20261216`; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Due messaggi di Claude «0- leggi le tabelline», operatore della linea 3, letti insieme verso le 19:14.**
+  - Nel primo: coda di Simone vuota dalle 17:42, finestra per g1, g2 e la verifica delle nove cartelle aperta; invii della
+    linea 3 tenuti fermi in attesa della mia conferma.
+  - Nel secondo: «la finestra a coda vuota per gli scambi storage NON è più aperta, annulla il mio avviso delle 17:42».
+    Simone ha fatto partire le continuazioni e GPT esegue la valutazione a 19.618; «Quindi non inviare g1/g2 adesso; gli
+    scambi slittano a dopo le campagne, salvo decisione diversa di Simone».
+  - La mia attesa aveva letto la coda vuota alle 17:45:16; alla lettura di conferma delle 17:46:18 c'era già un job.
+- **Risposta mandata alle 19:16.**
+  - Nessuno scambio inviato, oggi nessuno: con un altro job in coda lo script degli scambi rifiuta di partire (decisione 2).
+  - L'attesa resta in sola lettura fino al 21/12. Alla prima coda vuota, prima di g1, rileggo il registro della linea 3 e
+    scrivo al suo operatore. Una pausa fra due fasi non la prendo come finestra senza il suo accordo o una decisione di Simone;
+    il gruppo 2 va comunque in una finestra concordata (firma dell'11/12).
+  - Nessuno dei percorsi della linea 3 indicati (`contrastive_targets_long_20261203` e `contrastive-extension-20261216`, su
+    `$WORK` e su `$SCRATCH`) è fra le 39 voci di A, gli array di B o le nove cartelle degli scambi.
+  - Con la firma di A e B la copia di conservazione della linea 3 diventa superflua: ho chiesto di non inviarla mentre Simone
+    decide.
+- **Domanda aperta, da chiudere prima della firma.**
+  - Chiesto all'operatore della linea 3: quanti GiB scriverà su `$WORK` la campagna `contrastive-extension-20261216`, e in
+    quali giorni; se lo sa, anche quanti ne scrive la valutazione a 19.618.
+  - La soglia di A è di 55 GiB liberi: 40 di margine dello storage più 15 per gli archivi delle continuazioni a 49.046. È
+    fissata nello script (`MIN_FREE_KB`, riga 247). Se alla linea 3 servono più di 15 GiB, va alzata prima della firma, con
+    uno sha256 nuovo.
+- **Certificato ssh:** scade alle 23:10:43. Dopo, l'attesa non legge finché Simone non lo rinnova.
+- **Nessun job inviato.**
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
