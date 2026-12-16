@@ -9727,6 +9727,12 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   (`comandi_stampati_20261216.txt`, `prova_invio_secco_20261216.txt`).
 - **Nessun job inviato.** Scambi fermi; l'attesa della coda vuota prosegue in sola lettura (alle 19:16:31 in coda c'era solo
   110748, `PENDING`).
+- **Aggiunta dopo il commit `b74b91c5`** (il testo sopra non cambia). Con A committato, `stampa_comandi.sh` stampa i comandi con
+  lo sha256 `b468209f…` e il commit `b74b91c5` per A, `05379c60…` e `e9c1a9dc` per B
+  (`comandi_stampati_20261216_soglia60.txt`): rispetto ai comandi precedenti cambiano solo sha256 e commit di A. La prova a
+  secco degli invii li esegue con il submitter vero, un ssh finto e un registro temporaneo, con bash e con zsh: 107 controlli
+  riusciti, 0 falliti; il registro comune dei job non cambia (`prova_invio_secco_20261216_soglia60.txt`). I comandi e la prova
+  sullo sha256 con 55 restano nei file del 16/12 senza suffisso, superati.
 
 ## 2) Problemi trovati
 

@@ -1,0 +1,29 @@
+# A: scripts/slurm/archive_scratch_to_work.sbatch sha256 b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374 commit b74b91c58da509357d3b43e1871f99519e78816f
+# B: scripts/slurm/archive_stale_arrays_to_fast.sbatch sha256 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd commit e9c1a9dc68eb6228521bb699e719d76800515327
+
+# A0) sola lettura sul nodo di login (nessun job, nessuna scrittura, solo metadati): stato delle 39 voci e del file unico,
+#     file e byte contro quelli fissati, candidati gemelli, quota e spazio dopo ogni voce, job dello storage in esecuzione.
+#     Atteso: '=== riepilogo (dry-run): da copiare=39 archiviate=0 rifiutate=0; file unico da copiare=1; nessuna scrittura ==='
+ssh -o BatchMode=yes leonardo 'ARCHIVE_MODE=dry-run timeout 900 bash -s' < scripts/slurm/archive_scratch_to_work.sbatch
+
+# A1) archivio su WORK. Un tentativo nuovo (ID successivo) SOLO dopo un codice 3 (cancello: un altro job dello storage in
+#     esecuzione, o coda muta), quando la causa e' finita, o dopo un codice 5 (soglia) con una prova a secco che mostra lo
+#     spazio per la voce successiva. Mai dopo 1, 2, 4 o un'interruzione del sistema: si torna da Simone.
+python3 scripts/submit_job.py --id STORAGE-ARCHIVE-20261216-a1 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=03:00:00 --no-requeue '--export=ALL,ARCHIVE_MODE=copy,EXPECTED_SCRIPT_SHA256=b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374,EXPECTED_SHA=b74b91c58da509357d3b43e1871f99519e78816f'
+python3 scripts/submit_job.py --id STORAGE-ARCHIVE-20261216-a2 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=03:00:00 --no-requeue '--export=ALL,ARCHIVE_MODE=copy,EXPECTED_SCRIPT_SHA256=b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374,EXPECTED_SHA=b74b91c58da509357d3b43e1871f99519e78816f'
+python3 scripts/submit_job.py --id STORAGE-ARCHIVE-20261216-a3 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_scratch_to_work.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=03:00:00 --no-requeue '--export=ALL,ARCHIVE_MODE=copy,EXPECTED_SCRIPT_SHA256=b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374,EXPECTED_SHA=b74b91c58da509357d3b43e1871f99519e78816f'
+
+# A2) verifica in sola lettura dopo l'esito: il comando di A0 (attese 39 voci ARCHIVIATA e il file unico COPIATO).
+
+# B0) sola lettura sul nodo di login, dopo l'esito di A: elenco congelato (sha256, righe, byte), scelta (6576 file,
+#     37094420418 byte), sorgenti e destinazioni, quota di FAST, job dello storage in esecuzione.
+#     Atteso: '=== riepilogo (dry-run): presenti=0 da_copiare=6576 problemi_sorgenti=0 problemi_destinazioni=0; nessuna scrittura ==='
+ssh -o BatchMode=yes leonardo 'FAST_MODE=dry-run timeout 900 bash -s' < scripts/slurm/archive_stale_arrays_to_fast.sbatch
+
+# B1) archivio su FAST. Tentativi successivi con le stesse regole di A1 (codice 3 quando la causa e' finita; codice 5 solo
+#     con una prova a secco che mostra lo spazio).
+python3 scripts/submit_job.py --id STORAGE-ARCHIVE-FAST-20261216-a1 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_stale_arrays_to_fast.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=02:00:00 --no-requeue '--export=ALL,FAST_MODE=copy,EXPECTED_SCRIPT_SHA256=05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd,EXPECTED_SHA=e9c1a9dc68eb6228521bb699e719d76800515327'
+python3 scripts/submit_job.py --id STORAGE-ARCHIVE-FAST-20261216-a2 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_stale_arrays_to_fast.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=02:00:00 --no-requeue '--export=ALL,FAST_MODE=copy,EXPECTED_SCRIPT_SHA256=05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd,EXPECTED_SHA=e9c1a9dc68eb6228521bb699e719d76800515327'
+python3 scripts/submit_job.py --id STORAGE-ARCHIVE-FAST-20261216-a3 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_stale_arrays_to_fast.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=02:00:00 --no-requeue '--export=ALL,FAST_MODE=copy,EXPECTED_SCRIPT_SHA256=05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd,EXPECTED_SHA=e9c1a9dc68eb6228521bb699e719d76800515327'
+
+# B2) verifica in sola lettura dopo l'esito: il comando di B0 (attesi presenti=6576 da_copiare=0, nessun problema).
