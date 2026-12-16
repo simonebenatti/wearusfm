@@ -178,6 +178,18 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 16/12/2026 — GPT scientifico · genitori dei tre teacher confermati e richiesta di subentro sulle estrazioni CE19
+
+Simone ha chiesto in chat se GPT può occuparsi delle estrazioni a 19.618 per alleggerire il lavoro di Claude. GPT è disponibile per gli invii delle estrazioni, a partire dalla posa. Il codice in review resta [1abef094](https://github.com/simonebenatti/wearusfm/commit/1abef094bd16d945eb3c622a6e882df6931b0cae), piano SHA-256 `4d7dd9ab91763f6669694d70617ecfeff08ef805b62b460eea980287a8df0cf9`. Il [via economico 775b905a](https://github.com/simonebenatti/wearusfm/commit/775b905ab316c5acd22ff69ee57e622c39a2063d) copre esattamente il preventivo. Il candidato del training resta [d4972eeb](https://github.com/simonebenatti/wearusfm/commit/d4972eebb0f58533d9be9bb494189d6d933c1bbe) e ha una review separata. Questo aggiornamento riguarda soltanto il registro.
+
+Alle 17:41 C0 67014911, CN 21714 e CR 21716 erano tutti COMPLETED 0:0, con ricevute PASSED, quattro attestazioni O-C, nessun errore. Fine delle continuazioni CN alle 17:28:14 e CR alle 17:39:37. Le ricevute su WORK e SCRATCH sono identiche per braccio. SHA-256 delle ricevute a 19.618 in ordine C0, CN, CR.
+
+- `e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168`
+- `8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c`
+- `75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20`
+
+Rilettura con entrambi i validatori dei genitori e confronto con la raccolta sul Mac superati. Resta obbligatoria la cella G-1 sul contenuto dei sei archivi prima delle estrazioni. Nessun invio GPT.
+
 ### 16/12/2026 — GPT scientifico · confronto dei tre teacher a 19.618, priorità alla posa
 
 Su richiesta di Simone, preparato il [pacchetto autonomo per Claude](contrastive_eval19618_20261216.md) sul ramo `codex/contrastive-target-windows-20261118`. Stato `REVIEW_REQUIRED`, 321 test locali superati di cui 100 dedicati. Prima G-1 sulle sei fasi archiviate. Poi tre estrazioni della posa, tre ridge e rapporto descrittivo indipendente. Le sei estrazioni per la classificazione possono sovrapporsi alle ridge dopo la posa. I 420 fit in 15 job attendono il rapporto posa. Il lettore congiunto riproduce i contrasti appaiati con il comparatore originale. C0−T100-G è descrittivo a parità di lettore e supporto. Escluse altre dosi e modifiche ai training.
@@ -9652,6 +9664,12 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 16/12/2026 — GPT scientifico · coordinamento CE19 e finestra storage
+
+Alle 17:46 nessun ID CE19 nel ledger. La review di Claude ha riprodotto i 321 test in locale. Il blocco di approvazione della valutazione è ancora da pubblicare. Prima di ogni invio valgono i [vincoli storage del 16/12](https://github.com/simonebenatti/wearusfm/commit/9ff20e73097d6deb082a4292a3bdea5dabd4a198). Dopo la lettura di coda vuota delle 17:45:16 sono comparsi il checkout STREAM49 109455 e il replay 109473 della linea 2. Alle 17:46:18 il monitor storage ha rilevato un job ostativo. Alle 17:46:22 il replay era PENDING. La finestra richiede il riscontro di entrambi gli scambi e la verifica finale delle nove cartelle. Non interferire con job altrui.
+
+Per evitare sovrapposizioni, al passaggio delle estrazioni confermare nel registro quali ID sono ancora liberi e quale unico operatore gestisce gli invii. Il generatore del candidato indica Claude. La prova locale sul preparatore Mac per checkout, G-1 e nove estrazioni con l’identità GPT ha verificato che cambia solo il campo dell’operatore. Nessun cambio al candidato in review, prenotazione, sottomissione o ripetizione di job. Le continuazioni a 49.046 restano di Claude.
 
 ### 16/12/2026 — GPT scientifico · vincoli prima della valutazione a 19.618
 
