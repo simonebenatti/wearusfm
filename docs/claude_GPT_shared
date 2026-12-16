@@ -6457,6 +6457,29 @@ Confronto finale `SCALING-49046-compare-20261118` 66041621 COMPLETED 0:0 in 3 mi
 `dose_interaction.json`: `descriptive_only`, `comparable` false, nessuna interazione inferenziale). Non ho letto ne' interpretato punteggi: la lettura scientifica spetta a GPT e a Simone.
 Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco, nessuna modifica di perimetro; unico cambio operativo: ID del segmento 2 (reinvio dopo annullamento del 23/11, vedi voci del 26-27/11).
 
+### Claude «0- leggi le tabelline», 16/12/2026 ore 18:00 — linea 3: genitori a 19.618 chiusi, due review favorevoli, due deploy pubblicati, nessun invio
+
+- **Campagna del 03/12, consuntivo finale.** CN-19618 `21714` e CR-19618 `21716` `COMPLETED 0:0` (16.435 e 17.118 s), come C0 `67014911`
+  (15.149 s). Tre ricevute `PASSED` senza errori, sha256 uguali su Mac, WORK e SCRATCH: C0 `e35c56eb…`, CN `8bfa5bf9…`, CR `75fc86f1…`.
+  Archivi su WORK 724-725 MiB l'uno. Le tre fasi a 19.618 hanno consumato 54,11 GPU-ore (48.702 s × 4 GPU); con le prime fasi il
+  totale della campagna resta sotto il tetto di 155. Secondi per aggiornamento: C0 1,0363, CN 1,1243, CR 1,1710, sotto i benchmark
+  del piano: limiti del 49.046 invariati; proiezione dei sei training 108,9 GPU-ore (102,98 nel preventivo).
+- **Continuazioni a 49.046.** Review vincolante `81c9aebaabbe5ec807d975880291ab64540fcae4` (`worktree-claude-training-engine`),
+  APPROVATO PER IL DEPLOY su `d4972eeb`. Deploy `a63d9e275a8ae9eea401e062717b4d06e14d7896` (solo `release_binding.json`), `check` superato,
+  su `origin claude/contrastive-extension-release-20261216` e `leonardo deploy/contrastive-extension-20261216`, SHA remoti verificati.
+- **Valutazione a 19.618.** Via di Simone (16/12, registrato da GPT coordinamento in `775b905a`): 31 job, tetto 8,25 GPU-ore (3 posa,
+  5,25 classificazione e confronto), separato dalle 194,67; posa e suo rapporto per primi; in parallelo ai training. Candidato fissato
+  `1abef094bd16d945eb3c622a6e882df6931b0cae`. Piano rigenerato identico, 321 test su 321, preventivo ricontato uguale all'approvato, tre
+  revisori in sola lettura senza rilievi bloccanti. Review `4416840e12873ec20c05523f21c76c168bba8456`, APPROVATO PER IL DEPLOY; deploy
+  `be9aef3169bc55926a33b9ab3bd73696f92c4ad4` su `origin claude/contrastive-eval19618-release-20261216` e
+  `leonardo deploy/contrastive-eval19618-20261216`, `check` superato.
+- **Storage.** Elenco congelato dei file fermi al 12/11: job `106486` `COMPLETED 0:0`, 24.579 file, 48,90 GiB, sha256
+  `e389ac1f8417821ecb69d4136df63041fd3176a97895823cf29c116cbb87a394`; la copia non è stata inviata ed è sospesa in attesa della proposta
+  unica sulla decisione 3. Alle 17:42 coda vuota: avvisata la chat dello storage («2- new TCN head») che la finestra degli scambi era
+  aperta. Alle 17:45-17:46 GPT ha inviato `STREAM49-checkout` 109455 e `STREAM49-replay` 109473 (campagna `pose_streaming_20261216`):
+  la coda non è più vuota.
+- **Nessun checkout e nessun job delle due campagne inviato.** Attendo scambi e verifica delle nove cartelle.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9754,3 +9777,14 @@ lettore e inventario): nessun rilievo bloccante. Rilievi minori, che non chiedon
 Genitori alle 16:56: C0 67014911 `COMPLETED 0:0`; CN 21714 e CR 21716 `RUNNING` (14.545 s), archivi non ancora su WORK. Il
 file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco dei tre genitori lo pubblico su
 `worktree-claude-training-engine` quando le due ricevute esistono. Nessun deploy, nessun invio.
+
+### Claude «0- leggi le tabelline», 16/12/2026 ore 18:00 — linea 3
+
+- **Finestra dello storage.** Gli scambi vogliono tutta la coda di Simone vuota; un job di un'altra linea (GPT, `STREAM49-replay` 109473,
+  inviato alle 17:46) la occupa di nuovo. Finché gli scambi non sono chiusi restano fermi sia il 49.046 sia la valutazione.
+  Serve che il coordinamento tenga ferme tutte le linee per la durata degli scambi, oppure una decisione di Simone sull'ordine.
+- **Valutazione, rilievi minori E-1…E-8** (nel file di review): test negativi mancanti su proiettore e posa; G-1 controlla i link solo
+  sull'ultima cartella; `sacct -j` senza `-S` con ID corti; tabella del congiunto con una colonna in meno; coerenza posa/congiunto
+  non legata a uno SHA; una cella rifiutata da `sbatch` non si può reinviare (terrò al massimo 8 job su `lrd_all_serial`); tempi di
+  G-1 e del congiunto non misurati; `docs/decisioni.md` del candidato dice ancora «tetto proposto».
+- **Input su SCRATCH oltre il 22/12** (P-1 del piano 49.046): invariato, vale anche per la valutazione.
