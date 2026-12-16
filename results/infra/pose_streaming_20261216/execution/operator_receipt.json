@@ -1,0 +1,64 @@
+{
+  "kind": "operator_post_collection_attestation",
+  "not_a_native_runtime_receipt": true,
+  "complete": true,
+  "code_sha": "c783a0252591e073f719fb3d7acd20a04e3e075e",
+  "campaign": "pose_streaming_20261216",
+  "jobs": [
+    {
+      "slurm_job": "109455",
+      "logical_id": "STREAM49-checkout-20261216",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 30,
+      "allocated_cpus": 4,
+      "gpus": 0,
+      "node": "login08",
+      "start": "2026-12-16T17:45:37",
+      "end": "2026-12-16T17:46:07",
+      "core_hours": 0.03333333333333333,
+      "gpu_hours": 0
+    },
+    {
+      "slurm_job": "109473",
+      "logical_id": "STREAM49-replay-20261216",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed_seconds": 417,
+      "allocated_cpus": 8,
+      "gpus": 1,
+      "node": "lrdn0067",
+      "start": "2026-12-16T17:47:19",
+      "end": "2026-12-16T17:54:16",
+      "core_hours": 0.9266666666666666,
+      "gpu_hours": 0.11583333333333333
+    }
+  ],
+  "ledger_one_accepted_submission_per_id": true,
+  "actual_gpu_hours": 0.11583333333333333,
+  "actual_core_hours": 0.96,
+  "authorized_gpu_hours": 2,
+  "authorized_core_hours": 16.333333333333332,
+  "artifacts": {
+    "STREAM49-checkout-20261216.log": {
+      "bytes": 3452,
+      "sha256": "cec309e62badd57d2ce9e6d3fffdf8086dcbc76d64358685c9d02f42c7c7f5fa"
+    },
+    "STREAM49-replay-20261216.log": {
+      "bytes": 2968,
+      "sha256": "f3c1be4f1c016418c87326442a54bef12318359fe681369c724fd0a493af26d5"
+    },
+    "replay.npz": {
+      "bytes": 3933321,
+      "sha256": "42ea8aac25bbde2b674e6bb2a2f05292799fb6afbd4d2ec2d62920a5fb6f764f"
+    },
+    "report.json": {
+      "bytes": 39949,
+      "sha256": "fc7ccf2f60b6e55a6cc14dc350f42c466aad33f97ee4376dfc14816be538b8b2"
+    }
+  },
+  "verification": "verification.json",
+  "source_changes": false,
+  "retries": 0,
+  "new_training": false
+}

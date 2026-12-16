@@ -1,0 +1,46 @@
+[
+  {
+    "quando": "2026-12-16T17:45:35+01:00",
+    "id": "STREAM49-checkout-20261216",
+    "agente": "gpt",
+    "campagna": "pose_streaming_20261216",
+    "stato": "prenotato",
+    "job_slurm": "",
+    "gpu_ore_stimate": "0.0",
+    "codice_sha": "",
+    "comando": "sbatch --parsable --job-name=STREAM49-checkout-20261216 --comment=wearusfm:STREAM49-checkout-20261216 --account=IscrB_WearUsFM --nodes=1 --ntasks=1 --partition=lrd_all_serial --cpus-per-task=4 --mem=2G --time=00:05:00 --no-requeue --export=ALL,CAMPAIGN=pose_streaming_20261216,CAMPAIGN_SHA=c783a0252591e073f719fb3d7acd20a04e3e075e --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-checkout-20261216_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-checkout-20261216_%j.out"
+  },
+  {
+    "quando": "2026-12-16T17:45:36+01:00",
+    "id": "STREAM49-checkout-20261216",
+    "agente": "gpt",
+    "campagna": "pose_streaming_20261216",
+    "stato": "sottomesso",
+    "job_slurm": "109455",
+    "gpu_ore_stimate": "0.0",
+    "codice_sha": "",
+    "comando": "sbatch --parsable --job-name=STREAM49-checkout-20261216 --comment=wearusfm:STREAM49-checkout-20261216 --account=IscrB_WearUsFM --nodes=1 --ntasks=1 --partition=lrd_all_serial --cpus-per-task=4 --mem=2G --time=00:05:00 --no-requeue --export=ALL,CAMPAIGN=pose_streaming_20261216,CAMPAIGN_SHA=c783a0252591e073f719fb3d7acd20a04e3e075e --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-checkout-20261216_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-checkout-20261216_%j.out"
+  },
+  {
+    "quando": "2026-12-16T17:45:49+01:00",
+    "id": "STREAM49-replay-20261216",
+    "agente": "gpt",
+    "campagna": "pose_streaming_20261216",
+    "stato": "prenotato",
+    "job_slurm": "",
+    "gpu_ore_stimate": "2.0",
+    "codice_sha": "c783a0252591e073f719fb3d7acd20a04e3e075e",
+    "comando": "sbatch --parsable --job-name=STREAM49-replay-20261216 --comment=wearusfm:STREAM49-replay-20261216 --dependency=afterok:109455 --account=IscrB_WearUsFM --nodes=1 --ntasks=1 --partition=boost_usr_prod --cpus-per-task=8 --mem=32G --time=02:00:00 --no-requeue --export=ALL,CAMPAIGN=pose_streaming_20261216,CAMPAIGN_SHA=c783a0252591e073f719fb3d7acd20a04e3e075e,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/pose_streaming_20261216,EXPECTED_SHA=c783a0252591e073f719fb3d7acd20a04e3e075e --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-replay-20261216_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-replay-20261216_%j.out --gres=gpu:1 --qos=normal"
+  },
+  {
+    "quando": "2026-12-16T17:46:07+01:00",
+    "id": "STREAM49-replay-20261216",
+    "agente": "gpt",
+    "campagna": "pose_streaming_20261216",
+    "stato": "sottomesso",
+    "job_slurm": "109473",
+    "gpu_ore_stimate": "2.0",
+    "codice_sha": "c783a0252591e073f719fb3d7acd20a04e3e075e",
+    "comando": "sbatch --parsable --job-name=STREAM49-replay-20261216 --comment=wearusfm:STREAM49-replay-20261216 --dependency=afterok:109455 --account=IscrB_WearUsFM --nodes=1 --ntasks=1 --partition=boost_usr_prod --cpus-per-task=8 --mem=32G --time=02:00:00 --no-requeue --export=ALL,CAMPAIGN=pose_streaming_20261216,CAMPAIGN_SHA=c783a0252591e073f719fb3d7acd20a04e3e075e,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/pose_streaming_20261216,EXPECTED_SHA=c783a0252591e073f719fb3d7acd20a04e3e075e --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-replay-20261216_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STREAM49-replay-20261216_%j.out --gres=gpu:1 --qos=normal"
+  }
+]
