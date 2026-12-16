@@ -1,0 +1,78 @@
+{
+  "scope": "submission-only recovery of explicit sbatch rejection; no job or allocation created by rejected attempt",
+  "logical_id": "REALPOSE-infer-20261216",
+  "rejected_state": {
+    "id": "REALPOSE-infer-20261216",
+    "creato": "2026-12-16T12:04:05+01:00",
+    "agente": "gpt",
+    "campagna": "real_pose_paired_20261216",
+    "gpu_ore_stimate": 2.0,
+    "codice_sha": "db16bc7b643f739659d5896a834d9ffbc0c45bbb",
+    "sbatch": [
+      "sbatch",
+      "--parsable",
+      "--job-name=REALPOSE-infer-20261216",
+      "--comment=wearusfm:REALPOSE-infer-20261216",
+      "--dependency=afterok:88680",
+      "--account=IscrB_WearUsFM",
+      "--partition=boost_usr_prod",
+      "--nodes=1",
+      "--ntasks=1",
+      "--cpus-per-task=8",
+      "--mem=32G",
+      "--time=120",
+      "--no-requeue",
+      "--gres=gpu:1",
+      "--qos=normal",
+      "--export=ALL,CAMPAIGN=real_pose_paired_20261216,CAMPAIGN_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/real_pose_paired_20261216,EXPECTED_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,REALPOSE_STAGE=infer",
+      "--output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out",
+      "--error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out"
+    ],
+    "dopo": "REALPOSE-benchmark-20261216",
+    "script_stdin": "scripts/slurm/real_pose_paired.sbatch",
+    "script_stdin_sha256": "84eda3e7ce7f14ba890704af8e98cc73dca3df407fb8974ae88e212faffd3234",
+    "stato": "rifiutato",
+    "storia": [
+      {
+        "quando": "2026-12-16T12:04:05+01:00",
+        "stato": "prenotato"
+      },
+      {
+        "quando": "2026-12-16T12:04:05+01:00",
+        "stato": "in_sottomissione"
+      },
+      {
+        "quando": "2026-12-16T12:04:13+01:00",
+        "stato": "rifiutato",
+        "job_slurm": null,
+        "uscita": 1,
+        "stdout": "",
+        "stderr": "** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html\nsbatch: error: Batch job submission failed: Job dependency problem\n"
+      }
+    ],
+    "job_slurm": null,
+    "uscita": 1,
+    "stdout": "",
+    "stderr": "** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html\nsbatch: error: Batch job submission failed: Job dependency problem\n"
+  },
+  "cause": "completed predecessor has aged out of slurmctld; MinJobAge=30 sec; scontrol job88680 Invalid job id; sacct confirms COMPLETED0:0",
+  "predecessor_slurm_id": "88680",
+  "predecessor_result_sha256": "f2880e831ae6df51caeada153133ff902dcef76e636cc8b8a1b8805fb74290fa",
+  "predecessor_receipt_sha256": "253993b905446bc040b26d3f9a4e93acc6591d9c03c5e8e158ebdb824c9e14ae",
+  "receipt_checked_before_submission": true,
+  "runtime_predecessor_content_guard_unchanged": true,
+  "frozen_plan_after_unchanged": "benchmark",
+  "frozen_code_and_plan_unchanged": true,
+  "maximum_allocations_unchanged": 5,
+  "gpu_cap_unchanged": 2.5,
+  "core_cap_unchanged": 36.333333333333336,
+  "only_command_changes": [
+    "remove satisfied SLURM dependency on purged job88680",
+    "add --dopo-rifiuto for explicit refused state"
+  ],
+  "original_command": "/Users/simonebenatti/.venvs/wearusfm-tok/bin/python '/Users/simonebenatti/Documents/ChatGPT/FM per EMG/wearusfm-gpt-science/scripts/submit_job.py' --id REALPOSE-infer-20261216 --agente gpt --campagna real_pose_paired_20261216 --gpu-ore 2.0 --dopo REALPOSE-benchmark-20261216 --script-stdin scripts/slurm/real_pose_paired.sbatch -- --account=IscrB_WearUsFM --partition=boost_usr_prod --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=32G --time=120 --no-requeue --gres=gpu:1 --qos=normal --export=ALL,CAMPAIGN=real_pose_paired_20261216,CAMPAIGN_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/real_pose_paired_20261216,EXPECTED_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,REALPOSE_STAGE=infer --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out",
+  "prepared": {
+    "workdir": "/Users/simonebenatti/Documents/ChatGPT/FM per EMG/wearusfm-real-pose-paired-launcher",
+    "cmd": "/Users/simonebenatti/.venvs/wearusfm-tok/bin/python '/Users/simonebenatti/Documents/ChatGPT/FM per EMG/wearusfm-gpt-science/scripts/submit_job.py' --id REALPOSE-infer-20261216 --agente gpt --campagna real_pose_paired_20261216 --gpu-ore 2.0 --dopo-rifiuto --script-stdin scripts/slurm/real_pose_paired.sbatch -- --account=IscrB_WearUsFM --partition=boost_usr_prod --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=32G --time=120 --no-requeue --gres=gpu:1 --qos=normal --export=ALL,CAMPAIGN=real_pose_paired_20261216,CAMPAIGN_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/real_pose_paired_20261216,EXPECTED_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,REALPOSE_STAGE=infer --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out"
+  }
+}

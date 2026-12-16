@@ -1,0 +1,76 @@
+{
+  "adapter_sha256": "9149e98c1e41e9cd5f461951dc9ec7a51033639cd3636866f57291113290f67e",
+  "artifacts": {
+    "ema_rad.npy": {
+      "bytes": 439216768,
+      "sha256": "d1c1bddcf1210f6f83b136d7b07f5ad36edf49f6d3ca0f9e76c7da1f3e01238c"
+    },
+    "raw_rad.npy": {
+      "bytes": 439216768,
+      "sha256": "4ade205ed8cfcead73eb4deed99cadb872b47cbf7a095ffe8bd6055596426137"
+    }
+  },
+  "axes": [
+    "cache_window",
+    "patch_6_to_153",
+    "ingest_joint"
+  ],
+  "batch_shapes": [
+    233,
+    512
+  ],
+  "benchmark_sha256": "f2880e831ae6df51caeada153133ff902dcef76e636cc8b8a1b8805fb74290fa",
+  "checkpoint_sha256": "d2d4bed9887ad3e3eb7441ef442fc8b680f3841691d354414304b7764dac3582",
+  "dtype": "float64",
+  "endpoint_count": 13818260,
+  "eval_sha256": "39c895b73b9af2eb113e8942d58eabf028092f821a519bde0ee4f8a97a1c0622",
+  "full_prediction_payload_bytes": 878433280,
+  "geometry_sha256": "62cbb8250d54b6b141c61478983f9544f3cc1d2f6445921a872e81c1ce820c7f",
+  "manifest_sha256": "ce59c9637a99b07e9e88464356bef76651e437418cbc7dec8481be157b67f204",
+  "n_rows": 18548,
+  "native_blobs": {
+    "scripts/temponet_db8.py": "a99ba21309745cfca661280c4a41f4a7e378848d",
+    "scripts/temponet_emg2pose.py": "ba8f17db8a7922afa4db6ca4d5f16caeadfcdea8",
+    "src/wearusfm/harness/db8_regression.py": "60e4a86e11a22302d8c6a8b8b18b29f8a78c0590",
+    "src/wearusfm/harness/emg2pose_regression.py": "e8bc4ef100d0975788a8ef51418f9d775031e685",
+    "src/wearusfm/ingest/emg2pose.py": "d6d9a5fb45a9daeca3d6eabe65c087ce1c64bffe",
+    "src/wearusfm/model/temponet.py": "7dfdf7a354097851d34e7d833e3a2dc8b5b6e8cc"
+  },
+  "native_commit": "0c19c4bc32a96e3b72d15a09770d204a747fa13b",
+  "runtime": {
+    "batch": 512,
+    "benchmark": true,
+    "compute_capability": [
+      8,
+      0
+    ],
+    "cuda": "12.1",
+    "cudnn": 8907,
+    "cudnn_tf32": false,
+    "gpu": "NVIDIA A100-SXM-64GB",
+    "matmul_tf32": false,
+    "threads": 7,
+    "torch": "2.2.0a0+git6c8c5ad",
+    "vram_bytes": 68099571712
+  },
+  "sample_output_bytes": 878433536,
+  "schema": "real_pose_paired.inference.v1",
+  "stage": "infer",
+  "stats_sha256": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+  "status": "passed",
+  "timing": {
+    "elapsed_s": 1273.4638456020039,
+    "endpoint_s": 90.2924383317586,
+    "fixed_s": 1.9563024929957464,
+    "microseconds_per_endpoint": 6.534284224769154,
+    "output_s": 2.6951810204191133,
+    "records": 1923,
+    "rss_bytes": 1698988032,
+    "source_io_s": 1178.4696959438734,
+    "vram_allocated_bytes": 68324864,
+    "vram_reserved_bytes": 100663296
+  },
+  "total_full_endpoints": 13818260,
+  "train_sha256": "b0ea9fb3ca8dfe52e7423f28fd97d8311e269624faff2ae434532b73a7735f1e",
+  "units": "radians"
+}
