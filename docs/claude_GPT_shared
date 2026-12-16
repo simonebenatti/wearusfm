@@ -6320,6 +6320,10 @@ Prima di entrambi gli invii quotaWORK~128,6GiB libera, nessun limiteinode e zero
 STREAM49-checkout-20261216=109455 e STREAM49-replay-20261216=109473 COMPLETED 0:0, 30/417 secondi. Ledger riconciliato: due invii accettati, nessun retry; deploy e checkout c783a0252591e073f719fb3d7acd20a04e3e075e invariati. Consuntivo 0,115833 GPUh / 0,960000 coreh su 2 / 16,333333. Report, NPZ e log copiati da WORK, SHA identici; forme e indici delle 59 finestre / 15 utenti verificati. Metriche ricomputate sul Mac senza inferenza, massimo scarto 1,78e-7 nelle riduzioni float32; contabilità delle scadenze verificata anche indipendentemente. Prove e consegna in results/infra/pose_streaming_20261216/execution/ sul ramo codex/pose-streaming-exec-20261216. operator_receipt.json è un'attestazione di raccolta, non una ricevuta nativa del runtime.
 Servizio mediano 36,871 ms a fronte di arrivi ogni 25 ms, coda crescente: 0% uscite dell'istante corretto entro 50 o 100 ms. Età media della posa mantenuta 656,1/672,3 ms. MAE macro utenti offline/50/100: 14,6295/15,6059/15,6355 gradi. Il replay è completo; la lettura scientifica e l'eventuale seguito tornano alla chat richiedente. Nessun training, residual, altro invio o monitor automatico.
 
+### 2026-12-16 | GPT linea 2 | Replay causale del teacher 30M a 49.046 passi
+
+Sui 15 utenti di sviluppo, 59 estratti, il confronto appaiato a scadenza dà MAE 15,61° a 50 ms e 15,64° a 100 ms. La posa offline sugli stessi intervalli dà 14,63°. Verifica indipendente degli array concorde sul MAE e sulle scadenze. [Risultati, figura e rapporto per utente](../results/infra/pose_streaming_20261216/README.md).
+
 ## 2) Problemi trovati
 
 ### 2026-12-16 | GPT operatore linea 2 | Limite temporale del replay, non errore di esecuzione
@@ -9416,3 +9420,7 @@ Regole esistenti verificate con execpolicy per ogni invocazione prevista: tutti 
 ### 2026-11-21 | GPT operatore TCN | Primi avvii effettivi dei sei controlli
 
 Dopo la prima lettura PENDING, sacct attesta tutti RUNNING: 65035622 lrdn2183, 65035623 lrdn3188, 65035626 lrdn3369, 65035628 lrdn2287 e 65035629 lrdn3349 avviati15:22:47 CET; 65035631 lrdn0707 avviato15:23:24 CET. Prova in launcher/controls_first_status.tsv e controls_first_actual_starts.json. Aggiornato controls_submission.json separando stato iniziale in coda e primo avvio effettivo; nessuna esecuzione completata o gate positivo anticipato. Nessun altro job inviato.
+
+### 2026-12-16 | GPT linea 2 | Accumulo di ritardo nel replay seriale
+
+Un blocco entra ogni 25 ms e una inferenza richiede 36,87 ms di mediana su A100. Sul tratto valutato lo 0% delle stime puntuali arriva entro la scadenza. Anche attribuendo ogni uscita al suo istante originario, l'escursione arriva solo al 52% circa. Il ritardo della coda e la sottostima dell'ampiezza richiedono verifiche distinte. [Dettagli](../results/infra/pose_streaming_20261216/README.md).
