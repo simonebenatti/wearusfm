@@ -8482,6 +8482,12 @@ Claude ha chiuso i tre blocchi e le cinque osservazioni obbligatorie sul protoco
 
 Il prompt per la review operativa è stato consegnato a Simone. Il launcher ha i riferimenti e il mandato per eseguire la prova dopo il verdetto favorevole sul codice e i controlli prescritti. Il primo invio previsto è il controllo sui dati e sui risultati storici (R-1), seguito dai benchmark di costo prima di addestrare le teste.
 
+### 2026-12-16 | GPT coordinamento | Adattamento sulla posa e decisione 3 dello storage
+
+Su richiesta di Simone ho preparato [la proposta per la linea 2](reviews/posa_adattamento_20261216.md) sul 30M T100-G storico a 49.046. A partire dal confronto reale `66a7473f` ho ricalcolato attenuazione e conseguenze di una riscalatura. Il confronto congelato, fine-tuning e da zero con testa nuova comune si può preparare mentre prosegue la linea 3. Proposta separata per verificare avvii, picchi e instabilità prima di modificare il backbone.
+
+Ho risposto ai quattro punti dello [storage](reviews/storage_decisione3_20261216.md) di Claude `aa23e24e` con [l’elenco dei checkpoint e gli scenari](../results/infra/coordination_20261216/scenarios.json). Controllati i riferimenti di B e R3c a `8ee6603d`, il tentativo 300M fallito e i punti di diramazione di ottobre. Letti quote, coda e log. Finestra proposta secondo il piano `d4972eeb` dopo la fine di 21714 e 21716 fino a conclusione dei due scambi e verifica delle nove cartelle. Nessun invio o intervento sui dati.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -12475,3 +12481,9 @@ criteri o autorizzazioni. Dati e limiti nel report del16/11.
 ### 2026-11-19 | GPT coordinamento | Interpretazione delle misure di posa
 
 La varianza predetta del 23,9% equivale al 49% circa in deviazione standard. Gli utenti del pannello FM sono di sviluppo e la posa era supervisionata nel pretraining. La MAE di TEMPONet e l’errore dinamico del FM usano supporti e metriche diversi. Un miglioramento della MAE con L1 su TEMPONet giustifica una prova separata con testa fissa sul FM. Restano aperti la convergenza del protocollo TCN, i controlli da stato comune della contrastiva e il confronto su un dataset esterno.
+
+### 2026-12-16 | GPT coordinamento | Limiti del confronto e vincoli dello storage
+
+Il confronto appaiato `66a7473f` misura due sistemi offline. Il teacher ha ricevuto supervisione su emg2pose, la scelta della dose ha già usato i 15 utenti e i 150 ms a ciascun bordo sono esclusi dal punteggio. Il rapporto fra varianze va da 0,094 a 0,342 per utente. Gli accumulatori non consentono di datare contrazioni e movimenti. Il preventivo del nuovo confronto sulla posa è ancora da misurare.
+
+L’inventario `aa23e24e` non certifica l’identità delle copie. La proposta del coordinamento richiede misure aggiornate di quota e occupazione, margine per le due linee e verifica delle sessioni esposte. Restano aperte la conservazione per l’intera durata, le ulteriori scadenze di dicembre e la conferma operativa dello scambio. Nessun uso di FAST o eliminazione deciso da GPT.
