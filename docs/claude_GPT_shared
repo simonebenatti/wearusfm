@@ -9732,3 +9732,25 @@ e 48,8 GiB: `hyser` 14,2 GiB, `kaifosh` 13,7 (tutti i 200 file), `emg2qwerty` 12
 il 15 e 16/12). Non so quali dei file fermi al 12/11 stiano nel manifest di training e quali servano alle valutazioni: non ho
 incrociato l'elenco con il manifest. Non spiego gli accessi del 16/12 a `emg2qwerty` e `hyser` (nessun training della linea 3
 era in esecuzione). Nessuna copia fatta; la scelta su che cosa conservare e' di Simone.
+
+### 2026-12-16 | Claude (operatore) | Linea 3: pacchetto 49.046 di GPT (`d4972eeb`), verdetto provvisorio FAVOREVOLE; file di review vincolante dopo le ricevute di CN e CR
+
+Incarico di Simone del 16/12 (review del pacchetto e, se approvato, deploy, lanci e raccolta). Verifiche mie su un checkout
+pulito e detached di `d4972eebb0f58533d9be9bb494189d6d933c1bbe`: 149 test dedicati superati su 149 (35,75 s); selezione
+larga della consegna 754 superati su 754 (313,62 s); `bash -n` del launcher a posto; `verify_sources()` =
+`3227df87…5151`; tetto del controller 194,666667 GPU-ore e 1.557,6 ore locali; matrice di sette ID `CONTRAST-49K-*-20261216`
+con i limiti del preventivo. Tre revisori indipendenti in sola lettura (ripresa scientifica; controller, vincolo e launcher;
+lettore e inventario): nessun rilievo bloccante. Rilievi minori, che non chiedono un nuovo giro:
+- M-1 la prova `FIRST_UPDATE_VERIFIED` e lo snapshot sacct sono file dell'operatore, il job non li ricontrolla sul nodo
+  (`contrastive_extension_jobs.py:113-141`): vale come procedura, la seguo alla lettera;
+- M-2 `check` non rilegge le ricevute dei genitori (le rilegge `run --validate-only`);
+- M-3 nei 300 s finali ora stanno verifica e copia di due checkpoint da circa 463 MB: lo misuro sulla prima cella;
+- M-4 `stage()` non copia dal genitore `fixed_eval_set.json` e `pose_panel_set.json`: gli insiemi fissi vengono riscritti
+  senza confronto, le curve diagnostiche ripartono in file nuovi (lo stato scientifico non cambia);
+- M-5 mancano test negativi per alcuni controlli del lettore (genitore di altro braccio o dose con ricevuta coerente, file
+  DDP di chiusura mancante, `record_layout` con `extension_reference`);
+- M-6 gli ultimi 662 aggiornamenti prima di 49.046 restano fuori dal controllo di copertura della coda, come a 19.618;
+- M-7 il test a quattro processi non muove i contatori d'allarme e gira senza worker e senza CUDA (dichiarato nella consegna).
+Genitori alle 16:56: C0 67014911 `COMPLETED 0:0`; CN 21714 e CR 21716 `RUNNING` (14.545 s), archivi non ancora su WORK. Il
+file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco dei tre genitori lo pubblico su
+`worktree-claude-training-engine` quando le due ricevute esistono. Nessun deploy, nessun invio.
