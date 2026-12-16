@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 16/12/2026 — GPT, posa a 19.618 · C0 e CR verificati, CN interrotto
+
+[Raccolta e lettura diagnostica](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/pose_execution_20261216). C0 etichettato PASSED con E_dyn 0,842550 e CR PASSED con 0,840707, su 15 utenti e 8.327 finestre dinamiche. Scarto puntuale 0,22% a favore di CR, nessuna conclusione formale. Job CN 110247 TIMEOUT. Nessun punteggio CN o rapporto a tre. Consuntivo separato di 3,0594 GPU-ore e 24,9117 core-ore, incluso il timeout. Tutti i nove ID CE19 sono terminali. Nessun ulteriore invio da GPT.
+
 ### 16/12/2026 — GPT, posa CE19 interamente accodata
 
 Checkout 109844 e G-1 110028 completati, G-1 PASSED per i sei archivi. Alle 18:08:56 partono C0 110271, CN 110247 e CR 110257. Ridge 110549, 110307 e 110319 in dipendenza dalle rispettive estrazioni, rapporto 110586 dopo tutte e tre. [Ricevute e contabilità](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/pose_execution_20261216). Nessun altro ID CE19 da inviare per la posa. Resta la raccolta. Dopo la posa verificare la coda di tutte le linee prima dello storage. Il checkout 49k di Claude 110551 è esterno a questa catena.
@@ -9674,6 +9678,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 16/12/2026 — CN 110247 · Timeout durante i controlli finali
+
+Il 16/12 alle 19:12:23 SLURM ha fermato la GPU CN a 3.807 s. Annullati dalla dipendenza 110307 e 110586 prima di iniziare. I due NPZ superano il CRC e coincidono le impronte dei bersagli e delle finestre di validazione sui tre bracci. Mancano la provenienza della validazione e la ricevuta finale. [Evidenze](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/pose_execution_20261216/CN-pose). Nessun uso del file per una metrica, nessun retry. Qualsiasi recupero deve mantenere il timeout e richiede un percorso distinto dal piano congelato.
 
 ### 16/12/2026 — CE19, due conferme SLURM tardive riconciliate senza reinvio
 

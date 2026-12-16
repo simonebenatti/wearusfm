@@ -1,0 +1,345 @@
+{
+  "protocol": "contrastive-eval19618-20261216",
+  "task": "pose",
+  "arm": "CR",
+  "which": "teacher",
+  "step": 19618,
+  "checkpoint_step": 19618,
+  "checkpoint_sha256": "742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90",
+  "code_sha": "be9aef3169bc55926a33b9ab3bd73696f92c4ad4",
+  "plan_sha256": "b03c0bc679f7247d703635d7065c9fc7bda4a292f2c8c106e29004e0527e021a",
+  "postload_recipe_passed": true,
+  "pre_projection": true,
+  "model_config": {
+    "dim": 384,
+    "n_heads": 6,
+    "k_latents": 64,
+    "local_layers": 2,
+    "backbone_layers": 8,
+    "decoder_layers": 2,
+    "muscle_dropout": 0.4,
+    "patch_ms": 25.0,
+    "window_ms": 100.0,
+    "n_bands": 5,
+    "rvq_codes": null,
+    "grad_checkpoint": true,
+    "multiscale_anchor": true,
+    "keep_readout": false,
+    "spectral_branches": [],
+    "branch_dim": 128,
+    "branch_hidden": 48,
+    "wavelet_learnable": false,
+    "branch_alpha": 0.5,
+    "branch_objective": "readout",
+    "branch_freeze_output": false,
+    "pose_head": true,
+    "tokenizer_activation": "gelu",
+    "tokenizer_logsquare": false,
+    "tokenizer_logsquare_eps": 0.001
+  },
+  "stats_sha256": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+  "complete": true,
+  "checkpoint_unchanged": true,
+  "outputs": {
+    "train": {
+      "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive-eval19618-20261216/CR-pose/train_subset.npz",
+      "sha256": "f898670c3a97de24e97ec5dddc81822ba91971039d023d816801735c570676c8",
+      "bytes": 258165487,
+      "provenance_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive-eval19618-20261216/CR-pose/train_subset.npz.provenance.json",
+      "provenance_sha256": "61a3a1637c6939f3b5fd72f3ab2b6589456598d9ad2d7060f9262b57fe56eb09"
+    },
+    "val": {
+      "path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive-eval19618-20261216/CR-pose/val.npz",
+      "sha256": "8e357c5a9c787f70dc57fafeb122e430f7caff2a8c70e2ee3be393cebe9b92e3",
+      "bytes": 2490237040,
+      "provenance_path": "/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive-eval19618-20261216/CR-pose/val.npz.provenance.json",
+      "provenance_sha256": "53f4fc71d88062aa98b0af9e09a220212611e549a613b4c2a3e533104fd5600c"
+    }
+  },
+  "checkpoint_guard": {
+    "teacher_sha256": "86f013072262f32ce1afccbd48bd79159df01d856a5a97e6a6cece431693a70c",
+    "pre_projection_sha256": "a3aee730b4134accb624199fbbc4d2e8fd9b86a28dfb43507c074b66a6fccaea",
+    "fe_gain": 548.6939187567021,
+    "excluded": [
+      "contrastive_head.layers.0.bias",
+      "contrastive_head.layers.0.weight",
+      "contrastive_head.layers.2.bias",
+      "contrastive_head.layers.2.weight"
+    ]
+  },
+  "source_states": {
+    "manifest": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz",
+      "sha256": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+      "bytes": 1688959,
+      "inode": 270223356144401172,
+      "mtime_ns": 1792085383000000000,
+      "ctime_ns": 1792085383000000000
+    },
+    "scales": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json",
+      "sha256": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+      "bytes": 2234011,
+      "inode": 270223339937658928,
+      "mtime_ns": 1791379314000000000,
+      "ctime_ns": 1791379314000000000
+    },
+    "windows": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json",
+      "sha256": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+      "bytes": 2156652,
+      "inode": 270223339937655074,
+      "mtime_ns": 1791219393000000000,
+      "ctime_ns": 1791219393000000000
+    },
+    "pose_stats": {
+      "path": "/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json",
+      "sha256": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+      "bytes": 7377,
+      "inode": 162139590872838380,
+      "mtime_ns": 1794494324000000000,
+      "ctime_ns": 1794494324000000000
+    },
+    "csv": {
+      "path": "/leonardo_work/IscrB_WearUsFM/data/raw/emg2pose_mini/emg2pose_metadata.csv",
+      "sha256": "0e7ad04a79a0f162385d22ec8d6f43af9b8360978ca11ef9d601bbf9594b09e6",
+      "bytes": 5674462,
+      "inode": 144121785397329917,
+      "mtime_ns": 1718203862000000000,
+      "ctime_ns": 1790002473000000000
+    },
+    "splits": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-eval19618-20261216/splits/v1/splits_v1.json",
+      "sha256": "a18e7565157d5dbba8870ffa67c2342ff90de479da480dccb456922b6f6f4ed7",
+      "bytes": 291942,
+      "inode": 144122299853956633,
+      "mtime_ns": 1797440286000000000,
+      "ctime_ns": 1797440289000000000
+    },
+    "phase": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/phase_receipt.json",
+      "sha256": "75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20",
+      "bytes": 5728,
+      "inode": 234194460357953367,
+      "mtime_ns": 1797439174000000000,
+      "ctime_ns": 1797439174000000000
+    },
+    "checkpoint": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/checkpoint.pt",
+      "sha256": "742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90",
+      "bytes": 463063598,
+      "inode": 234194460357953341,
+      "mtime_ns": 1797439170000000000,
+      "ctime_ns": 1797439170000000000
+    },
+    "summary": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/summary.json",
+      "sha256": "6b5a96f81518dd2d3c43cc8c09285dc0debff4079d4db8fc692da7ecee342a7e",
+      "bytes": 65756,
+      "inode": 234194460357953342,
+      "mtime_ns": 1797439171000000000,
+      "ctime_ns": 1797439171000000000
+    },
+    "config": {
+      "path": "/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/config.json",
+      "sha256": "e0f9b894c8d92d3be71c1ae4d78285b176d51f237b76bad4e03c341d5076a3bd",
+      "bytes": 4796,
+      "inode": 234194460357953343,
+      "mtime_ns": 1797439171000000000,
+      "ctime_ns": 1797439171000000000
+    }
+  },
+  "benchmark": {
+    "task": "pose",
+    "wall_s": 3600,
+    "records": [
+      {
+        "group": "pose",
+        "input": {
+          "sha256": "132c1106a0c704ab4a590d74ee55660fc38fc36f681f7ed5c978fb790d921b20",
+          "fs": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "counts": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "shapes": [
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ]
+          ],
+          "n_windows": 10
+        },
+        "seconds": [
+          0.31638075300725177,
+          0.31551166001008824,
+          0.31558570702327415,
+          0.3150404579937458,
+          0.31513859995175153,
+          0.3152649490511976
+        ]
+      },
+      {
+        "group": "pose",
+        "input": {
+          "sha256": "0bcb01bb3e556b90d020766f06ce3675d8f010eec041f10f1bb8e027ec57c5bd",
+          "fs": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "counts": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "shapes": [
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ],
+            [
+              16,
+              8000
+            ]
+          ],
+          "n_windows": 10
+        },
+        "seconds": [
+          0.31547363800927997,
+          0.31588458199985325,
+          0.315207576029934,
+          0.3152413570205681,
+          0.3150836220011115,
+          0.3152688990230672
+        ]
+      }
+    ],
+    "elapsed_s": 28.180733218963724,
+    "ratios": {
+      "pose": 1.0020846847360734
+    },
+    "historical_control_sha256": "7e6e665eb4fb321b81266d0f35806c61814958e758c236a8266baae945db4e9a",
+    "historical_wall_s": 1845,
+    "warmup": 2,
+    "repeats": 6,
+    "required_s": 2521,
+    "passed": true
+  },
+  "runtime": {
+    "gpu": "NVIDIA A100-SXM-64GB",
+    "torch": "2.2.0a0+git6c8c5ad",
+    "numpy": "1.26.4",
+    "cuda": "12.1",
+    "torch_threads": 1,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true
+  },
+  "raw_inputs": {
+    "count": 10750,
+    "stat_sha256": "395cb4d6ec425e283d4369c39c203c72dae61f2d998c24602b1a915309b9ebc1",
+    "unchanged": true
+  },
+  "elapsed_seconds": 3527.0177979249274
+}

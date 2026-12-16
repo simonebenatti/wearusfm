@@ -1,0 +1,88 @@
+{
+  "cell": "CR-pose",
+  "spec": {
+    "id": "CE19-CR-pose-20261216",
+    "phase": "pose",
+    "arm": "CR",
+    "task": "pose",
+    "partition": "boost_usr_prod",
+    "cpu": 8,
+    "gpu": 1,
+    "mem_gib": 100,
+    "estimate_s": 1965,
+    "wall_s": 3600,
+    "needs": [
+      "g1"
+    ]
+  },
+  "binding": {
+    "deployment": "be9aef3169bc55926a33b9ab3bd73696f92c4ad4",
+    "candidate": "1abef094bd16d945eb3c622a6e882df6931b0cae",
+    "review_commit": "4416840e12873ec20c05523f21c76c168bba8456",
+    "plan_sha256": "4d7dd9ab91763f6669694d70617ecfeff08ef805b62b460eea980287a8df0cf9",
+    "parents": {
+      "C0": {
+        "receipt": "e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168",
+        "checkpoint.pt": "19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58",
+        "summary.json": "59e7f58b95db3df3d2c4b0fd6d42b3eb404ea7a1976708cea3e16ebad4dba627",
+        "config.json": "be8a2320dbd153f6308d408b99626440c8db202e6fef0d31d753fee322e83a13",
+        "metrics.jsonl": "70b6b4a1fb9eb609e538de800ebabc2be8158595683129bf7dfdb873e85b47ba",
+        "release.json": "8753617a2c85f0fcb96cf796b97bec7ad0baad090832ea3d0e0db75ad2056688"
+      },
+      "CN": {
+        "receipt": "8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c",
+        "checkpoint.pt": "1a0223923920c49bf4f6bbd868ec432a18cb6eb73c7d35b652ff55b379ce05ba",
+        "summary.json": "4332bfccd45f54551826f2a735c3a52c87595cbc08295504e42f18d9e31aff69",
+        "config.json": "451ac11a8fc607712e89eea14199e8d4ddf6787b3d6dfe605b0c36500eb98d2a",
+        "metrics.jsonl": "da67bc718a54e6354bc4de9db18f1b79f633bd4c3c8665d0931e67a3a2c95900",
+        "release.json": "96962852f6d8b3e313acd13c9d23f04d5d22d667764f1ba5158be07526525991"
+      },
+      "CR": {
+        "receipt": "75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20",
+        "checkpoint.pt": "742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90",
+        "summary.json": "6b5a96f81518dd2d3c43cc8c09285dc0debff4079d4db8fc692da7ecee342a7e",
+        "config.json": "e0f9b894c8d92d3be71c1ae4d78285b176d51f237b76bad4e03c341d5076a3bd",
+        "metrics.jsonl": "28c795ac7466d0d98e98e02aa0e1d17612354897df5d8e02e7f472fbc6bedbdd",
+        "release.json": "58e1cdb9cb06afd12c353a8efa8470922ceb3c29e43e950665b35f1be4d36450"
+      }
+    }
+  },
+  "slurm_job_id": "110257",
+  "predecessors": {
+    "g1": "110028"
+  },
+  "dependencies": {
+    "g1": {
+      "bytes": 2616,
+      "sha256": "d5f4d46f4c7b807cb542a7aa7c08fdd8baad36923004dd80745fc290ea72317f"
+    }
+  },
+  "outputs": {
+    "benchmark.json": {
+      "bytes": 3051,
+      "sha256": "c07f5ff0d8c3fa101fac4663a97f4c14e4c96ba898bb7c8dcfae6fa1a00ea323"
+    },
+    "receipt.json": {
+      "bytes": 10229,
+      "sha256": "fe5a7569a49f260db59461ffe82f092ebcb04a61d16a0cde3858c67db84e697e"
+    },
+    "train_subset.npz": {
+      "bytes": 258165487,
+      "sha256": "f898670c3a97de24e97ec5dddc81822ba91971039d023d816801735c570676c8"
+    },
+    "train_subset.npz.provenance.json": {
+      "bytes": 2555,
+      "sha256": "61a3a1637c6939f3b5fd72f3ab2b6589456598d9ad2d7060f9262b57fe56eb09"
+    },
+    "val.npz": {
+      "bytes": 2490237040,
+      "sha256": "8e357c5a9c787f70dc57fafeb122e430f7caff2a8c70e2ee3be393cebe9b92e3"
+    },
+    "val.npz.provenance.json": {
+      "bytes": 2545,
+      "sha256": "53f4fc71d88062aa98b0af9e09a220212611e549a613b4c2a3e533104fd5600c"
+    }
+  },
+  "elapsed_s": 3541.6087320959778,
+  "status": "PASSED"
+}
