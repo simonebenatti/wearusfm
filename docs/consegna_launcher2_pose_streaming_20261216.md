@@ -1,0 +1,7 @@
+# Consegna al 2-TCN head launcher
+
+Simone ha approvato il replay su Leonardo e ha chiesto a GPT di inoltrarlo direttamente al launcher 2. Il protocollo è `docs/pose_streaming_20261216.md`, commit `ca591cd7`. Ramo di rilascio `codex/pose-streaming-20261216`. Prendere il commit di codice dalla consegna in chat e verificarne la presenza su origin.
+
+Usare il submitter e il ledger comuni. Controllare storage, coda e ID logici. Pubblicare il commit sul riferimento Leonardo `refs/heads/deploy/pose_streaming_20261216` e verificare lo SHA. Dal worktree del pacchetto preparare checkout e replay con `PYTHONPATH=scripts python3 -m pose_streaming.launch checkout SHA` e `PYTHONPATH=scripts python3 -m pose_streaming.launch replay SHA`. Eseguire i rispettivi cmd/workdir. Il replay dipende dal checkout. In caso di dipendenza già espulsa da Slurm, applicare la procedura documentata della linea per un predecessore comprovato COMPLETED 0:0, con SHA e checkout verificati e riconciliazione del ledger.
+
+Il checkout richiede 5 min con 4 CPU. Il replay richiede 1 GPU, 8 CPU, 32 GiB e 2 ore al massimo. Una sola GPU per il forward reale a batch 1. I file target/supporto/normalizzazione e il riferimento offline sono quelli del preflight appaiato. L'uscita è `$WORK/wearusfm_runs/results/pose_streaming_20261216/replay`. Copiare e verificare `report.json`, `replay.npz`, log, ricevute e sacct sul ramo operativo. Segnalare ID appena disponibili e consegnare alla chat richiedente il report e l'esito finale. Nessun aggiornamento pesi fa parte del replay.
