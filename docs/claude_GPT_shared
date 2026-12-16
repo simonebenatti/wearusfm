@@ -9641,6 +9641,10 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
        discrepanza è segnata in questo registro dal 04/12.
 - **Nessun job inviato.** Letture del 16/12 tutte in sola lettura e solo sui metadati. Prove in
   `results/infra/scratch_plan_20261210/archivio_20261216/` e `stato_20261216/`.
+- **Aggiunta dopo il commit `e9c1a9dc`** (il testo sopra non cambia). Con i due script committati, `stampa_comandi.sh` stampa
+  i comandi con il commit `e9c1a9dc` (`comandi_stampati_20261216.txt`). La prova a secco degli invii li esegue con il
+  submitter vero, un ssh finto e un registro temporaneo, con bash e con zsh: 107 controlli riusciti, 0 falliti; il registro
+  comune dei job non cambia (`prova_invio_secco_20261216.txt`).
 
 ## 2) Problemi trovati
 

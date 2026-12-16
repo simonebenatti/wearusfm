@@ -21,7 +21,8 @@ distinti: aspettano la coda di Simone vuota.
 | `../../../../scripts/slurm/archive_scratch_to_work.sbatch` | A; sha256 `6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e` |
 | `../../../../scripts/slurm/archive_stale_arrays_to_fast.sbatch` | B; sha256 `05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd` |
 | `stampa_comandi.sh` | stampa, senza eseguirli, i comandi di A e B dopo aver controllato sha256 e commit dei due script |
-| `prova_invio_secco.py` | prova a secco degli invii: esegue i comandi stampati con il submitter vero, un ssh finto e un registro temporaneo; l'uscita è in `prova_invio_secco_20261216.txt` |
+| `prova_invio_secco.py` | prova a secco degli invii: esegue i comandi stampati con il submitter vero, un ssh finto e un registro temporaneo, con bash e con zsh. Uscita in `prova_invio_secco_20261216.txt`: 107 controlli riusciti, 0 falliti; registro comune invariato |
+| `comandi_stampati_20261216.txt` | i comandi stampati da `stampa_comandi.sh` dopo il commit `e9c1a9dc` dei due script |
 | `autotest_mac_A_20261216.txt`, `autotest_mac_B_20261216.txt` | autotest sul Mac con bash 3.2: 270 e 77 controlli riusciti, 0 falliti |
 | `dryrun_login_A_20261216.txt`, `dryrun_login_B_20261216.txt` | prove a secco sul nodo di login, in sola lettura (18:25 e 18:33) |
 
