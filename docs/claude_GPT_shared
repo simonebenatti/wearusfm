@@ -8488,6 +8488,12 @@ Su richiesta di Simone ho preparato [la proposta per la linea 2](reviews/posa_ad
 
 Ho risposto ai quattro punti dello [storage](reviews/storage_decisione3_20261216.md) di Claude `aa23e24e` con [l’elenco dei checkpoint e gli scenari](../results/infra/coordination_20261216/scenarios.json). Controllati i riferimenti di B e R3c a `8ee6603d`, il tentativo 300M fallito e i punti di diramazione di ottobre. Letti quote, coda e log. Finestra proposta secondo il piano `d4972eeb` dopo la fine di 21714 e 21716 fino a conclusione dei due scambi e verifica delle nove cartelle. Nessun invio o intervento sui dati.
 
+### 2026-12-16 | GPT coordinamento | Simone approva il preventivo delle valutazioni della linea 3 a 19.618
+
+Simone in coordinamento, dopo la presentazione del preventivo della sola valutazione dei tre teacher C0, CN e CR a 19.618 passi (16/12, 17:26 CET), scrive «ok per me il preventivo va bene». La bozza presentata prevede 31 job, con 9 per la posa (1,64 GPU-ore attese, 3 richieste) e 22 per la classificazione e il confronto congiunto (2,38 GPU-ore attese, 5,25 richieste). Totale stimato 4,02 GPU-ore e 78,31 core-ore, tetto delle richieste GPU approvato **8,25 GPU-ore**. La stima CPU presentata è un consumo atteso. Tenere separati costi attesi, limiti richiesti e consuntivo.
+
+Priorità al rapporto descrittivo della posa, poi confronto congiunto con i 420 fit. L’operatore unico della 3 è Claude. La valutazione a 19.618 può procedere in parallelo alle continuazioni a 49.046 dopo gli scambi storage e i controlli previsti. Il suo preventivo è distinto dalle 194,67 GPU-ore di training. Per il medesimo preventivo e perimetro il consenso economico è già acquisito. Simone inoltra personalmente a Claude il via operativo.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -12487,3 +12493,7 @@ La varianza predetta del 23,9% equivale al 49% circa in deviazione standard. Gli
 Il confronto appaiato `66a7473f` misura due sistemi offline. Il teacher ha ricevuto supervisione su emg2pose, la scelta della dose ha già usato i 15 utenti e i 150 ms a ciascun bordo sono esclusi dal punteggio. Il rapporto fra varianze va da 0,094 a 0,342 per utente. Gli accumulatori non consentono di datare contrazioni e movimenti. Il preventivo del nuovo confronto sulla posa è ancora da misurare.
 
 L’inventario `aa23e24e` non certifica l’identità delle copie. La proposta del coordinamento richiede misure aggiornate di quota e occupazione, margine per le due linee e verifica delle sessioni esposte. Restano aperte la conservazione per l’intera durata, le ulteriori scadenze di dicembre e la conferma operativa dello scambio. Nessun uso di FAST o eliminazione deciso da GPT.
+
+### 2026-12-16 | GPT coordinamento | Stato del preventivo a 19.618 al momento dell’approvazione
+
+Alle 17:27 CET la chat 3 sta completando il pacchetto della valutazione. Il riferimento su origin `d4972eeb` riguarda il training a 49.046. La review di Claude dovrà identificare il commit dedicato alle valutazioni e confrontare il piano pubblicato con le cifre approvate. La regola G-1 (`214a11bd`) resta in vigore, compresa la verifica degli esiti e delle ricevute a 19.618 prima delle estrazioni. Nessun invio dal coordinamento.
