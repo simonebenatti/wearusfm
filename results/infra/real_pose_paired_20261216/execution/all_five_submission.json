@@ -1,0 +1,19 @@
+{
+  "frozen_code": "db16bc7b643f739659d5896a834d9ffbc0c45bbb",
+  "jobs": {
+    "REALPOSE-checkout-20261216": "88460",
+    "REALPOSE-preflight-20261216": "88662",
+    "REALPOSE-benchmark-20261216": "88680",
+    "REALPOSE-infer-20261216": "90956",
+    "REALPOSE-analysis-20261216": "90965"
+  },
+  "rejected_requests_without_job": 1,
+  "allocated_job_count": 5,
+  "no_duplicate_submitted_ids": true,
+  "analysis_slurm_dependency": "afterok:90956",
+  "infer_predecessor_satisfied_externally": "88680 completed0:0 with verified benchmark and receipt; scheduler id expired; runtime predecessor guard retained",
+  "budgets_unchanged": {
+    "gpu_hours": 2.5,
+    "core_hours": 36.333333333333336
+  }
+}
