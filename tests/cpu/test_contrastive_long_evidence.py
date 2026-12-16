@@ -78,6 +78,27 @@ def test_source_inventory_and_declared_delta_are_both_checked(tmp_path, monkeypa
 
 
 @pytest.fixture(scope="module")
+def deployed_files():
+    # The 03/12 gate is tied to its exact checkout. Rebuild only that input
+    # from Git and leave its digest, delta and evidence checks in production code.
+    files = E.sources.git_files("d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545")
+    assert E.sources.inventory(files)["source_sha256"] == E.sources.RELEASE_SOURCE
+    return files
+
+
+@pytest.fixture
+def deployed_sources(monkeypatch, deployed_files):
+    monkeypatch.setattr(E.sources, "live_files", lambda: deployed_files)
+    monkeypatch.setattr(runner, "source_digest", lambda: E.sources.inventory(deployed_files)["source_sha256"])
+
+
+def test_old_release_rejects_live_extension_sources():
+    assert runner.source_digest() != E.sources.RELEASE_SOURCE
+    with pytest.raises(ValueError, match="source bridge"):
+        E.sources.verify(E.sources.RELEASE_SOURCE)
+
+
+@pytest.fixture(scope="module")
 def bundle(tmp_path_factory):
     tmp = tmp_path_factory.mktemp("signed_long_evidence")
     audit = tmp / "audit.json"
@@ -112,7 +133,7 @@ def release_call(bundle, arm, phase):
 
 @pytest.mark.parametrize("arm", E.ARMS)
 @pytest.mark.parametrize("phase", E.PHASES)
-def test_real_six_recipes_and_release_evidence(bundle, arm, phase, monkeypatch):
+def test_real_six_recipes_and_release_evidence(bundle, deployed_sources, arm, phase, monkeypatch):
     release, args = release_call(bundle, arm, phase)
     monkeypatch.setattr(binding, "require_binding", lambda: {"review_commit": "b" * 40})
     argv = ["contrastive_run", "--recipe-only", "--stage", "training", "--config", str(args["config_path"]),
@@ -122,7 +143,7 @@ def test_real_six_recipes_and_release_evidence(bundle, arm, phase, monkeypatch):
     assert E.validate_training(release, **args)["source_sha256"] == E.sources.OLD_SOURCE
 
 
-def test_live_entry_dispatch_uses_pinned_review_and_all_four_scientific_inputs(bundle, monkeypatch, tmp_path):
+def test_live_entry_dispatch_uses_pinned_review_and_all_four_scientific_inputs(bundle, deployed_sources, monkeypatch, tmp_path):
     release, args = release_call(bundle, "CN", "resume")
     release.update(world_size=4, workers_per_rank=6)
     monkeypatch.setattr(binding, "require_binding", lambda: {"review_commit": "b" * 40})
@@ -141,7 +162,7 @@ def test_live_entry_dispatch_uses_pinned_review_and_all_four_scientific_inputs(b
 
 @pytest.mark.parametrize("bad", ["review", "source", "decision", "budget", "receipt", "cohort", "accounting",
                                  "train_config", "arm", "phase", "time", "cap", "calibration_files", "benchmark_files"])
-def test_different_package_or_data_is_refused(bundle, bad, monkeypatch, tmp_path):
+def test_different_package_or_data_is_refused(bundle, deployed_sources, bad, monkeypatch, tmp_path):
     release, args = release_call(bundle, "CN", "resume")
     monkeypatch.setattr(binding, "require_binding", lambda: {"review_commit": "b" * 40})
     keys = {"review": "review_pin", "source": "source_sha256", "budget": "measured_budget_sha256",
@@ -167,7 +188,7 @@ def test_different_package_or_data_is_refused(bundle, bad, monkeypatch, tmp_path
         E.validate_training(release, **args)
 
 
-def test_tampered_calibration_cannot_validate_scientific_recipe(bundle):
+def test_tampered_calibration_cannot_validate_scientific_recipe(bundle, deployed_sources):
     _, _, receipt, _, configs = bundle
     changed = copy.deepcopy(receipt)
     changed["weights"]["nce"] = 0

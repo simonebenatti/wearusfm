@@ -22,6 +22,7 @@ from contrastive_prepare import (config_from_dict, build_review_configs, BASELIN
 from wearusfm.training import run as R
 from wearusfm.training.contrastive_objectives import ContrastiveConfig
 from wearusfm.training.ddp_resume import POLICY as RESUME_POLICY
+from release import contrastive_extension_recipe as extension
 
 
 def sha(path):
@@ -43,10 +44,13 @@ def validate_recipe(raw, stage, calibration=None, calibration_run_dir=None):
         endpoint = raw.get("max_steps")
         if type(endpoint) is not int or (stage == "benchmark" and endpoint not in (544, 576)):
             raise ValueError("technical benchmark requires full 576 or frozen split at 544")
-        if stage == "training" and endpoint not in (5000, 19618):
-            raise ValueError("scientific dose must be 5000 or 19618")
         from release import contrastive_long_evidence as long_evidence
-        if stage == "training" and isinstance(calibration, dict) and calibration.get("source_sha256") == long_evidence.sources.OLD_SOURCE:
+        if stage == "training" and endpoint in extension.PARENTS:
+            long_evidence.checked_calibration(calibration, calibration_run_dir)
+            expected = extension.recipe(arm, endpoint)
+        elif stage == "training" and endpoint not in (5000, 19618):
+            raise ValueError("unknown scientific training dose")
+        elif stage == "training" and isinstance(calibration, dict) and calibration.get("source_sha256") == long_evidence.sources.OLD_SOURCE:
             expected = long_evidence.training_recipe(arm, endpoint, calibration, calibration_run_dir)
         else:
             expected = calibrated_configs(calibration, calibration_run_dir, endpoint)[arm]
@@ -185,6 +189,12 @@ def validate_release(release, stage, config_path, input_paths, calibration_path=
     validate_input_bindings(pins)
     if not release.get("review_pin"):
         raise ValueError("release must identify the converged review")
+    if release.get("campaign") == extension.CAMPAIGN:
+        if stage != "training":
+            raise ValueError("the extension is exclusively a training continuation")
+        return extension.validate_training(release, config_path, calibration_path, time_limit_s,
+            audit_path=audit_path, cohort_path=cohort_path, calibration_run_dir=calibration_run_dir,
+            budget_path=budget_path, benchmark_paths=benchmark_paths)
     if stage == "training":
         from release import contrastive_long_evidence as long_evidence
         if release.get("campaign") == long_evidence.CAMPAIGN:
@@ -242,7 +252,10 @@ def validate_resume(release, out_dir, cohort):
         raise ValueError("resume checkpoint/summary pins differ")
     summary = _read(summary_path)
     c = summary.get("contrastive", {})
+    is_extension = release.get("campaign") == extension.CAMPAIGN
     prior_step = 544 if release["stage"] == "benchmark" else 5000
+    if is_extension:
+        prior_step = extension.PARENTS[release["endpoint"]]
     if (type(summary.get("steps")) is not int or summary["steps"] != prior_step or summary.get("stopped") != "max_steps" or
             c.get("initial_sha256") != cohort["initial_state_sha256"] or
             c.get("provenance", {}).get("calibration_sha256") != cohort["calibration_sha256"] or
@@ -255,7 +268,9 @@ def validate_resume(release, out_dir, cohort):
             state.get("contrastive_state", {}).get("queue", {}).get("last_step") != prior_step - 1 or
             len(state.get("rank_rng", [])) != 4):
         raise ValueError("resume checkpoint state disagrees with the successful four-rank split")
-    if release["stage"] == "training":
+    if is_extension:
+        extension.validate_parent(release, summary, state)
+    elif release["stage"] == "training":
         initial = {"policy": RESUME_POLICY, "checkpoint_step": None, "applied_before_update": None}
         provenance = {"source_sha256": release["source_sha256"], "cohort_sha256": release["cohort_sha256"],
                       "calibration_sha256": release["calibration_sha256"], "input_sha256": release["inputs"]}
@@ -267,9 +282,9 @@ def validate_resume(release, out_dir, cohort):
             raise ValueError("training continuation requires its own matched first phase and DDP resume policy")
 
 
-def numeric_profile_path(out_dir, stage, phase, rank):
-    # Both phases use the same run directory. Preserve the fresh phase's authenticated profile.
-    prefix = "numeric_profile.resume19618" if stage == "training" and phase == "resume" else "numeric_profile"
+def numeric_profile_path(out_dir, stage, phase, rank, endpoint=19618):
+    # Keep one exclusive profile per rank and continuation.
+    prefix = f"numeric_profile.resume{endpoint}" if stage == "training" and phase == "resume" else "numeric_profile"
     return out_dir / f"{prefix}.rank{rank}.json"
 
 
@@ -338,6 +353,9 @@ def main():
     cohort = validate_release(release, a.stage, a.config, input_paths, a.calibration_report, a.time_limit_s,
         audit_path=a.audit_report, cohort_path=a.cohort, calibration_run_dir=a.calibration_run_dir,
         budget_path=a.measured_budget, benchmark_paths=benchmark_paths)
+    is_extension = release.get("campaign") == extension.CAMPAIGN
+    if is_extension:
+        extension.validate_roots(release["arm"], a.root)
     R.check_input_files(a.manifest, a.window_seconds, cfg.nested, release["inputs"]["manifest"])
     if any(not root.is_dir() for root in a.root):
         raise ValueError("missing data root")
@@ -385,7 +403,7 @@ def main():
                 from contrastive_target_parity import observe_control
                 stack.enter_context(observe_control(a.out_dir))
             a.out_dir.mkdir(parents=True, exist_ok=True)
-            with numeric_profile_path(a.out_dir, a.stage, release.get("phase"), ctx.rank).open("x") as stream:
+            with numeric_profile_path(a.out_dir, a.stage, release.get("phase"), ctx.rank, cfg.max_steps).open("x") as stream:
                 json.dump({"flags": flags, "source_sha256": provenance["source_sha256"],
                            "config_sha256": sha(a.config),
                            "config_canonical_sha256": hashlib.sha256(json.dumps(R.config_to_dict(cfg), sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
@@ -395,7 +413,8 @@ def main():
                 window_s=_read(a.window_seconds)["window_s"], device=f"cuda:{ctx.local_rank}",
                 num_workers=6, time_limit_s=a.time_limit_s, dist=ctx, log=lambda m: print(m, flush=True),
                 expected_contrastive_initial_sha256=cohort["initial_state_sha256"] if cohort else None,
-                contrastive_provenance=provenance, contrastive_resume_warmup=(a.stage == "training"))
+                contrastive_provenance=provenance, contrastive_resume_warmup=(a.stage == "training"),
+                contrastive_resume_source_sha256=extension.parent_source(release) if is_extension else None)
         if summary.get("steps") != cfg.max_steps or summary.get("stopped") != "max_steps":
             raise RuntimeError("phase incomplete: inspect summary/STOP, do not silently retry")
     finally:

@@ -50,13 +50,13 @@ def tree_child(raw, target, required_mode):
     raise ValueError(f"review proof has no path component {target}")
 
 
-def verify_proof(proof, sha):
+def verify_proof(proof, sha, review_path=REVIEW_PATH):
     # Frozen compute checkouts need no remote reviewer branch. Reconstruct the content-addressed path.
     commit = base64.b64decode(proof["commit"], validate=True)
     if object_id("commit", commit) != sha:
         raise ValueError("review commit proof differs")
     tree = re.fullmatch(rb"tree ([0-9a-f]{40})", commit.splitlines()[0])
-    components = REVIEW_PATH.split("/")
+    components = review_path.split("/")
     if not tree or len(proof["trees"]) != len(components):
         raise ValueError("incomplete review tree proof")
     oid = tree[1].decode()
@@ -86,6 +86,16 @@ def clean(root):
         raise ValueError("the release checkout must be clean")
 
 
+def review_proof(root, review, review_path):
+    ancestors = [p for p in Path(review_path).parents if str(p) != "."]
+    trees = [review + "^{tree}", *(f"{review}:{p}" for p in reversed(ancestors))]
+    encode = lambda b: base64.b64encode(b).decode("ascii")
+    proof = {"commit": encode(git(root, "cat-file", "commit", review)),
+             "trees": [encode(git(root, "cat-file", "tree", tree)) for tree in trees],
+             "review": git(root, "show", f"{review}:{review_path}").decode("utf-8")}
+    return proof
+
+
 def bind(review, root=ROOT):
     if not re.fullmatch(r"[0-9a-f]{40}", review):
         raise ValueError("full Claude review SHA required")
@@ -94,12 +104,7 @@ def bind(review, root=ROOT):
         raise ValueError("release binding already exists")
     git(root, "merge-base", "--is-ancestor", review, REVIEW_REF)
     candidate = git(root, "rev-parse", "HEAD").decode().strip()
-    ancestors = [p for p in Path(REVIEW_PATH).parents if str(p) != "."]
-    trees = [review + "^{tree}", *(f"{review}:{p}" for p in reversed(ancestors))]
-    encode = lambda b: base64.b64encode(b).decode("ascii")
-    proof = {"commit": encode(git(root, "cat-file", "commit", review)),
-             "trees": [encode(git(root, "cat-file", "tree", tree)) for tree in trees],
-             "review": git(root, "show", f"{review}:{REVIEW_PATH}").decode("utf-8")}
+    proof = review_proof(root, review, REVIEW_PATH)
     record = {"reviewed_commit": candidate, "review_commit": review, "proof": proof}
     verify_decision(root, candidate, record)
     with (root / BINDING).open("x", encoding="utf-8") as f:

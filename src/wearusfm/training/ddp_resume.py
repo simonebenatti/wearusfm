@@ -11,6 +11,34 @@ from wearusfm.training.pairing import state_sha256
 
 
 POLICY = "neutral_backward_v1"
+TRAINING_19618_SOURCE = "ff722178f13e83a394d30143dac6fdb8b21a248b9305db281c581b020c2d1103"
+TRAINING_STEPS = (5_000, 19_618, 39_237, 49_046)
+
+
+def extension_reference(state, cfg, provenance, resume_source_sha256):
+    """Authenticate the two WSD continuations and return the last observed DDP layout step."""
+    initial, base, predecay, final = TRAINING_STEPS
+    step = state["step"]
+    if (step, cfg.max_steps) not in ((base, predecay), (predecay, final)):
+        raise ValueError("unexpected contrastive extension boundary")
+    schedule = cfg.schedule
+    if (schedule.kind != "wsd" or schedule.total_steps != final or schedule.decay_start != predecay
+            or tuple(schedule.keep_checkpoints) != (initial, base)):
+        raise ValueError("unexpected contrastive extension schedule")
+    if not state.get("stream") or not state.get("data_signature"):
+        raise ValueError("missing contrastive extension stream or data signature")
+    if not isinstance(provenance, dict) or set(provenance) != {
+            "source_sha256", "calibration_sha256", "cohort_sha256", "input_sha256"}:
+        raise ValueError("incomplete contrastive extension provenance")
+    source = provenance["source_sha256"]
+    if (not isinstance(source, str) or len(source) != 64 or any(c not in "0123456789abcdef" for c in source)
+            or source == TRAINING_19618_SOURCE):
+        raise ValueError("invalid contrastive extension source")
+    prior = TRAINING_19618_SOURCE if step == base else source
+    if resume_source_sha256 != prior or state.get("contrastive_provenance") != {**provenance, "source_sha256": prior}:
+        raise ValueError("contrastive extension checkpoint provenance differs")
+    # The original release only recorded 5000 and 5001, never the closing 19618.
+    return initial + 1 if step == base else predecay
 
 
 def _rng(device):

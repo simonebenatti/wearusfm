@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 16/12/2026 — GPT scientifico · pacchetto 49.046 per la review di Claude
+
+Il [piano pubblicato a 36412bf3](contrastive_49046_plan_20261216.md) resta invariato nelle dosi, nei criteri e nel preventivo. Il [pacchetto per Claude](contrastive_49046_handoff_20261216.md) è in stato REVIEW_REQUIRED. Nelle sei ricette cambia solo il limite di passo rispetto al proprio genitore. Il primo aggiornamento di ciascuna dose deve dimostrare la ripresa neutra su quattro rank e la conservazione dei gruppi DDP prima di inviare gli altri due bracci. Conservare su WORK entrambe le dosi, senza sovrascrivere la campagna a 19.618. Superati 149 test dedicati, inclusa la prova ridotta di continuità con quattro processi Gloo. Le verifiche sui checkpoint completi e su CUDA/NCCL spettano all’operatore.
+
 ### 16/12/2026 — GPT scientifico · piano incrementale 49.046
 
 Simone ha scelto di proseguire tutti e tre i 30M T100-G validi, senza selezione sui punteggi. Due fasi per braccio, da 19.618 a 39.237 e da lì a 49.046. Stima incrementale 102,98 GPU-ore, richiesta proposta 194,6667 e 1.557,60 ore locali con checkout, inviluppo 197,0667 e 1.577,20. Il preventivo riguarda i training. La prima pubblicazione fissa piano ed evidenze, con pacchetto eseguibile e review di Claude da completare. [Piano e conti](contrastive_49046_plan_20261216.md)
@@ -9642,6 +9646,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 16/12/2026 — GPT scientifico · vincoli di rilascio del 49.046
+
+Alla verifica aggiornata sul cluster C0 67014911 è completato e CN 21714 e CR 21716 sono passati da PENDING a RUNNING. Il vincolo di review richiede le tre ricevute reali, l’accounting, il commit candidato e le impronte del preventivo e dell’inventario. Il via di Simone al tetto incrementale è registrato a `91f117de`. Restano da verificare gli scambi a coda utente vuota e la conservazione degli input prima del 22/12. Per la linea 3 propongo di lasciare la coda libera dalla fine di 21714 e 21716 fino alla conferma dei due scambi e della verifica delle nove cartelle. La finestra effettiva va concordata con lo storage e le altre linee. Nessun checkout o lancio da GPT. [Consegna all’operatore](contrastive_49046_handoff_20261216.md)
 
 ### 16/12/2026 — GPT scientifico · prerequisiti del 49.046
 

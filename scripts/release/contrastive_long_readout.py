@@ -78,8 +78,13 @@ def warm_receipts(out, arm):
 
 
 def verify_phase(out, arm, endpoint):
-    from contrastive_numeric_profile import assert_numeric_flags
     from contrastive_prepare import source_digest
+    return verify_recorded_phase(out, arm, endpoint, source_digest())
+
+
+def verify_recorded_phase(out, arm, endpoint, source):
+    """Replay a recorded receipt against its original authenticated source."""
+    from contrastive_numeric_profile import assert_numeric_flags
     from wearusfm.training.ddp_layout import verify_layout
 
     out = Path(out)
@@ -99,7 +104,6 @@ def verify_phase(out, arm, endpoint):
     expected = {"policy": POLICY, "checkpoint_step": None if initial else 5000,
                 "applied_before_update": None if initial else 5001}
     summary = read(out / "summary.json")
-    source = source_digest()
     if (summary.get("stopped") != "max_steps" or summary.get("steps") != endpoint
             or summary.get("world_size") != 4 or summary.get("workers_per_rank") != 6
             or summary.get("batch_per_process") != 8 or summary.get("contrastive_resume_warmup") != expected

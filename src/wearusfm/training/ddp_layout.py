@@ -61,7 +61,7 @@ def _load(folder, arm, update, rank, world, phase):
     return rec
 
 
-def record_layout(ddp, student, ctx, folder, arm, update, restart_step):
+def record_layout(ddp, student, ctx, folder, arm, update, restart_step, *, extension_reference=None):
     """DDP's join implementation uses this same native view to enumerate reductions.
 
     The C++ reducer returns GradBuckets in reduction order, with the actual
@@ -80,9 +80,11 @@ def record_layout(ddp, student, ctx, folder, arm, update, restart_step):
             json.dump(rec, stream, indent=2)
             stream.write("\n")
         if restart_step is not None:
-            initial = _load(folder, arm, restart_step, ctx.rank, ctx.world_size, "initial")
-            if initial["layout"] != layout:
-                raise ValueError("First resumed DDP reduction layout differs from first phase")
+            reference = (_load(folder, arm, restart_step, ctx.rank, ctx.world_size, "initial")
+                         if extension_reference is None else
+                         _load(folder, arm, extension_reference, ctx.rank, ctx.world_size, "resume"))
+            if reference["layout"] != layout:
+                raise ValueError(f"DDP reduction layout at {update} differs from step {reference['update']}")
     except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError) as exc:
         error = str(exc)
     observations = [None] * ctx.world_size
@@ -116,15 +118,24 @@ def _check_production_layout(layout):
 
 
 def verify_layout(out_dir, arm, endpoint, *, benchmark_dir):
-    """O-A. Verify all ranks and both phases, and the historical CN/CR groupings."""
-    if endpoint not in (5000, 19618) or arm not in ("C0", "CN", "CR"):
+    """O-A. Verify all ranks and phases up to the endpoint, and historical CN/CR groupings."""
+    from wearusfm.training.ddp_resume import TRAINING_STEPS
+
+    if endpoint not in TRAINING_STEPS or arm not in ("C0", "CN", "CR"):
         raise ValueError("Unexpected arm or endpoint for native DDP comparison")
     out_dir = Path(out_dir)
-    updates = [5000] if endpoint == 5000 else [5000, 5001]
+    initial, base, predecay, final = TRAINING_STEPS
+    updates = [initial]
+    if endpoint >= base:
+        updates.append(initial + 1)
+    if endpoint >= predecay:
+        updates.extend([base + 1, predecay])
+    if endpoint == final:
+        updates.extend([predecay + 1, final])
     reference = None
     for update in updates:
         for rank in range(4):
-            rec = _load(out_dir, arm, update, rank, 4, "initial" if update == 5000 else "resume")
+            rec = _load(out_dir, arm, update, rank, 4, "initial" if update == initial else "resume")
             if reference is None:
                 reference = rec["layout"]
                 _check_production_layout(reference)

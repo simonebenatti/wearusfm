@@ -1233,7 +1233,8 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
           num_workers: int = 0, time_limit_s: float | None = None, log=print, window_s: dict | None = None,
           init_from: Path | None = None, dist: DistContext | None = None, branch_from: Path | None = None,
           branch_state_from: Path | None = None, expected_contrastive_initial_sha256: str | None = None,
-          contrastive_provenance: dict | None = None, contrastive_resume_warmup: bool = False) -> dict:
+          contrastive_provenance: dict | None = None, contrastive_resume_warmup: bool = False,
+          contrastive_resume_source_sha256: str | None = None) -> dict:
     """Allena fino a `max_steps`, al limite di tempo o a un allarme; riprende da `out_dir/checkpoint.pt` se c'e'. Scrive `metrics.jsonl`,
     `checkpoint.pt` e `summary.json` in `out_dir` (fuori dal repo). Uno stop numerico preserva l'ultimo checkpoint gia' salvato;
     il passo difettoso non aggiorna optimizer/EMA e non viene contato.
@@ -1324,6 +1325,16 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
     from wearusfm.training.ddp_resume import POLICY as resume_policy
     if resume_state is not None and resume_state.get("ddp_resume_policy") != (resume_policy if contrastive_resume_warmup else None):
         raise ValueError("DDP resume policy differs from the original training checkpoint")
+    extension_layout_step = None
+    if contrastive_resume_source_sha256 is not None:
+        from wearusfm.training.ddp_resume import extension_reference
+
+        if not contrastive_resume_warmup or resume_state is None or ctx.world_size != 4:
+            raise ValueError("contrastive extension requires a four-rank neutral restart from a checkpoint")
+        if resume_state.get("config") != {**config_to_dict(cfg), "max_steps": resume_state["step"]}:
+            raise ValueError("only max_steps may change on contrastive extension")
+        extension_layout_step = extension_reference(resume_state, cfg, contrastive_provenance,
+                                                    contrastive_resume_source_sha256)
     if contrastive is not None and contrastive.cfg.calibration_only and resume_state is not None:
         raise ValueError("train-only calibration must start fresh; never resume a calibration as training")
     default_schedule = json.loads(json.dumps(asdict(Schedule()), default=list))  # i checkpoint di prima del WSD: schedule costante
@@ -1445,7 +1456,7 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
                 raise ValueError("checkpoint missing contrastive queue state")
             if state.get("contrastive_initial_sha256") != contrastive_initial_sha:
                 raise ValueError("contrastive initial reference changed on resume")
-            if state.get("contrastive_provenance") != contrastive_provenance:
+            if extension_layout_step is None and state.get("contrastive_provenance") != contrastive_provenance:
                 raise ValueError("contrastive calibration/source/cohort provenance changed on resume")
             contrastive.load_state_dict(state["contrastive_state"], step)
         monitor.low_collapse, monitor.low_rank = state["alarm_counts"]
@@ -1660,10 +1671,12 @@ def train(cfg: RunConfig, manifest: Path, roots: list[Path], out_dir: Path, *, s
                 break
             if contrastive_resume_warmup and (
                 (restart_step is None and step + 1 in cfg.schedule.keep_checkpoints) or warmed_update == step + 1
+                or (extension_layout_step is not None and step + 1 == cfg.max_steps)
             ):
                 from wearusfm.training.ddp_layout import record_layout
 
-                failure = record_layout(model, student, ctx, out_dir, contrastive.cfg.arm, step + 1, restart_step)
+                failure = record_layout(model, student, ctx, out_dir, contrastive.cfg.arm, step + 1, restart_step,
+                                        extension_reference=extension_layout_step)
                 if failure is not None:
                     reason, numerical_failure = f"DDP layout observation failed: {failure}", True
                     break

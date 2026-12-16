@@ -135,9 +135,13 @@ def prepared_command(cell, sha, accounting):
 
 
 def checked_allocation(cell, fields, job_number):
+    check_resources(fields, job_number, job_id(cell), allocation(cell))
+
+
+def check_resources(fields, job_number, name, wall_s):
     info = dict(item.split("=", 1) for item in fields.split() if "=" in item)
-    expected = {"JobId": job_number, "JobName": job_id(cell), "NumNodes": "1", "NumCPUs": "32",
-                "Partition": "boost_usr_prod", "QOS": "normal", "TimeLimit": duration(allocation(cell))}
+    expected = {"JobId": job_number, "JobName": name, "NumNodes": "1", "NumCPUs": "32",
+                "Partition": "boost_usr_prod", "QOS": "normal", "TimeLimit": duration(wall_s)}
     if any(info.get(k) != v for k, v in expected.items()):
         raise ValueError(f"actual SLURM allocation differs: expected {expected}")
     tres = dict(t.split("=", 1) for t in info.get("AllocTRES", "").split(",") if "=" in t)
@@ -203,11 +207,15 @@ def cell_files(cell, binding, control, out):
         release.update(first_phase_pins(out, ARCHIVE / arm / "5000", arm, binding))
     rel_path = control / "release.json"
     write(rel_path, release)
+    return runner_args(history, cfg_path, rel_path, out, release, ESTIMATE)
+
+
+def runner_args(history, cfg_path, rel_path, out, release, estimate):
     cmd = [str(ROOT / "scripts/contrastive_run.py"), "--config", str(cfg_path), "--stage", "training",
            "--release", str(rel_path), "--out-dir", str(out), "--time-limit-s", str(release["time_limit_s"]),
            "--calibration-report", str(CALIBRATION / "calibration_report.json"),
            "--calibration-run-dir", str(CALIBRATION / "calibration"), "--audit-report", history["audit"]["path"],
-           "--cohort", str(ROOT / history["cohort"]["path"]), "--measured-budget", str(ESTIMATE)]
+           "--cohort", str(ROOT / history["cohort"]["path"]), "--measured-budget", str(estimate)]
     for key in ("manifest", "window_seconds", "scales"):
         cmd.extend(["--" + key.replace("_", "-"), history["inputs"][key]["path"]])
     for folder in history["roots"]:
@@ -233,13 +241,18 @@ def checked_checkpoint(out, arm, endpoint, release):
 
 
 def preserve(cell, binding, out, control, archive, errors, checks):
-    """Publish the outcome even if a completed trainer fails its scientific postcondition."""
     arm, endpoint = split(cell)
+    return archive_phase(arm, endpoint, binding, out, control, archive, errors, checks)
+
+
+def archive_phase(arm, endpoint, binding, out, control, archive, errors, checks, *, extra_files=()):
+    """Publish the outcome even if a completed trainer fails its scientific postcondition."""
+    cell = f"{arm}-{endpoint}"
     record = {"cell": cell, "arm": arm, "endpoint": endpoint, "binding": binding,
               "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "errors": errors,
               "observations": checks, "files": {}, "status": "FAILED_REQUIRES_REVIEW"}
     started = time.monotonic()
-    names = ["checkpoint.pt", "summary.json", "config.json", "metrics.jsonl"]
+    names = ["checkpoint.pt", "summary.json", "config.json", "metrics.jsonl", *extra_files]
     for pattern in ("ddp_*.json", "numeric_profile*.json"):
         names.extend(sorted(p.name for p in out.glob(pattern)))
     try:
