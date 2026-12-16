@@ -1,0 +1,54 @@
+{
+ "id": "REALPOSE-infer-20261216",
+ "creato": "2026-12-16T12:04:05+01:00",
+ "agente": "gpt",
+ "campagna": "real_pose_paired_20261216",
+ "gpu_ore_stimate": 2.0,
+ "codice_sha": "db16bc7b643f739659d5896a834d9ffbc0c45bbb",
+ "sbatch": [
+  "sbatch",
+  "--parsable",
+  "--job-name=REALPOSE-infer-20261216",
+  "--comment=wearusfm:REALPOSE-infer-20261216",
+  "--dependency=afterok:88680",
+  "--account=IscrB_WearUsFM",
+  "--partition=boost_usr_prod",
+  "--nodes=1",
+  "--ntasks=1",
+  "--cpus-per-task=8",
+  "--mem=32G",
+  "--time=120",
+  "--no-requeue",
+  "--gres=gpu:1",
+  "--qos=normal",
+  "--export=ALL,CAMPAIGN=real_pose_paired_20261216,CAMPAIGN_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/real_pose_paired_20261216,EXPECTED_SHA=db16bc7b643f739659d5896a834d9ffbc0c45bbb,REALPOSE_STAGE=infer",
+  "--output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out",
+  "--error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/REALPOSE-infer-20261216_%j.out"
+ ],
+ "dopo": "REALPOSE-benchmark-20261216",
+ "script_stdin": "scripts/slurm/real_pose_paired.sbatch",
+ "script_stdin_sha256": "84eda3e7ce7f14ba890704af8e98cc73dca3df407fb8974ae88e212faffd3234",
+ "stato": "rifiutato",
+ "storia": [
+  {
+   "quando": "2026-12-16T12:04:05+01:00",
+   "stato": "prenotato"
+  },
+  {
+   "quando": "2026-12-16T12:04:05+01:00",
+   "stato": "in_sottomissione"
+  },
+  {
+   "quando": "2026-12-16T12:04:13+01:00",
+   "stato": "rifiutato",
+   "job_slurm": null,
+   "uscita": 1,
+   "stdout": "",
+   "stderr": "** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html\nsbatch: error: Batch job submission failed: Job dependency problem\n"
+  }
+ ],
+ "job_slurm": null,
+ "uscita": 1,
+ "stdout": "",
+ "stderr": "** WARNING: connection is not using a post-quantum key exchange algorithm.\n** This session may be vulnerable to \"store now, decrypt later\" attacks.\n** The server may need to be upgraded. See https://openssh.com/pq.html\nsbatch: error: Batch job submission failed: Job dependency problem\n"
+}

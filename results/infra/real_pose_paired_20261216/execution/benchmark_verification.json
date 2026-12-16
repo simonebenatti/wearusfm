@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "benchmark_sha256": "f2880e831ae6df51caeada153133ff902dcef76e636cc8b8a1b8805fb74290fa",
+  "native_parity_max_abs_rad": 1.1920928955078125e-07,
+  "native_parity_keys": 180,
+  "sample_windows": 60,
+  "projected_full_seconds_including_1_5": 1519.179532787233,
+  "gate": {
+    "passed": true,
+    "projected_components_s": {
+      "endpoint_s": 112.56950732202966,
+      "fixed_setup_s": 1.8707961440086365,
+      "output_s": 12.752910719214318,
+      "source_io_s": 885.593141006236
+    },
+    "projected_full_s": 1519.179532787233,
+    "rss_bound_bytes": 1991726080,
+    "rss_cap_bytes": 27487790694,
+    "slurm_reserve_s": 300,
+    "time_margin": 1.5,
+    "vram_cap_bytes": 54479657369,
+    "wall_budget_s": 7200
+  },
+  "runtime": {
+    "batch": 512,
+    "benchmark": true,
+    "compute_capability": [
+      8,
+      0
+    ],
+    "cuda": "12.1",
+    "cudnn": 8907,
+    "cudnn_tf32": false,
+    "gpu": "NVIDIA A100-SXM-64GB",
+    "matmul_tf32": false,
+    "threads": 7,
+    "torch": "2.2.0a0+git6c8c5ad",
+    "vram_bytes": 68099571712
+  },
+  "timing": {
+    "elapsed_s": 31.94469964999007,
+    "endpoint_s": 0.3641454841126688,
+    "fixed_s": 1.8707961440086365,
+    "microseconds_per_endpoint": 8.146431411916527,
+    "output_s": 0.04125375475268811,
+    "records": 60,
+    "rss_bytes": 1113292800,
+    "source_io_s": 27.631611263845116,
+    "vram_allocated_bytes": 68324864,
+    "vram_reserved_bytes": 100663296
+  }
+}
