@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-16",
+  "timezone": "Europe/Rome",
+  "operator": "2-TCN head launcher",
+  "ledger_match_before_handoff": 0,
+  "unavailable_paths_expected": [
+    "$WORK/wearusfm_runs/results/real_pose_paired_20261216",
+    "$WORK/wearusfm_campaigns/real_pose_paired_20261216"
+  ],
+  "live_readable_scratch": [
+    "/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose",
+    "/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose"
+  ],
+  "native_checkout_sha": "0c19c4bc32a96e3b72d15a09770d204a747fa13b",
+  "verified_by_live_sha256sum": {
+    "pose_stats": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+    "run": "b0ea9fb3ca8dfe52e7423f28fd97d8311e269624faff2ae434532b73a7735f1e",
+    "eval": "39c895b73b9af2eb113e8942d58eabf028092f821a519bde0ee4f8a97a1c0622",
+    "temponet_checkpoint": "d2d4bed9887ad3e3eb7441ef442fc8b680f3841691d354414304b7764dac3582"
+  },
+  "project_work_quota_1123": {
+    "project_id": 20147512,
+    "used_kib": 935413980,
+    "soft_kib": 1073741824,
+    "free_to_soft_gib": 131.92,
+    "inodes_used": 1012135,
+    "inodes_soft": 0,
+    "inodes_hard": 0
+  },
+  "sample_record": "u1f6de69ab3/2022-10-31-1667203200-12af9-cv-emg-pose-train@2-recording-10_left",
+  "sample_observed_and_historical": {
+    "data_int16.npy": {
+      "bytes": 3733952,
+      "inode": 234195180671072608
+    },
+    "pose_200hz_f16.npy": {
+      "bytes": 466848,
+      "inode": 144124114494401258
+    }
+  },
+  "local_validation": {
+    "paired_tests": 27,
+    "paired_passed": 27,
+    "paired_seconds": 14.95,
+    "regressions": 163,
+    "regressions_passed": 163,
+    "regressions_seconds": 12.36,
+    "real_data_verification": "full inventory/content and score parity are stage gates"
+  }
+}

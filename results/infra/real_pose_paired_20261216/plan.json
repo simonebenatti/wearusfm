@@ -1,0 +1,14 @@
+{
+  "campaign": "real_pose_paired_20261216",
+  "protocol_commit": "d146c50678a6a2ac75ebcfe49936a27942bbba38",
+  "decision_commit": "5e776d90d22236a141810e139aff41dcca45ff30",
+  "operator": "2-TCN head launcher",
+  "work": "/leonardo_work/IscrB_WearUsFM",
+  "stages": {
+    "checkout": {"id": "REALPOSE-checkout-20261216", "after": null, "cpus": 4, "gpus": 0, "mem_gib": 2, "minutes": 5},
+    "preflight": {"id": "REALPOSE-preflight-20261216", "after": "checkout", "cpus": 4, "gpus": 0, "mem_gib": 20, "minutes": 60},
+    "benchmark": {"id": "REALPOSE-benchmark-20261216", "after": "preflight", "cpus": 8, "gpus": 1, "mem_gib": 32, "minutes": 30},
+    "infer": {"id": "REALPOSE-infer-20261216", "after": "benchmark", "cpus": 8, "gpus": 1, "mem_gib": 32, "minutes": 120},
+    "analysis": {"id": "REALPOSE-analysis-20261216", "after": "infer", "cpus": 4, "gpus": 0, "mem_gib": 20, "minutes": 60}
+  }
+}
