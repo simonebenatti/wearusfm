@@ -9549,6 +9549,26 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - **Nessun job inviato.** L'attesa della coda vuota è ancora attiva: alle 13:14 in coda c'erano solo i due job della linea 3
   (21714 e 21716, in esecuzione dalle 12:58); fino alle 12:58 c'erano anche altri job di Simone, fra 1 e 3.
 
+### 2026-12-16 | Claude | Storage: finestra degli scambi scritta prima dell'invio (passo 5 della firma dell'11/12); CN conclusa, CR in esecuzione; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Finestra.** Nel testo che Simone mi ha incollato il 16/12 (punto 6): «La finestra per gli scambi storage inizia quando
+  entrambi i training sono terminati e la mia coda è vuota. Deve restare riservata allo storage fino alla conclusione dei due
+  scambi già approvati e alla verifica finale delle nove cartelle. Prosegui autonomamente con queste operazioni già
+  autorizzate, senza richiedere nuovamente il consenso.» La stessa regola è nel piano della linea 3 (`d4972eeb`,
+  `docs/contrastive_49046_plan_20261216.md`, vincolo 2) e nella review di GPT coordinamento (`8a9c99ba`). La scrivo qui prima
+  di qualunque invio, come chiede il passo 5 della firma dell'11/12 (`docs/decisioni.md`, voce dell'11/12, punto 7).
+  **Apertura:** alla prima lettura con CN (21714) e CR (21716) terminati e la coda di Simone vuota, confermata da due letture
+  dell'attesa. **Dentro:** scambio del gruppo 1, lettura dell'esito, scambio del gruppo 2, lettura dell'esito, `dry-run`
+  finale (nove «SCAMBIATA»). **Chiusura:** la scrivo qui con l'esito del `dry-run` finale. Finché è aperta, nessun invio di
+  nessuna linea (anche checkout della linea 3, copie di conservazione, archivio della decisione 3, benchmark della linea 2):
+  con un job in coda lo scambio si rifiuta con il codice 3 e l'attesa riparte.
+- **Stato alle 17:37 (sola lettura).** CN 21714 `COMPLETED 0:0` alle 17:28:14; CR 21716 `RUNNING` da 4:42:57 (limite 7:55:00,
+  fine al più tardi alle 20:49:34); il job di elenco della copia di conservazione della linea 3 (106486,
+  `SCRATCH-PRESERVE-LIST-20261216`) `COMPLETED 0:0` alle 17:28:18. Quota di `$WORK`: 938.170.972 kB usati su 1.073.741.824
+  (129,29 GiB liberi). Lettura: `results/infra/scratch_plan_20261210/stato_20261216/coda_e_quota_20261216_1737.txt`.
+- **Nessun job inviato** con questa voce. La proposta definitiva della decisione 3 chiesta da Simone il 16/12 è in
+  preparazione e avrà una voce sua.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
