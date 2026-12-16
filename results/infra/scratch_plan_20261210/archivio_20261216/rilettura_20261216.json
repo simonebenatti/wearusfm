@@ -1,0 +1,291 @@
+{
+ "nota": "Rilettura in sola lettura del 16/12/2026 sera: sei verificatori fact-checker (solo Read) sui quattro documenti e sulla guida, contro i file di prova. Rilievi corretti prima del commit; nessun secondo giro.",
+ "risultato": {
+  "conteggi": [
+   {
+    "compito": "proposta-numeri",
+    "controllate": 95,
+    "rilievi": 0,
+    "non_verificabili": 10
+   },
+   {
+    "compito": "proposta-script",
+    "controllate": 62,
+    "rilievi": 8,
+    "non_verificabili": 10
+   },
+   {
+    "compito": "review",
+    "controllate": 95,
+    "rilievi": 3,
+    "non_verificabili": 11
+   },
+   {
+    "compito": "salvaguardia",
+    "controllate": 62,
+    "rilievi": 2,
+    "non_verificabili": 11
+   },
+   {
+    "compito": "cineca",
+    "controllate": 35,
+    "rilievi": 2,
+    "non_verificabili": 8
+   },
+   {
+    "compito": "leggimi",
+    "controllate": 62,
+    "rilievi": 2,
+    "non_verificabili": 9
+   }
+  ],
+  "bloccanti": [
+   {
+    "compito": "review",
+    "gravita": "bloccante",
+    "dove": "Sezione 3, elenco «Che cosa è successo dopo», terzo punto",
+    "testo_nel_documento": "le continuazioni a 49.046 della linea 3 (checkout 110551 concluso alle 18:14; fase C0 110748, limite 10:55, con altre due fasi da seguire)",
+    "cosa_dice_la_fonte": "Il job 110551 CONTRAST-49K-checkout-20261216 ha inizio 2026-12-16T18:18:17 e fine 2026-12-16T18:19:03 (COMPLETED 0:0, 00:00:46). Il registro della linea 3 dice anche «Ingresso C0-39237 sul login (18:19)» e «Letture prima degli invii (18:13)». Alle 18:14 il checkout non era nemmeno partito.",
+    "fonte": "results/infra/scratch_plan_20261210/stato_20261216/coda_quote_saldo_20261216_1848.txt, riga 23; attesa_coda_vuota_ultime_righe.txt riga 20 (alle 18:16:28 il 110551 era ancora PENDING)",
+    "correzione": "Scrivere «checkout 110551 concluso alle 18:19:03» (avviato alle 18:18:17)."
+   }
+  ],
+  "minori": [
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 5, ultimo punto di «In tutti e due», Rifiuti/Copia provvisoria rimasta",
+    "testo_nel_documento": "resta lì per l'ispezione e blocca quella voce o quel file finché qualcuno non decide.",
+    "cosa_dice_la_fonte": "In A una copia provvisoria rimasta (state_of, riga ~500) mette la voce in stato X; preflight conta N_X e main_copy esce con «=== N voci rifiutate: nessuna copia eseguita ===» e codice 1 (riga ~880). Quindi in A blocca l'INTERO job (file unico e tutte le altre voci comprese), non solo quella voce. Solo in B vale «quel file»: il file è contato in bad e il ciclo continua con gli altri (riga 341).",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe ~500-502 e ~880; scripts/slurm/archive_stale_arrays_to_fast.sbatch riga 341",
+    "correzione": "Scrivere: «in A blocca l'intero job finché qualcuno non decide (nessuna voce parte, nemmeno il file unico); in B blocca solo quel file e gli altri vengono copiati; il job esce con codice 1».)"
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 5, B, «Prima di copiare»",
+    "testo_nel_documento": "Prima di copiare: sha256, righe, byte e percorsi dell'elenco controllati; scelta contro i conteggi fissati; ogni sorgente è un file regolare con i byte dell'elenco.",
+    "cosa_dice_la_fonte": "Solo l'elenco (sha256, righe, byte, percorsi, scelta) è un cancello prima della copia (list_selection, main_copy righe 320-321). Le sorgenti si controllano file per file dentro il ciclo di copia: una sorgente assente o cambiata incrementa bad e il ciclo continua copiando gli altri file (riga 338-339); il risultato di scan sui problemi di sorgenti e destinazioni ($4, $5) in copy non viene usato. L'autotest lo conferma («sorgente assente: le altre 4 copiate»). Il controllo preventivo di tutte le sorgenti esiste solo nel dry-run.",
+    "fonte": "scripts/slurm/archive_stale_arrays_to_fast.sbatch righe 320-323, 335-341, 514 (autotest)",
+    "correzione": "Precisare che in copy un problema su una sorgente non ferma il job prima di copiare: gli altri file vengono copiati e il job termina con codice 1 (copie parziali verificate che restano). Il controllo preventivo di tutte le sorgenti è quello della prova a secco del passo 5."
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 1 («39 voci più pose_stats.json: 81.896 file, 61.154.001.207 byte») e sezione 11 testo da firmare",
+    "testo_nel_documento": "39 voci e pose_stats.json (81.896 file, 61.154.001.207 byte)",
+    "cosa_dice_la_fonte": "81.896 file e 61.154.001.207 byte sono la somma delle sole 39 voci di ALL_SPECS (ricalcolata dalle righe 110-148). pose_stats.json (1 file, 7.377 byte) è escluso dalla regola contorno e si copia a parte: con il file unico i totali sarebbero 81.897 file e 61.154.008.584 byte. La tabella della sezione 4 lo dice correttamente (riga separata).",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 109-149 e 236-238",
+    "correzione": "Nel testo da firmare scrivere «39 voci (81.896 file, 61.154.001.207 byte) più pose_stats.json (1 file, 7.377 byte)», oppure dare i totali con il file unico."
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 6, tabella degli hash attesi e passo 4 della sezione 3",
+    "testo_nel_documento": "sha256 delle ricevute contro gli hash già registrati ... Se il job conferma il gemello, la ricevuta lo dice e l'hash è lo stesso.",
+    "cosa_dice_la_fonte": "La ricevuta di voce (copy_one, righe 859-870) contiene conteggi, i nomi dei manifest e gli sha256 dei manifest, non gli sha256 dei singoli .pt. Gli hash per file stanno in <voce>.copy.sha256 (copie fatte), <voce>.twins (gemelli: sha256, percorso nella sorgente, percorso su WORK, byte) e <voce>.doppi (doppi). Inoltre un .pt scelto uguale a un altro .pt scelto della stessa voce, il secondo in ordine di percorso (LC_ALL=C: «checkpoint.pt» precede «checkpoint_postdecay.pt» e «checkpoint_step...pt»), non viene copiato: il file della riga 6 (T100-G-300M-5000/checkpoint_step0005000.pt) e forse quello della riga 2 (R3C .../checkpoint_step0019618.pt, dopo checkpoint_postdecay.pt) potrebbero non esistere nell'archivio ma comparire in .doppi. L'autotest costruisce proprio questo caso (ST_DUP_A = T100-G-300M-5000/checkpoint.pt copiato, ST_DUP_B = checkpoint_step0005000.pt non copiato).",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 652-683, 835-870, 1019-1022",
+    "correzione": "Dire che il confronto si fa sui manifest copy.sha256, twins e doppi (non sulle ricevute) e che, se un file della tabella risulta doppio o gemello, il suo hash si legge nel file del gemello o del doppio indicato, non nel percorso della tabella."
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 10, voce sulla copia di conservazione",
+    "testo_nel_documento": "Se viene inviata, il cancello di A e B li ferma mentre gira;",
+    "cosa_dice_la_fonte": "Il cancello è controllato una volta sola all'inizio di copy (A: main_copy riga ~882; B: main_copy righe 318-319) e conta solo i job in stato diverso da PENDING e COMPLETING. Impedisce a A o B di PARTIRE mentre la copia di conservazione gira; non ferma un A o B già in esecuzione se la conservazione parte dopo.",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 431-439, 882-887; scripts/slurm/archive_stale_arrays_to_fast.sbatch righe 182-190, 318-319",
+    "correzione": "Scrivere: «A e B, se partono mentre la copia di conservazione è in esecuzione, escono con codice 3 senza copiare; il cancello si controlla solo all'avvio e ignora i job in PENDING»."
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 5/8, comportamento di A non descritto",
+    "testo_nel_documento": "Davanti alla prima voce che non sta sopra la soglia il job si ferma (codice 5), senza copie parziali. / 1 | un controllo fallito; la copia provvisoria resta",
+    "cosa_dice_la_fonte": "A ha un secondo limite non citato: MAX_COPY_KB = 70 GiB. Se i kB da copiare (ALL_KB) o la somma cumulativa superano il tetto, il job esce con codice 1 senza copiare (o dopo le voci già archiviate). Con i 56,95 GiB attuali non scatta, ma scatterebbe se le sorgenti crescessero. Inoltre, se la rinomina è già avvenuta e fallisce l'elenco finale o la ricevuta, la cartella ha il nome definitivo MA NON la ricevuta (codice 1), e un nuovo tentativo viene rifiutato: la riga 1 della tabella parla solo di «copia provvisoria resta». L'intestazione dello script e la sezione 5 dicono che una cartella con il nome definitivo esiste solo se verificata per intero; il caso «afterrename» dell'autotest mostra che c'è una finestra in cui non è così.",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 248, 733-735, 889-891, 854-858, 871, 1493-1496",
+    "correzione": "Nella tabella dei codici aggiungere per A: codice 1 anche per il tetto di 70 GiB e per il caso «cartella rinominata senza ricevuta» (da ispezionare, nessun nuovo tentativo)."
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md sezione 2, A e B non chiedono la coda vuota",
+    "testo_nel_documento": "Si fermano senza copiare nulla (codice 3) solo se è in esecuzione un altro job dello storage",
+    "cosa_dice_la_fonte": "Il codice 3 scatta anche se la coda non risponde (A e B) e, per B, se la quota di FAST non si legge con certezza (riga 326). Lo dice la tabella della sezione 8, ma non questa frase. I job in PENDING o COMPLETING non fanno scattare il cancello.",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch riga 882; scripts/slurm/archive_stale_arrays_to_fast.sbatch righe 318-319, 326",
+    "correzione": "Aggiungere «o se la coda non risponde (per B anche se la quota di FAST non si legge)», e «in esecuzione» = stato diverso da PENDING e COMPLETING."
+   },
+   {
+    "compito": "proposta-script",
+    "gravita": "minore",
+    "dove": "PROPOSTA.md passo 4/sezione 3 e sezione 5: file di lavoro non citati; stampa_comandi.sh/prova B",
+    "testo_nel_documento": "Ricevute e manifest su $WORK: wearusfm_runs/results/storage_archive_20261216/ (A) ... / Prove a secco dei due script (16/12, 18:25 e 18:33)",
+    "cosa_dice_la_fonte": "(1) A crea e lascia $OUT/tentativi/<job>/ con gli elenchi e gli sha256 per file di sorgenti e copie di ogni tentativo (anche fallito), mai ripuliti dallo script; contengono nomi di sessioni come i manifest. (2) La prova a secco di B delle 18:33 è stata fatta su una versione precedente dello script: l'intestazione di dryrun_login_B dice «Lo script è poi cambiato solo nel controllo finale dopo la rinomina (sha256 05379c60...)»; la proposta non lo dichiara. L'autotest Mac di B delle 18:35 è invece sullo sha256 firmato.",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 898, 1594; results/infra/scratch_plan_20261210/archivio_20261216/dryrun_login_B_20261216.txt riga 1; autotest_mac_B_20261216.txt riga 3",
+    "correzione": "Aggiungere che la cartella tentativi/ resta su $WORK e sul Mac con i nomi delle sessioni; dire che la prova a secco di B è stata fatta sulla versione precedente (stesso elenco, scelta e quota) e che solo gli autotest sono sullo sha256 firmato."
+   },
+   {
+    "compito": "review",
+    "gravita": "minore",
+    "dove": "Sezione 3, elenco «Che cosa è successo dopo», secondo punto",
+    "testo_nel_documento": "checkout 109844 concluso e poi nove job inviati fra le 18:02 e le 18:18",
+    "cosa_dice_la_fonte": "Il registro della linea 3 delle 18:25 elenca nove job di valutazione compreso il checkout: «checkout `109844`, G-1 `110028`, pose CN `110247`, CR `110257`, C0 `110271`, ridge CN `110307`, CR `110319`, C0 `110549`, pose-report `110586`». Dopo il checkout sono quindi otto. Inoltre 110028 era già PENDING alle 18:02:22; l'orario dell'ultimo invio non risulta dalle fonti.",
+    "fonte": "registro_linea3_6440_6500.txt, voce delle 18:25 (ultimo punto); coda_e_quota_20261216_1802.txt riga 3; coda_quote_saldo_20261216_1848.txt righe 4-10",
+    "correzione": "Scrivere «nove job in tutto (checkout 109844 compreso), otto dopo il checkout», e togliere o motivare l'orario 18:18 come fine della finestra di invio."
+   },
+   {
+    "compito": "review",
+    "gravita": "minore",
+    "dove": "Sezione 4, «Che cosa sono»",
+    "testo_nel_documento": "I 20,63 GiB di GPT sono i soli array delle sessioni di pretraining lette fra il 19 e il 29/11: EMG 18,263 e pose 2,378 GiB.",
+    "cosa_dice_la_fonte": "18,263 + 2,378 = 20,641 GiB, non 20,63. Il parere di GPT dice «circa 20,63 GiB per gli EMG e le pose di pretraining con accessi tra il 19 e il 29 novembre». Inoltre la riconciliazione conta i file letti «13-30/11», non «19-29/11»: l'identità fra le due cifre è un'ipotesi, non un fatto.",
+    "fonte": "riconciliazione_emg2pose_20261216.txt, riga 11 («per confronto, i soli file letti 13-30/11: EMG 18.263 + pose 2.378 GiB»); gpt_review_storage_decisione3_8a9c99ba.md, sezione Variante, punto WORK",
+    "correzione": "Scrivere «i 20,63 GiB di GPT corrispondono, a meno di 0,011 GiB, ai soli array letti fra il 13 e il 30/11 (EMG 18,263 + pose 2,378 = 20,641)»."
+   },
+   {
+    "compito": "salvaguardia",
+    "gravita": "minore",
+    "dove": "Sezione 3, paragrafo introduttivo",
+    "testo_nel_documento": "le letture sono quelle delle 18:12 per `emg2pose` e delle 12:27 per gli altri dataset",
+    "cosa_dice_la_fonte": "La lettura degli altri dataset inizia alle 12:28:07 e finisce alle 12:36:50 (intestazione e coda del file). La scheda LEGGIMI.md sezione 3.5 la indica come 12:28-12:37.",
+    "fonte": "results/infra/scratch_plan_20261210/decisione3_20261216/letture_processed_atime_20261216.txt, righe 1 e 86; decisione3_20261216/LEGGIMI.md sezione 3.5",
+    "correzione": "Scrivere «delle 12:28» (o «12:28-12:37») al posto di «12:27»."
+   },
+   {
+    "compito": "salvaguardia",
+    "gravita": "minore",
+    "dove": "Sezione 5, tabella delle copie, colonna «Quando entra» di C1 e C2",
+    "testo_nel_documento": "solo se la ricevuta di A conferma almeno 7 gemelli ... solo con almeno 11 gemelli",
+    "cosa_dice_la_fonte": "I numeri della tabella tornano. Con 7 gemelli per nome A copia 42,20 GiB, quindi 128,01-42,20 = 85,81 liberi, che dopo C1 diventano 64,61. Con 11 candidati A copia 28,72 GiB, quindi 99,29 liberi, che dopo C1 diventano 78,09 e dopo C2 66,18. Senza gemelli A copia 56,95 GiB, quindi 71,06 liberi, che dopo C1 diventano 49,86. Con 7 gemelli dopo C2 restano 52,70 GiB. Le soglie «almeno 7» e «almeno 11», però, non sono minime. Il vincolo è 55 GiB liberi. Dopo C1 basta un risparmio di circa 5,14 GiB sulla copia di A, quindi bastano due gemelli grandi da 4,35 GiB ciascuno. Dopo C1 e C2 serve un risparmio di circa 17,05 GiB, quindi bastano 4 gemelli grandi (17,4 GiB), anche con meno di 11 gemelli in tutto. Le prove a secco mostrano 11 candidati: 6 da 4,35 GiB e 5 da 0,42 GiB. 7 e 11 sono gli scenari calcolati, non le soglie di ammissione.",
+    "fonte": "dryrun_login_A_20261216.txt righe 65 e 85-105 (kB liberi dopo A: 74.509.389 senza gemelli, 104.113.520 con 11); PROPOSTA.md sezioni 1 e 7 (56,95 / 42,20 / 28,72 GiB; 71,06-99,29 GiB liberi dopo A)",
+    "correzione": "Riscrivere la condizione come criterio sui GiB liberi: «solo se dopo la copia restano almeno 55 GiB liberi», con 7 e 11 gemelli indicati come esempi. In alternativa scrivere «con 7 gemelli» e «con 11 gemelli» al posto di «almeno»."
+   },
+   {
+    "compito": "cineca",
+    "gravita": "minore",
+    "dove": "Scelte di Simone, punto 2 (conti delle varianti 2 TB e 1,5 TB)",
+    "testo_nel_documento": "896,0 + 793,9 = 1.689,9 GiB, restano circa 358 GiB ... 896,0 + 517,3 = 1.413,3 GiB, restano circa 123 GiB",
+    "cosa_dice_la_fonte": "L'aritmetica torna (2.048-1.689,9 = 358,1; 1.536-1.413,3 = 122,7). Ma 793,9 e 517,3 sono i totali dell'inventario del 04/12, in cui rientrano anche i 34,8 GiB (sezione A) già copiati su $WORK il 14/12 e i 19,6 GiB (sezione H) con doppione su $WORK. Quei GiB sono quindi già dentro i 896,0 usati il 16/12, e la somma li conta due volte.",
+    "fonte": "results/infra/scratch_plan_20261210/richiesta_cineca.md, tabella «Tipo» (A 34,8 ... H 19,6); decisioni_8346_8372.txt, righe 8-9 (nove cartelle, 34,8 GiB)",
+    "correzione": "Dire che le somme sono prudenti (contano due volte fino a 34,8 GiB già copiati e i 19,6 del doppione) oppure sottrarre quei GiB. La frase «non l'ho riletto per intero» non basta a rendere esplicito il doppio conteggio."
+   },
+   {
+    "compito": "cineca",
+    "gravita": "minore",
+    "dove": "Che cosa è cambiato, «La fine del progetto è confermata», e varianti A/B",
+    "testo_nel_documento": "per i sei mesi in cui `$WORK` si conserva dopo la fine del progetto / for the six months in which data remain on `$WORK`",
+    "cosa_dice_la_fonte": "«Files in $WORK will be conserved up to 6 months after the project end»",
+    "fonte": "citazioni_cineca_esito_20261210.txt, riga 5",
+    "correzione": "«fino a sei mesi» / «up to six months». La guida fissa un massimo, non una durata garantita."
+   },
+   {
+    "compito": "leggimi",
+    "gravita": "minore",
+    "dove": "Tabella «Numeri e letture», ultima riga: strumenti/",
+    "testo_nel_documento": "`strumenti/` | gli script delle letture e dei conti di oggi, e quelli che hanno copiato qui le prove",
+    "cosa_dice_la_fonte": "Le intestazioni dei file di prova nominano `sshl.sh` (coda_e_quota, quote, coda_quote_saldo: «Lettura ... dal Mac (sshl.sh, letture_coda_sera.sh)») e `letture_decisione3_20261216_e.sh` (confronto_letture_emg2pose: «Confronta due letture `letture_decisione3_20261216_e.sh`»). Con Read, strumenti/sshl.sh, strumenti/letture_decisione3_20261216_e.sh e decisione3_20261216/sshl.sh risultano inesistenti. Non ho trovato nemmeno uno script con nome `censimento_*` per il censimento delle 17:19, né gli script delle letture `_c` e `_d` citati in split_array_fermi e conta_array_fermi (nomi non noti, non provati).",
+    "fonte": "archivio_20261216/strumenti/ (file letti: letture_coda_sera.sh, letture_quote_sera.sh, letture_finali_20261216.sh, esposizione_per_data.py, split_array_fermi.py, conta_array_fermi.py, riconcilia_emg2pose_sessioni.py, confronta_due_letture.py, controllo_test_emg.py, split_per_dataset.py: esistono; sshl.sh e letture_decisione3_20261216_e.sh: non trovati)",
+    "correzione": "Copiare in strumenti/ (o indicare dove stanno) sshl.sh, letture_decisione3_20261216_e.sh, lo script del censimento delle 17:19 e gli script delle letture `_c`/`_d`; oppure scrivere che stanno in `../decisione3_20261216/` se è lì (non verificabile con Read, senza elenco della cartella)."
+   },
+   {
+    "compito": "leggimi",
+    "gravita": "minore",
+    "dove": "Tabelle «Elenchi» e «Numeri e letture»: `tabella_voci.py` e `simula_spazio.py`",
+    "testo_nel_documento": "`voci_archivio.md` (da `tabella_voci.py`) ... `simulazione_spazio_20261216.txt` (da `simula_spazio.py`) ... `strumenti/` | gli script delle letture e dei conti di oggi",
+    "cosa_dice_la_fonte": "tabella_voci.py e simula_spazio.py esistono nella cartella archivio_20261216/ stessa, non in strumenti/ (strumenti/tabella_voci.py e strumenti/simula_spazio.py non esistono). Gli altri script dei conti (esposizione_per_data.py, split_array_fermi.py ecc.) sono invece in strumenti/.",
+    "fonte": "archivio_20261216/tabella_voci.py e archivio_20261216/simula_spazio.py (letti); archivio_20261216/strumenti/tabella_voci.py e strumenti/simula_spazio.py (non esistono)",
+    "correzione": "Dire che tabella_voci.py e simula_spazio.py sono nella radice della cartella, oppure spostarli in strumenti/ per coerenza con la riga «strumenti/»."
+   }
+  ],
+  "non_verificabili": [
+   {
+    "compito": "proposta-numeri",
+    "voci": [
+     "Sezione 2, 'Se la pulizia guarda la data di modifica, dal 22/12 è esposto tutto': le fonti date non riportano le date di modifica (mtime), solo l'ultimo accesso.",
+     "Sezione 2, 'sorgenti delle nove cartelle, lette dal job di copia il 14/12, esposte solo dal 23/01': l'estratto di decisioni_8346_8372.txt non riporta le date di accesso. L'aritmetica 14/12 + 40 giorni = 23/01 è corretta.",
+     "Sezione 2, 'voce delle 18:25 sul ramo claude/scaling-49046-ops-20261123': l'estratto del registro conferma l'ora e le tre citazioni di Simone, ma non il nome del ramo.",
+     "Sezione 2, 'il parere è in docs/reviews/storage_decisione3_20261216.md e results/infra/coordination_20261216/scenarios.json': il file letto ha un altro nome (gpt_review_storage_decisione3_8a9c99ba.md). Lo SHA 8a9c99ba e l'ora 16:57 tornano con parere_gpt_commit.txt, ma i percorsi non sono controllabili.",
+     "Sezione 9, 'array degli altri 11 dataset: ultimo accesso il 15/12 (pochi file piccoli il 02/12), esposti dal 24/01': nessuna fonte data riporta queste date di accesso. L'aritmetica 15/12 + 40 giorni = 24/01 è corretta.",
+     "Sezione 6, 'la ricevuta dice che il gemello è lo stesso hash' e, nella sezione 4, 'autotest 270 e 77 controlli': dipendono dall'esecuzione futura o da file non elencati (autotest_mac_A/B_20261216.txt).",
+     "Sezione 4, lo sha256 degli script (6211dbed..., 05379c60...) e sezione 3, 'A: 39 voci ARCHIVIATA' / 'B: esito COMPLETA': non calcolabili con sola lettura. Le stringhe 'COMPLETA' e 'ARCHIVIATA' non sono verificabili nelle porzioni di script lette.",
+     "Sezione 7, 'Simulazione ... discussa nella sezione 2 della review' e gli scenari S1-S6: le cifre della simulazione tornano con simulazione_spazio_20261216.txt, ma il contenuto della review non è fra le fonti.",
+     "Sezione 1, 'i 40 di margine dello storage': la fonte data conferma i 40 GiB solo tramite il parere di GPT e il commento dello script, non una decisione firmata di Simone.",
+     "Sezioni 1 e 7, la quota di WORK delle 18:25 (134.230.112 kB): la riga 65 del dry-run la riporta, e coincide con la quota 'dopo' (939511712 kB usati). La lettura 'prima' dava 134.230.704 kB. Differenza trascurabile, non è un errore."
+    ]
+   },
+   {
+    "compito": "proposta-script",
+    "voci": [
+     "«--riconcilia» al passo 3 e al passo 6: il file submit_job_195_230.txt contiene solo le righe 1-37 di submit(), senza l'opzione --riconcilia; sono confermati solo --job-name=ID e --comment=wearusfm:ID e il rifiuto di --job-name/--comment passati a mano",
+     "I 42,20 GiB «con i 7 gemelli per nome» e i 22,68 GiB «con gli 11 candidati e i 5 doppi»: dipendono dai dati veri; la prova a secco dà solo gli estremi 56,95 e 28,72 GiB",
+     "Le 8 .pt e 0,027 GiB delle piccole copie, i 54,33 GiB di checkpoint e gli 81 .pt esclusi: dipendono dal contenuto di SCRATCH, non dagli script",
+     "Stime di tempo e core-ore (45-90 min, 20-60 min), il confronto con il job di copia del 14/12 (911 file, 34,8 GiB, 10 min 44 s) e il consumo di memoria 4.191.208 kB",
+     "Dati sulle date di accesso e sulle esposizioni (22/12, 01/01, 14/01, 29/12, 24/01), sezioni 2 e 9, e i 98,51 GiB di emg2pose",
+     "Le cifre di B per dataset (hyser 48 / 14,189 GiB ecc.): lo script fissa solo il totale 6.576 file e 37.094.420.418 byte, non la ripartizione per dataset",
+     "Gli hash attesi della tabella della sezione 6 e le loro fonti documentali (righe di docs/reviews e docs/consolidation...): fuori dalle fonti assegnate",
+     "Le parole di Simone riportate nella sezione 2, i job in coda dalle 17:45, la cronologia degli scambi e il parere di GPT: fuori dalle fonti assegnate",
+     "Il comportamento dello script preserve_stale_processed.sbatch (se a sua volta rifiuti A o B): non fornito",
+     "Il numero di controlli dell'autotest ripetuto sul nodo: sul cluster B ne salta 3 (le prove d'identità in modo vero, riga 584-585) e A ne aggiunge alcuni (s12v, s12w), quindi il conteggio sul nodo può differire dai 270 e 77 provati sul Mac"
+    ]
+   },
+   {
+    "compito": "review",
+    "voci": [
+     "Sezione 2: «alle 18:25, nella prova a secco, 128,01» GiB liberi su $WORK. Nelle fonti il valore 128,01 compare solo nella lettura delle 18:48 (coda_quote_saldo_20261216_1848.txt, 939512084 kB). La prova a secco delle 18:25 non è fra le fonti: da verificare l'orario.",
+     "Sezione 2/5: «$FAST fermo a 48,92 GiB liberi (18:05 e 18:33)»: 18:05 confermato (1022449200 kB), 18:33 non nelle fonti (confermato solo 18:48).",
+     "Sezione 5: «la prova a secco delle 18:33 ha letto la quota» e «Dalla lettura delle 17:19 la radice di $FAST è scrivibile da questo utente»: letture non fornite.",
+     "Sezione 5: tutte le affermazioni su preserve_stale_processed.sbatch (id 64b17d0c; soglia solo su $WORK; 40 GiB di soglia predefinita; copia anche Kaifosh; cancella con rm -f): il file non esiste nel worktree.",
+     "Sezione 3: «la coda vale come vuota solo dopo due letture di fila» (regola dello strumento di attesa, non nelle fonti); «Il cancello di A e B guarda solo i job dello storage in esecuzione»; «A rilegge la quota dopo ogni voce» (archive_scratch_to_work.sbatch non fra le fonti).",
+     "Sezione 3: «le nove cartelle hanno la copia verificata su $WORK dal 14/12» e «le sorgenti, lette quel giorno, sono esposte solo dal 23/01»: letture del 14/12 non fornite.",
+     "Sezione 3: il ramo `claude/scaling-49046-ops-20261123` della voce delle 18:25 non compare nel testo del registro fornito.",
+     "Sezione 1: «Sette candidati sono attesi per nome e passo, quattro solo per byte» e il valore degli hash (bfa6141f…, sha256 della copia su $WORK): non verificabili con le fonti date.",
+     "Sezione 4: «Gli insiemi a rischio sono rimasti quasi uguali» (non c'è la lettura delle 13:04 con i conteggi a rischio).",
+     "Sezione 1: «28 .pt di ottobre della proposta pesano 11,890 GiB» (somma coerente con scenarios.json 9,775 + 2,115, ma i singoli pesi dei .pt non sono nelle fonti).",
+     "Sezione 6: la bozza `richiesta_cineca_20261216.md` e la «decisione 4/6» non fra le fonti; la sezione 6 della proposta (hash R3c e 300M a 5.000) non fra le fonti."
+    ]
+   },
+   {
+    "compito": "salvaguardia",
+    "voci": [
+     "Sezione 1: «il lavoro sull'adattamento della posa è per ora protocollo e verifiche locali (parere di GPT)». Le fonti date non contengono il parere di GPT sulla linea 2.",
+     " Sezione 1: il nome «pose_streaming_20261216» per i due job conclusi. Il sacct mostra STREAM49-checkout (109455) e STREAM49-replay (109473), COMPLETED 0:0. Il nome della campagna compare solo nel registro della linea 3 («campagna pose_streaming_20261216»), quindi è coerente ma non è nella coda.",
+     "Sezione 2: «cartelle vere (lette alle 18:5x)» per i sei dataset su $WORK. Nessuna fonte data contiene quella lettura.",
+     "Sezione 2: la copia di contrastive_targets_20261118 «verificata su $WORK dal 14/12» e il link ancora verso $SCRATCH. Le fonti date confermano solo le nove cartelle copiate il 14/12 (LEGGIMI.md sezioni 3.5 e 7), non il nome di quella cartella.",
+     "Sezione 2: «ricevute della linea 3, results/consolidation_20261104» come archivi dei checkpoint di partenza su $WORK. La fonte coperta, il dry-run di A, mostra solo le sette copie d'archivio.",
+     "Sezione 4: i nomi degli script in strumenti/ (letture_decisione3_20261216_e.sh, letture_processed_atime_20261216.sh, esposizione_per_data.py, split_array_fermi.py) e il fatto che siano «già usati e committati». Non erano tra le fonti da leggere.",
+     "Sezione 4: «job 64280872» come job del rinfresco del 12/11. Il numero non compare nelle fonti date. Il documento stesso dice di non averlo riletto.",
+     "Sezione 4: il vincolo 3 del piano della linea 3, il piano di GPT e il commit 36412bf3. Il registro dà solo il testo di Simone sulle 49k, non il piano.",
+     "Sezione 7: la bozza richiesta_cineca_20261216.md. Non è tra le fonti date.",
+     "Sezione 6: «il loader controlla il digest del metadata.json». Serve il codice del loader, che non è tra le fonti date.",
+     "Sezione 6: «i metadata.json e i sidecar originali sono in A». Il dry-run di A mostra voci di contorno per tutti i 13 dataset, ma non elenca i nomi dei file in ciascuna."
+    ]
+   },
+   {
+    "compito": "cineca",
+    "voci": [
+     "Che il job 64280872 si chiami refresh_scratch_20261112 e sia l'ultimo giro del 12/11: nelle fonti date il numero compare solo nella bozza del 10/12 (senza il nome del job), e lo script non lo contiene.",
+     "Che «i file del corpus di addestramento hanno la data di modifica del 12 novembre»: il censimento riporta solo la modifica più vecchia (12/11), non la più recente.",
+     "Che i training in corso leggano i dati «ogni giorno»: il censimento dà solo l'ultimo accesso più recente (16/12), non la frequenza.",
+     "Il «calendario» di salvaguardia_ingressi.md: il file non è fra le fonti date.",
+     "Che dal 04/12 siano state fatte o proposte solo copie e nessuna cancellazione: non c'è una fonte fra quelle date.",
+     "Le date dei giri di touch (fine settembre, 1° e 4 ottobre, 15 ottobre, 37 file a mano): le fonti date contengono solo la bozza del 10/12, che dice le stesse cose; i registri originali non sono fra le fonti.",
+     "Il cumulo di circa 15 ore di job, alcuni giorni di riscarico e decine di ore di GPU per le cache: stesse cifre della bozza del 10/12, senza i registri.",
+     "La data del 22/12 come scadenza: è 12/11 più 40 giorni, ma la pulizia potrebbe contare i «more than 40 days» in un altro modo, e le fonti non lo specificano."
+    ]
+   },
+   {
+    "compito": "leggimi",
+    "voci": [
+     "sha256 dell'elenco congelato del job 106486 (`e389ac1f…a394`) e il suo percorso su $WORK: il file è sul cluster; verificato solo che il job 106486 SCRATCH-PRESERVE-LIST è COMPLETED 0:0 e che la prova a secco di B cita lo stesso percorso e dice «sha256 ... come fissati»",
+     "Esistenza della cartella `../decisione3_20261216/` con le letture e gli strumenti del mattino (scheda `aa23e24e`): non ho nomi di file da provare con Read",
+     "«Nessun job è stato inviato» e «le uniche letture sul cluster sono state in sola lettura»: la coda delle 18:48 mostra solo job di altre campagne e i job storage 106486 delle 17:00 (lettura/elenco precedente), ma l'assenza di invii non è controllabile dalle sole fonti",
+     "«la soglia di 10 GiB su $FAST l'ha fissata dopo lo script B» e «Precede B»: coerente con la simulazione (FAST «nessuna soglia fissata») e con la prova di B (soglia 10485760 kB), ma l'ordine di scrittura non è verificabile dai file",
+     "«la riconciliazione chiesta da GPT» e le richieste di Simone ai punti 1-6 del 16/12: fonte non fra quelle date",
+     "Contenuto di PROPOSTA.md, salvaguardia_ingressi.md, richiesta_cineca_20261216.md e della review (letta solo l'intestazione): descrizioni nella guida (A, B, catena, preventivo, piano fino al 07/01/2027, bozza non inviata) non controllate nel dettaglio",
+     "«B, ultimo ritocco»: cambio dello script B dopo le 18:33 limitato al controllo post-rinomina (tipo e byte): confermato solo l'intestazione di dryrun_B («Lo script e' poi cambiato solo nel controllo finale dopo la rinomina (sha256 05379c60...)») e l'autotest delle 18:35; il diff non è disponibile",
+     "Stato di commit dei due script: nel git status iniziale archive_scratch_to_work.sbatch e archive_stale_arrays_to_fast.sbatch risultano non tracciati (`??`), come archive_runs_to_work.sbatch; la guida dice «non committata» solo per quest'ultimo, mentre stampa_comandi.sh richiede i due script committati prima dell'uso (da committare prima della firma; non è un errore della guida)",
+     "sha256 degli script (6211dbed… e 05379c60…): coincidono fra LEGGIMI, stampa_comandi.sh e le intestazioni degli autotest; non ricalcolati dal file (solo Read)"
+    ]
+   }
+  ]
+ }
+}

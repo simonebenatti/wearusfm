@@ -1,0 +1,70 @@
+WORK libero alle 18:05:58:  128.22 GiB; soglia   55.00; sopra la soglia   73.22
+FAST libero alle 18:05:58:   48.92 GiB (area del progetto, undici utenti, nessuna soglia fissata)
+archivio: 39 voci e pose_stats.json, 61154001207 byte =   56.95 GiB scelti
+  con 7 gemelli confermati da sha256: da copiare   42.20 GiB (risparmio   14.75)
+  con 11 gemelli confermati da sha256: da copiare   28.72 GiB (risparmio   28.23)
+  con 11 gemelli e 5 doppi confermati da sha256: da copiare   22.68 GiB (risparmio   34.28)
+
+Archivio PRIMA del resto: WORK libero dopo tutto (GiB) e margine sulla soglia di 55; FAST libero dopo
+scenario                                                                                 7 gemelli              11 gemelli    11 gemelli e 5 doppi  FAST dopo
+S1 solo l'archivio                                                                 86.02 ( +31.02)         99.50 ( +44.50)        105.54 ( +50.54)      48.92
+S2 archivio, poi la conservazione della linea 3 tutta su WORK                      37.12 ( -17.88)         50.60 (  -4.40)         56.64 (  +1.64)      48.92
+S3 archivio, poi la conservazione senza gli array di kaifosh su WORK               50.84 (  -4.16)         64.32 (  +9.32)         70.36 ( +15.36)      48.92
+S4 (GPT) archivio e kaifosh/etichette su WORK, test su FAST                        71.84 ( +16.84)         85.32 ( +30.32)         91.36 ( +36.36)      14.20
+S5 (GPT) come S4 piu' il pretraining di emg2pose su WORK                           51.21 (  -3.79)         64.69 (  +9.69)         70.73 ( +15.73)      14.20
+S6 come S4 piu' le registrazioni di test di emg2pose del 19/11 su WORK             50.58 (  -4.42)         64.06 (  +9.06)         70.10 ( +15.10)      14.20
+
+Conservazione della linea 3 tutta su WORK PRIMA dell'archivio: dove il job d'archivio si fermerebbe (codice 5)
+  48,90 GiB su WORK: per l'archivio restano   24.32 GiB sopra la soglia
+    7 gemelli              si ferma davanti a scaling_49046_20261118 dopo   17.39 GiB
+    11 gemelli             si ferma davanti a w1arm dopo   22.75 GiB
+    11 gemelli e 5 doppi   entra tutto (  22.68 GiB)
+  senza kaifosh, 35,18 GiB su WORK: per l'archivio restano   38.04 GiB sopra la soglia
+    7 gemelli              si ferma davanti a w1arm dopo   36.23 GiB
+    11 gemelli             entra tutto (  28.72 GiB)
+    11 gemelli e 5 doppi   entra tutto (  22.68 GiB)
+  test su FAST, 14,18 GiB su WORK: per l'archivio restano   59.04 GiB sopra la soglia
+    7 gemelli              entra tutto (  42.20 GiB)
+    11 gemelli             entra tutto (  28.72 GiB)
+    11 gemelli e 5 doppi   entra tutto (  22.68 GiB)
+
+Ordine delle voci e GiB da copiare per voce (7 gemelli | 11 | 11 e doppi), cumulati:
+   1 contorno_emg2pose_pose               0.43   0.43   0.43   cum   0.43   0.43   0.43
+   2 contorno_emg2pose                    0.43   0.43   0.43   cum   0.86   0.86   0.86
+   3 contorno_emg2qwerty                  0.48   0.48   0.48   cum   1.34   1.34   1.34
+   4 contorno_hyser                       0.06   0.06   0.06   cum   1.40   1.40   1.40
+   5 contorno_ninapro_db3                 0.00   0.00   0.00   cum   1.40   1.40   1.40
+   6 contorno_ninapro_db4                 0.00   0.00   0.00   cum   1.40   1.40   1.40
+   7 contorno_ninapro_db8                 0.00   0.00   0.00   cum   1.40   1.40   1.40
+   8 contorno_ninapro_db2                 0.01   0.01   0.01   cum   1.41   1.41   1.41
+   9 contorno_ninapro_db6                 0.01   0.01   0.01   cum   1.42   1.42   1.42
+  10 contorno_ninapro_db7                 0.00   0.00   0.00   cum   1.42   1.42   1.42
+  11 contorno_ninapro_db10                0.04   0.04   0.04   cum   1.46   1.46   1.46
+  12 contorno_kaifosh                     0.00   0.00   0.00   cum   1.46   1.46   1.46
+  13 contorno_zhang2026                   0.00   0.00   0.00   cum   1.46   1.46   1.46
+  14 logs                                 0.00   0.00   0.00   cum   1.46   1.46   1.46
+  15 pose_temponet_diag_20261123          0.04   0.04   0.04   cum   1.50   1.50   1.50
+  16 rami_diagnostica_20261021            0.06   0.06   0.06   cum   1.56   1.56   1.56
+  17 baseline_td_20261023                 0.05   0.05   0.05   cum   1.61   1.61   1.61
+  18 pilot_posa                           2.18   2.18   2.18   cum   3.80   3.80   3.80
+  19 consolidation_20261104               0.49   0.06   0.06   cum   4.28   3.86   3.86
+  20 scaling_300m_20261104               13.11   8.76   4.40   cum  17.39  12.62   8.26
+  21 scaling_49046_20261118               8.77   0.07   0.07   cum  26.16  12.68   8.33
+  22 tokenizer_20261103                   3.52   3.52   2.25   cum  29.68  16.20  10.58
+  23 logsquare_20261105                   1.31   1.31   0.89   cum  30.99  17.51  11.47
+  24 pilot_obiettivi                      5.23   5.23   5.23   cum  36.23  22.75  16.70
+  25 w1arm                                2.83   2.83   2.83   cum  39.06  25.58  19.53
+  26 step1_ab_0810                        1.71   1.71   1.71   cum  40.76  27.28  21.24
+  27 sanity_0410                          0.48   0.48   0.48   cum  41.24  27.76  21.71
+  28 w1cal                                0.11   0.11   0.11   cum  41.35  27.87  21.82
+  29 infra1_ddp_1210                      0.00   0.00   0.00   cum  41.35  27.87  21.82
+  30 pilot_obiettivi_collaudo             0.00   0.00   0.00   cum  41.35  27.87  21.82
+  31 pilot_posa_collaudo                  0.00   0.00   0.00   cum  41.35  27.87  21.82
+  32 rvq_diag_channel_0410                0.00   0.00   0.00   cum  41.35  27.87  21.82
+  33 step1_smoke_0710                     0.00   0.00   0.00   cum  41.35  27.87  21.82
+  34 w1_collaudo_0710                     0.00   0.00   0.00   cum  41.35  27.87  21.82
+  35 w1_psd_0710                          0.00   0.00   0.00   cum  41.35  27.87  21.82
+  36 w1arm_collaudo                       0.00   0.00   0.00   cum  41.35  27.87  21.83
+  37 w1gd_1410                            0.00   0.00   0.00   cum  41.35  27.87  21.83
+  38 w1pf_1510                            0.00   0.00   0.00   cum  41.36  27.87  21.83
+  39 w1cat_1510                           0.85   0.85   0.85   cum  42.20  28.72  22.68

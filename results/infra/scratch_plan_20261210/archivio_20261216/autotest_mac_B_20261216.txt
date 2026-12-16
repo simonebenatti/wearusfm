@@ -1,0 +1,88 @@
+# Autotest di scripts/slurm/archive_stale_arrays_to_fast.sbatch sul Mac (bash 3.2), 16/12/2026 alle 18:35: FAST_MODE=selftest.
+AUTOTEST in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/fast_selftest.dyXoWt (Darwin, bash 3.2.57(1)-release, sha256sum, mv senza -T)
+AUTOTEST dello script con sha256 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd
+- 1. percorso normale
+  ok       dry-run su albero nuovo (codice 0)
+  ok       dry-run: scelti 5 file
+  ok       dry-run: da copiare 5 file
+  ok       dry-run: niente scritto nell'archivio
+  ok       dry-run: niente scritto nelle ricevute
+  ok       copy su albero nuovo (codice 0)
+  ok       copy: ogni array scelto copiato uguale, nient'altro nell'archivio
+  ok       copy: array di kaifosh non copiato
+  ok       copy: sidecar non copiati
+  ok       copy: percorso con uno spazio copiato
+  ok       copy: sorgenti invariate
+  ok       copy: ricevuta COMPLETA
+  ok       copy: manifest con 5 righe
+  ok       copy: manifest uguale agli sha256 delle sorgenti
+  ok       copy: elenco scelto con 5 righe
+  ok       copy: nessuna copia provvisoria rimasta
+  ok       copy ripetuto (codice 0)
+  ok       copy ripetuto: tutto gia' presente
+  ok       copy ripetuto: ricevuta in una cartella nuova
+- 2. elenco e scelta
+  ok       sha256 dell'elenco diverso (codice 1)
+  ok       sha256 diverso: nulla scritto
+  ok       righe e byte dell'elenco diversi dai fissati (codice 1)
+  ok       riga con .. nell'elenco (codice 1)
+  ok       riga con ..: nulla scritto
+  ok       percorso assoluto nell'elenco (codice 1)
+  ok       percorso ripetuto nell'elenco (codice 1)
+  ok       byte non numerici nell'elenco (codice 1)
+  ok       elenco che e' un link (codice 1)
+- 3. sorgenti
+  ok       dry-run con una sorgente assente (codice 1)
+  ok       copy con una sorgente assente (codice 1)
+  ok       sorgente assente: le altre 4 copiate
+  ok       sorgente assente: ricevuta CON PROBLEMI
+  ok       sorgente cambiata (byte) (codice 1)
+  ok       sorgente cambiata: non copiata
+  ok       sorgente che e' un link (codice 1)
+  ok       sorgente link: non seguita
+- 4. destinazioni
+  ok       copia gia' presente e diversa (codice 1)
+  ok       copia diversa: non sovrascritta
+  ok       copia provvisoria rimasta (codice 1)
+  ok       copia provvisoria: non toccata
+  ok       copia provvisoria: quel file non copiato
+  ok       link dentro l'archivio (codice 1)
+  ok       link dentro l'archivio: niente scritto dietro il link, nemmeno cartelle
+  ok       link dentro l'archivio: gli altri tre copiati
+  ok       link nel percorso della cartella d'archivio (codice 1)
+  ok       link nel percorso: niente scritto dietro il link, nemmeno cartelle
+  ok       dry-run con un link nel percorso della cartella d'archivio (codice 1)
+  ok       cartella delle ricevute di questo job gia' presente (codice 1)
+  ok       ricevute gia' presenti: nulla copiato
+- 5. spazio e quota
+  ok       spazio insufficiente prima di copiare (codice 5)
+  ok       spazio insufficiente: nulla copiato
+  ok       spazio che finisce a meta' copia (codice 5)
+  ok       a meta': due file copiati e verificati
+  ok       a meta': ricevuta FERMATA DALLO SPAZIO
+  ok       nuovo tentativo con spazio (codice 0)
+  ok       nuovo tentativo: due gia' presenti, tre copiati
+  ok       nuovo tentativo: tutto uguale
+  ok       quota non letta prima di copiare (codice 3)
+  ok       quota non letta: nulla copiato
+  ok       quota non letta a meta' copia (codice 5)
+  ok       quota non letta a meta': due file copiati
+  ok       quota non letta a meta': il motivo e' la quota
+  ok       soglia vera (10 GiB) con la quota finta predefinita: copia completa
+  ok       quota vera di FAST del 16/12 18:05: 51292624 kB liberi
+  ok       valore fra parentesi quadre rifiutato
+  ok       usati oltre la quota: liberi negativi
+- 6. cancello
+  ok       archivio su WORK in esecuzione (codice 3)
+  ok       cancello: nulla copiato
+  ok       copia di conservazione in esecuzione (codice 3)
+  ok       coda non letta (codice 3)
+  ok       scambio in coda e job di un'altra linea in esecuzione: la copia procede (codice 0)
+  ok       il job stesso non ferma la copia (codice 0)
+- 7. uso
+  ok       modo non valido (codice 2)
+  ok       radice della prova relativa (codice 2)
+  ok       copy senza EXPECTED_SCRIPT_SHA256 (codice 2)
+  ok       copy con lo sha256 sbagliato (codice 2)
+  ok       copy con lo script letto da stdin (codice 2)
+AUTOTEST: 77 controlli riusciti, 0 falliti

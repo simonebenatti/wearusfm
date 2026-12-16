@@ -1,0 +1,288 @@
+# Autotest di scripts/slurm/archive_scratch_to_work.sbatch sul Mac (bash 3.2), 16/12/2026: ARCHIVE_MODE=selftest.
+AUTOTEST in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/archive_selftest.UNre9u (Darwin, bash 3.2.57(1)-release, sha256sum, mv senza -T, stat -f %z)
+AUTOTEST dello script con sha256 6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e
+AUTOTEST: percorsi fisici delle aree vere su questa macchina: nessuno (le aree non esistono qui)
+- 1. percorso normale: dry-run, copy, ripetizioni
+  ok       dry-run su albero nuovo (codice 0)
+  ok       dry-run non scrive nulla (nessuna cartella delle ricevute)
+  ok       dry-run non crea l'archivio
+  ok       dry-run: 39 voci da copiare e il file unico
+  ok       dry-run: nomina i candidati gemelli
+  ok       dry-run: nomina le copie d'archivio
+  ok       dry-run: dice lo spazio che resterebbe dopo l'ultima voce
+  ok       dry-run: i due estremi dei kB da copiare si leggono e sono in ordine
+  ok       copy (codice 0)
+  ok       copy: i kB copiati si leggono e sono meno di quelli scelti
+  ok       copy: tutte le voci archiviate, file uguali, cartella vuota, ricevuta
+  ok       copy: regole rispettate (.pt esclusi, array del contorno e pose_stats.json fuori dalle copie, il resto dentro)
+  ok       copy: i nove gemelli confermati non sono stati copiati, i due diversi si'
+  ok       copy: dei due .pt uguali della stessa voce si e' copiato solo il primo
+  ok       copy: il log dice quanti gemelli e quanti doppi
+  ok       copy: elenco dei gemelli di scaling_49046_20261118 (4 righe)
+  ok       copy: elenco dei gemelli di scaling_300m_20261104 (1 riga: l'altro candidato e' diverso)
+  ok       copy: elenco dei doppi di scaling_300m_20261104 (1 riga)
+  ok       copy: elenco dei doppi di scaling_49046_20261118 vuoto
+  ok       copy: la ricevuta di scaling_49046_20261118 dice quanti file sono gia' su WORK
+  ok       copy: la ricevuta di scaling_300m_20261104 dice il doppio
+  ok       copy: file unico copiato, con la ricevuta
+  ok       copy: sorgenti intatte e run preesistente intatto
+  ok       copy: nessuna copia provvisoria rimasta
+  ok       copy: modo della cartella conservato
+  ok       copy: data di modifica conservata (la copia non e' piu' nuova)
+  ok       copy: data di modifica conservata (la copia non e' piu' vecchia)
+  ok       copy: il file di prova ha davvero una data vecchia
+  ok       copy: le copie d'archivio non sono state riscritte
+  ok       copy: nemmeno il run che su work c'era gia'
+  ok       copy ripetuto: niente da copiare (codice 0)
+  ok       copy ripetuto lo dice
+  ok       copy ripetuto: nessuna fotografia
+  ok       dry-run dopo la copia (codice 0)
+  ok       dry-run dopo la copia: elenco uguale al manifest
+  ok       dry-run dopo la copia: file unico gia' copiato
+  ok       dry-run dopo una scrittura nella cartella archiviata (codice 0)
+  ok       la scrittura dopo l'archiviazione viene segnalata
+- 2. copia alterata nel contenuto alla seconda voce: scoperta; la prima resta archiviata, la terza non parte
+  ok       copy con copia alterata (content) (codice 1)
+  ok       content: scoperta dal confronto degli sha256
+  ok       content: la prima voce e' archiviata
+  ok       content: la seconda voce non ha il nome definitivo
+  ok       content: la copia provvisoria della seconda voce resta per l'ispezione
+  ok       content: nessuna ricevuta per la voce alterata
+  ok       content: nessun manifest definitivo per la voce alterata
+  ok       content: la terza voce non e' stata copiata
+  ok       content: nessuna copia provvisoria della terza voce
+  ok       copy dopo un tentativo fallito: rifiutato (serve una decisione) (codice 1)
+  ok       il rifiuto nomina il tentativo non concluso
+  ok       dopo il rifiuto la terza voce non e' stata copiata
+  ok       dry-run dopo un tentativo fallito: lo segnala (codice 1)
+  ok       dry-run: la prima voce risulta archiviata
+- 3. altre alterazioni della copia o della sorgente durante la copia
+  ok       copy con copia alterata (size) (codice 1)
+  ok       size: scoperta dal confronto di elenco e dimensioni
+  ok       size: nessuna voce con il nome definitivo
+  ok       copy con un file mancante nella copia (codice 1)
+  ok       missing: scoperta dal confronto di elenco e dimensioni
+  ok       missing: nessuna voce con il nome definitivo
+  ok       copy con la cartella provvisoria creata da altri un istante prima (codice 1)
+  ok       prestage: lo dice e non copia dentro la cartella altrui
+  ok       prestage: la cartella altrui e' rimasta vuota
+  ok       prestage: nessuna voce con il nome definitivo
+  ok       copy con la sorgente che cambia durante la copia (codice 1)
+  ok       sorgente cambiata durante la copia: scoperta dal secondo elenco
+  ok       sorgente cambiata durante la copia: nessuna ricevuta
+  ok       sorgente cambiata durante la copia: nessuna voce con il nome definitivo
+  ok       copy con un file della sorgente riscritto dopo che cp l'ha letto, stessa dimensione (codice 1)
+  ok       file riscritto: scoperto rileggendo la sorgente
+  ok       file riscritto: nessuna voce con il nome definitivo
+  ok       copy con un link finito dentro la copia (codice 1)
+  ok       link nella copia: lo dice
+  ok       link nella copia: nessuna voce con il nome definitivo
+  ok       copy con una cartella comparsa nella sorgente dopo la fotografia (codice 1)
+  ok       cartella comparsa: scoperta rileggendo l'albero della sorgente
+  ok       cartella comparsa: nessuna voce con il nome definitivo
+  ok       copy con un link comparso nella sorgente dopo la fotografia (codice 1)
+  ok       link comparso nella sorgente: lo dice
+  ok       link comparso nella sorgente: nessuna voce con il nome definitivo
+  ok       copy con la destinazione creata da altri un istante prima della rinomina (codice 1)
+  ok       destinazione comparsa: lo dice
+  ok       destinazione comparsa: la copia verificata resta nella cartella provvisoria
+  ok       destinazione comparsa: la cartella altrui e' rimasta vuota
+  ok       destinazione comparsa: nessuna ricevuta
+  ok       copy con la copia d'archivio riscritta dopo il confronto (codice 1)
+  ok       copia d'archivio riscritta: lo dice
+  ok       copia d'archivio riscritta: nessuna voce con il nome definitivo
+  ok       copy con la copia d'archivio diventata un link dopo il confronto (codice 1)
+  ok       copia d'archivio diventata un link: lo dice
+  ok       copia d'archivio diventata un link: nessuna voce con il nome definitivo
+  ok       copy con un file riscritto fra la fotografia e la copia, stessa dimensione (codice 1)
+  ok       riscritto dopo la fotografia: scoperto dal confronto degli sha256
+  ok       riscritto dopo la fotografia: nessuna voce con il nome definitivo
+  ok       copy con un file cresciuto fra la fotografia e la copia (codice 1)
+  ok       cresciuto dopo la fotografia: lo dice prima di copiare
+  ok       cresciuto dopo la fotografia: nessuna copia provvisoria
+- 4. file e byte attesi
+  ok       dry-run con il numero di file atteso giusto (codice 0)
+  ok       dry-run con un numero di file diverso dall'atteso (codice 1)
+  ok       il rifiuto nomina i file attesi
+  ok       copy con un numero di file diverso dall'atteso: nessuna copia (codice 1)
+  ok       file attesi: nessuna voce copiata
+  ok       file attesi: nemmeno il file unico
+  ok       dry-run con byte diversi dall'atteso (codice 1)
+  ok       il rifiuto nomina i byte attesi
+  ok       copy con un file della sorgente sparito dopo i controlli iniziali (codice 1)
+  ok       file sparito: scoperto dalla fotografia
+  ok       file sparito: nessuna voce copiata
+  ok       file sparito: nessuna copia provvisoria
+  ok       copy con un file della sorgente cresciuto dopo i controlli iniziali (codice 1)
+  ok       file cresciuto: scoperto dalla fotografia
+  ok       file cresciuto: nessuna voce copiata
+- 5. quota: soglia per voce, lettura incerta, tetto, quota che scende durante il job
+  ok       copy con la quota gia' sotto la soglia (codice 5)
+  ok       lo dice
+  ok       si ferma prima di leggere i file
+  ok       non ha scritto nulla
+  ok       copy con lo spazio che basta esattamente per tutte le voci (codice 0)
+  ok       tutte le voci archiviate
+  ok       copy con lo spazio che basta per tutte le voci tranne l'ultima (codice 5)
+  ok       lo dice
+  ok       tutte le voci tranne l'ultima archiviate, l'ultima no
+  ok       il file unico, che va per primo, e' gia' copiato con la sua ricevuta
+  ok       copy ripetuto con lo spazio: completa l'ultima voce (codice 0)
+  ok       dopo il secondo tentativo tutte le voci sono archiviate
+  ok       il file unico non e' stato ricopiato
+  ok       il secondo tentativo non ha rifotografato la prima voce
+  ok       copy con la quota fra parentesi quadre (valore inaffidabile) (codice 1)
+  ok       lo dice
+  ok       quota incerta: nessuna voce copiata
+  ok       dry-run con la quota incerta: lo segnala senza fallire (codice 0)
+  ok       il dry-run dice che copy si fermerebbe
+  ok       dry-run con la riga vera di lfs quota delle 17:37 del 16/12 (135.570.852 kB liberi) (codice 0)
+  ok       legge i kB liberi dalla riga vera
+  ok       dry-run con il percorso lungo che manda a capo la riga di lfs quota (codice 0)
+  ok       legge i kB liberi anche dalla riga spezzata
+  ok       copy con la riga vera di lfs quota (codice 0)
+  ok       copy con la riga vera: tutte le voci archiviate
+  ok       copy oltre il tetto dei kB (codice 1)
+  ok       lo dice
+  ok       tetto: nessuna voce copiata
+  ok       copy con la quota che scende durante il job (codice 5)
+  ok       la seconda voce si ferma sulla soglia
+  ok       la prima voce era stata archiviata
+  ok       la seconda voce non e' stata copiata
+  ok       nessuna copia provvisoria della seconda voce
+  ok       copy ripetuto con la quota tornata: completa le voci mancanti (codice 0)
+  ok       dopo il secondo tentativo tutte le voci sono archiviate
+  ok       il secondo tentativo non ha rifotografato la prima voce
+  ok       copy con la quota che non si legge prima della prima voce (codice 1)
+  ok       lo dice
+  ok       quota illeggibile: nessuna voce copiata
+  ok       quota illeggibile: nessuna copia provvisoria
+- 6. cancello dei job dello storage
+  ok       copy con un altro job di questa copia in esecuzione: rifiutato (codice 3)
+  ok       rifiutato prima di scrivere
+  ok       copy con un job del ritorno in esecuzione (stato non dato): rifiutato (codice 3)
+  ok       copy con la copia di conservazione della linea 3 in esecuzione: rifiutato (codice 3)
+  ok       copy con un job dello storage il cui nome contiene la barra verticale: rifiutato (codice 3)
+  ok       copy con la coda che non risponde: rifiutato (codice 3)
+  ok       coda muta: nessuna voce copiata
+  ok       dry-run con un job dello storage in esecuzione: lo segnala (codice 0)
+  ok       il dry-run lo nomina
+  ok       copy con un job estraneo in esecuzione, uno dello storage in coda e uno che sta chiudendo (codice 0)
+  ok       cancello passato: tutte le voci archiviate
+- 7. destinazioni e sorgenti non previste
+  ok       dry-run con una destinazione gia' presente senza ricevuta (codice 1)
+  ok       lo dice
+  ok       copy con una destinazione gia' presente: nessuna copia (codice 1)
+  ok       destinazione presente: la prima voce non e' stata copiata
+  ok       destinazione presente: la cartella altrui e' rimasta vuota
+  ok       copy con la destinazione che e' un link verso la sorgente (codice 1)
+  ok       lo dice
+  ok       il link e' rimasto un link
+  ok       copy con la cartella dell'archivio che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con un livello dentro l'archivio che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con la cartella che contiene l'archivio che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con una sorgente che e' un link (codice 1)
+  ok       lo dice
+  ok       sorgente link: nessuna voce copiata
+  ok       dry-run con una sorgente assente (codice 1)
+  ok       lo dice
+  ok       dry-run con un link dentro una sorgente (codice 1)
+  ok       lo dice
+  ok       dry-run con un nome con un carattere di controllo (codice 1)
+  ok       lo dice
+  ok       dry-run con un nome con la barra rovesciata (codice 1)
+  ok       lo dice
+  ok       copy con un manifest gia' presente senza la cartella (codice 1)
+  ok       lo dice
+  ok       dry-run con una sorgente senza file (codice 1)
+  ok       lo dice
+  ok       copy con la cartella che contiene le ricevute che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con la cartella delle ricevute che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+- 8. gemelli: copie d'archivio assenti, link, fuori da work, con altri byte
+  ok       copy con una copia d'archivio assente: i suoi candidati si copiano (codice 0)
+  ok       il candidato senza copia d'archivio e' stato copiato
+  ok       il secondo candidato, uguale al primo, e' un doppio e non si copia
+  ok       il log dice quanti gemelli e quanti doppi restano
+  ok       gli altri gemelli della stessa voce non sono stati copiati
+  ok       copy con una copia d'archivio che e' un link verso scratch: non vale come gemello (codice 0)
+  ok       lo dice
+  ok       il candidato e' stato copiato
+  ok       copy con la cartella dell'archivio che e' un link verso scratch: nessun gemello da li' (codice 0)
+  ok       lo dice
+  ok       tutti i candidati di quella cartella sono stati copiati
+  ok       il log dice quanti gemelli restano
+  ok       copy con una copia d'archivio che non ha i byte attesi: non vale come gemello (codice 0)
+  ok       lo dice
+  ok       il candidato e' stato copiato
+- 9. file unico
+  ok       copy con byte e sha256 del file unico fissati e giusti (codice 0)
+  ok       file unico copiato
+  ok       copy con lo sha256 del file unico diverso da quello fissato (codice 1)
+  ok       lo dice
+  ok       file unico non copiato
+  ok       nessuna voce copiata
+  ok       si ferma prima della fotografia
+  ok       dry-run con i byte del file unico diversi da quelli fissati (codice 1)
+  ok       lo dice
+  ok       copy con una copia del file unico gia' presente senza ricevuta (codice 1)
+  ok       lo dice
+  ok       la copia altrui non e' stata sovrascritta
+  ok       copy con la copia del file unico alterata (codice 1)
+  ok       lo dice
+  ok       file unico alterato: nessuna ricevuta
+  ok       file unico alterato: nessuna voce copiata
+- 10. identita' del file, sottoinsiemi, uso non valido
+  ok       copy con uno sha256 atteso diverso (codice 2)
+  ok       sha256 diverso: nessuna voce copiata
+  ok       copy senza lo sha256 atteso (codice 2)
+  ok       voce fuori dall'elenco chiuso (codice 2)
+  ok       una voce buona e una fuori dall'elenco (codice 2)
+  ok       voce ripetuta (codice 2)
+  ok       copy di un sottoinsieme (codice 0)
+  ok       sottoinsieme: w1cal archiviata
+  ok       sottoinsieme: sanity_0410 archiviata
+  ok       sottoinsieme: le altre voci no
+  ok       sottoinsieme: il file unico no
+  ok       copy del solo file unico (codice 0)
+  ok       solo file unico: copiato
+  ok       solo file unico: nessun'altra voce
+  ok       copy di tutto dopo i sottoinsiemi: completa (codice 0)
+  ok       dopo i sottoinsiemi tutte le voci sono archiviate
+  ok       modo non valido (codice 2)
+  ok       write_new non sovrascrive un file che esiste gia'
+- 11. segnali e cambi fra la rinomina e la ricevuta
+  ok       copy con un SIGTERM fra la rinomina e la ricevuta: ignorato (codice 0)
+  ok       tutte le voci archiviate, ognuna con la ricevuta
+scripts/slurm/archive_scratch_to_work.sbatch: line 1072: 42126 Killed: 9               env -u ARCHIVE_ITEMS -u ARCHIVE_TEST_CORRUPT -u ARCHIVE_TEST_CORRUPT_AT -u ARCHIVE_TEST_RUNNING -u ARCHIVE_TEST_RUNNING_FAIL -u ARCHIVE_TEST_FREE_KB -u ARCHIVE_TEST_FREE_KB_SEQ -u ARCHIVE_TEST_QUOTA_LINE -u ARCHIVE_TEST_MAX_COPY_KB -u ARCHIVE_TEST_MIN_FREE_KB -u SLURM_JOB_ID ARCHIVE_TEST_ROOT="$root" ARCHIVE_TEST_RUNID="p$ST_N" ARCHIVE_MODE="$mode" EXPECTED_SCRIPT_SHA256="$ST_SELF_SHA" ${1+"$@"} bash "$SELF" > "$ST_LOG" 2>&1
+  ok       copy ucciso (SIGKILL) fra la rinomina e la ricevuta (codice 137)
+  ok       la cartella ha il nome definitivo ma non la ricevuta
+  ok       dry-run dopo l'interruzione: la voce senza ricevuta e' rifiutata (codice 1)
+  ok       lo dice
+  ok       copy dopo l'interruzione: nessuna copia finche' qualcuno non decide (codice 1)
+  ok       dopo l'interruzione la seconda voce non e' stata copiata
+  ok       copy con un file cambiato subito dopo la rinomina (codice 1)
+  ok       lo dice
+  ok       nessuna ricevuta per quella voce
+  ok       la seconda voce non e' stata copiata
+- 12. cartella di prova e aree vere
+  ok       cartella di prova senza il segnaposto (codice 2)
+  ok       cartella di prova con un percorso relativo (codice 2)
+  ok       cartella di prova dentro un job SLURM (codice 2)
+  ok       copy sui dati veri fuori da un job SLURM (codice 2)
+  ok       un percorso scritto sotto /leonardo e' riconosciuto come area vera
+  ok       un link verso un'area vera con un altro prefisso fisico e' riconosciuto
+  ok       la cartella dell'autotest non e' un'area vera
+  ok       TMPDIR nelle aree vere: l'autotest userebbe /tmp
+  ok       TMPDIR che non esiste: l'autotest userebbe /tmp
+  ok       TMPDIR normale: l'autotest la usa
+AUTOTEST: 270 controlli riusciti, 0 falliti

@@ -1,0 +1,39 @@
+# riconcilia_emg2pose_sessioni.py (16/12/2026, lettura delle 18:12): sessioni di emg2pose per split, file letti fra il 13 e il 30/11 e sessioni a rischio per data. Solo conteggi.
+sessioni di emg2pose nel manifest: 25253 ({'pretraining': 17074, 'test': 8117, 'pretraining (peso 0)': 62})
+file fuori dallo schema soggetto/sessione/file: {('emg2pose_pose', 1): 1}
+sessioni con file mancanti o inattesi: {}
+split pretraining: 17074 sessioni, 85843 file, 69.931 GiB (EMG 61.936 + pose 7.995)
+split pretraining (peso 0): 62 sessioni, 310 file, 0.124 GiB (EMG 0.107 + pose 0.018)
+split test: 8117 sessioni, 40688 file, 32.841 GiB (EMG 29.085 + pose 3.756)
+
+[pretraining] array EMG letto 13-30/11: 5837 sessioni; array di posa letto 13-30/11: 5883; in entrambi: 5837; solo EMG: 0; solo pose: 46; unione: 5883
+   peso dell'unione con le sessioni complete (EMG + pose + maschere + sidecar): 20.786 GiB (EMG 18.408, pose 2.378); file 29619
+   per confronto, i soli file letti 13-30/11: EMG 18.263 + pose 2.378 GiB
+   a rischio entro il 2026-12-22 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 1813 sessioni, 6.048 GiB complete
+   a rischio entro il 2026-12-29 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 1813 sessioni, 6.048 GiB complete
+   a rischio entro il 2027-01-01 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 3949 sessioni, 13.609 GiB complete
+   a rischio entro il 2027-01-08 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 6152 sessioni, 21.694 GiB complete
+   a rischio entro il 2027-01-14 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 7780 sessioni, 27.966 GiB complete
+   a rischio entro il 2027-01-25 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 17074 sessioni, 69.931 GiB complete
+
+[pretraining (peso 0)] array EMG letto 13-30/11: 61 sessioni; array di posa letto 13-30/11: 62; in entrambi: 61; solo EMG: 0; solo pose: 1; unione: 62
+   peso dell'unione con le sessioni complete (EMG + pose + maschere + sidecar): 0.124 GiB (EMG 0.107, pose 0.018); file 310
+   per confronto, i soli file letti 13-30/11: EMG 0.105 + pose 0.018 GiB
+   a rischio entro il 2026-12-22 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 62 sessioni, 0.124 GiB complete
+   a rischio entro il 2026-12-29 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 62 sessioni, 0.124 GiB complete
+   a rischio entro il 2027-01-01 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 62 sessioni, 0.124 GiB complete
+   a rischio entro il 2027-01-08 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 62 sessioni, 0.124 GiB complete
+   a rischio entro il 2027-01-14 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 62 sessioni, 0.124 GiB complete
+   a rischio entro il 2027-01-25 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 62 sessioni, 0.124 GiB complete
+
+[test] array EMG letto 13-30/11: 5884 sessioni; array di posa letto 13-30/11: 88; in entrambi: 88; solo EMG: 5796; solo pose: 0; unione: 5884
+   peso dell'unione con le sessioni complete (EMG + pose + maschere + sidecar): 24.005 GiB (EMG 21.261, pose 2.744); file 29479
+   per confronto, i soli file letti 13-30/11: EMG 21.261 + pose 0.041 GiB
+   a rischio entro il 2026-12-22 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 6116 sessioni, 24.697 GiB complete
+   a rischio entro il 2026-12-29 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 6204 sessioni, 25.059 GiB complete
+   a rischio entro il 2027-01-01 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 6204 sessioni, 25.059 GiB complete
+   a rischio entro il 2027-01-08 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 6204 sessioni, 25.059 GiB complete
+   a rischio entro il 2027-01-14 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 6204 sessioni, 25.059 GiB complete
+   a rischio entro il 2027-01-25 (almeno un file della sessione con ultimo accesso + 40 giorni <= data): 8117 sessioni, 32.841 GiB complete
+
+scritto riconciliazione_emg2pose_20261216_sera.json

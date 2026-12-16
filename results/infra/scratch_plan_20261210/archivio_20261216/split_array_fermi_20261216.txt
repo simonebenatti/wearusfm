@@ -1,0 +1,25 @@
+# split_array_fermi.py (16/12/2026): array fermi al 12/11 per split del manifest (letture _c e _d delle 12:40-12:53) e array di emg2pose letti dopo il 12/11 esposti entro ogni data (lettura delle 18:12). 07/01/2027 = fine del progetto (saldo -b).
+array fermi al 12/11 (letture _c e _d del 16/12), per dataset e split del manifest
+componenti dei percorsi: {3: 6676}
+dataset         split                      array            byte      GiB
+emg2pose        test                         283       878673984    0.818
+emg2pose_pose   test                        6079      2908172272    2.708
+emg2qwerty      test                         100     13353071104   12.436
+hyser           test                          48     15235815424   14.189
+kaifosh         benchmark                    100     14731234048   13.720
+ninapro_db10    test                           9      1830683434    1.705
+ninapro_db2     test                           8       999238336    0.931
+ninapro_db3     test                           3       368574792    0.343
+ninapro_db6     test                          20       914342304    0.852
+zhang2026       test                          26       605848768    0.564
+  totale benchmark                    100     14731234048   13.720
+  totale test                        6576     37094420418   34.547
+
+emg2pose ed emg2pose_pose, lettura delle 18:12: array letti DOPO il 12/11, GiB esposti entro la data (ultimo accesso)
+split                   tipo     totale    12-22    12-26    12-29    01-01    01-07    01-14    01-25
+pretraining             EMG      61.650    0.000    0.000    4.013   10.424   10.424   23.643   61.650
+pretraining             posa      7.708    0.000    0.000    0.513    1.374    1.374    2.994    7.708
+pretraining (peso 0)    EMG       0.100    0.000    0.000    0.098    0.098    0.098    0.098    0.100
+pretraining (peso 0)    posa      0.013    0.000    0.000    0.013    0.013    0.013    0.013    0.013
+test                    EMG      28.132    0.000    0.000   21.164   21.164   21.164   21.164   28.132
+test                    posa      0.911    0.000    0.040    0.040    0.040    0.040    0.040    0.911

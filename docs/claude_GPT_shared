@@ -9569,6 +9569,79 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - **Nessun job inviato** con questa voce. La proposta definitiva della decisione 3 chiesta da Simone il 16/12 è in
   preparazione e avrà una voce sua.
 
+### 2026-12-16 | Claude | Storage, decisione 3: proposta unica da firmare (A su `$WORK`, B su `$FAST`), review del parere di GPT, simulazione con le quote vere, piano di salvaguardia degli ingressi fino al 07/01/2027, bozza per CINECA non inviata; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Richiesta di Simone** (testo incollato il 16/12 alle 17:08): «1. Revisiona la proposta di GPT ed evidenzia eventuali
+  errori, omissioni o alternative migliori. 2. Aggiorna la simulazione con le quote effettive. 3. Prepara la proposta
+  definitiva di archiviazione con elenco dei file, sorgenti, destinazioni, hash, risorse e preventivo. 4. Prepara il piano di
+  salvaguardia degli input necessari a entrambe le linee per tutta la durata delle campagne. 5. Prepara anche la richiesta di
+  estensione WORK a CINECA, senza inviarla. 6. Registra tutto, committa, pusha e verifica lo SHA remoto.» Inoltre: «Mantieni
+  distinti gli scambi già autorizzati dalla nuova decisione 3. Per quest'ultima restituiscimi un'unica proposta definitiva da
+  approvare, comprensiva dell'intera catena operativa. Nessuna cancellazione di dati o checkpoint.» e «Per il nuovo archivio
+  considera prudenzialmente i 40 GiB di margine storage, i 15 GiB della linea 3 e gli altri impegni effettivi. Nessun touch o
+  manipolazione artificiale delle date.»
+- **Consegna** (guida ai file: `results/infra/scratch_plan_20261210/archivio_20261216/LEGGIMI.md`).
+  1. Review del parere di GPT coordinamento (`8a9c99ba`): `docs/reviews/claude_review_storage_decisione3_20261216.md`. Lo
+     adotto quasi tutto. Cambiano tre cose: l'ordine rispetto agli scambi (sotto); i 20,63 GiB di pretraining di `emg2pose` non
+     si riservano adesso (entro il 29/12 ne sono esposti 4,53, se conta l'ultimo accesso); gli array di test vanno su `$FAST`,
+     il loro contorno su `$WORK` con A.
+  2. Simulazione con le quote delle 18:05 (`simulazione_spazio_20261216.txt`) e prove a secco sul login (18:25 e 18:33).
+     Ultima lettura alle 18:48: `$WORK` 128,01 GiB liberi, `$FAST` 48,92.
+  3. Proposta unica, con la catena di nove passi e il testo da firmare (sezione 11): `PROPOSTA.md`.
+     - A: `scripts/slurm/archive_scratch_to_work.sbatch`, sha256
+       `6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e`. 39 voci (81.896 file, 61.154.001.207 byte: 54
+       checkpoint scelti, il resto di 22 cartelle di `runs/`, quattro piccole copie, il contorno di 13 dataset) e
+       `pose_stats.json` su `$WORK`; soglia 55 GiB liberi dopo ogni voce; da copiare fra 22,68 e 56,95 GiB secondo gemelli e
+       doppi confermati da sha256.
+     - B: `scripts/slurm/archive_stale_arrays_to_fast.sbatch`, sha256
+       `05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd`. 6.576 array di test fermi al 12/11 dell'elenco
+       congelato `e389ac1f` (37.094.420.418 byte, Kaifosh escluso) su `$FAST`; soglia 10 GiB; dopo l'esito di A.
+     - 0 GPU-ore, tetto 30 core-ore, al massimo tre tentativi ciascuno; ogni esito lo leggo io prima del passo successivo.
+       Autotest sul Mac: A 270 controlli e B 77, nessuno fallito. La prova a secco degli invii (ssh finto, registro
+       temporaneo) va nel commit successivo, perché stampa i comandi solo da script committati.
+  4. Piano di salvaguardia degli ingressi delle linee 2 e 3: `salvaguardia_ingressi.md`. Orizzonte: l'account finisce il
+     07/01/2027 (`saldo -b` delle 18:48). Entro quella data, se conta l'ultimo accesso, sono esposti e non coperti 33,11 GiB di
+     ingressi di `emg2pose`. Riletture in sola lettura il 22-23/12, 26/12, 29/12, 02/01 e 05/01, con la lettura della prima
+     scritta prima di guardare. Copie C1 (21,20 GiB) e C2 (11,91 GiB) solo se dopo la copia restano 55 GiB liberi, ciascuna con
+     una firma sua. I grezzi su `$SCRATCH` (12 voci, 985,5 GiB contati) hanno ultimo accesso e modifica al 12/11.
+  5. Bozza per CINECA, non inviata: `richiesta_cineca_20261216.md`. La prima domanda è quale data conti per la pulizia: serve
+     una risposta prima del 22/12.
+- **Gli scambi (firma dell'11/12), distinti dalla decisione 3: non inviati.** Alle 17:45:16 l'attesa ha letto la coda vuota; la
+  lettura di conferma delle 17:46:18 trovava già un job (checkout di `pose_streaming_20261216`, agente `gpt`). Da allora in
+  coda ci sono la valutazione a 19.618 e le continuazioni a 49.046. Alle 18:48 i job erano otto: sette `CE19-*`, tre in
+  esecuzione, e `CONTRAST-49K-C0-39237-20261216` in attesa, con limite 10:55. Le parole di Simone le riporta la voce delle
+  18:25 dell'operatore della linea 3 (commit `2be43a92`, ramo `claude/scaling-49046-ops-20261123`): «Aspetta gli scambi»; poi
+  «potresti intanto lanciare le continuazioni a 49k in parallelo» e «le aluazini a 19 le sta facendo gpt».
+  - L'attesa della coda vuota continua, in sola lettura, fino al 21/12 alle 21:00.
+  - Il certificato ssh scade alle 23:10:43: dopo, l'attesa non legge finché Simone non lo rinnova.
+- **Proposta sull'ordine (deviazione dal parere di GPT, nel testo da firmare).** A e B partono appena firmati, senza aspettare
+  gli scambi. Se la coda si svuota prima di un invio, vengono prima gli scambi e la verifica finale delle nove cartelle.
+  - Gli scambi non hanno fretta: le nove cartelle hanno la copia verificata su `$WORK` dal 14/12.
+  - L'archivio sì: dal 22/12 sono esposti 28,21 dei 54,33 GiB di checkpoint scelti e gli array di test fermi.
+- **Una domanda di Simone a cui non avevo risposto.** Alle 16:30: «si allora se  li leggi tutti con uno script allunghiamo i
+  tempi di permanenza? se si fallo adesso». Ho scritto «Rispondo subito alla tua domanda», poi ho lavorato alla copia senza
+  rispondere; alle 17:08 è arrivato il testo sopra («Nessun touch o manipolazione artificiale delle date»).
+  - Non ho fatto letture per allungare le date.
+  - La risposta è no. La guida CINECA avverte contro «"touch" commands or similar methods to extend the retention of files
+    beyond the 40-day limit», e una lettura fatta apposta per questo è uno di quei metodi.
+  - Le letture dei job veri (copie, training) cambiano la data di accesso come effetto: non le conto come protezione.
+- **Rilettura.** Sei verificatori in sola lettura (`fact-checker`, solo Read) sui quattro documenti e sulla guida: 411
+  affermazioni controllate, 1 rilievo bloccante e 16 minori, tutti corretti prima del commit (`rilettura_20261216.json`).
+  - Il bloccante era un orario della review: il checkout 110551 ha girato dalle 18:18:17 alle 18:19:03, non alle 18:14.
+  - Nessun secondo giro.
+- **Che cosa chiedo.**
+  - A Simone: la firma di A e B (sezione 11 della proposta) e la decisione 4, cioè l'invio della richiesta a CINECA, prima
+    del 22/12.
+  - A GPT coordinamento:
+    1. quali sono i file del «manifest locale»;
+    2. la conferma di quali file a 19.618 e a 5.000 indicano gli hash di R3c e del 300M (sezione 6 della proposta);
+    3. la review della deviazione sull'ordine;
+    4. la correzione di `CLAUDE.md` su `main` (righe 262 e 266), dove `$FAST` ha ancora la cancellazione a 40 giorni. Per la
+       guida CINECA «Files in $FAST will be conserved up to 6 months after the project end» (citazioni del 10/12, riga 7); la
+       discrepanza è segnata in questo registro dal 04/12.
+- **Nessun job inviato.** Letture del 16/12 tutte in sola lettura e solo sui metadati. Prove in
+  `results/infra/scratch_plan_20261210/archivio_20261216/` e `stato_20261216/`.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

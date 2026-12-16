@@ -1,0 +1,37 @@
+# Lettura in sola lettura dal Mac (sshl.sh, letture_finali_20261216.sh), filtrata: coda e job dell'utente (solo progetto WearUsFM), quote di progetto di $WORK e $FAST in kB, riga dell'account IscrB_WearUsFM di saldo -b (tolta la riga di un altro account).
+# Letture su Leonardo (sola lettura), 2026-12-16 18:48:19 CET, nodo login07
+## coda dell'utente (id|nome|stato|tempo|limite|motivo)
+110247|CE19-CN-pose-20261216|RUNNING|39:24|1:00:00|lrdn0093
+110257|CE19-CR-pose-20261216|RUNNING|39:24|1:00:00|lrdn0352
+110271|CE19-C0-pose-20261216|RUNNING|39:24|1:00:00|lrdn0490
+110307|CE19-CN-ridge-20261216|PENDING|0:00|45:00|(Dependency)
+110319|CE19-CR-ridge-20261216|PENDING|0:00|45:00|(Dependency)
+110549|CE19-C0-ridge-20261216|PENDING|0:00|45:00|(Dependency)
+110586|CE19-pose-report-20261216|PENDING|0:00|30:00|(Dependency)
+110748|CONTRAST-49K-C0-39237-20261216|PENDING|0:00|10:55:00|(Priority)
+## sacct dell'utente dalle 17:00 (id|nome|stato|uscita|inizio|fine|durata|limite)
+21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|0:0|2026-12-16T12:54:19|2026-12-16T17:28:14|04:33:55|08:05:00
+21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|0:0|2026-12-16T12:54:19|2026-12-16T17:39:37|04:45:18|07:55:00
+106486|SCRATCH-PRESERVE-LIST-20261216|COMPLETED|0:0|2026-12-16T17:00:35|2026-12-16T17:28:18|00:27:43|02:00:00
+109455|STREAM49-checkout-20261216|COMPLETED|0:0|2026-12-16T17:45:37|2026-12-16T17:46:07|00:00:30|00:05:00
+109473|STREAM49-replay-20261216|COMPLETED|0:0|2026-12-16T17:47:19|2026-12-16T17:54:16|00:06:57|02:00:00
+109844|CE19-checkout-20261216|COMPLETED|0:0|2026-12-16T17:57:35|2026-12-16T17:58:19|00:00:44|00:04:00
+110028|CE19-g1-20261216|COMPLETED|0:0|2026-12-16T18:03:07|2026-12-16T18:04:28|00:01:21|00:20:00
+110247|CE19-CN-pose-20261216|RUNNING|0:0|2026-12-16T18:08:56|Unknown|00:39:24|01:00:00
+110257|CE19-CR-pose-20261216|RUNNING|0:0|2026-12-16T18:08:56|Unknown|00:39:24|01:00:00
+110271|CE19-C0-pose-20261216|RUNNING|0:0|2026-12-16T18:08:56|Unknown|00:39:24|01:00:00
+110551|CONTRAST-49K-checkout-20261216|COMPLETED|0:0|2026-12-16T18:18:17|2026-12-16T18:19:03|00:00:46|00:04:00
+110748|CONTRAST-49K-C0-39237-20261216|PENDING|0:0|Unknown|Unknown|00:00:00|10:55:00
+## quota WORK (progetto 20147512, kB)
+     Filesystem  kbytes   quota   limit   grace   files   quota   limit   grace
+ /leonardo_work 939512084  1073741824       0       - 1026804       0       0       -
+## quota FAST (progetto 22147512, kB)
+/leonardo_scratch/fast
+                1022449200  1073741824       0       - 6069355       0       0       -
+## saldo -b (account e date)
+-----------------------------------------------------------------------------------------------------------------------------------------
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+                                             (local h)   Consumed(local h)     (local h)               %      (local h)         (local h)
+-----------------------------------------------------------------------------------------------------------------------------------------
+IscrB_WearUsFM      20260107    20270107       2000000             1362027       1362027            68.1        164383               8638
+# fine letture, 2026-12-16 18:48:21 CET
