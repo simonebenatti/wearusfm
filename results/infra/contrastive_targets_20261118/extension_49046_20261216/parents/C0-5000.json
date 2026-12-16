@@ -1,0 +1,128 @@
+{
+  "cell": "C0-5000",
+  "arm": "C0",
+  "endpoint": 5000,
+  "binding": {
+    "review_commit": "8e5514c07e532e36aac36e1d1719c75a97aa7630",
+    "reviewed_commit": "d58b12f0aca827ef9e3bf1f0a1f9372e27ccb545",
+    "deployment_commit": "08f9281177517a81c6564e59b2cdb7667507ebe6"
+  },
+  "slurm_job_id": "66101775",
+  "errors": [],
+  "observations": {
+    "status": "PASSED",
+    "arm": "C0",
+    "endpoint": 5000,
+    "profiles": {
+      "numeric_profile.rank0.json": "12c1b4fa2e8dff0a5f00cd7e7e5be8251985f1e2b1ff4cd3122202019ca42ff5",
+      "numeric_profile.rank1.json": "9475d37d1effac6fdbc9c9b31d6d0ced3b2e5ffe0756c8465f07f2255c13fc61",
+      "numeric_profile.rank2.json": "9553508b1d7be7dde17d07cfe2e761371a2799dde33abde537f7a100a1f8d768",
+      "numeric_profile.rank3.json": "47ee50cf68fc0c8b2c2fe9f708b96ff8aa68459ea0f8a86335af44eca871733c"
+    },
+    "O-A": {
+      "status": "PASSED",
+      "updates": [
+        5000
+      ],
+      "ranks": 4,
+      "parameters": 270,
+      "buckets": 7,
+      "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca",
+      "historical_layout": "not_recorded"
+    },
+    "O-B": {
+      "steps": [
+        1,
+        576
+      ],
+      "fields_compared": {
+        "grad_norm": 576,
+        "grad_clip_factor": 576,
+        "contrast_projector_grad_norm": 576,
+        "contrast_global_grad_base": 71,
+        "contrast_global_grad_nce": 71,
+        "contrast_global_grad_rnc": 71,
+        "contrast_global_cos_nce_base": 71,
+        "contrast_global_cos_rnc_base": 71,
+        "shared_grad_pose": 1,
+        "shared_grad_anchors": 1,
+        "shared_grad_cos": 1
+      },
+      "values_compared": 2086,
+      "historical_metrics_sha256": "51a8494bdf1c157cfbb2d65b0258a4e233c2d5936c1ffc7e39e93053b963924d",
+      "C0_after_observer": {
+        "historical_observer_updates": [
+          128,
+          256
+        ],
+        "production_observer_enabled": false,
+        "matched_updates_after_first_observation": [
+          129,
+          576
+        ],
+        "interpretation": "No difference detected in the recorded gradient fields on these updates."
+      }
+    }
+  },
+  "files": {
+    "checkpoint.pt": {
+      "bytes": 463283316,
+      "sha256": "8dbb8948e876cc9fe44764edeb5ba333b701ae1e0778172829dc4e6fb85573b9"
+    },
+    "summary.json": {
+      "bytes": 20753,
+      "sha256": "b681805504b3fe9430a9cbf383826af9960de51537161e7088e916a0e8fe3732"
+    },
+    "config.json": {
+      "bytes": 4795,
+      "sha256": "9ffd036283d0e836d905f736f53f5cc794fb5b8160724fb2f7279485dbd0afc6"
+    },
+    "metrics.jsonl": {
+      "bytes": 75151925,
+      "sha256": "b11bd655e73c371c8495d70c4ebc562901b3b0b669d0610ef091730128665b5d"
+    },
+    "ddp_layout.step0005000.rank0.json": {
+      "bytes": 40277,
+      "sha256": "fcc75d81d1920da983b4b03e974b5b6a1fe752a929f752799fceefde8a895f8e"
+    },
+    "ddp_layout.step0005000.rank1.json": {
+      "bytes": 40277,
+      "sha256": "ff261a286f0884df0888354bd22865e192891551d5a0fbd9c62db56dc44f88b6"
+    },
+    "ddp_layout.step0005000.rank2.json": {
+      "bytes": 40277,
+      "sha256": "d5268d28937786dfbed2ecb49d1b387df2e15a824433d75bbc966e19e7db113e"
+    },
+    "ddp_layout.step0005000.rank3.json": {
+      "bytes": 40277,
+      "sha256": "360478575bcc29b560d9b0c8e3e4f7b7c6eda666905c21bfa1537d666450e52e"
+    },
+    "numeric_profile.rank0.json": {
+      "bytes": 1029,
+      "sha256": "12c1b4fa2e8dff0a5f00cd7e7e5be8251985f1e2b1ff4cd3122202019ca42ff5"
+    },
+    "numeric_profile.rank1.json": {
+      "bytes": 1029,
+      "sha256": "9475d37d1effac6fdbc9c9b31d6d0ced3b2e5ffe0756c8465f07f2255c13fc61"
+    },
+    "numeric_profile.rank2.json": {
+      "bytes": 1029,
+      "sha256": "9553508b1d7be7dde17d07cfe2e761371a2799dde33abde537f7a100a1f8d768"
+    },
+    "numeric_profile.rank3.json": {
+      "bytes": 1029,
+      "sha256": "47ee50cf68fc0c8b2c2fe9f708b96ff8aa68459ea0f8a86335af44eca871733c"
+    },
+    "C0.5000.config.json": {
+      "bytes": 5315,
+      "sha256": "00d7dbcbd8569e66c3b7419eb04d7922c6e86ea3cdcc1202ccdf8357c27b4609"
+    },
+    "release.json": {
+      "bytes": 1945,
+      "sha256": "3e5e14d9d131233120b7f17fd89c27b840324787f75b8b5e72565abb74e4c124"
+    }
+  },
+  "status": "PASSED",
+  "archive_copy_verify_s": 1.5839867609320208,
+  "slurm_walltime_notice": false
+}

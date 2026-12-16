@@ -8451,3 +8451,7 @@ La cella entra nell’analisi solo con ricevuta di fase `PASSED`, archivio verif
 Il checkout `08f92811` dispone di sei ID monouso e 131 GPU-ore. Il tetto di campagna passa a 155 GPU-ore con 24 di riserva secondo `a3bcc7c2` e la rettifica `c4a2c84f`. Un rifacimento a 19.618 può costare 32,67 GPU-ore e richiede una decisione specifica. Le valutazioni a valle hanno autorizzazione separata.
 
 A 5.000 si descrive la posa del teacher di ogni braccio valido. A 19.618 solo tre checkpoint validi consentono la lettura a tre. Con due checkpoint la variante del comparatore deve essere implementata, testata e rivista prima di ogni estrazione. Produce la sola coppia prespecificata, con indicatori, profilo e regole statistiche originali. Se manca C0 si leggono le due direzioni CN/CR. Con meno di due si riportano i singoli bracci. La definizione completa, l’ordine degli invii, gli avvisi O-B e i criteri del confronto sono nel protocollo. [Regola G-1 integrale](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio)
+
+### 16/12/2026 — Linea 3, piano da 19.618 a 49.046
+
+Simone ha scelto di proseguire tutti e tre i 30M T100-G validi, senza selezione sui punteggi. Due fasi per braccio, da 19.618 a 39.237 e da lì a 49.046. Stima incrementale 102,98 GPU-ore, richiesta proposta 194,6667 e 1.557,60 ore locali con checkout, inviluppo 197,0667 e 1.577,20. Il preventivo riguarda i training. La prima pubblicazione fissa piano ed evidenze, con pacchetto eseguibile e review di Claude da completare. [Piano e conti](contrastive_49046_plan_20261216.md)

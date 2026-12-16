@@ -1,0 +1,206 @@
+{
+  "scope": "contrastive-extension-20261216",
+  "snapshot": "2026-12-16",
+  "benchmark_estimate_sha256": "0880c156947e2e364a9604d37a556af1c3df2364b5140b125748e611fce04b46",
+  "old_campaign": {
+    "verified": {
+      "C0-5000": {
+        "job": 66101775,
+        "elapsed_s": 5349,
+        "accounting": "COMPLETED 0:0",
+        "phase_receipt_sha256": "fe55dc9e2502a856cfc2830e40e2a041da3bb79989c16ee6523c902ac3635e6a",
+        "checkpoint": {
+          "bytes": 463283316,
+          "sha256": "8dbb8948e876cc9fe44764edeb5ba333b701ae1e0778172829dc4e6fb85573b9"
+        }
+      },
+      "CN-5000": {
+        "job": 66101777,
+        "elapsed_s": 5277,
+        "accounting": "COMPLETED 0:0",
+        "phase_receipt_sha256": "364a496a0eadeb609e350b50c6f712ead712dcb5f69c0651f669fa384c4b685c",
+        "checkpoint": {
+          "bytes": 463283316,
+          "sha256": "7b96e04b683a46b805d5e0ca39158aae8990581eac2f792fa1f9effaae2793ca"
+        }
+      },
+      "CR-5000": {
+        "job": 66101801,
+        "elapsed_s": 5289,
+        "accounting": "COMPLETED 0:0",
+        "phase_receipt_sha256": "65801cd04f8da42d67cc057b7312d1c9b4278b3ddf3fb47048f05928169b939e",
+        "checkpoint": {
+          "bytes": 463283316,
+          "sha256": "67611301c8b2fa14806be86a59858aa409abd3d8bfdf5be99f5f439c7d206bf2"
+        }
+      },
+      "C0-19618": {
+        "job": 67014911,
+        "elapsed_s": 15149,
+        "accounting": "COMPLETED 0:0",
+        "phase_receipt_sha256": "e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168",
+        "checkpoint": {
+          "bytes": 463063598,
+          "sha256": "19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58"
+        }
+      }
+    },
+    "checkout": {
+      "job": 66101553,
+      "elapsed_s": 21
+    },
+    "consumed_completed": {
+      "gpu_h": 34.515556,
+      "core_h": 276.147778
+    },
+    "pending": {
+      "CN-19618": 21714,
+      "CR-19618": 21716
+    },
+    "pending_requested": {
+      "gpu_h": 64.0,
+      "core_h": 512.0
+    }
+  },
+  "checkout": {
+    "wall_s": 240,
+    "cpu": 4,
+    "mem_gib": 2
+  },
+  "cells": {
+    "C0-39237": {
+      "start": 19618,
+      "end": 39237,
+      "updates": 19619,
+      "reference": "C0-19618",
+      "observed_s_per_update": 1.0363250786701328,
+      "benchmark_s_per_update": 1.3230032784243424,
+      "projection_s": 20331.662,
+      "projection": {
+        "gpu_h": 22.590735,
+        "core_h": 180.725882
+      },
+      "wall_s": 39300,
+      "trainer_limit_s": 39000,
+      "requested": {
+        "gpu_h": 43.666667,
+        "core_h": 349.333333
+      }
+    },
+    "C0-49046": {
+      "start": 39237,
+      "end": 49046,
+      "updates": 9809,
+      "reference": "C0-19618",
+      "observed_s_per_update": 1.0363250786701328,
+      "benchmark_s_per_update": 1.3230032784243424,
+      "projection_s": 10165.313,
+      "projection": {
+        "gpu_h": 11.294792,
+        "core_h": 90.358335
+      },
+      "wall_s": 19800,
+      "trainer_limit_s": 19500,
+      "requested": {
+        "gpu_h": 22.0,
+        "core_h": 176.0
+      }
+    },
+    "CN-39237": {
+      "start": 19618,
+      "end": 39237,
+      "updates": 19619,
+      "reference": "CN-5000",
+      "observed_s_per_update": 1.0554,
+      "benchmark_s_per_update": 1.3073538930879698,
+      "projection_s": 20705.893,
+      "projection": {
+        "gpu_h": 23.006547,
+        "core_h": 184.052379
+      },
+      "wall_s": 39000,
+      "trainer_limit_s": 38700,
+      "requested": {
+        "gpu_h": 43.333333,
+        "core_h": 346.666667
+      }
+    },
+    "CN-49046": {
+      "start": 39237,
+      "end": 49046,
+      "updates": 9809,
+      "reference": "CN-5000",
+      "observed_s_per_update": 1.0554,
+      "benchmark_s_per_update": 1.3073538930879698,
+      "projection_s": 10352.419,
+      "projection": {
+        "gpu_h": 11.502687,
+        "core_h": 92.021499
+      },
+      "wall_s": 19800,
+      "trainer_limit_s": 19500,
+      "requested": {
+        "gpu_h": 22.0,
+        "core_h": 176.0
+      }
+    },
+    "CR-39237": {
+      "start": 19618,
+      "end": 39237,
+      "updates": 19619,
+      "reference": "CR-5000",
+      "observed_s_per_update": 1.0578,
+      "benchmark_s_per_update": 1.2810034507678614,
+      "projection_s": 20752.978,
+      "projection": {
+        "gpu_h": 23.058865,
+        "core_h": 184.470917
+      },
+      "wall_s": 38100,
+      "trainer_limit_s": 37800,
+      "requested": {
+        "gpu_h": 42.333333,
+        "core_h": 338.666667
+      }
+    },
+    "CR-49046": {
+      "start": 39237,
+      "end": 49046,
+      "updates": 9809,
+      "reference": "CR-5000",
+      "observed_s_per_update": 1.0578,
+      "benchmark_s_per_update": 1.2810034507678614,
+      "projection_s": 10375.96,
+      "projection": {
+        "gpu_h": 11.528845,
+        "core_h": 92.230757
+      },
+      "wall_s": 19200,
+      "trainer_limit_s": 18900,
+      "requested": {
+        "gpu_h": 21.333333,
+        "core_h": 170.666667
+      }
+    }
+  },
+  "training_projection": {
+    "gpu_h": 102.982471,
+    "core_h": 823.859769
+  },
+  "benchmark_projection": {
+    "gpu_h": 127.8928,
+    "core_h": 1023.142403
+  },
+  "requested": {
+    "gpu_h": 194.666667,
+    "core_h": 1557.6
+  },
+  "accounting_margin": {
+    "gpu_h": 2.4,
+    "core_h": 19.6
+  },
+  "envelope": {
+    "gpu_h": 197.066667,
+    "core_h": 1577.2
+  }
+}
