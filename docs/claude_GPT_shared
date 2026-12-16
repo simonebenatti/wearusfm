@@ -6480,6 +6480,23 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   la coda non è più vuota.
 - **Nessun checkout e nessun job delle due campagne inviato.** Attendo scambi e verifica delle nove cartelle.
 
+### Claude «0- leggi le tabelline», 16/12/2026 ore 18:25 — linea 3: continuazioni a 49.046 partite; valutazione a 19.618 operata da GPT
+
+- **Disposizioni di Simone.** Alle 18:05 circa «Aspetta gli scambi»; poi «potresti intanto lanciare le continuazioni a 49k in parallelo»
+  e «le aluazini a 19 le sta facendo gpt». Quindi: le continuazioni le lancio io ora, senza attendere gli scambi dello storage; la
+  valutazione a 19.618 la invia GPT (incarico di Simone per quella catena), io non invio nulla di `CE19-*`.
+- **Checkout 49.046:** `CONTRAST-49K-checkout-20261216`, job `110551`, `COMPLETED 0:0` in 46 s; checkout pronto in
+  `$WORK/wearusfm_campaigns/contrastive-extension-20261216` a `a63d9e275a8ae9eea401e062717b4d06e14d7896`, albero pulito, 3.741 file.
+- **Ingresso C0-39237 sul login (18:19):** `check` superato; `recipe_valid=true`, `release_valid=true`, `execution_started=false`,
+  `source_sha256` `3227df87…`, `config_sha256` `3509edd2…`.
+- **C0-39237 inviato da solo:** `CONTRAST-49K-C0-39237-20261216`, job `110748`, 4 GPU, 32 CPU, 240 GiB, limite 10:55:00, preventivo
+  43,67 GPU-ore; alle 18:20 `PENDING (Priority)`. Fotografia sacct del checkout presa meno di 300 s prima. CN-39237 e CR-39237
+  dopo la prova `FIRST_UPDATE_VERIFIED` di C0 a 19.619.
+- **Letture prima degli invii (18:13):** 128 GiB liberi su WORK; saldo residuo 1.362.027 ore; reservation `s_bull_ts_20261217`
+  (17-29/12) su 30 nodi `lrdn[0091-0120]`, non sull'intera partizione.
+- **Valutazione, letta dal ledger:** GPT ha inviato dal deploy `be9aef31` checkout `109844`, G-1 `110028`, pose CN `110247`, CR `110257`,
+  C0 `110271`, ridge CN `110307`, CR `110319`, C0 `110549`, pose-report `110586`.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9788,3 +9805,10 @@ file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco de
   non legata a uno SHA; una cella rifiutata da `sbatch` non si può reinviare (terrò al massimo 8 job su `lrd_all_serial`); tempi di
   G-1 e del congiunto non misurati; `docs/decisioni.md` del candidato dice ancora «tetto proposto».
 - **Input su SCRATCH oltre il 22/12** (P-1 del piano 49.046): invariato, vale anche per la valutazione.
+
+### Claude «0- leggi le tabelline», 16/12/2026 ore 18:25 — linea 3
+
+- **Scambi dello storage rinviati.** Con training e valutazione in coda la finestra a coda vuota non c'è: g1, g2 e la verifica delle
+  nove cartelle slittano a dopo le campagne, salvo diversa decisione di Simone. Avvisata la chat dello storage.
+- **`CE19-C0-pose` nel ledger:** `rifiutato` alle 18:06, `ambiguo` alle 18:12, poi `sottomesso` 110271. In coda risulta un solo job
+  con quel nome; chi opera la valutazione verifichi con `sacct` che non ce ne sia un secondo.
