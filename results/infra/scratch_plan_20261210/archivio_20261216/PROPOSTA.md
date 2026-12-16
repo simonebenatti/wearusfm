@@ -10,8 +10,17 @@ Fonti:
   `docs/reviews/storage_decisione3_20261216.md` e `results/infra/coordination_20261216/scenarios.json`);
 - la mia scheda `aa23e24e`;
 - le letture del 16/12, tutte in sola lettura e solo metadati;
-- le prove a secco dei due script sul nodo di login (16/12, 18:25 e 18:33). Quella di B è sulla versione precedente dello script,
-  poi cambiato solo nel controllo dopo la rinomina; gli autotest sul Mac sono sugli sha256 da firmare.
+- la risposta dell'operatore della linea 3 sullo spazio su `$WORK`, letta alle 19:19: i 15 GiB per le continuazioni bastano,
+  più 5 per la valutazione a 19.618. Ho riletto le due fonti che cita:
+  - il piano di GPT `d4972eeb` (`docs/contrastive_49046_plan_20261216.md`): «Riservare prudenzialmente almeno 15 GiB netti su
+    WORK e 20 GiB su SCRATCH per l’intera estensione, oltre alle scritture concorrenti.»;
+  - il documento di GPT `1abef094` (`docs/contrastive_eval19618_20261216.md`): «Lasciare almeno 24 GiB su SCRATCH e 5 GiB su
+    WORK per valutazione, checkout, rapporti, predizioni, ricevute e log, oltre a 20 e 15 GiB rispettivamente per il
+    training, alla conservazione e alle altre scritture.»;
+- le prove a secco dei due script sul nodo di login (16/12). Quella di A è rifatta alle 19:21, dopo il passaggio della soglia a
+  60 GiB, sullo stesso file dell'autotest (sha256 `b468209f…`: una prova che legge lo script da stdin non lo stampa); la prima
+  era delle 18:25. Quella di B, delle 18:33, è sulla versione precedente dello
+  script, poi cambiato solo nel controllo dopo la rinomina. Gli autotest sul Mac sono sugli sha256 da firmare.
 
 Documenti collegati, in questa cartella salvo la review:
 
@@ -57,8 +66,9 @@ Due job CPU, entrambi miei, uno dopo l'altro.
 - **Quando.** Appena firmati: A, poi B dopo l'esito di A. Non aspettano gli scambi (sezione 2), ma gli lasciano la precedenza
   (sezione 3).
 - **Spazio, dalle prove a secco sul login.**
-  - `$WORK` dopo A: fra 71,06 GiB liberi (nessun gemello) e 99,29 GiB (11 gemelli). La soglia, controllata dopo ogni voce, è
-    55 GiB liberi: i 40 di margine dello storage più i 15 della linea 3.
+  - `$WORK` dopo A, con la quota delle 18:25: fra 71,06 GiB liberi (nessun gemello) e 99,29 GiB (11 gemelli). La soglia,
+    controllata dopo ogni voce, è 60 GiB liberi: i 40 di margine dello storage, i 15 delle continuazioni della linea 3 e i 5
+    della valutazione a 19.618 (sezione 7).
   - `$FAST` dopo B: 14,37 GiB liberi. La soglia è 10 GiB; la quota si rilegge ogni 2 GiB copiati.
 - **Costo.** 0 GPU-ore.
   - A: al massimo 6 core-ore per tentativo (2 CPU per 3 ore).
@@ -81,8 +91,10 @@ Due job CPU, entrambi miei, uno dopo l'altro.
   - Le continuazioni sono partite su indicazione di Simone. Le sue parole, come le riporta il registro dell'operatore della
     linea 3 (voce delle 18:25 sul ramo `claude/scaling-49046-ops-20261123`): «Aspetta gli scambi»; poi «potresti intanto
     lanciare le continuazioni a 49k in parallelo» e «le aluazini a 19 le sta facendo gpt».
-  - La prima fase delle continuazioni ha un limite di 10 ore e 55 minuti e ne seguono altre due: la coda può restare occupata
-    per uno o più giorni.
+  - Le continuazioni hanno sei fasi. La prima, C0 a 39.237, ha un limite di 10 ore e 55 minuti. Seguono CN e CR a 39.237 (circa
+    11 ore l'una) e tre fasi a 49.046 (circa 5,5 ore l'una), secondo l'operatore della linea 3.
+  - Lo stesso operatore, in un messaggio letto verso le 19:14, ha scritto che la coda resterà occupata per giorni e che gli scambi
+    slittano a dopo le campagne, salvo una decisione diversa di Simone.
 - **Gli scambi non hanno fretta, A e B sì.**
   - Le nove cartelle hanno la copia verificata su `$WORK` dal 14/12.
   - Le loro sorgenti, lette dal job di copia il 14/12, sono esposte solo dal 23/01, se conta l'ultimo accesso.
@@ -100,8 +112,10 @@ Due job CPU, entrambi miei, uno dopo l'altro.
 Ogni passo parte solo se il precedente è riuscito. L'esito lo leggo io fra un passo e l'altro: nessuna catena automatica,
 nessun `--dopo`.
 
-**Precedenza degli scambi.** La finestra degli scambi si apre quando la coda di Simone è vuota. Se si apre prima che A o B
-siano inviati, prima vengono gli scambi e la verifica finale delle nove cartelle, poi l'invio che manca. Mentre A o B sono in coda
+**Precedenza degli scambi.** La finestra degli scambi si apre quando la coda di Simone è vuota e l'operatore della linea 3 è
+d'accordo: il gruppo 2 va in una finestra concordata con lui (firma dell'11/12), e una pausa fra due fasi non è una finestra
+senza il suo accordo o una decisione di Simone. Se la finestra si apre prima che A o B siano inviati, prima vengono gli scambi e
+la verifica finale delle nove cartelle, poi l'invio che manca. Mentre A o B sono in coda
 o girano, la coda non è vuota e gli scambi aspettano: la finestra resta allo storage.
 
 | Passo | Che cosa | Esito atteso | Se non va |
@@ -130,7 +144,7 @@ fallito. Nel repo vanno i conteggi e gli sha256 dei manifest.
   - 81 `.pt` esclusi.
 - Il contorno dei dati è una regola, non un elenco: i nomi delle sessioni non vanno nel repo. Lo script fissa file e byte di
   ogni voce. Se la sorgente non ha più esattamente quei file e quei byte, il job si ferma prima di copiare quella voce. Alle
-  18:25 le 39 voci tornavano tutte.
+  18:25 e alle 19:21 le 39 voci tornavano tutte.
 
 | A, per gruppo | Voci | File | GiB scelti | di cui `.pt` |
 |---|---:|---:|---:|---|
@@ -257,20 +271,42 @@ le conferma come gemelli, l'hash si legge in `.twins`. Un file della tabella ugu
 
 | Quota (lette dalle prove a secco) | Liberi ora | Copia | Liberi dopo | Soglia |
 |---|---:|---:|---:|---:|
-| `$WORK`, 16/12 18:25 | 134.230.112 kB (128,01 GiB) | A: fra 28,72 e 56,95 GiB | fra 71,06 e 99,29 GiB | 55 GiB, dopo ogni voce |
+| `$WORK`, 16/12 18:25 | 134.230.112 kB (128,01 GiB) | A: fra 28,72 e 56,95 GiB | fra 71,06 e 99,29 GiB | 60 GiB, dopo ogni voce |
 | `$FAST`, 16/12 18:33 (progetto 22147512) | 51.292.624 kB (48,92 GiB) | B: 34,55 GiB | 14,37 GiB | 10 GiB, riletta ogni 2 GiB |
 
 - **Aree condivise.** Le usano anche altri utenti del progetto: lo spazio può calare mentre i job girano. Per questo le quote si
   rileggono durante la copia.
-- **La soglia di `$WORK`:** i 40 GiB di margine dello storage più i 15 della linea 3, che coprono gli archivi delle continuazioni
-  a 49.046.
-- **Gli altri impegni effettivi.** I job di oggi scrivono su `$WORK` ricevute e risultati: la valutazione a 19.618 di GPT e le
-  continuazioni della linea 3. Per la valutazione non ho una stima della dimensione. Sopra la soglia restano almeno 16 GiB, e la
-  quota si rilegge dopo ogni voce.
-- **Simulazione.** Quella con le quote delle 18:05 e gli scenari di GPT è in `simulazione_spazio_20261216.txt`, discussa nella
-  sezione 2 della review.
-- **Che cosa resta.** Dopo A e B, sopra la soglia di `$WORK` restano fra 16,06 GiB (nessun gemello) e 44,29 GiB (11 gemelli). È
-  lo spazio per le copie del piano di salvaguardia; il resto va chiesto a CINECA.
+  - Alla prova a secco delle 19:21 `$WORK` aveva 133.370.128 kB liberi (127,19 GiB), 0,82 meno delle 18:25. Dopo A ne
+    resterebbero fra 70,24 e 98,47 GiB, cioè fra 10,24 e 38,47 sopra la soglia. La tabella e «Che cosa resta» usano la quota
+    delle 18:25; i punti d'arresto qui sotto quelle delle 18:05, come la simulazione.
+- **La soglia di `$WORK`: 60 GiB.** Era 55 fino alla risposta dell'operatore della linea 3, letta alle 19:19. Comprende:
+  - i 40 GiB di margine dello storage;
+  - i 15 delle continuazioni della linea 3. Il checkout (117 MiB) è già scritto. Per i sei archivi di fase l'operatore stima al
+    più 9 GiB, senza ancora una misura.
+  - i 5 della valutazione a 19.618, la riserva del documento di GPT `1abef094`. Li leggo come uno degli «altri impegni
+    effettivi» del testo di Simone: l'operatore della linea 3 e il documento di GPT li aggiungono ai 15 delle continuazioni.
+- **Le scritture fatte prima di A.** Le continuazioni scrivono un archivio alla fine di ogni fase. Secondo l'operatore della
+  linea 3 i primi tre arrivano fra il 17 e il 18/12, gli altri tre fra il 18 e il 19/12, o fino al 20-21/12 con code lunghe. La
+  valutazione dovrebbe chiudersi entro il 17-18/12.
+  - Se A parte dopo queste scritture, la quota le conta già e la soglia le tiene da parte una seconda volta. Lo lascio così: è
+    la lettura prudente che do al testo di Simone («considera prudenzialmente»).
+  - Costa qualcosa se lo sha256 conferma meno gemelli del necessario. Con le quote delle 18:05 servono gemelli confermati per
+    circa 2,7 GiB se le linee hanno già scritto 14 GiB, e per circa 8,7 GiB se ne hanno scritti 20. Fra le varianti simulate
+    succede solo senza gemelli.
+  - Senza gemelli, con 14 GiB già scritti (i 9 stimati per gli archivi e i 5 della valutazione), A si ferma alla soglia (codice
+    5) davanti a `step1_ab_0810`: restano fuori 14 voci, 3,15 GiB. Con 20 GiB (le riserve intere) si ferma davanti a
+    `pilot_obiettivi`: fuori 16 voci, 11,21 GiB. Sono conti con le quote delle 18:05
+    (`simulazione_spazio_20261216_soglia60.txt`).
+  - Il caso dei 14 GiB dipende da pochi decimi di GiB. Con la quota delle 19:21, che comprende già il checkout della linea 3,
+    A si fermerebbe una voce prima, davanti a `w1arm`: fuori 15 voci, 5,98 GiB. Il caso dei 20 GiB non cambia.
+  - Con i 7 gemelli per nome entra tutto in entrambi i casi, anche con la quota delle 19:21.
+  - Dopo un codice 5 si fa un tentativo nuovo solo se una prova a secco mostra lo spazio; altrimenti torno da Simone
+    (sezione 8).
+- **Simulazione.** Quella con la soglia di 60 GiB è in `simulazione_spazio_20261216_soglia60.txt`. Quella con 55, discussa
+  nella sezione 2 della review, è in `simulazione_spazio_20261216.txt`. Entrambe usano le quote delle 18:05 e gli scenari di
+  GPT.
+- **Che cosa resta.** Dopo A e B, sopra la soglia di `$WORK` restano fra 11,06 GiB (nessun gemello) e 39,29 GiB (11 gemelli),
+  con la quota delle 18:25. È lo spazio per le copie del piano di salvaguardia; il resto va chiesto a CINECA.
 
 ## 8. Risorse, preventivo, codici e tentativi
 
@@ -333,14 +369,15 @@ le conferma come gemelli, l'hash si legge in `.twins`. Un file della tabella ugu
 ```text
 Firmo la decisione 3 dello storage come nella proposta del 16/12
 (results/infra/scratch_plan_20261210/archivio_20261216/PROPOSTA.md):
-A) scripts/slurm/archive_scratch_to_work.sbatch, sha256 6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e:
+A) scripts/slurm/archive_scratch_to_work.sbatch, sha256 b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374:
    39 voci (81.896 file, 61.154.001.207 byte) e pose_stats.json (7.377 byte) su $WORK/wearusfm_runs/archivio_scratch_20261216,
-   soglia 55 GiB liberi su WORK dopo ogni voce, lrd_all_serial 2 CPU 4 GB 3 ore, al massimo tre tentativi
+   soglia 60 GiB liberi su WORK dopo ogni voce, lrd_all_serial 2 CPU 4 GB 3 ore, al massimo tre tentativi
    (STORAGE-ARCHIVE-20261216-a1..a3);
 B) scripts/slurm/archive_stale_arrays_to_fast.sbatch, sha256 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd:
    6.576 array dell'elenco congelato e389ac1f (37.094.420.418 byte) su $FAST/wearusfm_archivio_scratch_20261216,
    soglia 10 GiB liberi su FAST, lrd_all_serial 2 CPU 4 GB 2 ore, al massimo tre tentativi
    (STORAGE-ARCHIVE-FAST-20261216-a1..a3), dopo l'esito di A;
-0 GPU-ore, tetto 30 core-ore; invio appena firmati, senza aspettare gli scambi ma con la loro precedenza se la coda si
-svuota prima; tentativi successivi solo dopo un codice 3 o 5, come nella sezione 8.
+0 GPU-ore, tetto 30 core-ore; invio appena firmati, senza aspettare gli scambi ma con la loro precedenza se la finestra
+degli scambi (coda vuota e accordo dell'operatore della linea 3, sezione 3) si apre prima; tentativi successivi solo dopo un
+codice 3 o 5, come nella sezione 8.
 ```

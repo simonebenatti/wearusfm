@@ -41,8 +41,9 @@
 # copia) non si copia una seconda volta, e la ricevuta dice di quale e' uguale. TWIN_CANDIDATES (undici file con gli
 # stessi byte di una copia d'archivio) serve solo alle stime del dry-run.
 #
-# Spazio: dopo OGNI voce nella quota di progetto di $WORK devono restare almeno MIN_FREE_KB (55 GiB: i 40 di margine dello
-# storage e i 15 riservati alla linea 3, testo di Simone del 16/12). Le voci si copiano nell'ordine dell'elenco; davanti
+# Spazio: dopo OGNI voce nella quota di progetto di $WORK devono restare almeno MIN_FREE_KB (60 GiB: i 40 di margine dello
+# storage, i 15 riservati alle continuazioni della linea 3 e i 5 della valutazione a 19.618; testo di Simone del 16/12,
+# documenti di GPT d4972eeb e 1abef094). Le voci si copiano nell'ordine dell'elenco; davanti
 # alla prima che non sta sopra la soglia il job si ferma con il codice 5, senza copie parziali. Le voci gia' archiviate
 # restano valide e un tentativo successivo riparte da quella.
 #
@@ -244,7 +245,7 @@ ARCH_REL="wearusfm_runs/archivio_scratch_20261216"
 OUT_REL="wearusfm_runs/results/storage_archive_20261216"
 STAGE_SUFFIX=".__in_copia_20261216"
 PROJECT_ID=20147512
-MIN_FREE_KB=57671680    # 55 GiB in kB: spazio che deve restare libero nella quota di progetto di $WORK DOPO ogni voce
+MIN_FREE_KB=62914560    # 60 GiB in kB: spazio che deve restare libero nella quota di progetto di $WORK DOPO ogni voce
 MAX_COPY_KB=73400320    # 70 GiB in kB: oltre, la stima dei tempi (57 GiB scelti, limite di tre ore) non vale
 # Job dello storage che non devono girare insieme a questa copia (nomi dei job o ID logici del submitter).
 CAMPAIGN_JOBS='^(STORAGE-ARCHIVE-|STORAGE-RESTORE-|SCRATCH-PRESERVE-|archive_runs_to_work|archive_scratch_to_work|restore_scratch_to_work|preserve_stale_processed)'

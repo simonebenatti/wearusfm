@@ -62,6 +62,16 @@ La proposta che ne segue, da firmare, è
   - GPT ha usato 130,00 GiB liberi su `$WORK` (16:50-16:52).
   - Alle 18:05 erano 128,22 (`stato_20261216/quote_20261216_1805.txt`); alle 18:25, nella prova a secco, 128,01.
   - `$FAST` è fermo a 48,92 GiB liberi (18:05 e 18:33).
+- **Soglia portata a 60 GiB (aggiornamento del 16/12 sera).** Nella risposta letta alle 19:19, l'operatore della linea 3 ha
+  confermato i 15 GiB per le continuazioni e ha indicato i 5 GiB su `$WORK` che il documento di GPT `1abef094` riserva alla
+  valutazione a 19.618, «oltre a 20 e 15 GiB rispettivamente per il training». Li leggo come uno degli «altri impegni
+  effettivi» del testo di Simone: la soglia di A passa da 55 a 60 GiB.
+  - La tabella qui sotto resta quella con 55: con 60 ogni margine scende di 5 GiB, e S2 con 11 gemelli e 5 doppi passa da +1,64
+    a −3,36.
+  - La simulazione con 60, che aggiunge la variante senza gemelli, è in `simulazione_spazio_20261216_soglia60.txt`; la stessa
+    versione lanciata con 55 è in `simulazione_spazio_20261216_soglia55_rifatta.txt`.
+  - Senza gemelli confermati, con 60 resta sopra la soglia solo S1, l'archivio da solo: +11,26 con le quote delle 18:05 della
+    simulazione, 11,06 con la quota delle 18:25 (sezione 7 della proposta). S4 passa da +2,08 con 55 a −2,92 con 60.
 - **Scenari.** La simulazione completa, con l'archivio prima e la soglia di 55 GiB (40 dello storage e 15 della linea 3), è in
   `simulazione_spazio_20261216.txt`. In GiB liberi su `$WORK` dopo le copie, e margine sulla soglia:
 
@@ -75,9 +85,11 @@ La proposta che ne segue, da firmare, è
 | S6: S4 più i 21,26 di test esposti dal 29/12 | 50,58 (−4,42) | 64,06 | 70,10 | 14,20 |
 
 - **Che cosa ne segue.**
-  - Senza gemelli confermati non entra nulla oltre all'archivio: la soglia la superano già S2, S3, S5 e S6.
-  - La copia di conservazione della linea 3 fatta per prima (48,90 GiB su `$WORK`) lascerebbe 24,32 GiB sopra la soglia. Con 7
-    gemelli l'archivio si fermerebbe prima di `scaling_49046_20261118`, dopo 17,39 GiB.
+  - Senza gemelli confermati: con 55 restano sopra la soglia S1 (+16,26) e S4 (+2,08); con 60 resta solo S1 (+11,26). S2, S3,
+    S5 e S6 sono sotto in tutti e due i casi.
+  - La copia di conservazione della linea 3 fatta per prima (48,90 GiB su `$WORK`) lascerebbe 24,32 GiB sopra la soglia di 55
+    (19,32 con 60). Con 7 gemelli l'archivio si fermerebbe prima di `scaling_49046_20261118`, dopo 17,39 GiB, con l'una e con
+    l'altra soglia.
   - La proposta segue S4 con due differenze:
     - Kaifosh resta fuori;
     - su `$FAST` vanno solo gli array (34,55 GiB invece di 34,72), mentre i file di contorno stanno nell'archivio su `$WORK`.
@@ -91,10 +103,11 @@ La proposta che ne segue, da firmare, è
   - Alle 17:45:16 l'attesa degli scambi ha letto la coda vuota; la lettura di conferma delle 17:46:18 trovava già un job, e la
     coda vale come vuota solo dopo due letture di fila. Dalle 17:45:37 sono entrati:
     - i job dell'agente `gpt` per `pose_streaming_20261216` (109455 e 109473, conclusi);
-    - la valutazione a 19.618 (`contrastive-eval19618-20261216`): nove job in tutto, il checkout 109844 (17:57:35-17:58:19) e
-      otto dopo; il primo degli otto, 110028, era in coda alle 18:02;
+    - la valutazione a 19.618 (`contrastive-eval19618-20261216`, 31 job previsti dal documento di GPT `1abef094`): nove job
+      entrati fino alla lettura delle 18:16, il checkout 109844 (17:57:35-17:58:19) e otto dopo; il primo degli otto, 110028, era in coda alle 18:02;
     - le continuazioni a 49.046 della linea 3: checkout 110551, eseguito dalle 18:18:17 alle 18:19:03; fase C0 110748, limite
-      10:55, con altre due fasi da seguire.
+      10:55. Seguono CN e CR a 39.237 e tre fasi a 49.046, sei fasi in tutto (risposta dell'operatore della linea 3, letta
+      alle 19:19).
   - La voce delle 18:25 dell'operatore della linea 3 (ramo `claude/scaling-49046-ops-20261123`) riporta le parole di Simone:
     «Aspetta gli scambi»; poi «potresti intanto lanciare le continuazioni a 49k in parallelo» e «le aluazini a 19 le sta facendo
     gpt». Questi invii sono quindi autorizzati: li riporto come fatti.
@@ -106,7 +119,9 @@ La proposta che ne segue, da firmare, è
   - L'archivio invece ha fretta: 28,21 dei 54,33 GiB di checkpoint scelti e tutti gli array di test fermi sono esposti dal 22/12
     (`esposizione_per_data_20261216.txt`).
 - **Proposta.** A e B appena firmati, con la precedenza agli scambi.
-  - Se la coda si svuota prima di un invio, prima gli scambi e la verifica finale delle nove cartelle.
+  - Se la finestra degli scambi si apre prima di un invio, prima gli scambi e la verifica finale delle nove cartelle. La
+    finestra vuole la coda vuota e l'accordo dell'operatore della linea 3 (sezione 3 della proposta, aggiornata la sera del
+    16/12).
   - Mentre A o B sono in coda o girano, la coda non è vuota: gli scambi aspettano e la finestra resta allo storage.
   - Il cancello di A e B guarda solo i job dello storage in esecuzione (stato diverso da `PENDING` e `COMPLETING`), e solo
     all'avvio; i nomi dei job sono gli ID logici imposti dal submitter comune.

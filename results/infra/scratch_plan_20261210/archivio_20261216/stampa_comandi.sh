@@ -2,14 +2,15 @@
 # STAMPA (non esegue) i comandi della decisione 3 dello storage (proposta del 16/12/2026, PROPOSTA.md): A, archivio su $WORK;
 # B, archivio degli array fermi su $FAST. Ricava dal repo sha256 e commit dei due script e li confronta con quelli della proposta.
 # Da eseguire dalla radice del repo, con gli script committati, subito prima di ogni invio. I job partono SOLO dopo la firma di
-# Simone e la voce di decisioni.md scritta e pubblicata prima. Ordine: A, esito letto, poi B. Se la coda di Simone e' vuota (la
-# finestra degli scambi e' aperta), prima gli scambi e la verifica finale delle nove cartelle, poi l'invio che manca.
+# Simone e la voce di decisioni.md scritta e pubblicata prima. Ordine: A, esito letto, poi B. Se la finestra degli scambi si apre
+# prima (coda di Simone vuota e accordo dell'operatore della linea 3; PROPOSTA.md, sezione 3), prima gli scambi e la verifica
+# finale delle nove cartelle, poi l'invio che manca.
 #
 # Uso:  bash results/infra/scratch_plan_20261210/archivio_20261216/stampa_comandi.sh
 set -eu
 export LC_ALL=C
 SCRIPT_A=scripts/slurm/archive_scratch_to_work.sbatch
-ATTESO_A=6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e   # provato dagli autotest e dalla prova a secco
+ATTESO_A=b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374   # soglia 60 GiB; provato dagli autotest e dalla prova a secco
 SCRIPT_B=scripts/slurm/archive_stale_arrays_to_fast.sbatch
 ATTESO_B=05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd
 

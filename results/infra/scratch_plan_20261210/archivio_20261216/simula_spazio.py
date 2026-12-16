@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Simulazione dello spazio su $WORK e $FAST per la decisione 3 dello storage (16/12/2026, Claude).
 
-Uso: simula_spazio.py <scripts/slurm/archive_scratch_to_work.sbatch> <elenco_file_runs_e_copie.tsv>
+Uso: simula_spazio.py <scripts/slurm/archive_scratch_to_work.sbatch> <elenco_file_runs_e_copie.tsv> [soglia in GiB, 60]
 Solo file locali; nessuna lettura sul cluster. Stampa i conti per variante (gemelli e doppi confermati o no da sha256) e per
 scenario (che cosa si copia, dove e in che ordine), con il punto in cui il job d'archivio si fermerebbe (codice 5).
 
-Quote: lettura delle 18:05:58 del 16/12 (`lfs quota -p`; ../stato_20261216/quote_20261216_1805.txt). Soglia su $WORK: 55 GiB
-liberi dopo ogni voce (i 40 di margine dello storage e i 15 della linea 3, testo di Simone del 16/12). Su $FAST nessuna soglia
-fissata: l'area e' del progetto e la usano undici utenti.
+Quote: lettura delle 18:05:58 del 16/12 (`lfs quota -p`; ../stato_20261216/quote_20261216_1805.txt). Soglia su $WORK: 60 GiB
+liberi dopo ogni voce (i 40 di margine dello storage, i 15 delle continuazioni della linea 3 e i 5 della valutazione a 19.618:
+testo di Simone del 16/12, documenti di GPT d4972eeb e 1abef094). Su $FAST vale la soglia di 10 GiB fissata poi dallo script B:
+questa simulazione non la applica (l'area e' del progetto e la usano undici utenti). `simulazione_spazio_20261216.txt` e'
+l'uscita della versione del commit e9c1a9dc, con la soglia di 55 GiB, senza la variante «nessun gemello», senza le scritture
+delle linee prima di A e senza il conto delle voci lasciate fuori; `simulazione_spazio_20261216_soglia60.txt` e' quella di
+questa versione, e `simulazione_spazio_20261216_soglia55_rifatta.txt` questa versione lanciata con la soglia di 55.
 """
 import sys
 
@@ -15,7 +19,10 @@ G = 2**30
 KB = 1024
 WORK_QUOTA_KB, WORK_USED_KB = 1073741824, 939294556      # 18:05:58
 FAST_QUOTA_KB, FAST_USED_KB = 1073741824, 1022449200     # 18:05:58 (progetto 22147512)
-SOGLIA_WORK = 55 * G
+SOGLIA_GIB = int(sys.argv[3]) if len(sys.argv) > 3 else 60
+SOGLIA_WORK = SOGLIA_GIB * G
+SCRITTURE_LINEE = [(14.0, "stime: al piu' 9 GiB di archivi delle continuazioni e 5 della valutazione"),
+                   (20.0, "riserve intere: 15 GiB delle continuazioni e 5 della valutazione")]
 
 # Copie d'archivio gia' su $WORK: 4 da 454.381.728 byte e 3 da 4.673.783.740. Gemelli per nome e byte (7) e per i soli byte (4).
 GEMELLI_7 = {
@@ -42,7 +49,8 @@ DOPPI = {
     "logsquare_20261105/T100-LQ/checkpoint_step0019618.pt",
     "tokenizer_20261103/T100-G/checkpoint.pt",
 }
-VARIANTI = [("7 gemelli", GEMELLI_7), ("11 gemelli", GEMELLI_11), ("11 gemelli e 5 doppi", GEMELLI_11 | DOPPI)]
+VARIANTI = [("nessun gemello", set()), ("7 gemelli", GEMELLI_7), ("11 gemelli", GEMELLI_11),
+            ("11 gemelli e 5 doppi", GEMELLI_11 | DOPPI)]
 
 # Altre richieste di spazio (GiB, dai documenti citati).
 CONS_TEST, CONS_KAIFOSH, CONS_ETICHETTE = 34.72, 13.72, 0.46   # copia di conservazione della linea 3 (job 106486, 48,90 GiB)
@@ -91,11 +99,11 @@ def main():
     work_libero = (WORK_QUOTA_KB - WORK_USED_KB) * KB
     fast_libero = (FAST_QUOTA_KB - FAST_USED_KB) * KB
     print(f"WORK libero alle 18:05:58: {g(work_libero)} GiB; soglia {g(SOGLIA_WORK)}; sopra la soglia {g(work_libero - SOGLIA_WORK)}")
-    print(f"FAST libero alle 18:05:58: {g(fast_libero)} GiB (area del progetto, undici utenti, nessuna soglia fissata)")
-    print(f"archivio: 39 voci e pose_stats.json, {tutte} byte = {g(tutte)} GiB scelti")
+    print(f"FAST libero alle 18:05:58: {g(fast_libero)} GiB (area del progetto, undici utenti; la soglia di 10 GiB dello script B qui non e' applicata)")
+    print(f"archivio: 39 voci, {tutte} byte = {g(tutte)} GiB scelti (piu' pose_stats.json, 7377 byte)")
     for nome, saltati in VARIANTI:
         tot = sum(b for _, b in per_voce(voci, pt, saltati))
-        print(f"  con {nome} confermati da sha256: da copiare {g(tot)} GiB (risparmio {g(tutte - tot)})")
+        print(f"  {nome + ' (confermati da sha256)':<44}: da copiare {g(tot)} GiB (risparmio {g(tutte - tot)})")
     print()
     scenari = [
         ("S1 solo l'archivio", 0.0, 0.0),
@@ -105,7 +113,7 @@ def main():
         ("S5 (GPT) come S4 piu' il pretraining di emg2pose su WORK", CONS_KAIFOSH + CONS_ETICHETTE + EMG2POSE_PRETRAINING_GPT, CONS_TEST),
         ("S6 come S4 piu' le registrazioni di test di emg2pose del 19/11 su WORK", CONS_KAIFOSH + CONS_ETICHETTE + EMG2POSE_TEST_EMG, CONS_TEST),
     ]
-    print("Archivio PRIMA del resto: WORK libero dopo tutto (GiB) e margine sulla soglia di 55; FAST libero dopo")
+    print(f"Archivio PRIMA del resto: WORK libero dopo tutto (GiB) e margine sulla soglia di {SOGLIA_GIB}; FAST libero dopo")
     print(f"{'scenario':<74}" + "".join(f"{n:>24}" for n, _ in VARIANTI) + f"{'FAST dopo':>11}")
     for titolo, work_extra, fast_extra in scenari:
         celle = []
@@ -114,28 +122,41 @@ def main():
             celle.append(f"{g(dopo)} ({(dopo - SOGLIA_WORK) / G:+7.2f})")
         print(f"{titolo:<74}" + "".join(f"{c:>24}" for c in celle) + f"{g(fast_libero - fast_extra * G):>11}")
     print()
+
+    def dove_si_ferma(prima, titolo):
+        budget = work_libero - prima * G - SOGLIA_WORK
+        print(f"  {titolo}: per l'archivio restano {g(budget)} GiB sopra la soglia")
+        for nome, saltati in VARIANTI:
+            cum, ferma, n_fuori, gib_fuori = 0, None, 0, 0
+            for voce, b in per_voce(voci, pt, saltati):
+                if ferma is None and cum + b > budget:
+                    ferma = voce
+                if ferma is not None:
+                    n_fuori, gib_fuori = n_fuori + 1, gib_fuori + b
+                else:
+                    cum += b
+            esito = (f"si ferma davanti a {ferma} dopo {g(cum)} GiB; fuori {n_fuori} voci, {g(gib_fuori)} GiB"
+                     if ferma else f"entra tutto ({g(cum)} GiB)")
+            print(f"    {nome:<22} {esito}")
+
     print("Conservazione della linea 3 tutta su WORK PRIMA dell'archivio: dove il job d'archivio si fermerebbe (codice 5)")
     for prima, titolo in [(CONS_TEST + CONS_KAIFOSH + CONS_ETICHETTE, "48,90 GiB su WORK"),
                           (CONS_TEST + CONS_ETICHETTE, "senza kaifosh, 35,18 GiB su WORK"),
                           (CONS_KAIFOSH + CONS_ETICHETTE, "test su FAST, 14,18 GiB su WORK")]:
-        budget = work_libero - prima * G - SOGLIA_WORK
-        print(f"  {titolo}: per l'archivio restano {g(budget)} GiB sopra la soglia")
-        for nome, saltati in VARIANTI:
-            cum, ferma = 0, None
-            for voce, b in per_voce(voci, pt, saltati):
-                if cum + b > budget:
-                    ferma = voce
-                    break
-                cum += b
-            esito = f"si ferma davanti a {ferma} dopo {g(cum)} GiB" if ferma else f"entra tutto ({g(cum)} GiB)"
-            print(f"    {nome:<22} {esito}")
+        dove_si_ferma(prima, titolo)
     print()
-    print("Ordine delle voci e GiB da copiare per voce (7 gemelli | 11 | 11 e doppi), cumulati:")
-    cum = [0, 0, 0]
+    print("Scritture delle linee su WORK fatte PRIMA dell'archivio (la soglia le tiene da parte una seconda volta):")
+    for prima, titolo in SCRITTURE_LINEE:
+        dove_si_ferma(prima, f"{titolo}, {prima:.0f} GiB")
+    print()
+    nomi = " | ".join(n for n, _ in VARIANTI)
+    print(f"Ordine delle voci e GiB da copiare per voce ({nomi}), cumulati:")
+    k_var = range(len(VARIANTI))
+    cum = [0 for _ in k_var]
     righe = [per_voce(voci, pt, s) for _, s in VARIANTI]
     for i, (nome, *_r) in enumerate(voci):
-        vals = [righe[k][i][1] for k in range(3)]
-        cum = [cum[k] + vals[k] for k in range(3)]
+        vals = [righe[k][i][1] for k in k_var]
+        cum = [cum[k] + vals[k] for k in k_var]
         print(f"  {i + 1:2d} {nome:<34}" + "".join(f"{g(v)}" for v in vals) + "   cum" + "".join(f"{g(c)}" for c in cum))
 
 

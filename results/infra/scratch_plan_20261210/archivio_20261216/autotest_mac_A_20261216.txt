@@ -1,6 +1,6 @@
-# Autotest di scripts/slurm/archive_scratch_to_work.sbatch sul Mac (bash 3.2), 16/12/2026: ARCHIVE_MODE=selftest.
-AUTOTEST in /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/d9aa6af4-72b7-4d2a-8229-4444e8ca2c8f/scratchpad/archive_selftest.UNre9u (Darwin, bash 3.2.57(1)-release, sha256sum, mv senza -T, stat -f %z)
-AUTOTEST dello script con sha256 6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e
+# Autotest di scripts/slurm/archive_scratch_to_work.sbatch sul Mac (bash 3.2), 16/12/2026 sera, dopo il passaggio della soglia a 60 GiB: ARCHIVE_MODE=selftest. L'autotest della versione con la soglia di 55 GiB (sha256 6211dbed..., 270 controlli riusciti) e' nel commit e9c1a9dc. La riga "Killed: 9" e' la prova voluta con SIGKILL fra la rinomina e la ricevuta (sezione 11).
+AUTOTEST in /var/folders/zw/jj8pygg907b679t38rl1bt880000gn/T//archive_selftest.SPlMuU (Darwin, bash 3.2.57(1)-release, sha256sum, mv senza -T, stat -f %z)
+AUTOTEST dello script con sha256 b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374
 AUTOTEST: percorsi fisici delle aree vere su questa macchina: nessuno (le aree non esistono qui)
 - 1. percorso normale: dry-run, copy, ripetizioni
   ok       dry-run su albero nuovo (codice 0)
@@ -263,7 +263,7 @@ AUTOTEST: percorsi fisici delle aree vere su questa macchina: nessuno (le aree n
 - 11. segnali e cambi fra la rinomina e la ricevuta
   ok       copy con un SIGTERM fra la rinomina e la ricevuta: ignorato (codice 0)
   ok       tutte le voci archiviate, ognuna con la ricevuta
-scripts/slurm/archive_scratch_to_work.sbatch: line 1072: 42126 Killed: 9               env -u ARCHIVE_ITEMS -u ARCHIVE_TEST_CORRUPT -u ARCHIVE_TEST_CORRUPT_AT -u ARCHIVE_TEST_RUNNING -u ARCHIVE_TEST_RUNNING_FAIL -u ARCHIVE_TEST_FREE_KB -u ARCHIVE_TEST_FREE_KB_SEQ -u ARCHIVE_TEST_QUOTA_LINE -u ARCHIVE_TEST_MAX_COPY_KB -u ARCHIVE_TEST_MIN_FREE_KB -u SLURM_JOB_ID ARCHIVE_TEST_ROOT="$root" ARCHIVE_TEST_RUNID="p$ST_N" ARCHIVE_MODE="$mode" EXPECTED_SCRIPT_SHA256="$ST_SELF_SHA" ${1+"$@"} bash "$SELF" > "$ST_LOG" 2>&1
+scripts/slurm/archive_scratch_to_work.sbatch: line 1073: 48476 Killed: 9               env -u ARCHIVE_ITEMS -u ARCHIVE_TEST_CORRUPT -u ARCHIVE_TEST_CORRUPT_AT -u ARCHIVE_TEST_RUNNING -u ARCHIVE_TEST_RUNNING_FAIL -u ARCHIVE_TEST_FREE_KB -u ARCHIVE_TEST_FREE_KB_SEQ -u ARCHIVE_TEST_QUOTA_LINE -u ARCHIVE_TEST_MAX_COPY_KB -u ARCHIVE_TEST_MIN_FREE_KB -u SLURM_JOB_ID ARCHIVE_TEST_ROOT="$root" ARCHIVE_TEST_RUNID="p$ST_N" ARCHIVE_MODE="$mode" EXPECTED_SCRIPT_SHA256="$ST_SELF_SHA" ${1+"$@"} bash "$SELF" > "$ST_LOG" 2>&1
   ok       copy ucciso (SIGKILL) fra la rinomina e la ricevuta (codice 137)
   ok       la cartella ha il nome definitivo ma non la ricevuta
   ok       dry-run dopo l'interruzione: la voce senza ricevuta e' rifiutata (codice 1)

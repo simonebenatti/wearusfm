@@ -17,9 +17,10 @@ I numeri vengono dai file di questa cartella elencati nel `LEGGIMI.md`.
   - `$WORK` e `$FAST` restano «up to 6 months after the project end» (guida CINECA, citazioni del 10/12); `$SCRATCH` continua a
     essere pulito.
 - **Le campagne in corso alle 18:48.**
-  - Linea 3: continuazioni da 39.237 a 49.046 passi. C0 è in attesa (110748, limite 10:55); CN e CR partono dopo la prova
-    `FIRST_UPDATE_VERIFIED` di C0.
-  - Valutazione a 19.618 inviata da GPT: 31 job, tetto 8,25 GPU-ore; alle 18:48 ne erano in coda 7, di cui 3 in esecuzione.
+  - Linea 3: continuazioni da 19.618 a 49.046 passi, in sei fasi: C0, CN e CR fino a 39.237, poi le tre fino a 49.046. C0 a
+    39.237 è in attesa (110748, limite 10:55); CN e CR partono dopo la prova `FIRST_UPDATE_VERIFIED` di C0.
+  - Valutazione a 19.618 inviata da GPT: 31 job previsti, nove entrati fino alla lettura delle 18:16; tetto 8,25 GPU-ore; alle
+    18:48 ne erano in coda 7, di cui 3 in esecuzione.
   - Linea 2: i due job di `pose_streaming_20261216` sono conclusi; il lavoro sull'adattamento della posa è per ora protocollo e
     verifiche locali (parere di GPT).
 
@@ -100,13 +101,15 @@ sono quelle delle 18:12 per `emg2pose` e delle 12:28-12:37 per gli altri dataset
 ## 5. Copie, per gradi
 
 Ognuna ha bisogno della sua firma. Ognuna usa un elenco congelato, prodotto da un job di elenco come il 106486, e uno script con
-lo sha256 fissato: B con un altro elenco ha un altro sha256. La soglia resta quella di A: 55 GiB liberi su `$WORK`, cioè 40 di
-margine dello storage più 15 della linea 3.
+lo sha256 fissato: B con un altro elenco ha un altro sha256. La soglia resta quella di A: 60 GiB liberi su `$WORK`, cioè 40 di
+margine dello storage, 15 per le continuazioni della linea 3 e 5 per la valutazione a 19.618 (fino alle 19:19 del 16/12 era 55).
+Quando si propongono C1 e C2, lo spazio che le linee avranno già scritto lo conta la quota, e la soglia lo conterebbe una seconda
+volta: lo dirò nella proposta, con i numeri della rilettura. I conti qui sotto partono dalla quota delle 18:25.
 
 | Copia | Che cosa | GiB | Entro | Dove | Quando entra |
 |---|---|---:|---|---|---|
-| C1 | array di test di `emg2pose` esposti entro il 29/12: 5.884 registrazioni lette il 19/11 (21,164) e le pose di 88 di quelle sessioni (0,040) | 21,20 | invio entro il 26/12 | `$WORK` | solo se dopo C1 restano almeno 55 GiB liberi. Con i 7 gemelli per nome `$WORK` passa da 85,81 a 64,61; senza gemelli scenderebbe a 49,86. Bastano gemelli confermati per circa 5,1 GiB |
-| C2 | array di pretraining di `emg2pose` esposti entro l'01/01 (con le sessioni con peso 0) | 11,91 | invio entro il 29/12 | `$WORK` | solo se dopo C2 restano almeno 55 GiB liberi. Con gli 11 candidati, dopo C1, da 78,09 a 66,18; con i 7 gemelli scenderebbe a 52,70. Servono gemelli confermati per circa 17,1 GiB in tutto |
+| C1 | array di test di `emg2pose` esposti entro il 29/12: 5.884 registrazioni lette il 19/11 (21,164) e le pose di 88 di quelle sessioni (0,040) | 21,20 | invio entro il 26/12 | `$WORK` | solo se dopo C1 restano almeno 60 GiB liberi. Con i 7 gemelli per nome `$WORK` passa da 85,81 a 64,61; senza gemelli scenderebbe a 49,86. Bastano gemelli confermati per circa 10,1 GiB |
+| C2 | array di pretraining di `emg2pose` esposti entro l'01/01 (con le sessioni con peso 0) | 11,91 | invio entro il 29/12 | `$WORK` | solo se dopo C2 restano almeno 60 GiB liberi. Con gli 11 candidati, dopo C1, da 78,09 a 66,18; con i 7 gemelli scenderebbe a 52,70. Servono gemelli confermati per circa 22,1 GiB in tutto |
 | — | ciò che è esposto dopo il 07/01 | — | — | — | non serve alle campagne su questo account; per un seguito serve CINECA |
 
 - **`$FAST`** dopo B ha 14,37 GiB liberi, 4,37 sopra la sua soglia: C1 e C2 non ci entrano.

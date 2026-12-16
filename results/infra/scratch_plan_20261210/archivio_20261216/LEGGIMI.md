@@ -18,13 +18,14 @@ distinti: aspettano la coda di Simone vuota.
 
 | File | Che cosa |
 |---|---|
-| `../../../../scripts/slurm/archive_scratch_to_work.sbatch` | A; sha256 `6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e` |
+| `../../../../scripts/slurm/archive_scratch_to_work.sbatch` | A; sha256 `b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374` (soglia 60 GiB; con 55 era `6211dbed…`, commit `e9c1a9dc`) |
 | `../../../../scripts/slurm/archive_stale_arrays_to_fast.sbatch` | B; sha256 `05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd` |
 | `stampa_comandi.sh` | stampa, senza eseguirli, i comandi di A e B dopo aver controllato sha256 e commit dei due script |
-| `prova_invio_secco.py` | prova a secco degli invii: esegue i comandi stampati con il submitter vero, un ssh finto e un registro temporaneo, con bash e con zsh. Uscita in `prova_invio_secco_20261216.txt`: 107 controlli riusciti, 0 falliti; registro comune invariato |
-| `comandi_stampati_20261216.txt` | i comandi stampati da `stampa_comandi.sh` dopo il commit `e9c1a9dc` dei due script |
-| `autotest_mac_A_20261216.txt`, `autotest_mac_B_20261216.txt` | autotest sul Mac con bash 3.2: 270 e 77 controlli riusciti, 0 falliti |
-| `dryrun_login_A_20261216.txt`, `dryrun_login_B_20261216.txt` | prove a secco sul nodo di login, in sola lettura (18:25 e 18:33) |
+| `prova_invio_secco.py` | prova a secco degli invii: esegue i comandi stampati con il submitter vero, un ssh finto e un registro temporaneo, con bash e con zsh. Uscita in `prova_invio_secco_20261216.txt`: 107 controlli riusciti, 0 falliti; registro comune invariato. È sullo sha256 di A con la soglia di 55 (`6211dbed…`, commit `e9c1a9dc`): si rifà dopo il commit della soglia a 60 |
+| `comandi_stampati_20261216.txt` | i comandi stampati da `stampa_comandi.sh` dopo il commit `e9c1a9dc` dei due script, con lo sha256 di A con la soglia di 55: superati, non vanno usati. Si ristampano dopo il commit della soglia a 60 |
+| `autotest_mac_A_20261216.txt`, `autotest_mac_B_20261216.txt` | autotest sul Mac con bash 3.2: 270 e 77 controlli riusciti, 0 falliti. Quello di A è rifatto sullo sha256 con la soglia di 60 GiB (`b468209f…`); quello sullo sha256 con 55 è nel commit `e9c1a9dc` |
+| `dryrun_login_A_20261216_soglia60.txt` | prova a secco di A con la soglia di 60 GiB sul nodo di login, in sola lettura (19:21): uscita 0, le stesse 39 voci delle 18:25 |
+| `dryrun_login_A_20261216.txt`, `dryrun_login_B_20261216.txt` | prove a secco sul nodo di login, in sola lettura (18:25 e 18:33); quella di A è sullo sha256 con la soglia di 55 GiB |
 
 - **B, ultimo ritocco.** Dopo la prova a secco delle 18:33 B è cambiato in un solo punto: dopo la rinomina controlla tipo e byte,
   non più il contenuto, che ha già confrontato prima. L'autotest delle 18:35 è sullo sha256 finale. La prova a secco del passo 5
@@ -43,7 +44,9 @@ distinti: aspettano la coda di Simone vuota.
 
 | File | Che cosa |
 |---|---|
-| `simulazione_spazio_20261216.txt` (da `simula_spazio.py`) | spazio su `$WORK` e `$FAST` per scenario, con le quote delle 18:05. Precede B: la soglia di 10 GiB su `$FAST` l'ha fissata dopo lo script B |
+| `simulazione_spazio_20261216_soglia60.txt` (da `simula_spazio.py`) | spazio su `$WORK` e `$FAST` per scenario, con le quote delle 18:05 e la soglia di 60 GiB: varianti con e senza gemelli, e dove A si fermerebbe se le linee scrivono su `$WORK` prima di A. Su `$FAST` non applica la soglia di 10 GiB di B |
+| `simulazione_spazio_20261216_soglia55_rifatta.txt` | la versione attuale di `simula_spazio.py` lanciata con la soglia di 55: negli scenari e nei punti d'arresto in comune ridà i numeri del file qui sotto |
+| `simulazione_spazio_20261216.txt` | la simulazione con la soglia di 55 GiB, dalla versione di `simula_spazio.py` del commit `e9c1a9dc`: senza la variante senza gemelli, senza le scritture delle linee prima di A e senza il conto delle voci lasciate fuori. Precede B: dice che su `$FAST` non c'è soglia, quella di 10 GiB l'ha fissata poi lo script B |
 | `esposizione_per_data_20261216.txt` | GiB esposti per data, se conta l'ultimo accesso: `emg2pose` per split e tipo; file scelti di `runs/` |
 | `split_array_fermi_20261216.txt` | array fermi al 12/11 per dataset e split (6.576 `test` e 100 `benchmark`); array di `emg2pose` letti dopo il 12/11, esposti per data |
 | `conta_array_fermi_20261216.txt` | i 24.579 file fermi al 12/11 divisi fra array e contorno, per dataset |
@@ -56,6 +59,7 @@ distinti: aspettano la coda di Simone vuota.
 | `letture_work_dataset_20261216.txt` | i sei dataset del manifest su `$WORK/data/processed` (18:59): cartelle vere, nessun link dentro |
 | `../stato_20261216/coda_e_quota_20261216_1802.txt`, `quote_20261216_1805.txt`, `coda_quote_saldo_20261216_1848.txt` | coda, job dalle 17:00, quote e date dell'account, filtrati |
 | `rilettura_20261216.json` | la rilettura in sola lettura dei quattro documenti e di questa guida: sei verificatori, 411 affermazioni, 1 rilievo bloccante e 16 minori, corretti prima del commit |
+| `rilettura_soglia60_20261216.json` | la rilettura in sola lettura delle modifiche per la soglia a 60 GiB: quattro verificatori, 356 affermazioni, 1 rilievo bloccante (la regola di precedenza degli scambi nel testo da firmare non era allineata alla sezione 3) e 21 minori, corretti prima del commit |
 
 **Gli strumenti.**
 

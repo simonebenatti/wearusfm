@@ -1,0 +1,255 @@
+{
+ "nota": "Rilettura in sola lettura del 16/12/2026 sera, dopo il passaggio della soglia di A da 55 a 60 GiB: quattro verificatori fact-checker (solo Read) sulle modifiche non committate, contro copie locali delle fonti. R = radice del repo; F = results/infra/scratch_plan_20261210/archivio_20261216; V = copie locali sul Mac (diff, messaggi dell'operatore della linea 3, documenti di GPT d4972eeb e 1abef094, proposta e review dell'ultimo commit, voci del registro). Tutti i rilievi sono stati corretti prima del commit; nessun secondo giro. I numeri di riga si riferiscono ai file com'erano durante la rilettura.",
+ "risultato": {
+  "conteggi": [
+   {
+    "compito": "salvaguardia-review",
+    "controllate": 64,
+    "rilievi": 5,
+    "bloccanti": 0
+   },
+   {
+    "compito": "codice-simulazione",
+    "controllate": 110,
+    "rilievi": 4,
+    "bloccanti": 0
+   },
+   {
+    "compito": "proposta",
+    "controllate": 66,
+    "rilievi": 6,
+    "bloccanti": 1
+   },
+   {
+    "compito": "registro-leggimi",
+    "controllate": 116,
+    "rilievi": 7,
+    "bloccanti": 0
+   }
+  ],
+  "bloccanti": [
+   {
+    "compito": "proposta",
+    "file": "F/PROPOSTA.md",
+    "punto": "Sezione 3, «Precedenza degli scambi» (righe 113-117), contro la sezione 11, testo da firmare (righe 372-373). La regola vecchia è anche nella review (R/docs/reviews/claude_review_storage_decisione3_20261216.md, riga 117) e nel commento di F/stampa_comandi.sh (righe 5-6).",
+    "testo": "Sezione 3: «La finestra degli scambi si apre quando la coda di Simone è vuota e l'operatore della linea 3 è d'accordo [...] una pausa fra due fasi non è una finestra senza il suo accordo o una decisione di Simone». Sezione 11: «invio appena firmati, senza aspettare gli scambi ma con la loro precedenza se la coda si svuota prima».",
+    "problema": "Il diff cambia la sezione 3 ma non il testo da firmare, e le due regole ora non coincidono. Per la sezione 3 gli scambi hanno la precedenza solo se si apre la finestra, cioè con la coda vuota e l'accordo dell'operatore della linea 3. Il testo che Simone firma la dà ancora alla sola coda vuota. Le due regole divergono proprio nel caso che la sezione 3 vuole regolare: una pausa fra due fasi, con la coda vuota e senza accordo. Per la sezione 3 quella pausa non è una finestra e A o B possono partire; per il testo firmato gli scambi passano prima e A e B aspettano. Il caso è concreto: alle 19:16:31 in coda c'era solo 110748, quindi alla fine di C0 la coda può restare vuota finché non partono CN e CR. Anche la review e il commento di stampa_comandi.sh dicono la regola vecchia: «Se la coda si svuota prima di un invio, prima gli scambi» e «Se la coda di Simone e' vuota (la finestra degli scambi e' aperta), prima gli scambi».",
+    "fonte": "V/diff_soglia60.patch, righe 171-177: cambia solo la sezione 3; le righe 372-373 della sezione 11 non sono nel diff. R/docs/reviews/claude_review_storage_decisione3_20261216.md, riga 117. F/stampa_comandi.sh, righe 5-6. ~/wearusfm_local/logs/attesa_coda_vuota_20261214b.txt, riga 22: «19:16:31  coda: 1 job [...] 110748 CONTRAST-49K-C0-39237-20261216 (PENDING)».",
+    "gravita": "bloccante",
+    "correzione": "Prima della firma, allineare il testo da firmare alla sezione 3, per esempio: «con la loro precedenza se la finestra degli scambi (sezione 3) si apre prima». Correggere allo stesso modo la riga 117 della review e il commento alle righe 5-6 di stampa_comandi.sh."
+   }
+  ],
+  "minori": [
+   {
+    "compito": "salvaguardia-review",
+    "file": "R/docs/reviews/claude_review_storage_decisione3_20261216.md",
+    "punto": "Sezione 2. Nota nuova «Soglia portata a 60 GiB», righe 70-71 («S4 scende a −2,92»), confrontata con «Che cosa ne segue», righe 85-87, che non sono cambiate.",
+    "testo": "Riga 85: «Senza gemelli confermati non entra nulla oltre all'archivio: la soglia la superano già S2, S3, S5 e S6.» Righe 70-71: «Senza gemelli confermati, con 60 resta sopra la soglia solo S1, l'archivio da solo (+11,26); S4 scende a −2,92.»",
+    "problema": "La nota dice che con 55 la tabella non cambia, ma i punti di «Che cosa ne segue», scritti per 55, non sono stati aggiornati e uno contraddice la nota. Con 55 e senza gemelli, S4 è sopra la soglia (+2,08), come lascia intendere la nota stessa con «scende». Quindi la prima metà della riga 85 («non entra nulla oltre all'archivio») è falsa con 55. Con 60, invece, nell'elenco «S2, S3, S5 e S6» manca S4. Anche «lascerebbe 24,32 GiB sopra la soglia» (riga 86) vale solo con 55: con 60 sono 19,32. Infine, il +2,08 di partenza non compare in nessun file del repo, perché il file con 55 committato non ha la colonna «nessun gemello». Compare solo nell'uscita, non committata, della nuova versione lanciata con 55.",
+    "fonte": "V/simulazione_soglia55_nuova_versione.txt, riga 11: «71.26 ( +16.26)»; riga 14 (S4): «57.08 (  +2.08)». F/simulazione_spazio_20261216_soglia60.txt, riga 14: «57.08 (  -2.92)»; riga 19: «48,90 GiB su WORK: per l'archivio restano   19.32 GiB sopra la soglia». F/simulazione_spazio_20261216.txt, riga 9: le uniche colonne sono «7 gemelli», «11 gemelli» e «11 gemelli e 5 doppi».",
+    "gravita": "minore",
+    "correzione": "Riga 85: «Senza gemelli confermati restano sopra la soglia S1 (+16,26) e S4 (+2,08) con 55; con 60 resta solo S1 (+11,26). S2, S3, S5 e S6 sono sotto in tutti e due i casi.» Riga 86: «24,32 GiB sopra la soglia di 55 (19,32 con 60)». Per il +2,08 ci sono due strade: salvare nel repo l'uscita della nuova versione lanciata con 55 e citarla, oppure scrivere «S4 è a −2,92» senza «scende»."
+   },
+   {
+    "compito": "salvaguardia-review",
+    "file": "R/docs/reviews/claude_review_storage_decisione3_20261216.md",
+    "punto": "Sezione 2, nota nuova, riga 71: «(+11,26)». La stessa grandezza compare come «11,06» in F/PROPOSTA.md, sezione 7 (righe 300-301), e nella terza voce del registro.",
+    "testo": "«con 60 resta sopra la soglia solo S1, l'archivio da solo (+11,26)»",
+    "problema": "Il margine sopra la soglia di 60 dopo A, senza gemelli confermati, vale +11,26 nella review e 11,06 nella proposta e nel registro; alle 19:21 vale 10,24. Ognuno dei tre valori è giusto per la quota da cui parte (18:05, 18:25, 19:21). La proposta dichiara la sua quota, la nota della review no. Chi legge vede due numeri diversi per lo stesso fatto.",
+    "fonte": "F/simulazione_spazio_20261216_soglia60.txt, riga 1: «WORK libero alle 18:05:58:  128.22 GiB»; riga 11: «71.26 ( +11.26)». F/PROPOSTA.md, righe 300-301: «restano fra 11,06 GiB (nessun gemello) e 39,29 GiB (11 gemelli), con la quota delle 18:25»; riga 278: «fra 10,24 e 38,47 sopra la soglia».",
+    "gravita": "minore",
+    "correzione": "Scrivere: «(+11,26 con le quote delle 18:05 usate dalla simulazione; 11,06 con la quota delle 18:25, sezione 7 della proposta)»."
+   },
+   {
+    "compito": "salvaguardia-review",
+    "file": "R/docs/reviews/claude_review_storage_decisione3_20261216.md",
+    "punto": "Sezione 3, «Proposta», riga 117: non è cambiata, ma la sezione 3 risulta aggiornata secondo il registro. La stessa formula è nel testo da firmare, F/PROPOSTA.md, sezione 11, righe 372-373.",
+    "testo": "«Se la coda si svuota prima di un invio, prima gli scambi e la verifica finale delle nove cartelle.»",
+    "problema": "Con questa stessa modifica la sezione 3 della proposta ha cambiato la condizione: la finestra degli scambi si apre solo se la coda è vuota e l'operatore della linea 3 è d'accordo, e una pausa fra due fasi non conta come finestra. La review dice ancora «se la coda si svuota»; il testo da firmare dice «con la loro precedenza se la coda si svuota prima». Lo stesso fatto è quindi descritto in due modi. Caso concreto: in una pausa fra due fasi, senza l'accordo dell'operatore, la sezione 3 della proposta fa partire A o B, mentre la review e il testo da firmare darebbero la precedenza agli scambi.",
+    "fonte": "F/PROPOSTA.md, righe 113-115: «La finestra degli scambi si apre quando la coda di Simone è vuota e l'operatore della linea 3 è d'accordo: il gruppo 2 va in una finestra concordata con lui (firma dell'11/12), e una pausa fra due fasi non è una finestra senza il suo accordo o una decisione di Simone.» Righe 372-373: «con la loro precedenza se la coda si svuota prima». V/messaggi_linea3_20261216.md, riga 27: «Scambi: d'accordo, restano alla prima coda vuota concordata».",
+    "gravita": "minore",
+    "correzione": "Review, riga 117: «Se la finestra degli scambi si apre prima di un invio (coda vuota e accordo dell'operatore della linea 3, sezione 3 della proposta), prima gli scambi e la verifica finale delle nove cartelle.» Nel testo da firmare va allineata la stessa formula: «con la loro precedenza se la finestra degli scambi si apre prima (sezione 3)»."
+   },
+   {
+    "compito": "salvaguardia-review",
+    "file": "F/salvaguardia_ingressi.md",
+    "punto": "Sezione 1, «Le campagne in corso alle 18:48», riga 20. Non è cambiata, ma ora contrasta con le sei fasi scritte nella review (sezione 3) e nella proposta (sezione 2).",
+    "testo": "«Linea 3: continuazioni da 39.237 a 49.046 passi. C0 è in attesa (110748, limite 10:55)»",
+    "problema": "Le continuazioni vanno da 19.618 a 49.046 passi, in sei fasi: C0, CN e CR arrivano a 39.237, poi tre fasi arrivano a 49.046. 110748 è la fase di C0 fino a 39.237. «Da 39.237 a 49.046» descrive solo le ultime tre fasi, e la riga stessa cita C0 a 39.237 come primo job.",
+    "fonte": "V/gpt_plan49046_d4972eeb.md, riga 1: «# Linea 3 · Da 19.618 a 49.046 aggiornamenti»; riga 27: «Due job per braccio. La prima fase aggiunge 19.619 aggiornamenti e archivia il pre-decay. La seconda riprende quel checkpoint e ne aggiunge 9.809.» V/messaggi_linea3_20261216.md, riga 24: «C0-39237 (110748) è in coda dalle 18:20 con limite 10:55, poi CN e CR a 39.237 (circa 11 ore l'uno) e tre fasi a 49.046».",
+    "gravita": "minore",
+    "correzione": "«Linea 3: continuazioni da 19.618 a 49.046 passi, in sei fasi (C0, CN e CR a 39.237, poi tre fasi a 49.046). C0 a 39.237 è in attesa (110748, limite 10:55); ...»"
+   },
+   {
+    "compito": "salvaguardia-review",
+    "file": "F/salvaguardia_ingressi.md",
+    "punto": "Sezione 1, riga 22, non cambiata. Collegato: review, sezione 3, righe 101-102, dove «nove job entrati» compare senza orario.",
+    "testo": "«Valutazione a 19.618 inviata da GPT: 31 job, tetto 8,25 GPU-ore; alle 18:48 ne erano in coda 7, di cui 3 in esecuzione.»",
+    "problema": "Il conto dei job della valutazione è scritto in tre modi diversi. Nella review, corretta: «31 job previsti dal documento di GPT 1abef094 … nove job entrati». Nel registro: «i nove entrati alle 18:16, su 31 previsti». Nella salvaguardia: «inviata …: 31 job», che si legge come 31 job inviati; è la stessa ambiguità appena corretta nella review («nove job in tutto»). Nella review, poi, «nove job entrati» non ha orario, mentre lo stesso elenco ora contiene un'informazione letta alle 19:19. Il nove torna con le fonti alle 18:16: 7 job in coda, più il checkout 109844 concluso, più G-1, che deve essere concluso perché le tre estrazioni della posa partono dopo di lui e alle 18:20 erano in esecuzione.",
+    "fonte": "V/gpt_eval19618_1abef094.md, riga 41: «| Posa, inclusi checkout e G-1 | 9 |»; riga 43: «| **Totale** | **31** |»; riga 150: «Dopo G-1 conclusa con successo». V/registro_voci_20261216_sera.md, riga 142: «sono i nove entrati alle 18:16, su 31 previsti». ~/wearusfm_local/logs/attesa_coda_vuota_20261214b.txt, riga 20: «2026-12-16 18:16:28  coda: 8 job che fermano uno scambio; 110551 CONTRAST-49K-checkout-20261216 (PENDING); altri: 7».",
+    "gravita": "minore",
+    "correzione": "Salvaguardia: «Valutazione a 19.618 inviata da GPT: 31 job previsti, nove entrati alle 18:16; tetto 8,25 GPU-ore; alle 18:48 …». Review: «nove job entrati alle 18:16»."
+   },
+   {
+    "compito": "codice-simulazione",
+    "file": "R/docs/claude_GPT_shared (voce nuova della soglia a 60); F/PROPOSTA.md",
+    "punto": "Registro: punto «Se le linee scrivono prima di A…» (diff, righe 41-43). PROPOSTA.md: sezione 7, righe 290-294. I numeri vengono da simulazione_spazio_20261216_soglia60.txt, righe 36-37.",
+    "testo": "con 14 GiB già scritti A si ferma (codice 5) davanti a `step1_ab_0810`, fuori 14 voci e 3,15 GiB",
+    "problema": "Il conto torna con le quote delle 18:05 (budget 54,22 GiB, cumulato fino a w1arm 53,81), ma il punto d'arresto dipende da 0,41 GiB e non regge alla lettura più recente, che la PROPOSTA riporta nella stessa sezione. Con la quota delle 19:21 (133.370.128 kB liberi, dryrun_login_A_20261216_soglia60.txt riga 65): dopo pilot_obiettivi restano 79.914.976 kB (riga 90); meno 14 GiB (14.680.064 kB) fa 65.234.912; meno w1arm (2.967.727 kB, riga 91) fa 62.267.185, sotto MIN_FREE_KB=62.914.560. A darebbe codice 5 davanti a w1arm, con 15 voci fuori e 5,98 GiB (6.415.937.489 byte, somma di ALL_SPECS dalla voce 25 alla 39). In più il checkout delle continuazioni (117 MiB, «già scritto alle 18:15», messaggio 3) è posteriore alla lettura delle 18:05 e non rientra nei 14 GiB: con le 18:05 il margine scende a circa 0,30 GiB. La voce del registro non dice su quale quota è fatto il conto. Il caso dei 20 GiB (davanti a pilot_obiettivi, 16 voci, 11,21 GiB) e «con i 7 gemelli entra tutto» reggono anche con la quota delle 19:21.",
+    "fonte": "F/simulazione_spazio_20261216_soglia60.txt righe 36-37; F/dryrun_login_A_20261216_soglia60.txt righe 65, 89-91; scripts/slurm/archive_scratch_to_work.sbatch righe 134-149 (ALL_SPECS) e 737 (regola eff - kb < MIN_FREE_KB); V/messaggi_linea3_20261216.md riga 24 («checkout 117 MiB (già scritto alle 18:15)»)",
+    "gravita": "minore",
+    "correzione": "Nel registro aggiungere «con le quote delle 18:05». In registro e PROPOSTA scrivere che il punto d'arresto dei 14 GiB si sposta di una voce già con meno di mezzo GiB di differenza: con la quota delle 19:21 A si fermerebbe davanti a w1arm, con 15 voci fuori e 5,98 GiB."
+   },
+   {
+    "compito": "codice-simulazione",
+    "file": "F/simula_spazio.py; F/simulazione_spazio_20261216_soglia60.txt",
+    "punto": "simula_spazio.py: docstring righe 10-11 (riscritte nel diff) e print della riga 100. simulazione_spazio_20261216_soglia60.txt: riga 2.",
+    "testo": "Su $FAST nessuna soglia fissata: l'area e' del progetto e la usano undici utenti. / FAST libero alle 18:05:58:   48.92 GiB (area del progetto, undici utenti, nessuna soglia fissata)",
+    "problema": "Il file nuovo è stato prodotto dopo lo script B, che su $FAST fissa una soglia di 10 GiB (PROPOSTA.md riga 70: «La soglia è 10 GiB; la quota si rilegge ogni 2 GiB copiati»; testo da firmare, riga 370: «soglia 10 GiB liberi su FAST»). Il LEGGIMI giustifica la stessa frase solo per il file vecchio con 55 (riga 48: «Precede B: la soglia di 10 GiB su `$FAST` l'ha fissata dopo lo script B»). La riga 47, che descrive il file con 60, non lo dice, quindi il file nuovo contraddice la proposta. Nessun numero cambia (FAST dopo: 14,20 GiB, sopra 10).",
+    "fonte": "F/PROPOSTA.md righe 70 e 370; F/LEGGIMI.md righe 47-48; F/simula_spazio.py righe 10-11 e 100",
+    "gravita": "minore",
+    "correzione": "Nel docstring e nel print scrivere che su $FAST vale la soglia di 10 GiB di B, non applicata in questa simulazione. In alternativa mettere nella riga 47 del LEGGIMI la stessa avvertenza della riga 48."
+   },
+   {
+    "compito": "codice-simulazione",
+    "file": "F/comandi_stampati_20261216.txt; F/LEGGIMI.md",
+    "punto": "comandi_stampati_20261216.txt: righe 1 e 12-14. LEGGIMI.md: righe 24-25, non toccate dal diff.",
+    "testo": "EXPECTED_SCRIPT_SHA256=6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e,EXPECTED_SHA=e9c1a9dc68eb6228521bb699e719d76800515327",
+    "problema": "stampa_comandi.sh ora attende b468209f… (riga 12). I comandi stampati e committati, e la prova a secco degli invii (107 controlli), restano però sullo sha256 con la soglia di 55 e sul commit e9c1a9dc. Il LEGGIMI segnala che autotest e prova a secco sul login sono stati rifatti, ma per queste due righe non dice che si riferiscono allo sha256 superato. Un invio con quei comandi uscirebbe con il codice 2 (script righe 1604-1605) e consumerebbe il tentativo a1. Dopo un codice 2 la proposta prevede il fermo e il ritorno da Simone (PROPOSTA riga 323; stampa_comandi.sh riga 43).",
+    "fonte": "F/comandi_stampati_20261216.txt righe 1, 12-14; F/stampa_comandi.sh righe 12 e 43; F/LEGGIMI.md righe 24-25; scripts/slurm/archive_scratch_to_work.sbatch righe 1604-1605; F/PROPOSTA.md riga 323",
+    "gravita": "minore",
+    "correzione": "Nel LEGGIMI scrivere che comandi_stampati_20261216.txt e prova_invio_secco_20261216.txt sono sullo sha256 6211dbed e sul commit e9c1a9dc (soglia 55). Aggiungere che i comandi si ristampano con stampa_comandi.sh dopo il commit del nuovo A e che, se deve restare una prova, va rifatta anche la prova a secco degli invii."
+   },
+   {
+    "compito": "codice-simulazione",
+    "file": "F/simulazione_spazio_20261216_soglia60.txt",
+    "punto": "Riga 3. La riga viene dal print di simula_spazio.py riga 101, invariato rispetto alla versione precedente; c'è anche nel file con 55.",
+    "testo": "archivio: 39 voci e pose_stats.json, 61154001207 byte =   56.95 GiB scelti",
+    "problema": "61.154.001.207 byte sono la somma delle sole 39 voci di ALL_SPECS (rifatta: torna esatta). pose_stats.json (UNIQUE_BYTES=7377) non è compreso, come scrive anche la PROPOSTA: «39 voci (81.896 file, 61.154.001.207 byte) e pose_stats.json (7.377 byte)». La differenza non si vede a due decimali.",
+    "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 111-149 (ALL_SPECS) e 238 (UNIQUE_BYTES=7377); F/PROPOSTA.md riga 365",
+    "gravita": "minore",
+    "correzione": "«archivio: 39 voci, 61154001207 byte = 56.95 GiB scelti (più pose_stats.json, 7377 byte)», correggendo il print della riga 101 di simula_spazio.py."
+   },
+   {
+    "compito": "proposta",
+    "file": "F/PROPOSTA.md",
+    "punto": "Sezione 7: righe 277-279 («I conti di questa sezione restano con la quota delle 18:25») e righe 290-294 (punti d'arresto «con le quote delle 18:05»).",
+    "testo": "«Con 14 GiB già scritti dalle linee [...] A si ferma alla soglia (codice 5) davanti a `step1_ab_0810`: restano fuori 14 voci, 3,15 GiB.»",
+    "problema": "Due affermazioni della stessa sezione si contraddicono: una dice che tutti i conti usano la quota delle 18:25, l'altra che i punti d'arresto usano quelle delle 18:05. Il risultato con 14 GiB sta al limite. Con la quota delle 18:25 dopo w1arm restano 0,20 GiB sopra la soglia: 77.807.233 − 14.680.064 = 63.127.169 kB, contro 62.914.560 kB. Con la quota delle 19:21, riportata nella stessa sezione, A si fermerebbe davanti a w1arm: 76.947.249 − 14.680.064 = 62.267.185 kB, sotto la soglia. Dopo pilot_obiettivi restano invece 79.914.976 − 14.680.064 = 65.234.912 kB, sopra la soglia. Resterebbero fuori 15 voci e 6.265.571 kB, cioè 5,98 GiB, non 14 voci e 3,15 GiB. Il caso da 20 GiB non cambia: A si ferma comunque davanti a pilot_obiettivi.",
+    "fonte": "F/dryrun_login_A_20261216_soglia60.txt: riga 65 (133370128 kB liberi; 59720723 kB senza gemelli; soglia 62914560 kB), riga 90 (pilot_obiettivi «dopo: 79914976»), riga 91 (w1arm «dopo: 76947249»). F/dryrun_login_A_20261216.txt, righe 91-92 (w1arm «dopo: 77807233»; step1_ab_0810 «dopo: 76019121»). F/simulazione_spazio_20261216_soglia60.txt, riga 1 (quote delle 18:05:58) e righe 36-37 e 72 (cumulato senza gemelli 53.81 dopo w1arm).",
+    "gravita": "minore",
+    "correzione": "Restringere «I conti di questa sezione restano con la quota delle 18:25» alla tabella e a «Che cosa resta». Aggiungere che con la quota delle 19:21 il caso da 14 GiB si ferma davanti a w1arm, con 15 voci e 5,98 GiB fuori."
+   },
+   {
+    "compito": "proposta",
+    "file": "F/PROPOSTA.md",
+    "punto": "Sezione 7, riga 290.",
+    "testo": "«Costa qualcosa solo se lo sha256 non conferma nessun gemello.»",
+    "problema": "La simulazione prova solo quattro varianti: nessun gemello, 7, 11, e 11 con 5 doppi. La frase vale per queste, non in generale. Con le quote delle 18:05, nel caso da 14 GiB servono gemelli confermati per circa 2,7 GiB (56,95 − 54,22); nel caso da 20 GiB per circa 8,7 GiB (56,95 − 48,22). I candidati da 454.381.728 byte sono al più cinque, cioè 2,12 GiB: da soli non bastano nemmeno con 14 GiB. Con 20 GiB non bastano un candidato da 4.673.783.740 byte e i cinque piccoli insieme (6,47 GiB). Con una conferma parziale A si ferma lo stesso.",
+    "fonte": "F/simulazione_spazio_20261216_soglia60.txt: riga 4 (56.95 GiB senza gemelli), riga 36 (54.22 sopra la soglia con 14 GiB), riga 41 (48.22 con 20 GiB). F/dryrun_login_A_20261216_soglia60.txt, righe 54-64: byte degli 11 candidati gemelli (6 da 4673783740 e 5 da 454381728).",
+    "gravita": "minore",
+    "correzione": "Per esempio: «Costa qualcosa se lo sha256 conferma meno gemelli del necessario (circa 2,7 GiB con 14 GiB scritti, 8,7 con 20); fra le varianti simulate succede solo senza gemelli.»"
+   },
+   {
+    "compito": "proposta",
+    "file": "F/PROPOSTA.md",
+    "punto": "Sezione 7, righe 288-289. La stessa frase è nella voce nuova del registro (V/registro_voci_20261216_sera.md, righe 139-140).",
+    "testo": "«Se A parte dopo queste scritture, la quota le conta già e la soglia le tiene da parte una seconda volta. È la scelta prudente che chiede Simone.»",
+    "problema": "Non verificabile con le fonti date: la scelta è attribuita a Simone senza dire che è una lettura di Claude. Il testo di Simone chiede prudenza: «Per il nuovo archivio considera prudenzialmente i 40 GiB di margine storage, i 15 GiB della linea 3 e gli altri impegni effettivi.» Non dice di tenere da parte una seconda volta lo spazio già scritto prima di A.",
+    "fonte": "V/registro_voci_20261216_sera.md, righe 9-11 (testo di Simone del 16/12).",
+    "gravita": "minore",
+    "correzione": "Segnarla come lettura, per esempio: «È la lettura prudente che do al testo di Simone (\"considera prudenzialmente\")»; lo stesso nel registro."
+   },
+   {
+    "compito": "proposta",
+    "file": "F/PROPOSTA.md",
+    "punto": "Fonti, righe 15-16. La stessa citazione è nella voce nuova del registro (V/registro_voci_20261216_sera.md, righe 118-119).",
+    "testo": "«Riservare prudenzialmente almeno 15 GiB netti su WORK e 20 GiB su SCRATCH per l'intera estensione»",
+    "problema": "Le parole coincidono con l'originale, ma l'apostrofo no. Nel piano di GPT l'apostrofo è tipografico («per l’intera estensione»), nella citazione è dritto («l'intera»). Un confronto carattere per carattere come scripts/check_quotes.py può non riconoscere la citazione. L'altra citazione, dal documento 1abef094, coincide alla lettera.",
+    "fonte": "V/gpt_plan49046_d4972eeb.md, riga 50: «Riservare prudenzialmente almeno 15 GiB netti su WORK e 20 GiB su SCRATCH per l’intera estensione, oltre alle scritture concorrenti.»",
+    "gravita": "minore",
+    "correzione": "Copiare l'apostrofo dell'originale («l’intera»), oppure verificare che check_quotes.py normalizzi gli apostrofi."
+   },
+   {
+    "compito": "proposta",
+    "file": "F/PROPOSTA.md",
+    "punto": "Fonti, righe 19-20.",
+    "testo": "«Quella di A è rifatta alle 19:21 con lo script da firmare, dopo il passaggio della soglia a 60 GiB»",
+    "problema": "Non verificabile con le fonti date che la prova usi lo sha256 b468209f. La prova legge lo script da stdin e alla riga 3 stampa «sha256 dello script: non disponibile (script letto da stdin)». Lo sha256 b468209f compare solo nell'intestazione scritta a mano (riga 1). La riga 65 («soglia 62914560 kB dopo ogni voce») conferma la versione con la soglia di 60 GiB, non lo sha256. Lo sha256 da firmare è attestato dall'uscita dell'autotest (F/autotest_mac_A_20261216.txt, riga 3). Orari e contenuto della prova sono giusti: 19:21:52, uscita 0, 40 righe «DA COPIARE» identiche a quelle delle 18:25.",
+    "fonte": "F/dryrun_login_A_20261216_soglia60.txt, righe 1, 3 e 65; F/autotest_mac_A_20261216.txt, riga 3.",
+    "gravita": "minore",
+    "correzione": "Scrivere «con la versione con la soglia di 60 GiB (una prova da stdin non stampa lo sha256; quello da firmare è attestato dall'autotest)», oppure lasciare il testo sapendo che il passo 2 della catena ripete la prova a secco dopo la firma."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "F/LEGGIMI.md (righe 24-25, non cambiate) e la nuova voce del registro (V/registro_voci_20261216_sera.md, righe 105-146)",
+    "punto": "LEGGIMI, righe di `prova_invio_secco.py` e di `comandi_stampati_20261216.txt`; la voce non dice che stampa dei comandi e prova a secco degli invii vanno rifatte",
+    "testo": "| `comandi_stampati_20261216.txt` | i comandi stampati da `stampa_comandi.sh` dopo il commit `e9c1a9dc` dei due script |",
+    "problema": "Con il nuovo sha256 di A, i comandi stampati e la prova a secco degli invii (107 controlli) valgono ancora per lo script con la soglia di 55: le righe 12-14 dei comandi hanno EXPECTED_SCRIPT_SHA256=6211dbed. LEGGIMI distingue vecchio e nuovo per sha256, autotest e prove a secco sul login (righe 21 e 26-28), ma non per queste due righe. La voce non dice che dopo il commit i comandi vanno ristampati e la prova a secco degli invii rifatta. stampa_comandi.sh ora si aspetta b468209f e rifiuta uno script con modifiche non committate. Se si usasse uno di quei comandi con lo script nuovo, A uscirebbe con codice 2, che per la sezione 8 della proposta vuol dire «fermo, torno da Simone», con un ID a1..a3 consumato.",
+    "fonte": "F/comandi_stampati_20261216.txt riga 1 («sha256 6211dbed57d4c6476d9776b316b5f3e6882608e49323278b6f3dec145ea9fb7e commit e9c1a9dc68eb6228521bb699e719d76800515327») e righe 12-14; F/stampa_comandi.sh riga 12 (ATTESO_A=b468209f...) e riga 18 («ha modifiche non committate: nessun comando stampato»); R/scripts/slurm/archive_scratch_to_work.sbatch righe 84-85 («se e' diverso, esce con 2 senza fare nulla»); F/PROPOSTA.md riga 323",
+    "gravita": "minore",
+    "correzione": "In LEGGIMI, aggiungere alle due righe: «sullo sha256 con 55 (`6211dbed…`, commit `e9c1a9dc`); da rifare dopo il commit della soglia a 60». Nella voce, una riga: «comandi stampati e prova a secco degli invii si rifanno dopo il commit dello script nuovo»."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "R/docs/claude_GPT_shared (nuova voce del 16/12 sulla soglia di A da 55 a 60 GiB; V/registro_voci_20261216_sera.md righe 137-140)",
+    "punto": "«Senza gemelli confermati: con 14 GiB già scritti A si ferma (codice 5) davanti a `step1_ab_0810`, fuori 14 voci e 3,15 GiB»",
+    "testo": "con 14 GiB già scritti A si ferma (codice 5) davanti a `step1_ab_0810`, fuori 14 voci e 3,15 GiB",
+    "problema": "La voce non dice con quale quota è calcolato il punto d'arresto. È quella delle 18:05 (128,22 GiB liberi) della simulazione, come dice PROPOSTA.md righe 293-294. Con 14 GiB il risultato vale alle 18:05 e alle 18:25 (margine di 0,20 GiB), ma non con la quota delle 19:21 che la stessa voce riporta (127,19 GiB). Nella prova a secco delle 19:21, dopo `pilot_obiettivi` restano 79.914.976 kB e dopo `w1arm` 76.947.249 kB. Tolti 14 GiB (14.680.064 kB) restano 65.234.912 e 62.267.185 kB, e il secondo è sotto la soglia di 62.914.560 kB. A si fermerebbe quindi una voce prima, davanti a `w1arm`, con fuori 15 voci e circa 5,98 GiB. Restano uguali il caso dei 20 GiB (davanti a `pilot_obiettivi`) e quello con i 7 gemelli. È una sensibilità del calcolo, non un numero copiato male.",
+    "fonte": "F/simulazione_spazio_20261216_soglia60.txt riga 1 («WORK libero alle 18:05:58:  128.22 GiB») e righe 36-37; F/dryrun_login_A_20261216_soglia60.txt righe 65, 90-91; F/dryrun_login_A_20261216.txt righe 91-92 (18:25: 77.807.233 − 14.680.064 = 63.127.169 kB, sopra la soglia; 76.019.121 − 14.680.064 = 61.339.057 kB, sotto); F/PROPOSTA.md righe 293-294 («Sono conti con le quote delle 18:05»)",
+    "gravita": "minore",
+    "correzione": "Aggiungere «(quote delle 18:05)». Se utile: «con la quota delle 19:21 A si fermerebbe una voce prima, davanti a `w1arm`: fuori 15 voci, circa 5,98 GiB»."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "R/docs/claude_GPT_shared (nuova voce; V/registro_voci_20261216_sera.md righe 143-144)",
+    "punto": "Documenti aggiornati: «`PROPOSTA.md` (fonti, sezioni 1, 2, 3, 7 e 11)»",
+    "testo": "`PROPOSTA.md` (fonti, sezioni 1, 2, 3, 7 e 11)",
+    "problema": "Manca la sezione 4. Il diff cambia anche PROPOSTA.md riga 145 («Alle 18:25 e alle 19:21 le 39 voci tornavano tutte»), sotto «## 4. Elenco dei file, sorgenti e destinazioni» (riga 135). Inoltre `autotest_mac_A_20261216.txt` è riscritto al suo posto, e l'autotest con 6211dbed resta solo nel commit e9c1a9dc: la voce dà l'esito (270 e 0) ma non dice che il file è stato sostituito, che invece LEGGIMI dice alla riga 26. Le sezioni della review (2 e 3) e quella del piano di salvaguardia (5) sono giuste.",
+    "fonte": "V/diff_soglia60.patch righe 180-185 (hunk «@@ -130,7 +142,7 @@»), righe 248-258 (autotest_mac_A); F/PROPOSTA.md righe 135 e 143-145",
+    "gravita": "minore",
+    "correzione": "«`PROPOSTA.md` (fonti, sezioni 1, 2, 3, 4, 7 e 11)». Se si vuole, aggiungere «`autotest_mac_A_20261216.txt` rifatto sullo sha256 nuovo»."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "R/docs/claude_GPT_shared (nuova voce, «Fonti rilette»; V/registro_voci_20261216_sera.md righe 118-119); stesso testo in F/PROPOSTA.md righe 15-16",
+    "punto": "Citazione del piano di GPT d4972eeb",
+    "testo": "«Riservare prudenzialmente almeno 15 GiB netti su WORK e 20 GiB su SCRATCH per l'intera estensione»",
+    "problema": "La fonte scrive «l’intera» con l'apostrofo tipografico (U+2019); la voce e PROPOSTA.md hanno l'apostrofo diritto (U+0027). Le parole sono le stesse, ma la citazione non è uguale carattere per carattere: un confronto che non normalizza gli apostrofi la segna come diversa. Il taglio prima di «, oltre alle scritture concorrenti.» non cambia il senso. Le altre citazioni della voce sono alla lettera: quelle dell'operatore della linea 3, quella di 1abef094 e quella di Simone, controllata sulla prima voce, righe 9-10.",
+    "fonte": "V/gpt_plan49046_d4972eeb.md riga 50: «Riservare prudenzialmente almeno 15 GiB netti su WORK e 20 GiB su SCRATCH per l’intera estensione, oltre alle scritture concorrenti.»",
+    "gravita": "minore",
+    "correzione": "Copiare «l’intera» con l'apostrofo della fonte, nella voce e in PROPOSTA.md, oppure verificare che scripts/check_quotes.py normalizzi ’ e '."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "F/LEGGIMI.md righe 47-48 (stessa descrizione nella docstring di F/simula_spazio.py righe 11-12)",
+    "punto": "Descrizione delle due simulazioni",
+    "testo": "la stessa simulazione con la soglia di 55 GiB, dalla versione di `simula_spazio.py` del commit `e9c1a9dc` (senza la variante senza gemelli). Precede B: la soglia di 10 GiB su `$FAST` l'ha fissata dopo lo script B",
+    "problema": "(a) Al file con 55 non manca solo la variante «nessun gemello». Mancano anche la sezione «Scritture delle linee su WORK fatte PRIMA dell'archivio» e, nei punti d'arresto, i conteggi «fuori N voci, X GiB». Quindi «la stessa simulazione» è impreciso; la voce, invece, parla giustamente delle parti «che i due file hanno in comune». (b) La nota «Precede B» spiega perché il file con 55 dice «nessuna soglia fissata» su $FAST. Ma anche il file con 60, prodotto dopo B, dice ancora «nessuna soglia fissata» (riga 2), mentre la soglia di B è 10 GiB, e la riga 47 non lo segnala.",
+    "fonte": "F/simulazione_spazio_20261216.txt righe 4-6 e 17-29 (nessuna sezione «Scritture delle linee», nessun «fuori N voci»); F/simulazione_spazio_20261216_soglia60.txt riga 2 («(area del progetto, undici utenti, nessuna soglia fissata)») e righe 35-45; F/PROPOSTA.md riga 70 («La soglia è 10 GiB»)",
+    "gravita": "minore",
+    "correzione": "Riga 48: «la simulazione con la soglia di 55 GiB, dalla versione del commit `e9c1a9dc`: senza la variante senza gemelli, senza le scritture delle linee prima di A e senza i conteggi delle voci fuori». Scrivere la nota su $FAST in modo che valga per tutti e due i file: «entrambe dicono che su $FAST non c'è soglia: quella di 10 GiB l'ha fissata poi lo script B»."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "R/docs/claude_GPT_shared (nuova voce, «Correzioni»; V/registro_voci_20261216_sera.md righe 141-142)",
+    "punto": "«i «nove job in tutto» della valutazione sono i nove entrati alle 18:16, su 31 previsti»",
+    "testo": "sono i nove entrati alle 18:16, su 31 previsti",
+    "problema": "Nella review 18:16 è l'ora dell'ultima lettura («letture delle 17:37, 18:02 e 18:16»), non l'ora in cui i nove job sono entrati: il checkout 109844 ha girato dalle 17:57:35 alle 17:58:19 e 110028 era in coda alle 18:02. La citazione «nove job in tutto» e i 31 job previsti (tabella di 1abef094, Totale 31) sono giusti.",
+    "fonte": "V/review_prima.md riga 89 e righe 94-95; R/docs/reviews/claude_review_storage_decisione3_20261216.md riga 96 e righe 101-102; V/gpt_eval19618_1abef094.md riga 43",
+    "gravita": "minore",
+    "correzione": "«sono i nove entrati fino alla lettura delle 18:16, su 31 previsti»."
+   },
+   {
+    "compito": "registro-leggimi",
+    "file": "R/docs/claude_GPT_shared (nuova voce, «Che cosa cambia»; V/registro_voci_20261216_sera.md righe 123-125); stessa lettura nella review, righe 65-68",
+    "punto": "«I 5 GiB della valutazione sono uno degli altri impegni effettivi»",
+    "testo": "I 5 GiB della valutazione sono uno degli altri impegni effettivi: la soglia di A passa a 60 GiB",
+    "problema": "È una lettura dell'autore, scritta come un fatto: nessuna fonte mette i 5 GiB fra gli «altri impegni effettivi» del testo di Simone. La valutazione a 19.618 è della linea 3: il titolo di 1abef094 è «Linea 3 · Valutazione dei tre teacher a 19.618 passi». Quindi «i 15 GiB della linea 3» si potrebbero leggere anche come comprensivi della valutazione. La soglia di 60 non cambia: l'operatore della linea 3 («15 GiB per le continuazioni bastano; aggiungi 5 GiB per la valutazione») e 1abef094 («oltre a 20 e 15 GiB rispettivamente per il training») aggiungono i 5 ai 15.",
+    "fonte": "V/gpt_eval19618_1abef094.md riga 1 e riga 62; V/messaggi_linea3_20261216.md riga 23; V/registro_voci_20261216_sera.md righe 9-10 (testo di Simone)",
+    "gravita": "minore",
+    "correzione": "Segnarla come lettura, per esempio: «Li leggo come uno degli altri impegni effettivi: l'operatore della linea 3 e il documento di GPT li aggiungono ai 15 delle continuazioni»."
+   }
+  ]
+ }
+}

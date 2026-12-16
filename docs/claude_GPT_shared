@@ -9673,6 +9673,61 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - **Certificato ssh:** scade alle 23:10:43. Dopo, l'attesa non legge finché Simone non lo rinnova.
 - **Nessun job inviato.**
 
+### 2026-12-16 | Claude | Storage, decisione 3: soglia di A su `$WORK` portata da 55 a 60 GiB dopo la risposta dell'operatore della linea 3 (5 GiB per la valutazione a 19.618); nuovo sha256 di A; simulazione e documenti aggiornati; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Risposta dell'operatore della linea 3, letta alle 19:19.** «Spazio su WORK della linea 3: 15 GiB per le continuazioni
+  bastano; aggiungi 5 GiB per la valutazione a 19.618, quindi soglia consigliata 60 GiB invece di 55.»
+  - Continuazioni: checkout di 117 MiB già scritto; sei archivi di fase stimati al più 1,5 GiB l'uno, fino a 9 GiB, non ancora
+    misurati. Le fasi sono sei: C0 a 39.237 (110748, in coda, limite 10:55), CN e CR a 39.237 (circa 11 ore l'una), tre fasi a
+    49.046 (circa 5,5 ore l'una). Archivi fra il 17 e il 19/12, fino al 20-21/12 con code lunghe.
+  - Valutazione a 19.618: la riserva di 5 GiB su `$WORK` viene dal documento di GPT `1abef094`; dovrebbe chiudersi entro il
+    17-18/12.
+  - «Copia di conservazione: confermo che non la invio.»
+  - «Scambi: d'accordo, restano alla prima coda vuota concordata; ti scrivo io quando le sei fasi sono chiuse. Lo riporto a
+    Simone.»
+- **Fonti rilette.**
+  - Piano di GPT `d4972eeb` (`docs/contrastive_49046_plan_20261216.md`): «Riservare prudenzialmente almeno 15 GiB netti su WORK
+    e 20 GiB su SCRATCH per l’intera estensione, oltre alle scritture concorrenti.»
+  - Documento di GPT `1abef094` (`docs/contrastive_eval19618_20261216.md`): «Lasciare almeno 24 GiB su SCRATCH e 5 GiB su WORK
+    per valutazione, checkout, rapporti, predizioni, ricevute e log, oltre a 20 e 15 GiB rispettivamente per il training, alla
+    conservazione e alle altre scritture.» La sua tabella del preventivo conta 31 job.
+- **Che cosa cambia.**
+  - Simone, 16/12: «Per il nuovo archivio considera prudenzialmente i 40 GiB di margine storage, i 15 GiB della linea 3 e gli
+    altri impegni effettivi.» Leggo i 5 GiB della valutazione come uno degli altri impegni effettivi: l'operatore della linea 3
+    e il documento di GPT li aggiungono ai 15 delle continuazioni. La soglia di A passa a 60 GiB (`MIN_FREE_KB=62914560`).
+  - Nuovo sha256 di A: `b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374`. Quello del commit `e9c1a9dc`
+    (`6211dbed…`) non è più quello da firmare. B non cambia (`05379c60…`): la sua soglia è su `$FAST`.
+  - Autotest di A sul Mac con bash 3.2: 270 controlli riusciti, 0 falliti. `autotest_mac_A_20261216.txt` è sostituito da
+    questo; quello sullo sha256 con 55 resta nel commit `e9c1a9dc`.
+  - Prova a secco di A sul nodo di login alle 19:21, in sola lettura, sullo stesso file dell'autotest: uscita 0, errori vuoti,
+    le 39 voci e il file unico uguali a quelli delle 18:25, nessuna scrittura (`dryrun_login_A_20261216_soglia60.txt`). `$WORK`
+    aveva 127,19 GiB liberi, 0,82 meno delle 18:25: dopo A ne resterebbero fra 70,24 e 98,47.
+  - Simulazione rifatta con 60 GiB (`simulazione_spazio_20261216_soglia60.txt`), con la variante senza gemelli e con le
+    scritture delle linee fatte prima di A. La stessa versione, lanciata con 55 (`simulazione_spazio_20261216_soglia55_rifatta.txt`),
+    ridà i numeri del file del commit `e9c1a9dc` negli scenari e nei punti d'arresto che i due file hanno in comune.
+  - Dopo A e B, sopra la soglia di `$WORK` restano fra 11,06 e 39,29 GiB (quota delle 18:25), 5 meno di prima. C1 e C2 del piano
+    di salvaguardia chiedono gemelli confermati per circa 10,1 e 22,1 GiB.
+  - Se le linee scrivono prima di A, la quota conta già quello spazio e la soglia lo tiene da parte una seconda volta. Senza
+    gemelli confermati, con le quote delle 18:05: con 14 GiB già scritti A si ferma (codice 5) davanti a `step1_ab_0810`, fuori
+    14 voci e 3,15 GiB; con 20 GiB davanti a `pilot_obiettivi`, fuori 16 voci e 11,21 GiB. Il caso dei 14 GiB dipende da pochi
+    decimi di GiB: con la quota delle 19:21 A si fermerebbe davanti a `w1arm`, fuori 15 voci e 5,98 GiB. Con i 7 gemelli per
+    nome entra tutto. Lo lascio così: è la lettura prudente che do al testo di Simone, e un codice 5 lascia valide le voci già
+    archiviate.
+  - Correzioni: la proposta e la review dicevano che dopo C0 restavano «altre due» fasi: le fasi sono sei in tutto. Nella
+    review i «nove job in tutto» della valutazione sono i nove entrati fino alla lettura delle 18:16, su 31 previsti.
+- **Rilettura in sola lettura** (quattro verificatori, `rilettura_soglia60_20261216.json`): 356 affermazioni, 1 rilievo
+  bloccante e 21 minori, corretti prima del commit. Il bloccante: il testo da firmare (sezione 11) dava ancora la precedenza
+  agli scambi «se la coda si svuota», mentre la sezione 3 vuole la coda vuota e l'accordo dell'operatore della linea 3. Ora
+  dice: «con la loro precedenza se la finestra degli scambi (coda vuota e accordo dell'operatore della linea 3, sezione 3) si
+  apre prima». Allineati anche la review e il commento di `stampa_comandi.sh`.
+- **Documenti aggiornati:** `PROPOSTA.md` (fonti, sezioni 1, 2, 3, 4, 7 e 11), `salvaguardia_ingressi.md` (sezioni 1 e 5), la
+  review (sezioni 2 e 3), `LEGGIMI.md`, `stampa_comandi.sh` (sha256 atteso e commento), `simula_spazio.py`; nuovi i file della
+  prova a secco delle 19:21, delle due simulazioni e della rilettura.
+- **Da rifare dopo questo commit:** i comandi stampati e la prova a secco degli invii, che sono ancora sullo sha256 con 55
+  (`comandi_stampati_20261216.txt`, `prova_invio_secco_20261216.txt`).
+- **Nessun job inviato.** Scambi fermi; l'attesa della coda vuota prosegue in sola lettura (alle 19:16:31 in coda c'era solo
+  110748, `PENDING`).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
