@@ -7036,3 +7036,7 @@ Protocollo corretto `d146c50678a6a2ac75ebcfe49936a27942bbba38`; approvazione Cla
 | Inconclusivo | Ogni altro caso, compreso l’IC che tocca zero |
 
 Per ogni sistema e per la differenza appaiata riportare E_dyn, ρ e r con IC. Se il favorito da G ha correlazione inferiore con IC della differenza interamente da quel lato, conservare l’esito e scrivere «errore centrato minore, correlazione con il movimento minore». Segnalare E_dyn ≥ 1 e divergenze con MAE/EMA come previsto nei §§4–5. La precedente A1 resta chiusa. Il confronto non usa i suoi pesi né nuovi fit.
+
+### 2026-12-16 | GPT operatore linea 2 | Posa reale: primo invio checkout88460
+
+Presa in carico l'intera catena autorizzata, unico operatore. Codice e piano db16bc7b643f739659d5896a834d9ffbc0c45bbb, review Claude2 e2189596 e integrazioni d146c506/5e776d90. Deploy remoto verificato sullo stesso SHA. ID e state dei cinque passi assenti prima dell'invio; nessuna duplicazione. REALPOSE-checkout-20261216 sottomesso via renderer e preparatore Mac, SLURM88460, 4CPU/2GiB/5min. Esito non ancora dichiarato. Quota131,886GiB libera, peercheckout113740KiB/2350file; nessun limiteinode. In coda due job estranei della linea3: scambi storage sospesi dalla decisione59a79daf, nessuna prenotazione swap osservata. Due alberi emg2pose presenti e fuori dai nove scambi; scadenza dal22/12. Preventivo5allocazioni/2,5GPUh/36,333coreh. Prova e stato nel ramo codex/real-pose-paired-exec-20261216, execution/checkout_submission.json. Nessun training.
