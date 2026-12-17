@@ -7,6 +7,7 @@ import sys
 import time
 
 import pytest
+from frozen_campaign_support import archive
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from release import eval19618_jobs as J, eval19618_binding as B, eval19618_plan as P
@@ -15,6 +16,7 @@ from release.contrastive_long_binding import git
 
 HISTORY = J.ROOT / P.AREA.parent / "extension_49046_20261216/parents"
 SHA = "1" * 40
+EVALUATION_COMMIT = "1abef094bd16d945eb3c622a6e882df6931b0cae"
 
 
 @pytest.fixture(scope="module")
@@ -22,8 +24,35 @@ def jobs():
     return P.build()["jobs"]
 
 
-def test_frozen_plan_replays_costs_and_orders_pose_first(jobs):
-    plan = P.verify()
+@pytest.fixture
+def evaluation_tree(tmp_path):
+    # The plan includes every source file present at release, even unrelated scripts.
+    tree = archive(tmp_path, EVALUATION_COMMIT, "src", "scripts", P.PLAN,
+                   *P.PROTOCOL, *P.load_history(P.ROOT)["pins"])
+    assert (tree / P.PLAN).read_bytes() == (P.ROOT / P.PLAN).read_bytes()
+    return tree
+
+
+@pytest.mark.parametrize("change", ["new_source", "altered_pin"])
+def test_frozen_plan_rejects_drift(evaluation_tree, change):
+    plan = P.verify(evaluation_tree)
+    if change == "new_source":
+        (evaluation_tree / "scripts/release/ce19_cpu_recovery.py").write_text("# later addition\n")
+    else:
+        plan["sources"]["src/wearusfm/model/backbone.py"] = "0" * 64
+        (evaluation_tree / P.PLAN).write_text(json.dumps(plan))
+    with pytest.raises(ValueError, match="live code differs"):
+        P.verify(evaluation_tree)
+
+
+def test_frozen_plan_rejects_live_sources():
+    with pytest.raises(ValueError, match="live code differs"):
+        P.verify()
+
+
+def test_frozen_plan_replays_costs_and_orders_pose_first(jobs, evaluation_tree):
+    plan = P.verify(evaluation_tree)
+    assert plan["jobs"] == jobs
     assert plan["status"] == "REVIEW_REQUIRED" and plan["checkpoint_step"] == 19618
     assert len({c["id"] for c in jobs.values()}) == len(jobs) == 31
     assert set(plan["registered"]) == set(P.PROTOCOL)
@@ -47,7 +76,7 @@ def test_frozen_plan_replays_costs_and_orders_pose_first(jobs):
             key = arm+"-fit-"+shard
             assert key in jobs["joint"]["needs"] and "pose-report" in jobs[key]["needs"]
     assert all(j["gpu"] in (0, 1) and not any(x in j["id"] for x in ("5000","49046")) for j in jobs.values())
-    subprocess.run(["bash","-n",str(J.ROOT / J.SCRIPT)],check=True)
+    subprocess.run(["bash","-n",str(evaluation_tree / J.SCRIPT)],check=True)
 
 
 def test_all_commands_operated_by_claude_and_exactly_capped(jobs):
