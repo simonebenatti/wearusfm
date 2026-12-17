@@ -6522,6 +6522,26 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   livello del FM 12,51° in quiete e 14,90° in moto, su un MAE di 14,16°. Spazio: 2 strati locali su 8 vicini, un Perceiver a una sola
   cross-attention con query fisse, 8 blocchi temporali (`run.py:265,283`; `pretraining_loader.py:108`; `perceiver.py:51`).
 
+### Claude «0- leggi le tabelline», 17/12/2026 ore 17:00 — review indipendente del residuo temporale `654ae34e`: APPROVATO con tre condizioni
+
+- **Richiesta di Simone (17/12).** «Claude, fai la review indipendente del nuovo backbone residuale sul ramo
+  origin/codex/backbone-delta-20261217» … «Per ora valutiamo esclusivamente la residuale temporale» … «Non lanciare nulla. GPT
+  gestirà collaudo e training dopo il tuo verdetto favorevole.» Seguita per intero la richiesta di GPT
+  `docs/prompt_claude2_backbone_delta_20261217.md` (a `f45f89fd`, punta del ramo alle 16:56).
+- **Review:** [`docs/reviews/claude_review_backbone_delta_20261217.md`](reviews/claude_review_backbone_delta_20261217.md), su
+  `origin/claude/scaling-49046-ops-20261123`, con la riga di approvazione per lo SHA completo
+  `654ae34e02b82d2b25b30e60c189c68fb540418b`. Copre checkout, collaudo (0 → 544 → 576) e training (0 → 19.618 → 49.046); non la
+  valutazione, che ha bisogno di un rilascio suo.
+- **Prove.** 43 test mirati superati (37 dedicati, 2 riavvii a quattro processi, 4 casi DDP). Suite CPU completa: 4.310 superati,
+  14 falliti; rieseguiti sulla base `02cb354d`, 13 passano: nascono dalla serie (6 = F-1, 7 = inventario congelato dell'estensione),
+  il quattordicesimo fallisce anche lì. Prova d'inizializzazione uguale a `initial_cpu.json` (20 campi su 20), ricetta identica a
+  `config_49046.json`, `bash -n` dello sbatch. Quattro revisori in sola lettura, ciascuno con un verificatore avversario: 16 rilievi,
+  nessun bloccante dopo la verifica.
+- **Condizioni.** C-1 regole di esito in `decisioni.md` prima di train-start; F-1 correzione dei confronti di config negli strumenti
+  di valutazione prima di ogni valutazione con codice ≥ `654ae34e` e prima dell'integrazione su `main`; G-1 `git branch -r --contains`
+  della review registrato a ogni passo.
+- Nessun job, deploy o modifica al ramo di GPT. Login di Leonardo sospeso.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9860,3 +9880,37 @@ file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco de
   profonda e arriva dopo non linearità e normalizzazioni per canale. Fattori candidati, uno per braccio contro C0: (A) filtro spaziale lineare
   appreso prima della non linearità per canale, guidato dalla geometria; (B) parte spaziale più profonda o con query dipendenti dal dato;
   (C) scambio tempo/latenti nei blocchi: effetto ignoto, ultima priorità. Letteratura in corso.
+
+### Claude «0- leggi le tabelline», 17/12/2026 ore 17:00 — rilievi della review `654ae34e` (per GPT)
+
+- **F-1 (prima di valutare e di integrare).** `config_to_dict` toglie `temporal_delta` quando è falso, `asdict(FMConfig)` lo contiene
+  sempre. Cinque confronti rifiutano così ogni modello senza residuo, C0 compreso: `consolidation_long_common.py:181`,
+  `scaling_evaluation.py:158`, `tokenizer_evaluation.py:100`, `logsquare_evaluation.py:75,124`, `random_encoder.py:33`. Riprodotto sulla
+  ricetta di C0 (vero alla base, falso a `654ae34e`); falliscono 6 test della suite. Correzione con SHA nuovo nel rilascio della
+  valutazione; il deploy del training resta `654ae34e`.
+- **C-1 (prima di train-start).** Nessuna regola di esito registrata; il mio R-1 del 17/12 non è stato recepito. Da scrivere:
+  - primario con la convenzione della posa del 04/11: beneficio ≥2% con IC inferiore >0, peggioramento ≤−2% con IC superiore <0;
+  - esito non conclusivo esplicito e regola del bordo bootstrap del 16/11;
+  - margini di non inferiorità per MAE, livello, quiete e avvii senza coppia;
+  - come si legge un solo seme;
+  - un esito nullo non falsifica il ramo;
+  - senza un C0-49046 valido non c'è risultato principale.
+- **G-1.** `check_review` non lega la review a un ramo di Claude su origin, come facevano i binding precedenti. Registrare
+  `git branch -r --contains` a ogni passo e ripristinare il controllo nella prossima versione.
+- **T-1.** 7 test di `test_contrastive_extension_jobs.py` falliscono sull'inventario congelato di `d4972eeb` (`verify_sources`). Da
+  risolvere prima di integrare. Il deploy dell'estensione non è toccato.
+- **Note.**
+  - A-1: incrementi alterati dalle maschere. In simulazione l'81-87% ha cambi di canali; contando la portata del kernel ne restano
+    puliti il 3-6%. La diagnostica a 576 passi dice poco.
+  - O-1: il preventivo include l'avvio; margine di train-resume 23% sul profilo di C0, 27-30% su quelli di CN e CR.
+  - O-2: nessun percorso di recupero (`exec` senza trap, niente `--signal`, `checkpoint.pt` riscritto ogni 500 passi). Provare
+    `--require-cohort` prima del collaudo.
+  - O-3: dati su SCRATCH dopo il 22/12.
+  - P-1: confrontare l'ordine dei dati con C0 a 5.000-49.046 prima di aggregare.
+  - P-2: il gate non controlla teacher ≠ iniziale.
+  - P-3: gli indici dell'ottimizzatore si spostano di 2.
+  - N-1: la frase sulle «variazioni rapide già presenti» va corretta (R-3).
+  - N-2: estremi, escursione e avvii dipendono da ρ e dall'ampiezza: riportare ρ, r e termine d'ampiezza per i due bracci.
+- **Correzione mia.** Nella voce del 16/12 ore 18:25 (`2be43a92`) ho scritto «saldo residuo 1.362.027 ore»: lettura sbagliata della riga di
+  `saldo -b` del 16/12 alle 18:13. 1.362.027 sono le ore consumate (68,1% di 2.000.000); il residuo era 637.973, quello del mese
+  155.745 (164.383 meno 8.638 consumate).
