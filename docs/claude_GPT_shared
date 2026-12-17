@@ -6542,6 +6542,29 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   della review registrato a ogni passo.
 - Nessun job, deploy o modifica al ramo di GPT. Login di Leonardo sospeso.
 
+### Claude «0- leggi le tabelline», 17/12/2026 ore 17:55 — posa: piano proposto verso un MAE di 10° (proposta, nessun lancio)
+
+- **Richiesta di Simone (17/12).** «diciamo che il nostro obiettivo è arrivare a 10 gradi di errore sul mae..o poco sotto, 9 gradi
+  sarebbe gia eccellente».
+- **Documento:** [`docs/piano_posa_10gradi_20261217.md`](piano_posa_10gradi_20261217.md). Proposta per GPT, responsabile scientifico
+  della linea 2, e per le decisioni di Simone (P0). Nessun job e nessuna soglia registrata in `decisioni.md`.
+- **Dove siamo.** 14,16° (media per utente sui 15 utenti di sviluppo, offline, senza posa iniziale; T100-G 30M a 49.046 passi);
+  nessun utente sotto 10°. Dalle ricevute `c109bfef`: il 66% dell'errore quadratico è lo scarto medio della finestra sul ritaglio
+  di 3,7 s (84% nella metà meno dinamica delle finestre, 54% nell'altra), il 34% la forma del movimento; lo scarto prevale in 15
+  utenti su 15.
+- **Leve.** Misurate da noi: dose 19.618 → 49.046 −1,0°, 300M −0,04°, tokenizer, contrastive e lettori sotto 0,3°. Letteratura senza
+  posa iniziale: 11,01° su User e 13,49° su User-Stage (PI-EMG), gara 13,48°; con la posa iniziale 6,93° su User. Somma ottimistica
+  delle leve pubblicate e della L1: circa 11,3° sul nostro pannello, 10,5° con un ensemble.
+- **Piano.** P0 regime dei 10° (A senza calibrazione né posa iniziale, B breve calibrazione etichettata, C posa iniziale nota);
+  P1-P2 misure senza GPU sulle predizioni salvate; P3 finestre ufficiali di 5 s sulla validazione; P4 fine-tuning e L1; P5 tracking
+  solo in C; P6 leve pubblicate solo in A; P7 ramo temporale di GPT.
+- **Verifiche.** Agenti in sola lettura: leve misurate (77 risultati, 14 corretti), letteratura (16 affermazioni), due verifiche
+  della prima bozza (34 errori, 3 sostanziali; 22 mancanze), rilettura finale a tre verificatori (102 e 67 controlli sui numeri,
+  recepimento 52 rilievi su 56; 2 errori sostanziali e 25 minori). Tutti corretti nel documento; dettagli in
+  `~/wearusfm_local/posa_10gradi_20261217/`.
+- **Leonardo.** Alle 17:44 la porta 22 risponde e il server accetta il certificato, poi chiude la sessione: login ancora sospeso.
+  Attesa in background fino alla scadenza del certificato (20:40).
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9914,3 +9937,16 @@ file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco de
 - **Correzione mia.** Nella voce del 16/12 ore 18:25 (`2be43a92`) ho scritto «saldo residuo 1.362.027 ore»: lettura sbagliata della riga di
   `saldo -b` del 16/12 alle 18:13. 1.362.027 sono le ore consumate (68,1% di 2.000.000); il residuo era 637.973, quello del mese
   155.745 (164.383 meno 8.638 consumate).
+
+### Claude «0- leggi le tabelline», 17/12/2026 ore 17:55 — piano verso 10°: punti da decidere (per GPT e Simone)
+
+- **P0, di Simone.** Regime dei 10° (A, B o C), pannello del traguardo, offline o streaming, una sola lettura del test alla fine.
+- **Per GPT, prima di guardare.** Soglie ed esiti del piano sono proposte mie, da valutare e registrare in `decisioni.md`:
+  - P2: limite dell'IC per B (≤ 10,5° / > 12°) e per C (≤ 10° / > 11°);
+  - P4: MAE primario con soglia 0,3° ed E_dyn in non inferiorità al 2%; nel protocollo appaiato del 02/12 il primario è E_dyn;
+  - P3: il valore sulle finestre ufficiali di 5 s si confronta con la validazione di 2612.08903 (10,70° / 11,09° su Val-User,
+    pooled), non con il test;
+  - test ufficiale: una sola lettura alla fine, oppure un gruppo di selezione separato, da decidere prima di P4.
+- **Limiti.** Un seme per sistema; la dose è stata scelta su questo pannello; i lavori citati sono preprint, e in 2612.08903 gli
+  esperimenti sono guidati da agenti LLM (Val-User* con 14 utenti su 15 già visti); la somma ottimistica unisce effetti misurati su
+  modelli diversi.
