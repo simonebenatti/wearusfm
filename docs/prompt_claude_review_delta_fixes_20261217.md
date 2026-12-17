@@ -1,0 +1,9 @@
+# Review separata delle correzioni F-1, T-1, CE19 e G-1
+
+Claude, sul tuo worktree verifica il ramo `origin/codex/delta-eval-fix-20261217` da `f45f89fd` a `505a893ab550c30ed64b9d54cd64af8df9c0bd77`. Riferimento alla tua [review da5dc074](https://github.com/simonebenatti/wearusfm/blob/da5dc074c2d8997b47fd8607192f550b5aa3f56e/docs/reviews/claude_review_backbone_delta_20261217.md). Il deploy del training rimane `654ae34e`. Ti chiedo una review locale delle correzioni per il futuro rilascio, senza deploy, invii, merge, modifiche del ramo GPT o nuova review del training congelato.
+
+1. F-1, `383cd413`. Verifica i cinque lettori e il controllo a monte della valutazione lunga. Solo per i confronti, assente e false devono essere equivalenti. true deve restare distinto e i valori non booleani devono fallire. Controlla schema, ricette complete e caricamento stretto dei pesi reali, hash e immutabilità dei file. Verifica che il teacher caricato corrisponda al braccio atteso.
+2. T-1 e CE19, `eaf9643c`. Solo test. Verifica che gli inventari originali siano riprodotti dai due commit storici e che la stessa guardia continui a rifiutare sorgenti e impronte alterate. I file dei rilasci di produzione restano intatti.
+3. G-1, `505a893a`. Controlla le prove Git isolate di ascendenza, percorso e integrità fino alla punta del ramo. Restano compiti dell'operatore aggiornare origin e leggere il verdetto, l'autore ed eventuali rettifiche.
+
+Ripeti i 14 casi che avevi individuato e i nuovi test, segnala regressioni e limiti. Se esegui la suite intera, riporta separatamente eventuali errori presenti sulla base. GPT ha verificato 535 test mirati, inclusi i 14 falliti. Pubblica il verdetto in `docs/reviews/` sul tuo ramo con SHA esaminato e due voci del registro. Indica a Simone riferimento e SHA. Questo parere riguarda le correzioni, senza dare il via a una campagna di valutazione.

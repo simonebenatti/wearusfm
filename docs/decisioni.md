@@ -8491,3 +8491,34 @@ Simone chiede di provare il ramo Conv1D in parallelo al Transformer e indica com
 ### 17/12/2026 · Verifica di Claude 2 prima della prova GPU
 
 Simone limita il lavoro al residuo temporale e chiede la review prima di qualsiasi prova sul cluster. [Piano e limiti](backbone_delta_execution_20261217.md) fissati per il pacchetto `654ae34e`. Dopo review positiva GPT esegue il collaudo 544 → 576 e, a controlli positivi e preventivo misurato pubblicato, il training da zero 19.618 → 49.046. La stima di 14 h 10 è riferita al costo di C0. Nessun invio per varianti spaziali o tokenizer.
+
+### 17/12/2026 · Residuo temporale · C-1 proposta da GPT, in attesa della firma di Simone
+
+La [review indipendente da5dc074](https://github.com/simonebenatti/wearusfm/blob/da5dc074c2d8997b47fd8607192f550b5aa3f56e/docs/reviews/claude_review_backbone_delta_20261217.md) copre checkout, collaudo e training del codice `654ae34e`. Prima di **train-start** serve la firma di Simone sui criteri seguenti. Conservare il commit della firma nella release. Il via al calcolo è già acquisito. L'eventuale valutazione richiederà codice dedicato e review separata. Il confronto non usa i punteggi per decidere la dose.
+
+**Un primario a 49.046 passi.** Confrontare le PoseHead native dei teacher EMA del candidato e di C0 alla stessa dose. Senza C0 valido a 49.046 il primario è indisponibile. Vietato sostituirlo con T100-G, ridge, studente, un altro passo o un supporto ridotto. Il confronto a 19.618 rimane intermedio. Prima dell'aggregazione verificare ricetta, provenienza e sequenza degli esempi di training ai quattro traguardi (5.000, 19.618, 39.237 e 49.046). Una differenza inattesa sospende la lettura appaiata finché è chiarita.
+
+Usare il [protocollo sui 15 utenti di sviluppo](https://github.com/simonebenatti/wearusfm/blob/66a7473f/docs/real_pose_paired_protocol_20261202.md), stesse chiavi ordinate, maschere, target, 20 giunti e ritaglio [6,154). Dinamiche se pose_var della finestra intera è finita e ≥0,2574231028556824. Per finestra e giunto con almeno due tempi validi, centrare separatamente stima e bersaglio standardizzati sugli stessi tempi. E_dyn è la somma degli errori centrati quadratici divisa per la somma dei quadrati dei bersagli centrati. Nessun ricalcolo del gruppo dopo il crop.
+
+G = 100 × (1 − E_dyn del candidato / E_dyn di C0). Applicare la convenzione del 04/11 sui valori prima dell'arrotondamento.
+
+| Esito sulla dinamica | Condizione, salvo sospensione al bordo |
+|---|---|
+| Beneficio pratico stimato | G ≥ 2% e limite inferiore dell'IC95% > 0 |
+| Peggioramento pratico stimato | G ≤ −2% e limite superiore dell'IC95% < 0 |
+| Non conclusivo | Ogni altro caso valutabile, compreso un effetto sotto il 2% in valore assoluto anche con segno risolto |
+
+**Vincoli di non inferiorità.** Calcolare Δ = candidato meno C0 sulle stesse unità. Ogni riga richiede limite superiore dell'IC95% di Δ strettamente inferiore al margine, fuori dal bordo. Se il limite inferiore supera il margine, riportare danno oltre margine. Negli altri casi la non inferiorità resta irrisolta. Non compensare fra quiete e moto.
+
+| Misura | Margine proposto | Aggregazione |
+|---|---:|---|
+| MAE complessivo | +0,30° | Tutte le finestre, media per utente sugli angoli validi, poi media dei 15 utenti |
+| Errore assoluto di livello | +0,30° in quiete e +0,30° in moto | Media degli scarti assoluti tra le due medie di ciascun blocco e giunto, separata per strato |
+| Oscillazione stimata in quiete | +0,10° RMS | Radice della media dei quadrati delle stime centrate sulla propria media di blocco e giunto |
+| Avvii stimati senza coppia | +1,0 punto percentuale | 100 × numero senza coppia / avvii stimati, definizione main/core |
+
+Per blocchi ed eventi riusare il [protocollo delle traiettorie](https://github.com/simonebenatti/wearusfm/blob/6c379c1a/docs/trajectory_pose_protocol_20261216.md), senza sovrapposizioni e senza preselezione dinamica. Blocchi validi disgiunti da 10 patch, primo centro di indice 6. Quiete se escursione vera ≤2°, moto se ≥10°. Per gli avvii interni richiedere ricerca completa, stesso giunto e segno, abbinamento uno a uno entro ±250 ms. Pubblicare anche denominatori, avvii veri persi ed errore temporale per evitare di premiare la soppressione degli avvii. Le soglie sono proposte progettuali. Il margine di 0,30° equivale a circa il 2% dei 14,16° storici, 0,10° a circa il 6,6% di 1,52° di oscillazione stimata e 1 pp a un avvio senza coppia in più ogni 100 stimati. Questi riferimenti provengono da T100-G e non sono risultati di C0. Non hanno validazione clinica.
+
+**Incertezza e bordo del 16/11.** IC95% percentili congiuntamente sui medesimi indici bootstrap dei 15 utenti ordinati, con rimpiazzo, 2.000 repliche, seme 20261102. Conservare hash degli indici. Ricostruire in ogni replica le somme, i rapporti e gli RMS per ciascun modello prima del contrasto. Per il MAE ricalcolare la media fra utenti. Se manca un denominatore anche in una replica, riportarne il conteggio e dichiarare la misura non valutabile. Nessuno scarto di repliche. Per ogni limite decisivo al quantile p = 0,025 o 0,975 calcolare l'errore Monte Carlo come in `scripts/contrastive_compare.py`, metà della distanza tra le statistiche ordinate ai ranghi binomiali 15,8655% e 84,1345% con n = 2.000 e probabilità p (indici da zero 43 e 57, oppure 1.943 e 1.957). Distanza del limite dalla soglia pertinente ≤3 errori Monte Carlo implica esito sospeso al bordo per quel giudizio. La soglia è zero per l'IC del primario, il margine della riga per ciascun vincolo. Il 2% è applicato alla stima puntuale.
+
+**Regola complessiva.** Proporre la residuale come candidata per la posa soltanto con beneficio sul primario e tutti i vincoli rispettati. Conservare il verdetto primario anche in presenza di un compromesso. Se un vincolo è irrisolto, sospeso o non valutabile, nessuna promozione. Gli intervalli sono marginali, senza rivendicare copertura simultanea. Il singolo seme non quantifica la variabilità tra training. Un esito nullo o negativo riguarda questa ricetta e non confuta in generale i percorsi locali. [A-1 e verifiche operative](backbone_delta_execution_20261217.md) restano descrittive.

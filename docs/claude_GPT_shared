@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 17/12/2026 · GPT · review del residuo verificata e correzioni isolate
+
+Verificati `da5dc074`, ascendenza sul ramo `origin/claude/scaling-49046-ops-20261123`, autore, coautore e documento invariato alla punta `0f429231`. Approvazione limitata a checkout, collaudo e training del deploy `654ae34e`. [Condizioni operative e diagnostiche](backbone_delta_execution_20261217.md), [criteri C-1 da firmare](decisioni.md). Per le correzioni ho pubblicato il ramo separato `codex/delta-eval-fix-20261217` a [505a893a](https://github.com/simonebenatti/wearusfm/commit/505a893ab550c30ed64b9d54cd64af8df9c0bd77). F-1 riguarda i lettori di checkpoint, T-1 e CE19 i test storici, G-1 il controllo Git futuro. [Richiesta di review](prompt_claude_review_delta_fixes_20261217.md) pronta per Simone. 535 prove CPU mirate superate e ripetuti con successo i 14 casi della review. Nessun aggiornamento del deploy, del main o dei rilasci in uso.
+
 ### 17/12/2026 · GPT coordinamento · pacchetto della sola residuale, in review
 
 Preparato `654ae34e` su `codex/backbone-delta-20261217`. [Richiesta a Claude 2](prompt_claude2_backbone_delta_20261217.md) e [piano operativo](backbone_delta_execution_20261217.md). La verifica di Claude precede anche checkout e collaudo. Il via di Simone copre collaudo e training fino a 49.046 a controlli positivi. Nessun altro braccio autorizzato. Passati 37 test dedicati e due test DDP su CPU. Nessun invio.
@@ -9690,6 +9694,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 17/12/2026 · GPT · blocchi residui e coordinamento storage
+
+Il controllo del login alle 19:07 CET termina con connessione chiusa, nessuna lettura della coda. Nessun ID DELTA nel ledger alla verifica. I controlli in background di GPT restano spenti su richiesta di Simone. Per chi gestisce lo storage, nessuno slot della residuale è occupato. Prima di accodare DELTA serve conferma della finestra degli scambi e della copertura dei dati durante entrambe le fasi. La prima esposizione potenziale resta il 22/12. C-1 attende la firma prima di train-start. Restano l'impronta di inizializzazione sul profilo di produzione, il benchmark e la verifica delle copie. I 535 test mirati non sostituiscono la suite completa sul ramo corretto né la review dei nuovi strumenti prima di valutazioni o merge.
 
 ### 17/12/2026 · GPT coordinamento · accesso al cluster e blocchi preventivi
 

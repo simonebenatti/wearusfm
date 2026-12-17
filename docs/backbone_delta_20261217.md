@@ -1,6 +1,6 @@
 # Ramo temporale locale per la posa a 49.046 passi
 
-**17 dicembre 2026 · Candidato scientifico verificato su CPU.** Codice `8dbc1552`, base `02cb354d`. Simone ha scelto il risultato a **49.046 aggiornamenti**. La lettura a 19.618 è intermedia. I punteggi intermedi non cambiano la durata né selezionano una versione. Restano i controlli tecnici su Leonardo e la review del pacchetto operativo. Nessun invio.
+**17 dicembre 2026 · Candidato scientifico verificato su CPU.** Codice `8dbc1552`, base `02cb354d`. Simone ha scelto il risultato a **49.046 aggiornamenti**. La lettura a 19.618 è intermedia. I punteggi intermedi non cambiano la durata né selezionano una versione. Claude ha approvato il pacchetto operativo `654ae34e` con [condizioni e controlli](backbone_delta_execution_20261217.md). La proposta C-1 in [decisioni](decisioni.md) attende firma prima del training. Nessun invio.
 
 ## Confronto
 
@@ -19,11 +19,13 @@ La [lettura della ridge a 19.618](../results/infra/contrastive_targets_20261118/
 
 ## Intervento e ipotesi
 
-La [diagnostica delle traiettorie](https://github.com/simonebenatti/wearusfm/blob/6c379c1a/results/infra/trajectory_pose_20261216/README.md) trova estremi compressi e instabilità in quiete. Il nuovo percorso prova a far arrivare alla rappresentazione finale le variazioni rapide già presenti in uscita dal Perceiver. La diagnosi non identifica lo strato responsabile.
+La [diagnostica delle traiettorie](https://github.com/simonebenatti/wearusfm/blob/6c379c1a/results/infra/trajectory_pose_20261216/README.md) trova estremi compressi e instabilità in quiete. La diagnosi non identifica lo strato responsabile. La ridge istantanea storica all'uscita del Perceiver dà E_dyn 1,032. Resta da capire se addestrare un lettore locale non lineare insieme al resto del modello permetta di estrarre o apprendere variazioni rapide utili.
 
 Per ciascuno dei 64 latenti si calcolano gli ultimi tre incrementi, da t−3 a t. I quattro centri distano complessivamente 75 ms. I filtri sono condivisi fra latenti e campioni. La [Conv1D](../src/wearusfm/model/backbone.py) combina 384 ingressi su tre incrementi in 64 uscite, poi GELU e una proiezione lineare 64 → 384. Nessun bias. La proiezione finale parte a zero. Il contributo si somma all'uscita degli otto blocchi globali prima della LayerNorm finale. La testa di posa continua a leggere la media dei latenti per prevedere 20 angoli. Anche il decoder e i lettori ricevono il backbone modificato.
 
 Un ingresso costante dà correzione nulla. Padding, intervalli di posizione e istanti privi di canali visibili interrompono il supporto. Per le prime tre patch e fino a quattro istanti consecutivi validi lavora solo il percorso globale. L'ultima patch può ricevere la correzione senza ulteriori patch future. Il tokenizer centrato e il Transformer bidirezionale mantengono il contesto offline. La latenza del [replay](https://github.com/simonebenatti/wearusfm/blob/56e0008c/results/infra/pose_streaming_20261216/README.md) è una questione distinta.
+
+I quattro centri con finestra da 100 ms coprono nominalmente 175 ms, da −125 a +50 ms attorno all'ultimo centro. Il [front-end](../src/wearusfm/model/frontend.py) include anche 100 ms di contesto per lato per l'anti-aliasing. La porzione di segnale potenzialmente letta arriva così da −225 a +150 ms, a meno di bordi e campioni azzerati. I 175 ms non sono un limite rigido alla dipendenza dal segnale. La latenza del sistema intero non è ricavabile da questi intervalli.
 
 ## Come leggere il risultato
 
