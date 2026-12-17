@@ -306,6 +306,9 @@ def with_spectral_branches(cfg: RunConfig, kinds: tuple[str, ...], *, weight: fl
 
 def config_to_dict(cfg: RunConfig) -> dict:
     value = asdict(cfg)
+    if not cfg.model.temporal_delta:
+        # Keep the exact serialized recipes of the frozen control and older runs.
+        del value["model"]["temporal_delta"]
     if value["contrastive"] is None:
         del value["contrastive"]
     return json.loads(json.dumps(value, default=list))

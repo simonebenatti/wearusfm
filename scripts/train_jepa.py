@@ -91,6 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--jepa-region-target", action="store_true",
                     help="target JEPA per regione nascosta (media del teacher sulla maschera estratta) invece che per token: R2 del pilot degli "
                          "obiettivi; default per token")
+    ap.add_argument("--temporal-delta", action="store_true",
+                    help="aggiunge al backbone un residuo locale sulle differenze temporali del Perceiver")
     ap.add_argument("--tokenizer-activation", choices=["identity", "gelu"], default=None,
                     help="attivazione dopo i filtri temporali apprendibili e il gain, prima della proiezione; default identity storico")
     ap.add_argument("--tokenizer-logsquare", action="store_true",
@@ -212,6 +214,8 @@ def build_config(args, error=None) -> "R.RunConfig":
             fail(f"--ms-fast-window-ms: {e}")
     if getattr(args, "jepa_region_target", False):
         cfg = replace(cfg, jepa=replace(cfg.jepa, region_target=True))
+    if getattr(args, "temporal_delta", False):
+        cfg = replace(cfg, model=replace(cfg.model, temporal_delta=True))
     if getattr(args, "tokenizer_activation", None) is not None:
         cfg = replace(cfg, model=replace(cfg.model, tokenizer_activation=args.tokenizer_activation))
     if getattr(args, "tokenizer_logsquare_eps", None) is not None and not getattr(args, "tokenizer_logsquare", False):

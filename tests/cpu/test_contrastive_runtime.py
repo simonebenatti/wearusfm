@@ -205,10 +205,13 @@ def _spawn_bounded(world, store, cfg, init, batch, output):
                 process.join(timeout=5)
 
 
-@pytest.mark.parametrize("arm,world", [("CN", 2), ("CR", 2), ("CR", 4)])
+@pytest.mark.parametrize("arm,world", [("CN", 2), ("CR", 2), ("CR", 4), ("C0", 4)])
 def test_global_full_model_gradients_match_ddp_with_rank_without_pose(tmp_path, arm, world):
     root, manifest, pose_root = _pose_setup(tmp_path)
     cfg = _config(pose_root, arm)
+    if arm == "C0":
+        cfg = replace(cfg, model=replace(cfg.model, temporal_delta=True, window_ms=100., tokenizer_activation="gelu",
+                                          grad_checkpoint=True), jepa=replace(cfg.jepa, masked_loss_radius=0))
     cfg = replace(cfg, contrastive={**cfg.contrastive, "grad_every": 1},
                   loader=replace(cfg.loader, min_window_s=1., max_window_s=4.))
     # Full population of physical windows, with some valid pose labels removed
@@ -224,6 +227,9 @@ def test_global_full_model_gradients_match_ddp_with_rank_without_pose(tmp_path, 
     torch.manual_seed(0)
     init = attach_contrastive_head(WearUsFM(cfg.model)).double().state_dict()
     reference = _global_update(cfg, init, batch, R.DistContext())
+    if cfg.model.temporal_delta:
+        assert reference["grads"]["backbone.temporal_delta.out.weight"].abs().sum() > 0
+        assert "backbone.temporal_delta.conv.weight" in reference["grads"]
     output = tmp_path / "ddp"
     output.mkdir()
     _spawn_bounded(world, str(tmp_path / "store"), cfg, init, batch, str(output))

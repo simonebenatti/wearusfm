@@ -72,8 +72,11 @@ class FMConfig:
     tokenizer_activation: str = "identity"
     tokenizer_logsquare: bool = False
     tokenizer_logsquare_eps: float = 1e-3
+    temporal_delta: bool = False  # residual Conv1d on consecutive Perceiver increments
 
     def __post_init__(self) -> None:
+        if not isinstance(self.temporal_delta, bool):
+            raise ValueError("temporal_delta deve essere bool")
         if not isinstance(self.tokenizer_activation, str) or self.tokenizer_activation not in ("identity", "gelu"):
             raise ValueError("tokenizer_activation deve essere identity o gelu")
         validate_logsquare(self.tokenizer_logsquare, self.tokenizer_logsquare_eps, self.tokenizer_activation)
@@ -172,7 +175,7 @@ class WearUsFM(nn.Module):
         self.identity = ChannelIdentity(cfg.dim, muscle_dropout=cfg.muscle_dropout)
         self.local = LocalEncoder(cfg.dim, cfg.n_heads, cfg.local_layers)
         self.pool = PerceiverPooling(cfg.dim, cfg.n_heads, cfg.k_latents)
-        self.backbone = TemporalBackbone(cfg.dim, cfg.n_heads, cfg.backbone_layers)
+        self.backbone = TemporalBackbone(cfg.dim, cfg.n_heads, cfg.backbone_layers, temporal_delta=cfg.temporal_delta)
         self.decoder = QueryDecoder(cfg.dim, cfg.n_heads, cfg.decoder_layers)
         self.anchor_heads = AnchorHeads(cfg.dim, cfg.n_bands, multiscale=cfg.multiscale_anchor)
         self.rvq_head = RVQHead(cfg.dim, cfg.rvq_codes) if cfg.rvq_codes else None

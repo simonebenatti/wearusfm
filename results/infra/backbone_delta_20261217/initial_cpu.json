@@ -1,0 +1,37 @@
+{
+  "scope": "CPU synthetic, update 0",
+  "torch": "2.14.0",
+  "seed": 0,
+  "c0_recipe_sha256": "82a050400f690565738b9e6a9391a6e17f3858ca30e94e7af2e548b5f164de17",
+  "only_change": "model.temporal_delta=True",
+  "candidate_recipe_sha256": "9928fb826f2f24a4232c2e310f5c22849ed8311da69e657852bbb32a8d16d048",
+  "primary_step": 49046,
+  "intermediate_step": 19618,
+  "decay_start": 39237,
+  "trainable_tensors": [
+    270,
+    272
+  ],
+  "cpu_rng_equal": true,
+  "z_bitwise_equal": true,
+  "z_shape": [
+    1,
+    40,
+    64,
+    384
+  ],
+  "c0_initial_sha256": "c432361037117c5c88587d7e4e384edfa2787526e5e50128d349a88ba227b72f",
+  "delta_shared_sha256": "c432361037117c5c88587d7e4e384edfa2787526e5e50128d349a88ba227b72f",
+  "delta_initial_sha256": "9676884aa26d792c2af175a71bc1aeb28f8123d9a051c4ac034e36cd2b08a268",
+  "cohort_initial_sha256": "ba8a86579992a0eeb2a8072c67eef30b699465ad091671b50123c0073173fa2f",
+  "matches_leonardo_initial": false,
+  "parameters_with_projector": {
+    "C0": 28559133,
+    "candidate": 28657437,
+    "added": 98304
+  },
+  "added_state_keys": [
+    "backbone.temporal_delta.conv.weight",
+    "backbone.temporal_delta.out.weight"
+  ]
+}
