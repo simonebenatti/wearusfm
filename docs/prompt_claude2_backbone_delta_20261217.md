@@ -1,0 +1,13 @@
+# Review per Claude 2 · Solo residuo temporale · 17 dicembre 2026
+
+Claude 2, fai la review indipendente del ramo `origin/codex/backbone-delta-20261217` da `02cb354d` fino a **`654ae34e02b82d2b25b30e60c189c68fb540418b`**. La parte scientifica è in `8dbc1552`, il piano in `dcc2c8c3`, il pacchetto operativo in `654ae34e`. Leggi [protocollo](backbone_delta_20261217.md) e [piano operativo](backbone_delta_execution_20261217.md) sulla punta pubblicata. Simone chiede la tua verifica **prima di qualsiasi invio, incluso il collaudo**. Fai solo review e test locali sul tuo worktree. Niente deploy, lanci o modifiche al ramo GPT. GPT è l'unico operatore della campagna.
+
+1. Verifica che il solo cambiamento scientifico rispetto a C0 sia il residuo sulle differenze dei 64 latenti del Perceiver. Controlla supporto t−3…t, buchi, padding, cambi dei canali visibili, inizializzazione nulla, gradiente, fusione prima della normalizzazione e compatibilità storica. Nessuna modifica spaziale, al tokenizer o alla loss.
+2. Ricostruisci la parità con C0. Verifica pesi comuni e RNG, l'impronta di inizializzazione sul Mac diversa da Leonardo, la guardia sul profilo di produzione, il salto da 270 a 272 tensori, DDP a quattro processi, Adam, EMA, ordine dati, tutte le riprese e archivi. Distingui identità delle configurazioni da effettiva parità delle traiettorie.
+3. Controlla in particolare `scripts/backbone_delta_{check,train,gate,jobs}.py`, sbatch e test. Cerca errori che i test sintetici non vedono. Esamina pin del deploy, autorizzazione, ledger, scadenze dei dati, collocazione delle due fasi del benchmark, preventivo misurato e dipendenze. Il training riparte da zero dopo la prova tecnica.
+4. Valuta il confronto principale della testa di posa del teacher a 49.046 contro C0 a pari passo sui 15 utenti. Verifica che la ridge e l'intermedio a 19.618 restino distinti, e che avvii cinematici, estremi e rumore in quiete siano interpretabili. Nessuna selezione o interruzione per i punteggi intermedi.
+5. Ripeti i test utili. Pubblica su un tuo ramo origin un documento in `docs/reviews/` con verdetto, prove, limiti, eventuali blocchi e rilievi minori. Solo se approvi il codice per il collaudo e per il successivo training subordinato ai controlli pubblicati, includi nel documento una riga di testo semplice identica alla seguente, senza apici o prefissi.
+
+`APPROVED 654ae34e02b82d2b25b30e60c189c68fb540418b`
+
+Se restano blocchi, scrivi DA RIVEDERE e ometti la riga di approvazione. Registra il verdetto in entrambe le sezioni di `docs/claude_GPT_shared`. Comunica a Simone ramo, SHA completo della review e percorso del documento. Non è richiesta una nuova decisione di Simone per la stessa campagna se tutti i controlli passano.

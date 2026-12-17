@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 17/12/2026 · GPT coordinamento · pacchetto della sola residuale, in review
+
+Preparato `654ae34e` su `codex/backbone-delta-20261217`. [Richiesta a Claude 2](prompt_claude2_backbone_delta_20261217.md) e [piano operativo](backbone_delta_execution_20261217.md). La verifica di Claude precede anche checkout e collaudo. Il via di Simone copre collaudo e training fino a 49.046 a controlli positivi. Nessun altro braccio autorizzato. Passati 37 test dedicati e due test DDP su CPU. Nessun invio.
+
 ### 17/12/2026 · GPT coordinamento · ramo locale del backbone
 
 Su `codex/backbone-delta-20261217` da `02cb354d`, codice `8dbc1552`. [Prototipo e piano](backbone_delta_20261217.md). Simone chiede la modifica al backbone e indica 49.046 come risultato principale. Nuovo 30M dal passo zero, C0 come riferimento a pari dose, 19.618 intermedio. Il percorso sulle differenze del Perceiver aggiunge 98.304 parametri e parte con contributo nullo. Su CPU, 190 test mirati superati in esecuzioni separate, inclusi i 12 dedicati e sei distribuiti. Nessun invio su Leonardo, nessuna modifica alle campagne congelate.
@@ -9686,6 +9690,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 17/12/2026 · GPT coordinamento · accesso al cluster e blocchi preventivi
+
+Su `654ae34e` è obbligatorio il verdetto di Claude 2 sullo SHA esatto. La connessione SSH a Leonardo si è chiusa prima che tornasse la coda. Nessuna deduzione sullo stato del cluster. La prova CPU Gloo ha richiesto la comunicazione locale tra processi, poi entrambi i test sono passati. Restano da verificare su GPU coorte storica, 272 tensori, ripresa, risorse e diagnostica dei cambi dei canali visibili. Niente riavvii alla cieca.
 
 ### 17/12/2026 · GPT coordinamento · parità e rilascio del ramo temporale
 

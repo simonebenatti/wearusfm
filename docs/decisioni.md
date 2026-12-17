@@ -8487,3 +8487,7 @@ Simone a GPT «ok, procedi col recupero su CPU di InfoNCE e poi dammi i risultat
 ### 17/12/2026 · Backbone con ramo temporale locale, risultato principale a 49.046
 
 Simone chiede di provare il ramo Conv1D in parallelo al Transformer e indica come risultato principale la posa a 49.046 passi. Il [piano](backbone_delta_20261217.md) si basa sul codice `8dbc1552`. La lettura a 19.618 è intermedia e non determina selezione o arresto scientifico. Per isolare il backbone, GPT sceglie il confronto con C0 a parità di dose, dati, tokenizer, testa e loss. La lettura principale usa la testa di posa nativa del teacher. Ridge e analisi degli avvii restano distinte. I tre training della linea 3 mantengono i propri piani. Il candidato ha una configurazione scientifica specifica e richiede un rilascio operativo separato.
+
+### 17/12/2026 · Verifica di Claude 2 prima della prova GPU
+
+Simone limita il lavoro al residuo temporale e chiede la review prima di qualsiasi prova sul cluster. [Piano e limiti](backbone_delta_execution_20261217.md) fissati per il pacchetto `654ae34e`. Dopo review positiva GPT esegue il collaudo 544 → 576 e, a controlli positivi e preventivo misurato pubblicato, il training da zero 19.618 → 49.046. La stima di 14 h 10 è riferita al costo di C0. Nessun invio per varianti spaziali o tokenizer.
