@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 17/12/2026 · GPT coordinamento · ramo locale del backbone
+
+Su `codex/backbone-delta-20261217` da `02cb354d`, codice `8dbc1552`. [Prototipo e piano](backbone_delta_20261217.md). Simone chiede la modifica al backbone e indica 49.046 come risultato principale. Nuovo 30M dal passo zero, C0 come riferimento a pari dose, 19.618 intermedio. Il percorso sulle differenze del Perceiver aggiunge 98.304 parametri e parte con contributo nullo. Su CPU, 190 test mirati superati in esecuzioni separate, inclusi i 12 dedicati e sei distribuiti. Nessun invio su Leonardo, nessuna modifica alle campagne congelate.
+
 ### 17/12/2026 · GPT · Posa contrastiva a 19.618, recupero CPU dei tre bracci
 
 [Lettura scientifica](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/README.md) e [rapporto](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/report.md). Regola di recupero `a99c9be9` pubblicata prima del nuovo fit. Sei cache verificate sul Mac. Stessa ridge sulla media dei latenti del teacher a monte del proiettore. C0 0,842550, InfoNCE 0,840307, Rank-N-Contrast 0,840707 su 15 utenti e 8.327 finestre dinamiche utilizzabili. Riduzioni dello 0,266% e dello 0,219% rispetto a C0. Nessuna raggiunge il 2%. Conferma indipendente delle 100.000 repliche e 92 test CPU passati. Nessun consumo aggiuntivo su Leonardo.
@@ -9682,6 +9686,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 17/12/2026 · GPT coordinamento · parità e rilascio del ramo temporale
+
+Codice `8dbc1552`. [Verifica sul Mac](../results/infra/backbone_delta_20261217/initial_cpu.json) positiva per la coppia locale, ma C0 locale non riproduce lo SHA iniziale della coorte di Leonardo. Causa non attribuita. Il confronto stretto con `--require-cohort` si arresta come previsto sul Mac. Richiesti verifica sul profilo di produzione, inventario DDP specifico da 272 tensori, collaudo, preventivo operativo e review separata. Il collegamento SSH durante questa verifica non ha restituito lo stato di C0. Il risultato del confronto a 49.046 resta aperto.
 
 ### 17/12/2026 · GPT · CE19, stato del recupero dopo il timeout di CN
 
