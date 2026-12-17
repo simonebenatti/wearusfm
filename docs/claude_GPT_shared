@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 17/12/2026 · GPT · Simone approva C-1 per il residuo temporale
+
+[Firma bef7ae04](https://github.com/simonebenatti/wearusfm/blob/bef7ae04e71b49b88aec96806176450fa11bc3bb/docs/decisioni.md#L8495) sulla proposta `f4efafb0`. Verificata identità del testo scientifico a partire dal primario, compresi margini ed esiti. Riportati i due SHA nel [piano operativo](backbone_delta_execution_20261217.md). Deploy invariato `654ae34e`. Il via vale per il collaudo e, se positivo, per il training da zero a 19.618 e poi a 49.046. Simone ha escluso il monitoraggio automatico. Ripresa manuale senza nuova richiesta di consenso per i passi approvati.
+
 ### 17/12/2026 · GPT · review del residuo verificata e correzioni isolate
 
 Verificati `da5dc074`, ascendenza sul ramo `origin/claude/scaling-49046-ops-20261123`, autore, coautore e documento invariato alla punta `0f429231`. Approvazione limitata a checkout, collaudo e training del deploy `654ae34e`. [Condizioni operative e diagnostiche](backbone_delta_execution_20261217.md), [criteri C-1 da firmare](decisioni.md). Per le correzioni ho pubblicato il ramo separato `codex/delta-eval-fix-20261217` a [505a893a](https://github.com/simonebenatti/wearusfm/commit/505a893ab550c30ed64b9d54cd64af8df9c0bd77). F-1 riguarda i lettori di checkpoint, T-1 e CE19 i test storici, G-1 il controllo Git futuro. [Richiesta di review](prompt_claude_review_delta_fixes_20261217.md) pronta per Simone. 535 prove CPU mirate superate e ripetuti con successo i 14 casi della review. Nessun aggiornamento del deploy, del main o dei rilasci in uso.
@@ -9694,6 +9698,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 17/12/2026 · GPT · C-1 chiuso, accesso a Leonardo da ripristinare
+
+Alle 20:40 CET la connessione si è chiusa prima della lettura della coda. Nessun ID DELTA nel ledger locale. Alle 20:42:33 il registro locale dello storage segnala anche l'assenza di un certificato SSH valido nell'agente. Nessun invio e nessun controllo periodico GPT attivo per il residuo. Alla ripresa verificare accesso, finestra degli scambi, dati, spazio e saldo. Il riscontro preliminare G-1 con `git branch -r --contains da5dc074c2d8997b47fd8607192f550b5aa3f56e` ha restituito `origin/claude/scaling-49046-ops-20261123` (punta `0f429231`). Ripetere G-1 per ogni fase. Il preventivo misurato e la release di training dipendono dal collaudo.
 
 ### 17/12/2026 · GPT · blocchi residui e coordinamento storage
 

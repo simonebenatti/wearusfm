@@ -1,6 +1,6 @@
 # Ramo temporale locale per la posa a 49.046 passi
 
-**17 dicembre 2026 · Candidato scientifico verificato su CPU.** Codice `8dbc1552`, base `02cb354d`. Simone ha scelto il risultato a **49.046 aggiornamenti**. La lettura a 19.618 è intermedia. I punteggi intermedi non cambiano la durata né selezionano una versione. Claude ha approvato il pacchetto operativo `654ae34e` con [condizioni e controlli](backbone_delta_execution_20261217.md). La proposta C-1 in [decisioni](decisioni.md) attende firma prima del training. Nessun invio.
+**17 dicembre 2026 · Candidato scientifico verificato su CPU.** Codice `8dbc1552`, base `02cb354d`. Simone ha scelto il risultato a **49.046 aggiornamenti**. La lettura a 19.618 è intermedia. I punteggi intermedi non cambiano la durata né selezionano una versione. Claude ha approvato il pacchetto operativo `654ae34e` con [condizioni e controlli](backbone_delta_execution_20261217.md). Simone ha [approvato i criteri C-1](https://github.com/simonebenatti/wearusfm/blob/bef7ae04e71b49b88aec96806176450fa11bc3bb/docs/decisioni.md#L8495). Ripresa manuale alla disponibilità di Leonardo.
 
 ## Confronto
 

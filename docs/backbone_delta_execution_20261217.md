@@ -59,7 +59,14 @@ Usare `REF=da5dc074c2d8997b47fd8607192f550b5aa3f56e:docs/reviews/claude_review_b
 
 **O-1 e O-3.** Il limite più stretto corrisponde a circa 1,576 s per aggiornamento per la ripresa. Sullo storico C0 il calcolo prudente è 1,285 s, margine circa 23%. Se la proiezione supera un tetto, fermare la catena senza correggere a mano la ricevuta. Per il saldo del 16/12, 1.362.027 ore erano consumate. Il residuo risultava 637.973 ore e 155.745 nel mese. Rileggere i valori prima di inviare. Lo stato storage pubblicato a `ba906dcc` non garantisce né il login né una finestra libera. Verificare con il responsabile storage lo stato degli scambi prima del checkout e di ogni invio. La prima esposizione potenziale è il 22/12. Controllare radici, checksum inclusa pose_stats, conservazione per coda e durata delle fasi e margine di spazio. Se non coperti, attendere. Nessuna riscrittura o lettura di massa per modificare date.
 
-**C-1.** Prima di train-start registrare la firma di Simone sulla proposta in [decisioni](decisioni.md). Aggiungere `criteria_commit` e `criteria_signature_commit` alla release. Verificarli su origin prima dei due invii di training. Il collaudo non prende decisioni di efficacia né usa i dati dei 15 utenti.
+**C-1.** Simone ha [approvato i criteri il 17/12](https://github.com/simonebenatti/wearusfm/blob/bef7ae04e71b49b88aec96806176450fa11bc3bb/docs/decisioni.md#L8495). Il via copre collaudo e, se positivo e nei limiti del piano, entrambi i segmenti del training. Su richiesta di Simone la ripresa si effettua in una sessione manuale, senza controlli automatici in background. Il collaudo non prende decisioni di efficacia né usa i dati dei 15 utenti.
+
+Dopo il collaudo positivo includere nella release i seguenti riferimenti e verificarli su origin prima dei due invii di training.
+
+| Campo | Commit |
+|---|---|
+| `criteria_commit` | `f4efafb01a24f9f03491f5527364c4b27ad0f92c` |
+| `criteria_signature_commit` | `bef7ae04e71b49b88aec96806176450fa11bc3bb` |
 
 ### Diagnostica A-1 prespecificata per la valutazione separata
 
