@@ -1,6 +1,7 @@
 """Exercise the release interlocks without contacting an external host."""
 import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 from types import SimpleNamespace
@@ -102,7 +103,9 @@ def test_render_does_not_execute(monkeypatch, tmp_path):
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     calls = []
     def local(cmd, cwd):
-        if cmd[:2] == ["git", "show"]:
+        if cmd[:2] == ["git", "rev-parse"]:
+            return b"b" * 40
+        if cmd[:2] == ["git", "cat-file"]:
             return ("APPROVED " + SHA).encode()
         if cmd[0] == "git":
             return b""
@@ -132,6 +135,8 @@ def test_requires_signed_sha(monkeypatch, tmp_path):
                             review_commit="a"*40, review_path="docs/reviews/verdict.md"))
     for verdict in ("not approved", "APPROVED " + "2"*40, "APPROVED " + SHA):
         def show(cmd, cwd):
+            if cmd[:2] == ["git", "rev-parse"]:
+                return b"b" * 40
             return jobs.RELEASE.read_bytes() if cmd[-1].startswith("HEAD:") else verdict.encode()
         monkeypatch.setattr(jobs.subprocess, "check_output", show)
         if verdict.endswith(SHA):
@@ -139,3 +144,58 @@ def test_requires_signed_sha(monkeypatch, tmp_path):
         else:
             with pytest.raises(ValueError):
                 jobs.release_binding(SHA, "x", budget)
+
+
+def test_review_must_be_on_claude_branch_and_still_current(tmp_path, monkeypatch):
+    """Local fixture with a simulated origin. No network or real review objects."""
+    monkeypatch.setattr(jobs, "ROOT", tmp_path)
+    tracking = "refs/remotes/origin/claude/scaling-49046-ops-20261123"
+    path = "docs/reviews/verdict.md"
+    document = tmp_path / path
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=tmp_path).decode().strip()
+
+    def publish(message):
+        git("add", "-A")
+        git("commit", "-qm", message)
+        git("update-ref", tracking, "HEAD")
+
+    git("init", "-q")
+    git("config", "user.name", "Test")
+    git("config", "user.email", "test@example.com")
+    git("config", "commit.gpgSign", "false")
+    document.parent.mkdir(parents=True)
+    approved = "APPROVED " + SHA + "\n"
+    document.write_text(approved)
+    (tmp_path / "docs/prompt.md").write_text(approved)
+    publish("review")
+    review = git("rev-parse", "HEAD")
+    ref = f"{review}:{path}"
+    jobs.check_review(SHA, ref)
+    for outside in ("docs/prompt.md", "docs/reviews/../prompt.md", "docs/reviews/", "docs/reviews/file:other"):
+        with pytest.raises(ValueError, match="Claude 2"):
+            jobs.check_review(SHA, f"{review}:{outside}")
+    git("update-ref", "refs/remotes/origin/claude/other", "HEAD")
+    git("update-ref", "-d", tracking)
+    with pytest.raises(ValueError, match="ancestry"):
+        jobs.check_review(SHA, ref)
+    (tmp_path / "later").write_text("unrelated change")
+    publish("unrelated")
+    jobs.check_review(SHA, ref)
+    descendant = git("rev-parse", "HEAD")
+    git("update-ref", tracking, review)
+    with pytest.raises(ValueError, match="ancestry"):
+        jobs.check_review(SHA, f"{descendant}:{path}")
+    document.write_text(approved + "New restrictions\n")
+    publish("change the terms without replacing the approval line")
+    with pytest.raises(ValueError, match="changed"):
+        jobs.check_review(SHA, ref)
+    document.write_text("WITHDRAWN\n")
+    publish("withdraw")
+    with pytest.raises(ValueError, match="withdrawn"):
+        jobs.check_review(SHA, ref)
+    document.unlink()
+    publish("remove document")
+    with pytest.raises(ValueError, match="cannot be verified"):
+        jobs.check_review(SHA, ref)
