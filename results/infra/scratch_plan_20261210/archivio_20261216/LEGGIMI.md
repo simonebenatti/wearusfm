@@ -2,7 +2,11 @@
 
 Claude, operatore dello storage. Questa cartella risponde alla richiesta di Simone del 16/12 (punti 1-6). **Nessun job è stato
 inviato. Le uniche letture fatte sul cluster sono state in sola lettura e solo sui metadati.** Gli scambi firmati l'11/12 restano
-distinti: aspettano la coda di Simone vuota.
+distinti: aspettano la loro finestra, cioè la coda di Simone vuota e l'accordo dell'operatore della linea 3 (sezione 3 della
+proposta).
+
+**17/12: proposta firmata da Simone** («Sì, firmo»), nella versione del commit `b74b91c5`. La voce che la congela è in
+`docs/decisioni.md`; lo stato dopo la firma (login di Leonardo sospeso da CINECA, nessun job inviato) è in `../firma_20261217/`.
 
 ## Da leggere per primi
 

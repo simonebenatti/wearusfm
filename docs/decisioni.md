@@ -8428,3 +8428,133 @@ Prove in `results/infra/scratch_plan_20261210/stato_20261214/`: lo strumento, la
 0 no), una lettura vera delle 23:44 e le prime righe delle due partenze dell'attesa (`attesa_coda_vuota_avvio_20261214.txt`).
 Due giri di rilettura in sola lettura di questa voce e dello strumento, il secondo sulle sole correzioni: nessun rilievo
 bloccante; cinque minori nel primo e quattro nel secondo, corretti (quelli del secondo senza un terzo giro).
+
+### 2026-12-17 — Storage, decisione 3: archivio A su `$WORK` e archivio B su `$FAST` FIRMATI da Simone; script, sha256, commit, elenchi, soglie, risorse e tetto congelati prima del primo invio; login di Leonardo sospeso da CINECA, nessun job inviato (Claude)
+
+Alla domanda «Firmi A e B come nella sezione 11 della proposta?» Simone risponde «Sì, firmo» (17/12/2026; il registro della
+sessione di Claude segna il messaggio alle 13:34:09). La proposta e' `results/infra/scratch_plan_20261210/archivio_20261216/PROPOSTA.md`
+nella versione del commit `b74b91c58da509357d3b43e1871f99519e78816f`, l'ultimo che la modifica; al momento della firma la punta del
+ramo `claude/temponet-db8-20261109` e' `5f66a0301d4ffe83aa50826f7a372544fc327d2d`. Il testo firmato e' quello della sezione 11, che
+Claude aveva riportato per intero nel messaggio di chiusura del turno in cui ha posto la domanda:
+
+```text
+Firmo la decisione 3 dello storage come nella proposta del 16/12
+(results/infra/scratch_plan_20261210/archivio_20261216/PROPOSTA.md):
+A) scripts/slurm/archive_scratch_to_work.sbatch, sha256 b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374:
+   39 voci (81.896 file, 61.154.001.207 byte) e pose_stats.json (7.377 byte) su $WORK/wearusfm_runs/archivio_scratch_20261216,
+   soglia 60 GiB liberi su WORK dopo ogni voce, lrd_all_serial 2 CPU 4 GB 3 ore, al massimo tre tentativi
+   (STORAGE-ARCHIVE-20261216-a1..a3);
+B) scripts/slurm/archive_stale_arrays_to_fast.sbatch, sha256 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd:
+   6.576 array dell'elenco congelato e389ac1f (37.094.420.418 byte) su $FAST/wearusfm_archivio_scratch_20261216,
+   soglia 10 GiB liberi su FAST, lrd_all_serial 2 CPU 4 GB 2 ore, al massimo tre tentativi
+   (STORAGE-ARCHIVE-FAST-20261216-a1..a3), dopo l'esito di A;
+0 GPU-ore, tetto 30 core-ore; invio appena firmati, senza aspettare gli scambi ma con la loro precedenza se la finestra
+degli scambi (coda vuota e accordo dell'operatore della linea 3, sezione 3) si apre prima; tentativi successivi solo dopo un
+codice 3 o 5, come nella sezione 8.
+```
+
+Lettura di Claude, come nella voce dell'11/12: con «invio appena firmati» la firma comprende sottomissione ed esecuzione dei job
+elencati (regola del 28/10), senza una seconda richiesta di via. Restano le istruzioni di Simone del 16/12: «Nessuna cancellazione di dati o checkpoint.» e «Nessun touch o manipolazione artificiale delle
+date.» Gli scambi firmati l'11/12 restano distinti e non cambiano.
+
+Congelato qui, prima di qualunque invio:
+
+1. **Script.** A: `scripts/slurm/archive_scratch_to_work.sbatch`, commit `b74b91c58da509357d3b43e1871f99519e78816f`, sha256
+   `b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374`. B: `scripts/slurm/archive_stale_arrays_to_fast.sbatch`,
+   commit `e9c1a9dc68eb6228521bb699e719d76800515327`, sha256 `05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd`.
+   Gli sha256 dei due file sul Mac, riletti dopo la firma, sono questi. Uno script con un altro sha256 richiede un'altra firma.
+2. **Elenchi.**
+   - A: le 39 voci chiuse nello script (81.896 file, 61.154.001.207 byte, 56,95 GiB), voce per voce in `voci_archivio.md` e, per
+     `runs/` e le piccole copie, file per file in `elenco_file_runs_e_copie.tsv`, entrambi nella cartella della proposta; piu' il
+     file unico `data/processed/emg2pose_pose/pose_stats.json`, 7.377 byte, sha256
+     `757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e` (byte e sha256 fissati nello script). Destinazioni:
+     `$WORK/wearusfm_runs/archivio_scratch_20261216/<percorso sotto $SCRATCH>` e, per il file unico,
+     `$WORK/wearusfm_runs/results/storage_archive_20261216/ingressi_congelati/pose_stats.json`. Un `.pt` con byte e sha256 uguali
+     a una delle sette copie d'archivio gia' su `$WORK` (gemello) non si copia; uno uguale a un altro `.pt` scelto della stessa voce
+     (doppio) si copia una volta sola. Da copiare: fra 22,68 GiB (11 gemelli e 5 doppi) e 56,95 GiB (nessun gemello confermato).
+   - B: gli array dell'elenco congelato del job 106486 (`$WORK/data/processed_stale_from_scratch_20261216/elenco_congelato.tsv`,
+     sha256 `e389ac1f8417821ecb69d4136df63041fd3176a97895823cf29c116cbb87a394`, 24.579 file e 52.510.454.365 byte, ricontrollati
+     dallo script), tranne quelli di `kaifosh`: 6.576 file, 37.094.420.418 byte (34,55 GiB). Destinazione
+     `$FAST/wearusfm_archivio_scratch_20261216/data/processed/<percorso sotto $SCRATCH/data/processed>`.
+   - Ricevute e manifest su `$WORK`, in `wearusfm_runs/results/storage_archive_20261216/` (A) e
+     `wearusfm_runs/results/storage_archive_fast_20261216/` (B). Nessun percorso esistente cambia: niente link, scambi,
+     cancellazioni, sovrascritture o `touch`.
+3. **Soglie.**
+   - A: dopo ogni voce devono restare almeno 60 GiB liberi nella quota di progetto di `$WORK` (`MIN_FREE_KB=62914560`: i 40 di
+     margine dello storage, i 15 delle continuazioni della linea 3 e i 5 della valutazione a 19.618; sezione 7 della proposta).
+     Con piu' di 70 GiB da copiare (`MAX_COPY_KB=73400320`) il job non copia nulla ed esce con 1.
+   - B: almeno 10 GiB liberi nella quota di progetto di `$FAST` (`FLOOR_KB=10485760`); la quota si rilegge ogni 2 GiB copiati
+     (`CHECK_EVERY_KB=2097152`).
+4. **Job, risorse e tetto.** Campagna `infra_storage_archive_20261216`. A: `STORAGE-ARCHIVE-20261216-a1`, `-a2`, `-a3`; B:
+   `STORAGE-ARCHIVE-FAST-20261216-a1`, `-a2`, `-a3`; al massimo tre tentativi ciascuno, B dopo l'esito di A. Ogni job:
+   `lrd_all_serial`, 1 nodo, 1 task, 2 CPU, 4 GB, senza riaccodamento; limite 3 ore per A e 2 ore per B. 0 GPU-ore; tetto 18
+   core-ore per A e 12 per B, **30 in tutto**; stima 2-5 core-ore. Invii con `scripts/submit_job.py` e ledger comune, operatore
+   Claude. I comandi sono quelli stampati da `results/infra/scratch_plan_20261210/archivio_20261216/stampa_comandi.sh` subito
+   prima di ogni invio, con la sola aggiunta dell'opzione `--ssh 'bash /Users/simonebenatti/wearusfm_local/scratch_plan_20261210/sshl.sh'`
+   del submitter, come per la copia del 14/12 (`results/infra/scratch_plan_20261210/stato_20261214/comando_invio_a2_20261214.txt`).
+   L'opzione e' una scelta operativa di Claude, non scritta nella proposta: cambia solo il modo di raggiungere il nodo di login,
+   non il comando `sbatch`. Il budget degli scambi dell'11/12 resta separato: usate 0,380 core-ore su 16, 2 job su 8.
+5. **Sequenza ed esiti attesi** (sezione 3 della proposta). Ogni passo parte solo se il precedente e' riuscito; l'esito lo legge
+   Claude fra un passo e l'altro, senza catene automatiche ne' `--dopo`:
+   - passo 1: questa voce, committata e pubblicata con lo SHA remoto verificato;
+   - passo 2: prova a secco di A sul nodo di login (sola lettura, solo metadati, `timeout 900`); attesi `da copiare=39
+     archiviate=0 rifiutate=0; file unico da copiare=1` e nessun job dello storage in esecuzione. Una voce rifiutata o cambiata:
+     fermo, si torna da Simone;
+   - passo 3: invio di `STORAGE-ARCHIVE-20261216-a1`. Una risposta ambigua del submitter si riconcilia (`--riconcilia`), mai con
+     un rilancio alla cieca;
+   - passo 4: esito di A; attesi codice 0, 39 «ARCHIVIATA», file unico «COPIATO» e gli hash gia' registrati (sezione 6 della
+     proposta) ritrovati nei manifest delle copie, dei gemelli e dei doppi; log, ricevute e manifest copiati sul Mac;
+   - passo 5: prova a secco di B sul nodo di login; attesi elenco e scelta come fissati, sorgenti senza problemi, `$FAST` sopra
+     la soglia. Altrimenti fermo, si torna da Simone;
+   - passo 6: invio di `STORAGE-ARCHIVE-FAST-20261216-a1`, con le regole del passo 3;
+   - passo 7: esito di B; attesi codice 0, esito `COMPLETA`, 6.576 copie, 37.094.420.418 byte;
+   - passo 8: prove a secco finali in sola lettura; attese per A 39 voci «ARCHIVIATA», per B 6.576 presenti e nessuna da
+     copiare. Altrimenti Claude lo scrive e torna da Simone;
+   - passo 9: consuntivo in questo file, voce di registro, commit e push con lo SHA remoto verificato.
+   I manifest contengono nomi di soggetti e sessioni: restano su `$WORK` e sul Mac. Nel repo vanno conteggi e sha256.
+6. **Codici e tentativi** (sezione 8 della proposta).
+   - 0: passo successivo.
+   - 5 (soglia; per B anche la quota di `$FAST` non piu' letta durante la copia): le voci archiviate di A, o le copie fatte da
+     B, restano valide. Tentativo con l'ID successivo solo se una prova a secco mostra lo spazio, altrimenti si torna da Simone.
+   - 3 (cancello: un altro job dello storage in esecuzione o coda muta; per B anche la quota di `$FAST` non letta all'avvio;
+     nulla cambiato): tentativo con l'ID successivo quando la causa e' finita.
+   - 1 (un controllo fallito; per A puo' restare una copia provvisoria o una cartella rinominata senza ricevuta, mentre con una
+     voce rifiutata o piu' di 70 GiB da copiare non si copia nulla; per B le copie verificate restano), 2 (uso non valido), 4
+     (autotest fallito sul nodo): fermo, si torna da Simone.
+   - Un'interruzione del sistema (137, 143...): prova a secco per lo stato, poi si torna da Simone.
+   - Nessun retry cieco.
+7. **Precedenza degli scambi** (sezione 3 della proposta). La finestra degli scambi si apre quando la coda di Simone e' vuota e
+   l'operatore della linea 3 e' d'accordo; una pausa fra due fasi non e' una finestra senza il suo accordo o una decisione di
+   Simone. Se la finestra si apre prima che A o B siano inviati, prima vengono gli scambi firmati l'11/12 e la verifica finale
+   delle nove cartelle, poi l'invio che manca. Mentre A o B sono in coda o girano, la coda non e' vuota e gli scambi aspettano.
+8. **Fuori dalla firma** (sezione 10 della proposta): cancellazioni di qualunque tipo; `touch` o letture fatte per cambiare le
+   date; il data mover; l'invio della richiesta a CINECA; la copia di conservazione della linea 3; un tentativo nuovo dopo i
+   codici 1, 2, 4 o un'interruzione; uno script con un altro sha256; voci o file fuori dagli elenchi; gli scambi, che restano con
+   la firma dell'11/12.
+
+**Stato al momento della firma: login di Leonardo sospeso, nessun job inviato.** Prove in
+`results/infra/scratch_plan_20261210/firma_20261217/` (`LEGGIMI.md`).
+
+- CINECA ha pubblicato il 16/12 alle 19:18:41 UTC (20:18:41 in Italia) l'avviso «Leonardo & Pitagora: Temporary suspension of
+  login nodes access due to security vulnerability». In sintesi: per una nuova vulnerabilita' critica l'accesso ai nodi di login
+  e' sospeso da subito; i job in esecuzione restano monitorati e quelli in coda possono partire come al solito; i dati restano
+  raggiungibili attraverso i data mover; gli aggiornamenti arriveranno dalle notizie HPC di CINECA.
+- Nel file dell'attesa della coda in sola lettura, dalle 20:18:33 del 16/12 nessuna lettura riuscita: a quell'ora e' scritto un
+  errore di rete (nessuna risposta entro 120 secondi a una lettura partita verso le 20:16:33), poi solo righe sul certificato.
+  Dopo un errore la prima lettura riuscita si scrive sempre. Che quell'errore sia gia' la sospensione e' una lettura di Claude:
+  l'avviso e' delle 20:18:41.
+- 17/12: il tentativo di lettura delle 13:36 finisce con `Operation timed out` sulla porta 22 del login. Alle 13:40 la porta 22
+  del login non risponde e quella del data mover accetta la connessione TCP (nessuna sessione aperta). Alle 13:44 la porta 22 non
+  risponde su nessuno dei quattro indirizzi del login, mentre accettano quella del data mover e quella di un servizio pubblico di
+  confronto. Lettura di Claude: la rete del Mac non blocca la porta 22.
+- Il certificato ssh piu' recente nell'agente e' valido fino alle 20:42:04 del 17/12: se il login riapre dopo, per leggere e
+  inviare serve il rinnovo di Simone.
+- **Alla riapertura**, senza una nuova richiesta di via: Claude legge l'avviso CINECA di riapertura e `/etc/motd`, poi coda e
+  quote in sola lettura; se la finestra degli scambi e' aperta (punto 7), prima gli scambi; altrimenti dal passo 2. Una chiave
+  dell'host di login cambiata fa fallire la connessione (`StrictHostKeyChecking=yes` nel wrapper): allora fermo, si torna da
+  Simone.
+- **Scadenze** (sezione 2 della proposta). Se la pulizia guarda l'ultimo accesso, dal 22/12 sono esposti 28,21 dei 54,33 GiB di
+  checkpoint scelti, 1,03 degli 1,16 GiB degli altri file scelti di `runs/` e delle piccole copie, tutti gli array di B e i file di
+  contorno fermi al 12/11; se guarda la data di modifica, dal 22/12 e' esposto tutto. Finche' il login resta chiuso A e B non si
+  possono inviare. Il data mover, che secondo l'avviso resta attivo, e' fuori da questa firma (decisione 7 del piano del 10/12,
+  aperta).

@@ -1,0 +1,171 @@
+{
+ "nota": "Rilettura in sola lettura del 17/12/2026, dopo la firma di Simone e prima del commit: tre verificatori fact-checker (solo Read) sulla voce di docs/decisioni.md, sulle due voci del registro e sulle guide. Compiti: 'proposta' (voce contro PROPOSTA.md, script, stampa_comandi.sh), 'stato' (login sospeso, letture, attese, contro le prove), 'coerenza' (registro e guide contro la voce). Tutti i rilievi sono stati corretti prima del commit. R/ = radice del worktree, F/ = cartella firma_20261217, L/ = ~/wearusfm_local/scratch_plan_20261210.",
+ "verificatori": 3,
+ "affermazioni_controllate": 165,
+ "conteggi": [
+  {
+   "compito": "proposta",
+   "controllate": 85,
+   "rilievi": 3,
+   "bloccanti": 0
+  },
+  {
+   "compito": "coerenza",
+   "controllate": 48,
+   "rilievi": 6,
+   "bloccanti": 0
+  },
+  {
+   "compito": "stato",
+   "controllate": 32,
+   "rilievi": 4,
+   "bloccanti": 0
+  }
+ ],
+ "rilievi": [
+  {
+   "compito": "proposta",
+   "file": "R/docs/decisioni.md",
+   "riga": 8514,
+   "testo": "5 (soglia): le voci archiviate di A, o le copie fatte da B, restano valide. Tentativo con l'ID successivo solo se una prova a secco mostra lo spazio, altrimenti si torna da Simone.",
+   "problema": "La voce descrive il codice 5 solo come soglia. La proposta dice che per B il codice 5 copre anche il caso in cui la quota di $FAST non si legge piu' a meta' copia. La regola del tentativo successivo non cambia, quindi nessun invio diverso dal firmato. Non e' un errore: manca il secondo caso. Sono omessi anche i dettagli del codice 1 di A (copia provvisoria rimasta, cartella rinominata senza ricevuta, voce rifiutata, tetto 70 GiB).",
+   "fonte": "PROPOSTA.md riga 328 (colonna B del codice 5) e riga 330; archive_stale_arrays_to_fast.sbatch righe 46-47",
+   "gravita": "minore",
+   "correzione": "Aggiungere: 'per B anche la quota di $FAST non piu' letta a meta' copia'."
+  },
+  {
+   "compito": "proposta",
+   "file": "R/docs/decisioni.md",
+   "riga": 8493,
+   "testo": "con la sola aggiunta dell'opzione `--ssh 'bash ~/wearusfm_local/scratch_plan_20261210/sshl.sh'` del submitter, come per la copia del 14/12",
+   "problema": "Il valore esatto dell'opzione --ssh non compare nelle fonti indicate. Ne' la voce del 14/12 (righe 8324-8325, 8349-8350) ne' PROPOSTA.md, stampa_comandi.sh o LEGGIMI.md lo riportano: stampa_comandi.sh usa `ssh -o BatchMode=yes leonardo`. Il file ~/wearusfm_local/scratch_plan_20261210/sshl.sh esiste e contiene il wrapper ssh, quindi il percorso e' plausibile. Pero' la stringa esatta e' una scelta di Claude, non attribuibile alla proposta firmata. Non e' un'aggiunta rischiosa: l'opzione cambia solo il trasporto ssh.",
+   "fonte": "decisioni.md righe 8324-8325 e 8349-8350 (solo 'l'opzione --ssh'); stampa_comandi.sh riga 40 e 55; LEGGIMI.md riga 76 (sshl.sh in ../attesa_20261212/strumenti/)",
+   "gravita": "minore",
+   "correzione": "Marcare la stringa --ssh come scelta operativa di Claude, non presente nella proposta, oppure indicare dove era stata usata il 14/12."
+  },
+  {
+   "compito": "proposta",
+   "file": "R/docs/decisioni.md",
+   "riga": 8456,
+   "testo": "La firma comprende sottomissione ed esecuzione dei job elencati (regola del 28/10), senza una seconda richiesta di via.",
+   "problema": "Questa frase e' un'applicazione di Claude della regola di CLAUDE.md del 28/10 (riferita all'approvazione di un test) a una firma di storage. Il testo firmato dice solo 'invio appena firmati', che la sostiene nella sostanza, ma la frase non e' marcata come lettura di Claude. Analoga formula e' gia' usata nella voce dell'11/12 (riga 8245).",
+   "fonte": "PROPOSTA.md riga 380 ('invio appena firmati'); docs/decisioni.md riga 8245",
+   "gravita": "minore",
+   "correzione": "Aggiungere 'lettura di Claude' oppure citare 'invio appena firmati' dal testo firmato."
+  },
+  {
+   "compito": "coerenza",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9737,
+   "testo": "voce in `docs/decisioni.md` scritta e pubblicata prima di qualunque invio",
+   "problema": "Il titolo e la riga 9749 (\"pubblicato prima di qualunque invio\") danno per fatta la pubblicazione. In decisioni.md il passo 1 e' ancora futuro (\"questa voce, committata e pubblicata con lo SHA remoto verificato\") e git status mostra le modifiche non committate. Frase al passato su un'azione non ancora compiuta alla scrittura.",
+   "fonte": "docs/decisioni.md riga 8498 (passo 1)",
+   "gravita": "minore",
+   "correzione": "Scrivere \"scritta\" e aggiungere \"pubblicata\" solo dopo commit e push con SHA remoto verificato, oppure riformulare come \"da pubblicare prima di qualunque invio\"."
+  },
+  {
+   "compito": "coerenza",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 14286,
+   "testo": "A e B sono firmati (voce del 17/12 in `docs/decisioni.md`) e partono alla riapertura.",
+   "problema": "Frase al presente su invii non ancora fatti e semplificata. B parte solo dopo l'esito di A, e prima di A c'e' la prova a secco (passo 2). Gli scambi hanno la precedenza se la loro finestra (coda vuota E accordo dell'operatore della linea 3) si apre prima. Il testo non lo dice e l'ultimo capoverso (\"A non aspetta gli scambi\") puo' essere letto senza questa riserva.",
+   "fonte": "PROPOSTA.md righe 115-119 (sezione 3) e 380-382 (sezione 11); decisioni.md punti 5 e 7",
+   "gravita": "minore",
+   "correzione": "Scrivere: \"A e B partono alla riapertura con la catena della sezione 3 (prima A, poi B dopo il suo esito), con la precedenza agli scambi solo se la loro finestra - coda vuota e accordo dell'operatore della linea 3 - si apre prima\"."
+  },
+  {
+   "compito": "coerenza",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 14283,
+   "testo": "Finché il login resta chiuso nessuno può inviare job né leggere code e log, per nessuna linea.",
+   "problema": "E' marcata come lettura mia, ma e' troppo assoluta. L'avviso dice che i dati restano raggiungibili dai data mover, quindi i file di log non sono irraggiungibili. La coda e l'invio passano invece dal login. Il blocco dei log non e' dimostrato.",
+   "fonte": "docs/claude_GPT_shared righe 14278-14279 (avviso CINECA riassunto nella stessa voce)",
+   "gravita": "minore",
+   "correzione": "Scrivere \"nessuno può inviare job né leggere la coda dal login; i file passano dai data mover (fuori dalla firma)\"."
+  },
+  {
+   "compito": "coerenza",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9765,
+   "testo": "Il certificato scade alle 20:42:04 di oggi",
+   "problema": "Nell'agente ci sono due certificati: uno scade alle 20:40:49 e l'altro alle 20:42:04. La voce parla di \"il certificato\" al singolare. decisioni.md dice invece correttamente \"il piu' recente\".",
+   "fonte": "docs/decisioni.md riga 8545 (\"Il certificato ssh piu' recente nell'agente e' valido fino alle 20:42:04\")",
+   "gravita": "minore",
+   "correzione": "Scrivere \"il certificato piu' recente scade alle 20:42:04 di oggi\"."
+  },
+  {
+   "compito": "coerenza",
+   "file": "R/results/infra/scratch_plan_20261210/archivio_20261216/LEGGIMI.md",
+   "riga": 5,
+   "testo": "Gli scambi firmati l'11/12 restano distinti: aspettano la coda di Simone vuota.",
+   "problema": "Dentro le righe 1-12, ma e' testo precedente al paragrafo aggiunto. Riporta solo meta' della regola. La sezione 3 della proposta e decisioni.md punto 7 vogliono coda vuota E accordo dell'operatore della linea 3, e una pausa fra due fasi non basta.",
+   "fonte": "PROPOSTA.md righe 115-119 (sezione 3); docs/decisioni.md punto 7, righe 8523-8526",
+   "gravita": "minore",
+   "correzione": "Scrivere: \"aspettano la finestra degli scambi: coda di Simone vuota e accordo dell'operatore della linea 3 (sezione 3 della proposta)\"."
+  },
+  {
+   "compito": "coerenza",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 14284,
+   "testo": "la fase C0 a 39.237 della linea 3 (110748, in attesa alle 19:16 del 16/12)",
+   "problema": "Cita ID e stato di un job di un'altra linea (operata da GPT). Il LEGGIMI della firma dice \"Nessun job di altri utenti o di altri progetti\"; qui e' un job di un'altra linea dello stesso progetto, gia' citato nelle voci precedenti, quindi non e' un errore ma va ricordato. Lo stato e' di ieri sera, non di oggi, e il testo non lo dice.",
+   "fonte": "docs/claude_GPT_shared riga 9729 (lettura delle 19:16:31 del 16/12, 110748 PENDING); firma_20261217/LEGGIMI.md riga 34",
+   "gravita": "minore",
+   "correzione": "Aggiungere \"stato non riletto oggi\" oppure togliere l'ID e scrivere \"una fase della linea 3 gia' in coda\"."
+  },
+  {
+   "compito": "stato",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 14283,
+   "testo": "Finché il login resta chiuso nessuno può inviare job né leggere code e log, per nessuna linea.",
+   "problema": "È marcata «lettura mia», quindi ammessa. Ma «né leggere … log» contraddice l'avviso CINECA, che dice che i dati restano raggiungibili dai data mover. I log su $WORK si possono quindi leggere dal data mover. Inoltre «per nessuna linea» non è provato: Claude ha provato solo dal Mac.",
+   "fonte": "cineca_temporary-suspension-…html, riga 285: «Access to users’ data remains available through the cluster’s data movers.»; prova_porte_20261217_1344.txt, riga 11",
+   "gravita": "minore",
+   "correzione": "Scrivere «nessuno può inviare job né leggere la coda (squeue/sacct) dal login»; i log e i dati restano raggiungibili dal data mover, e per le altre linee «non provato»."
+  },
+  {
+   "compito": "stato",
+   "file": "R/docs/decisioni.md",
+   "riga": 8539,
+   "testo": "Nel file dell'attesa della coda in sola lettura, dalle 20:18:33 del 16/12 nessuna lettura riuscita: c'e' l'errore di rete di quell'ora",
+   "problema": "20:18:33 è l'ora in cui l'errore è stato scritto, non quella in cui è iniziato. Il messaggio è «nessuna risposta entro 120 secondi» e viene da subprocess.run(timeout=120), quindi la lettura è partita verso le 20:16:33. Questo è prima della pubblicazione dell'avviso (20:18:41 Italia), e l'errore è scritto 8 s prima. La docstring dello script dice che questi errori succedono anche «ai risvegli del Mac dalla sospensione». Il legame fra l'errore e la sospensione di CINECA è quindi una deduzione, non marcata. Nel registro il titolo scrive «sospeso … dalle 20:18», cioè l'ora dell'avviso.",
+   "fonte": "aspetta_coda_vuota.py righe 21-23, 49, 71-73; attesa_coda_vuota_righe_20261216_20261217.txt riga 5; avvisi_cineca_20261217.txt riga 5",
+   "gravita": "minore",
+   "correzione": "Aggiungere «(la lettura era partita verso le 20:16:33; il nesso con la sospensione è una lettura di Claude, l'avviso è delle 20:18:41)» e dire «avviso delle 20:18:41» invece di «sospeso dalle 20:18»."
+  },
+  {
+   "compito": "stato",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 14286,
+   "testo": "Se la pulizia guarda l'ultimo accesso, dal 22/12 sono esposti i checkpoint scelti letti l'ultima volta entro il 12/11 e gli array fermi al 12/11.",
+   "problema": "Senza una quantità si può leggere come «tutti i checkpoint scelti». Secondo la proposta sono esposti 28,21 dei 54,33 GiB. Gli altri 32,57 GiB seguono entro l'01/01 (la somma 28,21 + 32,57 = 60,78 supera 54,33: è un'incongruenza già presente in PROPOSTA.md). La voce di registro del 17/12 sulla firma e decisioni.md riportano invece le cifre giuste.",
+   "fonte": "PROPOSTA.md riga 81 («28,21 dei 54,33 GiB di checkpoint scelti, letti l'ultima volta entro il 12/11»)",
+   "gravita": "minore",
+   "correzione": "Scrivere «28,21 dei 54,33 GiB dei checkpoint scelti» come nella voce del 17/12 e in decisioni.md."
+  },
+  {
+   "compito": "stato",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9760,
+   "testo": "Dalle 13:49:36 un secondo controllo, senza connessioni, rilegge ogni 60 secondi il file dell'attesa. Alla prima lettura riuscita mi riattiva",
+   "problema": "Il controllo esce anche con 3, 4, 5, 6 e 7, non solo con 0. In più, dopo la scadenza del certificato (20:42:04, meno MARGINE_S) l'attesa della coda non legge più. Il controllo quindi non può accorgersi di una riapertura dopo quell'ora. La voce dice solo che serve il rinnovo e non che il controllo resta cieco. Il LEGGIMI rimanda agli altri codici. La prova copre 9 casi e non il codice 6.",
+   "fonte": "aspetta_riapertura_20261217.py righe 9-15, 52-71; aspetta_coda_vuota.py righe 161-163; prova_aspetta_riapertura_20261217.txt",
+   "gravita": "minore",
+   "correzione": "Aggiungere «mi riattiva anche negli altri casi (chiave, errori, scadenza, attesa morta) e dopo le 20:42 il controllo non vede più la riapertura finché Simone non rinnova il certificato»."
+  }
+ ],
+ "note": [
+  {
+   "compito": "proposta",
+   "note": "Ho confrontato la voce (righe 8432-8531, fino al paragrafo 'Stato al momento della firma' escluso) con PROPOSTA.md, i due script, stampa_comandi.sh, LEGGIMI.md e le voci dell'11/12 e del 14/12. Nessun rilievo bloccante.\n\nRiscontri senza discrepanze:\n- Le 39 voci di ALL_SPECS sono 13 di contorno, 4 piccole copie e 22 cartelle di runs.\n- I file sommano 81.408 + 83 + 405 = 81.896, e 405 meno 54 .pt fa 351, come nella proposta.\n- I byte sommano 61.154.001.207; 56,95 GiB torna.\n- I valori dello script A sono MIN_FREE_KB 62914560 (60 GiB) e MAX_COPY_KB 73400320 (70 GiB).\n- Lo script A ha 7 copie d'archivio, 11 candidati gemelli, 54 .pt in KEEP_PT, e pose_stats.json con 7.377 byte e il sha256 757f2aee...\n- Lo script B ha LIST_SHA e389ac1f..., 24.579 file, 52.510.454.365 byte, 6.576 file selezionati, 37.094.420.418 byte, FLOOR_KB 10485760 e CHECK_EVERY_KB 2097152.\n- Le destinazioni di A e B e le cartelle di ricevute coincidono con gli script.\n- Le risorse (lrd_all_serial, 1 nodo, 1 task, 2 CPU, 4 GB, 3 ore per A e 2 ore per B, --no-requeue), gli ID, la campagna, il tetto 18+12=30 e il budget degli scambi (0,380 su 16, 2 job su 8) sono giusti.\n- I nove passi della catena e gli esiti attesi, la regola di precedenza degli scambi e l'elenco 'fuori dalla firma' coincidono con le sezioni 3, 8, 10 e 11.\n- Il blocco di testo firmato nella voce coincide con la sezione 11.\n\nPasso 1 della catena: la voce contiene tutto cio' che il passo richiede (script, sha256, commit, elenchi, soglie, risorse, tetto), quindi non c'e' omissione.\n\nLimiti della verifica:\n- Non ho potuto leggere il file .sbatch oltre la riga 260, quindi il percorso ingressi_congelati/pose_stats.json l'ho confrontato solo con la proposta.\n- Per i fatti dichiarati da Claude (messaggio di Simone, ora, sha256 sul Mac, commit) mi sono fidato come indicato."
+  },
+  {
+   "compito": "coerenza",
+   "note": "Nessun rilievo bloccante. Il testo firmato in decisioni.md (righe 8441-8453) coincide riga per riga con la sezione 11 di PROPOSTA.md (righe 370-382). La verifica a macchina dei 1212 caratteri l'ho presa per buona.\n\nControllato e coerente fra le voci:\n- Gli sha256 abbreviati b468209f e 05379c60, i commit b74b91c5, e9c1a9dc e 5f66a030 e l'elenco congelato e389ac1f.\n- Le soglie, con la conversione in kB corretta: 60 GiB = 62914560, 70 GiB = 73400320, 10 GiB = 10485760, 2 GiB = 2097152.\n- I conteggi 39 voci, 81.896 file, 61.154.001.207 byte e 6.576 array con 37.094.420.418 byte.\n- Il tetto di 30 core-ore (18 per A e 12 per B).\n- I 28,21 GiB della sezione 2 (decisioni.md riporta anche 1,03 su 1,16).\n- Le citazioni di Simone: «Nessuna cancellazione di dati o checkpoint.» e «Nessun touch o manipolazione artificiale delle date.» sono alla lettera. Le ho confrontate solo con il testo che mi e' stato dato, perche' non ho potuto rileggere la sessione.\n- Gli orari: avviso 19:18:41 UTC = 20:18:41 in Italia; errore dell'attesa 20:18:33; messaggio di Simone 13:34:09; lettura 13:36; porte 13:40 e 13:44; controllo della riapertura 13:49:36, verificato in attesa_riapertura_avvio_20261217.txt. La data dell'avviso e' verificata anche in avvisi_cineca_20261217.txt.\n- Il file d'errore alle 13:36:27 e' compatibile con «Operation timed out».\n- La regola di precedenza e' scritta come nella sezione 3 (coda vuota E accordo dell'operatore della linea 3) in decisioni.md punto 7, nella voce del registro e nel testo firmato.\n- La decisione 7 e' citata come aperta e il data mover come fuori dalla firma. Il numero 7 e' attribuito al «piano del 10/12», che non ho riletto (PROPOSTA.md numera solo le decisioni 4 e 6).\n- Le deduzioni sono marcate come tali («Lettura di Claude», «lettura mia»).\n- Nessuna scelta di Claude e' attribuita a Simone. L'applicazione della regola del 28/10 («la firma comprende sottomissione ed esecuzione») in decisioni.md riga 8456 e' una lettura di Claude non marcata, ma e' coerente con «invio appena firmati» del testo firmato.\n- Nessun segnaposto tipo «13:4x».\n- Nessun contenuto di certificato: compaiono solo le ore di scadenza.\n- Non ho verificato che i file elencati nella tabella di firma_20261217/LEGGIMI.md esistano tutti: ho riletto solo avvisi_cineca e attesa_riapertura_avvio. Non ho verificato nemmeno le dichiarazioni sul testo del messaggio che precede la domanda e sull'identita' a macchina dei 1212 caratteri.\n- Una ricerca web («noop») lanciata per errore non ha prodotto nulla di usato."
+  },
+  {
+   "compito": "stato",
+   "note": "Non ho trovato rilievi bloccanti. Ho confrontato con le fonti questi punti:\n- Orari: 20:18:41 Italia = 19:18:41 UTC (avviso del 16/12) e 15/12 10:59:27 UTC; 13:36:27 e 13:38:27 del tentativo; 13:40:32 e 13:44:30 delle prove; 13:49:36 e 21/12 21:00 del controllo.\n- Conteggi: quattro indirizzi, tutti senza risposta; data mover e bitbucket accettano la connessione TCP.\n- Certificato: 20:42:04. Nel log la riga delle 08:53:35 dice che le letture riprendono con un certificato valido.\n- Riassunto dell'avviso CINECA: fedele, e il testo non è copiato. Verificato sull'HTML (righe 277-301). Anche la pagina «reopening» è dell'11/12, quindi più vecchia.\n- Regola «dopo un errore la prima lettura riuscita si scrive sempre»: confermata da aspetta_coda_vuota.py riga 182. Nel file non compare nessuna lettura riuscita dopo l'errore delle 20:18:33.\n- Scadenze: 28,21 / 54,33 GiB, 1,03 / 1,16 GiB, tutti gli array di B, e il 22/12 (12/11 + 40 giorni), coerenti con PROPOSTA.md righe 80-86. Sono scritte come condizionali («se la pulizia guarda…»).\n- Deduzioni: «Lettura di Claude: la rete del Mac non blocca la porta 22» è marcata; la «lettura mia» sul login chiuso è marcata (vedi rilievo 1).\n- Riservatezza: nessun certificato, indirizzo di posta o job di altri utenti nei file letti. Nel file dell'attesa compare solo il job 110748 CONTRAST-… della linea 3, nella coda dello stesso utente. Gli indirizzi IP sono quelli pubblici del login.\nLimiti:\n- Non ho potuto elencare la cartella strumenti/. Ho letto solo letture_firma_20261217.sh e l'intestazione di aspetta_riapertura_20261217.py; gli altri script non sono stati controllati.\n- Non ho potuto verificare che il processo dell'attesa sia vivo (nessun comando).\n- La riga «11 dicembre» della pagina «reopening» viene dal riassunto di WebFetch, non da una lettura alla lettera."
+  }
+ ]
+}

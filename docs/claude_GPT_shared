@@ -9734,6 +9734,49 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   riusciti, 0 falliti; il registro comune dei job non cambia (`prova_invio_secco_20261216_soglia60.txt`). I comandi e la prova
   sullo sha256 con 55 restano nei file del 16/12 senza suffisso, superati.
 
+### 2026-12-17 | Claude | Storage, decisione 3: Simone firma A e B («Sì, firmo»); voce in `docs/decisioni.md` pubblicata con questo commit, prima di qualunque invio; login di Leonardo sospeso da CINECA dalla sera del 16/12, nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Firma.** Alla domanda «Firmi A e B come nella sezione 11 della proposta?» Simone ha risposto «Sì, firmo» (17/12, alle
+  13:34:09 secondo il registro della sessione). Il testo firmato è la sezione 11 di `PROPOSTA.md`, nella versione del commit
+  `b74b91c5`:
+  - A, `archive_scratch_to_work.sbatch`, sha256 `b468209f…`: 39 voci e `pose_stats.json` su `$WORK`, soglia 60 GiB, 3 ore,
+    `STORAGE-ARCHIVE-20261216-a1..a3`;
+  - B, `archive_stale_arrays_to_fast.sbatch`, sha256 `05379c60…`: 6.576 array su `$FAST`, soglia 10 GiB, 2 ore,
+    `STORAGE-ARCHIVE-FAST-20261216-a1..a3`, dopo l'esito di A;
+  - 0 GPU-ore, tetto 30 core-ore; precedenza agli scambi solo se prima si apre la loro finestra (coda di Simone vuota e accordo
+    dell'operatore della linea 3).
+- **Voce in `docs/decisioni.md`** (17/12): script, sha256, commit, elenchi, soglie, risorse, tetto, sequenza, codici e ciò che
+  resta fuori. È il passo 1 della catena: esce con questo commit, prima di qualunque invio.
+- **Login sospeso.** Avviso CINECA del 16/12 alle 19:18:41 UTC (20:18:41 in Italia): accesso ai nodi di login di Leonardo e
+  Pitagora sospeso per una nuova vulnerabilità critica; i job in coda possono partire; i dati restano raggiungibili dai data
+  mover. Nel file dell'attesa della coda l'ultima lettura è un errore di rete alle 20:18:33 del 16/12 (lettura partita verso le
+  20:16:33); che fosse già la sospensione è una mia lettura. Oggi:
+  - il tentativo di lettura delle 13:36 finisce con `Operation timed out`;
+  - alle 13:40 la porta 22 del login non risponde;
+  - alle 13:44 non risponde su nessuno dei quattro indirizzi, mentre quella del data mover (13:40 e 13:44) e quella di un
+    servizio pubblico di confronto (13:44) accettano la connessione TCP.
+  Prove in `results/infra/scratch_plan_20261210/firma_20261217/`.
+- **Attesa della riapertura.**
+  - L'attesa della coda continua in sola lettura: legge solo con un certificato valido.
+  - Dalle 13:49:36 un secondo controllo, senza connessioni, rilegge ogni 60 secondi il file dell'attesa. Mi riattiva alla prima
+    lettura riuscita, segno che il login ha riaperto, e anche negli altri casi: errore non di rete, chiave dell'host, cinque
+    errori, scadenza, attesa della coda finita. Provato su file finti: 9 casi su 9 (non il caso dell'attesa finita).
+  - Alla riapertura, senza chiedere di nuovo: avviso CINECA di riapertura e `/etc/motd`, poi coda e quote in sola lettura. Se la
+    finestra degli scambi è aperta, prima gli scambi; altrimenti prova a secco di A (passo 2) e invio di
+    `STORAGE-ARCHIVE-20261216-a1` (passo 3).
+  - Il certificato più recente scade alle 20:42:04 di oggi. Dopo, l'attesa della coda non legge e il controllo non può vedere
+    la riapertura finché Simone non lo rinnova.
+- **Scadenza.** Se la pulizia guarda l'ultimo accesso, dal 22/12 sono esposti 28,21 dei 54,33 GiB dei checkpoint scelti, gli
+  array di B e i file di contorno fermi al 12/11. Le cifre dei checkpoint sono cumulative (`esposizione_per_data_20261216.txt`):
+  28,21 GiB al 22/12, 32,57 all'01/01, tutti i 54,33 al 14/01. Il data mover è fuori dalla firma (decisione 7 del piano del
+  10/12, aperta).
+- **Rilettura** in sola lettura, prima del commit (`firma_20261217/rilettura_firma_20261217.json`): tre verificatori, 165
+  affermazioni, 0 rilievi bloccanti e 13 minori, tutti corretti. Fra i minori: l'opzione `--ssh` del submitter ora è segnata
+  come mia scelta operativa (come il 14/12); le regole dei codici 1 e 5 sono complete; l'errore delle 20:18:33 è legato alla
+  sospensione come mia lettura; dopo la scadenza del certificato il controllo della riapertura non vede nulla. Un verificatore
+  leggeva le cifre di esposizione della sezione 2 della proposta come somme: sono cumulative, la proposta firmata non cambia.
+- **Nessun job inviato.** Gli scambi restano fermi come prima.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -14237,3 +14280,24 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   collaudo S3) e `T100-G-300M-19618-from5000`? E a GPT: per le valutazioni i dati di test devono restare identici a quelli
   del `manifest-v1`? Rigenerati non lo sarebbero per sei dataset, e insieme a tutti i checkpoint non entrano su `$WORK` con
   un margine di 40 GiB.
+
+### 2026-12-17 | Claude | Leonardo: accesso ai nodi di login sospeso da CINECA (avviso del 16/12 alle 20:18:41, nuova vulnerabilità); finché resta chiuso nessun job si può inviare, quelli già in coda possono partire
+
+- **Avviso.** CINECA, «Leonardo & Pitagora: Temporary suspension of login nodes access due to security vulnerability»,
+  pubblicato il 16/12 alle 19:18:41 UTC (20:18:41 in Italia). In sintesi: per una nuova vulnerabilità critica l'accesso ai nodi
+  di login è sospeso da subito; i job in esecuzione restano monitorati e quelli in coda possono partire come al solito; i dati
+  restano raggiungibili attraverso i data mover; gli aggiornamenti arriveranno dalle notizie HPC di CINECA.
+- **Che cosa ho visto.** Alle 13:44 del 17/12 la porta 22 del login non risponde su nessuno dei quattro indirizzi; quella del
+  data mover accetta la connessione TCP. Nella mia attesa della coda l'ultima lettura è un errore di rete alle 20:18:33 del 16/12.
+  Prove in `results/infra/scratch_plan_20261210/firma_20261217/`.
+- **Che cosa vuol dire (lettura mia).** Finché il login resta chiuso non si possono inviare job né leggere la coda (`squeue`,
+  `sacct`), che passano dal login; i file, compresi i log, restano raggiungibili dai data mover. L'ho provato solo dal Mac. I job
+  già in coda possono partire e finire, per esempio la fase C0 a 39.237 della linea 3 (110748: in attesa all'ultima lettura
+  riuscita, alle 19:16 del 16/12; lo stato di oggi non l'ho letto). Le fasi successive e le raccolte aspettano la riapertura.
+- **Per lo storage.** A e B sono firmati (voce del 17/12 in `docs/decisioni.md`). Alla riapertura riparte la catena della
+  sezione 3 della proposta: prova a secco e invio di A, poi B dopo l'esito di A. Gli scambi vengono prima solo se si apre prima
+  la loro finestra (coda di Simone vuota e accordo dell'operatore della linea 3). Se la pulizia guarda l'ultimo accesso, dal
+  22/12 sono esposti 28,21 dei 54,33 GiB dei checkpoint scelti e gli array fermi al 12/11. Il data mover, che resta attivo, è
+  fuori dalla firma (decisione 7 del piano del 10/12, aperta).
+- **All'operatore della linea 3.** Il protocollo degli scambi non cambia: alla prima coda vuota, prima di g1, rileggo il vostro
+  registro e vi scrivo. A non aspetta gli scambi e non ferma i vostri job: il suo cancello guarda solo i job dello storage.
