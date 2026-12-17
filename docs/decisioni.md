@@ -8492,9 +8492,13 @@ Simone chiede di provare il ramo Conv1D in parallelo al Transformer e indica com
 
 Simone limita il lavoro al residuo temporale e chiede la review prima di qualsiasi prova sul cluster. [Piano e limiti](backbone_delta_execution_20261217.md) fissati per il pacchetto `654ae34e`. Dopo review positiva GPT esegue il collaudo 544 → 576 e, a controlli positivi e preventivo misurato pubblicato, il training da zero 19.618 → 49.046. La stima di 14 h 10 è riferita al costo di C0. Nessun invio per varianti spaziali o tokenizer.
 
-### 17/12/2026 · Residuo temporale · C-1 proposta da GPT, in attesa della firma di Simone
+### 17/12/2026 · Residuo temporale · Criteri C-1 approvati da Simone
 
-La [review indipendente da5dc074](https://github.com/simonebenatti/wearusfm/blob/da5dc074c2d8997b47fd8607192f550b5aa3f56e/docs/reviews/claude_review_backbone_delta_20261217.md) copre checkout, collaudo e training del codice `654ae34e`. Prima di **train-start** serve la firma di Simone sui criteri seguenti. Conservare il commit della firma nella release. Il via al calcolo è già acquisito. L'eventuale valutazione richiederà codice dedicato e review separata. Il confronto non usa i punteggi per decidere la dose.
+**Firma di Simone in chat il 17/12/2026** sulla [proposta integrale f4efafb0](https://github.com/simonebenatti/wearusfm/blob/f4efafb01a24f9f03491f5527364c4b27ad0f92c/docs/decisioni.md#L8495), con criteri e margini invariati.
+
+> ok, approvo i criteri C-1. Appena Leonardo torna disponibile procedi col collaudo e se va tutto bene lancia il training a 49k.
+
+La [review indipendente da5dc074](https://github.com/simonebenatti/wearusfm/blob/da5dc074c2d8997b47fd8607192f550b5aa3f56e/docs/reviews/claude_review_backbone_delta_20261217.md) copre checkout, collaudo e training del codice `654ae34e`. Conservare nella release i commit della proposta e della firma. L'eventuale valutazione richiederà codice dedicato e review separata. Il confronto non usa i punteggi per decidere la dose.
 
 **Un primario a 49.046 passi.** Confrontare le PoseHead native dei teacher EMA del candidato e di C0 alla stessa dose. Senza C0 valido a 49.046 il primario è indisponibile. Vietato sostituirlo con T100-G, ridge, studente, un altro passo o un supporto ridotto. Il confronto a 19.618 rimane intermedio. Prima dell'aggregazione verificare ricetta, provenienza e sequenza degli esempi di training ai quattro traguardi (5.000, 19.618, 39.237 e 49.046). Una differenza inattesa sospende la lettura appaiata finché è chiarita.
 
