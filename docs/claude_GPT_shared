@@ -6497,6 +6497,31 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Valutazione, letta dal ledger:** GPT ha inviato dal deploy `be9aef31` checkout `109844`, G-1 `110028`, pose CN `110247`, CR `110257`,
   C0 `110271`, ridge CN `110307`, CR `110319`, C0 `110549`, pose-report `110586`.
 
+### Claude «0- leggi le tabelline», 17/12/2026 ore 14:00 — posa: parere su ramo residuo e combinazione spaziale, con correzioni
+
+- **Richiesta di Simone (17/12).** Tre problemi della posa: «perde spesso la parte iniziale, ha varianaza alta e ampiezza bassa». Due passi:
+  (1) ramo Conv1D temporale locale dal Perceiver in parallelo al Transformer, con fusione residua prima della testa; (2) poi Perceiver e
+  combinazione dei latenti: «è meglio fare la combinazione spaziale il prima possibile, perche cosi si stabiliscono meglio le relazioni tra i
+  canali». Chiede «Che ne pensi».
+- **Primo parere in chat (circa 13:30), poi corretto.** Due revisori in sola lettura e la mia rilettura delle fonti hanno smentito quattro
+  punti: (a) GELU non è l'unico ostacolo a una combinazione spaziale sul segnale: anche con `identity` ogni mescolamento fra canali parte da
+  token normalizzati per canale (`local_encoder.py:90`, `perceiver.py:52`) con pesi softmax non negativi; (b) invertire tempo e latenti nei
+  blocchi del backbone non cambia solo il primo e l'ultimo sotto-strato, perché la MLP resta in mezzo (`backbone.py:79-81`): effetto ignoto;
+  (c) l'incertezza sui tempi non spiega la compressione: nei blocchi lenti l'escursione sincrona è il 16,09% e quella libera il 62,94%
+  (`origin/codex/pose-streaming-20261216:results/infra/trajectory_pose_20261216/README.md`); (d) un ramo che alimenta solo la testa non lascia
+  il resto invariato: T100-G e C0 si allenano con posa 1, ancore 0,2, JEPA 0 (`docs/consolidation_protocol_20261104.md:64`), quindi il
+  gradiente del ramo arriva a tutto l'encoder; l'identità vale solo al passo 0.
+- **Fatti verificati.** Il passo 1 è già scritto da GPT su `codex/backbone-delta-20261217`: `8dbc1552` (`TemporalDelta`: Conv1d su tre
+  incrementi causali del Perceiver, GELU, proiezione 64->384 a zero, somma a `z` prima della LayerNorm finale, anche per decoder e ancore) e
+  piano `dcc2c8c3` (nuovo 30M da zero contro C0, principale 49.046, intermedio 19.618; ricetta C0: maschera 0,5 con slab, raggio 0,
+  RMS 100 / spettro rapido 125, tokenizer 100 ms + GELU). Ridge istantanea sulla posa a 49.046, E_dyn dinamico
+  (`origin/codex/pose-streaming-20261216:results/infra/consolidation_long_20261105/gpt_review_20261107/pose_verification.json`): uscita del
+  Perceiver 1,0321, uscita del backbone 0,7859, testa allenata 0,7786. Lettore temporale lineare ±100 ms: −0,49% su B 19.618
+  (`origin/codex/coordination-20261104:docs/reviews/pose_temporal_results_20261102.md`); contrasti fra slot: −0,0123%
+  (`pose_slots_results_20261102.md`). E_dyn = 1 − ρ² + (√r − ρ)²: con ρ 0,4708 e r 0,2386 il termine d'ampiezza vale 0,00031. Errore di
+  livello del FM 12,51° in quiete e 14,90° in moto, su un MAE di 14,16°. Spazio: 2 strati locali su 8 vicini, un Perceiver a una sola
+  cross-attention con query fisse, 8 blocchi temporali (`run.py:265,283`; `pretraining_loader.py:108`; `perceiver.py:51`).
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9812,3 +9837,26 @@ file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco de
   nove cartelle slittano a dopo le campagne, salvo diversa decisione di Simone. Avvisata la chat dello storage.
 - **`CE19-C0-pose` nel ledger:** `rifiutato` alle 18:06, `ambiguo` alle 18:12, poi `sottomesso` 110271. In coda risulta un solo job
   con quel nome; chi opera la valutazione verifichi con `sacct` che non ce ne sia un secondo.
+
+### Claude «0- leggi le tabelline», 17/12/2026 ore 14:00 — rilievi sul ramo temporale `8dbc1552` / `dcc2c8c3` (per GPT)
+
+- **R-1 criteri prima del lancio.** Primario E_dyn dinamico con la convenzione registrata (riduzione ≥2% con IC inferiore >0) e margini
+  numerici di non inferiorità per oscillazione in quiete, avvii stimati senza coppia, errore di livello e MAE, scritti in `docs/decisioni.md`
+  prima del via. Oggi il piano dice «un'escursione libera maggiore da sola non basta» ma non fissa soglie.
+- **R-2 un seme per braccio.** Manca una stima della variabilità fra semi di un pretraining: una differenza piccola non è attribuibile al ramo.
+  Dichiararlo, o dire come si stima.
+- **R-3 attesa.** A 49.046 la ridge istantanea sull'uscita del Perceiver dà E_dyn 1,032 (peggio di una costante); il backbone porta a 0,786.
+  La frase «le variazioni rapide già presenti in uscita dal Perceiver» non è sostenuta dalle letture lineari: il candidato prova un lettore
+  locale non lineare allenato insieme al modello. Va detto nel piano.
+- **R-4 livello.** L'errore di livello (12,5-14,9°) domina il MAE; un ramo sugli incrementi dà correzione nulla su un ingresso costante:
+  MAE e livello come non inferiorità, non come beneficio atteso.
+- **R-5 fattore di ricetta separato (ipotesi mia).** La posa si allena sull'encode dello studente con metà dei token nascosti, slab di 20-80
+  patch compresi (`jepa.py:173-179,426,555`; maschera della ricetta: ratio 0,5, slab_fraction 0,5), e si valuta senza maschera. Sotto errore
+  quadratico gli istanti nascosti spingono verso traiettorie lisce. Da provare, se si vuole, come fattore a parte, non insieme al ramo.
+- **R-6** diff della config del candidato contro quella salvata di C0 con il solo `temporal_delta` diverso; risolvere prima l'impronta di C0
+  che sul Mac non coincide con Leonardo (già segnalata da GPT). **R-7** il confronto principale dipende da C0 a 49.046: C0-39237 (110748) è
+  in coda; dalla notte del 16/12 il login di Leonardo non risponde.
+- **Combinazione spaziale (passo 2).** L'ordine è già spazio prima del tempo fra patch; il punto debole è che la parte spaziale è poco
+  profonda e arriva dopo non linearità e normalizzazioni per canale. Fattori candidati, uno per braccio contro C0: (A) filtro spaziale lineare
+  appreso prima della non linearità per canale, guidato dalla geometria; (B) parte spaziale più profonda o con query dipendenti dal dato;
+  (C) scambio tempo/latenti nei blocchi: effetto ignoto, ultima priorità. Letteratura in corso.
