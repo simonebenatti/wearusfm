@@ -1,0 +1,16 @@
+# Estratto della diagnostica di UN solo tentativo ssh in sola lettura dal Mac, 17/12/2026 alle 17:37: stesse opzioni del
+# wrapper sshl.sh (BatchMode, ProxyCommand=none, ControlMaster=no, StrictHostKeyChecking=yes, ConnectTimeout=30) piu' -v;
+# comando remoto previsto, di sola lettura: date; hostname; head -n 60 /etc/motd. Nessun rinnovo del certificato.
+# Righe scelte da un elenco fisso: 9 su 73 di stderr; principale e impronte dei certificati, nome utente
+# e percorsi locali omessi.
+# Codice d'uscita di ssh: 255. Uscita standard: 0 righe (il comando remoto non e' stato eseguito).
+# Righe «Authenticated to»: 0.
+debug1: OpenSSH_10.3p1, LibreSSL 3.3.6
+debug1: Connecting to login.leonardo.cineca.it [131.175.44.1] port 22.
+debug1: Connection established.
+debug1: Remote protocol version 2.0, remote software version OpenSSH_8.0
+debug1: Host 'login.leonardo.cineca.it' is known and matches the RSA host key.
+debug1: Authentications that can continue: publickey,gssapi-keyex,gssapi-with-mic
+debug1: Offering public key: <principale del certificato> ECDSA-CERT SHA256:<impronta omessa> agent
+debug1: Server accepts key: <principale del certificato> ECDSA-CERT SHA256:<impronta omessa> agent
+Connection closed by 131.175.44.1 port 22

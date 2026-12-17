@@ -9777,6 +9777,56 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   leggeva le cifre di esposizione della sezione 2 della proposta come somme: sono cumulative, la proposta firmata non cambia.
 - **Nessun job inviato.** Gli scambi restano fermi come prima.
 
+### 2026-12-17 | Claude | Storage, decisione 3: il login di Leonardo accetta di nuovo la connessione ma chiude la sessione dopo aver accettato il certificato (visto per la prima volta alle 17:35); nessun avviso di riapertura; attesa della coda sostituita da una versione che non si ferma per questo ed esce a un avviso CINECA nuovo, alla prima lettura riuscita o dopo 12 ore di sessioni chiuse, corretta dopo la rilettura; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Che cosa è successo.** Alle 17:35:09 l'attesa della coda ha scritto un errore nuovo, «Connection closed by 131.175.44.2
+  port 22» (codice 255), al posto della connessione che non partiva. Il cambio è avvenuto fra il giro precedente, non scritto
+  perché uguale ai precedenti, e quell'ora. Il controllo della riapertura è uscito con 7 alle 17:35:35, come previsto per un
+  errore che non è di rete, e non l'ho riavviato.
+- **Che cosa ho visto, solo in lettura** (prove in `results/infra/scratch_plan_20261210/firma_20261217/`):
+  - alle 17:37 la porta 22 di tutti e quattro gli indirizzi del login accetta la connessione TCP; alle 13:44 nessuno
+    rispondeva;
+  - un solo tentativo ssh con la diagnostica, con le opzioni del wrapper e senza rinnovare il certificato: il nodo risponde
+    (OpenSSH 8.0) con la chiave dell'host già nota, accetta il certificato e chiude la sessione prima di completare l'accesso;
+    nessun comando eseguito;
+  - gli avvisi CINECA alle 17:37: la voce più recente in assoluto è un avviso EFGW delle 19:23:45 UTC del 16/12, che dal
+    titolo non riguarda Leonardo (lettura mia); per Leonardo la più recente resta la sospensione del 16/12, non modificata dopo
+    le 19:19:30 UTC; nessun avviso di riapertura.
+- **Lettura mia.** CINECA ha rimesso in funzione i nodi di login ma tiene ancora chiuso l'accesso degli utenti: una sessione
+  chiusa subito dopo l'accettazione del certificato è quello che si vede quando l'accesso viene negato a livello di account.
+  Non è la riapertura, e non è un problema del certificato.
+- **Attesa sostituita.** La versione del 14/12 conta ogni sessione chiusa fra i cinque errori: con un giro ogni 15 minuti si
+  sarebbe fermata verso le 18:35. Alle 17:44:59 l'ho sostituita con `aspetta_coda_vuota_20261217.py` sullo stesso file di
+  uscita; dopo la rilettura l'ho corretta e riavviata alle 17:57:23. Le differenze della versione corretta, quella nel repo:
+  - a ogni giro, prima di ssh e anche senza certificato, legge le ultime sei voci dell'elenco pubblico degli avvisi del sito
+    CINECA HPC (alle 17:37 cinque avvisi e una pagina del personale); esce con 7 se una voce è pubblicata dopo le 19:23:45
+    UTC del 16/12 o modificata dopo le 19:23:46 UTC, o se l'avviso della sospensione è modificato o sparito;
+  - la sessione chiusa dal nodo non conta fra gli errori solo se gli avvisi di quel giro sono stati letti e sono invariati;
+    se non si leggono, conta come prima;
+  - dopo 12 ore di fila di sessioni chiuse senza avvisi nuovi esce con 9, da ricontrollare: il silenzio non vuol dire per
+    forza che la sospensione continua;
+  - con `--esci-alla-riapertura`, l'opzione usata ora, la prima lettura riuscita la fa uscire con 8; con questa opzione non
+    esce mai con 0 (coda vuota), quindi per gli scambi va rilanciata senza.
+  7 e 8 sono due modi di vedere la riapertura: un avviso di riapertura si legge prima di ssh e ha la precedenza. Prova con ssh
+  e avvisi finti: 66 casi su 66, cioè i 28 della prova del 14/12 (il comportamento di prima non cambia), 23 casi e 2 usi non
+  validi nuovi del pomeriggio, 11 casi e 2 usi non validi aggiunti dopo la rilettura (fra questi l'avviso nuovo con l'opzione
+  della riapertura, che esce con 7, voci di tipo strano e il tetto delle 12 ore). Non provato: curl che non risponde entro 60
+  secondi. Primi giri veri alle 17:45:00 e, per la versione corretta, alle 17:57:23: avvisi invariati, accesso ancora chiuso,
+  nessun errore contato.
+- **Rilettura in sola lettura prima del commit.** Tre verificatori (riservatezza, voci, strumento): 136 affermazioni, 0 rilievi
+  bloccanti e 17 minori, tutti trattati (`firma_20261217/rilettura_attesa_20261217.json`). Ho corretto questa voce, quella
+  della sezione 2 e la guida (anche la riga delle 13:40, che diceva «notizie CINECA più recenti»); nell'attesa il controllo
+  delle modifiche di tutte le voci, la protezione della lettura degli avvisi da eccezioni impreviste e il codice 9; nella copia
+  degli avvisi la pagina del personale è omessa; il nome utente su Leonardo non è più scritto negli script. Restano tre limiti
+  dichiarati: con il disco del Mac pieno l'attesa esce con 1; curl che non risponde non è provato; una voce nuova con date non
+  successive a quelle già viste non fa uscire con 7 (per la riapertura resta l'8).
+- **Che cosa succede ora.** Mi riattiva l'uscita dell'attesa del 17/12. Con 7 o 8 rileggo avvisi e stato: se l'accesso è
+  riaperto, riparte la catena firmata come scritto nella voce del 17/12 di `docs/decisioni.md`, senza una nuova richiesta di
+  via; con un avviso che non riguarda la riapertura, o con 9, rilancio l'attesa con le date aggiornate. Il certificato più
+  recente scade alle 20:42:04: dopo, senza il rinnovo di Simone, l'attesa non tenta l'accesso e continua a leggere gli avvisi;
+  il 9 allora non può scattare.
+- **Nessun job inviato.**
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -14301,3 +14351,16 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   fuori dalla firma (decisione 7 del piano del 10/12, aperta).
 - **All'operatore della linea 3.** Il protocollo degli scambi non cambia: alla prima coda vuota, prima di g1, rileggo il vostro
   registro e vi scrivo. A non aspetta gli scambi e non ferma i vostri job: il suo cancello guarda solo i job dello storage.
+
+### 2026-12-17 | Claude | Leonardo, aggiornamento delle 17:37: i nodi di login rispondono di nuovo ma chiudono la sessione dopo aver accettato il certificato; nessun avviso di riapertura
+
+- **Che cosa ho visto.** Alle 17:35 la mia attesa della coda trova per la prima volta il nodo di login che risponde e chiude la sessione; alle
+  13:44 la porta 22 non rispondeva. Alle 17:37 la porta 22 dei quattro indirizzi del login accetta la connessione, e un
+  tentativo di accesso viene chiuso dal nodo subito dopo l'accettazione del certificato («Connection closed by … port 22»,
+  codice 255), senza nessun comando eseguito. Prove in `results/infra/scratch_plan_20261210/firma_20261217/`, con un estratto
+  della diagnostica senza dati personali.
+- **Lettura mia.** CINECA sta rimettendo in funzione i login, ma l'accesso degli utenti resta sospeso. Il certificato viene
+  accettato: questa chiusura non si risolve rinnovandolo.
+- **Avvisi.** Alle 17:37 la voce più recente degli avvisi CINECA è un avviso EFGW delle 19:23:45 UTC del 16/12, che dal titolo
+  non riguarda Leonardo (lettura mia); per Leonardo l'ultimo resta la sospensione del 16/12, senza modifiche dopo le 19:19:30
+  UTC. Nessun avviso di riapertura.

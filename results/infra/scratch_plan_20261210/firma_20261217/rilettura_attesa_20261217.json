@@ -1,0 +1,208 @@
+{
+ "nota": "Rilettura in sola lettura del 17/12/2026 pomeriggio, prima del commit: tre verificatori fact-checker (solo Read) sulle prove nuove della cartella firma_20261217, sull'attesa della coda del 17/12 e sulla sua prova, sulle due voci del registro e sulla guida. Compiti: 'riservatezza' (dati personali e riservati nei file da committare), 'voci' (voci e guida contro le prove), 'strumento' (codice dell'attesa contro la sua descrizione e la versione del 14/12). I verificatori hanno letto la prima versione dell'attesa, avviata alle 17:44:59; tutti i rilievi sono stati trattati prima del commit e nel repo c'e' la versione corretta, avviata alle 17:57:23. Nome utente su Leonardo e nomi di persone omessi. R/ = radice del worktree, F/ = cartella firma_20261217, L/ = ~/wearusfm_local/scratch_plan_20261210.",
+ "verificatori": 3,
+ "affermazioni_controllate": 136,
+ "conteggi": [
+  {
+   "compito": "riservatezza",
+   "controllate": 42,
+   "rilievi": 3,
+   "bloccanti": 0
+  },
+  {
+   "compito": "voci",
+   "controllate": 46,
+   "rilievi": 8,
+   "bloccanti": 0
+  },
+  {
+   "compito": "strumento",
+   "controllate": 48,
+   "rilievi": 6,
+   "bloccanti": 0
+  }
+ ],
+ "rilievi": [
+  {
+   "compito": "riservatezza",
+   "file": "F/strumenti/salva_prove_attesa_20261217.sh",
+   "riga": 25,
+   "testo": "grep -n -i -e 'CNHPC' -e '@' -e '<utente>' -e 'SHA256:[A-Za-z0-9]' ...",
+   "problema": "Il file da committare contiene alla lettera il nome utente su Leonardo come stringa del filtro. Il valore è letterale (non un'espressione) e il file finirebbe nel repo. La stringa 'CNHPC' nel filtro è solo un modello di ricerca: non è una riga CNHPC(trattino basso) e non va corretta.",
+   "fonte": "Lettura diretta del file, riga 25.",
+   "gravita": "minore",
+   "correzione": "Togliere il nome utente dal file: ricavarlo a runtime (per esempio con \"$(id -un)\" sul Mac se coincide, oppure leggerlo da una variabile d'ambiente) o spezzare il modello in modo che il nome non compaia per esteso. Il nome compare già nel repo in CLAUDE.md (percorso di SCRATCH): resta una scelta di Simone se tenerlo, ma conviene non aggiungere altre occorrenze."
+  },
+  {
+   "compito": "riservatezza",
+   "file": "F/avvisi_cineca_ultimi_20261217_1737.json",
+   "riga": 1,
+   "testo": "\"link\":\"https:\\/\\/www.hpc.cineca.it\\/staff\\/<omesso>\\/\",\"title\":{\"rendered\":\"<nome di una persona>\"}",
+   "problema": "La sesta voce non è un avviso: è la pagina di una persona (personale CINECA), con nome e cognome nel titolo e nell'indirizzo. È un dato personale di un terzo, senza alcuna utilità per la prova. Il LEGGIMI descrive il file come «gli ultimi sei avvisi», quindi la descrizione è anche imprecisa su questa voce. Le altre cinque voci sono avvisi pubblici e non danno problemi.",
+   "fonte": "Lettura diretta del file; la stessa voce è nell'elenco dei sei letto dallo script (NOTIZIE_URL, per_page=6).",
+   "gravita": "minore",
+   "correzione": "Sostituire la sesta voce con un segnaposto («voce non di un avviso, omessa») o rimuoverla dalla copia nel repo, e dire nel LEGGIMI che la copia ha cinque avvisi più una voce omessa. Attenzione: la prova «gli avvisi veri letti il 17/12 alle 17:37» legge dal file originale fuori dal repo (cineca_ultimi_post_20261217_1737.json), non da questa copia, quindi la prova non cambia."
+  },
+  {
+   "compito": "riservatezza",
+   "file": "F/strumenti/estrai_diagnosi_ssh_20261217.py",
+   "riga": 17,
+   "testo": "def pulisci(r): ... re.sub(email) ... re.sub(SHA256:...) ... re.sub(/Users/\\S+)",
+   "problema": "Sull'estratto di oggi non lascia passare nulla: le 9 righe scelte dal file completo (righe 1, 9, 11, 28, 47, 60, 71, 72, 73) non contengono nome utente, percorsi, principali o impronte, e la pulizia sostituisce sia l'indirizzo di posta sia l'impronta. È però un controllo per elenco fisso senza una rete di sicurezza: se un'altra versione di ssh scrivesse il nome utente in una riga scelta (per esempio in «Connection closed by authenticating user …»), il nome passerebbe. Nessun dato riservato è presente oggi.",
+   "fonte": "Confronto fra lo script, l'estratto (9 righe su 73) e il file completo diagnosi_ssh_20261217_1737.err (73 righe, tutte lette).",
+   "gravita": "minore",
+   "correzione": "Facoltativo: aggiungere in pulisci una sostituzione del nome utente (letto da una variabile, non scritto nello script) e un controllo finale che fermi lo script se nell'uscita compare '@' o 'SHA256:<caratteri>'."
+  },
+  {
+   "compito": "voci",
+   "file": "F/LEGGIMI.md",
+   "problema": "«finché l'ultimo avviso resta la sospensione» e' inesatto: l'avviso piu' recente del JSON e' EFGW (19:23:45 UTC), non la sospensione (pubblicata 19:18:41, modificata 19:19:30). Lo script confronta con ULTIMO_AVVISO = 2026-12-16T19:23:45 piu' la data di modifica della sospensione, e anche il log dell'attesa scrive «ultimo 2026-12-16T19:23:45».",
+   "gravita": "minore",
+   "testo": "Questa versione non conta queste chiusure finché l'ultimo avviso resta la sospensione e legge gli avvisi a ogni giro.",
+   "fonte": "avvisi_cineca_ultimi_20261217_1737.json (primo elemento, EFGW, date_gmt 2026-12-16T19:23:45); strumenti/aspetta_coda_vuota_20261217.py righe 74-75 e 109-121",
+   "correzione": "Scrivere: «finché non compare un avviso piu' recente di quello delle 19:23:45 UTC del 16/12 e l'avviso della sospensione non risulta modificato dopo le 19:19:30 UTC»."
+  },
+  {
+   "compito": "voci",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9791,
+   "problema": "«il più recente su Leonardo» esclude, senza dirlo, l'avviso EFGW delle 19:23:45 UTC, che e' piu' recente della sospensione e ha un titolo quasi identico. Che EFGW non riguardi Leonardo e' una deduzione non marcata (stessa frase alla riga 14346).",
+   "gravita": "minore",
+   "testo": "gli avvisi CINECA alle 17:37: il più recente su Leonardo resta la sospensione del 16/12, non modificata dopo le 19:19:30 UTC; nessun avviso di riapertura.",
+   "fonte": "avvisi_cineca_ultimi_20261217_1737.json: EFGW date_gmt 2026-12-16T19:23:45, modified_gmt 19:23:46",
+   "correzione": "Aggiungere: «(il piu' recente in assoluto e' un avviso EFGW delle 19:23:45 UTC dello stesso giorno, che non ho letto come riferito a Leonardo: lettura mia)»."
+  },
+  {
+   "compito": "voci",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9799,
+   "problema": "Il sesto elemento del JSON non e' un avviso ma una pagina di personale («<nome di una persona>», /staff/<omesso>/, 11/12). Gli «ultimi sei avvisi» sono in realta' cinque avvisi piu' una voce non-avviso. Non cambia il comportamento dell'attesa.",
+   "gravita": "minore",
+   "testo": "legge gli ultimi sei avvisi pubblici del sito CINECA HPC",
+   "fonte": "avvisi_cineca_ultimi_20261217_1737.json, sesto elemento",
+   "correzione": "Scrivere «le ultime sei voci pubbliche (cinque avvisi e una pagina di personale)» oppure «gli ultimi sei articoli»."
+  },
+  {
+   "compito": "voci",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9780,
+   "problema": "Il titolo (e la riga 9780 in generale) dice «dalle 17:35» come fatto. Le prove dicono solo che 17:35:09 e' la prima volta che l'attesa lo ha scritto: il cambio e' avvenuto fra l'ultimo giro precedente (non scritto perche' uguale) e le 17:35. Il giro precedente non e' in nessun file di prova.",
+   "gravita": "minore",
+   "testo": "dalle 17:35 il login di Leonardo accetta di nuovo la connessione ma chiude la sessione dopo aver accettato il certificato",
+   "fonte": "attesa_coda_vuota_righe_20261217_pomeriggio.txt riga 3 (il file scrive solo i cambiamenti); prova_porte_20261217_1344.txt",
+   "correzione": "Scrivere «visto per la prima volta alle 17:35» invece di «dalle 17:35»."
+  },
+  {
+   "compito": "voci",
+   "file": "R/docs/claude_GPT_shared",
+   "riga": 9807,
+   "problema": "Possibile incoerenza operativa con i codici d'uscita. (a) «7» ha due significati: il controllo della riapertura (aspetta_riapertura_20261217.py) esce con 7 per «errore che non e' di rete», la nuova attesa esce con 7 per «avviso nuovo o modificato»; la voce usa «7» per entrambi senza distinguerli. (b) La voce non dice che il controllo della riapertura e' gia' terminato (usci' con 7 alle 17:35:35) e non e' stato riavviato. Se lo si riavviasse, attesa_viva() cerca «aspetta_coda_vuota.py» con pgrep -f: quel testo non e' contenuto in «aspetta_coda_vuota_20261217.py», quindi uscirebbe con 6. La voce non dice chi riattiva Claude all'uscita 8 (presumibilmente l'attesa stessa, come processo in background). Con --esci-alla-riapertura l'uscita 0 (coda vuota, per gli scambi) non puo' piu' avvenire prima dell'8.",
+   "gravita": "minore",
+   "testo": "All'uscita con 8 riparte la catena firmata, come scritto nella voce del 17/12 di `docs/decisioni.md`; all'uscita con 7 rileggo l'avviso nuovo prima di qualunque invio.",
+   "fonte": "strumenti/aspetta_riapertura_20261217.py righe 9-15 e 45-47; strumenti/aspetta_coda_vuota_20261217.py righe 34-36 e 243-245; attesa_riapertura_uscita_20261217.txt",
+   "correzione": "Aggiungere: «il controllo della riapertura e' finito alle 17:35:35 e non e' riavviato; ora e' l'uscita dell'attesa del 17/12 a riattivarmi (7 = avviso nuovo o modificato, 8 = prima lettura riuscita)»; dichiarare che finche' l'attesa gira con --esci-alla-riapertura gli scambi (coda vuota) non possono partire da essa."
+  },
+  {
+   "compito": "voci",
+   "file": "F/LEGGIMI.md",
+   "problema": "La riga della tabella sul controllo della riapertura avviato alle 13:49:36 e' al presente e dice che il controllo non vede la riapertura dopo la scadenza del certificato. Quel controllo e' terminato alle 17:35:35 (codice 7) e la nuova attesa continua a leggere gli avvisi anche senza certificato. Resta una descrizione superata accanto alle righe nuove.",
+   "gravita": "minore",
+   "testo": "legge solo il file dell'attesa della coda, ogni 60 secondi, fino al 21/12 alle 21:00, e mi riattiva alla prima lettura riuscita",
+   "fonte": "attesa_riapertura_uscita_20261217.txt riga 3 e intestazione",
+   "correzione": "Aggiungere alla riga «(terminato alle 17:35:35 con il codice 7; sostituito dall'uscita 8 dell'attesa del 17/12)»."
+  },
+  {
+   "compito": "voci",
+   "file": "F/LEGGIMI.md",
+   "problema": "La riga dice «notizie CINECA più recenti» ma il file contiene un avviso del 09/12 (date di pubblicazione e modifica) e un elenco di risultati di ricerca non ordinato per data. Non mostra gli avvisi piu' recenti: quelli sono nel JSON.",
+   "gravita": "minore",
+   "testo": "17:37: la porta 22 del login e quella del data mover accettano la connessione (solo TCP); notizie CINECA più recenti",
+   "fonte": "stato_accesso_20261217_1737.txt righe 4-15",
+   "correzione": "Scrivere «un avviso del 09/12 e i primi risultati della ricerca “Leonardo” del sito CINECA»."
+  },
+  {
+   "compito": "voci",
+   "file": "F/strumenti/aspetta_coda_vuota_20261217.py",
+   "riga": 74,
+   "problema": "I commenti dicono che le date di riferimento sono state lette «alle 17:36»; il JSON di prova e' datato 17:37:02 e le altre prove 17:37:09. Discrepanza di un minuto in un commento (non nel testo delle voci).",
+   "gravita": "minore",
+   "testo": "# l'avviso piu' recente letto il 17/12 alle 17:36 (EFGW, stessa sera)",
+   "fonte": "LEGGIMI.md (riga della tabella: «letti alle 17:37:02»)",
+   "correzione": "Allineare a «17:37» oppure documentare una lettura separata delle 17:36."
+  },
+  {
+   "compito": "strumento",
+   "file": "L/aspetta_coda_vuota_20261217.py",
+   "riga": 224,
+   "testo": "st, testo_n = leggi_notizie(notizie, o.ultimo_avviso, o.sospensione_modificata)\n        if st == \"cambiate\":\n            scrivi(f\"AVVISO CINECA NUOVO O MODIFICATO: ...\")\n            return 7",
+   "problema": "Gli avvisi si leggono prima di ssh e il codice 7 ha la precedenza sull'8. La riapertura vera sara' quasi certamente annunciata da un avviso nuovo (l'11/12 e' successo: «Leonardo: reopening to production»). In quel caso l'attesa esce con 7 e non con 8, anche se il login e' aperto. E' conforme alla docstring (riga 24-27 e 34-36), che pero' non dice che 7 e 8 sono due modi di vedere la riapertura. Nessun caso della prova fissa questa precedenza (avviso nuovo con --esci-alla-riapertura). Gli stessi 7 scattano per qualunque post nuovo, anche non pertinente: il feed contiene anche una pagina staff («<nome di una persona>», 2026-12-11).",
+   "gravita": "minore",
+   "fonte": "L/cineca_ultimi_post_20261217_1737.json (ultimo elemento: link .../staff/<omesso>/; elemento 4: leonardo-reopening-to-production)",
+   "correzione": "Chi legge l'uscita deve trattare 7 e 8 entrambi come «rileggere avvisi e stato». Scriverlo nella docstring e aggiungere un caso di prova «avviso nuovo con --esci-alla-riapertura = 7»."
+  },
+  {
+   "compito": "strumento",
+   "file": "L/aspetta_coda_vuota_20261217.py",
+   "riga": 262,
+   "testo": "if st == \"invariate\" and sessione_chiusa_dal_nodo(rc, err, utili):\n                    nota(\"chiuso\", \"accesso al login ancora chiuso: ...",
+   "problema": "Una chiusura con avvisi invariati non conta mai e non ha un tetto. Se il nodo continua a chiudere la sessione per un motivo che non e' la sospensione di CINECA (account o certificato bloccati, limite di tentativi), l'attesa resta muta fino alla scadenza del 21/12 21:00 (codice 3), cioe' circa 3,5 giorni. La riga «accesso al login ancora chiuso» e' scritta una volta sola. Lo stesso vale, come nella versione del 14/12, per i timeout da 120 s, che non contano e si scrivono una volta sola. Nel log vivo non compare nessuna riga fra il 17/12 08:53:35 e le 17:35:09, in cui probabilmente c'erano solo timeout identici non riscritti. Questo non e' verificabile dal log.",
+   "gravita": "minore",
+   "fonte": "~/wearusfm_local/logs/attesa_coda_vuota_20261214b.txt righe 23-26 (la riga 23 e' un timeout, poi nessuna riga fino alla 26)",
+   "correzione": "Se si vuole un segnale: riscrivere la riga di stato dopo N ore di chiusure o timeout consecutivi (per esempio ogni 6 ore) o uscire con un codice dedicato dopo un tetto. Altrimenti accettarlo e ricordare che il silenzio non vuol dire login ancora sospeso."
+  },
+  {
+   "compito": "strumento",
+   "file": "L/aspetta_coda_vuota_20261217.py",
+   "riga": 100,
+   "testo": "voci = json.loads(r.stdout)\n    except ValueError:",
+   "problema": "Eccezioni non prese possibili in un processo che deve girare per giorni. (a) json.loads con annidamento molto profondo solleva RecursionError, che non e' ValueError. (b) Alla riga 204 la scrittura del file di uscita solleva OSError se il disco del Mac e' pieno (la memoria dice che il disco e' stretto). In entrambi i casi il processo esce con codice 1, che la docstring (righe 34-36) non elenca. Con il JSON atteso non ci sono altri modi di fallire: titolo, link, None e tipi strani sono gestiti dai controlli isinstance (righe 103-112) e le date sono confrontate solo dopo il controllo con DATA.",
+   "gravita": "minore",
+   "fonte": "codice del file indicato",
+   "correzione": "Prendere (ValueError, RecursionError) alla riga 101 e aggiungere «1 eccezione non prevista» ai codici della docstring, come fa aspetta_esito_job.py."
+  },
+  {
+   "compito": "strumento",
+   "file": "L/aspetta_coda_vuota_20261217.py",
+   "riga": 243,
+   "testo": "if o.esci_alla_riapertura:\n                    scrivi(f\"LOGIN RIAPERTO: prima lettura riuscita ...\")\n                    return 8",
+   "problema": "Con --esci-alla-riapertura (opzione con cui gira l'istanza vera) l'uscita 0 «coda vuota» non puo' piu' avvenire: la prima lettura riuscita esce con 8 qualunque sia la coda. L'istanza in corso non serve quindi per gli scambi «Aspetta coda vuota» del 14/12 (decisione di Simone), per i quali serve un'istanza senza l'opzione. E' scritto nella docstring (riga 27) ma non esplicitamente nella riga d'avvio del log. Inoltre l'8 non scatta se la riapertura porta un errore diverso (squeue che non risponde, Permission denied, ecc.): in quel caso l'attesa conta 5 errori e si ferma con 5 dopo circa un'ora. Non scatta nemmeno senza certificato valido; quello nel log scade alle 20:42:04.",
+   "gravita": "minore",
+   "fonte": "log vivo riga 27 («esce con 8 alla prima lettura riuscita») e riga 29 (certificato valido fino alle 2026-12-17 20:42:04)",
+   "correzione": "Nessuna modifica necessaria al codice. Chi usa l'attesa deve sapere che 0 e 8 si escludono, e che 5 puo' voler dire login riaperto ma con un altro problema."
+  },
+  {
+   "compito": "strumento",
+   "file": "L/prova_aspetta_coda_vuota_20261217.py",
+   "riga": 175,
+   "testo": "# ---------------- Parte 2: i casi nuovi del 17/12 ----------------",
+   "problema": "Lacune nelle prove sugli avvisi. I casi coprono data in formato strano, JSON non valido, curl che fallisce, avviso nuovo, sospensione modificata o sparita e i dati veri. Nessun caso copre: elemento dell'elenco che non e' un dict, link o title non stringa o null, JSON «null» o un dict al posto della lista, avviso nuovo insieme a --esci-alla-riapertura (7 prima di 8), curl che va in timeout. Il codice (righe 103-112) li gestisce guardando il testo, ma non c'e' una prova. Nessun nome di caso che ho letto non corrisponde a quello che controlla.",
+   "gravita": "minore",
+   "fonte": "lettura di prova_aspetta_coda_vuota_20261217.py e della sua uscita (53 casi su 53, righe 1-54 del .txt)",
+   "correzione": "Aggiungere tre o quattro casi di avvisi con tipi strani e uno con avviso nuovo + --esci-alla-riapertura, se si rifa la prova."
+  },
+  {
+   "compito": "strumento",
+   "file": "L/aspetta_coda_vuota_20261217.py",
+   "riga": 115,
+   "testo": "if link == SOSPENSIONE:\n            sosp = mod",
+   "problema": "Il controllo delle modifiche riguarda solo l'avviso della sospensione. Una modifica dell'avviso EFGW (primo del feed, modified 19:23:46) o un nuovo avviso con date_gmt non successiva a 2026-12-16T19:23:45 (ritardata o con data passata) non fa uscire con 7. Per la riapertura del login resta comunque il canale dell'8.",
+   "gravita": "minore",
+   "fonte": "L/cineca_ultimi_post_20261217_1737.json: il feed mostra avvisi modificati dopo la pubblicazione (reopening-to-production: date 17:12:52, modified 19:27:16)",
+   "correzione": "Se si vuole piu' copertura: confrontare anche modified_gmt di tutti gli elementi con una data di riferimento. Altrimenti accettarlo."
+  }
+ ],
+ "note": [
+  {
+   "compito": "riservatezza",
+   "note": "File letti per intero: i 13 file elencati (claude_GPT_shared solo righe 9780-9816 e 14337-14347), più il file completo L/diagnosi_ssh_20261217_1737.err (73 righe).\n\nCercato in ciascuno: indirizzi di posta, principali, impronte e numeri di serie dei certificati, nome utente su Leonardo, job o progetti di altri utenti (mona_*, t1_*, t2_*, evalf_*, evalb_*), nomi di sessioni o soggetti, righe CNHPC(trattino basso), chiavi o token, dati da wearable, percorsi locali.\n\nEsito per file:\n- Registro, LEGGIMI, righe dell'attesa, uscita del controllo, stato accesso, prova porte, prova dell'attesa: puliti. Compaiono solo indirizzi IP pubblici dei nodi di login CINECA (131.175.44.x), titoli e indirizzi di avvisi pubblici, orari e la scadenza del certificato (20:42:04, non un identificativo). I job CONTRAST-/STORAGE-RESTORE con ID nei casi di prova sono dati di prova o della campagna dell'operatore, non di altri utenti; il caso «altri» usa nomi finti.\n- Il file completo diagnosi_ssh_20261217_1737.err contiene i dati riservati che l'estratto deve escludere (riga 30 il nome utente; righe 64-65 e 71-72 due indirizzi di posta di principali e le impronte; riga 42 numero di serie e ID del certificato dell'host; righe 2-26, 31, 43-45, 48 percorsi locali). Nessuna di queste righe è fra le nove scelte, quindi l'estratto è pulito. Il file completo deve restare fuori dal repo.\n- aspetta_coda_vuota_20261217.py e prova_aspetta_coda_vuota_20261217.py: nessun dato riservato. Lo user agent di curl è generico («docs check») e le richieste al sito CINECA non contengono dati personali. Nell'intestazione si dice che il file di uscita può riportare l'host e va riletto prima di copiarlo: ho verificato che le righe copiate nel repo riportano solo l'IP del login, già pubblico.\n- Percorsi locali del Mac (~/...): compaiono in salva_prove_attesa_20261217.sh (righe 6-8) e in attesa_riapertura_uscita_20261217.txt (riga 2, percorso del file dell'attesa). Il secondo è lo stesso percorso già accettato nel file del mattino. Il primo aggiunge i nomi delle cartelle wearusfm_local/scratch_plan_20261210 e logs, senza informazioni sensibili: non lo segnalo come rilievo.\n- Orari e codici non sono stati confrontati con i log (compito riservato alla sola riservatezza)."
+  },
+  {
+   "compito": "voci",
+   "note": "Controllato (sola lettura, Read), nessun rilievo bloccante.\n\nConteggi:\n- «53 casi su 53 = 28 + 23 + 2»: confermato. Il file di prova del 17/12 ha 53 righe «ok» e chiude con «53 casi come attesi, 0 no».\n  - Le righe 2-28 e 52 corrispondono ai 28 casi del 14/12 (27 casi piu' «agente finto senza ssh finto»). Il file del 14/12 chiude con «28 casi come attesi, 0 no».\n  - Le righe 29-51 sono 23 casi nuovi.\n  - Le righe 53 («avvisi finti senza ssh finto») e 54 («data di riferimento non valida») sono i 2 usi non validi nuovi, entrambi con codice 2.\n- «9 righe su 73»: confermato. L'intestazione dell'estratto dice «9 su 73 di stderr» e le righe di diagnostica sono 9 (righe 8-16).\n\nOrari e codici:\n- «alle 13:44 nessuno rispondeva»: confermato. prova_porte_20261217_1344.txt, intestazione 13:44:30, ha i quattro indirizzi login «NON RISPONDE». Il data mover accettava anche alle 13:44. La voce 2 dice «la porta 22 non rispondeva» riferendosi al login, quindi e' corretta, ma va letta cosi'.\n- 17:37, quattro indirizzi «ACCETTA»: confermato (prova_porte_20261217_1737.txt).\n- «Connection closed by 131.175.44.2 port 22», codice 255, alle 17:35:09: confermato (righe dell'attesa). Il controllo della riapertura legge la riga alle 17:35:35 ed esce con 7 (intestazione del suo file).\n- Il tentativo ssh diagnostico del 17:37 si e' connesso a 131.175.44.1. La voce 1 cita .2 solo per l'errore delle 17:35, quindi e' coerente.\n- Estratto ssh: OpenSSH_8.0, chiave dell'host nota (RSA), «Server accepts key» con ECDSA-CERT, nessuna riga «Authenticated to», 0 righe di stdout, opzioni del wrapper piu' -v, nessun rinnovo del certificato. Tutto confermato.\n- «non modificata dopo le 19:19:30 UTC»: confermato. modified_gmt della sospensione e' 2026-12-16T19:19:30 (pubblicata 19:18:41). Vale per la sospensione, non per l'avviso EFGW, che e' del 19:23:45/46: vedi i rilievi.\n- Avvio della nuova attesa alle 17:44:59, primo giro alle 17:45:00 con avvisi invariati, certificato valido fino alle 20:42:04, «accesso ancora chiuso» non contato fra gli errori, opzione che esce con 8: confermati dal log.\n\nStima «verso le 18:35»: corretta (cinque errori, il primo alle 17:35:09, giri da 15 minuti, ERRORI_MAX=5 in aspetta_esito_job.py). Il testo la presenta con «verso» e dichiara il presupposto (un giro ogni 15 minuti), quindi e' accettabile come stima. Il comportamento della vecchia versione del 14/12 (conta «Connection closed by» come rifiuto) l'ho confermato solo dalla prova del 14/12 («connessione azzerata dal nodo ... conta come rifiuto») e dal docstring della nuova. Il file aspetta_coda_vuota.py del 14/12 non l'ho trovato ai percorsi provati (strumenti/ del 17/12 e attesa_20261212/strumenti/), quindi non l'ho letto.\n\nComportamento del codice confrontato con le voci (aspetta_coda_vuota_20261217.py):\n- Avvisi letti a ogni giro prima di ssh e anche senza certificato: confermato.\n- Uscita 7 per avviso nuovo, avviso della sospensione modificato o sparito: confermato.\n- La sessione chiusa non conta solo se gli avvisi sono 'invariate'; se non letti conta come prima: confermato (riga 262).\n- Uscita 8 alla prima lettura riuscita con --esci-alla-riapertura: confermato.\n- Senza certificato non si tenta ssh ma si leggono gli avvisi: confermato.\n\nDeduzioni: le due «Lettura mia» (voce 1) e «Lettura mia» (voce 2) sono marcate. Non marcate, e segnalate come minori: l'esclusione dell'avviso EFGW dal «su Leonardo», e «dalle 17:35» come inizio del fenomeno.\n\nFrasi al passato su cose non fatte: nessuna trovata. «Nessun job inviato» e' coerente con le prove, che non contengono invii.\n\nCoerenza con la catena firmata (decisioni.md 8432-8560): la voce dice che all'uscita 8 riparte la catena e all'uscita 7 rilegge l'avviso prima di qualunque invio. Coincide con il punto «Alla riapertura» (legge l'avviso e /etc/motd, poi coda e quote, scambi se la finestra e' aperta, altrimenti dal passo 2). Non ho trovato contraddizioni con i passi 1-9 ne' con le soglie. Restano le sole osservazioni minori sui codici (7 con due significati) e sul controllo della riapertura gia' terminato.\n\nNon verificabile da me: gli orari dei file (dati dall'operatore) e il fatto che la vecchia attesa sia stata davvero fermata alle 17:44."
+  },
+  {
+   "compito": "strumento",
+   "note": "Nessun rilievo bloccante: non ho trovato errori che cambino una decisione o facciano sbagliare l'attesa. Tutti i rilievi sono minori e riguardano limiti dichiarati o possibili migliorie.\n\nCONTROLLATO (solo lettura con Read, nessun comando).\n1. Docstring contro codice. I codici d'uscita 0, 3, 4, 5, 7, 8, 2 e 10 esistono tutti nel codice (righe 181-188, 249-250, 258-259, 273, 227, 245, 276, 280). Gli avvisi si leggono a ogni giro prima del blocco del certificato e di ssh (riga 224), quindi anche senza certificato. La «sessione chiusa dal nodo» (righe 86-88) richiede rc 255, righe utili non vuote e non «**», tutte nella forma ^Connection closed by \\S+ port 22$ e nessun altro segno di rifiuto. Il ramo (riga 262) richiede avvisi invariati. Con avvisi non letti si va a errore_di_rete e poi all'errore, quindi come prima. Un giro senza certificato azzera errori e vuote (riga 232). Il codice 8 e' prima del conteggio delle vuote.\n2. Modi di guasto. Gli unici comandi sul nodo sono squeue e echo (riga 59, e le prove controllano che ogni comando remoto inizi con squeue). In locale scrive solo il file di uscita. curl legge una pagina pubblica con uno user-agent generico. «Coda vuota» (0) richiede due letture vuote: vuote si azzera su coda non vuota, errore, chiusura e giro senza certificato. Confronti di date: sia data sia ultimo sono validati con DATA, quindi il confronto fra stringhe e' corretto. Tipi strani (title, link, mod non stringa, voce non dict, JSON non lista) sono gestiti senza eccezioni. Eccezioni residue: vedi i rilievi.\n3. Confronto col 14/12. Ho letto per intero le due versioni e il diff, e ho verificato che il diff e' fedele. Le uniche differenze di comportamento sono quelle dichiarate: avvisi, 7, 8, chiusura. I commenti tolti dal codice non cambiano nulla. Nella prova nuova i 27 casi della parte 1 corrispondono ai 27 casi di prova_aspetta_coda_vuota.py (stessi nomi, stesse uscite, stesse chiamate attese): li ho confrontati a occhio, non riga per riga con uno strumento. L'uscita della prova ha 27+23+3=53 righe «ok», 0 fallite, come dice l'ultima riga.\n4. Log vivo. Le righe 27-30 (17:44:59-17:45:00) corrispondono lettera per lettera ai testi che il codice scrive (righe 219-221, 228, 235, 263-264), nell'ordine avvio, avvisi, certificato, chiuso. Sono la prova indiretta che la lettura vera degli avvisi e il riconoscimento della chiusura funzionano nel processo vero. La riga 26 (17:35:09, codice 255) ha il formato del vecchio codice.\nAnche gli avvisi veri nel JSON salvato (2026-12-16T19:23:45 per l'ultimo; link e modifica 19:19:30 per la sospensione) coincidono con le costanti ULTIMO_AVVISO, SOSPENSIONE e SOSPENSIONE_MODIFICATA. Il link della sospensione e' identico alla costante.\n\nNON POTUTO CONTROLLARE.\n- Gli orari dei file e gli orari delle uscite (17:37:02, 17:37:33, 17:44:32): li ho presi dal compito. L'unica data di file visibile e' l'intestazione del diff (nuova versione 2026-12-17 17:42:35, vecchia 2026-12-14 23:55:19), coerente con prova alle 17:44:32 e avvio alle 17:44:59. Non posso confermare che il processo in corso esegua proprio questo file, ne' che il file non sia cambiato dopo il test.\n- Il comportamento reale dei nodi di login (stderr completo del 17:35 e del 17:45, con o senza righe «**»): del log vivo si vede solo l'ultima riga utile e il riconoscimento riuscito del 17:45:00.\n- Lo stato attuale del sito CINECA (non ho usato WebFetch, come da istruzioni) e se il feed cambia formato.\n- L'esecuzione di qualunque prova: ho letto solo il codice e l'uscita salvata, senza rieseguirla. Non ho controllato se nella cartella ci siano file che oscurano moduli standard (json.py, re.py). Non ho letto i contenuti di aspetta_riapertura_20261217.py o di altri strumenti che potrebbero aspettare l'uscita di questa attesa."
+  }
+ ]
+}

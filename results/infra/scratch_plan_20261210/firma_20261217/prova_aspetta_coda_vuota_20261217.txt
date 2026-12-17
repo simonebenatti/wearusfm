@@ -1,0 +1,69 @@
+# prova_aspetta_coda_vuota_20261217.py con ssh e avvisi finti (nessuna connessione), 17/12/2026 verso le 17:57, sulla
+# versione corretta dopo la rilettura:
+ok      un job della linea 3 in coda: codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      coda vuota: codice 0 (atteso 0), chiamate al finto ssh 2, letture degli avvisi 2
+ok      solo un job in chiusura: codice 0 (atteso 0), chiamate al finto ssh 2, letture degli avvisi 2
+ok      uscita troncata (manca la riga di chiusura): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      squeue fallisce: codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      riga non prevista: codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      chiave dell'host cambiata: codice 4 (atteso 4), chiamate al finto ssh 1, letture degli avvisi 1
+ok      nessun certificato: codice 10 (atteso 10), chiamate al finto ssh 0, letture degli avvisi 3
+ok      un job, poi nessuno: codice 0 (atteso 0), chiamate al finto ssh 3, letture degli avvisi 3
+ok      vuota, poi un job, poi vuota due volte: codice 0 (atteso 0), chiamate al finto ssh 4, letture degli avvisi 4
+ok      job di altri (solo il numero, mai il nome): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      rete assente sette volte (non conta fra gli errori): codice 10 (atteso 10), chiamate al finto ssh 7, letture degli avvisi 7
+ok      connessione caduta sei volte (non conta fra gli errori): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      rete assente, poi coda vuota: codice 0 (atteso 0), chiamate al finto ssh 3, letture degli avvisi 3
+ok      vuota, poi rete assente, poi vuota due volte: codice 0 (atteso 0), chiamate al finto ssh 4, letture degli avvisi 4
+ok      accesso rifiutato cinque volte: codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      rifiuti alternati alla rete assente (il conto non si azzera): codice 5 (atteso 5), chiamate al finto ssh 9, letture degli avvisi 9
+ok      rifiuto seguito da una connessione caduta (conta come rifiuto): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      connessione azzerata dal nodo allo scambio delle chiavi (conta come rifiuto): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      nome del job con la barra verticale: codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      riga con due soli campi (stato mancante: vale RUNNING): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      job array in attesa: codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      job di questa campagna in coda: codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      riga di chiusura ripetuta: codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      stato con uno spazio in coda (non e' COMPLETING: il job conta, come nel cancello): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      riga di chiusura con uno spazio in coda (lettura non valida): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      rete giu' al risveglio (non conta fra gli errori): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      sessione chiusa dal nodo, avvisi invariati, otto giri (non conta, una sola riga): codice 10 (atteso 10), chiamate al finto ssh 8, letture degli avvisi 8
+ok      sessione chiusa con le righe ** davanti (non conta): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      sessione chiusa da indirizzi diversi (una sola riga): codice 10 (atteso 10), chiamate al finto ssh 5, letture degli avvisi 5
+ok      sessione chiusa ma avvisi non letti (conta: codice 5): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      sessione chiusa, curl che fallisce (conta: codice 5): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      sessione chiusa, avvisi invariati, poi non letti, poi invariati (conta solo il giro non letto): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      chiusa e rifiutata insieme (conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      chiusura allo scambio delle chiavi (conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      chiusa su un'altra porta (conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      chiusa con un codice diverso da 255 (conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      avviso nuovo al terzo giro (codice 7, prima di ssh): codice 7 (atteso 7), chiamate al finto ssh 2, letture degli avvisi 3
+ok      avviso della sospensione modificato (codice 7, nessuna chiamata a ssh): codice 7 (atteso 7), chiamate al finto ssh 0, letture degli avvisi 1
+ok      sospensione con una data di modifica diversa ma non successiva all'ultima vista (codice 7): codice 7 (atteso 7), chiamate al finto ssh 0, letture degli avvisi 1
+ok      avviso della sospensione sparito (codice 7): codice 7 (atteso 7), chiamate al finto ssh 0, letture degli avvisi 1
+ok      senza certificato, avviso nuovo (codice 7, nessuna chiamata a ssh): codice 7 (atteso 7), chiamate al finto ssh 0, letture degli avvisi 2
+ok      senza certificato, avvisi invariati: codice 10 (atteso 10), chiamate al finto ssh 0, letture degli avvisi 3
+ok      data in un formato non previsto (non lette; la chiusura conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      gli avvisi veri letti il 17/12 alle 17:37 (invariati): codice 10 (atteso 10), chiamate al finto ssh 3, letture degli avvisi 3
+ok      riapertura: chiusa, chiusa, poi una lettura riuscita (codice 8): codice 8 (atteso 8), chiamate al finto ssh 3, letture degli avvisi 3
+ok      riapertura con la coda vuota (codice 8, non 0): codice 8 (atteso 8), chiamate al finto ssh 1, letture degli avvisi 1
+ok      senza --esci-alla-riapertura: chiusa, poi coda vuota due volte (codice 0): codice 0 (atteso 0), chiamate al finto ssh 3, letture degli avvisi 3
+ok      chiusa, rete assente, chiusa (nessun errore): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      errore vero fra due chiusure (la chiusura dopo si riscrive): codice 10 (atteso 10), chiamate al finto ssh 4, letture degli avvisi 4
+ok      rifiuto dopo quattro chiusure (il conto parte da zero: le chiusure non contano): codice 10 (atteso 10), chiamate al finto ssh 6, letture degli avvisi 6
+ok      voce modificata dopo l'ultima modifica vista (EFGW, codice 7, nessuna chiamata a ssh): codice 7 (atteso 7), chiamate al finto ssh 0, letture degli avvisi 1
+ok      avviso nuovo con --esci-alla-riapertura (7 prima di 8, nessuna chiamata a ssh): codice 7 (atteso 7), chiamate al finto ssh 0, letture degli avvisi 1
+ok      voci che non sono dizionari (non lette; la chiusura conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      indirizzo nullo (non lette; la chiusura conta): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      titolo nullo (resta invariata): codice 10 (atteso 10), chiamate al finto ssh 3, letture degli avvisi 3
+ok      JSON «null» (non lette): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      un dizionario al posto dell'elenco (non lette): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      JSON annidato troppo in profondita' (non lette, nessuna eccezione): codice 5 (atteso 5), chiamate al finto ssh 5, letture degli avvisi 5
+ok      sessione chiusa oltre il tetto di ore (codice 9): codice 9 (atteso 9), chiamate al finto ssh 5, letture degli avvisi 5
+ok      senza certificato il tetto non scatta (nessun tentativo, nessuna chiusura): codice 10 (atteso 10), chiamate al finto ssh 0, letture degli avvisi 5
+ok      agente finto senza ssh finto: codice 2 (atteso 2), nessun file scritto
+ok      avvisi finti senza ssh finto: codice 2 (atteso 2), nessun file scritto
+ok      data di riferimento non valida: codice 2 (atteso 2), nessun file scritto
+ok      ultima modifica non valida: codice 2 (atteso 2), nessun file scritto
+ok      tetto di ore non positivo: codice 2 (atteso 2), nessun file scritto
+prova dell'attesa della coda vuota (versione del 17/12): 66 casi come attesi, 0 no
