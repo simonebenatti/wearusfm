@@ -28,6 +28,7 @@ import tokenizer_evaluation as E
 import tokenizer_train as T
 import scaling_preflight as S
 from wearusfm.harness import fm_features as FF, psd3_inputs as I
+from wearusfm.harness.checkpoint_config import loaded_model_fields, model_fields, recipe_fields
 from wearusfm.harness.downstream_ab import fingerprint
 from wearusfm.training import run as R
 
@@ -132,7 +133,8 @@ def load_teacher_endpoint(pin, expected_config, arm, stats_sha256, signature, so
         states[name] = pin_file({"path": pin[name + "_path"], "sha256": pin[name + "_sha256"]})
     config, receipt, summary = (json.loads(Path(states[name]["path"]).read_text())
                                 for name in ("config", "receipt", "summary"))
-    require(R.with_legacy_target_windows(config) == expected_config, "source config differs from frozen full recipe")
+    require(recipe_fields(R.with_legacy_target_windows(config)) == recipe_fields(expected_config),
+            "source config differs from frozen full recipe")
     require(summary.get("stopped") == "max_steps" and type(summary.get("steps")) is int and
             summary["steps"] == STEP, "training phase incomplete")
     old = arm == ARMS[0]
@@ -155,7 +157,8 @@ def load_teacher_endpoint(pin, expected_config, arm, stats_sha256, signature, so
     validate_training_state(state, config, stats_sha256, signature)
     teacher = state["teacher"]
     model = FF.load_model(str(path), device="cpu", which="teacher")  # strict state load
-    require(canonical(asdict(model.cfg)) == config["model"], "loaded model configuration differs")
+    model_config = loaded_model_fields(model.cfg)
+    require(model_config == model_fields(config["model"]), "loaded model configuration differs")
     require(model.cfg.tokenizer_activation == model.tokenizer.tokenizer_activation == "gelu" and
             model.cfg.window_ms == 100. and model.tokenizer.window_s == .1,
             "loaded tokenizer activation/window differs")
@@ -165,7 +168,6 @@ def load_teacher_endpoint(pin, expected_config, arm, stats_sha256, signature, so
     require(torch.equal(model.tokenizer.fe_gain, teacher["tokenizer.fe_gain"]), "checkpoint gain not restored")
     gain = float(model.tokenizer.fe_gain)
     require(np.isfinite(gain) and gain > 0, "invalid checkpoint gain")
-    model_config = canonical(asdict(model.cfg))
     del loaded, model, state, teacher
     gc.collect()
     P.check_unchanged(states)
@@ -311,7 +313,8 @@ def load_context(plan_path, arm, step, expected_code_sha):
     require(argv[0] == "scripts/train_jepa.py", "wrong trainer executable")
     args = cli.build_parser().parse_args(cli.historical_args(argv[1:]))  # controllo storico: target 25/50
     base = cli.build_config(args)
-    require(R.config_to_dict(base) == R.with_legacy_target_windows(json.loads(Path(states["expected_config"]["path"]).read_text())),
+    expected = R.with_legacy_target_windows(json.loads(Path(states["expected_config"]["path"]).read_text()))
+    require(R.config_to_dict(base) == recipe_fields(expected),
             "frozen CLI/config mismatch")
     require(R.config_to_dict(base) == R.config_to_dict(checked["config_30m"]), "base configuration differs from training source contract")
     for arg, key in (("manifest", "manifest"), ("scales", "scales"), ("window_seconds", "windows")):

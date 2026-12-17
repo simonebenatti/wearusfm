@@ -1,13 +1,13 @@
 """Pinned T100-LQ teacher extraction, with unchanged production numerical paths.
 
 Missing checkpoint pins, review state or measured inference allocations fail closed.
-The only implicit historical defaults are the two fields introduced with LQ.
+The two legacy LQ defaults are independent of the optional residual flag.
 """
 from __future__ import annotations
 
 import argparse
 import copy
-from dataclasses import asdict, fields, replace
+from dataclasses import asdict, replace
 import gc
 import hashlib
 import json
@@ -23,7 +23,7 @@ import torch
 
 import tokenizer_evaluation as E
 import logsquare_preflight as L
-from wearusfm.model.fm import FMConfig
+from wearusfm.harness.checkpoint_config import full_model_schema, loaded_model_fields, recipe_fields
 
 P, R, require, REPO = E.P, E.R, E.require, E.REPO
 PROTOCOL = 'tokenizer-logsquare-evaluation-20261104-v1'
@@ -72,8 +72,8 @@ def canonical_config(value):
     model = value['model']
     for key, default in DEFAULTS.items():
         model.setdefault(key, default)
-    require(set(model) == {f.name for f in fields(FMConfig)}, 'missing or extra model fields beyond two legacy LQ defaults')
-    return E.canonical(value)
+    require(full_model_schema(model), 'missing or extra model fields beyond two legacy LQ defaults')
+    return E.canonical(recipe_fields(value))
 
 
 def log_weight_diagnostics(state):
@@ -121,7 +121,8 @@ def validate_checkpoint(pin, expected_config, step, stats_sha256, data_signature
     teacher = state.get('teacher')
     require(isinstance(teacher, dict) and teacher and all(isinstance(v, torch.Tensor) and bool(torch.isfinite(v).all()) for v in teacher.values()), 'invalid teacher state')
     model = E.FF.load_model(str(path), 'cpu', 'teacher')  # strict state_dict load, no evaluation calibration
-    require(E.canonical(asdict(model.cfg)) == expected['model'], 'loaded model config differs')
+    model_config = loaded_model_fields(model.cfg)
+    require(model_config == expected['model'], 'loaded model config differs')
     require(model.cfg.window_ms == 100. and model.tokenizer.window_s == .1 and
             model.cfg.tokenizer_activation == model.tokenizer.tokenizer_activation == 'identity', 'tokenizer window/activation mismatch')
     require(model.cfg.tokenizer_logsquare == model.tokenizer.tokenizer_logsquare == (arm == ARM) and
@@ -136,7 +137,6 @@ def validate_checkpoint(pin, expected_config, step, stats_sha256, data_signature
     else:
         require(NEW_WEIGHT not in teacher and model.tokenizer.logsquare_weight is None, 'linear control unexpectedly has LQ weights')
         diagnostics = None
-    model_config = E.canonical(asdict(model.cfg))
     del model, state, teacher, actual
     gc.collect()
     P.check_unchanged(states)
@@ -175,7 +175,8 @@ def load_context(plan_path, step, expected_code_sha, expected_plan_sha256, *, be
     require(E.pin_file(training['preflight_plan'])['sha256'] == preflight_states['plan']['sha256'], 'preflight plan identity mismatch')
     states.update({'preflight_' + k: v for k, v in preflight_states.items()})
     cfg = replace(configs[ARM], max_steps=step)
-    require(R.config_to_dict(configs[ARM]) == R.with_legacy_target_windows(json.loads(Path(states['candidate_config']['path']).read_text())),
+    expected = R.with_legacy_target_windows(json.loads(Path(states['candidate_config']['path']).read_text()))
+    require(R.config_to_dict(configs[ARM]) == recipe_fields(expected),
             'candidate config pin differs')
     require(cfg.model.dim == 384 and cfg.model.k_latents == 64 and cfg.model.patch_ms == 25 and cfg.model.pose_head and cfg.jepa.jepa_weight == 0, 'unregistered model recipe')
     actual, historical = E.canonical(asdict(cfg.loader)), E.canonical(asdict(R.sanity_config().loader))

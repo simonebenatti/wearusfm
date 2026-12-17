@@ -1,8 +1,7 @@
 """Reconstruct the paired INITIAL teacher, never load learned encoder weights."""
-from dataclasses import fields
-
 import torch
 
+from wearusfm.harness.checkpoint_config import full_model_schema
 from wearusfm.model.fm import FMConfig, WearUsFM
 from wearusfm.training.pairing import state_sha256
 from wearusfm.training.spectral_calibration import sha256_file
@@ -30,7 +29,7 @@ def initial_teacher(reference, *, reference_sha256, seed, initial_sha256):
         raise ValueError("reference checkpoint changed")
     state = torch.load(reference, map_location="cpu", weights_only=False)
     cfg = state["config"]
-    if cfg["seed"] != seed or set(cfg["model"]) != {f.name for f in fields(FMConfig)}:
+    if cfg["seed"] != seed or not full_model_schema(cfg["model"]):
         raise ValueError("initialization seed or model schema changed")
     threads = torch.get_num_threads()
     try:
