@@ -8479,3 +8479,7 @@ Prima del checkout verificati su Leonardo il riferimento di deploy, i sei esiti 
 ### 17/12/2026 · Linea 3, recupero su CPU dei risultati di posa a 19.618
 
 Simone a GPT «ok, procedi col recupero su CPU di InfoNCE e poi dammi i risultati del confronto fra i tre bracci». Con i login di Leonardo irraggiungibili si usa la CPU del Mac e si ripetono anche C0 e CR come controlli incrociati. [Protocollo e controllo di riproducibilità](contrastive_pose_recovery_20261217.md) prima del nuovo fit. Restano TIMEOUT 110247, CANCELLED 110307 e 110586, nessun invio su Leonardo, nessuna sostituzione delle ricevute o delle statistiche già pubblicate.
+
+### 17/12/2026 · Linea 3, esito del recupero CPU locale a 19.618
+
+[Confronto e controlli](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/README.md). G-1 e sei cache verificate. Sul Mac i due controlli riproducono il supporto e la scelta di α dei fit di Leonardo. Scarto massimo sulle quattro misure 1,254 × 10⁻¹⁰ rispetto al limite 10⁻⁶. Riduzione di E_dyn rispetto a C0 dello 0,266% per CN e dello 0,219% per CR. Gli IC simultanei comprendono zero e restano sotto il beneficio utile del 2%. Si mantiene C0 come riferimento della sola posa. Restano aperti P1, EPN612 e il giudizio congiunto. Il rapporto locale è descrittivo e separato dal percorso di produzione che richiede la ricevuta GPU mancante di CN. Nessun nuovo invio, nessun intervento sulle continuazioni di Claude.

@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 17/12/2026 · GPT · Posa contrastiva a 19.618, recupero CPU dei tre bracci
+
+[Lettura scientifica](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/README.md) e [rapporto](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/report.md). Regola di recupero `a99c9be9` pubblicata prima del nuovo fit. Sei cache verificate sul Mac. Stessa ridge sulla media dei latenti del teacher a monte del proiettore. C0 0,842550, InfoNCE 0,840307, Rank-N-Contrast 0,840707 su 15 utenti e 8.327 finestre dinamiche utilizzabili. Riduzioni dello 0,266% e dello 0,219% rispetto a C0. Nessuna raggiunge il 2%. Conferma indipendente delle 100.000 repliche e 92 test CPU passati. Nessun consumo aggiuntivo su Leonardo.
+
 ### 16/12/2026 — GPT, posa a 19.618 · C0 e CR verificati, CN interrotto
 
 [Raccolta e lettura diagnostica](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/pose_execution_20261216). C0 etichettato PASSED con E_dyn 0,842550 e CR PASSED con 0,840707, su 15 utenti e 8.327 finestre dinamiche. Scarto puntuale 0,22% a favore di CR, nessuna conclusione formale. Job CN 110247 TIMEOUT. Nessun punteggio CN o rapporto a tre. Consuntivo separato di 3,0594 GPU-ore e 24,9117 core-ore, incluso il timeout. Tutti i nove ID CE19 sono terminali. Nessun ulteriore invio da GPT.
@@ -9678,6 +9682,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 17/12/2026 · GPT · CE19, stato del recupero dopo il timeout di CN
+
+Resta TIMEOUT il job 110247, cancellati 110307 e 110586. Il [recupero locale](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/CN.json) conserva l’assenza del file di provenienza val e della ricevuta GPU. Il checkpoint, il teacher e le cache corrispondono alle impronte storiche. Replica di controllo di C0 e CR entro 1,254 × 10⁻¹⁰ in valore assoluto. La lettura descrittiva della posa è completa. Il rapporto locale resta separato dal percorso di produzione e dal verdetto congiunto. Nessuna risottomissione o modifica su Leonardo.
 
 ### 16/12/2026 — CN 110247 · Timeout durante i controlli finali
 
