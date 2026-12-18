@@ -1,0 +1,20 @@
+{
+ "data": "2026-12-18",
+ "oggetto": "rilettura in sola lettura della voce del registro del 18/12 sulla seconda modifica dell'avviso G100 e della cartella attesa_20261218_g100_modifica, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac)",
+ "verificatori": [
+  {
+   "compito": "fatti, coerenza e riservatezza",
+   "affermazioni_controllate": 42,
+   "rilievi": [],
+   "note": "Nessun rilievo. Orari: uscita con 7 alle 19:49:15, rilancio alle 19:49:47 e primo giro alle 19:49:47-19:49:48 corrispondono alle righe 56-60 del log. Il giro delle 19:34:14-19:34:15 precede di 15 minuti quello delle 19:49:15, che e' il primo dopo le 19:40:57 italiane (18:40:57 UTC). Le modifiche alle 18:33:20 e alle 18:40:57 UTC si leggono nei JSON grezzi e nel log. Avviso: titolo uguale e pubblicazione uguale (18:28:01). Ho contato a mano 168 parole di testo visibile in entrambe le versioni, e il testo e' identico paragrafo per paragrafo. L'unica differenza e' il tag di collegamento attorno a «announcement of December 9», verso l'indirizzo scritto nella guida. La differenza di lunghezza 1509-1352=157 coincide con la lunghezza di quel tag piu' la chiusura (calcolata a mano). I due elenchi (sera3 e sera4) differiscono solo per modified_gmt dell'avviso su G100; la copia nel repo ha le stesse voci piu' 2 voci omesse del personale (8+2). Codice: data > ultimo e mod > ultima_mod (righe 131-134) restituiscono «cambiate», e il main esce con 7 (riga 255). Con --ultima-modifica 2026-12-18T18:40:57 la modifica non e' piu' maggiore, e il log mostra «invariati». Il file delle righe dell'attesa contiene le 5 righe 19:49 del log, senza alterazioni. Riservatezza: nei sei file della cartella e nelle righe + della voce non compaiono il nome utente (letto da utente_leonardo.txt, non riportato), nomi di persone, chiocciole, impronte o certificati ssh, prefissi di account estranei, job di altri utenti, MONALISA o frasi dell'avviso. I percorsi home del Mac  compaiono solo nello script, dove sono ammessi. Non verificato con Read: l'ora di lettura dei JSON (19:34:05 e 19:49:25), come indicato nel compito. Non verificate le affermazioni sull'uso dello script dalle 17:57:23 del 17/12, perche' fuori dal perimetro delle righe indicate."
+  }
+ ],
+ "totali": {
+  "affermazioni": 42,
+  "rilievi": 0,
+  "bloccanti": 0,
+  "minori": 0
+ },
+ "esito": "tutti i rilievi trattati nelle voci del registro e nella guida prima del commit"
+}

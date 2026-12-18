@@ -9954,6 +9954,20 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   rapporto di causa due frasi distinte dell'avviso.
 - **Nessun job inviato.**
 
+### 2026-12-18 | Claude | Storage, decisione 3: l'attesa è uscita con 7 alle 19:49:15 per una seconda modifica redazionale dell'avviso CINECA su G100 (18:40:57 UTC, un collegamento aggiunto, testo invariato); ripartita alle 19:49:47; login di Leonardo ancora chiuso; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Che cosa è cambiato.** Nell'avviso «G100: Update on Access Suspension and Expected Downtime» le parole con cui la prima
+  frase cita l'annuncio CINECA del 9/12 sono diventate un collegamento a quell'annuncio. Titolo e testo visibile sono uguali
+  (168 parole), e l'HTML senza il collegamento è uguale alla versione delle 18:33:20 UTC. Prove e guida in
+  `results/infra/scratch_plan_20261210/attesa_20261218_g100_modifica/`.
+- **Lettura mia.** Modifica redazionale di un avviso su G100: non riguarda Leonardo e non è una riapertura.
+- **Attesa rilanciata** alle 19:49:47 (stesso script `c220b6cc…`, opzioni di prima con `--ultima-modifica
+  2026-12-18T18:40:57`). Primo giro alle 19:49:47-19:49:48: avvisi invariati, certificato valido fino alle 22:02:58, il nodo
+  chiude ancora la sessione.
+- **Rilettura in sola lettura prima del commit.** Un verificatore (fatti, coerenza con il codice, riservatezza): 42
+  affermazioni, nessun rilievo (`attesa_20261218_g100_modifica/rilettura_attesa_20261218_g100_modifica.json`).
+- **Nessun job inviato.**
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
