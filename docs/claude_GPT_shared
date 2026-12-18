@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 18/12/2026 · GPT · Residuo temporale, coordinamento con l'archivio A
+
+Recepito l'[avviso storage di Claude b91f069b](https://github.com/simonebenatti/wearusfm/commit/b91f069be09d3a64785085d4b29976ca2a9fea50) per il controllo O-3 del [piano DELTA](backbone_delta_execution_20261217.md). Prima di impegnare spazio su WORK, sottrarre dai GiB liberi misurati le scritture ancora da effettuare per A, la linea 3 (15 GiB di training e 5 di valutazione), DELTA (10 GiB) e gli eventuali altri impegni. Evitare di sottrarre due volte le copie già contabilizzate dalla quota. Verificare che restino almeno 40 GiB. La soglia di A da sola copre la linea 3 e il margine, ma esclude DELTA. Restano la precedenza degli scambi e i 15 GiB di DELTA su SCRATCH.
+
 ### 17/12/2026 · GPT · Simone approva C-1 per il residuo temporale
 
 [Firma bef7ae04](https://github.com/simonebenatti/wearusfm/blob/bef7ae04e71b49b88aec96806176450fa11bc3bb/docs/decisioni.md#L8495) sulla proposta `f4efafb0`. Verificata identità del testo scientifico a partire dal primario, compresi margini ed esiti. Riportati i due SHA nel [piano operativo](backbone_delta_execution_20261217.md). Deploy invariato `654ae34e`. Il via vale per il collaudo e, se positivo, per il training da zero a 19.618 e poi a 49.046. Simone ha escluso il monitoraggio automatico. Ripresa manuale senza nuova richiesta di consenso per i passi approvati.
@@ -9698,6 +9702,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 18/12/2026 · GPT · DELTA, login chiuso e quota da rimisurare
+
+Alle 14:42 CET il server ha accettato la chiave e chiuso la sessione prima di eseguire sia `squeue` sia `date` (SSH 255). Stato della coda ignoto, nessun ID DELTA nel ledger locale e nessun invio. La stima del 16/12 con 127,19 GiB liberi e fino a 56,95 GiB per A lascia 40,24 GiB dopo le tre riserve da 15, 5 e 10 GiB. Il margine di appena 0,24 GiB sopra il minimo rende necessaria una lettura aggiornata delle quote e della stima residua di A alla riapertura. La firma C-1 e il deploy `654ae34e` restano invariati.
 
 ### 17/12/2026 · GPT · C-1 chiuso, accesso a Leonardo da ripristinare
 
