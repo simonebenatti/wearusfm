@@ -1,0 +1,81 @@
+{
+ "data": "2026-12-18",
+ "oggetto": "rilettura in sola lettura delle due voci del registro del 18/12 e della cartella attesa_20261218, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac)",
+ "verificatori": [
+  {
+   "compito": "numeri",
+   "affermazioni_controllate": 62,
+   "rilievi": [],
+   "note": "Ho riscontrato con Read, senza eseguire comandi, tutte le cifre, le ore e le date, e le quattro citazioni fra «». Non ho trovato errori né bloccanti né minori.\n\nLog dell'attesa (attesa_coda_vuota_20261214b.txt, righe 31-43): corrispondono l'avvio alle 17:57:23 del 17/12 e i due certificati nuovi, il primo alle 20:57:33 (valido fino alle 08:46:29) e il secondo alle 10:13:21 (valido fino alle 22:02:58). Corrispondono anche le due assenze di certificato (20:42:33-20:57:33 e 08:58:19-10:13:21), l'uscita con 7 alle 11:28:27, il rilancio alle 11:29:45 con le date aggiornate (10:09:57 e 10:21:10) e il primo giro alle 11:29:46.\n\nCodice dell'attesa (aspetta_coda_vuota_20261217.py): le affermazioni sul codice corrispondono.\n- Gli avvisi si leggono prima di ssh, quindi l'uscita con 7 precede il tentativo di accesso.\n- Una lettura riuscita fa uscire con 8, un errore contato si scrive sempre, la sessione chiusa si scrive solo la prima volta, e il primo errore di rete e gli avvisi non letti si scrivono.\n- Il 9 scatta dopo 12 ore di sessioni chiuse di fila, e da 11:29:46 a 22:02:58 passano 10 ore e 33 minuti.\n- L'attesa legge sei avvisi (per_page=6).\n\nAvviso GAIA:\n- Titolo e date UTC corrispondono.\n- Sul testo grezzo ho rifatto a mano i conteggi con la stessa pulizia dello script: 90 parole (2+31+26+16+4+4+7).\n- 'Leonardo', 'login' e suspen/reopen/restor risultano 0 occorrenze, come nella cartella delle prove.\n\nElenco degli avvisi: sono 10 voci, 8 avvisi e 2 pagine del personale omesse, come scrive il LEGGIMI.\n\nsha256: i due sha256 nel file delle prove sono uguali (c220b6cc…), come nelle voci.\n\nPiano DELTA e registro di GPT: le frasi del piano DELTA e della voce di GPT su C-1 sono letterali.\n- Anche «Se la copertura è incerta, sospendere per verifica» è letterale.\n- La prima comparsa della frase DELTA è nel commit f45f89fd (17/12 13:55:02 +0100). La punta del ramo è 5c2877cc.\n- bef7ae04 è il commit della firma C-1.\n- Dalla firma delle 13:34:09 alle 13:55:02 passano 20 minuti e 53 secondi, quindi «21 minuti» è corretto come arrotondamento.\n\nArchivio A:\n- La firma (decisioni.md, riga 8432 in poi) è del 17/12 alle 13:34:09. Il testo firmato contiene «invio appena firmati», soglia 60 GiB e tetto 30 core-ore.\n- Le copie sono 28,72, 42,20 (7 gemelli) e 56,95 GiB, e i 127,19 GiB liberi sono quelli del 16/12 alle 19:21 (PROPOSTA.md, righe 57, 279, 282-287).\n- I 60 GiB sono 40 + 15 + 5. MIN_FREE_KB = 62.914560 kB = 60 GiB (script A, riga 248).\n\nConti rifatti:\n- 127,19 − 42,20 − 30 = 54,99.\n- 127,19 − 56,95 − 30 = 40,24.\n- I margini sopra i 40 sono 14,99 e 0,24.\n- Il minimo è 60 − 30 = 30.\n- Le tre riserve sono 15 + 5 + 10 = 30.\n\nNon verificabili con la sola lettura:\n- La corrispondenza della copia dello script con il commit ba906dcc: ho solo l'uguaglianza dei due sha256 nel file delle prove.\n- L'invarianza della frase DELTA fra f45f89fd e 5c2877cc: ho visto il testo alla punta e la prima comparsa, non i commit intermedi.\n- L'esito del controllo di riservatezza: ho letto lo script, che si limita a eseguirlo."
+  },
+  {
+   "compito": "coerenza",
+   "affermazioni_controllate": 46,
+   "rilievi": [
+    {
+     "dove": "Voce 1 del registro, punto «Attesa rilanciata»",
+     "testo": "Il 9 può scattare solo se il certificato viene rinnovato prima delle 22:02:58: questo scade dopo meno di 12 ore di giri.",
+     "problema": "La frase «Il 9 può scattare solo se il certificato viene rinnovato prima delle 22:02:58» è troppo netta. Nel codice (righe 257-261 dell'attesa e MARGINE_S = 90 in aspetta_esito_job.py) il conto delle ore si azzera solo se un giro vede il certificato mancante o con meno di 90 secondi. I giri cadono ogni 15 minuti circa, quindi un rinnovo dopo le 22:02:58 ma prima del primo giro successivo (circa 22:15) non azzera il conto. La condizione non è dunque necessaria, ma solo sufficiente. Inoltre il 9 non può comunque scattare prima delle 23:29:46 (11:29:46 più 12 ore). Resta vero che il certificato scade dopo circa 10,5 ore di giri, meno di 12.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/aspetta_coda_vuota_20261217.py righe 250-261 e 292-300; MARGINE_S in ~/wearusfm_local/scratch_plan_20261210/aspetta_esito_job.py riga 53",
+     "correzione": "Scrivere «il 9 scatta solo se la sessione resta chiusa per 12 ore senza un giro che veda il certificato mancante; il certificato attuale scade alle 22:02:58, dopo circa 10,5 ore di giri, quindi il 9 non può scattare senza un rinnovo prima del primo giro dopo la scadenza» (o lasciare la frase come stima prudente e dirlo)."
+    },
+    {
+     "dove": "Voce 1 del registro, punto sul piano DELTA (lettura mia)",
+     "testo": "Il piano DELTA controlla il proprio margine prima del lancio e prevede «Se la copertura è incerta, sospendere per verifica»",
+     "problema": "La frase «Se la copertura è incerta, sospendere per verifica» è nel punto 2 delle condizioni del piano DELTA, ma segue «Rivedere input, radici, checksum e durata di conservazione per la finestra effettiva». Riguarda la copertura di conservazione dei dati, non il margine di spazio su WORK. La voce la cita subito dopo «controlla il proprio margine prima del lancio», come se fosse la regola del margine. Il margine è invece garantito dalla frase «Tenere un margine di 40 GiB su WORK oltre ai fabbisogni concorrenti» e da «al netto degli impegni delle altre campagne». Quindi la conclusione («DELTA può slittare, ma non parte senza il suo margine») regge, ma la citazione è appoggiata a un contesto diverso.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/verifica_20261218/delta_piano_punta_5c2877cc.md, punto 2 di «Prima di ciascun passo» (riga 21)",
+     "correzione": "Appoggiare il controllo del margine alle frasi «Tenere un margine di 40 GiB su WORK oltre ai fabbisogni concorrenti» e «al netto degli impegni delle altre campagne». Citare «Se la copertura è incerta, sospendere per verifica» solo per la copertura di conservazione, o dire che il contesto è quello."
+    },
+    {
+     "dove": "Voce 2 del registro, ultimo punto «All'operatore di DELTA»",
+     "testo": "A e B leggono solo le loro voci congelate e scrivono solo nelle loro cartelle di archivio e di ricevute.",
+     "problema": "«A e B leggono solo le loro voci congelate e scrivono solo nelle loro cartelle di archivio e di ricevute» è un po' più stretto di ciò che fanno gli script. Entrambi scrivono il log del job in $WORK/wearusfm_runs/logs/ (righe 10-11 degli sbatch). A rilegge anche le sette copie d'archivio già su WORK usate come gemelli (TWIN_ARCHIVE, righe 37-42), che non sono voci congelate di A. A crea una cartella provvisoria accanto alla destinazione e la cartella tentativi/ sotto le ricevute. Per DELTA il punto sostanziale (nessuna scrittura in radici di DELTA) regge.",
+     "gravita": "minore",
+     "fonte": "scripts/slurm/archive_scratch_to_work.sbatch righe 10-11, 37-42, 61 e 245-246; scripts/slurm/archive_stale_arrays_to_fast.sbatch righe 10-11 e 22-23",
+     "correzione": "Aggiungere «oltre al log del job in $WORK/wearusfm_runs/logs/ e alla lettura delle sette copie d'archivio usate come gemelli», oppure «non toccano le radici di DELTA»."
+    },
+    {
+     "dove": "Voce 2 del registro, punto «Lo spazio su $WORK alla riapertura»",
+     "testo": "copia su WORK fra 28,72 e 56,95 GiB (42,20 con i 7 gemelli per nome)",
+     "problema": "«copia su WORK fra 28,72 e 56,95 GiB» non coincide con l'intervallo del testo firmato e della decisione, che è fra 22,68 GiB (11 gemelli e 5 doppi) e 56,95 GiB. Il 28,72 della proposta è il caso con 11 gemelli senza i doppi. I conti successivi (54,99 e 40,24 GiB) usano 42,20 e 56,95, quindi non cambiano.",
+     "gravita": "minore",
+     "fonte": "docs/decisioni.md riga 8474; PROPOSTA.md righe 52-57",
+     "correzione": "Scrivere «fra 22,68 e 56,95 GiB» (o «fra 28,72 senza contare i 5 doppi»), come nella firma."
+    },
+    {
+     "dove": "Voce 1 («A resta come firmata e alla riapertura parte senza una nuova richiesta di via») e voce 2 («parte appena il login riapre»)",
+     "testo": "A resta come firmata e alla riapertura parte senza una nuova richiesta di via.",
+     "problema": "È coerente con «invio appena firmati» e con la decisione («senza una seconda richiesta di via»). Però omette due condizioni dello stesso testo firmato: la precedenza degli scambi se la loro finestra (coda vuota e accordo dell'operatore della linea 3) si apre prima, e i passi 2-3 della sezione 3 (prova a secco, con «fermo, torno da Simone» se una voce è rifiutata, e invio solo dopo). Non c'è contraddizione, ma letta da sola la frase sembra incondizionata.",
+     "gravita": "minore",
+     "fonte": "PROPOSTA.md sezione 3 (righe 115-129) e sezione 11 (righe 380-382); docs/decisioni.md righe 8451-8453 e 8456-8458",
+     "correzione": "Aggiungere «dopo la prova a secco e salvo la precedenza degli scambi della sezione 3»."
+    },
+    {
+     "dove": "Voce 1 e LEGGIMI.md, punto sul fatto che il nodo ha sempre chiuso la sessione",
+     "testo": "nei giri con il certificato valido il nodo ha sempre chiuso la sessione. Il file non ha righe in quegli intervalli",
+     "problema": "Nota di controllo, non errore. La deduzione è corretta dal codice. Un 8 esce sempre, un errore contato si scrive sempre, il primo errore di rete e gli avvisi non letti si scrivono, e la chiusura si scrive solo la prima volta. Il file non ha righe di questi tipi nei due intervalli, e la sessione chiusa non ripete la riga dopo un giro senza certificato perché ultime['chiuso'] non viene azzerato (righe 235-238 e 292-300). La deduzione presuppone però che i giri siano stati eseguiti. I timestamp lo confermano: 20:42:33→20:57:33 = 15 min; 20:57:33→08:58:19 = 12 h 0 min 46 s; 08:58:19→10:13:21 e 10:13:21→11:28:27 = 75 min più pochi secondi, cioè giri regolari ogni 15 min più circa 1 s. Né LEGGIMI né la voce citano questa prova, e «sempre» regge solo per i giri eseguiti.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/logs/attesa_coda_vuota_20261214b.txt righe 31-43; aspetta_coda_vuota_20261217.py righe 233-238, 253-310",
+     "correzione": "Aggiungere che la cadenza dei timestamp (15 minuti più circa 1 secondo, nessun salto) mostra che i giri sono stati eseguiti, e scrivere «in tutti i giri eseguiti»."
+    }
+   ],
+   "note": "Verifica in sola lettura, nessun comando eseguito. Nessun rilievo bloccante.\n\nControllato e coerente:\n- Il codice dell'attesa: uscite 7, 8, 9, 5, 4 e 3; nota() che scrive solo quando cambia il testo; ultime.pop su rete, chiuso e coda; azzeramento di chiuso_dal e del conto senza certificato; avvisi letti prima di ssh, quindi 7 prima dell'accesso.\n- Il log: le righe 31-43 coincidono con il file di prove. Le opzioni del rilancio (--ultimo-avviso e --ultima-modifica) coincidono con le date dell'avviso.\n- I certificati: 20:57:33→08:46:29 e 10:13:21→22:02:58.\n- L'elenco avvisi: 10 voci, di cui 8 della newsletter e 2 omesse.\n- L'avviso nuovo, letto nel JSON grezzo: non nomina Leonardo, login, sospensione o riapertura, e riguarda un'altra infrastruttura. 90 parole è plausibile; non l'ho riconteggiato.\n- Lo script A: MIN_FREE_KB = 60 GiB, e la voce che porta sotto soglia non si copia (codice 5, righe 737-739). Il cancello CAMPAIGN_JOBS guarda solo i job dello storage. La quota si rilegge ad ogni voce, quindi A conta i file di DELTA già scritti e non quelli da scrivere.\n- Il testo firmato (sezione 11 e decisioni.md): la voce lo cita correttamente.\n- Il piano DELTA: la frase sui 40 e 10 GiB coincide alla lettera con il punto 2 (riga 21). La prima comparsa è f45f89fd alle 13:55:02, 21 minuti dopo la firma delle 13:34:09. La frase di GPT sul via di C-1 coincide con il registro, riga 183.\n- I conti: 127,19 − 42,20 − 30 = 54,99; 127,19 − 56,95 − 30 = 40,24; i margini 14,99 e 0,24; il punto più basso 60 − 30 = 30 GiB. Il ragionamento sulle tre riserve (15 + 5 + 10), lo slittamento di DELTA se A parte prima e la soglia a 70 con firma nuova non contraddicono nulla nelle fonti. «A resta come firmata» è coerente con la sezione 7 («la soglia le tiene da parte una seconda volta. Lo lascio così»).\n\nNon verificato:\n- L'uguaglianza della copia nel repo dello script dell'attesa con quella del commit ba906dcc: ho letto solo il file sha256 prodotto da shasum, senza git.\n- L'esito del controllo di riservatezza dello script salva_prove: l'ho letto, non eseguito.\n- Se frasi intermedie del piano DELTA fra f45f89fd e 5c2877cc siano rimaste invariate: ho letto solo la punta e la prima comparsa riportata in delta_commit.txt."
+  },
+  {
+   "compito": "riservatezza",
+   "affermazioni_controllate": 45,
+   "rilievi": [],
+   "note": "Ho letto tutti i file indicati con Read, senza usare grep. Il controllo è quindi manuale, riga per riga, sulle righe + del diff e su sei file della cartella.\n\nEsito dei controlli:\n- Il nome utente su Leonardo, letto da utente_leonardo.txt, non compare in nessun file. In strumenti/salva_prove_attesa_20261218.sh compare solo il percorso del file che lo contiene, non il nome. Il percorso ~ non lo contiene come sottostringa.\n- Nomi di persone: nessuno. Le due pagine del personale CINECA nel file JSON sono sostituite da \"voce_omessa\". Nel JSON non compare nessun link con /personale/.\n- Email, carattere chiocciola e impronte o certificati ssh: assenti dai file di dati e dalle righe + del diff. Dei certificati compaiono solo le ore di validità, senza serial, principali o SHA256 con base64. Gli sha256 dello script sono hash di file, non impronte ssh.\n- Il prefisso degli account estranei, prefisso degli account estranei seguito da trattino basso, non compare. Compare solo prefisso degli account estranei senza trattino basso, come modello di ricerca nello script.\n- Percorsi home del Mac  nei file di dati: nessuno. Compaiono solo nello script, dove sono ammessi. Il file sha256 usa ~/wearusfm_local.\n- Job di altri utenti, nomi di sessioni o di soggetti, riferimenti a MONALISA (mona_, t1_, t2_, evalf_, evalb_): assenti.\n- Testo dell'avviso GAIA: nella cartella e nel diff compaiono solo titolo, date, collegamento, il numero di parole (90) e i conteggi di occorrenze. Il testo non è copiato.\n\nDue osservazioni, non rilievi:\n1. Lo script contiene il carattere chiocciola e le stringhe prefisso degli account estranei, SHA256: e home del Mac  come modelli di ricerca (righe 56-60). Sono modelli, non dati. LEGGIMI.md lo dichiara con \"negli strumenti solo le righe con i modelli di ricerca\".\n2. Il grep finale dello script copre solo *.txt e *.json, quindi LEGGIMI.md non è coperto. L'ho letto per intero e non contiene dati sensibili."
+  }
+ ],
+ "totali": {
+  "affermazioni": 153,
+  "rilievi": 6,
+  "bloccanti": 0,
+  "minori": 6
+ },
+ "esito": "tutti i rilievi trattati nelle voci del registro e nella guida prima del commit"
+}

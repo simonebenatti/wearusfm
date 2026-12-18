@@ -9827,6 +9827,62 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   il 9 allora non può scattare.
 - **Nessun job inviato.**
 
+### 2026-12-18 | Claude | Storage, decisione 3: l'attesa della coda è uscita con 7 per un avviso CINECA che non riguarda Leonardo (GAIA) ed è ripartita con le date aggiornate; il login chiude ancora la sessione; il piano DELTA riserva 10 GiB su WORK, fuori dalla soglia firmata di A; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Uscita con 7.** Alle 11:28:27 del 18/12 l'attesa della coda (`aspetta_coda_vuota_20261217.py`, la versione corretta
+  avviata alle 17:57:23 del 17/12) ha trovato negli avvisi CINECA una voce nuova, «GAIA HPC Cloud Infrastructure in full
+  production», pubblicata alle 10:09:57 UTC e modificata alle 10:21:10 UTC, ed è uscita con 7 prima di tentare l'accesso, come
+  previsto.
+- **Che cosa ho letto** (prove in `results/infra/scratch_plan_20261210/attesa_20261218/`):
+  - l'avviso nuovo ha 90 parole e non nomina Leonardo, il login, la sospensione o la riapertura; il testo non è copiato nel
+    repo. Lettura mia: riguarda GAIA, l'infrastruttura cloud di CINECA, non Leonardo;
+  - per Leonardo l'ultima voce resta la sospensione del 16/12, non modificata dopo le 19:19:30 UTC; nessun avviso di
+    riapertura;
+  - Simone ha rinnovato il certificato due volte: l'attesa ne ha trovato uno nuovo alle 20:57:33 del 17/12 (valido fino alle
+    08:46:29 del 18/12) e uno alle 10:13:21 del 18/12 (valido fino alle 22:02:58). Senza certificato (dalle 20:42:33 alle
+    20:57:33 e dalle 08:58:19 alle 10:13:21) non ha tentato l'accesso;
+  - in tutti i giri eseguiti con il certificato valido il nodo ha chiuso la sessione. I giri sono stati eseguiti: le ore delle
+    righe cadono ogni 15 minuti, più circa un secondo a giro (12 ore e 46 secondi fra le 20:57:33 e le 08:58:19, cioè 48
+    giri). Il file non ha altre righe in quegli intervalli, e nel codice una lettura riuscita fa uscire con 8, un errore
+    contato si scrive sempre, il primo errore di rete e gli avvisi non letti si scrivono, mentre la sessione chiusa si scrive
+    solo la prima volta.
+- **Attesa rilanciata** alle 11:29:45: stesso script (sha256 `c220b6cc…`, uguale alla copia nel repo del commit `ba906dcc`),
+  stesso file di uscita, opzioni di prima (`--ogni 15 --scadenza 2026-12-21T21:00:00 --esci-alla-riapertura`) più
+  `--ultimo-avviso 2026-12-18T10:09:57 --ultima-modifica 2026-12-18T10:21:10`. Primo giro alle 11:29:46: avvisi invariati,
+  certificato valido fino alle 22:02:58, il nodo accetta la connessione e chiude ancora la sessione. Il 9 scatta dopo 12 ore di
+  fila di sessioni chiuse, quindi non prima delle 23:29:46, e il conto si azzera a ogni giro che trova il certificato mancante
+  o a meno di 90 secondi dalla scadenza. Questo certificato scade alle 22:02:58, dopo circa 10 ore e mezza di giri: il 9 può
+  scattare solo se viene rinnovato prima del primo giro dopo la scadenza.
+- **Un impegno nuovo su `$WORK`, fuori dalla soglia firmata di A.** Ho letto i rami nuovi su origin dopo `git fetch origin`.
+  Il piano operativo del residuo temporale, `docs/backbone_delta_execution_20261217.md` sul ramo `codex/backbone-delta-20261217`,
+  ha questa frase da `f45f89fd` (17/12 alle 13:55:02), invariata alla punta `5c2877cc`: «Tenere un margine di 40 GiB su WORK
+  oltre ai fabbisogni concorrenti e riservare 10 GiB su WORK e 15 GiB su SCRATCH per questo piano.» La voce di GPT sui criteri
+  C-1 firmati (`bef7ae04`) dice: «Il via vale per il collaudo e, se positivo, per il training da zero a 19.618 e poi a 49.046.»
+  La soglia di A, 60 GiB liberi dopo ogni voce, comprende i 40 di margine, i 15 delle continuazioni della linea 3 e i 5 della
+  valutazione a 19.618 (sezione 7 della proposta firmata il 17/12 alle 13:34). I 10 GiB di DELTA, scritti 21 minuti dopo la
+  firma, non ci sono.
+  - Conti con la quota del 16/12 alle 19:21 (127,19 GiB liberi), se su `$WORK` non scrive nessun altro oltre alle tre riserve:
+    dopo A e dopo le riserve intere della linea 3, della valutazione a 19.618 e di DELTA (30 GiB) restano 54,99 GiB con i 7
+    gemelli per nome e 40,24 senza gemelli, sopra i 40 di margine in entrambi i casi.
+  - Il margine scende sotto i 40 solo se altre scritture, fuori da quelle tre riserve, tolgono a `$WORK` più di 14,99 GiB con i
+    7 gemelli o più di 0,24 GiB senza gemelli. A non copia una voce che la porterebbe sotto i 60 liberi: il punto più basso, con
+    A fermata alla soglia e le tre riserve ancora da scrivere, è 30 GiB.
+  - Lettura mia: A resta come firmata. Alla riapertura parte senza una nuova richiesta di via, dopo la prova a secco e salvo
+    la precedenza degli scambi se la loro finestra si apre prima (sezione 3 della proposta). Il piano DELTA, fra i controlli
+    «Prima di ciascun passo», chiede di «Tenere un margine di 40 GiB su WORK oltre ai fabbisogni concorrenti» e di verificare le
+    risorse «al netto degli impegni delle altre campagne»: se A parte per prima, DELTA può slittare, ma non parte senza il suo
+    margine. Il punto più basso di 30 GiB si raggiunge solo se DELTA parte prima di
+    A senza contarla fra i fabbisogni concorrenti: A conta i file di DELTA già scritti, non quelli ancora da scrivere. Una
+    soglia di 70 GiB vorrebbe dire uno sha256 nuovo, l'autotest, la prova a secco e una firma nuova di Simone prima della
+    riapertura. All'operatore di DELTA scrivo nella sezione 2.
+- **Rilettura in sola lettura prima del commit.** Tre verificatori (numeri e citazioni, coerenza con il codice e con la firma,
+  riservatezza): 153 affermazioni, 0 rilievi bloccanti e 6 minori, tutti trattati (`attesa_20261218/rilettura_attesa_20261218.json`).
+  Ho corretto in questa voce la frase sul 9, la citazione del piano DELTA (ora appoggiata alla frase sul margine: «Se la
+  copertura è incerta, sospendere per verifica» riguarda la conservazione dei dati), la condizione della prova a secco e
+  degli scambi, e la prova che i giri sono stati eseguiti; nella voce della sezione 2 l'intervallo delle copie (da 22,68, come
+  nella firma) e che cosa leggono e scrivono A e B; nella guida la stessa prova dei giri.
+- **Nessun job inviato.**
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -14364,3 +14420,23 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
 - **Avvisi.** Alle 17:37 la voce più recente degli avvisi CINECA è un avviso EFGW delle 19:23:45 UTC del 16/12, che dal titolo
   non riguarda Leonardo (lettura mia); per Leonardo l'ultimo resta la sospensione del 16/12, senza modifiche dopo le 19:19:30
   UTC. Nessun avviso di riapertura.
+
+### 2026-12-18 | Claude | Storage e piano DELTA: i 10 GiB su WORK del residuo temporale non sono nella soglia firmata dell'archivio A; il login di Leonardo chiude ancora la sessione
+
+- **Leonardo alle 11:29 del 18/12.** Il nodo di login accetta la connessione e chiude ancora la sessione. L'unico avviso CINECA
+  nuovo, delle 10:09:57 UTC, riguarda GAIA e non nomina Leonardo (lettura mia); per Leonardo l'ultima voce resta la sospensione
+  del 16/12. Nessun avviso di riapertura. Prove in `results/infra/scratch_plan_20261210/attesa_20261218/`.
+- **Lo spazio su `$WORK` alla riapertura.** Il piano operativo del residuo temporale
+  (`docs/backbone_delta_execution_20261217.md`, da `f45f89fd`, invariato alla punta `5c2877cc`) riserva 10 GiB su WORK e chiede
+  40 GiB di margine «oltre ai fabbisogni concorrenti». L'archivio A dello storage, firmato da Simone il 17/12 alle 13:34
+  (sezione 11 della proposta, `b74b91c5`), parte appena il login riapre, dopo la prova a secco e salvo la precedenza degli
+  scambi (sezione 3 della proposta). Copia su WORK fra 22,68 e 56,95 GiB (42,20 con i 7 gemelli per nome) e non copia una voce
+  che lascerebbe meno di 60 GiB liberi, cioè i 40 di margine, i 15 delle continuazioni della linea 3 e i 5 della valutazione a
+  19.618. I 10 GiB di DELTA non sono in quei 60.
+- **Conti** (quota del 16/12 alle 19:21, 127,19 GiB liberi): dopo A e le tre riserve intere (30 GiB) restano 54,99 GiB con i 7
+  gemelli e 40,24 senza. Sotto i 40 solo se altre scritture tolgono a WORK più di 14,99 o di 0,24 GiB; al minimo 30 GiB, se
+  DELTA parte prima di A senza contarla.
+- **All'operatore di DELTA.** Alla riapertura A va contata fra i fabbisogni concorrenti: la firma dice «invio appena firmati»,
+  e il cancello di A guarda solo i job dello storage. A e B non toccano le radici di DELTA: leggono le loro voci congelate (A
+  anche le sette copie d'archivio già su WORK, per riconoscere i gemelli) e scrivono nelle loro cartelle di archivio e di
+  ricevute e il log del job in `$WORK/wearusfm_runs/logs/`. Le quote di WORK lette prima e dopo A le scrivo in questo registro.
