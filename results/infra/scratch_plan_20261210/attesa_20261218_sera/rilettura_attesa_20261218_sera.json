@@ -1,0 +1,83 @@
+{
+ "data": "2026-12-18",
+ "oggetto": "rilettura in sola lettura delle due voci del registro del 18/12 sera e della cartella attesa_20261218_sera, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac)",
+ "verificatori": [
+  {
+   "compito": "numeri",
+   "affermazioni_controllate": 78,
+   "rilievi": [
+    {
+     "dove": "Registro, sezione 1, voce «Lettura mia»; LEGGIMI.md, riga «Lettura mia»",
+     "testo": "secondo l'avviso il login non riapre prima di lunedì 21/12, e una data non c'è",
+     "problema": "La frase «secondo l'avviso il login non riapre prima di lunedì 21/12» attribuisce all'avviso una conclusione che nel testo non c'è. L'avviso dice solo che l'accesso resterà sospeso per tutto il weekend. Lunedì 21/12 è una deduzione dell'agente. Le date sono giuste (18/12 è venerdì, 21/12 è lunedì). L'avviso non contiene date oltre a quella della pubblicazione.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/avvisi_20261218_sera/update_login_20261218_1916.json (content.rendered)",
+     "correzione": "Scrivere «l'avviso dice che resta sospeso per tutto il fine settimana; ne deduco che non riapre prima di lunedì 21/12»."
+    },
+    {
+     "dove": "LEGGIMI.md, tabella dei file, riga `strumenti/`",
+     "testo": "`scrivi_rilettura_attesa_20261218_sera.py` (scrive la rilettura con i percorsi accorciati e la controlla)",
+     "problema": "La riga elenca tre strumenti, fra cui `scrivi_rilettura_attesa_20261218_sera.py`. Nella cartella da verificare ce ne sono solo due (`salva_prove_attesa_20261218_sera.sh` e `leggi_avviso_20261218_sera.py`). Lo script di copia lo include solo se esiste già in `~/wearusfm_local/scratch_plan_20261210/`. Nelle letture di questa verifica non risulta nella cartella. Da riverificare alla consegna insieme alla riga `rilettura_attesa_20261218_sera.json`, che è un segnaposto voluto.",
+     "gravita": "minore",
+     "fonte": "Cartella attesa_20261218_sera/strumenti; riga 65 di salva_prove_attesa_20261218_sera.sh",
+     "correzione": "Controllare che il file esista nella cartella al momento del commit. Se non esiste, toglierlo dalla riga."
+    }
+   ],
+   "note": "Nessun errore di fatto o di cifra: 0 rilievi bloccanti e 2 minori. Ho riscontrato tutto con le fonti elencate. Non ho riportato nomi di persone né il testo dell'avviso oltre alla citazione breve.\n\nOre e giorni.\n- Log: uscita con 7 alle 19:15:22 e nessuna riga fra le 11:29:46 e quell'ora. Rilancio alle 19:17:40 e primo giro alle 19:17:41 (certificato fino alle 22:02:58, sessione ancora chiusa).\n- Intervallo 11:29:46 -> 19:15:22: 7 h 45 min 36 s, cioè 27.936 s. Sono 31 giri da 15 min (27.900 s) più 36 s, circa 1,16 s a giro, quindi «circa 1,2 s» è giusto. Il giro precedente cade verso le 19:00, prima delle 19:10:26 ora italiana.\n- Lettura alle 19:15:48 (stat dei file), 18/12/2026 venerdì e 21/12 lunedì (letture di appoggio).\n- Margine di 90 s: MARGINE_S = 90 in `aspetta_esito_job.py`. Nel codice la condizione è «< a.MARGINE_S». Il codice 8 alla prima lettura riuscita e il codice 7 all'avviso nuovo sono nel main di `aspetta_coda_vuota_20261217.py`. La scadenza è il 21/12 alle 21:00 con codice 3. Le opzioni della riga di comando rilanciata corrispondono a quelle del processo in corso.\n\nAvviso CINECA.\n- Titolo e date UTC (18:10:26 e 18:11:52) corretti; in ora italiana (UTC+1) sono 19:10:26 e 19:11:52. L'elemento time dell'avviso riporta +01:00.\n- Parole: 123 (rifatto a mano: 120 più la data di 3 parole, trattino compreso).\n- Occorrenze: 'Leonardo' 1, 'login' 3, 'suspen' 3, 'reopen' 0, 'restor' 1, 'weekend' 1, 'patch' 1. Nessuna data nel testo oltre a quella dell'avviso.\n- Il riassunto è fedele e non aggiunge nulla: patch non ancora rilasciata, mitigazioni valutate ma nessuna all'altezza di affidabilità, integrità e sicurezza, sospensione per tutto il weekend.\n- La citazione inglese «access to the login nodes will remain suspended throughout the weekend» è alla lettera.\n- Elenco: 10 voci, di cui 8 newsletter e 2 pagine del personale omesse. L'avviso del 16/12 risulta modificato l'ultima volta alle 19:19:30 UTC. Dice che i dati restano raggiungibili attraverso i data mover.\n\nCifre e riferimenti.\n- sha256 `c220b6cc…`: i due file nel file sha256 sono uguali.\n- 28,21 / 54,33 / 1,03 / 1,16 GiB corrispondono alla sezione 2 della PROPOSTA. Le durate di A (3 ore) e B (2 ore) corrispondono alla sezione 11 del testo firmato.\n- Decisione 4 (richiesta a CINECA) e decisione 7 (data mover) corrispondono a LEGGIMI.md del piano del 10/12, sezione 6. Il data mover fuori dalla firma è alla sezione 10 della proposta.\n- Firma di Simone del 17/12 alle 13:34 in `docs/decisioni.md`, riga 8432.\n- Il commit `ba906dcc` e lo sha256 `c220b6cc` coincidono con la voce del mattino.\n- Le righe `DA_COMPLETARE` non sono segnalate, come richiesto."
+  },
+  {
+   "compito": "coerenza",
+   "affermazioni_controllate": 46,
+   "rilievi": [
+    {
+     "dove": "Voce 1 del registro (sezione 1), punto «Attesa rilanciata»; stessa frase in LEGGIMI.md della sera",
+     "testo": "L'attesa scade il 21/12 alle 21:00 (codice 3).",
+     "problema": "Elenca le uscite 7, 8 e 3, ma non la 9, che la voce di stamattina nominava. Con la sessione chiusa per 12 ore di fila l'attesa esce con 9 (codice: --avviso-dopo-ore 12). Nell'attesa rilanciata alle 19:17:40 il conto si azzera se il certificato scade alle 22:02:58 senza rinnovo. Se Simone lo rinnova, il 9 può scattare dopo circa 12 ore. La frase «L'attesa scade il 21/12 alle 21:00 (codice 3)» può quindi sembrare l'unica fine possibile. Inoltre il 3 scatta al primo giro dopo le 21:00, con un ritardo fino a 15 minuti.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/aspetta_coda_vuota_20261217.py, righe 292-300 e 311-313; il rilancio del 18/12 mattina trattava il 9",
+     "correzione": "Aggiungere: «Con un certificato rinnovato e la sessione chiusa per 12 ore di fila esce con 9 (da ricontrollare).»"
+    },
+    {
+     "dove": "Voce 1, «Lettura mia»; Voce 2, «Per lo storage»; LEGGIMI.md della sera",
+     "testo": "secondo l'avviso il login non riapre prima di lunedì 21/12, e una data non c'è",
+     "problema": "L'avviso dice solo che l'accesso resta sospeso per tutto il fine settimana e non dà una data. «Non prima di lunedì 21/12» è una deduzione. Nella voce 1 è marcata «Lettura mia», ma la frase «secondo l'avviso il login non riapre prima di lunedì» attribuisce all'avviso la deduzione. Nella voce 2 («quindi non prima di lunedì 21/12») la deduzione non è marcata. Non va oltre il testo, perché «throughout the weekend» è coerente con lunedì come primo giorno possibile, ma il confine fra citazione e deduzione è sfumato.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/avvisi_20261218_sera/update_login_20261218_1916.json, content.rendered: «Consequently, access to the login nodes will remain suspended throughout the weekend.»",
+     "correzione": "Scrivere «l'avviso dice che resta sospeso per tutto il fine settimana; ne deduco che non riapre prima di lunedì 21/12». Nella voce 2 aggiungere «(deduzione mia)»."
+    },
+    {
+     "dove": "Voce 2 del registro (sezione 2), «Per lo storage»",
+     "testo": "A e B, firmati il 17/12, partono alla riapertura con la catena scritta nella voce del 17/12 in `docs/decisioni.md`",
+     "problema": "«A e B ... partono alla riapertura con la catena scritta nella voce del 17/12» non ricorda la precedenza degli scambi, che la firma prevede se la loro finestra si apre prima. La voce del mattino la ricordava. Non contraddice la firma, perché «con la catena scritta» la richiama, ma la frase da sola è più forte del testo firmato.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/archivio_20261216/PROPOSTA.md, sezione 11: «invio appena firmati, senza aspettare gli scambi ma con la loro precedenza se la finestra degli scambi ... si apre prima»",
+     "correzione": "Aggiungere «dopo la prova a secco e salvo la precedenza degli scambi», come nella voce del mattino."
+    }
+   ],
+   "note": "Nessun rilievo bloccante. Ho controllato 46 affermazioni su sei punti. (1) Comportamento dell'attesa. Tutto coerente con aspetta_coda_vuota_20261217.py e con MARGINE_S=90. Il 7 si legge prima di ssh. L'8 esce solo con la prima lettura riuscita, che richiede un certificato valido. Senza certificato, o a meno di 90 s dalla scadenza, legge solo gli avvisi. Le date passate al rilancio sono quelle del log. La deduzione «nessuna riga = avvisi invariati e sessione chiusa in tutti i giri» regge. Nel log un certificato valido fino alle 22:02:58 compare dalle 10:13:21 e non ci sono righe «nessun certificato» né «NON LETTI», di rete o di errore dopo le 11:29:46. Per questo cert, notizie, chiuso e rete non sono cambiati. 7h45m36s fra 11:29:46 e 19:15:22 corrispondono a 31 giri da 900 s più circa 1,16 s a giro. Il giro precedente cadrebbe verso le 19:00:21, prima delle 19:10:26 italiane (18:10:26 UTC, +01:00). (2) Firma. Coerente con la sezione 11 della proposta e con la voce di decisioni.md del 17/12: il data mover e la richiesta a CINECA sono fuori dalla firma (sezione 10). I limiti di 3 e 2 ore corrispondono. Corrispondono anche 28,21/54,33 GiB, 1,03/1,16 GiB, gli array di B e il «tutto esposto se conta la data di modifica». (3) Piano del 10/12, sezione 6: decisione 4 è la richiesta a CINECA, decisione 7 è il data mover. La frase sulla copia da SCRATCH a WORK coincide con il paragrafo «Se il login resta chiuso». Anche «non so se la pulizia sia attiva» coincide. (4) Avviso del 16/12: «Access to users' data remains available through the cluster's data movers» corrisponde. (5) La «Lettura mia» è marcata, ma vedi il rilievo 2. (6) Nessuna voce propone o sceglie il data mover o la richiesta a CINECA: dicono che sono di Simone e aperte, e che l'agente non apre sessioni verso il data mover né scrive a CINECA. Altri controlli corretti: titolo, date UTC e conteggio di 123 parole dell'avviso; la citazione «access to the login nodes will remain suspended throughout the weekend» è letterale; 8 voci più 2 pagine del personale nell'elenco, senza nomi; i due sha256 uguali; 18/12 venerdì e 21/12 lunedì (letture_appoggio); la riga dell'attesa in corso con le stesse opzioni. Non ho riportato testo degli avvisi oltre alle citazioni brevi. Non ho verificato che il commit ba906dcc contenga la copia dello script, perché non avevo comandi git. Il nome del file dell'elenco grezzo (_1916) non coincide con l'ora dello scaricamento (19:15:48), ma è irrilevante."
+  },
+  {
+   "compito": "riservatezza",
+   "affermazioni_controllate": 34,
+   "rilievi": [
+    {
+     "dove": "strumenti/salva_prove_attesa_20261218_sera.sh, righe 70 e 72 (i controlli finali di riservatezza)",
+     "testo": "STRUMENTI=$(grep -n -i -e 'chiocciola' -e \"$U\" -e 'SHA256:[A-Za-z0-9]' \"$R\"/strumenti/* || true)",
+     "problema": "Lo script usa come pattern di ricerca il carattere chiocciola, la stringa «prefisso degli account estranei» (senza trattino basso) e «SHA256:[A-Za-z0-9]». Non sono dati personali: sono i pattern del controllo. Però la riga 72 cerca la chiocciola e «SHA256:» dentro strumenti/*, cioè anche dentro questo stesso script, quindi «controllo degli strumenti: nessuna occorrenza» non può mai uscire. Quando lo script viene rieseguito, il controllo segnala sempre un falso positivo. Una ricerca testuale della chiocciola sui file della cartella lo troverà.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/attesa_20261218_sera/strumenti/salva_prove_attesa_20261218_sera.sh",
+     "correzione": "Escludere lo script stesso dalla ricerca (per esempio grep sugli altri file di strumenti/) oppure costruire i pattern senza il carattere letterale (per esempio '[chiocciola]' e 'SHA25[6]:'). Va annotato che le occorrenze nello script sono pattern, non dati."
+    }
+   ],
+   "note": "Non ho trovato dati personali. Ho controllato l'intera cartella di prove e le righe + del diff, che sono due voci di registro. Ricerca fatta con Read, leggendo i file per intero.\n\n- Nome utente su Leonardo: non compare in nessun file della cartella di prove né nelle righe + del diff.\n- Nomi di persone: assenti. L'elenco degli avvisi ha due voci «voce_omessa» al posto delle pagine del personale, e il file non contiene nessun percorso «personale».\n- Chiocciola e email: assenti nei file di dati, nel LEGGIMI e nel diff. Compare solo come pattern di ricerca nello script .sh (rilievo minore).\n- Impronte e certificati ssh, principali, seriali: assenti. Nei file c'è solo il pattern «SHA256:» dentro lo script; il file sha256 contiene due hash di file, non impronte ssh.\n- Percorsi della home del Mac: i file di dati non hanno «home del Mac », il file sha256 usa «~/wearusfm_local/…». I percorsi assoluti sono solo negli script, dove sono ammessi.\n- Prefisso degli account estranei: non compare con il trattino basso. La forma «prefisso degli account estranei» senza trattino basso è solo nello script, come pattern.\n- Job di altri utenti, nomi di sessioni o di soggetti: assenti. MONALISA (mona_, t1_, t2_, evalf_, evalb_): assente.\n- Testo dell'avviso: nel registro c'è il titolo, un riassunto parafrasato e una sola citazione breve, «access to the login nodes will remain suspended throughout the weekend». È letterale rispetto all'avviso. Il file di controllo ha solo titolo, date, link e conteggi. Gli script stampano il testo solo sul Mac e non lo salvano.\n\nFatti riscontrati con le fonti:\n- Date, titolo e link dell'avviso: 18:10:26 e 18:11:52 UTC, cioè 19:10:26 e 19:11:52 ora italiana.\n- Ultima modifica dell'avviso del 16/12: 19:19:30 UTC.\n- Parole dell'avviso: 123, con i conteggi delle parole chiave, e nessuna data diversa da quella dell'avviso.\n- Giorni della settimana: venerdì 18/12, lunedì 21/12, martedì 22/12.\n- Righe del log: 19:15:22 con codice 7 e 19:17:40-41 con il rilancio, avvisi invariati, certificato valido fino alle 22:02:58 e sessione chiusa.\n- Codice dell'attesa: la sessione chiusa non conta fra gli errori finché gli avvisi sono invariati.\n- Margine di 90 secondi sul certificato (MARGINE_S).\n- Scadenza al 21/12 alle 21:00 con codice 3, codice 8 alla prima lettura riuscita, codice 9 dopo 12 ore e codice 7 per un avviso nuovo.\n- Aritmetica dei giri: 7 h 45 min 36 s equivalgono a 31 giri da 901,2 s.\n- Sha256 uguali fra script in uso e copia nel repo.\n- Processo dell'attesa in corso con le opzioni dichiarate.\n- Durate di A (3 ore) e B (2 ore).\n- Esposizioni del 22/12: 28,21 su 54,33 GiB e 1,03 su 1,16 GiB.\n- Avviso del 16/12: «Access to users' data remains available through the cluster's data movers».\n- Decisione 7 (data mover, sezione 6 del piano del 10/12) e decisione 4 (richiesta a CINECA).\n\nNon ho riverificato il commit ba906dcc né i numeri delle voci precedenti del registro. Non ho segnalato le due righe DA_COMPLETARE e i riferimenti nel LEGGIMI alla rilettura e allo script scrivi_rilettura, che non esistono ancora: sono segnaposto voluti."
+  }
+ ],
+ "totali": {
+  "affermazioni": 158,
+  "rilievi": 6,
+  "bloccanti": 0,
+  "minori": 6
+ },
+ "esito": "tutti i rilievi trattati nelle voci del registro e nella guida prima del commit"
+}

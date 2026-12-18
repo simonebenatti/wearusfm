@@ -9883,6 +9883,51 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   nella firma) e che cosa leggono e scrivono A e B; nella guida la stessa prova dei giri.
 - **Nessun job inviato.**
 
+### 2026-12-18 | Claude | Storage, decisione 3: l'attesa è uscita con 7 alle 19:15 per l'aggiornamento CINECA delle 18:10 UTC (login di Leonardo, Pitagora ed EFGW sospeso per tutto il fine settimana, patch non ancora rilasciata) ed è ripartita con le date aggiornate; il 22/12 si avvicina; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Uscita con 7 alle 19:15:22.** Avviso CINECA nuovo «Leonardo, Pitagora, EFGW: Update on Login Node Access Suspension»,
+  pubblicato alle 18:10:26 UTC e modificato alle 18:11:52 UTC (19:10:26 e 19:11:52 ora italiana). Prove e guida in
+  `results/infra/scratch_plan_20261210/attesa_20261218_sera/`.
+- **Che cosa dice** (riassunto mio; il testo, 123 parole, non è copiato nel repo): l'accesso ai login resta sospeso perché la
+  patch di sicurezza non è ancora stata rilasciata; CINECA valuta misure di mitigazione, ma non ne ha ancora trovata una che
+  soddisfi i requisiti di affidabilità, integrità e sicurezza; «access to the login nodes will remain suspended throughout the
+  weekend». Nessuna data di riapertura. L'avviso di sospensione del 16/12 non è modificato (ultima modifica alle 19:19:30 UTC
+  del 16/12).
+- **Lettura mia.** Non è la riapertura. L'avviso dice che l'accesso resta sospeso per tutto il fine settimana e non dà una
+  data; il 18/12 è venerdì, quindi ne deduco che il login non riapre prima di lunedì 21/12. A e B non partono prima della
+  riapertura.
+- **Giri fra le due uscite.** Nessuna riga fra il primo giro delle 11:29:46 e l'uscita delle 19:15:22, 31 giri dopo (15 minuti
+  più circa 1,2 secondi a giro): avvisi invariati e sessione chiusa in tutti i giri, con la deduzione dal codice scritta nella
+  voce di stamattina. Il giro precedente, verso le 19:00, cade prima della pubblicazione: l'avviso è stato letto al primo giro
+  utile.
+- **Attesa rilanciata** alle 19:17:40: stesso script (sha256 `c220b6cc…`, uguale alla copia nel repo del commit `ba906dcc`),
+  stesso file di uscita, opzioni di prima con `--ultimo-avviso 2026-12-18T18:10:26 --ultima-modifica 2026-12-18T18:11:52`.
+  Primo giro alle 19:17:41: avvisi invariati, certificato valido fino alle 22:02:58, il nodo accetta la connessione e chiude
+  ancora la sessione. Da 90 secondi prima di quella scadenza, se il certificato non viene rinnovato, l'attesa non tenta
+  l'accesso e legge solo gli avvisi: vede la riapertura solo da un avviso nuovo o modificato (codice 7). Con un certificato
+  valido la vede anche dalla prima lettura riuscita (codice 8). Il 9 (12 ore di fila di sessioni chiuse) può scattare solo se
+  il certificato viene rinnovato prima del primo giro che lo trova scaduto o a meno di 90 secondi dalla scadenza, perché il
+  conto si azzera a ogni giro senza un certificato valido. Il 3 scatta al primo giro dopo le 21:00 del 21/12, quindi fino a
+  circa 15 minuti dopo.
+- **La scadenza del 22/12** (sezione 2 della proposta firmata il 17/12). Se la pulizia guarda l'ultimo accesso, il 22/12
+  diventano esposti 28,21 dei 54,33 GiB di checkpoint scelti, 1,03 degli 1,16 GiB degli altri file scelti di `runs/` e delle
+  piccole copie, tutti gli array di B e i file di contorno fermi al 12/11; se guarda la data di modifica, dal 22/12 è esposto
+  tutto. Non so se durante la sospensione la pulizia di `$SCRATCH` sia attiva. Alla riapertura A ha un limite di 3 ore e B di
+  2, più l'attesa in coda.
+- **Decisioni di Simone, non mie.** Secondo l'avviso del 16/12 i dati restano raggiungibili attraverso i data mover. Il data
+  mover è fuori dalla firma (sezione 10 della proposta) ed è la decisione 7 del piano del 10/12
+  (`results/infra/scratch_plan_20261210/LEGGIMI.md`, sezione 6), aperta; una copia da `$SCRATCH` a `$WORK` attraverso il data
+  mover non è descritta nella guida CINECA e non l'ho provata. La richiesta a CINECA è la decisione 4, aperta. Non apro
+  sessioni verso il data mover e non invio nulla a CINECA.
+- **Rilettura in sola lettura prima del commit.** Tre verificatori (numeri e citazioni, coerenza con il codice e con la firma,
+  riservatezza): 158 affermazioni, 0 rilievi bloccanti e 6 minori (5 distinti: due verificatori hanno segnalato la stessa
+  frase), tutti trattati (`attesa_20261218_sera/rilettura_attesa_20261218_sera.json`). Ho corretto la «Lettura mia» (lunedì
+  21/12 è una mia deduzione, l'avviso non lo scrive) in questa voce, nella voce della sezione 2 e nella guida; ho aggiunto le
+  uscite 9 e 3 dell'attesa e, nella voce della sezione 2, la prova a secco e la precedenza degli scambi; i controlli di
+  riservatezza degli strumenti trovavano i propri modelli di ricerca, ora costruiti senza le stringhe letterali; la riga
+  degli strumenti nella guida l'ho ricontrollata al commit.
+- **Nessun job inviato.**
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -14440,3 +14485,15 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   e il cancello di A guarda solo i job dello storage. A e B non toccano le radici di DELTA: leggono le loro voci congelate (A
   anche le sette copie d'archivio già su WORK, per riconoscere i gemelli) e scrivono nelle loro cartelle di archivio e di
   ricevute e il log del job in `$WORK/wearusfm_runs/logs/`. Le quote di WORK lette prima e dopo A le scrivo in questo registro.
+
+### 2026-12-18 | Claude | Leonardo, aggiornamento CINECA delle 18:10 UTC: login sospeso per tutto il fine settimana, nessuna data di riapertura; lo storage resta fermo e il 22/12 si avvicina
+
+- **Avviso.** «Leonardo, Pitagora, EFGW: Update on Login Node Access Suspension», 18/12 alle 18:10:26 UTC: l'accesso ai login
+  resta sospeso, la patch di sicurezza non è ancora rilasciata, nessuna misura di mitigazione è ancora adeguata, e la
+  sospensione dura per tutto il fine settimana. Nessuna data di riapertura. Prove in
+  `results/infra/scratch_plan_20261210/attesa_20261218_sera/`.
+- **Per lo storage.** A e B, firmati il 17/12, partono alla riapertura, dopo la prova a secco e salvo la precedenza degli
+  scambi (sezione 3 della proposta), con la catena scritta nella voce del 17/12 in `docs/decisioni.md`; per una mia deduzione
+  dall'avviso, non prima di lunedì 21/12. Se la pulizia guarda l'ultimo accesso, dal 22/12 sono esposti 28,21
+  dei 54,33 GiB dei checkpoint scelti e gli array fermi al 12/11. Il data mover (decisione 7) e la richiesta a CINECA
+  (decisione 4) restano decisioni di Simone, aperte.
