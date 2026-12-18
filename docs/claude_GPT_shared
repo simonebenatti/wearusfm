@@ -9928,6 +9928,32 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   degli strumenti nella guida l'ho ricontrollata al commit.
 - **Nessun job inviato.**
 
+### 2026-12-18 | Claude | Storage, decisione 3: l'attesa è uscita due volte con 7 (19:32:41 e 19:33:58) per un avviso CINECA su G100, un altro cluster, pubblicato alle 18:28:01 UTC e corretto alle 18:33:20 UTC; ripartita alle 19:34:14 con le date aggiornate; login di Leonardo ancora chiuso; nessun job inviato | Ramo `claude/temponet-db8-20261109`
+
+- **Uscite con 7.** Alle 19:32:41 per l'avviso nuovo «G100: Update on Access Suspension and Expected Downtime», pubblicato
+  alle 18:28:01 UTC, che ho letto alle 19:32:52. Alle 19:33:58, nello stesso secondo del rilancio, per una modifica dello
+  stesso avviso alle 18:33:20 UTC, arrivata dopo la mia lettura. Prove e guida in
+  `results/infra/scratch_plan_20261210/attesa_20261218_g100/`.
+- **Che cosa dice** (riassunto mio; il testo, 168 parole, non è copiato nel repo): G100 resta non disponibile almeno fino a
+  metà gennaio; il rimedio è complesso per il sistema operativo dei suoi nodi, per il quale al momento non ci sono patch;
+  nessuna delle mitigazioni valutate finora è adeguata; i dati degli utenti di G100 restano raggiungibili dai data mover di
+  quel cluster. La modifica
+  delle 18:33:20 UTC sostituisce una sola parola, il nome del cluster («Galileo100» diventa «G100»).
+- **Lettura mia.** Riguarda G100 e non nomina Leonardo; il progetto lavora solo su Leonardo. Per Leonardo l'ultima voce resta
+  l'aggiornamento delle 18:10:26 UTC (sospensione per tutto il fine settimana) e l'avviso del 16/12 non è modificato.
+- **Attesa rilanciata** alle 19:34:14: stesso script (sha256 `c220b6cc…`), stesso file di uscita, opzioni di prima con
+  `--ultimo-avviso 2026-12-18T18:28:01 --ultima-modifica 2026-12-18T18:33:20`. Primo giro alle 19:34:14-19:34:15: avvisi
+  invariati, certificato valido fino alle 22:02:58, il nodo accetta la connessione e chiude ancora la sessione.
+- **Limite noto dell'attesa.** Legge le ultime sei voci dell'elenco e, se fra queste non trova l'avviso della sospensione del
+  16/12, esce con 7 («non e' piu' fra gli ultimi sei», alla lettera dal codice). Alle 19:34:05 quell'avviso è il quinto: dopo
+  altri due avvisi nuovi l'attesa uscirebbe con 7 a ogni giro, e servirà una versione che lo legga direttamente (strumento
+  locale, da provare e far rileggere prima dell'uso).
+- **Rilettura in sola lettura prima del commit.** Due verificatori (fatti e coerenza con il codice, riservatezza): 76
+  affermazioni, 0 rilievi bloccanti e 2 minori, trattati (`attesa_20261218_g100/rilettura_attesa_20261218_g100.json`): la
+  citazione del codice ora è alla lettera, qui e nella guida, e il riassunto dell'avviso in questa voce non lega più in un
+  rapporto di causa due frasi distinte dell'avviso.
+- **Nessun job inviato.**
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

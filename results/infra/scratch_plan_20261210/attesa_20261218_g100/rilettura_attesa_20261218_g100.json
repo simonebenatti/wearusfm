@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-18",
+ "oggetto": "rilettura in sola lettura della voce del registro del 18/12 sull'avviso G100 e della cartella attesa_20261218_g100, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac)",
+ "verificatori": [
+  {
+   "compito": "fatti",
+   "affermazioni_controllate": 46,
+   "rilievi": [
+    {
+     "dove": "Voce di registro, punto «Limite noto dell'attesa»; LEGGIMI.md, punto «Limite noto dell'attesa»",
+     "testo": "esce con 7 («non è più fra gli ultimi sei»)",
+     "problema": "La citazione fra «» riporta «non è più fra gli ultimi sei», con accenti. Nel codice la stringa è «l'avviso della sospensione del 16/12 non e' piu' fra gli ultimi sei», con apostrofi e senza accenti. Il senso è identico, ma la citazione non è letterale. Il comportamento descritto è invece corretto: il controllo sta dopo il ciclo sulle voci, alle righe 137-138, e quindi prima di ogni accesso ssh. Qui conta come il codice le prime sei voci per data, e alle 19:34:05 l'avviso della sospensione è il quinto.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/aspetta_coda_vuota_20261217.py, riga 138: \"l'avviso della sospensione del 16/12 non e' piu' fra gli ultimi sei\"",
+     "correzione": "Scrivere la stringa del codice alla lettera («non e' piu' fra gli ultimi sei») oppure togliere le virgolette e parafrasare."
+    },
+    {
+     "dove": "Voce di registro, punto «Che cosa dice»",
+     "testo": "G100 resta non disponibile almeno fino a metà gennaio, perché per il sistema operativo dei suoi nodi al momento non ci sono patch e nessuna delle mitigazioni valutate finora è adeguata",
+     "problema": "Il riassunto fonde due frasi dell'avviso in un nesso causale: «perché per il sistema operativo dei suoi nodi al momento non ci sono patch». L'avviso dice che la bonifica è complessa a causa del sistema operativo dei nodi di login, calcolo e servizio. Dice poi, in una frase a parte, che le patch di sicurezza non sono disponibili. La versione del LEGGIMI.md è più fedele. Non c'è nulla di aggiunto sul piano dei fatti.",
+     "gravita": "minore",
+     "fonte": "~/wearusfm_local/scratch_plan_20261210/avvisi_20261218_sera3/g100_update.json, content.rendered, terzo e quarto paragrafo",
+     "correzione": "Allineare la voce alla formulazione del LEGGIMI.md, ad esempio «la bonifica è complessa per il sistema operativo dei suoi nodi, per il quale al momento non ci sono patch; nessuna delle mitigazioni valutate finora è adeguata»."
+    }
+   ],
+   "note": "Controllato contro il log, il codice e i JSON grezzi. Il comportamento dell'attesa e le cifre coincidono con le fonti.\n\nLog, righe 49-55 e 44-48:\n- Uscita con 7 alle 19:32:41 per l'avviso nuovo delle 18:28:01 UTC.\n- Rilancio alle 19:33:58, con ultima modifica 18:28:02, e uscita con 7 nello stesso secondo per la modifica delle 18:33:20 UTC.\n- Rilancio alle 19:34:14, primo giro alle 19:34:14-19:34:15, certificato valido fino alle 22:02:58, sessione ancora chiusa.\n- Il giro delle 19:32:41 è il primo dopo la pubblicazione. Il precedente è delle 19:17:41, quindi 15 minuti prima, e nel log non c'è nessuna riga intermedia.\n\nOrari e date dell'avviso:\n- Gli orari 19:32:52 e 19:34:05 coincidono con le ore dei file in letture_appoggio_g100.txt.\n- Le date UTC sono giuste, e l'ora italiana (UTC+1) è corretta: 19:28:01 e 19:33:20.\n- La modifica delle 18:33:20 è arrivata dopo la lettura delle 19:32:52. Per questo il rilancio delle 19:33:58, che aveva 18:28:02 come ultima modifica, è uscito subito, alla riga 133-134 del codice («mod > ultima_mod»).\n\nParole e conteggi sul testo grezzo:\n- Ho contato a mano 168 parole in entrambe le versioni, con lo stesso metodo dello script (split sugli spazi, data e trattino «–» inclusi). Cambia solo «Galileo100», che diventa «G100».\n- Occorrenze nella seconda versione: 'Leonardo' 0, G100/Galileo100 2, login 1, mid-January 1, data mover 1. Tutte coincidono.\n\nElenchi degli avvisi:\n- Gli elenchi hanno 10 voci: 8 della newsletter e 2 pagine del personale. Le due pagine sono omesse correttamente nelle copie del repo.\n- I due elenchi differiscono solo per la data di modifica dell'avviso su G100.\n- L'avviso della sospensione è la quinta voce per data, quindi dentro le sei del codice (per_page=6). Dopo due avvisi nuovi finirebbe fuori.\n\nNon ho potuto rifare lo sha256. Lo stesso valore c220b6cc… compare per lo script in uso e per la copia nel repo, e le ore dei rilanci nell'intestazione del file coincidono con il log.\n\nI segnaposto DA_COMPLETARE e il file rilettura_attesa_20261218_g100.json, non ancora esistente, non sono stati segnalati, come richiesto."
+  },
+  {
+   "compito": "riservatezza",
+   "affermazioni_controllate": 30,
+   "rilievi": [],
+   "note": "Controllo di riservatezza fatto leggendo a occhio ogni file indicato, senza grep: ho usato solo Read, che non può eseguire ricerche. Un controllo con grep sui file non l'ho fatto.\n\nNella cartella di prove e nelle righe + della voce G100 non ho trovato: il nome utente su Leonardo, nomi di persone, email o il carattere chiocciola, impronte o certificati ssh, percorsi della home del Mac nei file di dati, il prefisso degli account estranei, job di altri utenti, nomi di sessioni o di soggetti, riferimenti a MONALISA. Il nome utente compare solo nel file locale utente_leonardo.txt, che non è nel repo. La stringa home del Mac compare solo nello script di copia, dove è ammessa.\n\nLe due pagine del personale sono sostituite da una riga «voce_omessa» in entrambi i JSON, e nei dati non compare il percorso /personale/.\n\nIl file di controllo dell'avviso contiene titolo, collegamento, date, conteggi e le sole parole cambiate («Galileo100» e «G100»). Il riassunto nella voce di registro e nel LEGGIMI è una parafrasi e non copia frasi dell'avviso.\n\nNello script di copia i modelli del controllo sono costruiti senza le stringhe letterali: la chiocciola è scritta in ottale, e gli altri due modelli hanno una lettera fra parentesi quadre (prefisso account estranei, SHA256: seguito da base64). Il nome utente non compare nello script, che lo legge dal file locale. Il controllo degli strumenti non troverebbe quindi nulla nello script stesso.\n\nI due file mancanti nella cartella, rilettura_attesa_20261218_g100.json e strumenti/scrivi_rilettura_attesa_20261218_g100.py, sono i segnaposto voluti e non li segnalo. Non li ho letti, perché non esistono ancora."
+  }
+ ],
+ "totali": {
+  "affermazioni": 76,
+  "rilievi": 2,
+  "bloccanti": 0,
+  "minori": 2
+ },
+ "esito": "tutti i rilievi trattati nelle voci del registro e nella guida prima del commit"
+}
