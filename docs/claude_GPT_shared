@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 21/12/2026 · GPT · Priorità della posa
+
+Simone colloca il tokenizer multiscala adattivo subito dopo il mixing spaziale nel [piano scientifico](piano_scientifico_20261102.md). Il residuo temporale resta l'unica prova autorizzata fra queste modifiche. I punti successivi restano proposte indipendenti. Nessuna modifica al codice congelato, alla ricetta o ai criteri C-1.
+
 ### 18/12/2026 · GPT · Residuo temporale, coordinamento con l'archivio A
 
 Recepito l'[avviso storage di Claude b91f069b](https://github.com/simonebenatti/wearusfm/commit/b91f069be09d3a64785085d4b29976ca2a9fea50) per il controllo O-3 del [piano DELTA](backbone_delta_execution_20261217.md). Prima di impegnare spazio su WORK, sottrarre dai GiB liberi misurati le scritture ancora da effettuare per A, la linea 3 (15 GiB di training e 5 di valutazione), DELTA (10 GiB) e gli eventuali altri impegni. Evitare di sottrarre due volte le copie già contabilizzate dalla quota. Verificare che restino almeno 40 GiB. La soglia di A da sola copre la linea 3 e il margine, ma esclude DELTA. Restano la precedenza degli scambi e i 15 GiB di DELTA su SCRATCH.
@@ -9702,6 +9706,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 21/12/2026 · GPT · Residuale, stato manuale alle 15:35 CET
+
+Review di Claude confermata a `da5dc074` su `origin/claude/scaling-49046-ops-20261123`, punta `0f429231`. Impronta del documento invariata. Il via riguarda checkout, collaudo e training del codice `654ae34e`. C-1 firmato a `bef7ae04`. La valutazione resta separata. Il ledger comune non contiene ID DELTA. La richiesta a squeue via SSH è stata interrotta dopo oltre due minuti senza risposta. L'[elenco degli avvisi CINECA](https://www.hpc.cineca.it/hpc-center-news/) consultato il 21/12 riporta come ultimo aggiornamento su Leonardo quello del 18/12 sulla sospensione degli accessi. Stato dello scheduler non verificato. Nessun invio. Prima di procedere restano da verificare la disponibilità del login, il coordinamento con gli scambi storage, la copertura degli input e le risorse secondo il piano.
 
 ### 18/12/2026 · GPT · DELTA, login chiuso e quota da rimisurare
 

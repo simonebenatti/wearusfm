@@ -1,5 +1,21 @@
 # Piano scientifico dopo sonde, PSD-3, PCA, temporale e contrasti fra slot — 02/11/2026
 
+## Priorità per la posa aggiornate il 21/12/2026
+
+| Ordine | Prova | Domanda | Stato |
+|---|---|---|---|
+| 1 | [Residuo temporale del backbone](backbone_delta_20261217.md) | La Conv1D sulle differenze dei latenti migliora l'inseguimento del movimento rispetto a C0? | Unica campagna autorizzata. [Piano operativo](backbone_delta_execution_20261217.md) con lettura intermedia a 19.618 e principale a 49.046 passi. |
+| 2 | Mixing spaziale precoce | Combinare le risposte degli elettrodi vicini con pesi di entrambi i segni prima della GELU rende più leggibile il movimento? | Proposta da valutare separatamente. |
+| 3 | Tokenizer multiscala adattivo | Variare il peso delle diverse durate di analisi in funzione del segnale aiuta a rilevare gli avvii senza aumentare le oscillazioni in quiete? | In lista subito dopo il mixing spaziale, su indicazione di Simone. |
+| 4 | Mascheramento nella supervisione di posa | Quanto incide la differenza tra ingressi mascherati in training e segnale completo in valutazione? | Ipotesi separata. |
+| 5 | Perceiver con query dipendenti dal segnale | Una diversa lettura dei canali prima del backbone migliora la posa? | Ipotesi separata. |
+
+Per il punto 3 lo spunto è la [fusione adattiva di PhysioWave-T, §3.3](https://arxiv.org/abs/2611.08969v2). Le prove del contributo della fusione riguardano EEG e quelle sEMG classificano gesti. Resta da dimostrare l'effetto sulla regressione continua. Come primo disegno, confrontare una scala singola, più scale con fusione fissa e le stesse scale con pesi dipendenti dal segnale, preservando passo, frequenze native e verifica dell'ampiezza. Le durate di 50, 100 e 200 ms con passo 25 ms sono un esempio da discutere. Il confronto fisso contro adattivo serve a distinguere il contributo dei pesi da quello delle finestre aggiuntive.
+
+L'ordine indica le priorità di studio. Non implica cumulare le modifiche, cambiare il protocollo DELTA o lanciare i punti 2–5.
+
+## Storico di novembre
+
 **Seguito proposto il 07/11, ancora da revisionare:** [contrastiva su T100-G](contrastive_proposal_20261107.md),
 due bracci nuovi C0/C1 a pari inizializzazione e dose, cambia soltanto il peso
 InfoNCE. P1/P2 primari e guardia sulla posa; controllo del peso sul train,
