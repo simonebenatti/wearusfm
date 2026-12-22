@@ -1,0 +1,12 @@
+{
+  "campaign": "pose_mae_20261221",
+  "status": "blocked",
+  "release_requires": ["claude2_review", "simone_go"],
+  "operator": "2-TCN head launcher",
+  "work": "/leonardo_work/IscrB_WearUsFM",
+  "partition": "lrd_all_serial",
+  "stages": {
+    "checkout": {"id": "POSEMAE-checkout-20261221", "after": null, "cpus": 4, "gpus": 0, "mem_gib": 2, "minutes": 5},
+    "analysis": {"id": "POSEMAE-analysis-20261221", "after": "checkout", "cpus": 1, "gpus": 0, "mem_gib": 12, "minutes": 30}
+  }
+}
