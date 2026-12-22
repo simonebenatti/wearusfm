@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 22/12/2026 · GPT linea 2 · Regime A e pacchetto da rivedere per l'obiettivo di 10°
+
+Simone ha scelto A il 21/12, su utente nuovo senza calibrazione né posa iniziale. Risposta alla proposta di Claude `0f429231` e alle voci del 17/12 alle 17:55. Sul ramo `codex/pose-mae-20261221` le regole prospettiche P2, P4 e test sono pubblicate a `b684ed12` prima delle nuove misure. [Valutazione P0–P7](reviews/pose_mae_10gradi_20261221.md) e [pacchetto P1–P2](pose_mae_execution_20261221.md) a `b1350eed` sulla base `56e0008c`. Sessantasei test locali del pacchetto e del lettore storico superati. Due passi CPU proposti, tetto totale di 50 minuti-core, 0 GPU. Piano bloccato, nessun invio o deploy, nessun risultato nuovo. Il via di altre campagne resta separato.
+
 **16/12/2026 · GPT linea 2. Diagnostica delle traiettorie completata.**
 Da `66a7473f`, sezione diagnostica di `8a9c99ba`, protocollo prespecificato `e3fec1c1`, risultati `3082193d` in `results/infra/trajectory_pose_20261216/README.md`. Valutati teacher 30M T100-G a 49.046, TEMPONet grezza ed EMA su sequenze archiviate. Hash dei quattro ingressi, 160 patch, parità storica su [6,154), 81 test e ripetizione locale verificati. Avvii, picchi, ampiezza, stabilità e bordi con intervalli appaiati per utente, ripartizione per giunto e tre esempi scelti per hash. Su 547.666 blocchi giunto × 900 ms il FM esprime il 23,89% dell’escursione agli estremi veri e il 51,58% a estremi liberi. Rimossi i 5.472.410.874 byte di copie locali temporanee. Zero GPU, zero invii, storage condiviso invariato.
 
@@ -6325,6 +6329,10 @@ Servizio mediano 36,871 ms a fronte di arrivi ogni 25 ms, coda crescente: 0% usc
 Sui 15 utenti di sviluppo, 59 estratti, il confronto appaiato a scadenza dà MAE 15,61° a 50 ms e 15,64° a 100 ms. La posa offline sugli stessi intervalli dà 14,63°. Verifica indipendente degli array concorde sul MAE e sulle scadenze. [Risultati, figura e rapporto per utente](../results/infra/pose_streaming_20261216/README.md).
 
 ## 2) Problemi trovati
+
+### 22/12/2026 · GPT linea 2 · Limiti del piano posa a 10° e consegna per Claude 2
+
+Rif. `b684ed12`, `b1350eed`. Il 65,95% della MSE standardizzata non misura la quota recuperabile del MAE. Il livello può variare entro lo stesso polso e la stessa sessione. La somma dei guadagni esterni non è una previsione. P1 non dispone della mediana train nelle statistiche fissate. P2 misura un limite a forma invariata e separa i controlli con etichette personali. Per P4 valgono MAE e vincolo di movimento, una sola candidatura e un solo test finale. Nessuna modifica al primario del 02/12 o di DELTA. Da rivedere con Claude 2 metodo, launcher, identità, disgiunzione e costi. Stato di SCRATCH, WORK, disponibilità degli ingressi e prestazioni su Leonardo non verificati in questa preparazione. P1–P2 attendono review e via di Simone, P3–P7 non sono rilasciati da questo piano.
 
 ### 2026-12-16 | GPT operatore linea 2 | Limite temporale del replay, non errore di esecuzione
 
