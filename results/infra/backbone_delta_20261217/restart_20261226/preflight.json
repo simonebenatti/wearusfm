@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-26",
+  "deployment": "654ae34e02b82d2b25b30e60c189c68fb540418b",
+  "campaign": "backbone-delta-20261217",
+  "criteria_commit": "f4efafb01a24f9f03491f5527364c4b27ad0f92c",
+  "criteria_signature_commit": "bef7ae04e71b49b88aec96806176450fa11bc3bb",
+  "review_commit": "da5dc074c2d8997b47fd8607192f550b5aa3f56e",
+  "review_path": "docs/reviews/claude_review_backbone_delta_20261217.md",
+  "review_remote": "origin/claude/scaling-49046-ops-20261123",
+  "review_branch_tip": "a93ae7fd6786e6c96f0623aac3e716cb8395e44d",
+  "review_sha256": "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9",
+  "inputs_verified": {
+    "manifest": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+    "scales": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+    "window_seconds": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+    "pose_stats": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e"
+  },
+  "storage": {
+    "status_commit": "7276ce08",
+    "archive_A_upper_bytes": 61154008584,
+    "existing_pairs": [
+      19618,
+      39237,
+      49046
+    ],
+    "bytes_per_pair": 4673783740,
+    "archive_report": "0f429231:results/infra/scaling_49046_20261118/evaluation/evidence/archive/report.json",
+    "archive_job": "65935308",
+    "checks": "Previous verified SHA256 pairs. Metadata rechecked 2026-12-26. Source and WORK paths, regular WORK files, all sizes and mtimes/ctimes consistent with the end of 65935308. No new hashing of the checkpoints. Archive A rechecks SHA256 before reuse.",
+    "estimated_archive_A_remaining_gib": 43.89570780470967,
+    "competing_line3_gib": 20,
+    "delta_work_gib": 10,
+    "delta_scratch_gib": 15,
+    "min_work_free_gib": 40,
+    "policy": "https://docs.hpc.cineca.it/hpc/hpc_data_storage.html",
+    "policy_days_since_access": 40
+  },
+  "independent_control": {
+    "job": "110748",
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "end_local": "2026-12-17T10:12:00+01:00",
+    "last_progress_line_step": 33400,
+    "observed_error": "NCCL watchdog timeout, ALLGATHER seq 663273, 600000 ms",
+    "action": "No resubmission. C0-49046 missing for future primary comparison."
+  },
+  "deploy_ls_remote": "654ae34e02b82d2b25b30e60c189c68fb540418b\trefs/heads/deploy/backbone-delta-20261217",
+  "approval_scope": "checkout, bench, train-start, train-resume",
+  "metadata_only": {
+    "counts": {
+      "SCRATCH": 18599,
+      "WORK": 373,
+      "data_int16.npy": 18972,
+      "expected": 18972,
+      "metadata.json": 18972,
+      "pose": 17074,
+      "pose_200hz_f16.npy": 17074,
+      "pose_valid.npy": 17074
+    },
+    "end": "2026-12-26T16:57:28.616500",
+    "exposure_48h": {},
+    "first_exposure": {
+      "data_int16.npy": "2026-12-29T00:09:06",
+      "metadata.json": "2026-12-29T00:02:28",
+      "pose_200hz_f16.npy": "2026-12-29T01:24:28",
+      "pose_valid.npy": "2026-12-29T01:24:28"
+    },
+    "missing": {}
+  },
+  "check": "Positive-weight pretraining sessions on both roots. Required files checked by stat only. Exposure times in Europe/Rome equal last access plus 40 days at the time of this check, not an assurance for a later queue. The manifest, scales, durations and pose statistics were hashed separately.",
+  "checkpoint_archive_ref": "0f429231:results/infra/scaling_49046_20261118/launcher/archive_plan.json",
+  "checkout": {
+    "review_and_provenance": [
+      "2026-12-26T16:57:34+01:00",
+      "  origin/claude/scaling-49046-ops-20261123",
+      "a93ae7fd6786e6c96f0623aac3e716cb8395e44d",
+      "Simone Benatti Review indipendente del residuo temporale 654ae34e: APPROVATO con tre condizioni",
+      "Claude Opus 5.5 <noreply@anthropic.com>",
+      "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9  -",
+      "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9  -",
+      "a93ae7fd Linea 3: C0-39237 fallito il 17/12 al passo 33.400, catena a 49.046 ferma",
+      "0f429231 Posa: piano proposto verso un MAE di 10° e voci del registro",
+      "APPROVED 654ae34e02b82d2b25b30e60c189c68fb540418b",
+      "a5da166f3da68ffa53176487c3c0e3404e44d6e5",
+      "a5da166f3da68ffa53176487c3c0e3404e44d6e5",
+      "7276ce08",
+      "signature OK, deploy files unchanged"
+    ],
+    "resources": [
+      "Sat Dec 26 16:57:35 CET 2026",
+      "/leonardo_work/IscrB_WearUsFM",
+      "                945658192  1073741824       0       - 1029562       0       0       -",
+      "200T 2.3T 198T 2%",
+      "IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887",
+      "boost_usr_prod up 1-00:00:00 3243/5/0/3248",
+      "lrd_all_serial* up 4:00:00 2/0/0/2",
+      "ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365",
+      "ReservationName=s_int_check_dcgp StartTime=2026-12-14T14:38:37 EndTime=2027-01-13T14:38:37 Durat",
+      "ReservationName=s_cnaf_tp StartTime=2026-12-23T10:48:52 EndTime=2027-04-02T11:48:52 Duration=100"
+    ],
+    "logical_id": "DELTA-checkout-20261217",
+    "job_id": "412981",
+    "command": "~/.venvs/wearusfm-tok/bin/python '~/Documents/ChatGPT/FM per EMG/wearusfm-gpt-science/scripts/submit_job.py' --id DELTA-checkout-20261217 --agente gpt --campagna backbone-delta-20261217 --gpu-ore 0 --script-stdin scripts/slurm/campaign_checkout.sbatch -- --no-requeue --cpus-per-task=4 --mem=2G --time=00:04:00 --output=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.out --error=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/%x_%j.err --export=ALL,CAMPAIGN=backbone-delta-20261217,CAMPAIGN_SHA=654ae34e02b82d2b25b30e60c189c68fb540418b,EXPECTED_SHA=654ae34e02b82d2b25b30e60c189c68fb540418b",
+    "status_snapshot": "412981|DELTA-checkout-20261217|PENDING|0:0|2026-12-26T16:58:07|Unknown|Unknown|00:00:00|00:04:00|0||None"
+  }
+}
