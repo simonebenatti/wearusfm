@@ -1,0 +1,180 @@
+{
+ "quando": "dalle 23:52 del 26/12 alle 00:10 del 27/12/2026 (avvio del workflow nel registro della sessione, fine dalla data del file del risultato)",
+ "oggetto": "prima rilettura in sola lettura della bozza della voce del registro della notte fra il 26 e il 27/12 (esito di A = job 426432, prova a secco e invio di B = job 429667) e della cartella esito_A_20261226, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac, segmento dei percorsi personali, nome utente)",
+ "verificatori": [
+  {
+   "compito": "fatti e numeri",
+   "affermazioni_controllate": 184,
+   "rilievi": [
+    {
+     "dove": "LEGGIMI.md, riga 21 (tabella dei file, riga di dryrun_login_B_20261226_2344_login07.txt)",
+     "testo": "coda dell'utente e prova a secco di B alle 23:44 su login07: uscita 0, riepilogo atteso",
+     "problema": "Il file non registra il codice di uscita della prova a secco. Contiene solo la coda, le righe della prova, il riepilogo e l'intestazione del file degli errori, che è vuoto. «uscita 0» non ha una prova nella cartella. La bozza della voce non lo afferma.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/dryrun_login_B_20261226_2344_login07.txt, righe 1-12 (nessuna riga con il codice di uscita)",
+     "correzione": "Aggiungere al file il codice di uscita, se è stato registrato sul Mac. Altrimenti togliere «uscita 0» e lasciare «riepilogo atteso»."
+    },
+    {
+     "dove": "Bozza della voce, riga 57 (Invio di B-a1); LEGGIMI.md, riga 66",
+     "testo": "Attesa dell'esito sul Mac: `aspetta_esito_job.py 429667 … --ogni 5 --scadenza 2026-12-27T09:00:00`.",
+     "problema": "Nella cartella non c'è nessuna prova che l'attesa di B sia partita. Le righe dell'attesa ci sono solo per A (job 426432). Nessun altro file della cartella nomina un'attesa del job 429667.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/attesa_esito_A_righe_20261226.txt, righe 1-31 (solo 426432)",
+     "correzione": "Copiare nelle prove le prime righe dell'attesa di B, come per A. Altrimenti scrivere che la prova arriva con l'esito di B."
+    },
+    {
+     "dove": "Bozza della voce, riga 65 (Che cosa non ho fatto)",
+     "testo": "Su `$WORK` le letture dal login hanno letto il log e i manifest di A, circa 165 MB.",
+     "problema": "(a) Il valore «circa 165 MB» non ha prova: nessun file della cartella riporta la dimensione della cartella delle ricevute né i volumi letti. (b) L'elenco è incompleto. Dal login, la prova a secco di B ha letto su $WORK anche l'elenco congelato, di cui controlla sha256, righe e byte. Il confronto degli sha256 ha letto tutti i 977 file, compresi i file del tentativo, non solo i manifest.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/dryrun_login_B_20261226_2344_login07.txt, righe 6-7; .../sha256_copia_prove_A_20261226.txt, righe 1-7",
+     "correzione": "Mettere nelle prove la misura da cui viene il valore, oppure togliere la cifra. Aggiungere l'elenco congelato letto dalla prova a secco di B e i file del tentativo letti dal confronto degli sha256."
+    },
+    {
+     "dove": "Bozza della voce, riga 61 (Dopo B)",
+     "testo": "Gli scambi restano in attesa della coda vuota e dell'accordo della linea 3.",
+     "problema": "La voce di Claude della riapertura, dello stesso giorno, scrive che l'operatore della linea 3 è già d'accordo «da adesso» e che manca solo la coda vuota. La frase fa credere che l'accordo manchi ancora. La conclusione non cambia: la coda non è vuota.",
+     "gravita": "minore",
+     "fonte": "docs/claude_GPT_shared, riga 10004: «L'operatore della linea 3 è d'accordo «da adesso», ma la coda non è vuota»",
+     "correzione": "«Gli scambi restano in attesa della coda vuota. L'accordo della linea 3 c'è «da adesso» (voce della riapertura).» Se l'accordo va riconfermato quando si apre la finestra, scriverlo."
+    },
+    {
+     "dove": "Bozza della voce, riga 52 (Invio di B-a1)",
+     "testo": "Lo sha256 dello script (`05379c60…`) e il commit (`e9c1a9dc`) sono quelli firmati.",
+     "problema": "Per B il testo firmato (sezione 11) nomina solo lo sha256 05379c60…. Il commit e9c1a9dc non è nel testo firmato: è congelato al punto 1 della voce del 17/12. I valori tornano, ma «firmati» vale solo per lo sha256.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/archivio_20261216/PROPOSTA.md, riga 376; docs/decisioni.md, righe 8460-8464",
+     "correzione": "«Lo sha256 dello script (05379c60…, quello del testo firmato) e il commit (e9c1a9dc, congelato nella voce del 17/12) sono quelli attesi.»"
+    },
+    {
+     "dove": "Bozza della voce, riga 53 (Invio di B-a1); anche confronto_riga_B_a1_20261226.txt",
+     "testo": "La riga è quella stampata alle 21:10, con la sola aggiunta di `--ssh`.",
+     "problema": "La voce del 17/12 dice: «I comandi sono quelli stampati da … stampa_comandi.sh subito prima di ogni invio». Per B la stampa usata è quella delle 21:10. È precedente all'invio di A (21:34) e viene circa 2 h 35 min prima della prenotazione di B (23:45:20). Nella cartella non c'è una stampa fatta subito prima di B. La riga è identica (l'ho confrontata a mano con la riga 25 delle righe stampate), ma la bozza non dichiara lo scostamento da un passo registrato.",
+     "gravita": "minore",
+     "fonte": "docs/decisioni.md, righe 8491-8493; .../esito_A_20261226/comando_invio_B_a1_20261226.txt, righe 2-3; .../esito_A_20261226/invio_B_a1_20261226.txt, riga 4 (prenotato 23:45:20)",
+     "correzione": "Dichiararlo nella voce: «per B ho usato la stampa delle 21:10, stesso script e stesso commit, senza ristampare prima dell'invio». Se una ristampa c'è stata, aggiungerla alle prove."
+    },
+    {
+     "dove": "LEGGIMI.md, riga 54 (Pulizie)",
+     "testo": "Nessun certificato, nessun job di altri utenti, nessun nome di persona.",
+     "problema": "strumenti/salva_prove_esito_A_20261226.sh, copiato nella cartella com'era, contiene più volte la cartella di casa del Mac, che porta il nome dell'utente. La riga 56 dice che gli strumenti contengono i percorsi del Mac, ma per la cartella nel suo insieme «nessun nome di persona» resta falso alla lettera. Il nome utente di Leonardo invece non compare.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/strumenti/salva_prove_esito_A_20261226.sh, righe 13, 16-17, 19, 24, 55",
+     "correzione": "«Nei file di prova nessun nome di persona; negli strumenti resta la cartella di casa del Mac (vedi sotto).»"
+    },
+    {
+     "dove": "LEGGIMI.md, riga 33 (Il controllo indipendente sul Mac)",
+     "testo": "Le ricevute e i manifest di A (977 file, tutta la cartella `storage_archive_20261216` senza `ingressi_congelati`) e il log sono copiati sul Mac.",
+     "problema": "I 977 file non sono solo ricevute e manifest. Ricevute e manifest sono 352: per ognuna delle 39 voci 1 ricevuta e gli 8 manifest elencati nella ricevuta, più la ricevuta del file unico. Gli altri sono i file di lavoro del tentativo (tentativi/426432). Lo dicono la bozza (riga 17) e l'intestazione del confronto degli sha256.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/sha256_copia_prove_A_20261226.txt, righe 1-2; ~/wearusfm_local/scratch_plan_20261210/riapertura_20261226/esito_A_426432/storage_archive_20261216/pilot_posa.archive.receipt.txt, righe 9-17; bozza, riga 17",
+     "correzione": "«Le ricevute, i manifest e i file del tentativo di A (977 file, tutta la cartella … senza ingressi_congelati) e il log sono copiati sul Mac.»"
+    }
+   ],
+   "note": "Nessun rilievo bloccante; 8 minori. Ho letto solo i file indicati. Gli orari, stati, codici, conteggi, byte e sha256 abbreviati della bozza e del LEGGIMI tornano tutti con le prove.\n\nConti rifatti:\n- 1.073.741.824 − 971.203.108 = 102.538.716 kB, cioè 97,79 GiB.\n- 102.538.716 − 91.332.086 = 11.206.630 kB. La citazione della sezione 3 di C1/C2 è letterale (riga 112).\n- Dal limite (00:34:22) alla fine (23:39:56) ci sono 54 min 26 s.\n- File: 81.880 + 12 + 4 = 81.896.\n- Byte: 24.347.850.537 + 30.768.992.808 + 6.037.157.862 = 61.154.001.207. Ho rifatto anche le somme per voce dei copiati, dei gemelli (12) e dei doppi (4).\n- La somma dei kB per voce del log è 23.777.219.\n\nOrari dalla riga 2 delle ricevute: voce 1 23:00:05, voce 2 23:25:35, voce 3 23:29:36, voce 17 23:32:28, voce 18 23:32:50, voce 39 23:39:54. Il file unico alle 21:41:35, «stato: COPIATO», 7.377 byte, 757f2aee….\n\nI sei sha256 stanno esattamente nei percorsi della sezione 6 della PROPOSTA:\n- righe 1-2 copiate: pilot_posa.copy.sha256, righe 11 e 32;\n- righe 3-5 in .twins, con la copia in consolidation_20261104/continuation/checkpoints: tokenizer_20261103.twins riga 2, consolidation_20261104.twins righe 2-3;\n- riga 6 in scaling_300m_20261104.doppi riga 1, con checkpoint.pt copiato (copy.sha256 riga 17).\n\nRiga di B-a1: confrontata a mano con la riga 25 delle righe stampate alle 21:10, è uguale tolto --ssh. Il riepilogo della prova a secco coincide con l'«Atteso» della riga 20.\n\nElenco dei file: i 14 file del LEGGIMI coincidono con l'elenco della cartella dato nel compito. Con Read non posso elencare la cartella. Il file strumenti/scrivi_rilettura_esito_A_20261226.py, che salva_prove copierebbe se esistesse, non c'è.\n\nNon verificabili con la sola lettura:\n- lo SHA completo 2c334f107a94… del LEGGIMI: il registro, alla riga 9977, dà solo il prefisso 2c334f10;\n- il confronto degli sha256 nella cartella è la seconda esecuzione, alle 23:48:18, dopo l'invio di B delle 23:45:30; la prima, delle 23:43, è solo dichiarata nell'intestazione;\n- l'uscita della sintesi non ha un orario.\n\nIl passo 4 resta comunque coperto prima della prova a secco di B: letture delle 23:41 e log copiato alle 23:42.\n\nIl ritmo della stima che la bozza attribuisce alla voce precedente non è scritto in quella voce, ma torna con i suoi numeri: con quei tempi si arriva alle voci dei checkpoint verso le 00:25.\n\nNei rilievi non ho riportato percorsi di contorno né il nome utente di Leonardo."
+  },
+  {
+   "compito": "logica del controllo, firma e riservatezza",
+   "affermazioni_controllate": 120,
+   "rilievi": [
+    {
+     "dove": "strumenti/sintesi_esito_A_20261226.py, righe 84-86 (con 51-55, 131, 134)",
+     "testo": "p.append(\"riga dei conteggi della ricevuta non trovata\")\n            continue",
+     "problema": "Il `continue` salta la riga 131 (`problemi += [f\"{nome}: {x}\" for x in p]`). Una voce senza la riga dei conteggi, o con due, sparisce da tabella e totali. Si perdono anche i problemi già trovati per quella voce (prima riga diversa da ARCHIVIATA, sha256 dei manifest diversi), e l'uscita resta «PROBLEMI: 0». Una riga `voce` del log che non combacia con la regex della riga 51 viene saltata senza avviso. La riga 134 stampa «voci lette dal log» e «ricevute», ma non conta come problema una differenza fra le due, rispetto a 39 o rispetto alle righe della tabella. In questo giro non incide: l'intestazione dice «voci lette dal log: 39; ricevute delle voci nella cartella: 39», le righe sono 39 e il totale (81896 file, 61154001207 byte) è quello firmato.",
+     "gravita": "minore",
+     "fonte": "strumenti/sintesi_esito_A_20261226.py righe 51-55, 84-86, 131, 134; sintesi_manifest_A_20261226.txt righe 2, 4-43; archivio_20261216/PROPOSTA.md riga 373",
+     "correzione": "Aggiungere i problemi di `p` a `problemi` prima del `continue`. Contare come problema len(voci) != 39, len(voci) diverso dal numero di ricevute e len(esiti) != len(voci). In alternativa, scrivere nel LEGGIMI che la completezza delle 39 voci si legge nell'intestazione e nelle 39 righe, non in «PROBLEMI»."
+    },
+    {
+     "dove": "strumenti/sintesi_esito_A_20261226.py righe 96-113; LEGGIMI.md righe 38-40; bozza riga 21",
+     "testo": "la sorgente uguale a copiati + gemelli + doppi, riga per riga:",
+     "problema": "Il confronto degli sha256 (riga 100) e quello delle dimensioni (riga 108) sono separati. Nessun controllo verifica che `.source.sha256` e `.source.sizes` (e i due `.copy.*`) elenchino gli stessi percorsi, e file e byte (righe 112-113) vengono solo dai `.sizes`. Un file presente nei `.sizes` ma assente da entrambi i `.sha256`, cioè mai hashato su nessuno dei due lati, passerebbe con «PROBLEMI: 0». Nelle voci che ho letto gli elenchi coincidono: consolidation_20261104 (14 percorsi nella sorgente, 10 nella copia), scaling_300m_20261104 (40 nella sorgente), w1cat_1510 (9).",
+     "gravita": "minore",
+     "fonte": "sintesi_esito_A_20261226.py righe 96-113; sul Mac: consolidation_20261104.source.sha256/.source.sizes/.copy.sha256/.copy.sizes, scaling_300m_20261104.source.sha256/.source.sizes, w1cat_1510.source.sha256/.source.sizes",
+     "correzione": "Aggiungere il confronto dei percorsi fra `.sha256` e `.sizes`, per la sorgente e per la copia, oppure dichiarare il limite nel LEGGIMI."
+    },
+    {
+     "dove": "strumenti/sintesi_esito_A_20261226.py righe 152-157; sintesi_manifest_A_20261226.txt riga 54; bozza righe 13-16",
+     "testo": "dove.append(f\"doppio di {x[2]}, che si copia\")",
+     "problema": "«che si copia» è una stringa fissa. Il codice non controlla che il file indicato nel terzo campo di `.doppi` sia in `.copy.sha256` con lo stesso sha256 e in `.copy.sizes` con gli stessi byte. Per i gemelli il file su $WORK non viene riletto sul Mac: «già su `$WORK` con lo stesso sha256» (bozza righe 13-14) viene da `.twins` e dalle riletture del job (ricevute, riga 8: «copie d'archivio usate come gemelli rilette dopo la copia e trovate uguali»). In questo giro, controllando a mano, il file di ciascuno dei quattro doppi è in `.copy.sha256` con lo stesso hash: scaling_300m_20261104 ./T100-G-300M-5000/checkpoint.pt (37279995), tokenizer_20261103 ./T100-L/checkpoint.pt (c6a55d1b) e ./T25-L/checkpoint.pt (bf87d87c), logsquare_20261105 ./T100-LQ/checkpoint.pt (316fa96f).",
+     "gravita": "minore",
+     "fonte": "sintesi_esito_A_20261226.py righe 152-157; sul Mac i .doppi e .copy.sha256 delle tre voci citate; consolidation_20261104.archive.receipt.txt riga 8",
+     "correzione": "Far controllare al programma il file del doppio nei manifest della copia. Nel LEGGIMI dire che i gemelli si basano su `.twins` e sulle riletture del job, non su un controllo sul Mac."
+    },
+    {
+     "dove": "strumenti/sintesi_esito_A_20261226.py riga 140; sintesi_manifest_A_20261226.txt riga 44",
+     "testo": "out_r.append(f\"file unico: {fu[0]}; \" + \"; \".join(r for r in fu if r.startswith(\"byte:\")))",
+     "problema": "La ricevuta del file unico viene trascritta ma non controllata: nessun confronto di «stato: COPIATO», dei 7377 byte né dello sha256 con quello atteso. Un esito diverso darebbe comunque «PROBLEMI: 0», che nell'uscita viene subito dopo questa riga. LEGGIMI e bozza non dicono che sia controllato; la bozza (righe 8-9) prende il dato dalla ricevuta, che lo conferma.",
+     "gravita": "minore",
+     "fonte": "sintesi_esito_A_20261226.py riga 140; file_unico_pose_stats.receipt.txt righe 1 e 5 (sul Mac); PROPOSTA.md riga 247",
+     "correzione": "Aggiungere il controllo: prima riga, 7377 byte, sha256 della sorgente e della copia uguale a 757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e. In alternativa, scrivere nel LEGGIMI che quella riga è solo trascritta."
+    },
+    {
+     "dove": "LEGGIMI.md riga 21",
+     "testo": "coda dell'utente e prova a secco di B alle 23:44 su login07: uscita 0, riepilogo atteso",
+     "problema": "Il file della prova non riporta il codice di uscita. Le righe 1-13 contengono intestazione, coda, uscita della prova a secco e la sezione degli errori vuota: nessuna riga di uscita o di codice. «uscita 0» non ha prova nella cartella; la bozza non lo dice.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/dryrun_login_B_20261226_2344_login07.txt righe 1-13",
+     "correzione": "Aggiungere al file il codice di uscita, se è stato registrato, oppure togliere «uscita 0» dal LEGGIMI."
+    },
+    {
+     "dove": "bozza riga 53 (e comando_invio_B_a1_20261226.txt righe 2-4)",
+     "testo": "La riga è quella stampata alle 21:10, con la sola aggiunta di `--ssh`.",
+     "problema": "L'affermazione è vera: ho ricontrollato che la riga eseguita è la riga 25 di comandi_stampati_20261226_2110.txt più --ssh. La voce congelata del 17/12 però dice «I comandi sono quelli stampati da `results/infra/scratch_plan_20261210/archivio_20261216/stampa_comandi.sh` subito prima di ogni invio». La stampa delle 21:10 viene prima dell'invio di A (21:34:21) e 2 h 35 min prima di quello di B (23:45:30). Nelle prove non c'è una ristampa prima di B, e la differenza dalla regola registrata non è dichiarata.",
+     "gravita": "minore",
+     "fonte": "docs/decisioni.md righe 8492-8493; docs/claude_GPT_shared righe 10020-10021; invio_B_a1_20261226.txt riga 5; riapertura_20261226/comandi_stampati_20261226_2110.txt riga 25",
+     "correzione": "Dichiararla come lettura mia: la stampa delle 21:10 vale anche per B, perché le righe dipendono solo da sha256 e commit fissati, riletti in sha256_script_e_strumenti_20261226.txt righe 2-3 e controllati dal job. In alternativa, ristampare prima di un eventuale -a2."
+    },
+    {
+     "dove": "bozza riga 61",
+     "testo": "Gli scambi restano in attesa della coda vuota e dell'accordo della linea 3.",
+     "problema": "La voce della riapertura registra l'accordo come già dato: «L'operatore della linea 3 è d'accordo «da adesso», ma la coda non è vuota». Scritta così, la bozza aspetta una condizione già registrata come soddisfatta; quella che manca è solo la coda vuota.",
+     "gravita": "minore",
+     "fonte": "docs/claude_GPT_shared riga 10004; archivio_20261216/PROPOSTA.md righe 115-119",
+     "correzione": "Scrivere che gli scambi aspettano la coda vuota e che l'accordo della linea 3 c'è «da adesso» (voce della riapertura). Se l'accordo va riconfermato, dirlo come lettura mia, con il motivo."
+    },
+    {
+     "dove": "bozza riga 37",
+     "testo": "Piano DELTA (10 GiB su `$WORK` oltre ai 40 di margine): lo spazio c'è.",
+     "problema": "È una deduzione non marcata come «lettura mia», e manca la fonte dei 10 GiB. La fonte è il piano di GPT citato in PROPOSTA_C1C2.md righe 45-46: «riservare 10 GiB su WORK e 15 GiB su SCRATCH per questo piano».",
+     "gravita": "minore",
+     "fonte": "c1c2_20261226/PROPOSTA_C1C2.md righe 42-46; letture_esito_A_20261226_2341.txt riga 73",
+     "correzione": "Marcarla come lettura mia: con 102.538.716 kB liberi alle 23:41 c'è posto per i 10 GiB su $WORK del piano DELTA (`docs/backbone_delta_execution_20261217.md`) oltre ai 40 di margine."
+    },
+    {
+     "dove": "bozza riga 65",
+     "testo": "Su `$WORK` le letture dal login hanno letto il log e i manifest di A, circa 165 MB.",
+     "problema": "«circa 165 MB» non ha fonte nelle prove: nessun file della cartella riporta la dimensione dei 977 file e del log. sha256_copia dà solo il conteggio e gli sha256.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/ (tutti i file letti); sha256_copia_prove_A_20261226.txt righe 4-11",
+     "correzione": "Aggiungere alle prove la lettura della dimensione (per esempio della copia sul Mac), oppure scrivere «stima mia», oppure togliere il numero."
+    },
+    {
+     "dove": "LEGGIMI.md riga 54",
+     "testo": "Nessun certificato, nessun job di altri utenti, nessun nome di persona.",
+     "problema": "Lo strumento salva_prove_esito_A_20261226.sh contiene il nome utente del Mac nei percorsi «~/» (righe 13, 16, 17, 19, 29, 55). La riga 56 lo fa capire («contengono i percorsi del Mac»), ma la frase dice «nessun nome di persona». Lo stesso percorso compare già in docs/decisioni.md riga 8493.",
+     "gravita": "minore",
+     "fonte": "strumenti/salva_prove_esito_A_20261226.sh righe 13, 16, 17, 19, 29, 55; LEGGIMI.md righe 54 e 56; docs/decisioni.md riga 8493",
+     "correzione": "Precisare: nessun nome di persona nelle prove; negli strumenti i percorsi del Mac contengono il nome utente del Mac, come già in docs/decisioni.md."
+    },
+    {
+     "dove": "LEGGIMI.md righe 50-57 («Pulizie»); log_A_426432_20261226.txt righe 2-3",
+     "testo": "Tolti gli avvisi di ssh sullo scambio di chiavi.",
+     "problema": "La funzione `pulisci` toglie anche ogni riga che comincia con «prefisso degli account estranei» (`grep -v \"^$PRE\"` con `PRE=prefisso degli account estranei`), e questo filtro non è fra le Pulizie dichiarate. La stessa funzione, con la sostituzione dei percorsi del Mac e i filtri di ssh, è applicata anche al log, la cui intestazione dice «Unica pulizia: la radice dello scratch personale scritta $SCRATCH». Per il log i conteggi tornano: 618 righe con testo su Leonardo e 618 righe nella copia, dopo le 3 d'intestazione.",
+     "gravita": "minore",
+     "fonte": "strumenti/salva_prove_esito_A_20261226.sh righe 23-24 e 37; letture_esito_A_20261226_2341.txt riga 9; log_A_426432_20261226.txt righe 1-621",
+     "correzione": "Dichiarare nelle Pulizie il filtro delle righe che cominciano con «prefisso degli account estranei» e a che cosa serve. Nel log aggiungere che le altre pulizie non hanno tolto righe (618 = 618)."
+    }
+   ],
+   "note": "Nessun rilievo bloccante.\n\nNumeri, orari e citazioni della bozza tornano con le prove. Ho rifatto le somme per voce: 81896 = 81880+12+4; 61154001207 = 24347850537+30768992808+6037157862; 23777219 kB è la somma dei kB per voce del log. Tornano anche le quote (102538716 − 91332086 = 11206630, 97,79 GiB), i 54 minuti di anticipo e gli orari delle voci 1, 2, 17, 18 e 39 letti nelle ricevute (23:00:05, 23:25:35, 23:32:28, 23:32:50, 23:39:54).\n\nHo verificato i formati che il codice suppone su ricevute e manifest di consolidation_20261104, scaling_300m_20261104, tokenizer_20261103, w1cat_1510, pilot_posa e logsquare_20261105. L'uscita della sintesi è coerente con il codice. I sei sha256 del codice sono quelli di PROPOSTA.md sezione 6, e i percorsi stampati coincidono con quelli della tabella. Le lacune del controllo (rilievi 1-4) non toccano questo esito.\n\nFirma: inviare B dopo A, prima degli scambi, con la coda non vuota (DELTA 421898 in attesa) è coerente con PROPOSTA.md sezioni 3 e 11 e con la voce del 17/12 (passi 4-7, punto 7). I requisiti del passo 4 sono soddisfatti dalle letture delle 23:41 e dalla copia confrontata alle 23:43, prima della prova a secco di B delle 23:44:15. L'ora della sintesi sul Mac non è nelle prove. Su C1/C2 la bozza è coerente con PROPOSTA_C1C2.md sezioni 1 e 7. La spiegazione della stima sbagliata torna con la voce precedente (fotografia 21:43-22:17, copia a circa 1.600 file al minuto).\n\nRiservatezza: nessuna email, nessun seriale, principale o impronta; c'è solo l'ora di scadenza del certificato (attesa riga 4 e bozza riga 62), come nelle prove della riapertura. Nessun job di altri utenti e nessun percorso di file di contorno; la radice dello scratch compare solo come $SCRATCH. Lo script scrivi_rilettura_esito_A_20261226.py, che salva_prove copia se esiste (riga 66), oggi non è in strumenti/: se poi viene copiato, manca dalla tabella del LEGGIMI e dagli sha256.\n\nLettura mia, per contesto: i gemelli sono 12 e i doppi 4, contro gli «11 candidati e i 5 doppi» della proposta, ma i GiB copiati sono gli stessi 22,68 (PROPOSTA.md riga 57). Il log (righe 354 e 508-509) mostra che ./T100-G/checkpoint.pt di tokenizer_20261103 è stato trattato da gemello.\n\nLEGGIMI e bozza non si contraddicono; l'unica differenza concreta è «uscita 0» (rilievo 5)."
+  }
+ ],
+ "totali": {
+  "affermazioni": 304,
+  "rilievi": 19,
+  "bloccanti": 0,
+  "minori": 19
+ },
+ "esito": "nessun rilievo bloccante; 19 minori (8 sui fatti, 11 su logica, firma e riservatezza), 14 distinti, tutti trattati prima del commit. Controllo sul Mac rafforzato e provato su copie alterate: una voce senza la riga dei conteggi non e' piu' saltata, numero delle voci contato, stessi percorsi in .sha256 e .sizes, doppi controllati nei manifest della copia, gemelli contro le copie d'archivio del log, ricevuta del file unico controllata; il limite dei gemelli (contenuto su WORK non riletto sul Mac) e' scritto nel LEGGIMI. Scostamento dichiarato: per B usata la stampa dei comandi delle 21:10, con la ristampa a posteriori uguale. Nella voce: accordo della linea 3 gia' dato «da adesso»; sha256 del testo firmato e commit congelato nella voce del 17/12 distinti; spazio per DELTA come lettura mia, con la fonte; letture dal login senza la cifra non provata e con l'elenco completo; righe dell'attesa di B nelle prove dell'esito di B; primo confronto degli sha256 dichiarato non salvato. Nel LEGGIMI: tolto «uscita 0»; i 977 file descritti per intero; pulizie complete (filtro del prefisso di un altro account, nessuna riga tolta dal log, percorsi del Mac negli strumenti)."
+}

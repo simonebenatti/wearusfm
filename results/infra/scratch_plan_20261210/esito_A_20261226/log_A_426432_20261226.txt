@@ -1,0 +1,622 @@
+# Log del job 426432 (STORAGE-ARCHIVE-20261216-a1), $WORK/wearusfm_runs/logs/archive_scratch_to_work_426432.out, copiato sul Mac
+# alle 23:42 del 26/12/2026 (sha256 dell'originale nel file sha256_copia_prove_A_20261226.txt). Pulizie: la radice dello scratch
+# personale scritta $SCRATCH nelle righe 1, 3 e 7 del log (sorgente della copia e percorsi fisici delle aree vere); gli altri
+# filtri delle prove non hanno tolto righe (618 righe con testo nell'originale, tutte qui sotto).
+modo: copy; voci scelte: 39 su 39; file unico: 1; da $SCRATCH a /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216 (stessi percorsi sotto le due radici); ricevute in /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216
+job: 426432 su login08.leonardo.local, 2026-12-26 21:34:25 CET; commit atteso: b74b91c58da509357d3b43e1871f99519e78816f; sha256 dello script: b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374
+percorsi fisici delle aree vere su questa macchina: /leonardo_work /leonardo_scratch /leonardo_work/IscrB_WearUsFM $SCRATCH
+--- autotest in cartella finta: stesso file, stesse funzioni, strumenti di questo nodo (TMPDIR=/tmp)
+AUTOTEST in /tmp/archive_selftest.N3W4MB (Linux, bash 4.4.20(1)-release, sha256sum, mv -T, stat -c %s)
+AUTOTEST dello script con sha256 b468209ffd604302252314ab204ce3e37f57088084459d9809e024fbe488e374
+AUTOTEST: percorsi fisici delle aree vere su questa macchina: /leonardo_work /leonardo_scratch /leonardo_work/IscrB_WearUsFM $SCRATCH
+- 1. percorso normale: dry-run, copy, ripetizioni
+  ok       dry-run su albero nuovo (codice 0)
+  ok       dry-run non scrive nulla (nessuna cartella delle ricevute)
+  ok       dry-run non crea l'archivio
+  ok       dry-run: 39 voci da copiare e il file unico
+  ok       dry-run: nomina i candidati gemelli
+  ok       dry-run: nomina le copie d'archivio
+  ok       dry-run: dice lo spazio che resterebbe dopo l'ultima voce
+  ok       dry-run: i due estremi dei kB da copiare si leggono e sono in ordine
+  ok       copy (codice 0)
+  ok       copy: i kB copiati si leggono e sono meno di quelli scelti
+  ok       copy: tutte le voci archiviate, file uguali, cartella vuota, ricevuta
+  ok       copy: regole rispettate (.pt esclusi, array del contorno e pose_stats.json fuori dalle copie, il resto dentro)
+  ok       copy: i nove gemelli confermati non sono stati copiati, i due diversi si'
+  ok       copy: dei due .pt uguali della stessa voce si e' copiato solo il primo
+  ok       copy: il log dice quanti gemelli e quanti doppi
+  ok       copy: elenco dei gemelli di scaling_49046_20261118 (4 righe)
+  ok       copy: elenco dei gemelli di scaling_300m_20261104 (1 riga: l'altro candidato e' diverso)
+  ok       copy: elenco dei doppi di scaling_300m_20261104 (1 riga)
+  ok       copy: elenco dei doppi di scaling_49046_20261118 vuoto
+  ok       copy: la ricevuta di scaling_49046_20261118 dice quanti file sono gia' su WORK
+  ok       copy: la ricevuta di scaling_300m_20261104 dice il doppio
+  ok       copy: file unico copiato, con la ricevuta
+  ok       copy: sorgenti intatte e run preesistente intatto
+  ok       copy: nessuna copia provvisoria rimasta
+  ok       copy: modo della cartella conservato
+  ok       copy: data di modifica conservata (la copia non e' piu' nuova)
+  ok       copy: data di modifica conservata (la copia non e' piu' vecchia)
+  ok       copy: il file di prova ha davvero una data vecchia
+  ok       copy: le copie d'archivio non sono state riscritte
+  ok       copy: nemmeno il run che su work c'era gia'
+  ok       copy ripetuto: niente da copiare (codice 0)
+  ok       copy ripetuto lo dice
+  ok       copy ripetuto: nessuna fotografia
+  ok       dry-run dopo la copia (codice 0)
+  ok       dry-run dopo la copia: elenco uguale al manifest
+  ok       dry-run dopo la copia: file unico gia' copiato
+  ok       dry-run dopo una scrittura nella cartella archiviata (codice 0)
+  ok       la scrittura dopo l'archiviazione viene segnalata
+- 2. copia alterata nel contenuto alla seconda voce: scoperta; la prima resta archiviata, la terza non parte
+  ok       copy con copia alterata (content) (codice 1)
+  ok       content: scoperta dal confronto degli sha256
+  ok       content: la prima voce e' archiviata
+  ok       content: la seconda voce non ha il nome definitivo
+  ok       content: la copia provvisoria della seconda voce resta per l'ispezione
+  ok       content: nessuna ricevuta per la voce alterata
+  ok       content: nessun manifest definitivo per la voce alterata
+  ok       content: la terza voce non e' stata copiata
+  ok       content: nessuna copia provvisoria della terza voce
+  ok       copy dopo un tentativo fallito: rifiutato (serve una decisione) (codice 1)
+  ok       il rifiuto nomina il tentativo non concluso
+  ok       dopo il rifiuto la terza voce non e' stata copiata
+  ok       dry-run dopo un tentativo fallito: lo segnala (codice 1)
+  ok       dry-run: la prima voce risulta archiviata
+- 3. altre alterazioni della copia o della sorgente durante la copia
+  ok       copy con copia alterata (size) (codice 1)
+  ok       size: scoperta dal confronto di elenco e dimensioni
+  ok       size: nessuna voce con il nome definitivo
+  ok       copy con un file mancante nella copia (codice 1)
+  ok       missing: scoperta dal confronto di elenco e dimensioni
+  ok       missing: nessuna voce con il nome definitivo
+  ok       copy con la cartella provvisoria creata da altri un istante prima (codice 1)
+  ok       prestage: lo dice e non copia dentro la cartella altrui
+  ok       prestage: la cartella altrui e' rimasta vuota
+  ok       prestage: nessuna voce con il nome definitivo
+  ok       copy con la sorgente che cambia durante la copia (codice 1)
+  ok       sorgente cambiata durante la copia: scoperta dal secondo elenco
+  ok       sorgente cambiata durante la copia: nessuna ricevuta
+  ok       sorgente cambiata durante la copia: nessuna voce con il nome definitivo
+  ok       copy con un file della sorgente riscritto dopo che cp l'ha letto, stessa dimensione (codice 1)
+  ok       file riscritto: scoperto rileggendo la sorgente
+  ok       file riscritto: nessuna voce con il nome definitivo
+  ok       copy con un link finito dentro la copia (codice 1)
+  ok       link nella copia: lo dice
+  ok       link nella copia: nessuna voce con il nome definitivo
+  ok       copy con una cartella comparsa nella sorgente dopo la fotografia (codice 1)
+  ok       cartella comparsa: scoperta rileggendo l'albero della sorgente
+  ok       cartella comparsa: nessuna voce con il nome definitivo
+  ok       copy con un link comparso nella sorgente dopo la fotografia (codice 1)
+  ok       link comparso nella sorgente: lo dice
+  ok       link comparso nella sorgente: nessuna voce con il nome definitivo
+  ok       copy con la destinazione creata da altri un istante prima della rinomina (codice 1)
+  ok       destinazione comparsa: lo dice
+  ok       destinazione comparsa: la copia verificata resta nella cartella provvisoria
+  ok       destinazione comparsa: la cartella altrui e' rimasta vuota
+  ok       destinazione comparsa: nessuna ricevuta
+  ok       copy con la copia d'archivio riscritta dopo il confronto (codice 1)
+  ok       copia d'archivio riscritta: lo dice
+  ok       copia d'archivio riscritta: nessuna voce con il nome definitivo
+  ok       copy con la copia d'archivio diventata un link dopo il confronto (codice 1)
+  ok       copia d'archivio diventata un link: lo dice
+  ok       copia d'archivio diventata un link: nessuna voce con il nome definitivo
+  ok       copy con un file riscritto fra la fotografia e la copia, stessa dimensione (codice 1)
+  ok       riscritto dopo la fotografia: scoperto dal confronto degli sha256
+  ok       riscritto dopo la fotografia: nessuna voce con il nome definitivo
+  ok       copy con un file cresciuto fra la fotografia e la copia (codice 1)
+  ok       cresciuto dopo la fotografia: lo dice prima di copiare
+  ok       cresciuto dopo la fotografia: nessuna copia provvisoria
+- 4. file e byte attesi
+  ok       dry-run con il numero di file atteso giusto (codice 0)
+  ok       dry-run con un numero di file diverso dall'atteso (codice 1)
+  ok       il rifiuto nomina i file attesi
+  ok       copy con un numero di file diverso dall'atteso: nessuna copia (codice 1)
+  ok       file attesi: nessuna voce copiata
+  ok       file attesi: nemmeno il file unico
+  ok       dry-run con byte diversi dall'atteso (codice 1)
+  ok       il rifiuto nomina i byte attesi
+  ok       copy con un file della sorgente sparito dopo i controlli iniziali (codice 1)
+  ok       file sparito: scoperto dalla fotografia
+  ok       file sparito: nessuna voce copiata
+  ok       file sparito: nessuna copia provvisoria
+  ok       copy con un file della sorgente cresciuto dopo i controlli iniziali (codice 1)
+  ok       file cresciuto: scoperto dalla fotografia
+  ok       file cresciuto: nessuna voce copiata
+- 5. quota: soglia per voce, lettura incerta, tetto, quota che scende durante il job
+  ok       copy con la quota gia' sotto la soglia (codice 5)
+  ok       lo dice
+  ok       si ferma prima di leggere i file
+  ok       non ha scritto nulla
+  ok       copy con lo spazio che basta esattamente per tutte le voci (codice 0)
+  ok       tutte le voci archiviate
+  ok       copy con lo spazio che basta per tutte le voci tranne l'ultima (codice 5)
+  ok       lo dice
+  ok       tutte le voci tranne l'ultima archiviate, l'ultima no
+  ok       il file unico, che va per primo, e' gia' copiato con la sua ricevuta
+  ok       copy ripetuto con lo spazio: completa l'ultima voce (codice 0)
+  ok       dopo il secondo tentativo tutte le voci sono archiviate
+  ok       il file unico non e' stato ricopiato
+  ok       il secondo tentativo non ha rifotografato la prima voce
+  ok       copy con la quota fra parentesi quadre (valore inaffidabile) (codice 1)
+  ok       lo dice
+  ok       quota incerta: nessuna voce copiata
+  ok       dry-run con la quota incerta: lo segnala senza fallire (codice 0)
+  ok       il dry-run dice che copy si fermerebbe
+  ok       dry-run con la riga vera di lfs quota delle 17:37 del 16/12 (135.570.852 kB liberi) (codice 0)
+  ok       legge i kB liberi dalla riga vera
+  ok       dry-run con il percorso lungo che manda a capo la riga di lfs quota (codice 0)
+  ok       legge i kB liberi anche dalla riga spezzata
+  ok       copy con la riga vera di lfs quota (codice 0)
+  ok       copy con la riga vera: tutte le voci archiviate
+  ok       copy oltre il tetto dei kB (codice 1)
+  ok       lo dice
+  ok       tetto: nessuna voce copiata
+  ok       copy con la quota che scende durante il job (codice 5)
+  ok       la seconda voce si ferma sulla soglia
+  ok       la prima voce era stata archiviata
+  ok       la seconda voce non e' stata copiata
+  ok       nessuna copia provvisoria della seconda voce
+  ok       copy ripetuto con la quota tornata: completa le voci mancanti (codice 0)
+  ok       dopo il secondo tentativo tutte le voci sono archiviate
+  ok       il secondo tentativo non ha rifotografato la prima voce
+  ok       copy con la quota che non si legge prima della prima voce (codice 1)
+  ok       lo dice
+  ok       quota illeggibile: nessuna voce copiata
+  ok       quota illeggibile: nessuna copia provvisoria
+- 6. cancello dei job dello storage
+  ok       copy con un altro job di questa copia in esecuzione: rifiutato (codice 3)
+  ok       rifiutato prima di scrivere
+  ok       copy con un job del ritorno in esecuzione (stato non dato): rifiutato (codice 3)
+  ok       copy con la copia di conservazione della linea 3 in esecuzione: rifiutato (codice 3)
+  ok       copy con un job dello storage il cui nome contiene la barra verticale: rifiutato (codice 3)
+  ok       copy con la coda che non risponde: rifiutato (codice 3)
+  ok       coda muta: nessuna voce copiata
+  ok       dry-run con un job dello storage in esecuzione: lo segnala (codice 0)
+  ok       il dry-run lo nomina
+  ok       copy con un job estraneo in esecuzione, uno dello storage in coda e uno che sta chiudendo (codice 0)
+  ok       cancello passato: tutte le voci archiviate
+- 7. destinazioni e sorgenti non previste
+  ok       dry-run con una destinazione gia' presente senza ricevuta (codice 1)
+  ok       lo dice
+  ok       copy con una destinazione gia' presente: nessuna copia (codice 1)
+  ok       destinazione presente: la prima voce non e' stata copiata
+  ok       destinazione presente: la cartella altrui e' rimasta vuota
+  ok       copy con la destinazione che e' un link verso la sorgente (codice 1)
+  ok       lo dice
+  ok       il link e' rimasto un link
+  ok       copy con la cartella dell'archivio che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con un livello dentro l'archivio che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con la cartella che contiene l'archivio che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con una sorgente che e' un link (codice 1)
+  ok       lo dice
+  ok       sorgente link: nessuna voce copiata
+  ok       dry-run con una sorgente assente (codice 1)
+  ok       lo dice
+  ok       dry-run con un link dentro una sorgente (codice 1)
+  ok       lo dice
+  ok       dry-run con un nome con un carattere di controllo (codice 1)
+  ok       lo dice
+  ok       dry-run con un nome con la barra rovesciata (codice 1)
+  ok       lo dice
+  ok       copy con un manifest gia' presente senza la cartella (codice 1)
+  ok       lo dice
+  ok       dry-run con una sorgente senza file (codice 1)
+  ok       lo dice
+  ok       copy con la cartella che contiene le ricevute che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+  ok       copy con la cartella delle ricevute che e' un link verso scratch (codice 1)
+  ok       lo dice
+  ok       nulla e' stato scritto dietro il link
+- 8. gemelli: copie d'archivio assenti, link, fuori da work, con altri byte
+  ok       copy con una copia d'archivio assente: i suoi candidati si copiano (codice 0)
+  ok       il candidato senza copia d'archivio e' stato copiato
+  ok       il secondo candidato, uguale al primo, e' un doppio e non si copia
+  ok       il log dice quanti gemelli e quanti doppi restano
+  ok       gli altri gemelli della stessa voce non sono stati copiati
+  ok       copy con una copia d'archivio che e' un link verso scratch: non vale come gemello (codice 0)
+  ok       lo dice
+  ok       il candidato e' stato copiato
+  ok       copy con la cartella dell'archivio che e' un link verso scratch: nessun gemello da li' (codice 0)
+  ok       lo dice
+  ok       tutti i candidati di quella cartella sono stati copiati
+  ok       il log dice quanti gemelli restano
+  ok       copy con una copia d'archivio che non ha i byte attesi: non vale come gemello (codice 0)
+  ok       lo dice
+  ok       il candidato e' stato copiato
+- 9. file unico
+  ok       copy con byte e sha256 del file unico fissati e giusti (codice 0)
+  ok       file unico copiato
+  ok       copy con lo sha256 del file unico diverso da quello fissato (codice 1)
+  ok       lo dice
+  ok       file unico non copiato
+  ok       nessuna voce copiata
+  ok       si ferma prima della fotografia
+  ok       dry-run con i byte del file unico diversi da quelli fissati (codice 1)
+  ok       lo dice
+  ok       copy con una copia del file unico gia' presente senza ricevuta (codice 1)
+  ok       lo dice
+  ok       la copia altrui non e' stata sovrascritta
+  ok       copy con la copia del file unico alterata (codice 1)
+  ok       lo dice
+  ok       file unico alterato: nessuna ricevuta
+  ok       file unico alterato: nessuna voce copiata
+- 10. identita' del file, sottoinsiemi, uso non valido
+  ok       copy con uno sha256 atteso diverso (codice 2)
+  ok       sha256 diverso: nessuna voce copiata
+  ok       copy senza lo sha256 atteso (codice 2)
+  ok       voce fuori dall'elenco chiuso (codice 2)
+  ok       una voce buona e una fuori dall'elenco (codice 2)
+  ok       voce ripetuta (codice 2)
+  ok       copy di un sottoinsieme (codice 0)
+  ok       sottoinsieme: w1cal archiviata
+  ok       sottoinsieme: sanity_0410 archiviata
+  ok       sottoinsieme: le altre voci no
+  ok       sottoinsieme: il file unico no
+  ok       copy del solo file unico (codice 0)
+  ok       solo file unico: copiato
+  ok       solo file unico: nessun'altra voce
+  ok       copy di tutto dopo i sottoinsiemi: completa (codice 0)
+  ok       dopo i sottoinsiemi tutte le voci sono archiviate
+  ok       modo non valido (codice 2)
+  ok       write_new non sovrascrive un file che esiste gia'
+- 11. segnali e cambi fra la rinomina e la ricevuta
+  ok       copy con un SIGTERM fra la rinomina e la ricevuta: ignorato (codice 0)
+  ok       tutte le voci archiviate, ognuna con la ricevuta
+/var/spool/slurmd/job426432/slurm_script: line 1073: 2293087 Killed                  env -u ARCHIVE_ITEMS -u ARCHIVE_TEST_CORRUPT -u ARCHIVE_TEST_CORRUPT_AT -u ARCHIVE_TEST_RUNNING -u ARCHIVE_TEST_RUNNING_FAIL -u ARCHIVE_TEST_FREE_KB -u ARCHIVE_TEST_FREE_KB_SEQ -u ARCHIVE_TEST_QUOTA_LINE -u ARCHIVE_TEST_MAX_COPY_KB -u ARCHIVE_TEST_MIN_FREE_KB -u SLURM_JOB_ID ARCHIVE_TEST_ROOT="$root" ARCHIVE_TEST_RUNID="p$ST_N" ARCHIVE_MODE="$mode" EXPECTED_SCRIPT_SHA256="$ST_SELF_SHA" ${1+"$@"} bash "$SELF" > "$ST_LOG" 2>&1
+  ok       copy ucciso (SIGKILL) fra la rinomina e la ricevuta (codice 137)
+  ok       la cartella ha il nome definitivo ma non la ricevuta
+  ok       dry-run dopo l'interruzione: la voce senza ricevuta e' rifiutata (codice 1)
+  ok       lo dice
+  ok       copy dopo l'interruzione: nessuna copia finche' qualcuno non decide (codice 1)
+  ok       dopo l'interruzione la seconda voce non e' stata copiata
+  ok       copy con un file cambiato subito dopo la rinomina (codice 1)
+  ok       lo dice
+  ok       nessuna ricevuta per quella voce
+  ok       la seconda voce non e' stata copiata
+- 12. cartella di prova e aree vere
+  ok       cartella di prova senza il segnaposto (codice 2)
+  ok       cartella di prova con un percorso relativo (codice 2)
+  ok       cartella di prova dentro un job SLURM (codice 2)
+  ok       copy sui dati veri fuori da un job SLURM (codice 2)
+  ok       un percorso scritto sotto /leonardo e' riconosciuto come area vera
+  ok       un link verso un'area vera con un altro prefisso fisico e' riconosciuto
+  ok       la cartella dell'autotest non e' un'area vera
+  ok       TMPDIR nelle aree vere: l'autotest userebbe /tmp
+  ok       TMPDIR che non esiste: l'autotest userebbe /tmp
+  ok       TMPDIR normale: l'autotest la usa
+  ok       cartella di prova con un link verso le aree vere: rifiutata (codice 2)
+  ok       il rifiuto lo dice
+  ok       TMPDIR dentro le aree vere (cartella che esiste): l'autotest userebbe /tmp
+  ok       cartella di prova con un link verso lo scratch vero: rifiutata (codice 2)
+AUTOTEST: 274 controlli riusciti, 0 falliti
+--- quota di progetto di WORK prima (kB usati, limite)
+/leonardo_work/IscrB_WearUsFM                 946816148  1073741824       0       - 1033956       0       0       - 
+voce contorno_emg2pose_pose (contorno, data/processed/emg2pose_pose): DA COPIARE (50506 file scelti, 460124280 byte; attesi 50506 file, 460124280 byte; 0 = non fissati)
+voce contorno_emg2pose (contorno, data/processed/emg2pose): DA COPIARE (25829 file scelti, 458879909 byte; attesi 25829 file, 458879909 byte; 0 = non fissati)
+voce contorno_emg2qwerty (contorno, data/processed/emg2qwerty): DA COPIARE (3419 file scelti, 517078584 byte; attesi 3419 file, 517078584 byte; 0 = non fissati)
+voce contorno_hyser (contorno, data/processed/hyser): DA COPIARE (325 file scelti, 63643093 byte; attesi 325 file, 63643093 byte; 0 = non fissati)
+voce contorno_ninapro_db3 (contorno, data/processed/ninapro_db3): DA COPIARE (23 file scelti, 1750054 byte; attesi 23 file, 1750054 byte; 0 = non fissati)
+voce contorno_ninapro_db4 (contorno, data/processed/ninapro_db4): DA COPIARE (25 file scelti, 1747898 byte; attesi 25 file, 1747898 byte; 0 = non fissati)
+voce contorno_ninapro_db8 (contorno, data/processed/ninapro_db8): DA COPIARE (33 file scelti, 2106747 byte; attesi 33 file, 2106747 byte; 0 = non fissati)
+voce contorno_ninapro_db2 (contorno, data/processed/ninapro_db2): DA COPIARE (80 file scelti, 6485195 byte; attesi 80 file, 6485195 byte; 0 = non fissati)
+voce contorno_ninapro_db6 (contorno, data/processed/ninapro_db6): DA COPIARE (200 file scelti, 8834448 byte; attesi 200 file, 8834448 byte; 0 = non fissati)
+voce contorno_ninapro_db7 (contorno, data/processed/ninapro_db7): DA COPIARE (44 file scelti, 2959391 byte; attesi 44 file, 2959391 byte; 0 = non fissati)
+voce contorno_ninapro_db10 (contorno, data/processed/ninapro_db10): DA COPIARE (90 file scelti, 39933738 byte; attesi 90 file, 39933738 byte; 0 = non fissati)
+voce contorno_kaifosh (contorno, data/processed/kaifosh): DA COPIARE (100 file scelti, 2007093 byte; attesi 100 file, 2007093 byte; 0 = non fissati)
+voce contorno_zhang2026 (contorno, data/processed/zhang2026): DA COPIARE (734 file scelti, 2515983 byte; attesi 734 file, 2515983 byte; 0 = non fissati)
+voce logs (tutti, wearusfm_runs/logs): DA COPIARE (6 file scelti, 516981 byte; attesi 6 file, 516981 byte; 0 = non fissati)
+voce pose_temponet_diag_20261123 (tutti, wearusfm_runs/results/pose_temponet_diag_20261123): DA COPIARE (33 file scelti, 39659839 byte; attesi 33 file, 39659839 byte; 0 = non fissati)
+voce rami_diagnostica_20261021 (tutti, wearusfm_runs/rami_diagnostica_20261021): DA COPIARE (33 file scelti, 67798987 byte; attesi 33 file, 67798987 byte; 0 = non fissati)
+voce baseline_td_20261023 (tutti, wearusfm_runs/baseline_td_20261023): DA COPIARE (11 file scelti, 57561386 byte; attesi 11 file, 57561386 byte; 0 = non fissati)
+voce pilot_posa (scelti, wearusfm_runs/runs/pilot_posa): DA COPIARE (38 file scelti, 2343439182 byte; attesi 38 file, 2343439182 byte; 0 = non fissati)
+voce consolidation_20261104 (scelti, wearusfm_runs/runs/consolidation_20261104): DA COPIARE (14 file scelti, 1886559994 byte; attesi 14 file, 1886559994 byte; 0 = non fissati)
+voce scaling_300m_20261104 (scelti, wearusfm_runs/runs/scaling_300m_20261104): DA COPIARE (40 file scelti, 18748962628 byte; attesi 40 file, 18748962628 byte; 0 = non fissati)
+voce scaling_49046_20261118 (scelti, wearusfm_runs/runs/scaling_49046_20261118): DA COPIARE (24 file scelti, 18766025656 byte; attesi 24 file, 18766025656 byte; 0 = non fissati)
+voce tokenizer_20261103 (scelti, wearusfm_runs/runs/tokenizer_20261103): DA COPIARE (36 file scelti, 4229262185 byte; attesi 36 file, 4229262185 byte; 0 = non fissati)
+voce logsquare_20261105 (scelti, wearusfm_runs/runs/logsquare_20261105): DA COPIARE (12 file scelti, 1411103070 byte; attesi 12 file, 1411103070 byte; 0 = non fissati)
+voce pilot_obiettivi (scelti, wearusfm_runs/runs/pilot_obiettivi): DA COPIARE (56 file scelti, 5619107397 byte; attesi 56 file, 5619107397 byte; 0 = non fissati)
+voce w1arm (scelti, wearusfm_runs/runs/w1arm): DA COPIARE (38 file scelti, 3038952093 byte; attesi 38 file, 3038952093 byte; 0 = non fissati)
+voce step1_ab_0810 (scelti, wearusfm_runs/runs/step1_ab_0810): DA COPIARE (24 file scelti, 1831026389 byte; attesi 24 file, 1831026389 byte; 0 = non fissati)
+voce sanity_0410 (scelti, wearusfm_runs/runs/sanity_0410): DA COPIARE (4 file scelti, 510298159 byte; attesi 4 file, 510298159 byte; 0 = non fissati)
+voce w1cal (scelti, wearusfm_runs/runs/w1cal): DA COPIARE (41 file scelti, 116223842 byte; attesi 41 file, 116223842 byte; 0 = non fissati)
+voce infra1_ddp_1210 (scelti, wearusfm_runs/runs/infra1_ddp_1210): DA COPIARE (3 file scelti, 257398 byte; attesi 3 file, 257398 byte; 0 = non fissati)
+voce pilot_obiettivi_collaudo (scelti, wearusfm_runs/runs/pilot_obiettivi_collaudo): DA COPIARE (10 file scelti, 2094398 byte; attesi 10 file, 2094398 byte; 0 = non fissati)
+voce pilot_posa_collaudo (scelti, wearusfm_runs/runs/pilot_posa_collaudo): DA COPIARE (7 file scelti, 1105951 byte; attesi 7 file, 1105951 byte; 0 = non fissati)
+voce rvq_diag_channel_0410 (scelti, wearusfm_runs/runs/rvq_diag_channel_0410): DA COPIARE (3 file scelti, 454228 byte; attesi 3 file, 454228 byte; 0 = non fissati)
+voce step1_smoke_0710 (scelti, wearusfm_runs/runs/step1_smoke_0710): DA COPIARE (3 file scelti, 177593 byte; attesi 3 file, 177593 byte; 0 = non fissati)
+voce w1_collaudo_0710 (scelti, wearusfm_runs/runs/w1_collaudo_0710): DA COPIARE (3 file scelti, 454605 byte; attesi 3 file, 454605 byte; 0 = non fissati)
+voce w1_psd_0710 (scelti, wearusfm_runs/runs/w1_psd_0710): DA COPIARE (3 file scelti, 455570 byte; attesi 3 file, 455570 byte; 0 = non fissati)
+voce w1arm_collaudo (scelti, wearusfm_runs/runs/w1arm_collaudo): DA COPIARE (10 file scelti, 2083607 byte; attesi 10 file, 2083607 byte; 0 = non fissati)
+voce w1gd_1410 (scelti, wearusfm_runs/runs/w1gd_1410): DA COPIARE (18 file scelti, 1798513 byte; attesi 18 file, 1798513 byte; 0 = non fissati)
+voce w1pf_1510 (scelti, wearusfm_runs/runs/w1pf_1510): DA COPIARE (9 file scelti, 1095120 byte; attesi 9 file, 1095120 byte; 0 = non fissati)
+voce w1cat_1510 (scelti, wearusfm_runs/runs/w1cat_1510): DA COPIARE (9 file scelti, 909460023 byte; attesi 9 file, 909460023 byte; 0 = non fissati)
+file unico data/processed/emg2pose_pose/pose_stats.json: DA COPIARE (7377 byte attesi; 0 = non fissati)
+copia d'archivio su WORK: wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0019618.pt (454381728 byte)
+copia d'archivio su WORK: wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0030000.pt (454381728 byte)
+copia d'archivio su WORK: wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_predecay.pt (454381728 byte)
+copia d'archivio su WORK: wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt (454381728 byte)
+copia d'archivio su WORK: wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_19618.pt (4673783740 byte)
+copia d'archivio su WORK: wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_39237.pt (4673783740 byte)
+copia d'archivio su WORK: wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_49046.pt (4673783740 byte)
+candidato gemello: scaling_300m_20261104/T100-G-300M-19618-from5000-v3/checkpoint_step0019618.pt (4673783740 byte; atteso uguale a checkpoint_19618.pt): sha256 da confrontare nel job
+candidato gemello: scaling_300m_20261104/T100-G-300M-19618-from5000-v3/checkpoint.pt (4673783740 byte; atteso uguale a checkpoint_19618.pt): sha256 da confrontare nel job
+candidato gemello: scaling_49046_20261118/T100-G-300M-39237/checkpoint_predecay.pt (4673783740 byte; atteso uguale a checkpoint_39237.pt): sha256 da confrontare nel job
+candidato gemello: scaling_49046_20261118/T100-G-300M-39237/checkpoint.pt (4673783740 byte; atteso uguale a checkpoint_39237.pt): sha256 da confrontare nel job
+candidato gemello: scaling_49046_20261118/T100-G-300M-49046/checkpoint_postdecay.pt (4673783740 byte; atteso uguale a checkpoint_49046.pt): sha256 da confrontare nel job
+candidato gemello: scaling_49046_20261118/T100-G-300M-49046/checkpoint.pt (4673783740 byte; atteso uguale a checkpoint_49046.pt): sha256 da confrontare nel job
+candidato gemello: tokenizer_20261103/T100-G/checkpoint_step0019618.pt (454381728 byte; atteso uguale a checkpoint_step0019618.pt): sha256 da confrontare nel job
+candidato gemello: consolidation_20261104/T100-G/checkpoint_step0030000.pt (454381728 byte; atteso uguale a checkpoint_step0030000.pt): sha256 da confrontare nel job
+candidato gemello: consolidation_20261104/T100-G/checkpoint_predecay.pt (454381728 byte; atteso uguale a checkpoint_predecay.pt): sha256 da confrontare nel job
+candidato gemello: consolidation_20261104/T100-G/checkpoint_postdecay.pt (454381728 byte; atteso uguale a checkpoint_postdecay.pt): sha256 da confrontare nel job
+candidato gemello: consolidation_20261104/T100-G/checkpoint.pt (454381728 byte; atteso uguale a checkpoint_postdecay.pt): sha256 da confrontare nel job
+quota di progetto di WORK: 126925352 kB liberi; voci da copiare: 39, 59720723 kB scelti, 30116592 kB se sha256 conferma tutti i candidati gemelli (i doppi possono togliere altro); soglia: 62914560 kB liberi dopo ogni voce, voci nell'ordine dell'elenco
+=== COPIA del file unico data/processed/emg2pose_pose/pose_stats.json
+COPIATO: data/processed/emg2pose_pose/pose_stats.json, 7377 byte, sha256 757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e; copia in /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/ingressi_congelati/pose_stats.json; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/file_unico_pose_stats.receipt.txt
+=== FOTOGRAFIA contorno_emg2pose_pose
+fotografia: 50506 file scelti, 460124280 byte, sha256 di ogni file
+piano della voce contorno_emg2pose_pose: da copiare 449341 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_emg2pose_pose
+da copiare: 50506 file su 50506 scelti, 460124280 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_emg2pose_pose, 50506 file copiati (460124280 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/emg2pose_pose; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_emg2pose_pose.archive.receipt.txt
+=== FOTOGRAFIA contorno_emg2pose
+fotografia: 25829 file scelti, 458879909 byte, sha256 di ogni file
+piano della voce contorno_emg2pose: da copiare 448125 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_emg2pose
+da copiare: 25829 file su 25829 scelti, 458879909 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_emg2pose, 25829 file copiati (458879909 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/emg2pose; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_emg2pose.archive.receipt.txt
+=== FOTOGRAFIA contorno_emg2qwerty
+fotografia: 3419 file scelti, 517078584 byte, sha256 di ogni file
+piano della voce contorno_emg2qwerty: da copiare 504960 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_emg2qwerty
+da copiare: 3419 file su 3419 scelti, 517078584 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_emg2qwerty, 3419 file copiati (517078584 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/emg2qwerty; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_emg2qwerty.archive.receipt.txt
+=== FOTOGRAFIA contorno_hyser
+fotografia: 325 file scelti, 63643093 byte, sha256 di ogni file
+piano della voce contorno_hyser: da copiare 62152 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_hyser
+da copiare: 325 file su 325 scelti, 63643093 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_hyser, 325 file copiati (63643093 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/hyser; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_hyser.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db3
+fotografia: 23 file scelti, 1750054 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db3: da copiare 1710 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db3
+da copiare: 23 file su 23 scelti, 1750054 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db3, 23 file copiati (1750054 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db3; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db3.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db4
+fotografia: 25 file scelti, 1747898 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db4: da copiare 1707 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db4
+da copiare: 25 file su 25 scelti, 1747898 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db4, 25 file copiati (1747898 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db4; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db4.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db8
+fotografia: 33 file scelti, 2106747 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db8: da copiare 2058 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db8
+da copiare: 33 file su 33 scelti, 2106747 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db8, 33 file copiati (2106747 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db8; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db8.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db2
+fotografia: 80 file scelti, 6485195 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db2: da copiare 6334 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db2
+da copiare: 80 file su 80 scelti, 6485195 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db2, 80 file copiati (6485195 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db2; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db2.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db6
+fotografia: 200 file scelti, 8834448 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db6: da copiare 8628 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db6
+da copiare: 200 file su 200 scelti, 8834448 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db6, 200 file copiati (8834448 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db6; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db6.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db7
+fotografia: 44 file scelti, 2959391 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db7: da copiare 2891 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db7
+da copiare: 44 file su 44 scelti, 2959391 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db7, 44 file copiati (2959391 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db7; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db7.archive.receipt.txt
+=== FOTOGRAFIA contorno_ninapro_db10
+fotografia: 90 file scelti, 39933738 byte, sha256 di ogni file
+piano della voce contorno_ninapro_db10: da copiare 38998 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_ninapro_db10
+da copiare: 90 file su 90 scelti, 39933738 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_ninapro_db10, 90 file copiati (39933738 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/ninapro_db10; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_ninapro_db10.archive.receipt.txt
+=== FOTOGRAFIA contorno_kaifosh
+fotografia: 100 file scelti, 2007093 byte, sha256 di ogni file
+piano della voce contorno_kaifosh: da copiare 1961 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_kaifosh
+da copiare: 100 file su 100 scelti, 2007093 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_kaifosh, 100 file copiati (2007093 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/kaifosh; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_kaifosh.archive.receipt.txt
+=== FOTOGRAFIA contorno_zhang2026
+fotografia: 734 file scelti, 2515983 byte, sha256 di ogni file
+piano della voce contorno_zhang2026: da copiare 2458 kB; gemelli confermati 0, doppi 0
+=== COPIA contorno_zhang2026
+da copiare: 734 file su 734 scelti, 2515983 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: contorno_zhang2026, 734 file copiati (2515983 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/data/processed/zhang2026; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/contorno_zhang2026.archive.receipt.txt
+=== FOTOGRAFIA logs
+fotografia: 6 file scelti, 516981 byte, sha256 di ogni file
+piano della voce logs: da copiare 505 kB; gemelli confermati 0, doppi 0
+=== COPIA logs
+da copiare: 6 file su 6 scelti, 516981 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: logs, 6 file copiati (516981 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/logs; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/logs.archive.receipt.txt
+=== FOTOGRAFIA pose_temponet_diag_20261123
+fotografia: 33 file scelti, 39659839 byte, sha256 di ogni file
+gemelli: copia d'archivio wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0019618.pt: 454381728 byte, sha256 a31c895061c1f273eaac2d796fc00cf76cffa4318b521a20be4d6ba65b63a056
+gemelli: copia d'archivio wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0030000.pt: 454381728 byte, sha256 dc0d03b0326c2949367b5b4b6d7d1ac366e4d992107ce7896efe485bb879e9f7
+gemelli: copia d'archivio wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_predecay.pt: 454381728 byte, sha256 5369425f92096f5e4763da5137f1983a3809ef15433c4811736ce287a3eaa5e1
+gemelli: copia d'archivio wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt: 454381728 byte, sha256 bfa6141fc2ed6505d2f582a46f0c04f36fd35f867e8cff2b11555b241947a490
+gemelli: copia d'archivio wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_19618.pt: 4673783740 byte, sha256 d7ebe9d87a08882ae0c1c836b62988ea21c7f1246998a5f82613878a0499387e
+gemelli: copia d'archivio wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_39237.pt: 4673783740 byte, sha256 c9685981cfeba9ccc4860a8aa86a66b2d9de9f1dc8a69671240e0bfcd41accc2
+gemelli: copia d'archivio wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_49046.pt: 4673783740 byte, sha256 97da1369991bbc4fbc4396602d48abe1098e3098b8fd561291bc075549b0c3a5
+piano della voce pose_temponet_diag_20261123: da copiare 38731 kB; gemelli confermati 0, doppi 0
+=== COPIA pose_temponet_diag_20261123
+da copiare: 33 file su 33 scelti, 39659839 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: pose_temponet_diag_20261123, 33 file copiati (39659839 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/results/pose_temponet_diag_20261123; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/pose_temponet_diag_20261123.archive.receipt.txt
+=== FOTOGRAFIA rami_diagnostica_20261021
+fotografia: 33 file scelti, 67798987 byte, sha256 di ogni file
+piano della voce rami_diagnostica_20261021: da copiare 66210 kB; gemelli confermati 0, doppi 0
+=== COPIA rami_diagnostica_20261021
+da copiare: 33 file su 33 scelti, 67798987 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: rami_diagnostica_20261021, 33 file copiati (67798987 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/rami_diagnostica_20261021; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/rami_diagnostica_20261021.archive.receipt.txt
+=== FOTOGRAFIA baseline_td_20261023
+fotografia: 11 file scelti, 57561386 byte, sha256 di ogni file
+piano della voce baseline_td_20261023: da copiare 56213 kB; gemelli confermati 0, doppi 0
+=== COPIA baseline_td_20261023
+da copiare: 11 file su 11 scelti, 57561386 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: baseline_td_20261023, 11 file copiati (57561386 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/baseline_td_20261023; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/baseline_td_20261023.archive.receipt.txt
+=== FOTOGRAFIA pilot_posa
+fotografia: 38 file scelti, 2343439182 byte, sha256 di ogni file
+piano della voce pilot_posa: da copiare 2288515 kB; gemelli confermati 0, doppi 0
+=== COPIA pilot_posa
+da copiare: 38 file su 38 scelti, 2343439182 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: pilot_posa, 38 file copiati (2343439182 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/pilot_posa; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/pilot_posa.archive.receipt.txt
+=== FOTOGRAFIA consolidation_20261104
+fotografia: 14 file scelti, 1886559994 byte, sha256 di ogni file
+gemelli: ./T100-G/checkpoint.pt NON si copia: stessi byte (454381728) e stesso sha256 di wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt
+gemelli: ./T100-G/checkpoint_postdecay.pt NON si copia: stessi byte (454381728) e stesso sha256 di wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt
+gemelli: ./T100-G/checkpoint_predecay.pt NON si copia: stessi byte (454381728) e stesso sha256 di wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_predecay.pt
+gemelli: ./T100-G/checkpoint_step0030000.pt NON si copia: stessi byte (454381728) e stesso sha256 di wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0030000.pt
+piano della voce consolidation_20261104: da copiare 67416 kB; gemelli confermati 4, doppi 0
+=== COPIA consolidation_20261104
+da copiare: 10 file su 14 scelti, 69033082 byte; non copiati perche' gia' su WORK con lo stesso sha256: 4; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: consolidation_20261104, 10 file copiati (69033082 byte), 4 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/consolidation_20261104; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/consolidation_20261104.archive.receipt.txt
+=== FOTOGRAFIA scaling_300m_20261104
+fotografia: 40 file scelti, 18748962628 byte, sha256 di ogni file
+gemelli: ./T100-G-300M-19618-from5000-v3/checkpoint.pt NON si copia: stessi byte (4673783740) e stesso sha256 di wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_19618.pt
+gemelli: ./T100-G-300M-19618-from5000-v3/checkpoint_step0019618.pt NON si copia: stessi byte (4673783740) e stesso sha256 di wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_19618.pt
+doppi: ./T100-G-300M-5000/checkpoint_step0005000.pt NON si copia: stessi byte (4673783740) e stesso sha256 di ./T100-G-300M-5000/checkpoint.pt, che si copia
+piano della voce scaling_300m_20261104: da copiare 4616809 kB; gemelli confermati 2, doppi 1
+=== COPIA scaling_300m_20261104
+da copiare: 37 file su 40 scelti, 4727611408 byte; non copiati perche' gia' su WORK con lo stesso sha256: 2; perche' uguali a un altro file della voce: 1
+ARCHIVIATA: scaling_300m_20261104, 37 file copiati (4727611408 byte), 2 gia' su WORK, 1 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/scaling_300m_20261104; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/scaling_300m_20261104.archive.receipt.txt
+=== FOTOGRAFIA scaling_49046_20261118
+fotografia: 24 file scelti, 18766025656 byte, sha256 di ogni file
+gemelli: ./T100-G-300M-39237/checkpoint.pt NON si copia: stessi byte (4673783740) e stesso sha256 di wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_39237.pt
+gemelli: ./T100-G-300M-39237/checkpoint_predecay.pt NON si copia: stessi byte (4673783740) e stesso sha256 di wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_39237.pt
+gemelli: ./T100-G-300M-49046/checkpoint.pt NON si copia: stessi byte (4673783740) e stesso sha256 di wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_49046.pt
+gemelli: ./T100-G-300M-49046/checkpoint_postdecay.pt NON si copia: stessi byte (4673783740) e stesso sha256 di wearusfm_runs/results/scaling_49046_20261118/archive/checkpoint_49046.pt
+piano della voce scaling_49046_20261118: da copiare 69230 kB; gemelli confermati 4, doppi 0
+=== COPIA scaling_49046_20261118
+da copiare: 20 file su 24 scelti, 70890696 byte; non copiati perche' gia' su WORK con lo stesso sha256: 4; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: scaling_49046_20261118, 20 file copiati (70890696 byte), 4 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/scaling_49046_20261118; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/scaling_49046_20261118.archive.receipt.txt
+=== FOTOGRAFIA tokenizer_20261103
+fotografia: 36 file scelti, 4229262185 byte, sha256 di ogni file
+gemelli: ./T100-G/checkpoint.pt NON si copia: stessi byte (454381728) e stesso sha256 di wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0019618.pt
+gemelli: ./T100-G/checkpoint_step0019618.pt NON si copia: stessi byte (454381728) e stesso sha256 di wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_step0019618.pt
+doppi: ./T100-L/checkpoint_step0019618.pt NON si copia: stessi byte (454381728) e stesso sha256 di ./T100-L/checkpoint.pt, che si copia
+doppi: ./T25-L/checkpoint_step0019618.pt NON si copia: stessi byte (454215840) e stesso sha256 di ./T25-L/checkpoint.pt, che si copia
+piano della voce tokenizer_20261103: da copiare 2355373 kB; gemelli confermati 2, doppi 2
+=== COPIA tokenizer_20261103
+da copiare: 32 file su 36 scelti, 2411901161 byte; non copiati perche' gia' su WORK con lo stesso sha256: 2; perche' uguali a un altro file della voce: 2
+ARCHIVIATA: tokenizer_20261103, 32 file copiati (2411901161 byte), 2 gia' su WORK, 2 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/tokenizer_20261103; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/tokenizer_20261103.archive.receipt.txt
+=== FOTOGRAFIA logsquare_20261105
+fotografia: 12 file scelti, 1411103070 byte, sha256 di ogni file
+doppi: ./T100-LQ/checkpoint_step0019618.pt NON si copia: stessi byte (454776554) e stesso sha256 di ./T100-LQ/checkpoint.pt, che si copia
+piano della voce logsquare_20261105: da copiare 933913 kB; gemelli confermati 0, doppi 1
+=== COPIA logsquare_20261105
+da copiare: 11 file su 12 scelti, 956326516 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 1
+ARCHIVIATA: logsquare_20261105, 11 file copiati (956326516 byte), 0 gia' su WORK, 1 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/logsquare_20261105; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/logsquare_20261105.archive.receipt.txt
+=== FOTOGRAFIA pilot_obiettivi
+fotografia: 56 file scelti, 5619107397 byte, sha256 di ogni file
+piano della voce pilot_obiettivi: da copiare 5487410 kB; gemelli confermati 0, doppi 0
+=== COPIA pilot_obiettivi
+da copiare: 56 file su 56 scelti, 5619107397 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: pilot_obiettivi, 56 file copiati (5619107397 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/pilot_obiettivi; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/pilot_obiettivi.archive.receipt.txt
+=== FOTOGRAFIA w1arm
+fotografia: 38 file scelti, 3038952093 byte, sha256 di ogni file
+piano della voce w1arm: da copiare 2967727 kB; gemelli confermati 0, doppi 0
+=== COPIA w1arm
+da copiare: 38 file su 38 scelti, 3038952093 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1arm, 38 file copiati (3038952093 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1arm; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1arm.archive.receipt.txt
+=== FOTOGRAFIA step1_ab_0810
+fotografia: 24 file scelti, 1831026389 byte, sha256 di ogni file
+piano della voce step1_ab_0810: da copiare 1788112 kB; gemelli confermati 0, doppi 0
+=== COPIA step1_ab_0810
+da copiare: 24 file su 24 scelti, 1831026389 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: step1_ab_0810, 24 file copiati (1831026389 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/step1_ab_0810; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/step1_ab_0810.archive.receipt.txt
+=== FOTOGRAFIA sanity_0410
+fotografia: 4 file scelti, 510298159 byte, sha256 di ogni file
+piano della voce sanity_0410: da copiare 498339 kB; gemelli confermati 0, doppi 0
+=== COPIA sanity_0410
+da copiare: 4 file su 4 scelti, 510298159 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: sanity_0410, 4 file copiati (510298159 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/sanity_0410; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/sanity_0410.archive.receipt.txt
+=== FOTOGRAFIA w1cal
+fotografia: 41 file scelti, 116223842 byte, sha256 di ogni file
+piano della voce w1cal: da copiare 113500 kB; gemelli confermati 0, doppi 0
+=== COPIA w1cal
+da copiare: 41 file su 41 scelti, 116223842 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1cal, 41 file copiati (116223842 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1cal; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1cal.archive.receipt.txt
+=== FOTOGRAFIA infra1_ddp_1210
+fotografia: 3 file scelti, 257398 byte, sha256 di ogni file
+piano della voce infra1_ddp_1210: da copiare 252 kB; gemelli confermati 0, doppi 0
+=== COPIA infra1_ddp_1210
+da copiare: 3 file su 3 scelti, 257398 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: infra1_ddp_1210, 3 file copiati (257398 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/infra1_ddp_1210; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/infra1_ddp_1210.archive.receipt.txt
+=== FOTOGRAFIA pilot_obiettivi_collaudo
+fotografia: 10 file scelti, 2094398 byte, sha256 di ogni file
+piano della voce pilot_obiettivi_collaudo: da copiare 2046 kB; gemelli confermati 0, doppi 0
+=== COPIA pilot_obiettivi_collaudo
+da copiare: 10 file su 10 scelti, 2094398 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: pilot_obiettivi_collaudo, 10 file copiati (2094398 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/pilot_obiettivi_collaudo; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/pilot_obiettivi_collaudo.archive.receipt.txt
+=== FOTOGRAFIA pilot_posa_collaudo
+fotografia: 7 file scelti, 1105951 byte, sha256 di ogni file
+piano della voce pilot_posa_collaudo: da copiare 1081 kB; gemelli confermati 0, doppi 0
+=== COPIA pilot_posa_collaudo
+da copiare: 7 file su 7 scelti, 1105951 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: pilot_posa_collaudo, 7 file copiati (1105951 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/pilot_posa_collaudo; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/pilot_posa_collaudo.archive.receipt.txt
+=== FOTOGRAFIA rvq_diag_channel_0410
+fotografia: 3 file scelti, 454228 byte, sha256 di ogni file
+piano della voce rvq_diag_channel_0410: da copiare 444 kB; gemelli confermati 0, doppi 0
+=== COPIA rvq_diag_channel_0410
+da copiare: 3 file su 3 scelti, 454228 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: rvq_diag_channel_0410, 3 file copiati (454228 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/rvq_diag_channel_0410; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/rvq_diag_channel_0410.archive.receipt.txt
+=== FOTOGRAFIA step1_smoke_0710
+fotografia: 3 file scelti, 177593 byte, sha256 di ogni file
+piano della voce step1_smoke_0710: da copiare 174 kB; gemelli confermati 0, doppi 0
+=== COPIA step1_smoke_0710
+da copiare: 3 file su 3 scelti, 177593 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: step1_smoke_0710, 3 file copiati (177593 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/step1_smoke_0710; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/step1_smoke_0710.archive.receipt.txt
+=== FOTOGRAFIA w1_collaudo_0710
+fotografia: 3 file scelti, 454605 byte, sha256 di ogni file
+piano della voce w1_collaudo_0710: da copiare 444 kB; gemelli confermati 0, doppi 0
+=== COPIA w1_collaudo_0710
+da copiare: 3 file su 3 scelti, 454605 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1_collaudo_0710, 3 file copiati (454605 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1_collaudo_0710; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1_collaudo_0710.archive.receipt.txt
+=== FOTOGRAFIA w1_psd_0710
+fotografia: 3 file scelti, 455570 byte, sha256 di ogni file
+piano della voce w1_psd_0710: da copiare 445 kB; gemelli confermati 0, doppi 0
+=== COPIA w1_psd_0710
+da copiare: 3 file su 3 scelti, 455570 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1_psd_0710, 3 file copiati (455570 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1_psd_0710; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1_psd_0710.archive.receipt.txt
+=== FOTOGRAFIA w1arm_collaudo
+fotografia: 10 file scelti, 2083607 byte, sha256 di ogni file
+piano della voce w1arm_collaudo: da copiare 2035 kB; gemelli confermati 0, doppi 0
+=== COPIA w1arm_collaudo
+da copiare: 10 file su 10 scelti, 2083607 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1arm_collaudo, 10 file copiati (2083607 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1arm_collaudo; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1arm_collaudo.archive.receipt.txt
+=== FOTOGRAFIA w1gd_1410
+fotografia: 18 file scelti, 1798513 byte, sha256 di ogni file
+piano della voce w1gd_1410: da copiare 1757 kB; gemelli confermati 0, doppi 0
+=== COPIA w1gd_1410
+da copiare: 18 file su 18 scelti, 1798513 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1gd_1410, 18 file copiati (1798513 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1gd_1410; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1gd_1410.archive.receipt.txt
+=== FOTOGRAFIA w1pf_1510
+fotografia: 9 file scelti, 1095120 byte, sha256 di ogni file
+piano della voce w1pf_1510: da copiare 1070 kB; gemelli confermati 0, doppi 0
+=== COPIA w1pf_1510
+da copiare: 9 file su 9 scelti, 1095120 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1pf_1510, 9 file copiati (1095120 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1pf_1510; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1pf_1510.archive.receipt.txt
+=== FOTOGRAFIA w1cat_1510
+fotografia: 9 file scelti, 909460023 byte, sha256 di ogni file
+piano della voce w1cat_1510: da copiare 888145 kB; gemelli confermati 0, doppi 0
+=== COPIA w1cat_1510
+da copiare: 9 file su 9 scelti, 909460023 byte; non copiati perche' gia' su WORK con lo stesso sha256: 0; perche' uguali a un altro file della voce: 0
+ARCHIVIATA: w1cat_1510, 9 file copiati (909460023 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1cat_1510; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1cat_1510.archive.receipt.txt
+=== riepilogo (copy): archiviate e verificate=39 su 39 da copiare; fallite=0; fermate dalla soglia=0; gemelli confermati: 12 file; doppi: 4 file; in tutto: 23777219 kB copiati; 23:39:54 ===
+--- quota di progetto di WORK dopo
+/leonardo_work/IscrB_WearUsFM                 971193800  1073741824       0       - 1170229       0       0       - 

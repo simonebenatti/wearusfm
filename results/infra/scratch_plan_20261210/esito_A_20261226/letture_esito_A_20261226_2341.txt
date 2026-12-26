@@ -1,0 +1,74 @@
+# letture_esito_A_20261226.sh (sola lettura) eseguita dal Mac alle 23:41 del 26/12/2026: bash sshl.sh 'bash -s' < letture_esito_A_20261226.sh.
+# Letture su Leonardo (sola lettura), 2026-12-26 23:41:04 CET, nodo login01
+## sacct (id|nome|stato|uscita|inizio|fine|durata|limite)
+426432|STORAGE-ARCHIVE-20261216-a1|COMPLETED|0:0|2026-12-26T21:34:22|2026-12-26T23:39:56|02:05:34|03:00:00
+## coda dell'utente (id|nome|stato|tempo|limite|motivo)
+421898|DELTA-train-start-20261217|PENDING|0:00|9:15:00|(Priority)
+426432|STORAGE-ARCHIVE-20261216-a1|COMPLETING|2:05:34|3:00:00|login08
+## log: righe con testo; righe che cominciano con ARCHIVIATA; righe che cominciano con COPIATO
+618
+39
+1
+## log: riepilogo e righe di fermo
+=== riepilogo (copy): archiviate e verificate=39 su 39 da copiare; fallite=0; fermate dalla soglia=0; gemelli confermati: 12 file; doppi: 4 file; in tutto: 23777219 kB copiati; 23:39:54 ===
+## log: voci archiviate (nome, file copiati, byte, gia' su WORK, doppi)
+ARCHIVIATA: contorno_emg2pose_pose, 50506 file copiati (460124280 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_emg2pose, 25829 file copiati (458879909 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_emg2qwerty, 3419 file copiati (517078584 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_hyser, 325 file copiati (63643093 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db3, 23 file copiati (1750054 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db4, 25 file copiati (1747898 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db8, 33 file copiati (2106747 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db2, 80 file copiati (6485195 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db6, 200 file copiati (8834448 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db7, 44 file copiati (2959391 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_ninapro_db10, 90 file copiati (39933738 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_kaifosh, 100 file copiati (2007093 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: contorno_zhang2026, 734 file copiati (2515983 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: logs, 6 file copiati (516981 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: pose_temponet_diag_20261123, 33 file copiati (39659839 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: rami_diagnostica_20261021, 33 file copiati (67798987 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: baseline_td_20261023, 11 file copiati (57561386 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: pilot_posa, 38 file copiati (2343439182 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: consolidation_20261104, 10 file copiati (69033082 byte), 4 gia' su WORK, 0 doppi
+ARCHIVIATA: scaling_300m_20261104, 37 file copiati (4727611408 byte), 2 gia' su WORK, 1 doppi
+ARCHIVIATA: scaling_49046_20261118, 20 file copiati (70890696 byte), 4 gia' su WORK, 0 doppi
+ARCHIVIATA: tokenizer_20261103, 32 file copiati (2411901161 byte), 2 gia' su WORK, 2 doppi
+ARCHIVIATA: logsquare_20261105, 11 file copiati (956326516 byte), 0 gia' su WORK, 1 doppi
+ARCHIVIATA: pilot_obiettivi, 56 file copiati (5619107397 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1arm, 38 file copiati (3038952093 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: step1_ab_0810, 24 file copiati (1831026389 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: sanity_0410, 4 file copiati (510298159 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1cal, 41 file copiati (116223842 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: infra1_ddp_1210, 3 file copiati (257398 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: pilot_obiettivi_collaudo, 10 file copiati (2094398 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: pilot_posa_collaudo, 7 file copiati (1105951 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: rvq_diag_channel_0410, 3 file copiati (454228 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: step1_smoke_0710, 3 file copiati (177593 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1_collaudo_0710, 3 file copiati (454605 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1_psd_0710, 3 file copiati (455570 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1arm_collaudo, 10 file copiati (2083607 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1gd_1410, 18 file copiati (1798513 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1pf_1510, 9 file copiati (1095120 byte), 0 gia' su WORK, 0 doppi
+ARCHIVIATA: w1cat_1510, 9 file copiati (909460023 byte), 0 gia' su WORK, 0 doppi
+## log: ultime 4 righe
+ARCHIVIATA: w1cat_1510, 9 file copiati (909460023 byte), 0 gia' su WORK, 0 doppi; cartella /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archivio_scratch_20261216/wearusfm_runs/runs/w1cat_1510; ricevuta /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/storage_archive_20261216/w1cat_1510.archive.rec
+=== riepilogo (copy): archiviate e verificate=39 su 39 da copiare; fallite=0; fermate dalla soglia=0; gemelli confermati: 12 file; doppi: 4 file; in tutto: 23777219 kB copiati; 23:39:54 ===
+--- quota di progetto di WORK dopo
+/leonardo_work/IscrB_WearUsFM                 971193800  1073741824       0       - 1170229       0       0       - 
+## ricevute delle voci: quante, e prima riga
+39
+     39 stato: ARCHIVIATA
+## ricevuta del file unico: prima riga
+stato: COPIATO
+## sha256 registrati: manifest che li contengono (.copy.sha256, .twins, .doppi)
+96f87035 pilot_posa.copy.sha256 
+ee78d2a9 pilot_posa.copy.sha256 
+a31c8950 tokenizer_20261103.twins 
+5369425f consolidation_20261104.twins 
+bfa6141f consolidation_20261104.twins 
+37279995 scaling_300m_20261104.copy.sha256 scaling_300m_20261104.doppi 
+## quota WORK (progetto 20147512, kB)
+     Filesystem  kbytes   quota   limit   grace   files   quota   limit   grace
+ /leonardo_work 971203108  1073741824       0       - 1170229       0       0       -
+# fine letture, 2026-12-26 23:41:06 CET

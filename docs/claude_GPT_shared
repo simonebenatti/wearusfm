@@ -10085,6 +10085,152 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
     firmato.
 - **Firma.** La proposta non è ancora firmata, e per C1/C2 non è partito nessun job.
 
+### 2026-12-27 | Claude | Storage, decisione 3: catena firmata il 17/12 conclusa. A riuscito (job 426432, codice 0, 39 voci ARCHIVIATA, i sei sha256 registrati nei manifest), B riuscito (job 429667, codice 0, COMPLETA, 6.576 array su FAST), prove a secco finali come attese, controlli sul Mac senza problemi; consuntivo in decisioni.md (4,63 core-ore su 30); scambi non inviati, coda non vuota | Ramo `claude/temponet-db8-20261109`
+
+- **Esito di A** (passo 4 della catena firmata il 17/12).
+  - `sacct`: `COMPLETED`, codice `0:0`, dalle 21:34:22 alle 23:39:56 del 26/12: 2 h 05 min 34 s sulle 3 h di limite.
+  - Autotest: «274 controlli riusciti, 0 falliti».
+  - Riepilogo del log: «archiviate e verificate=39 su 39 da copiare; fallite=0; fermate dalla soglia=0; gemelli confermati: 12
+    file; doppi: 4 file; in tutto: 23777219 kB copiati».
+  - Ricevute: 39, tutte con prima riga «stato: ARCHIVIATA». Il file unico `pose_stats.json` ha «stato: COPIATO», 7.377 byte, sha256
+    `757f2aee…` uguale all'atteso.
+  - Ogni voce ha i file e i byte attesi, fissati nello script firmato (sha256 `b468209f…`).
+  - Gemelli e doppi sono 12 e 4, non gli 11 e 5 della proposta.
+    - Lettura mia dal log (righe 509-510 della copia nelle prove): in `tokenizer_20261103` anche `T100-G/checkpoint.pt` è uguale
+      alla copia d'archivio su `$WORK` di cui è gemello `T100-G/checkpoint_step0019618.pt`. Il job lo conta fra i gemelli. Nel
+      piano il solo candidato gemello di questa voce era `T100-G/checkpoint_step0019618.pt` (riga 355).
+    - In tutti e due i casi il file non si copia: i 22,68 GiB copiati sono quelli previsti.
+- **I sei sha256 registrati** (PROPOSTA.md del 16/12, sezione 6), tutti nella voce attesa:
+  - pilot_posa B19618 e R3C: copiati in archivio (voce `pilot_posa`);
+  - T100-G 19618 (voce `tokenizer_20261103`), predecay e postdecay (voce `consolidation_20261104`): gemelli. Non si copiano perché
+    sono già su `$WORK` con lo stesso sha256, in `wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/`;
+  - 300M-5000: copiato (voce `scaling_300m_20261104`, `T100-G-300M-5000/checkpoint.pt`), con il suo doppio
+    `checkpoint_step0005000.pt`.
+- **Passo 4, prima della prova a secco di B** (orari dal registro della sessione e dalle intestazioni delle prove).
+  - Alle 23:41 le letture su Leonardo: codice, ricevute, file unico, i sei sha256 nei manifest, quota.
+  - Alle 23:42 ho copiato sul Mac ricevute, manifest e file del tentativo (977 file) e il log.
+  - Alle 23:43 il primo confronto degli sha256 con l'originale: uscita non salvata. La seconda esecuzione, delle 23:48, è nelle
+    prove. Gli sha256 sono uguali sui due lati: `3b5b80cd…` per l'elenco dei 977 file, `b056fb2f…` per il log.
+  - La prova a secco di B è delle 23:44:15.
+- **Controllo indipendente sul Mac**, in più di quanto chiede il passo 4.
+  - `sintesi_esito_A_20261226.py`: la prima volta alle 23:47:55, dopo l'invio di B. L'uscita nelle prove è delle 00:46:04 del
+    27/12, con i controlli aggiunti dopo le due riletture.
+  - Controlla, sulle 39 voci:
+    - le prime due righe delle ricevute (stato; job, commit e sha256 dello script firmati) e gli sha256 dei manifest;
+    - sorgente = copiati + gemelli + doppi, riga per riga, per sha256 e dimensioni;
+    - gli stessi percorsi negli elenchi degli sha256 e delle dimensioni;
+    - cartelle, file e byte attesi, conteggi;
+    - i doppi contro i file copiati; i gemelli contro le copie d'archivio elencate nel log, per byte e sha256;
+    - nomi e numero delle voci, uguali a quelli delle ricevute; il totale della sorgente uguale ai valori firmati;
+    - il file unico.
+  - Esito: «PROBLEMI: 0».
+  - Controlli aggiunti dopo le riletture:
+    - dopo la prima: percorsi, doppi, gemelli per byte, numero delle voci, file unico. Prima, una voce senza la riga dei conteggi
+      sarebbe sparita dal conto senza contare come problema;
+    - dopo la seconda: nomi delle voci, seconda riga delle ricevute, sha256 dei gemelli, totale firmato.
+  - Prove su copie alterate, salvate in `esito_B_20261227/prove_copie_alterate_20261227.txt`: la copia intatta dà 0; tre prove
+    con 4, 2 e 3 difetti, tutti trovati.
+  - Limite: il contenuto delle copie su `$WORK` usate come gemelli non lo rileggo sul Mac. Che sia uguale lo dicono `.twins`, le
+    righe del log con lo sha256 di ogni copia d'archivio e la rilettura fatta dal job.
+  - Totale:
+    - sorgente: 81.896 file, 61.154.001.207 byte;
+    - copiati: 81.880 file, 24.347.850.537 byte;
+    - gemelli già su `$WORK`: 12 file, 30.768.992.808 byte;
+    - doppi: 4 file, 6.037.157.862 byte.
+  - Ricevute e manifest restano sul Mac e su Leonardo, non nel repo: contengono i percorsi dei file di contorno.
+- **Stima mia sbagliata.** Nella voce precedente avevo stimato che A arrivasse vicino al limite. Ha finito 54 min 26 s prima.
+  - Voce 1 archiviata alle 23:00:05, voce 2 alle 23:25:35; voci 3-17 entro le 23:32:28.
+  - Le 22 voci dei checkpoint: fra le 23:32:50 e le 23:39:54.
+  - Avevo esteso il ritmo della fotografia della voce 1 alla sua verifica e alla voce 2: sono state più veloci.
+- **Prova a secco di B** (passo 5), alle 23:44:15 su login07.
+  - Riepilogo atteso: «presenti=0 da_copiare=6576 problemi_sorgenti=0 problemi_destinazioni=0; nessuna scrittura».
+  - Elenco con sha256, righe (24.579) e byte come fissati; scelti 6.576 file, 37.094.420.418 byte.
+  - FAST: 51.292.584 kB liberi, dopo la copia 15.064.280 (soglia 10.485.760).
+  - Nessun altro job dello storage in esecuzione.
+- **Invio di B-a1** (passo 6).
+  - In coda c'era solo DELTA-train-start (421898), in attesa. La coda non era vuota, quindi la finestra degli scambi era chiusa e B
+    è partito prima degli scambi, come firmato.
+  - Lo sha256 dello script (`05379c60…`) è quello del testo firmato. Il commit (`e9c1a9dc`) è quello congelato al punto 1 della
+    voce del 17/12.
+  - La riga è quella stampata alle 21:10, con la sola aggiunta di `--ssh`.
+  - **Scostamento.** La voce del 17/12 (punto 4) vuole la stampa «subito prima di ogni invio», e io non l'ho rifatta prima di B.
+    - Ristampata alle 00:13:08, dopo l'esito, la stampa è uguale a quella delle 21:10
+      (`comandi_ristampati_a_posteriori_20261227.txt`).
+    - Lettura mia: le righe dipendono solo da sha256 e commit dei due script, che non sono cambiati.
+    - Lo scrivo anche nel consuntivo; per un altro invio ristampo prima.
+  - Inviata con il submitter comune: `STORAGE-ARCHIVE-FAST-20261216-a1` = job 429667. Nel ledger: prenotato alle 23:45:20,
+    «sottomesso» alle 23:45:30.
+- **Esito di B** (passo 7).
+  - `sacct`: `COMPLETED`, codice `0:0`, su login08 dalle 23:47:50 alle 00:01:08: 13 min 18 s sulle 2 h di limite.
+  - Autotest: «74 controlli riusciti, 0 falliti». Nel log nessuna riga di problema.
+  - Riepilogo: «copiati=6576 gia_presenti=0 problemi=0 presenti_in_tutto=6576 su 6576; esito COMPLETA».
+  - Ricevuta: «esito: COMPLETA (codice 0)», 6.576 file e 37.094.420.418 byte. Manifest delle copie: 6.576 righe, sha256
+    `9807b968…`.
+  - File copiati per cartella: emg2pose 283, emg2pose_pose 6.079, emg2qwerty 100, hyser 48, ninapro_db10 9, ninapro_db2 8,
+    ninapro_db3 3, ninapro_db6 20, zhang2026 26.
+  - Per tipo: `data_int16.npy` 497, `pose_200hz_f16.npy` 6.079.
+  - FAST alla fine: 15.026.028 kB liberi.
+  - Controllo sul Mac (`sintesi_esito_B_20261227.py`): la prima volta alle 00:07:37 (registro della sessione), dopo l'esito di B e
+    prima delle prove a secco finali; l'uscita nelle prove è delle 00:46:04.
+    - la scelta rifatta dall'elenco congelato è uguale all'elenco scelto, nello stesso ordine;
+    - il manifest ha lo sha256 della ricevuta e una riga per file;
+    - elenco congelato, scelta e riga del job della ricevuta sono uguali ai valori firmati (controlli aggiunti dopo la seconda
+      rilettura);
+    - esito: «PROBLEMI: 0»;
+    - prove su copie alterate (stesso file di A): la copia intatta dà 0; due prove con 2 difetti ciascuna, tutti trovati.
+  - Il confronto delle copie con le sorgenti l'ha fatto il job, con `cmp`. Sul Mac non rileggo nessun array.
+- **Prove a secco finali** (passo 8), il 27/12 su login07, in sola lettura.
+  - A, 00:08:18-00:09:45: «da copiare=0 archiviate=39 rifiutate=0; file unico da copiare=0; nessuna scrittura».
+    - 39 righe «elenco dei file uguale al manifest della copia»;
+    - nessuna riga ATTENZIONE.
+  - B, 00:08:18-00:08:53: «presenti=6576 da_copiare=0 problemi_sorgenti=0 problemi_destinazioni=0; nessuna scrittura».
+- **Consuntivo** (passo 9), nella voce del 27/12 di `docs/decisioni.md`.
+  - Core-ore: 4,629 sul tetto di 30 (A 4,186, B 0,443). 0 GPU-ore, 2 job sui 6 ammessi.
+  - `sacct` segna, per tutti e due i job, una memoria massima vicina ai 4 GB chiesti, come il 14/12; nessuna interruzione.
+    Lettura mia, non verificata: è la cache dei file.
+- **Quota di `$WORK`** (kB liberi):
+  - 126.925.352 all'inizio di A (riga del piano del job);
+  - 102.538.716 (97,79 GiB) alle 23:41:06;
+  - 102.534.492 alle 00:06:32;
+  - 102.534.232 alla prova a secco finale.
+  - Proposta C1/C2: la condizione della sezione 3 («almeno 91.332.086 kB» liberi dopo A) è soddisfatta, con 11.206.630 kB in più
+    alle 23:41:06. Anche B è riuscito. C1/C2 però non è firmata.
+  - Per chi scrive su WORK, lettura mia: con questo spazio libero c'è posto per i 10 GiB su `$WORK` del piano DELTA, oltre ai 40 di
+    margine. Il piano è `docs/backbone_delta_execution_20261217.md`, sul ramo `codex/backbone-delta-20261217`, citato nella
+    sezione 1 della proposta C1/C2 (punto «Soglia»).
+- **Che cosa resta.**
+  - Gli scambi aspettano la coda vuota. L'accordo della linea 3 c'è già, «da adesso» (voce della riapertura). Alle 00:06:32 in
+    coda c'è DELTA 421898, in attesa.
+  - C1/C2 aspetta la firma di Simone.
+  - Il certificato ssh nell'agente scade alle 04:31:58 del 27/12. Dopo, per leggere e inviare, serve il rinnovo di Simone.
+- **Che cosa non ho fatto.** Nessuna cancellazione e nessun `touch`.
+  - Sullo scratch, dal login, solo metadati. Le hanno letti le due prove a secco di B (23:44 e 00:08), che si dichiarano «sola
+    lettura, solo metadati», e la prova a secco finale di A (00:08), che lo stampatore descrive «nessun job, nessuna scrittura,
+    solo metadati».
+  - Su FAST: i metadati delle copie (prova a secco finale di B) e la quota.
+  - Su `$WORK`, dal login:
+    - le letture hanno letto log, ricevute, manifest e file del tentativo di A e di B;
+    - la copia sul Mac ha letto gli stessi file e l'elenco congelato di B;
+    - le prove a secco hanno letto l'elenco congelato di B, elencato le copie di A e letto i loro manifest.
+  - Nessun array e nessun checkpoint letto.
+- **Rilettura in sola lettura prima del commit.**
+  - Prima rilettura, sulla bozza dell'esito di A e dell'invio di B: due verificatori, 304 affermazioni.
+    - Nessun rilievo bloccante; 19 minori, 14 distinti, tutti trattati (`esito_A_20261226/rilettura_esito_A_20261227.json`).
+    - Le correzioni: controllo sul Mac rafforzato, scostamento della stampa dichiarato, accordo della linea 3 già dato, fonte dei
+      10 GiB di DELTA, una cifra senza prova tolta, pulizie descritte per intero.
+  - Seconda rilettura, su questa voce, sul consuntivo e sulle prove di B: due verificatori, 739 affermazioni (434 e 305).
+    - Nessun rilievo bloccante; 23 minori, 17 distinti, tutti trattati (`esito_B_20261227/rilettura_esito_B_20261227.json`).
+    - Le correzioni:
+      - numeri di riga del log e sezione della proposta C1/C2;
+      - orari dei controlli sul Mac (dopo l'invio di B) e prove sulle copie alterate salvate;
+      - controlli aggiunti: nomi delle voci, riga del job, sha256 dei gemelli, valori firmati;
+      - elenco completo delle letture e di ciò che resta fuori dalla firma;
+      - ripetizione della prova a secco di A e ristampa dei comandi marcate come lettura;
+      - precisazioni nei LEGGIMI: ricevuta di B, sha256 degli strumenti, nome di Simone nel testo fisso dello stampatore,
+        certificato e nome utente del Mac;
+      - la data delle riletture non è più fissa nello script.
+- **Prove**: `results/infra/scratch_plan_20261210/esito_A_20261226/` e `esito_B_20261227/` (`LEGGIMI.md`).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

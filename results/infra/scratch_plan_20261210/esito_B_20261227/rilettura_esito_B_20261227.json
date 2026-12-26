@@ -1,0 +1,212 @@
+{
+ "quando": "dalle 00:22 alle 00:40 del 27/12/2026 (avvio del workflow nel registro della sessione, fine dalla data del file del risultato)",
+ "oggetto": "seconda rilettura in sola lettura della voce del registro del 27/12 (passi 4-9 della catena), del consuntivo in docs/decisioni.md, delle prove di B (esito_B_20261227) e delle correzioni alle prove di A (esito_A_20261226), prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac, segmento dei percorsi personali, nome utente)",
+ "verificatori": [
+  {
+   "compito": "fatti e numeri",
+   "affermazioni_controllate": 434,
+   "rilievi": [
+    {
+     "dove": "docs/claude_GPT_shared, riga 10099 (voce del 27/12, «Esito di A», gemelli e doppi)",
+     "testo": "Lettura mia dal log (righe 508-509 della copia nelle prove): in `tokenizer_20261103` anche `T100-G/checkpoint.pt` è uguale",
+     "problema": "La copia del log nel repo ha ora un'intestazione di 4 righe. La prima rilettura ne contava 3: «dopo le 3 d'intestazione» e «righe 354 e 508-509». Le due righe dei gemelli di tokenizer_20261103 sono ora la 509 («gemelli: ./T100-G/checkpoint.pt NON si copia ...») e la 510 («gemelli: ./T100-G/checkpoint_step0019618.pt NON si copia ...»). La riga 508 è «fotografia: 36 file scelti, 4229262185 byte, sha256 di ogni file». Il contenuto è giusto, il numero di riga no.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/log_A_426432_20261226.txt, righe 1-4 e 508-510; esito_A_20261226/rilettura_esito_A_20261227.json, righe 164 e 170",
+     "correzione": "«righe 509-510 della copia nelle prove»."
+    },
+    {
+     "dove": "docs/claude_GPT_shared, righe 10185-10186 (voce del 27/12, «Quota di $WORK»)",
+     "testo": "Il piano è `docs/backbone_delta_execution_20261217.md`, sul ramo `codex/backbone-delta-20261217`, citato nella sezione 3 della proposta C1/C2.",
+     "problema": "In PROPOSTA_C1C2.md il piano e il ramo sono citati nella sezione 1 («## 1. In breve», punto «Soglia»): «I 10 per DELTA vengono dal piano di GPT, `docs/backbone_delta_execution_20261217.md`» e «ramo `codex/backbone-delta-20261217`». La sezione 3 («## 3. Spazio», righe 101-122) non nomina né il piano né DELTA.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/c1c2_20261226/PROPOSTA_C1C2.md, righe 12, 40-47 e 101-122",
+     "correzione": "«citato nella sezione 1 della proposta C1/C2»."
+    },
+    {
+     "dove": "docs/decisioni.md, riga 8661 (consuntivo del 27/12)",
+     "testo": "Nel repo ci sono solo conteggi, sha256 e prove ripulite. Ricevute, elenchi e manifest restano su `$WORK` e sul Mac.",
+     "problema": "La ricevuta di B è nel repo, intera: esito_B_20261227/ricevuta_B_429667_20261227.txt. Il LEGGIMI di B, riga 20, la descrive come «la ricevuta del tentativo, intera». Restano fuori dal repo le ricevute di A, gli elenchi e i manifest.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_B_20261227/ricevuta_B_429667_20261227.txt, righe 1-10; esito_B_20261227/LEGGIMI.md, righe 20 e 57-60",
+     "correzione": "«Le ricevute di A, gli elenchi e i manifest restano su $WORK e sul Mac; la ricevuta di B, senza percorsi di singoli array, è nelle prove.»"
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/esito_B_20261227/LEGGIMI.md, riga 20 (tabella dei file); la stessa formula è nel commento di strumenti/letture_esito_B_20261227.sh, riga 4",
+     "testo": "la ricevuta del tentativo, intera (percorsi di cartella, non di file)",
+     "problema": "La ricevuta contiene il percorso completo di un file: «elenco congelato: /leonardo_work/IscrB_WearUsFM/data/processed_stale_from_scratch_20261216/elenco_congelato.tsv». Contiene anche il nome «manifest sha256_copie.txt». Non contiene percorsi di singoli array né nomi di sessioni: la riservatezza è rispettata, ma la formula è inesatta.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_B_20261227/ricevuta_B_429667_20261227.txt, righe 4 e 8; esito_B_20261227/strumenti/letture_esito_B_20261227.sh, riga 4",
+     "correzione": "Nel LEGGIMI: «(nessun percorso di singoli array)». Lo strumento resta com'era: è copiato con il suo sha256."
+    },
+    {
+     "dove": "docs/claude_GPT_shared, righe 10121 e 10166; docs/decisioni.md, righe 8604-8605 e 8630; esito_A_20261226/LEGGIMI.md, righe 60-62; esito_B_20261227/LEGGIMI.md, righe 51-52",
+     "testo": "Li ho provati su copie alterate, con quattro difetti e poi con altri due: li hanno trovati tutti.",
+     "problema": "Nessun file delle due cartelle documenta queste prove: né i difetti introdotti né le uscite della sintesi con «PROBLEMI: n». Sono salvate solo le uscite sui dati veri: sintesi_manifest_A_20261226.txt (00:12:55) e sintesi_manifest_B_20261227.txt (00:14:59). Lo stesso vale per B, «prima l'ho provato su una copia alterata», e per il LEGGIMI di B, «con una riga tolta dal manifest e una dall'elenco scelto: trovate tutte e due».",
+     "gravita": "minore",
+     "fonte": "Tabelle dei file: esito_A_20261226/LEGGIMI.md righe 15-33 ed esito_B_20261227/LEGGIMI.md righe 15-30; sintesi_manifest_A_20261226.txt riga 2; sintesi_manifest_B_20261227.txt riga 2",
+     "correzione": "Salvare nelle prove le uscite delle prove sulle copie alterate (difetti e righe «PROBLEMI: n»). Altrimenti scrivere che non sono state salvate, come già fatto per il primo confronto degli sha256 (sha256_copia_prove_A_20261226.txt, righe 3-4)."
+    },
+    {
+     "dove": "docs/claude_GPT_shared, righe 10194-10196 (voce del 27/12, «Che cosa non ho fatto»)",
+     "testo": "le letture hanno letto log, ricevute, manifest e file del tentativo di A e di B; ... le prove a secco hanno letto l'elenco congelato di B, elencato le copie di A e letto i loro manifest.",
+     "problema": "Anche la copia sul Mac ha letto su $WORK l'elenco congelato di B (LEGGIMI di B, righe 36-37: «Sono copiati sul Mac la cartella delle ricevute di B (...), il log e l'elenco congelato del job 106486»). Lo sha256 della copia sul Mac è in sha256_copia_prove_B_20261227.txt, righe 3-4. La voce attribuisce la lettura dell'elenco solo alle prove a secco.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_B_20261227/LEGGIMI.md, righe 36-37; esito_B_20261227/sha256_copia_prove_B_20261227.txt, righe 3-4; esito_B_20261227/strumenti/salva_prove_esito_B_20261227.sh, riga 48",
+     "correzione": "Aggiungere «e la copia sul Mac dell'elenco congelato di B»."
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/esito_A_20261226/strumenti/scrivi_rilettura_esito_A_20261226.py, riga 50; è lo script che, secondo esito_B_20261227/LEGGIMI.md riga 32, scrive la seconda rilettura",
+     "testo": "\"data\": \"2026-12-26\",",
+     "problema": "La data è fissa nel codice: la seconda rilettura, del 27/12, uscirebbe con la data del 26/12. La stessa data compare già nella prima (rilettura_esito_A_20261227.json, riga 2). Il nome di quel file e la docstring di sintesi_esito_A_20261226.py, riga 15 («aggiunti dopo la rilettura del 27/12»), dicono invece 27/12.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/strumenti/scrivi_rilettura_esito_A_20261226.py, righe 49-50; esito_A_20261226/rilettura_esito_A_20261227.json, riga 2; esito_A_20261226/strumenti/sintesi_esito_A_20261226.py, riga 15",
+     "correzione": "Passare la data come argomento (2026-12-27 per la seconda rilettura), oppure scrivere «notte fra il 26 e il 27/12». Se lo script cambia, aggiornare il suo sha256 in sha256_script_e_strumenti_20261226.txt, righe 15-16."
+    },
+    {
+     "dove": "docs/claude_GPT_shared, riga 10178 (voce del 27/12, «Quota di $WORK»)",
+     "testo": "126.925.352 all'inizio di A;",
+     "problema": "La voce non dice da quale riga viene il valore. Nel log, la riga «--- quota di progetto di WORK prima (kB usati, limite)» dà 946.816.148 kB usati su 1.073.741.824, cioè 126.925.676 kB liberi. Il valore 126.925.352 viene invece dalla riga del piano («quota di progetto di WORK: 126925352 kB liberi»), come precisa il consuntivo: «(riga del piano del job)». La voce della riapertura dà, prima di A, 126.925.892 (prova a secco delle 21:23-21:33). Chi confronta con la riga «prima» del log trova un altro numero.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/log_A_426432_20261226.txt, righe 300-301 e 360; docs/decisioni.md, riga 8638; docs/claude_GPT_shared, righe 10024-10025",
+     "correzione": "«126.925.352 all'inizio di A (riga del piano del job)», come nel consuntivo."
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/esito_B_20261227/LEGGIMI.md, riga 26 (tabella dei file)",
+     "testo": "| `sha256_strumenti_20261227.txt` | sha256 degli strumenti usati, con le copie nel repo |",
+     "problema": "Il file ha gli sha256 dei soli tre strumenti nuovi di B. sshl.sh e aspetta_esito_job.py servono all'attesa di B, alle letture delle 00:06 e alle prove a secco finali. Anche lo stampatore e sintesi_esito_A_20261226.py sono stati rieseguiti (00:13:08 e 00:12:55). Gli sha256 di questi quattro strumenti stanno solo in esito_A_20261226/sha256_script_e_strumenti_20261226.txt, e il LEGGIMI di B non rimanda a quel file.",
+     "gravita": "minore",
+     "fonte": "esito_B_20261227/sha256_strumenti_20261227.txt, righe 1-7; esito_A_20261226/sha256_script_e_strumenti_20261226.txt, righe 4-7, 10-11 e 14; esito_B_20261227/attesa_esito_B_righe_20261227.txt, riga 3",
+     "correzione": "«sha256 dei tre strumenti nuovi; quelli di sshl.sh, aspetta_esito_job.py, dello stampatore e della sintesi di A sono in esito_A_20261226/sha256_script_e_strumenti_20261226.txt»."
+    }
+   ],
+   "note": "Nessun rilievo bloccante; 9 minori. Ho letto solo i file indicati, più strumenti/letture_esito_A_20261226.sh, citato nel LEGGIMI di A ma assente dall'elenco del compito: il file esiste.\n\nConteggio: 434 controlli, così ripartiti: voce circa 185, consuntivo circa 105, LEGGIMI di B circa 45, LEGGIMI di A circa 67, file citati 32.\n\nConti rifatti, tutti giusti:\n- Durate: 21:34:22-23:39:56 = 2:05:34; 23:47:50-00:01:08 = 13:18. Il limite di A scadeva alle 00:34:22, cioè 54 min 26 s dopo la fine.\n- File di A: 81.880 + 12 + 4 = 81.896.\n- Byte di A: 24.347.850.537 + 30.768.992.808 + 6.037.157.862 = 61.154.001.207. Rifatte anche le somme per voce di file e byte; la somma dei kB delle 39 voci del log è 23.777.219.\n- Gemelli: 6 × 454.381.728 + 6 × 4.673.783.740 = 30.768.992.808. Doppi: 4.673.783.740 + 454.381.728 + 454.215.840 + 454.776.554 = 6.037.157.862.\n- B per cartella: 283 + 6.079 + 100 + 48 + 9 + 8 + 3 + 20 + 26 = 6.576; i byte per cartella sommano a 37.094.420.418. Per tipo: 497 + 6.079 = 6.576.\n- Quote: 1.073.741.824 − 971.203.108 = 102.538.716 kB (97,79 GiB); − 971.207.332 = 102.534.492; per FAST, − 1.058.715.796 = 15.026.028.\n- Margine C1/C2: 102.538.716 − 91.332.086 = 11.206.630. FAST dopo la copia: 51.292.584 − 36.228.304 = 15.064.280.\n- Consumi: 15.068 / 3600 = 4,186 e 1.596 / 3600 = 0,443; in tutto 16.664 s, cioè 4,629. Tetto 18 + 12 = 30; 2 job su 6.\n- Memoria: 4G = 4.194.304 kB, contro 4.190.880 (A) e 4.191.072 (B).\n\nAltri controlli:\n- Orari delle voci 1, 2, 3, 17, 18 e 39 e del file unico: riletti nelle ricevute di A sul Mac.\n- Autotest di B: contate 74 righe «ok».\n- Finale di A: 39 righe «elenco dei file uguale al manifest della copia», nessuna riga ATTENZIONE.\n- Ristampa: uguale, riga per riga, alla stampa delle 21:10 del repo.\n- Log di B: 99 righe sia nell'originale sia nella copia. Log di A: 618 righe dopo le 4 d'intestazione; `$SCRATCH` compare solo nelle righe 1, 3 e 7.\n\nLe citazioni fra virgolette caporali sono tutte letterali. Voce e consuntivo non si contraddicono fra loro né con le voci del 26/12; resta solo la sfumatura del rilievo 8.\n\nNon verificabili con la sola lettura:\n- gli SHA completi dei commit: nel registro ci sono solo i prefissi, e sono coerenti;\n- se la prova a secco finale di A legga anche metadati dello scratch. La voce attribuisce le letture sullo scratch alla sola prova a secco di B; lo stampatore dichiara comunque A0 «solo metadati».\n\nLe ricevute di A sul Mac contengono anche il percorso personale dello scratch. È un motivo in più, oltre ai file di contorno, per tenerle fuori dal repo.\n\nNei rilievi non ci sono nomi utente né percorsi di file di contorno o di array."
+  },
+  {
+   "compito": "logica del controllo, firma e riservatezza",
+   "affermazioni_controllate": 305,
+   "rilievi": [
+    {
+     "dove": "docs/claude_GPT_shared, riga 10099 (voce del 27/12, «Gemelli e doppi»)",
+     "testo": "Lettura mia dal log (righe 508-509 della copia nelle prove): in `tokenizer_20261103` anche `T100-G/checkpoint.pt` è uguale",
+     "problema": "Dopo la prima rilettura l'intestazione della copia del log è passata da 3 a 4 righe; la prima rilettura citava le righe 508-509 e 354. Oggi le due righe dei gemelli di tokenizer_20261103 sono la 509 e la 510. La 508 è «fotografia: 36 file scelti, 4229262185 byte, sha256 di ogni file». L'elenco dei candidati per nome, in cui T100-G/checkpoint.pt non c'è, è alla riga 355.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/esito_A_20261226/log_A_426432_20261226.txt, righe 1-4, 355, 508-510",
+     "correzione": "«righe 509-510 della copia nelle prove». Se serve, aggiungere che la riga 355 nomina come candidato solo checkpoint_step0019618.pt."
+    },
+    {
+     "dove": "docs/claude_GPT_shared, righe 10185-10186",
+     "testo": "Il piano è `docs/backbone_delta_execution_20261217.md`, sul ramo `codex/backbone-delta-20261217`, citato nella sezione 3 della proposta C1/C2.",
+     "problema": "Nella proposta C1/C2 il piano DELTA è citato nella sezione 1 («In breve», punto «Soglia», righe 45-47). La sezione 3 («Spazio», righe 101-122) non lo nomina.",
+     "gravita": "minore",
+     "fonte": "results/infra/scratch_plan_20261210/c1c2_20261226/PROPOSTA_C1C2.md, righe 12, 40-47, 101-122",
+     "correzione": "«citato nella sezione 1 della proposta C1/C2 (punto «Soglia»)»."
+    },
+    {
+     "dove": "docs/decisioni.md, righe 8568-8571 (consuntivo, «Ripresa»)",
+     "testo": "La tabella della firma non prevede questo caso: la prova e' stata ripetuta una volta, e la ripetizione e' dichiarata nella voce di registro della riapertura.",
+     "problema": "La voce della riapertura marca la scelta di ripetere come lettura di Claude e ne dà il motivo: «Lettura mia: è una lettura in sola lettura rimasta a metà, non un tentativo di job; l'ho ripetuta una volta e lo dichiaro qui». Ricorda anche che la tabella «prevede una voce rifiutata o cambiata». Nel consuntivo la ripetizione, che la tabella firmata non prevede, compare senza il marcatore e senza il motivo.",
+     "gravita": "minore",
+     "fonte": "docs/claude_GPT_shared, righe 10009-10012; docs/decisioni.md, righe 8500-8502 (passo 2)",
+     "correzione": "«La tabella della firma non prevede questo caso (prevede una voce rifiutata o cambiata). Lettura di Claude: una lettura in sola lettura rimasta a metà, non un tentativo di job; ripetuta una volta, come dichiarato nella voce della riapertura.»"
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/esito_A_20261226/strumenti/sintesi_esito_A_20261226.py, righe 57-62, 77-87, 184-185; per B strumenti/sintesi_esito_B_20261227.py, righe 36-63",
+     "testo": "if len(voci) != 39:",
+     "problema": "La completezza delle voci si controlla solo con dei conteggi. I nomi delle voci non sono confrontati come insieme, né fra loro né con i nomi delle ricevute. Un log con una voce ripetuta al posto di un'altra, con 39 ricevute nella cartella, darebbe «PROBLEMI: 0»: la ricevuta della voce mancante non verrebbe mai aperta. Il TOTALE è solo stampato: il codice non lo confronta con gli 81.896 file e i 61.154.001.207 byte del testo firmato. Anche la sintesi di B confronta sha256, righe e byte dell'elenco e la scelta con la ricevuta, non con i valori firmati (e389ac1f…, 6.576 file, 37.094.420.418 byte). In questo giro non incide: le uscite danno i valori firmati (sintesi A riga 44, sintesi B righe 3 e 5), ma il confronto si fa a occhio.",
+     "gravita": "minore",
+     "fonte": "sintesi_esito_A_20261226.py, righe 57-62, 77-87, 184-185; sintesi_esito_B_20261227.py, righe 36-63; archivio_20261216/PROPOSTA.md, righe 373 e 377; esito_A_20261226/sintesi_manifest_A_20261226.txt, riga 44; esito_B_20261227/sintesi_manifest_B_20261227.txt, righe 3 e 5",
+     "correzione": "Aggiungere tre controlli. A: nomi delle voci tutti diversi e uguali ai nomi delle ricevute. A: TOTALE uguale a 81.896 file e 61.154.001.207 byte. B: sha256 e389ac1f…, 6.576 file e 37.094.420.418 byte fissati nel codice. In alternativa, scrivere nei LEGGIMI che il confronto con i valori firmati si fa leggendo le uscite."
+    },
+    {
+     "dove": "docs/decisioni.md, riga 8595 («Controlli sul Mac (passo 4)») e righe 8626-8630; docs/claude_GPT_shared, righe 10108-10118 e 10162-10166",
+     "testo": "- **Controlli sul Mac** (passo 4).",
+     "problema": "Le uscite dei controlli sul Mac salvate nelle prove sono delle 00:12:55 del 27/12 per A e delle 00:14:59 per B. Vengono quindi dopo l'invio di B (23:45:30), dopo l'esito di B (00:01:08) e dopo le prove a secco finali (00:08:18-00:09:45). Né la voce né il consuntivo lo dicono. Scritti sotto i passi 4 e 7, fanno pensare a controlli fatti prima del passo successivo. Prima dell'invio di B c'erano le letture delle 23:41 e il confronto degli sha256 delle 23:43, non salvato. L'ora della prima versione della sintesi non è nelle prove. Il passo 4 firmato non chiede la sintesi, quindi la catena non ne è toccata.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/sintesi_manifest_A_20261226.txt, riga 2; esito_B_20261227/sintesi_manifest_B_20261227.txt, riga 2; esito_A_20261226/invio_B_a1_20261226.txt, riga 5; esito_B_20261227/sacct_consumi_A_B_20261227.txt, riga 6; esito_B_20261227/dryrun_finale_A_20261227_0008_login07.txt, riga 3; docs/decisioni.md, righe 8505-8506",
+     "correzione": "Scrivere l'ora: «uscita delle 00:12:55 del 27/12, dopo l'esito di B; prima dell'invio di B ci sono le letture delle 23:41 e il confronto degli sha256 delle 23:43». Per B: «00:14:59, dopo le prove a secco finali»."
+    },
+    {
+     "dove": "esito_A_20261226/LEGGIMI.md, righe 60-62; esito_B_20261227/LEGGIMI.md, righe 51-52; docs/claude_GPT_shared, righe 10121-10122 e 10166; docs/decisioni.md, righe 8604-8605 e 8630",
+     "testo": "Prima di rieseguire il controllo sui dati veri, sono stati provati su una copia alterata nella cartella temporanea, con quattro difetti e poi con altri due: tutti trovati.",
+     "problema": "Nessun file delle due cartelle riporta le prove sulle copie alterate, né i difetti introdotti né le uscite. Manca anche l'uscita della prima versione della sintesi di A («Sui dati veri l'esito non cambia»). Queste prove sono solo dichiarate. Per il primo confronto degli sha256, nella stessa situazione, l'intestazione dice che «la sua uscita non e' stata salvata in un file».",
+     "gravita": "minore",
+     "fonte": "tabelle dei file in esito_A_20261226/LEGGIMI.md, righe 15-33, e in esito_B_20261227/LEGGIMI.md, righe 15-30; esito_A_20261226/sha256_copia_prove_A_20261226.txt, righe 3-4",
+     "correzione": "Salvare le uscite delle prove sulle copie alterate. Altrimenti scrivere che non sono state salvate e quali difetti sono stati introdotti: i sei per A, le due righe tolte per B."
+    },
+    {
+     "dove": "docs/decisioni.md, riga 8661",
+     "testo": "- Nel repo ci sono solo conteggi, sha256 e prove ripulite. Ricevute, elenchi e manifest restano su `$WORK` e sul Mac.",
+     "problema": "La ricevuta di B è nel repo, intera (esito_B_20261227/ricevuta_B_429667_20261227.txt, riga 20 della tabella del LEGGIMI di B). Fuori dal repo restano solo le ricevute di A (compresa quella del file unico), gli elenchi e i manifest.",
+     "gravita": "minore",
+     "fonte": "esito_B_20261227/LEGGIMI.md, riga 20; esito_B_20261227/ricevuta_B_429667_20261227.txt, righe 1-10; esito_B_20261227/strumenti/salva_prove_esito_B_20261227.sh, righe 10 e 39-41",
+     "correzione": "«Le ricevute di A, gli elenchi e i manifest restano su $WORK e sul Mac; la ricevuta di B, senza percorsi di array, è nelle prove.»"
+    },
+    {
+     "dove": "esito_B_20261227/LEGGIMI.md, riga 20; frase uguale in strumenti/salva_prove_esito_B_20261227.sh, riga 10, e in strumenti/letture_esito_B_20261227.sh, riga 4",
+     "testo": "la ricevuta del tentativo, intera (percorsi di cartella, non di file)",
+     "problema": "La ricevuta contiene anche il percorso di un file, quello dell'elenco congelato: «elenco congelato: /leonardo_work/IscrB_WearUsFM/data/processed_stale_from_scratch_20261216/elenco_congelato.tsv». Non contiene nomi di sessioni, quindi la riservatezza non è toccata, ma la frase è falsa alla lettera.",
+     "gravita": "minore",
+     "fonte": "esito_B_20261227/ricevuta_B_429667_20261227.txt, riga 4",
+     "correzione": "«(percorsi di cartella e dell'elenco congelato; nessun percorso di array)»."
+    },
+    {
+     "dove": "esito_A_20261226/LEGGIMI.md, riga 83 (Pulizie)",
+     "testo": "- Nelle prove nessun nome di persona.",
+     "problema": "Il file nuovo comandi_ristampati_a_posteriori_20261227.txt contiene, alla riga 17, il nome del firmatario nel testo fisso dello stampatore: «Mai dopo 1, 2, 4 o un'interruzione del sistema: si torna da Simone.» La stampa delle 21:10 della riapertura lo contiene alla riga 11.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/comandi_ristampati_a_posteriori_20261227.txt, riga 17; archivio_20261216/stampa_comandi.sh, riga 44",
+     "correzione": "«Nelle prove nessun nome di persona, salvo il nome di Simone nel testo fisso dello stampatore (comandi ristampati).»"
+    },
+    {
+     "dove": "esito_B_20261227/LEGGIMI.md, righe 68-71 (Pulizie)",
+     "testo": "- Nessun certificato e nessun job di altri utenti; nelle prove nessun nome di persona.",
+     "problema": "Il LEGGIMI di A, corretto dopo la prima rilettura, contiene due precisazioni che in quello di B mancano. (a) attesa_esito_B_righe_20261227.txt, riga 4, riporta l'ora di scadenza del certificato ssh («certificato ssh valido fino alle 2026-12-27 04:31:58»); il LEGGIMI di A scrive: «Il solo dato del certificato è l'ora di scadenza, nelle righe dell'attesa.» (b) I percorsi del Mac in salva_prove_esito_B_20261227.sh (righe 15-20 e 26) contengono il nome utente del Mac; il LEGGIMI di B dice solo «contengono i percorsi del Mac», quello di A aggiunge «con il nome utente del Mac».",
+     "gravita": "minore",
+     "fonte": "esito_B_20261227/attesa_esito_B_righe_20261227.txt, riga 4; esito_A_20261226/LEGGIMI.md, righe 82 e 86-87; esito_B_20261227/strumenti/salva_prove_esito_B_20261227.sh, righe 15-20 e 26",
+     "correzione": "Aggiungere al LEGGIMI di B le due precisazioni, come in quello di A: l'ora di scadenza del certificato nelle righe dell'attesa, e il nome utente del Mac nei percorsi degli strumenti."
+    },
+    {
+     "dove": "docs/claude_GPT_shared, riga 10193 («Che cosa non ho fatto»)",
+     "testo": "Sullo scratch, dal login, ho letto solo i metadati: la prova a secco di B, che si dichiara «sola lettura, solo metadati».",
+     "problema": "L'elenco è incompleto. Le prove a secco di B dal login sono due, delle 23:44:15 e delle 00:08:19. Anche la prova a secco finale di A si dichiara «sola lettura, solo metadati» e ha $SCRATCH come sorgente (righe 4 e 6). Di FAST la voce non dice nulla: la prova finale di B ha letto i metadati delle 6.576 copie, le letture delle 00:06 la quota.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/dryrun_login_B_20261226_2344_login07.txt, riga 5; esito_B_20261227/dryrun_finale_B_20261227_0008_login07.txt, righe 4 e 7; esito_B_20261227/dryrun_finale_A_20261227_0008_login07.txt, righe 1, 4 e 6; esito_B_20261227/letture_esito_B_20261227_0006.txt, righe 52-54",
+     "correzione": "«Sullo scratch, dal login, solo metadati: le due prove a secco di B (23:44 e 00:08) e la prova a secco finale di A, tutte «sola lettura, solo metadati». Su FAST: i metadati delle copie (prova finale di B) e la quota.»"
+    },
+    {
+     "dove": "esito_A_20261226/strumenti/scrivi_rilettura_esito_A_20261226.py, riga 50; esito_B_20261227/LEGGIMI.md, riga 32",
+     "testo": "\"data\": \"2026-12-26\",",
+     "problema": "La data è scritta fissa nel codice. Secondo il LEGGIMI di B la seconda rilettura, del 27/12, la scrive lo stesso script: rilettura_esito_B_20261227.json uscirebbe con data 2026-12-26. Anche la prima rilettura, nel file rilettura_esito_A_20261227.json, porta questa data fissa.",
+     "gravita": "minore",
+     "fonte": "esito_A_20261226/strumenti/scrivi_rilettura_esito_A_20261226.py, riga 50; esito_A_20261226/rilettura_esito_A_20261227.json, riga 2",
+     "correzione": "Passare la data come argomento, oppure metterla al 2026-12-27 per la seconda rilettura. Poi aggiornare la copia dello strumento nel repo e il suo sha256."
+    },
+    {
+     "dove": "docs/decisioni.md, riga 8659 («Che cosa resta»)",
+     "testo": "- Restano fuori da questa firma, e aperte, la richiesta a CINECA (decisione 4) e il data mover (decisione 7).",
+     "problema": "Se si legge l'elenco come completo, mancano decisioni aperte nominate dalla proposta firmata e da quella di C1/C2: i grezzi su $SCRATCH (decisione 6) e gli array di Kaifosh. Il punto 8 della voce del 17/12 mette fuori dalla firma anche la copia di conservazione della linea 3. C1/C2 ne userebbe lo script.",
+     "gravita": "minore",
+     "fonte": "archivio_20261216/PROPOSTA.md, righe 337-341, 350-351 e 359; c1c2_20261226/PROPOSTA_C1C2.md, righe 21-23 e 209-213; docs/decisioni.md, righe 8530-8533",
+     "correzione": "«Restano fuori da questa firma, e aperte, fra le altre: i grezzi e gli array di Kaifosh (decisione 6), la richiesta a CINECA (decisione 4) e il data mover (decisione 7).»"
+    },
+    {
+     "dove": "esito_A_20261226/LEGGIMI.md, righe 73-75 («Deroga»)",
+     "testo": "Lo stampatore legge dal repo solo gli sha256 e i commit dei due script, e questi non sono cambiati.",
+     "problema": "La voce (riga 10148) e il consuntivo (riga 8617) marcano la stessa affermazione come «Lettura mia» e «Lettura di Claude», il LEGGIMI la scrive come un fatto. Che lo stampatore legga solo sha256 e commit, oltre a git status, si verifica nel codice (stampa_comandi.sh, righe 17-35). Che alle 23:45 i valori fossero quelli delle 21:10 e delle 00:13 è invece una deduzione dalle due stampe uguali.",
+     "gravita": "minore",
+     "fonte": "archivio_20261216/stampa_comandi.sh, righe 17-35; docs/claude_GPT_shared, riga 10148; docs/decisioni.md, riga 8617",
+     "correzione": "«…e le due stampe, delle 21:10 e delle 00:13:08, sono uguali. Lettura di Claude: alle 23:45 la stampa sarebbe stata la stessa.»"
+    }
+   ],
+   "note": "Nessun rilievo bloccante; 14 minori.\n\nChe cosa torna:\n- I numeri della voce, del consuntivo e dei LEGGIMI tornano con le prove: orari, stati, codici, conteggi, byte, quote, core-ore, secondi-core, ore del ledger e i sei sha256. Somme rifatte: gemelli e doppi per byte; cartelle e tipi di B, 6.576 file e 37.094.420.418 byte; WORK libero alle 00:06, 102.534.492 kB.\n- Le due sintesi controllano davvero ogni proprietà che le guide e la voce dichiarano. Il rilievo 4 indica i casi che restano scoperti.\n- Formati verificati sulle copie del Mac: ricevute di consolidation_20261104, tokenizer_20261103, scaling_300m_20261104 e w1cat_1510; .source.sha256, .source.sizes, .twins e .doppi di tokenizer; ricevuta di B; prime righe di elenco_scelto.tsv, sha256_copie.txt ed elenco_congelato.tsv.\n- Le righe del log di A lette dal codice hanno il formato atteso: voce … DA COPIARE (302-340), copia d'archivio su WORK (342-348), ARCHIVIATA (368-619). Le uscite delle due sintesi sono coerenti con il codice.\n- I limiti sono detti chiaramente: il contenuto dei gemelli su WORK non è riletto sul Mac, e nessun array di B è riletto.\n\nPossibili rafforzamenti, senza rilievo perché non dichiarati come controllati:\n- confrontare lo sha256 di ogni gemello con le righe del log «gemelli: copia d'archivio … sha256» (righe 449-455);\n- controllare la riga 2 delle ricevute: job, commit e sha256 dello script.\nIl controllo «una riga della tabella per voce» (sintesi A, riga 168) non può fallire per come è scritto. L'intestazione di salva_prove_esito_A (righe 8-11) non nomina il filtro del prefisso di un altro account, che il codice applica (riga 24); il LEGGIMI invece lo dichiara.\n\nFirma:\n- B dopo A, inviato con la coda non vuota (solo DELTA 421898 in attesa): coerente con la sezione 11 della proposta e con i punti 4-7 del 17/12.\n- Lo sha256 di B è quello del testo firmato, il commit quello del punto 1. Lo scostamento dal punto 4 è dichiarato in tutti e tre i documenti.\n- C1/C2 resta una proposta non firmata, nessun allargamento.\n- L'accordo della linea 3 «da adesso» corrisponde alla voce della riapertura. Fin dove valga non si può verificare con la sola lettura: la fonte è un commit di un altro ramo.\n\nRiservatezza:\n- Nessun indirizzo email.\n- Del certificato solo l'ora di scadenza: nessun seriale, principale o impronta.\n- Nessun job di altri utenti.\n- Nessun nome utente di Leonardo: proprietario scritto «(utente)».\n- Radice dello scratch scritta solo come $SCRATCH.\n- Nessun percorso di contorno o di array nel repo.\n- Il nome utente del Mac compare solo negli strumenti.\nLe pulizie dei due LEGGIMI corrispondono a ciò che fanno i due salva_prove.\n\nNei rilievi non ho riportato nomi utente né percorsi di sessioni."
+  }
+ ],
+ "totali": {
+  "affermazioni": 739,
+  "rilievi": 23,
+  "bloccanti": 0,
+  "minori": 23
+ },
+ "esito": "nessun rilievo bloccante; 23 minori (9 sui fatti, 14 su logica, firma e riservatezza), 17 distinti, tutti trattati prima del commit. Corretti: numeri di riga del log (509-510) e sezione della proposta C1/C2 che cita il piano DELTA (sezione 1); riga del piano per i kB liberi all'inizio di A; orari dei controlli sul Mac dal registro della sessione (passo 4 fatto prima della prova a secco di B con le letture delle 23:41, la copia delle 23:42 e il confronto delle 23:43; sintesi di A la prima volta alle 23:47:55, dopo l'invio di B; sintesi di B alle 00:07:37); prove sulle copie alterate rifatte e salvate (prove_copie_alterate_20261227.txt, con lo script); controlli aggiunti e provati: nomi delle voci contro le ricevute, seconda riga delle ricevute con job, commit e sha256 dello script, sha256 dei gemelli contro le righe del log, totale e valori firmati per A e per B; tolto il controllo che non poteva fallire; elenco completo delle letture su scratch, FAST e WORK; ricevuta di B descritta esattamente (percorsi di cartella e dell'elenco congelato); elenco completo di cio' che resta fuori dalla firma; ripetizione della prova a secco di A e ristampa dei comandi marcate come lettura di Claude; nel LEGGIMI di A il nome di Simone nel testo fisso dello stampatore; nel LEGGIMI di B l'ora di scadenza del certificato, il nome utente del Mac negli strumenti e il rimando agli sha256 degli strumenti comuni; la data della rilettura non e' piu' fissa nello script (campo quando)."
+}

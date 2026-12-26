@@ -1,0 +1,5 @@
+# Comando che Claude esegue dal Mac, dalla radice del worktree, per STORAGE-ARCHIVE-FAST-20261216-a1 (decisione 3, firmata il 17/12/2026).
+# E' la riga B1/-a1 stampata da results/infra/scratch_plan_20261210/archivio_20261216/stampa_comandi.sh alle 21:10 del 26/12
+# (nel repo: riapertura_20261226/comandi_stampati_20261226_2110.txt), con la sola aggiunta dell'opzione --ssh del submitter subito dopo
+# scripts/submit_job.py, come per A (comando_invio_A_a1_20261226.txt).
+python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/sshl.sh' --id STORAGE-ARCHIVE-FAST-20261216-a1 --agente claude --campagna infra_storage_archive_20261216 --gpu-ore 0 --script-stdin scripts/slurm/archive_stale_arrays_to_fast.sbatch -- --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=2 --mem=4G --time=02:00:00 --no-requeue '--export=ALL,FAST_MODE=copy,EXPECTED_SCRIPT_SHA256=05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd,EXPECTED_SHA=e9c1a9dc68eb6228521bb699e719d76800515327'

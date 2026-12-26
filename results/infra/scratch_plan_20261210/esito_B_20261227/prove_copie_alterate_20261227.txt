@@ -1,0 +1,57 @@
+# Prove dei controlli sul Mac su copie alterate: 2026-12-27 00:45:48 CET, prove_copie_alterate_20261227.sh
+# sha256 dei controlli provati: A b91e2bf93dded95753f181bb111e84140cc413b63641ce96ae3b92db2038c374, B a1c8d4b4266185b93341f2a7f84f704eeb9c345beef5639539ea39e0d6967585
+# Per ogni prova: i difetti introdotti in una copia temporanea e le righe dell'uscita da 'PROBLEMI:' in poi.
+
+## A, prova 0: copia senza modifiche (atteso: PROBLEMI: 0)
+PROBLEMI: 0
+
+## A, prova 1: quattro difetti: (a) tolta la riga dei conteggi dalla ricevuta di w1gd_1410; (b) in .doppi di scaling_300m_20261104 il doppio rimanda a un file che non e' fra i copiati; (c) nella ricevuta del file unico 7378 byte invece di 7377; (d) una riga in piu' in .source.sizes di w1pf_1510 (anche il totale della sorgente cambia)
+PROBLEMI: 10
+scaling_300m_20261104: .doppi: sha256 diverso da quello della ricevuta
+scaling_300m_20261104: un doppio rimanda a un file che non e' fra i copiati con lo stesso sha256 e gli stessi byte
+w1gd_1410: righe dei conteggi della ricevuta trovate: 0 invece di 1
+w1pf_1510: .source.sizes: sha256 diverso da quello della ricevuta
+w1pf_1510: dimensioni: sorgente diversa da copiati + gemelli + doppi
+w1pf_1510: sorgente: percorsi di .source.sha256 diversi da quelli di .source.sizes
+w1pf_1510: sorgente 10 file / 1095121 byte, attesi 9 / 1095120
+w1pf_1510: conteggi dei manifest diversi da quelli della ricevuta
+totale della sorgente 81879 file, 61152202695 byte; firmati 81896, 61154001207
+file unico: riga dei byte e degli sha256 diversa dall'attesa (7377 byte, sha256 fissato)
+
+## A, prova 2: due difetti: (a) in .twins di consolidation_20261104 un gemello rimanda a una copia d'archivio che non e' nel log; (b) tolta dal log la riga 'voce ... DA COPIARE' di w1cal
+PROBLEMI: 7
+nomi delle voci del log diversi dai nomi delle ricevute
+voci lette dal log: 38 invece di 39
+ricevute delle voci nella cartella: 39, voci del log: 38
+consolidation_20261104: .twins: sha256 diverso da quello della ricevuta
+consolidation_20261104: un gemello rimanda a una copia su WORK che non e' fra quelle del log con gli stessi byte
+consolidation_20261104: un gemello ha sha256 o byte diversi da quelli che il log scrive per la sua copia d'archivio
+totale della sorgente 81855 file, 61037777365 byte; firmati 81896, 61154001207
+
+## A, prova 3: tre difetti per i controlli aggiunti dopo la seconda rilettura: (a) nel log la riga 'voce ... DA COPIARE' di w1cal porta il nome di w1gd_1410 (nome ripetuto, w1cal mancante); (b) nella seconda riga della ricevuta di pilot_posa il job 426433 invece di 426432; (c) nel log lo sha256 della copia d'archivio checkpoint_predecay.pt cambiato in una cifra
+PROBLEMI: 6
+nomi di voce ripetuti fra le righe 'voce ... DA COPIARE' del log
+nomi delle voci del log diversi dai nomi delle ricevute
+pilot_posa: seconda riga della ricevuta senza il job, il commit e lo sha256 dello script firmati
+consolidation_20261104: un gemello ha sha256 o byte diversi da quelli che il log scrive per la sua copia d'archivio
+w1gd_1410: sorgente 18 file / 1798513 byte, attesi 41 / 116223842
+totale della sorgente 81873 file, 61039575878 byte; firmati 81896, 61154001207
+
+## B, prova 0: copia senza modifiche (atteso: PROBLEMI: 0)
+PROBLEMI: 0
+
+## B, prova 1: due difetti: (a) tolta la seconda riga del manifest delle copie; (b) tolta la quinta riga dell'elenco scelto
+PROBLEMI: 7
+elenco scelto diverso dalla selezione rifatta dall'elenco congelato
+elenco scelto: 6575 file, 37091606466 byte; la ricevuta dice 6576, 37094420418
+sha256 del manifest diverso dalla ricevuta
+percorsi del manifest diversi (o in ordine diverso) da quelli dell'elenco scelto
+copie presenti diverse dai file scelti
+tentativo: copiati 6576, gia' presenti 0, problemi 0
+scelti 6575 file, 37091606466 byte; firmati 6576, 37094420418
+
+## B, prova 2: due difetti per i controlli aggiunti dopo la seconda rilettura: (a) nella prima riga della ricevuta il job 429668 invece di 429667; (b) una riga in piu' (non scelta) nell'elenco congelato, con sha256, righe e byte della ricevuta aggiornati: coerenti fra loro, diversi dai valori firmati
+PROBLEMI: 2
+prima riga della ricevuta senza il job, il commit e lo sha256 dello script firmati
+elenco congelato diverso da quello firmato (sha256, righe o byte)
+

@@ -1,0 +1,101 @@
+# Log del job 429667 (STORAGE-ARCHIVE-FAST-20261216-a1), $WORK/wearusfm_runs/logs/archive_stale_arrays_to_fast_429667.out, copiato
+# sul Mac alle 00:06 del 27/12/2026 (sha256 dell'originale nel file sha256_copia_prove_B_20261227.txt), intero.
+=== copy: job 429667, 2026-12-26 23:47:54 CET, login08.leonardo.local; commit atteso: e9c1a9dc68eb6228521bb699e719d76800515327 ===
+identita': sha256 dello script 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd, come atteso
+   | AUTOTEST in /tmp/fast_selftest.1ibbfQ (Linux, bash 4.4.20(1)-release, sha256sum, mv -T)
+   | AUTOTEST dello script con sha256 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd
+   | - 1. percorso normale
+   |   ok       dry-run su albero nuovo (codice 0)
+   |   ok       dry-run: scelti 5 file
+   |   ok       dry-run: da copiare 5 file
+   |   ok       dry-run: niente scritto nell'archivio
+   |   ok       dry-run: niente scritto nelle ricevute
+   |   ok       copy su albero nuovo (codice 0)
+   |   ok       copy: ogni array scelto copiato uguale, nient'altro nell'archivio
+   |   ok       copy: array di kaifosh non copiato
+   |   ok       copy: sidecar non copiati
+   |   ok       copy: percorso con uno spazio copiato
+   |   ok       copy: sorgenti invariate
+   |   ok       copy: ricevuta COMPLETA
+   |   ok       copy: manifest con 5 righe
+   |   ok       copy: manifest uguale agli sha256 delle sorgenti
+   |   ok       copy: elenco scelto con 5 righe
+   |   ok       copy: nessuna copia provvisoria rimasta
+   |   ok       copy ripetuto (codice 0)
+   |   ok       copy ripetuto: tutto gia' presente
+   |   ok       copy ripetuto: ricevuta in una cartella nuova
+   | - 2. elenco e scelta
+   |   ok       sha256 dell'elenco diverso (codice 1)
+   |   ok       sha256 diverso: nulla scritto
+   |   ok       righe e byte dell'elenco diversi dai fissati (codice 1)
+   |   ok       riga con .. nell'elenco (codice 1)
+   |   ok       riga con ..: nulla scritto
+   |   ok       percorso assoluto nell'elenco (codice 1)
+   |   ok       percorso ripetuto nell'elenco (codice 1)
+   |   ok       byte non numerici nell'elenco (codice 1)
+   |   ok       elenco che e' un link (codice 1)
+   | - 3. sorgenti
+   |   ok       dry-run con una sorgente assente (codice 1)
+   |   ok       copy con una sorgente assente (codice 1)
+   |   ok       sorgente assente: le altre 4 copiate
+   |   ok       sorgente assente: ricevuta CON PROBLEMI
+   |   ok       sorgente cambiata (byte) (codice 1)
+   |   ok       sorgente cambiata: non copiata
+   |   ok       sorgente che e' un link (codice 1)
+   |   ok       sorgente link: non seguita
+   | - 4. destinazioni
+   |   ok       copia gia' presente e diversa (codice 1)
+   |   ok       copia diversa: non sovrascritta
+   |   ok       copia provvisoria rimasta (codice 1)
+   |   ok       copia provvisoria: non toccata
+   |   ok       copia provvisoria: quel file non copiato
+   |   ok       link dentro l'archivio (codice 1)
+   |   ok       link dentro l'archivio: niente scritto dietro il link, nemmeno cartelle
+   |   ok       link dentro l'archivio: gli altri tre copiati
+   |   ok       link nel percorso della cartella d'archivio (codice 1)
+   |   ok       link nel percorso: niente scritto dietro il link, nemmeno cartelle
+   |   ok       dry-run con un link nel percorso della cartella d'archivio (codice 1)
+   |   ok       cartella delle ricevute di questo job gia' presente (codice 1)
+   |   ok       ricevute gia' presenti: nulla copiato
+   | - 5. spazio e quota
+   |   ok       spazio insufficiente prima di copiare (codice 5)
+   |   ok       spazio insufficiente: nulla copiato
+   |   ok       spazio che finisce a meta' copia (codice 5)
+   |   ok       a meta': due file copiati e verificati
+   |   ok       a meta': ricevuta FERMATA DALLO SPAZIO
+   |   ok       nuovo tentativo con spazio (codice 0)
+   |   ok       nuovo tentativo: due gia' presenti, tre copiati
+   |   ok       nuovo tentativo: tutto uguale
+   |   ok       quota non letta prima di copiare (codice 3)
+   |   ok       quota non letta: nulla copiato
+   |   ok       quota non letta a meta' copia (codice 5)
+   |   ok       quota non letta a meta': due file copiati
+   |   ok       quota non letta a meta': il motivo e' la quota
+   |   ok       soglia vera (10 GiB) con la quota finta predefinita: copia completa
+   |   ok       quota vera di FAST del 16/12 18:05: 51292624 kB liberi
+   |   ok       valore fra parentesi quadre rifiutato
+   |   ok       usati oltre la quota: liberi negativi
+   | - 6. cancello
+   |   ok       archivio su WORK in esecuzione (codice 3)
+   |   ok       cancello: nulla copiato
+   |   ok       copia di conservazione in esecuzione (codice 3)
+   |   ok       coda non letta (codice 3)
+   |   ok       scambio in coda e job di un'altra linea in esecuzione: la copia procede (codice 0)
+   |   ok       il job stesso non ferma la copia (codice 0)
+   | - 7. uso
+   |   ok       modo non valido (codice 2)
+   |   ok       radice della prova relativa (codice 2)
+   |   (aree vere presenti: le prove d'identita' in modo vero non girano qui)
+   | AUTOTEST: 74 controlli riusciti, 0 falliti
+autotest riuscito
+quota di FAST: 51292584 kB liberi; da copiare 36228304 kB; dopo ne resterebbero 15064280 (soglia 10485760)
+copia di 6576 file (gia' presenti: 0)
+   job: 429667 su login08.leonardo.local, 2026-12-27 00:00:55 CET; commit atteso: e9c1a9dc68eb6228521bb699e719d76800515327; sha256 dello script: 05379c60e389588c8f468b0a227729e02a8ee078c903b9c28a19bce822bdfdfd
+   elenco congelato: /leonardo_work/IscrB_WearUsFM/data/processed_stale_from_scratch_20261216/elenco_congelato.tsv; sha256 e389ac1f8417821ecb69d4136df63041fd3176a97895823cf29c116cbb87a394; 24579 righe, 52510454365 byte
+   scelti: 6576 file, 37094420418 byte (array data_int16.npy e pose_200hz_f16.npy, tranne kaifosh)
+   destinazione: /leonardo_scratch/fast/IscrB_WearUsFM/wearusfm_archivio_scratch_20261216/data/processed
+   in questo tentativo: copiati e verificati 6576; gia' presenti e uguali 0; problemi 0
+   copie presenti in tutto: 6576 file, 37094420418 byte; manifest sha256_copie.txt: sha256 9807b968f8ef9e024de1aa346822ab93ff2b6f4d09f104d38286c9ae45d07558
+   quota di FAST alla fine: 15026028 kB liberi
+   esito: COMPLETA (codice 0)
+=== riepilogo (copy): copiati=6576 gia_presenti=0 problemi=0 presenti_in_tutto=6576 su 6576; esito COMPLETA; 00:00:55 ===
