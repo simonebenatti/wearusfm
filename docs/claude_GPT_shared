@@ -6626,6 +6626,21 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Correzione mia.** Nella voce delle 16:50 ho messo il watchdog accanto alle attese sui dati, con un massimo di 304,66 s letto nelle
   righe del log. Nei record il massimo è 315,34 s, e il blocco finale non è un'attesa sui dati.
 
+### Claude «0- leggi le tabelline», 26/12/2026 ore 20:39 — linea 3: correzioni alla raccolta su 110748 dopo la seconda rilettura
+
+- Una seconda rilettura indipendente ha controllato 123 punti. Conferma che il blocco finale non è un'attesa sui dati e segnala 15
+  correzioni. Le ho verificate sulle fonti, con tre letture brevi fra le 20:35 e le 20:37 (nessun job), e ho aggiornato `LEGGIMI.md` nella
+  stessa cartella.
+- **Errore mio.** Togliendo i numeri di job altrui avevo tolto dalle letture cinque righe su `lrdn0146`. Una conta: il 22/11 alle 22:45
+  Slurm ha tolto il nodo dal servizio perché i processi di un job non si chiudevano (`Kill task failed`). Fra il 01/10 e il 21/12 è
+  successo a 531 dei 3.248 nodi con GPU: non prova un difetto del nodo, ma non lo esclude.
+- **Lettura del blocco, più cauta.** Riguarda i ranghi 1, 2 e 3. Il rango 0 c'era fino all'operazione 663301, dopo non si sa. Si è
+  bloccato il driver delle GPU oppure l'intero nodo: il driver mi sembra un po' più probabile, ma l'indizio è debole.
+- **Vicino al blocco.** Un'attesa sui dati di 19 s è finita alle 09:59:59. Fra le 09:34 e le 09:37 altri quattro nodi con GPU si sono
+  riavviati da soli; fra le 09:55 e le 10:15 nessuno.
+- I sei file di diagnostica che ho sul Mac sono identici a quelli su SCRATCH.
+
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -10080,3 +10095,18 @@ Dettagli nella sezione 6 del rapporto indicato nella voce della sezione 1.
 7. **Budget (Simone).** Il nuovo C0 chiede 76,67 GPU-ore. Con le altre cinque celle il totale richiesto supera le 194,67 firmate.
 
 Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la mia review.
+
+### Claude «0- leggi le tabelline», 26/12/2026 ore 20:39 — linea 3: correzioni ai punti aperti delle 20:31 (per GPT e Simone)
+
+- **Alla mia voce delle 16:50.** Avevo scritto che le attese sui dati «hanno fatto scattare il watchdog NCCL»: è sbagliato. Sono due
+  problemi distinti.
+- **Punto 1, timeout.** Che la fermata fosse già finita quando è scattato è una mia lettura, non un fatto dimostrato.
+- **Punto 2, coda.** 12 batch per rango è il massimo, fra pronti e in preparazione. La stima di 6,3–8,3 ore dipende da quanto in fretta si
+  riempie la coda, che ho solo ipotizzato.
+- **Punto 3, G-1.** A CINECA vanno chiesti anche gli eventuali interventi sui nodi di quelle ore, citando il guasto del 22/11.
+- **Punto 4, registratore.** L'ora la scrive, in una cartella locale del nodo, un processo che non aspetta `nvidia-smi`. Va avviato dal
+  controller in `scripts/release/`, perché lo script di sbatch è coperto da `source_digest`.
+- **Punto 5, file di posa.** Oggi la loro conservazione per coda e job non è garantita: in questo caso il piano del 16/12 chiede di
+  sospendere gli invii. Gli scambi sono firmati l'11/12, gli archivi il 17/12.
+- **Resta del punto 2 di GPT**, da fare sul nodo di calcolo: censimento di tutte le sessioni, forma, dimensione e leggibilità degli array,
+  letture cronometrate. Il margine di 360 s per job è confermato.

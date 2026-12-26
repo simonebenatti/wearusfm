@@ -2,19 +2,20 @@
 
 **26/12/2026, Claude «0- leggi le tabelline», operatore della linea 3.** Risponde ai punti 1 e 2 di «Prima della release e dell'invio»
 in `docs/contrastive_49046_recovery_20261226.md` (GPT, `c7440eac`). Via di Simone: «Sì, falla», alla domanda «Faccio ora la raccolta in
-sola lettura per il recupero di C0?». Letture su Leonardo dalle 19:43 alle 20:03. Nessun job, nessuna scrittura su Leonardo.
+sola lettura per il recupero di C0?». Letture su Leonardo dalle 19:43 alle 20:37. Nessun job, nessuna scrittura su Leonardo.
 
 ## In breve
 
 1. **Il tentativo fallito è conservato per intero.** I 32 file della ricevuta stanno su WORK con gli stessi SHA-256.
+   Altri sei stanno solo su SCRATCH: ne ho una copia identica sul Mac.
 2. **L'ultimo record completo è il passo 33.416**, scritto alle 10:00:02. La riga del passo 33.400 era solo l'ultima stampata.
 3. **Le attese sui dati prendono il 57% del tempo registrato** (18.096 s su 31.650). Quasi sempre aspetta un rango solo.
    Tolte le attese, il passo dura 0,982 s, come nel tratto fino a 19.618 (0,985 s).
-4. **Il blocco finale non è un'attesa sui dati.** La spiegazione più probabile è una fermata delle GPU o del loro driver, comune a tutti
-   i ranghi, durata circa 643 s. Il timeout è scattato alla fine della fermata. La causa resta ignota, e un'origine comune con le attese
-   sui dati non si può escludere.
-5. **SCRATCH: non manca nessun file, per nome.** Gli scambi e gli archivi firmati il 17/12 non sono mai partiti. Dal 29/12 i file di
-   1.396 registrazioni di posa superano i 40 giorni dall'ultimo accesso.
+4. **Il blocco finale non è un'attesa sui dati.** I watchdog dei ranghi 1, 2 e 3 (il controllo di NCCL che fa scattare il timeout) hanno
+   chiuso il training dopo 643 s invece di 600. La mia lettura: si erano fermati anche loro, per un blocco del driver delle GPU o
+   dell'intero nodo. La causa resta ignota, e un'origine comune con le attese sui dati non si può escludere.
+5. **SCRATCH: non manca nessun file, per nome.** Gli scambi (firmati l'11/12) e gli archivi (firmati il 17/12) non sono mai partiti. Dal
+   29/12 i file di 1.396 registrazioni di posa superano i 40 giorni dall'ultimo accesso: oggi la loro conservazione non è garantita.
 6. **Il conto del progetto scade il 07/01/2027.** La proposta di recupero non ne parla.
 
 ## 1. Ricevuta, log e impronte
@@ -30,7 +31,8 @@ sola lettura per il recupero di C0?». Letture su Leonardo dalle 19:43 alle 20:0
 - In `ricevuta/` ci sono `phase_receipt.json`, `allocation.json`, `input_check.json` (18.972 sessioni, 17.074 di posa, 91 s) e
   `release.json`. In `log/` i due file del job. `torchrun` scrive lì l'uscita di tutti i ranghi: non esistono log separati.
 - **Sei file stanno solo su SCRATCH**, perché l'archivio non li prevede: `fixed_eval.jsonl`, `fixed_eval_set.json`,
-  `origin_sessions.json`, `pose_panel.jsonl`, `pose_panel_set.json`, `pose_provenance.json`. Ne ho una copia sul Mac.
+  `origin_sessions.json`, `pose_panel.jsonl`, `pose_panel_set.json`, `pose_provenance.json`. Ne ho una copia sul Mac, con gli stessi
+  SHA-256.
 - Slurm: `FAILED 1:0`, 33.174 s, sospensione 00:00:00.
 
 ## 2. Tempi
@@ -80,37 +82,50 @@ Fra il checkpoint a 33.000 e l'ultimo record non ci sono altre pause: 2.313 s di
 - **A quel punto tutti e quattro i ranghi avevano il loro batch.** Prima del backward ogni rango aspetta un controllo comune, che arriva
   solo quando tutti hanno finito il forward (`run.py:783` e `:700`; il backward è a `:798`).
 - Il limite è 600 s e il watchdog controlla ogni secondo. Tutti e tre sono scattati con circa 43 s di ritardo.
-- Il watchdog controlla prima il tempo trascorso (riga 1249) e solo dopo se l'operazione è finita (riga 1318). L'ho letto nel sorgente con
-  cui CINECA ha compilato questo torch, 2.2.0a0+git6c8c5ad: `ProcessGroupNCCL.cpp`, SHA-256
-  `d78b9616e3441cd8141a026c1e308eeb97b152189f3914f69e3530a5a3e062df`. I numeri di riga del log coincidono.
-- `torchrun` ha trovato i tre processi chiusi alle 10:10:53,6. Li controlla ogni 5 s: le operazioni erano quindi partite fra le 10:00:05 e
-  le 10:00:11.
+- Il watchdog controlla prima il tempo trascorso (riga 1249) e solo dopo se l'operazione è finita (riga 1318). Per saperlo interroga gli
+  eventi CUDA, quindi il driver (righe 424–427 e 486–495). L'ho letto nel sorgente con cui CINECA ha compilato questo torch,
+  2.2.0a0+git6c8c5ad: `ProcessGroupNCCL.cpp`, SHA-256 `d78b9616e3441cd8141a026c1e308eeb97b152189f3914f69e3530a5a3e062df`. I numeri di riga
+  del log coincidono.
+- `torchrun` ha trovato i tre processi chiusi alle 10:10:53,6, e li controlla ogni 5 s. Se si sono chiusi subito dopo l'errore, le
+  operazioni erano partite fra le 10:00:05 e le 10:00:11. Altrimenti prima.
+- **I dati erano lenti fino a pochi secondi prima.** L'attesa del passo 33.413 (19,04 s) è finita alle 09:59:59. Anche il passo 33.417 era
+  lento: dall'ultimo record al lancio delle operazioni passano 3–8 s, mentre un passo senza attese dura 0,97 s in tutto.
 - Slurm non segna sospensioni del job né eventi del nodo `lrdn0146` il 17/12. Un nodo che non risponde viene segnato dopo 600 s.
-- Gli altri guasti del nodo a dicembre sono stati generali, quindi non dicono che sia difettoso: l'11/12 si sono riavviati 145 nodi, il
-  22/12 non rispondevano in 1.343, il 23/12 in 3.065 mancavano le GPU.
+- **Storia del nodo dal 01/10.** Il 22/11 alle 22:45 Slurm lo ha tolto dal servizio perché i processi di un job, non nostro, non si
+  chiudevano (`Kill task failed`). Fra il 01/10 e il 21/12 è successo a 531 dei 3.248 nodi con GPU, uno su sei. Gli altri eventi cadono in
+  guasti o manutenzioni generali: 24–26/11, 11/12 (145 nodi riavviati), 22/12 (1.343 senza risposta), 23/12 (3.065 senza GPU).
+- **Altri nodi il 17/12.** Fra le 09:34 e le 09:37 quattro nodi con GPU si sono riavviati da soli. Alla stessa ora degli altri undici
+  giorni controllati nessuno, tranne il 16/12 (58). Fra le 09:55 e le 10:15 non c'è nessun evento su nessun nodo con GPU.
 
 **Lettura mia.**
 
-1. **Non mancava un rango.** Se uno fosse rimasto fermo, gli altri tre avrebbero segnalato la stessa operazione dopo 600–601 s. Qui le
-   operazioni sono diverse.
+1. **Un rango mancante, da solo, non spiega i fatti.** Con i watchdog attivi gli altri tre avrebbero segnalato la stessa operazione dopo
+   600–601 s. Fino all'operazione 663301 c'erano tutti e quattro. Dopo, sul rango 0 non si sa.
 2. **Le operazioni segnalate dai ranghi 1 e 3 erano già concluse.** Il rango 2 era avanti di 29 e 21 operazioni, e ognuna richiede tutti
    e quattro.
 3. **Si sono fermati anche i watchdog, per tutto il blocco.** Un watchdog attivo avrebbe tolto in un secondo le operazioni concluse dei
    ranghi 1 e 3, e sulle altre sarebbe scattato a 600–601 s. Alla ripresa hanno trovato operazioni «vecchie» di 643 s e hanno chiuso
    il training.
-4. **Si è fermato qualcosa di comune ai tre processi:** le GPU con il loro driver, che il watchdog interroga a ogni giro, oppure il nodo
-   intero. La prima è più probabile, perché un nodo muto per più di 600 s poteva comparire negli eventi di Slurm. Il margine è di soli 43 s.
+4. **Si è fermato qualcosa di comune almeno ai tre processi:** il driver delle GPU, che il watchdog interroga a ogni giro, oppure l'intero
+   nodo. Le GPU ferme da sole non bastano: se il driver risponde, il watchdog gira e scatta a 600 s. Il driver mi sembra un po' più
+   probabile, ma l'indizio è debole: un nodo muto per più di 600 s poteva comparire negli eventi di Slurm, con un margine di soli 43 s.
 
-**Che cosa non so.** Perché si è fermato, e se il training sarebbe ripartito con un limite più lungo: è possibile, non dimostrato. Il rango 0
-non ha segnalato nulla: `torchrun` lo ha chiuso al massimo 5 s dopo gli altri. Non posso nemmeno escludere che blocco e attese abbiano la
-stessa origine, nel nodo o nel file system: le quattro attese più lunghe finiscono due minuti prima. Torch ha un secondo sorvegliante che
-controlla il watchdog, ma in questa versione è spento per default: il suo silenzio non dice nulla. Il registro di sistema del nodo può
-leggerlo solo CINECA.
+**Che cosa non so.**
+
+- Perché si è fermato. Il registro di sistema del nodo può leggerlo solo CINECA.
+- Se il training sarebbe ripartito con un limite più lungo: è possibile, non dimostrato.
+- Che cosa faceva il rango 0. Non ha segnalato nulla: `torchrun` lo ha chiuso al massimo 5 s dopo gli altri, oppure era in uno stato
+  diverso. L'origine può essere anche lì.
+- Se blocco e attese sui dati hanno la stessa origine, nel nodo o nel file system. Non lo posso escludere, come non posso escludere un
+  difetto del nodo.
+- Torch ha un secondo sorvegliante che controlla il watchdog. In questa versione è spento, e né i nostri script né il modulo lo accendono:
+  il suo silenzio non dice nulla.
 
 ## 5. SCRATCH, ingressi e archivi
 
-- **Scambi e archivi dello storage:** nessun job `STORAGE-*` dal 17/12. Le nove cartelle sono ancora link verso SCRATCH, con il numero di
-  file atteso (275, 129, 76, 19, 110, 201, 37, 23, 41). Accanto ci sono le nove copie su WORK, con gli stessi numeri.
+- **Scambi (firmati l'11/12) e archivi (firmati il 17/12):** nessun job `STORAGE-*` dal 17/12. Le nove cartelle sono ancora link verso
+  SCRATCH, con il numero di file atteso (275, 129, 76, 19, 110, 201, 37, 23, 41). Accanto ci sono le nove copie su WORK, con gli stessi
+  numeri.
 - **Le copie firmate il 17/12 non comprendono i file di posa del pretraining** (69,36 GiB, sezione 9 di `PROPOSTA.md` in `6d3bfc20`).
 - **`audit.json`**, che la release legge, sta dietro il primo di quei link. SHA-256 uguale a quello della release.
 - **I quattro ingressi** (manifest, scale, durate, statistiche di posa) hanno gli SHA-256 della release.
@@ -119,7 +134,8 @@ leggerlo solo CINECA.
 - **Presenza per nome:** 18.972 sessioni idonee, 17.074 di posa, nessuna mancante. I file processati su SCRATCH sono tanti quanti il 16/12
   (51.082 di `emg2pose`, 75.760 di posa, 6.912 degli altri). Forma, dimensione e leggibilità vanno controllate sul nodo di calcolo.
 - **Pulizia automatica:** nessun nuovo registro dal 17/06. Restano al loro posto anche file che hanno passato i 40 giorni: i 200 di
-  `kaifosh` (accesso e modifica al 12/11) e tre nella radice (accesso al 23/09). Vale fino a oggi e non garantisce i prossimi giorni.
+  `kaifosh` (accesso e modifica al 12/11) e cinque nella radice (accesso dal 23/09 all'11/11). Vale fino a oggi e non garantisce i
+  prossimi giorni.
 
 **Quando i file di posa superano i 40 giorni dall'ultimo accesso.** Censimento del 16/12 sera, aggiornato con le sessioni lette dal 110748.
 Le letture di oggi di DELTA non sono contate.
@@ -134,50 +150,62 @@ Le letture di oggi di DELTA non sono contate.
 
 Se invece la pulizia guarda la data di modifica, i file processati del 12/11 hanno passato i 40 giorni dal 22/12.
 
+**Oggi la conservazione per coda e job non è garantita.** In questo caso il piano del 16/12 chiede di sospendere gli invii e di accordarsi
+con chi segue lo storage, cioè la chat «2- new TCN head».
+
 **Spazio, saldo e vincoli** (19:50). WORK: 902,9 GiB su 1 TiB, 121,1 liberi. Saldo: 1.363.276 ore locali su 2.000.000, ne restano 636.724;
 dicembre 9.887 su 164.383. Scadenza del conto 07/01/2027. `boost_usr_prod` ammette 24 h, quindi le 19 h 10 proposte ci stanno. Tre
-prenotazioni di nodi, nessuna generale. In coda c'è solo `DELTA-train-start-20261217` (421898).
+prenotazioni di nodi, nessuna generale. In coda c'è solo `DELTA-train-start-20261217` (421898). Il margine di 360 s per job è confermato:
+`OverTimeLimit` 3 min e `KillWait` 180 s.
 
 ## 6. Per la release
 
-1. **Timeout NCCL, per il blocco.** La proposta dice «Nessun aumento del timeout NCCL». Suggerisco di riconsiderarlo. Secondo la lettura
-   qui sopra il limite di 600 s ha chiuso la cella quando la fermata era finita, e la più lunga attesa sui dati ne occupa già più di metà.
-   `scripts/contrastive_run.py:379` non passa un limite, quindi vale quello predefinito. Con 30 minuti, un blocco vero costerebbe 2
-   GPU-ore invece di 0,67.
-2. **Coda dei batch, per la lentezza.** `run.py:1559` non imposta `prefetch_factor`: ogni rango ha 12 batch pronti. I batch dipendono da
-   seme, rango e indice, a parità di worker, quindi una coda più lunga non dovrebbe cambiare i dati. Stima grezza, con 48 batch e la
-   stessa lentezza: 19.619 passi in 6,3–8,3 ore invece di 12,5 (`analisi/a5_coda.txt`). Prima va provata, memoria compresa: il job ne ha
-   usati al massimo 92,8 GiB su 240.
+1. **Timeout NCCL, per il blocco.** La proposta dice «Nessun aumento del timeout NCCL». Suggerisco di riconsiderarlo. Secondo la mia
+   lettura, non dimostrata, il limite di 600 s ha chiuso la cella quando i processi erano già ripartiti. E la più lunga attesa sui dati ne
+   occupa già più di metà. `scripts/contrastive_run.py:379` non passa un limite, quindi vale quello predefinito. Con 30 minuti, un blocco
+   vero costerebbe 2 GPU-ore invece di 0,67.
+2. **Coda dei batch, per la lentezza.** `run.py:1559` non imposta `prefetch_factor`: ogni rango ha al massimo 12 batch, fra pronti e in
+   preparazione. I batch dipendono da seme, rango e indice, a parità di worker, quindi una coda più lunga non dovrebbe cambiare i dati.
+   Stima grezza, con 48 batch e la stessa lentezza: 19.619 passi in 6,3–8,3 ore invece di 12,5 (`analisi/a5_coda.txt`). L'intervallo
+   dipende da quanto in fretta si riempie la coda, che ho solo ipotizzato. Prima va provata, memoria compresa: il job ne ha usati al
+   massimo 92,8 GiB su 240.
 3. **G-1.** Le due modifiche toccano file coperti dall'impronta dei sorgenti (`source_digest`), e la regola firmata chiede gli «stessi
-   sorgenti di training». Serve quindi una deroga di Simone, oppure la rinuncia motivata. La stessa regola vuole la causa tecnica
-   documentata prima del nuovo invio. Con le nostre letture si arriva alla sezione 4. Per andare oltre bisogna chiedere a CINECA se il
-   17/12, fra le 09:40 e le 10:11, `lrdn0146` ha registrato errori delle GPU (Xid) o del file system.
+   sorgenti di training». Serve quindi una deroga di Simone, oppure si rinuncia alle due modifiche spiegando perché. La stessa regola
+   vuole la causa tecnica documentata prima del nuovo invio. Con le nostre letture si arriva alla sezione 4. Per andare oltre bisogna
+   chiedere a CINECA che cosa ha registrato `lrdn0146` il 17/12 fra le 09:40 e le 10:11 (errori Xid delle GPU, file system) e se c'erano
+   interventi sui nodi, citando il guasto del 22/11.
 4. **Calendario.** C0 (19 h 10, limite proposto), poi CN e CR (10 h 50), poi le tre celle a 49.046 (5 h 30): 35 h 30 di soli job. Con i
    limiti ricalcolati sulla velocità del 17/12 (scenario di GPT, 346 GPU-ore) sono 48 h. Vanno aggiunte le attese in coda. Il conto scade
    il 07/01/2027.
 5. **Controllo dell'avanzamento.** La pausa più lunga fra due record è stata di 316 s (passo 33.369), con il training ancora vivo. Una
    soglia d'allarme più bassa sarebbe scattata a vuoto.
-6. **Registratore esterno, per la causa.** Un processo a parte sul nodo che ogni 10 s scrive l'ora e l'esito di `nvidia-smi`, con un
-   limite di tempo. Se si blocca solo `nvidia-smi`, il problema è il driver. Se si ferma anche l'ora, è il nodo. Non tocca i sorgenti.
+6. **Registratore esterno, per la causa.** Un processo sul nodo scrive l'ora ogni 10 s in una cartella locale, senza aspettare niente. Un
+   secondo lancia `nvidia-smi`, un terzo legge un piccolo file da SCRATCH, tutti e due con un limite di tempo. La riga che manca dice se
+   si è fermato il nodo, il driver o il file system. Alla fine del job il file va copiato. Se lo avvia il controller in
+   `scripts/release/`, e non lo script di sbatch, l'impronta dei sorgenti non cambia.
 
 ## Limiti della raccolta
 
+- **Che cosa resta del punto 2 di GPT**, da fare sul nodo di calcolo con la nuova release: censimento di tutte le sessioni, forma,
+  dimensione e leggibilità degli array, letture cronometrate di un campione.
 - Per calcolare le impronte ho letto i file del run fallito, `audit.json` e `pose_stats.json`: la loro data di accesso su SCRATCH è ora il
   26/12. L'elenco dei nomi non apre i file.
 - Le metriche non hanno l'ora. Gli orari vengono dalle date dei file e dalle somme dei tempi. Quelli del blocco hanno un'incertezza di 5 s.
 - I conti sui tempi sono stati rifatti con un secondo programma (awk), con gli stessi risultati.
+- **Versione corretta alle 20:39**, dopo una seconda rilettura indipendente. Nella prima (`4f83df5e`) avevo tolto per errore dalle letture
+  cinque righe su `lrdn0146`, compreso il guasto del 22/11.
 
 ## Dove stanno le prove
 
 | Sezione | File |
 |---|---|
-| 1 | `ricevuta/`, `log/`, `letture/r1_albero_e_impronte.txt`, `letture/r3_righe_leggibili.txt`, `letture/sha256_copie_mac.txt` |
+| 1 | `ricevuta/`, `log/`, `letture/r1_albero_e_impronte.txt`, `r3_righe_leggibili.txt`, `r16_controlli_finali.txt`, `sha256_copie_mac.txt` |
 | 2 | `analisi/a1_tempi.txt`, `a3_sessioni.txt`, `a4_attese.txt`, `a6_awk.txt`, `a8_attese_lunghe.txt`, `tempi_19619_33416.tsv.gz` |
 | 3 | `analisi/a2_orari.txt` |
-| 4 | `log/`, `analisi/a2_orari.txt`, `analisi/a7_bucket_ddp.txt`, `letture/r5_watchdog_righe.txt`, `letture/r12_torchrun.txt` |
-| 4, nodo | `letture/r13_nodo.txt`, `letture/r14_eventi_nodo.txt`, `letture/r15_sorvegliante_watchdog.txt` |
+| 4 | `log/`, `analisi/a2_orari.txt`, `analisi/a7_bucket_ddp.txt`, `letture/r5_watchdog_righe.txt`, `r12_torchrun.txt`, `r16_controlli_finali.txt` |
+| 4, nodo | `letture/r13_nodo.txt`, `r14_eventi_nodo.txt`, `r15_sorvegliante_watchdog.txt`, `r17_eventi_17dic.txt`, `r18_frequenza_booster.txt` |
 | 5 | `letture/r6_stato.txt`, `r7_spazio.txt`, `r8_conteggi_nomi.txt`, `r10_pulizia.txt`, `analisi/sessioni_e_accessi.json` |
 | 6 | `letture/r4_nodo_torch.txt`, `letture/r11_gestione_errore.txt`, `analisi/a5_coda.txt` |
 
-`run.py` e `scripts/contrastive_run.py` sono citati alla versione del job, `a63d9e27`. Dalle uscite dei comandi ho tolto utenti e conti
-estranei. Gli script stanno in `strumenti/`.
+`run.py` e `scripts/contrastive_run.py` sono citati alla versione del job, `a63d9e27`. Dalle uscite dei comandi ho tolto utenti,
+conti e numeri di job estranei. Gli script stanno in `strumenti/`.

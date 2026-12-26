@@ -1,0 +1,40 @@
+# conteggi su tutti i nodi lrdn, anche senza GPU; sui soli nodi con GPU vedi r18_frequenza_booster.txt
+# 2026-12-26 20:35:30 CET
+## variabili NCCL_* e TORCH_* dopo il caricamento del modulo
+NCCL_LIB=/leonardo/prod/spack/5.2/install/0.21/linux-rhel8-icelake/gcc-12.2.0/nccl-2.19.1-1-jkeugo3m3m5qel3q3xffnj2nzqmkuump/lib
+NCCL_INCLUDE=/leonardo/prod/spack/5.2/install/0.21/linux-rhel8-icelake/gcc-12.2.0/nccl-2.19.1-1-jkeugo3m3m5qel3q3xffnj2nzqmkuump/include
+NCCL_INC=/leonardo/prod/spack/5.2/install/0.21/linux-rhel8-icelake/gcc-12.2.0/nccl-2.19.1-1-jkeugo3m3m5qel3q3xffnj2nzqmkuump/include
+TORCH_HOME=/leonardo_scratch/fast/IscrB_WearUsFM/torch
+NCCL_HOME=/leonardo/prod/spack/5.2/install/0.21/linux-rhel8-icelake/gcc-12.2.0/nccl-2.19.1-1-jkeugo3m3m5qel3q3xffnj2nzqmkuump
+fine elenco
+## 17/12, 00:00-12:00: nodi distinti per ora e motivo
+05h Epilog error : Not responding: 3
+05h Kill task failed  : Not responding: 2
+05h Node unexpectedly rebooted: 1
+05h Prolog error : Not responding: 2
+06h Node unexpectedly rebooted: 2
+06h Not responding: 1
+07h Not responding: 1
+09h Node unexpectedly rebooted: 7
+10h Not responding: 1
+11h Prolog error: 4
+## 17/12, 09:30-10:30: ora di ogni evento, senza nomi dei nodi
+      1 09:34:38 DOWN Node unexpectedly rebooted
+      3 09:35:00 DOWN Node unexpectedly rebooted
+      1 09:35:27 DOWN Node unexpectedly rebooted
+      1 09:36:40 DOWN Node unexpectedly rebooted
+## 16/12: riavvii improvvisi per ora (nodi distinti)
+05h 24
+06h 36
+10h 61
+12h 1
+13h 118
+14h 71
+15h 27
+21h 1
+## 17/12: riavvii improvvisi per ora (nodi distinti)
+05h 1
+06h 2
+09h 7
+15h 7
+# fine 20:35:32

@@ -1,0 +1,31 @@
+# 2026-12-26 20:35:00 CET
+## impronte su SCRATCH
+de09b6d2fe731659ce6bf22c6582cf2e5b91da4d1f91e178ca322f4ddeae155f  fixed_eval_set.json
+9529baa1432fe5b19d0b1b939833e529c73ee4dbe3addee6a32206e3771a0ad7  pose_panel_set.json
+0463d2b9ac3cc49abf1667e91ff9594581dc623997a8318b1b9a457c8a03322e  pose_provenance.json
+9853227f056e2f591eebc09d7de7aa7b154087ef1a49d081c10f3b71a6a3e3fa  pose_panel.jsonl
+## tempi di Slurm
+KillWait                = 180 sec
+OverTimeLimit           = 3 min
+SlurmdTimeout           = 600 sec
+UnkillableStepTimeout   = 120 sec
+## variabili del modulo cineca-ai/4.3.0 (NCCL, TORCH, CUDA)
+righe 24
+module		load nccl/2.19.1-1--gcc--12.2.0-cuda-12.1
+fine elenco
+## d78b9616e3441cd8141a026c1e308eeb97b152189f3914f69e3530a5a3e062df
+424: bool ProcessGroupNCCL::WorkNCCL::isCompleted() {
+425:   checkAndSetException();
+426:   return exception() || finishedGPUExecutionInternal();
+427: }
+486: bool ProcessGroupNCCL::WorkNCCL::finishedGPUExecutionInternal() const {
+487:   for (const auto i : c10::irange(devices_.size())) {
+488:     // Checking the work's corresponding CUDA events' status
+489:     if (!(*ncclEndEvents_)[i].query()) {
+490:       return false;
+491:     }
+492:   }
+493: 
+494:   return true;
+495: }
+# tolti qui i conteggi dei guasti su tutti i nodi lrdn, anche senza GPU: quelli usati sono in r18_frequenza_booster.txt
