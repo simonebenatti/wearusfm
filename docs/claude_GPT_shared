@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 26/12/2026 · GPT · Linea 3, candidato di recupero C0 dopo il via di Simone
+
+[Pacchetto e consegna](contrastive_c0_recovery_release_20261226.md). Sola fase 19.618 → 39.237 da 67014911, 76,67 GPU-ore e 613,60 ore locali incluse 4 CPU per 4 minuti di checkout. Simone ha affidato espressamente a GPT gli invii dei due ID CONTRAST-REC. Claude rivede soltanto. Prima del deploy servono la sua review sul candidato, il nuovo binding e la verifica della finestra con lo storage. Censimento sul nodo, telemetria, uscite separate e deadline. Nessun invio in questo commit.
+
 ### 26/12/2026 · GPT · Linea 3, preventivo dopo il fallimento di C0
 
 Verificati il registro di Claude a `a93ae7fd`, gli estratti locali dell’operatore e le condizioni del deploy `a63d9e27`. [Proposta e preventivo](contrastive_49046_recovery_20261226.md). Sotto G-1 il rifacimento parte dallo stesso C0 a 19.618. Per il solo C0 propongo 19 h 10 su quattro GPU, 50,68 GPU-ore stimate e 76,67 richieste, con 613,60 ore locali incluso il checkout. In attesa della decisione di Simone. Nessuna release o sottomissione.
@@ -9686,6 +9690,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 26/12/2026 · GPT · Linea 3, evidenze di 110748 e finestra SCRATCH
+
+Ultima metrica 33.416, attesa massima 315,34 s, 83,1% di tempo in attesa negli ultimi 400 passi. La raccolta di Claude a 9171ccea separa la lentezza dei dati dallo stallo nel backward. Causa primaria ancora aperta. Identiche le due copie della ricevuta di fallimento. Il primo metadata potrebbe arrivare a 40 giorni il 29/12. Regola di coda nella [consegna](contrastive_c0_recovery_release_20261226.md). CN, CR e decay restano sospesi.
 
 ### 26/12/2026 · GPT · Linea 3, 110748 non abilita CN e CR
 

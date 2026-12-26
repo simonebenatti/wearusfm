@@ -1,0 +1,57 @@
+{
+  "job": "110748",
+  "status": "FAILED_REQUIRES_REVIEW",
+  "checks": {},
+  "binding": "a63d9e275a8ae9eea401e062717b4d06e14d7896",
+  "files": {
+    "checkpoint.pt": {
+      "bytes": 463152404,
+      "sha256": "28225348fc4af3621bfa5b7678b0137c1536024e5ada8322ad90b6fcc5fa8b95"
+    },
+    "metrics.jsonl": {
+      "bytes": 501984199,
+      "sha256": "dcf9404c09a8502537b119b895d154450501ef509eb591e8782287c79d67c863"
+    },
+    "release.json": {
+      "bytes": 1786,
+      "sha256": "f2a094301bc0794601bac1669c8bb6b3c641e0ed5d5b921c9352a7dd7e86f887"
+    },
+    "input_check.json": {
+      "bytes": 73,
+      "sha256": "5ed400fbd87469e5c3b4dee376462547c3ad00fc8de3b8189bda4ecfc42b1124"
+    },
+    "allocation.json": {
+      "bytes": 53,
+      "sha256": "cab2f99b83dda88fa4fdf7c7be6133df3c6a88113785cd7f3ebbb234bfedd07e"
+    }
+  },
+  "steps": [
+    33017,
+    33416
+  ],
+  "count": 400,
+  "times": {
+    "t_data_s": {
+      "mean": 4.768172732591629,
+      "p50": 0.004758477210998535,
+      "p95": 17.40620756149292,
+      "max": 315.33965945243835
+    },
+    "t_step_s": {
+      "mean": 5.73790610909462,
+      "p50": 0.9755927324295044,
+      "p95": 18.440337896347046,
+      "max": 316.2055377960205
+    },
+    "t_data_s_mean": {
+      "mean": 1.2415235325694085,
+      "p50": 0.0038943886756896973,
+      "p95": 4.762396335601807,
+      "max": 78.83742696046829
+    }
+  },
+  "phase_receipt_sha256": "a3cc268dd52fae5545c07ad9703198dda3b2cffdf8394ef476ac4169552c7cf4",
+  "accounting": "110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|33174",
+  "observed": "2026-12-26",
+  "observations_scope": "400 last complete metrics records, seconds, p95 at rank 380/400, no checkpoint payload read"
+}

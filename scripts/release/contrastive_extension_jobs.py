@@ -49,7 +49,10 @@ def inventory():
 def verify_sources():
     observed = inventory()
     if read(INVENTORY) != observed:
-        raise ValueError("extension source, recipe or budget inventory changed")
+        # The replacement has its own complete control inventory. The scientific
+        # source digest and every recipe must still match the December 16 set.
+        from release.c0_review import check_inventory
+        check_inventory(observed)
     return observed["current"]["source_sha256"]
 
 
@@ -253,6 +256,9 @@ def release_for(arm, end, signed, preparation_s=0):
 
 
 def validate_extension_release(release, budget_path, time_limit_s):
+    if "recovery_campaign" in release:
+        from release.c0_recovery import validate_release
+        return validate_release(release, budget_path, time_limit_s)
     signed = binding.require_binding()
     if (ROOT != CHECKOUT or os.environ.get("EXPECTED_SHA") != signed["deployment_commit"]
             or budget_path != BUDGET or release["time_limit_s"] != time_limit_s
@@ -283,13 +289,13 @@ def runner_args(arm, end, signed, control, out, preparation_s=0):
     return old.runner_args(history, config_path, path, out, release, BUDGET)
 
 
-def check_final(out, arm, end, release):
+def check_final(out, arm, end, release, *, checkout=None):
     import torch
     from wearusfm.training.pairing import state_sha256
 
     old.checked_checkpoint(out, arm, end, release)
     summary = read(out / "summary.json")
-    if summary["code"] != {"sha": release["deployment_commit"], "dir": str(CHECKOUT)}:
+    if summary["code"] != {"sha": release["deployment_commit"], "dir": str(CHECKOUT if checkout is None else checkout)}:
         raise ValueError("summary from a different checkout")
     rolling = torch.load(str(out / "checkpoint.pt"), map_location="cpu", mmap=True, weights_only=False)
     named = torch.load(str(out / SNAPSHOT[end]), map_location="cpu", mmap=True, weights_only=False)

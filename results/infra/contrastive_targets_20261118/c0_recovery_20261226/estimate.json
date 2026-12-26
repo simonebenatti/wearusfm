@@ -1,0 +1,83 @@
+{
+  "scope": "contrastive-c0-recovery-20261226",
+  "snapshot": "2026-12-26",
+  "proposal_commit": "c7440eace6c894e319782ae5b6287926569ab428",
+  "source_sha256": {
+    "extension_recovery_20261226/evidence.json": "9c6f8fd2a10c46008b49afc46b4ba5073a4a311b86b75e63eb12a740978a99f2",
+    "extension_recovery_20261226/estimate.json": "953b0d9f8fa3307f28a8f6c6618c9ece46e5f75b3da2faaeb2a25db0a217f935",
+    "extension_49046_20261216/estimate.json": "513494994216da14a53f558bf21b4df34497a67cc1c65d9b940dc4795d116039",
+    "training_proposal_20261202/estimate.json": "0880c156947e2e364a9604d37a556af1c3df2364b5140b125748e611fce04b46"
+  },
+  "operator_record": "a93ae7fd6786e6c96f0623aac3e716cb8395e44d",
+  "observed_elapsed_s": 32040,
+  "observed_update_intervals": 13781,
+  "previous_attempt_and_replacement": {
+    "checkout_job": 110551,
+    "checkout_elapsed_s": 46,
+    "failed_job": 110748,
+    "failed_elapsed_s": 33174,
+    "consumed": {
+      "gpu_h": 36.86,
+      "core_h": 294.931111
+    },
+    "original_requests_used_ids": {
+      "gpu_h": 43.666667,
+      "core_h": 349.6
+    },
+    "unused": {
+      "gpu_h": 6.806667,
+      "core_h": 54.668889
+    },
+    "consumed_plus_request": {
+      "gpu_h": 113.526667,
+      "core_h": 908.531111
+    },
+    "sum_of_requested": {
+      "gpu_h": 120.333333,
+      "core_h": 963.2
+    }
+  },
+  "checkout": {
+    "wall_s": 240,
+    "cpu": 4,
+    "mem_gib": 2
+  },
+  "cells": {
+    "C0-39237": {
+      "start": 19618,
+      "end": 39237,
+      "updates": 19619,
+      "reference": "110748",
+      "observed_s_per_update": 2.324940134968435,
+      "benchmark_s_per_update": 1.3230032784243424,
+      "projection_s": 45613.001,
+      "projection": {
+        "gpu_h": 50.681112,
+        "core_h": 405.448893
+      },
+      "minimum_trainer_s": 45614,
+      "wall_s": 69000,
+      "trainer_limit_s": 68700,
+      "requested": {
+        "gpu_h": 76.666667,
+        "core_h": 613.333333
+      }
+    }
+  },
+  "training_projection": {
+    "gpu_h": 50.681112,
+    "core_h": 405.448893
+  },
+  "requested": {
+    "gpu_h": 76.666667,
+    "core_h": 613.6
+  },
+  "accounting_margin": {
+    "gpu_h": 0.4,
+    "core_h": 3.6
+  },
+  "envelope": {
+    "gpu_h": 77.066667,
+    "core_h": 617.2
+  }
+}
