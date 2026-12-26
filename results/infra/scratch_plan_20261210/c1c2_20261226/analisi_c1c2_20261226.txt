@@ -1,0 +1,53 @@
+# analisi_c1c2_20261226.py (26/12/2026): array di emg2pose ed emg2pose_pose per split del manifest manifest_v1_1_nested_1, dalla
+# lettura _e del 26/12 alle 21:54:56 (login07) e, per confronto, da quella del 16/12 alle 18:12. Solo conteggi.
+testata della lettura del 16/12: # Letture su Leonardo (sola lettura), 2026-12-16 18:12:36 CET, nodo login07 | ## emg2pose: fine in 181 s | ## emg2pose_pose: fine in 33 s
+testata della lettura nuova: # Letture su Leonardo (sola lettura), 2026-12-26 21:54:56 CET, nodo login07 | ## emg2pose: fine in 26 s | ## emg2pose_pose: fine in 28 s
+
+== file per cartella: 16/12 sera e lettura nuova
+emg2pose       16/12: 51082 file (25253 array, 25829 altri); ora: 51082 file (25253 array, 25829 altri); spariti 0 (0 array), nuovi 0 (0 array)
+               file presenti in tutte e due con byte diversi: 0
+emg2pose_pose  16/12: 75760 file (25253 array, 50507 altri); ora: 75760 file (25253 array, 50507 altri); spariti 0 (0 array), nuovi 0 (0 array)
+               file presenti in tutte e due con byte diversi: 0
+
+== lettura nuova
+split                 tipo     totale 12/11 (B)     dopo  esp. 12-29  esp. 01-01  esp. 01-07  esp. 01-14  esp. 01-25
+pretraining           EMG      61.650     0.000   61.650       4.013       5.107       5.107      10.992      24.033
+pretraining           posa      7.708     0.000    7.708       0.513       0.679       0.679       1.402       3.095
+pretraining (peso 0)  EMG       0.100     0.000    0.100       0.098       0.098       0.098       0.098       0.100
+pretraining (peso 0)  posa      0.013     0.000    0.013       0.013       0.013       0.013       0.013       0.013
+test                  EMG      28.950     0.818   28.132      21.164      21.164      21.164      21.164      28.132
+test                  posa      3.620     2.708    0.911       0.040       0.040       0.040       0.040       0.911
+totale esposto                                       25.841      27.101      27.101      33.709      56.284
+array con ultimo accesso dopo il 12/11 e PRIMA della soglia (00:00), per split e tipo: numero e GiB
+split                 tipo             < 11-20           < 11-23           < 11-28           < 11-29           < 12-01
+pretraining           EMG       1366     4.013    1722     5.107    1722     5.107    1722     5.107    2916     8.843
+pretraining           posa      1396     0.513    1827     0.679    1827     0.679    1827     0.679    2957     1.121
+pretraining (peso 0)  EMG         61     0.098      61     0.098      61     0.098      61     0.098      61     0.098
+pretraining (peso 0)  posa        62     0.013      62     0.013      62     0.013      62     0.013      62     0.013
+test                  EMG       5884    21.164    5884    21.164    5884    21.164    5884    21.164    5884    21.164
+test                  posa        88     0.040      88     0.040      88     0.040      88     0.040      88     0.040
+totale                          8857    25.841    9644    27.101    9644    27.101    9644    27.101   11968    31.280
+array letti dopo il 12/11, numero per giorno di ultimo accesso (tutti gli split)
+  2026-11-16: 88, 2026-11-19: 8769, 2026-11-21: 2, 2026-11-22: 785, 2026-11-29: 2324, 2026-12-05: 1377, 2026-12-16: 12005, 2026-12-17: 17455, 2026-12-26: 1339
+
+== lettura del 16/12 sera (per confronto)
+split                 tipo     totale 12/11 (B)     dopo  esp. 12-29  esp. 01-01  esp. 01-07  esp. 01-14  esp. 01-25
+pretraining           EMG      61.650     0.000   61.650       4.013      10.424      10.424      23.643      61.650
+pretraining           posa      7.708     0.000    7.708       0.513       1.374       1.374       2.994       7.708
+pretraining (peso 0)  EMG       0.100     0.000    0.100       0.098       0.098       0.098       0.098       0.100
+pretraining (peso 0)  posa      0.013     0.000    0.013       0.013       0.013       0.013       0.013       0.013
+test                  EMG      28.950     0.818   28.132      21.164      21.164      21.164      21.164      28.132
+test                  posa      3.620     2.708    0.911       0.040       0.040       0.040       0.040       0.911
+totale esposto                                       25.841      33.113      33.113      47.953      98.513
+array con ultimo accesso dopo il 12/11 e PRIMA della soglia (00:00), per split e tipo: numero e GiB
+split                 tipo             < 11-20           < 11-23           < 11-28           < 11-29           < 12-01
+pretraining           EMG       1366     4.013    3428    10.424    3428    10.424    3428    10.424    5837    18.166
+pretraining           posa      1396     0.513    3611     1.374    3611     1.374    3611     1.374    5883     2.289
+pretraining (peso 0)  EMG         61     0.098      61     0.098      61     0.098      61     0.098      61     0.098
+pretraining (peso 0)  posa        62     0.013      62     0.013      62     0.013      62     0.013      62     0.013
+test                  EMG       5884    21.164    5884    21.164    5884    21.164    5884    21.164    5884    21.164
+test                  posa        88     0.040      88     0.040      88     0.040      88     0.040      88     0.040
+totale                          8857    25.841   13134    33.113   13134    33.113   13134    33.113   17815    41.771
+array letti dopo il 12/11, numero per giorno di ultimo accesso (tutti gli split)
+  2026-11-16: 88, 2026-11-19: 8769, 2026-11-21: 2, 2026-11-22: 4275, 2026-11-29: 4681, 2026-12-02: 6, 2026-12-05: 3286, 2026-12-16: 23037
+

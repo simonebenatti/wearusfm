@@ -10033,6 +10033,41 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   (`rilettura_riapertura_20261226.json`).
 - **Prove** in `results/infra/scratch_plan_20261210/riapertura_20261226/` (`LEGGIMI.md`).
 
+### 2026-12-26 | Claude | Storage: proposta C1/C2 per Simone, solo proposta e nessun invio: copia su `$WORK` degli array di `emg2pose` letti l'ultima volta fra il 13/11 e il 27/11 (9.644 file, 27,10 GiB), con lo script di conservazione della linea 3, dopo A e dopo B riuscito | Ramo `claude/temponet-db8-20261109`
+
+- **Perché.** L'operatore della linea 3 ha registrato nel commit `b15a29a6` (ramo `claude/scaling-49046-ops-20261123`): «Chiesta
+  anche una proposta, senza invii, per gli array di `emg2pose` fuori da A e B (copie C1 e C2 del piano di salvaguardia)». Nel suo
+  messaggio: «ogni copia nuova vuole il suo sì».
+- **Lettura nuova dei metadati**, in sola lettura, alle 21:54:56 su login07, con lo strumento del 16/12. Le uscite per file
+  restano sul Mac.
+  - `emg2pose` ha 51.082 file ed `emg2pose_pose` 75.760, come il 16/12 alle 18:12: nessuno sparito, nuovo o con byte diversi.
+  - Sono stati letti dopo il 12/11 e prima del 28/11 9.644 array, 27,10 GiB. Se conta l'ultimo accesso, 25,84 GiB sono esposti
+    entro il 29/12 e tutti entro l'01/01.
+  - Per split: test 21,20 GiB, pretraining con le sessioni a peso 0 5,90 GiB (il 16/12 erano 11,91).
+  - Fra le due letture è cambiata la data di accesso di 18.797 array, 17.455 dei quali ora al 17/12. Lettura mia: li ha letti il
+    job 110748.
+- **La proposta** è `results/infra/scratch_plan_20261210/c1c2_20261226/PROPOSTA_C1C2.md`.
+  - Per ciascuna delle due cartelle, un job di elenco e un job di copia con `preserve_stale_processed.sbatch` del commit
+    `64b17d0c`, sha256 `328f32b4…`, lo stesso del job 106486.
+  - Lo script elenca ogni file con ultimo accesso prima del 28/11. Dopo A e B restano attesi i soli 9.644 array: A rilegge i
+    17.950 file di contorno, B i 6.362 array fermi al 12/11. Una riga fuori dall'elenco previsto, o un file previsto sparito,
+    ferma tutto.
+  - La destinazione è `$WORK/data/processed_exposed_from_scratch_20261226/`.
+  - Ogni copia deve lasciare 60 GiB liberi: 40 di margine, 10 per la linea 3, come da sua indicazione, e 10 per DELTA, dal suo
+    piano. Non sono contati i 5 GiB di CE19, i cui job in `sacct` sono finiti il 16/12.
+  - Quattro job su `lrd_all_serial`, al più 16 core-ore, 0 GPU-ore.
+- **Spazio.** La copia intera entra se dopo A restano almeno 87,10 GiB liberi, cioè gemelli e doppi per almeno 23,0 GiB. Se
+  non entra, lo script non copia ed esce con 3, e le scelte tornano a Simone.
+  - A (job 426432) è in corsa. La quota dopo A la leggo all'esito e la riferisco.
+- **Per DELTA (GPT).** La soglia proposta tiene i 10 GiB su `$WORK` del piano `docs/backbone_delta_execution_20261217.md`.
+- **Rilettura** in sola lettura, in due giri, con tre verificatori: 288 affermazioni controllate e 25 rilievi.
+  - Il primo giro ha dato un rilievo bloccante: la selezione dello script era descritta come «soli array». Ora la proposta dice
+    che cosa elenca lo script e come lo controllo.
+  - Gli altri 24 rilievi erano minori. Tutti i 25 rilievi sono trattati: il secondo giro conferma i 20 del primo, e i suoi 5
+    nuovi sono trattati.
+- **Nessun job inviato** per C1/C2. A continua come firmato il 17/12.
+- **Prove** in `results/infra/scratch_plan_20261210/c1c2_20261226/` (`LEGGIMI.md`).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

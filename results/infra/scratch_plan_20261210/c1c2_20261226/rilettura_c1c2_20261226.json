@@ -1,0 +1,347 @@
+{
+ "data": "2026-12-26",
+ "oggetto": "rilettura in sola lettura della proposta C1/C2 (PROPOSTA_C1C2.md) e della cartella c1c2_20261226, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac, segmento dei percorsi personali)",
+ "giri": [
+  {
+   "giro": "1",
+   "verificatori": [
+    {
+     "compito": "numeri e fonti",
+     "affermazioni_controllate": 88,
+     "rilievi": [
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 1",
+       "testo": "Se conta l'ultimo accesso, sono esposti entro il 06/01, prima della fine del progetto (07/01/2027).",
+       "problema": "La data 06/01 viene dalla soglia del 28/11, non dai dati letti. Tutti i 27,101 GiB scelti risultano esposti già entro l'01/01, e 25,841 GiB entro il 29/12, tre giorni dopo la proposta. La frase non è falsa, ma nasconde la scadenza vera, che nel testo discorsivo non compare mai (C parte dopo B).",
+       "gravita": "minore",
+       "fonte": "analisi_c1c2_20261226.txt riga 20 (totale esposto 25.841 / 27.101 / 27.101 per 12-29 / 01-01 / 01-07) e riga 31 (nessun giorno di accesso fra il 22/11 e il 29/11); PROPOSTA_C1C2.md, tabella della sezione 2",
+       "correzione": "Se conta l'ultimo accesso, 25,84 GiB sono esposti entro il 29/12 e tutti i 27,10 GiB entro l'01/01."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 3 (vale anche per «gemelli confermati per almeno 23,0 GiB»)",
+       "testo": "**Dopo A.** Resterebbero fra 64,09 e 92,32 GiB, secondo quanti gemelli si confermano (28,23 GiB di candidati).",
+       "problema": "92,32 GiB non è il massimo: la fonte dice che anche i doppi possono togliere spazio dalla copia di A. La proposta del 16/12 li quantifica in circa 6 GiB (28,72 contro 22,68 GiB). Anche la soglia di 23,0 GiB si può quindi raggiungere con gemelli e doppi insieme.",
+       "gravita": "minore",
+       "fonte": "dryrun_login_A_20261226_2123_login07.txt riga 66 («i doppi possono togliere altro»); archivio_20261216/PROPOSTA.md righe 56-57",
+       "correzione": "Resterebbero almeno 64,09 GiB; 92,32 con tutti i candidati gemelli, e i doppi possono aggiungere altro. Servono gemelli e doppi per almeno 23,0 GiB."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 3 (e sezione 1: «Altrimenti lo script non copia nulla ed esce con 3.»)",
+       "testo": "Lo script controlla da sé prima di copiare: se non entra, esce con 3 senza scrivere nulla.",
+       "problema": "I job di copia sono due e ciascuno controlla solo il proprio elenco. Con spazio libero dopo A fra circa 90.565.295 e 91.332.086 kB, la copia di emg2pose passa e quella di emg2pose_pose esce con 3: la copia C resta parziale.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 51-53 (need calcolato dal solo $LIST di quel DEST); PROPOSTA_C1C2.md sezione 4 («Per emg2pose e poi per emg2pose_pose»)",
+       "correzione": "Aggiungere che il controllo è per cartella: se non entra la seconda, la copia di emg2pose resta e quella delle pose non parte."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4, Codici",
+       "testo": "Copia: 0 → avanti; 3 (spazio: nulla copiato), 1 o 2 (file mancanti o diversi) → fermo e torno da Simone.",
+       "problema": "In modo copy il codice 1 non indica file mancanti o diversi: è elenco mancante, sha256 dell'elenco diverso dall'atteso o EXPECTED_LIST_SHA256 assente. I file mancanti o diversi danno solo il codice 2.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 46-50 (exit 1) e 57, 63, 66 (bad, exit 2)",
+       "correzione": "1 (elenco mancante o sha256 diverso dall'atteso), 2 (file mancanti o diversi)."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 5, Intestazione",
+       "testo": "I parametri cambiano la radice, la destinazione e la data; il codice è lo stesso.",
+       "problema": "I parametri cambiano anche la soglia di spazio: MIN_FREE_GIB=60 invece del default 40.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch riga 20 (MIN_FREE_GIB=${MIN_FREE_GIB:-40}); PROPOSTA_C1C2.md sezione 4, passo 2",
+       "correzione": "I parametri cambiano la radice, la destinazione, la data e la soglia di spazio."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 5, Spazio",
+       "testo": "la copia dura meno di un'ora.",
+       "problema": "È una stima scritta come fatto. Nessuna delle fonti misura la durata di questa copia.",
+       "gravita": "minore",
+       "fonte": "nessuna fra le prove; archivio_20261216/PROPOSTA.md sezione 8 dà solo stime per B (20-60 minuti)",
+       "correzione": "stimo che la copia duri meno di un'ora."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 2",
+       "testo": "1.339 al 26/12 (3,63 GiB) e 3 a più tardi il 16/12.",
+       "problema": "La fonte dice che 3 array hanno ora data di accesso 2026-12-16 (0,01 GiB). «a più tardi il 16/12» si legge come «al più tardi il 16/12» o «in un momento successivo».",
+       "gravita": "minore",
+       "fonte": "cambi_data_accesso_20261226.txt riga 4",
+       "correzione": "e 3 al 16/12 (0,01 GiB)."
+      },
+      {
+       "dove": "LEGGIMI.md, Letture",
+       "testo": "**A era in corsa durante la lettura nuova.** A legge i file di contorno di `emg2pose_pose`, non gli array.",
+       "problema": "A legge i file di contorno anche di emg2pose (e degli altri dataset), non solo di emg2pose_pose. Entrambe le cartelle di questa lettura sono toccate.",
+       "gravita": "minore",
+       "fonte": "dryrun_login_A_20261226_2123_login07.txt righe 8-9 (voci contorno_emg2pose_pose e contorno_emg2pose)",
+       "correzione": "A legge i file di contorno di emg2pose_pose ed emg2pose (e degli altri dataset), non gli array."
+      }
+     ],
+     "note": "Tornano tutti i numeri principali: tabella per split, totali 9.644 file e 29.099.547.976 byte, somme per cartella, kB per difetto (27.650.735 + 766.791 = 28.417.526), 91.332.086 kB (87,10 GiB), 23,0 GiB, 64,09 e 92,32, 28,23 di candidati, cambi di data (18.797), 6.362 array, i due sha256 previsti (identici alla previsione), sha256 dello script, confronti con il 16/12 (11,80 -> 5,79; 11,91; test invariato; 51.082 e 75.760), risorse (16 core-ore). Nessun problema bloccante.\n\nNon verificabili con le fonti indicate: orari del job 110748 (00:59-10:12, la proposta li presenta come sua lettura); che lo script di 64b17d0c sia la stessa versione che ha girato nel job 106486; la riserva di 10 GiB per DELTA (piano di GPT, non fra le fonti; compare nel messaggio di un commit recente); «decisione 7» sul data mover.\n\nOsservazioni minori, non messe nei rilievi: in sezione 3 la fonte di 126.925.892 kB è la riga «quota di progetto di WORK» della prova a secco, non la riga «=== riepilogo»; la richiesta di C1/C2 nel messaggio della linea 3 è riportata come attesa di Simone («Simone aspetta una tua proposta»), che la sezione 1 non dice; la soglia di 60 GiB non ha più i 5 GiB per la valutazione a 19.618 della soglia firmata di A, senza spiegarlo; «Dopo B ha 14,37 GiB liberi» è una previsione del 16/12, perché B non ha ancora girato."
+    },
+    {
+     "compito": "metodo, script e testo da firmare",
+     "affermazioni_controllate": 82,
+     "rilievi": [
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 7 (e sezione 1 'Che cosa', sezione 4 passo 2)",
+       "testo": "> Firmo C1/C2 come nelle sezioni 1-5 di `c1c2_20261226/PROPOSTA_C1C2.md`. Sono due elenchi congelati e due copie verificate su\n> `$WORK` degli array di `emg2pose` letti l'ultima volta fra il 13/11 e il 27/11: 9.644 file, 27,10 GiB",
+       "problema": "Lo script seleziona con find ! -newerat CUTOFF tutti i file della radice, senza limite inferiore e senza filtro sul nome. Il limite 'dal 13/11' non è applicato: ci finirebbero anche gli array fermi al 12/11 non riletti da B (6.362) e tutti i file di contorno (non .npy) con ultimo accesso prima del 28/11 in emg2pose/emg2pose_pose (25.829 e 50.507 file), per esempio quelli rimasti al 12/11 se A non li ha letti tutti (A legge i file che copia, quindi oggi ne rinnova la data, ma solo quelli di A). La proposta descrive il contenuto come 'array' soltanto. La previsione filtra per nome (ARRAY) e data > 12/11, quindi non prevede ciò che lo script include. Il controllo del passo 3 fermerebbe su righe extra, ma il testo da firmare descrive come fatto una selezione che lo script non fa.",
+       "gravita": "bloccante",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch riga 36: find . -type f ! -newerat \"$CUTOFF\"; previsione_elenchi_c1c2.py riga 33: nome in ARRAY e \"2026-11-12\" < acc < soglia; analisi_c1c2_20261226.txt righe 7-9 (altri file 25829 e 50507)",
+       "correzione": "Scrivere che lo script elenca ogni file della radice con ultimo accesso fino al CUTOFF, senza limite inferiore né filtro sul tipo. L'intervallo 13-27/11 e la restrizione agli array sono un risultato atteso (B e A rileggono i loro file), verificato al passo 3. Verificare anche, nella previsione, che nessun file di contorno o altro abbia accesso precedente al 28/11 (lettura sui metadati), oppure dichiarare che non è stato controllato."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4, Codici",
+       "testo": "Un nuovo giro salterebbe le copie già verificate.",
+       "problema": "Lo script salta le copie che trova uguali con cmp alla sorgente, senza tener traccia di verifiche precedenti. Il confronto rilegge sorgente e copia (l'affermazione è accettabile). Ma la sezione 4 non dice che il job di elenco non può essere ripetuto: se elenco_congelato.tsv esiste, MODE=list esce con 1. Se find o sort falliscono resta solo il .tmp.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 34 e 58",
+       "correzione": "Aggiungere che l'elenco non si riscrive (un secondo job di elenco esce con 1)."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4, Codici",
+       "testo": "Elenco: 0 → controllo; 1 → fermo e torno da Simone.",
+       "problema": "MODE=list, con set -euo pipefail, può uscire con codici diversi da 1: per esempio se find o lfs o awk falliscono il codice è quello del comando. Il testo di sezione 7 ('Con qualunque altro esito Claude si ferma') copre il caso, ma la sezione 4 non lo dice. Inoltre il codice 1 della copia non indica 'file mancanti o diversi': mancanti e diversi danno 2; 1 viene da elenco assente, sha256 diverso o non fornito, MODE non previsto o fallimento di un comando.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 46-50, 57, 63, 66, 72",
+       "correzione": "Copia: 3 spazio (nulla copiato); 2 file mancanti o diversi; 1 elenco assente o sha256 non corrispondente, o errore di un comando. Qualunque codice diverso da 0 → fermo."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4 passo 5 e sezione 5",
+       "testo": "Le righe «COPIATI n GIA_PRESENTI 0 PROBLEMI 0 SU n» e «ESITO: COPIA VERIFICATA».",
+       "problema": "Limite mancante e importante: la ricevuta sha256_copie.txt e 'COPIA VERIFICATA' confrontano ogni copia con la sorgente con cmp, ma la copia non è riletta dopo un sync; inoltre il job non ha autotest e non controlla il proprio sha256 (a differenza di A e B), né controlla la scrittura concorrente o link/file speciali nella sorgente (find -type f li esclude senza avvisare). La sezione 5 non dice che lo script non verifica il proprio sha256: il controllo resta al passo 1, prima dell'invio. Manca anche che il controllo dello spazio non ripete il controllo nel mezzo e che lfs quota fallito fa uscire il job.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 15-73; PROPOSTA.md di A/B, sezione 5 'In tutti e due' (sha256 dello script e autotest)",
+       "correzione": "Aggiungere ai limiti: nessun autotest e nessun controllo del proprio sha256 nel job (lo controllo io prima dell'invio)."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 1 'Quando'",
+       "testo": "B rilegge i suoi array fermi al 12/11, e così ne rinnova la data di accesso.",
+       "problema": "Il piano dice che B copia i suoi file e che i file copiati vengono letti, ma B può saltare sorgenti (codice 1) o non copiare (copie già presenti si confrontano con cmp, quindi le rilegge). Il rinnovo della data con la lettura è dato come fatto ('Effetto inevitabile' in PROPOSTA.md per i file copiati), va bene. Manca però cosa succede se B non rilegge tutti (B fallito o parziale): l'ordine 'dopo l'esito di B' non richiede esito 0. Il testo di sezione 7 dice 'dopo l'esito di B', qualunque esso sia. Un array di B non riletto finisce nell'elenco C e ferma tutto al passo 3, ma a quel punto il job di elenco ha già scritto l'elenco congelato, che non si riscrive (riga 34): la destinazione resta bloccata e serve un percorso nuovo o una decisione.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch riga 34; PROPOSTA.md (A/B) sezione 5, 'Sorgenti: ... si salta: gli altri file si copiano e il job esce con codice 1'; PROPOSTA_C1C2.md sezione 4 passo 3",
+       "correzione": "Scrivere 'dopo B riuscito (codice 0)'; e dire che un elenco scartato al passo 3 non si può rigenerare nella stessa cartella."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 5 (con sezione 4 passo 1)",
+       "testo": "- **Destinazione.** Non controlla che la destinazione sia una cartella vera di `$WORK`. Lo controllo io prima di ogni invio\n  (passo 1).",
+       "problema": "Il passo 1 dice di controllare che processed_exposed_from_scratch_20261226 non esista ancora 'prima' dell'elenco, ma prima del job di copia (e del secondo elenco, emg2pose_pose) la cartella esiste già per costruzione, quindi quel controllo non può valere 'prima di ogni invio'.",
+       "gravita": "minore",
+       "fonte": "PROPOSTA_C1C2.md sezione 4 ('Per emg2pose e poi per emg2pose_pose' passo 1); script riga 35 mkdir -p \"$DEST\"",
+       "correzione": "Precisare: 'non esista ancora' solo prima del primo job di elenco; prima degli altri invii, che sia una cartella vera (non un link) con il solo contenuto atteso."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 1",
+       "testo": "C2, il pretraining con le sessioni a peso 0: ora 5,90 GiB, il 16/12 erano 11,91.",
+       "problema": "5,897 torna con la soglia 28/11 (5,107+0,679+0,098+0,013 = 5,897). Il confronto con 11,91 (esposto entro l'01/01) torna. Ma in sezione 2 'Il pretraining esposto entro l'01/01 è sceso da 11,80 a 5,79 GiB' è senza peso 0, mentre qui è con peso 0: coerente ma poco chiaro. Inoltre gli array C2 sono scelti 'letti prima del 28/11', mentre C2 del piano era 'esposti entro l'01/01'; C comprende anche quelli esposti fino al 06/01. Il numero coincide (entro 01/01 = entro 07/01).",
+       "gravita": "minore",
+       "fonte": "analisi_c1c2_20261226.txt righe 14-19",
+       "correzione": "In sezione 2 scrivere '(senza le sessioni a peso 0)'."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 1",
+       "testo": "- Sono 9.644 file, 29.099.547.976 byte (27,10 GiB).\n  - Se conta l'ultimo accesso, sono esposti entro il 06/01, prima della fine del progetto (07/01/2027).",
+       "problema": "La soglia 'prima del 28/11' darebbe esposizione entro il 06/01 (27/11 + 40). Nei dati nessun file ha accesso fra il 23 e il 28/11 (l'ultimo è il 22/11, esposto l'01/01). La frase è vera ma il limite reale è l'01/01. Inoltre 'Esposti entro' usa ultimo accesso + 40 giorni <= data: coerente. Nessun errore numerico, solo un limite più stretto disponibile.",
+       "gravita": "minore",
+       "fonte": "analisi_c1c2_20261226.txt riga 31 (giorni: 16/11, 19/11, 21/11, 22/11, poi 29/11) e riga 20",
+       "correzione": "Facoltativo: 'sono esposti entro l'01/01'."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 2",
+       "testo": "- I file riletti sono protetti per ora, ma non li conto come copia: un training legge le sessioni che campiona, non tutte.",
+       "problema": "'Sono protetti per ora' è scritto come fatto, mentre dipende dall'ipotesi che la pulizia guardi l'ultimo accesso, non verificata (il piano prevede anche la regola della data di modifica).",
+       "gravita": "minore",
+       "fonte": "salvaguardia_ingressi.md sezione 3 ('se conta l'ultimo accesso') e riga 71-74; PROPOSTA_C1C2.md sezione 6 'Se conta la data di modifica, una copia non basta'",
+       "correzione": "'Se conta l'ultimo accesso, i file riletti sono protetti per ora...'."
+      },
+      {
+       "dove": "LEGGIMI.md, tabella File",
+       "testo": "- `$WORK/data` è una cartella vera; la destinazione non esiste ancora; GNU find 4.6.0 accetta la soglia nel formato proposto",
+       "problema": "La prova dice che find 4.6.0 ha accettato -newerat con la data della soglia e uscita 0, e che la versione è quella di login07; il job gira su un nodo di lrd_all_serial, non provato. Minimo. La riga del file è coerente con la prova.",
+       "gravita": "minore",
+       "fonte": "letture_work_data_20261226.txt righe 1-8",
+       "correzione": "Precisare 'sul nodo di login07'."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 3",
+       "testo": "- **Prima di A.** `$WORK` aveva 126.925.892 kB liberi (121,05 GiB): riga di riepilogo della prova a secco delle 21:23-21:33.\n- **Dopo A.** Resterebbero fra 64,09 e 92,32 GiB, secondo quanti gemelli si confermano (28,23 GiB di candidati).",
+       "problema": "64,09 GiB = 67.205.169 kB e 92,32 = 96.809.300 kB, coerenti con la prova. La riga è la 'quota di progetto di WORK', non la 'riga di riepilogo' (il riepilogo è la riga '=== riepilogo (dry-run)'). La differenza 28,23 GiB torna (29.604.131 kB).",
+       "gravita": "minore",
+       "fonte": "dryrun_login_A_20261226_2123_login07.txt righe 66 e 108",
+       "correzione": "'riga della quota della prova a secco' al posto di 'riga di riepilogo'."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4 passo 3",
+       "testo": "Gli sha256 previsti sono\n     `aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0`",
+       "problema": "Il formato (byte, tab, percorso relativo, ordinato per byte del percorso) corrisponde a %s\\t%P con LC_ALL=C sort -k2, e la stringa coincide con la previsione. Ma 'i due elenchi sono identici' vale solo se, oltre a nessuna rilettura degli array, B rilegge tutti i suoi array fermi al 12/11 e nessun file non-array ha accesso prima del 28/11: condizione non scritta (vedi il primo rilievo). La previsione inoltre usa la data di accesso a giorni dalla lettura _e; il confine alle 00:00 non crea differenze perché nessun file è vicino alla soglia del 28/11.",
+       "gravita": "minore",
+       "fonte": "previsione_elenchi_c1c2.py righe 33-37; script riga 36; previsione_elenchi_c1c2_20261226.txt righe 3-4",
+       "correzione": "Scrivere: 'Se B rilegge tutti i suoi array, nessun altro file della radice ha accesso precedente al 28/11 e nessun job rilegge quelli scelti, i due elenchi sono identici'."
+      }
+     ],
+     "note": "Controllo in sola lettura su proposta, LEGGIMI, script, strumenti e prove; nessun comando eseguito. Conti verificati (byte, GiB, kB, soglia 91.332.086 kB = 87,10 GiB, 23,0 GiB di gemelli, date): tornano. Le citazioni «Nessuna conclusione; rileggo due giorni dopo» e il riferimento a P-1 e al job 106486 concordano con le fonti. Il job 110748 «dalle 00:59 alle 10:12» del 17/12 non è verificabile nei file indicati (la memoria dice solo FAILED il 17/12); è già marcato come «Lettura mia», ma l'orario è scritto come fatto dentro la deduzione. Anche «14,37 GiB liberi su FAST» e «200 file di kaifosh» concordano con le fonti. Riservatezza: nessun nome di soggetto o sessione, utente di Leonardo, indirizzo di posta o certificato nei file della cartella letti. Le occorrenze di «$SCRATCH», «~/wearusfm_local» e del percorso di progetto sono percorsi generici. Il percorso /leonardo_scratch/large/(segmento dei percorsi personali)/<utente> compare nel default ROOT dello script proposto, che però è fuori dalla cartella (in ~/wearusfm_local): se lo si copiasse nella cartella andrebbe ripulito. Non ho potuto elencare la cartella: ho letto solo i file indicati e citati, quindi salva_prove_c1c2 e gli eventuali altri file di strumenti/ non sono stati controllati. La sezione 3 con il segnaposto non è stata segnalata."
+    }
+   ]
+  },
+  {
+   "giro": "2",
+   "verificatori": [
+    {
+     "compito": "rilettura finale",
+     "affermazioni_controllate": 118,
+     "rilievi": [
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 5, Selezione (con sezione 4, passo 3: «Se un job rilegge alcuni array scelti, l'elenco è più corto, e va bene lo stesso.»)",
+       "testo": "esclude link e file speciali senza dirlo. Lo copre il controllo del passo 3.",
+       "problema": "Il passo 3 verifica solo che ogni riga dell'elenco sia fra quelle previste, quindi trova le righe in più e non quelle mancanti. Un file escluso perché link o speciale non lo ferma. Un elenco più corto è accettato come rilettura, ma può esserlo anche perché la pulizia di $SCRATCH ha tolto file (25,84 GiB sono esposti entro il 29/12): la perdita passerebbe in silenzio.",
+       "gravita": "minore",
+       "fonte": "PROPOSTA_C1C2.md righe 138, 145-146 e 177-178; preserve_stale_processed_64b17d0c.sbatch riga 36 (find . -type f ! -newerat)",
+       "correzione": "Al passo 3 controllare anche le righe previste che mancano: per ciascuna verificare sui metadati che il file esista ancora, regolare, con accesso dopo la soglia. Un file sparito o non regolare ferma tutto. Togliere «Lo copre il controllo del passo 3» per le esclusioni finché il controllo non le guarda."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4, Codici",
+       "testo": "Un'interruzione: un nuovo giro rifarebbe il confronto con `cmp` e salterebbe le copie uguali.",
+       "problema": "Manca che il cancello dello spazio, a ogni giro, conta tutti i byte dell'elenco, anche quelli già copiati. Dopo una copia interrotta, il nuovo giro chiede di nuovo lo spazio per l'intera cartella oltre ai 60 GiB, e può uscire con 3 anche se ciò che resta da copiare ci starebbe.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 51-53 (need = somma di tutto $LIST, prima del ciclo che salta le copie uguali)",
+       "correzione": "Aggiungere: «il cancello ricontrolla lo spazio per l'intero elenco, comprese le copie già fatte: un nuovo giro può uscire con 3»."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4, passo 2",
+       "testo": "Il job scrive `elenco_congelato.tsv` e ne stampa righe, totali e sha256.",
+       "problema": "Il job di elenco stampa anche una riga per ogni primo componente del percorso relativo alla radice. Con radice emg2pose o emg2pose_pose è con ogni probabilità il soggetto (lettura mia dalla struttura soggetto/sessione usata dall'analisi): il log in wearusfm_runs/logs conterrà quei nomi, e la proposta non lo dice.",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 38-40 (n[a[1]], printf \"  %s file %d GiB %.2f\"); strumenti/analisi_c1c2_20261226.py righe 62-66",
+       "correzione": "Aggiungere che il log del job di elenco ha righe per cartella di primo livello (nomi di soggetti): resta su $WORK e sul Mac, e nel repo vanno solo TOTALE e sha256."
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 3",
+       "testo": "**Dopo A.** Resterebbero almeno 64,09 GiB.",
+       "problema": "Il minimo della prova a secco vale se nessun altro scrive su $WORK. La condizione compare solo più sotto, per i 23,0 GiB. In coda c'era un job di training DELTA, e la riserva di 10 GiB per DELTA mostra che scritture sono attese. A garantisce da sé solo i 60 GiB.",
+       "gravita": "minore",
+       "fonte": "dryrun_login_A_20261226_2123_login07.txt riga 66; letture_20261226_2105.txt riga 15 (421898 PENDING); PROPOSTA_C1C2.md riga 105",
+       "correzione": "«Se nessun altro scrive su $WORK, resterebbero almeno 64,09 GiB.»"
+      },
+      {
+       "dove": "PROPOSTA_C1C2.md, sezione 4, Codici",
+       "testo": "Copia, codice 1: elenco assente, sha256 dell'elenco diverso dall'atteso, o errore di un comando.",
+       "problema": "Con set -euo pipefail un comando fallito dà il proprio codice, non necessariamente 1 (per esempio xargs/sha256sum alla ricevuta dà 123). La proposta lo dice per l'elenco ma non per la copia. L'arresto resta garantito da «Qualunque codice diverso da 0 ferma tutto».",
+       "gravita": "minore",
+       "fonte": "preserve_stale_processed_64b17d0c.sbatch righe 15, 51, 60 e 67",
+       "correzione": "«Copia, codice 1: elenco assente o sha256 diverso dall'atteso; un comando fallito dà il suo codice.»"
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Tornano i conteggi delle 21:54 (9.644 file, 29.099.547.976 byte; 17.950 file di contorno, 0,22 GiB; 6.362 array), la tabella della sezione 2, i cambi di data (18.797), i kB (28.417.526; 91.332.086; 23,0 GiB), gli sha256 previsti e dello script, CE19, la citazione della linea 3, le risorse (16 core-ore), le date. La sezione 7 è coerente con le sezioni 1-5. Non ho segnalato la citazione del piano DELTA, come richiesto. Riservatezza: nei file letti della cartella (proposta, guida, sei testi di prova, JSON, sei strumenti) non ho visto nomi di soggetti o sessioni, nome utente di Leonardo, indirizzi di posta o certificati. strumenti/salva_prove_c1c2_20261226.sh e scrivi_rilettura_c1c2_20261226.py contengono percorsi o la radice della home del Mac (con il nome utente del Mac, non quello di Leonardo); il controllo dello script sugli strumenti non cerca quel percorso. Non potendo elencare la cartella, ho letto solo i file nominati. Osservazione non messa fra i rilievi: salvaguardia_ingressi.md, sezione 5, diceva che le proposte C1 e C2 sarebbero state scritte dopo l'esito di A e avrebbero detto del doppio conteggio delle riserve; questa è scritta con A in corsa (lo dichiara) e del doppio conteggio non parla.",
+     "rilievi_primo_giro": [
+      {
+       "rilievo": "1. Data 06/01 invece della scadenza vera (sez. 1)",
+       "trattato": true,
+       "nota": "Ora 25,84 GiB entro il 29/12 e tutti i 27,10 entro l'01/01."
+      },
+      {
+       "rilievo": "2. 92,32 GiB presentato come massimo",
+       "trattato": true,
+       "nota": "'almeno 64,09', i doppi possono aggiungere, gemelli e doppi per almeno 23,0."
+      },
+      {
+       "rilievo": "3. Controllo dello spazio per cartella, C parziale",
+       "trattato": true,
+       "nota": "Aggiunto con l'intervallo 90.565.295-91.332.085 kB, che torna."
+      },
+      {
+       "rilievo": "4. Codici 1 e 2 della copia",
+       "trattato": true,
+       "nota": "Separati come nello script."
+      },
+      {
+       "rilievo": "5. I parametri cambiano anche la soglia di spazio",
+       "trattato": true,
+       "nota": "Sez. 5, Intestazione."
+      },
+      {
+       "rilievo": "6. Durata della copia scritta come fatto",
+       "trattato": true,
+       "nota": "Ora 'Stima mia'."
+      },
+      {
+       "rilievo": "7. '3 a più tardi il 16/12'",
+       "trattato": true,
+       "nota": "'3 al 16/12, letti dopo le 18:12'."
+      },
+      {
+       "rilievo": "8. LEGGIMI: A legge il contorno anche di emg2pose",
+       "trattato": true,
+       "nota": "Corretto."
+      },
+      {
+       "rilievo": "9 (bloccante). Selezione dello script descritta come soli array 13-27/11",
+       "trattato": true,
+       "nota": "Sez. 1, 5 e 7 dicono che cosa elenca lo script; conteggi 17.950 (0,22 GiB) e 6.362 conformi a file_prima_soglia."
+      },
+      {
+       "rilievo": "10. L'elenco non si riscrive",
+       "trattato": true,
+       "nota": "Passo 2."
+      },
+      {
+       "rilievo": "11. Codici del job di elenco",
+       "trattato": true,
+       "nota": "Aggiunti."
+      },
+      {
+       "rilievo": "12. Limiti: autotest, sha256, link, spazio",
+       "trattato": true,
+       "nota": "Sez. 5; sui link vedi il nuovo rilievo sul passo 3."
+      },
+      {
+       "rilievo": "13. 'Dopo B riuscito' ed elenco scartato",
+       "trattato": true,
+       "nota": "Sez. 1 e passo 3."
+      },
+      {
+       "rilievo": "14. Controllo 'non esista ancora' solo al primo invio",
+       "trattato": true,
+       "nota": "Passo 1."
+      },
+      {
+       "rilievo": "15. 11,80 senza le sessioni a peso 0",
+       "trattato": true,
+       "nota": "Precisato in sez. 2."
+      },
+      {
+       "rilievo": "16. Esposizione entro l'01/01",
+       "trattato": true,
+       "nota": "Come il rilievo 1."
+      },
+      {
+       "rilievo": "17. 'protetti per ora' dipende dalla regola",
+       "trattato": true,
+       "nota": "Condizionato a 'Se conta l'ultimo accesso'."
+      },
+      {
+       "rilievo": "18. find provato solo su login07",
+       "trattato": true,
+       "nota": "LEGGIMI lo dice."
+      },
+      {
+       "rilievo": "19. 'riga di riepilogo'",
+       "trattato": true,
+       "nota": "Ora 'riga della quota'."
+      },
+      {
+       "rilievo": "20. Condizioni per elenchi identici",
+       "trattato": true,
+       "nota": "Tre condizioni al passo 3."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totali": {
+  "affermazioni": 288,
+  "rilievi": 25,
+  "bloccanti": 1,
+  "minori": 24
+ },
+ "esito": "rilievi trattati nella proposta e nella guida prima del commit; il dettaglio e' nella voce del registro"
+}
