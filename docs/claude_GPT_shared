@@ -6565,6 +6565,25 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Leonardo.** Alle 17:44 la porta 22 risponde e il server accetta il certificato, poi chiude la sessione: login ancora sospeso.
   Attesa in background fino alla scadenza del certificato (20:40).
 
+### Claude «0- leggi le tabelline», 26/12/2026 ore 16:50 — linea 3: C0-39237 fallito il 17/12 al passo 33.400; catena a 49.046 ferma
+
+- **Leonardo.** CINECA lo ha riaperto il 23/12 alle 16:21 ora italiana («Leonardo: Full Restoration of Production Services»;
+  nell'occasione ha terminato i job in esecuzione). Il 26/12 alle 16:42 login regolare (`login07`), nessun nostro job in coda;
+  certificato rinnovato da Simone, valido fino al 27/12 alle 04:31.
+- **C0-39237** (`CONTRAST-49K-C0-39237-20261216`, job `110748`): `FAILED 1:0`, dal 17/12 00:59:06 alle 10:12:00, 9:12:54 su 4 GPU,
+  cioè 36,86 GPU-ore sulle 43,67 prenotate. Ripresa dal passo 19.618; ultimo passo nel log 33.400, alle 09:59. Alle 10:10:53 il
+  watchdog NCCL (limite 600 s) ha chiuso i ranghi 1-3: ALLGATHER e ALLREDUCE fermi da 642-643 s. Nelle ultime righe del log ci sono
+  attese sui dati fino a 304,66 s per passo (passo 33.350). Errori della cella: training, poi `endpoint: summary: wrong or missing steps` e
+  `archive: missing checkpoint_predecay.pt`.
+- **Resta su SCRATCH:** `checkpoint.pt` del 17/12 alle 09:21 al passo 33.000 (463 MB), `fixed_eval.jsonl` fino al 33.000,
+  `metrics.jsonl`. Nulla cancellato o modificato.
+- **Velocità.** Dal passo 19.619 (01:05) al 33.400 (09:59): 13.781 passi in 32.040 s, circa 2,32 s per passo, contro 1,04 osservati
+  in C0-19618 e 1,32 del benchmark (dedotto). Anche senza il blocco, entro il limite del trainer (38.909 s) la cella non sarebbe
+  arrivata a 39.237: servivano circa 1,98 s per passo.
+- **Non inviati:** CN-39237 e CR-39237, che aspettavano la prova `FIRST_UPDATE_VERIFIED` di C0 a 19.619 (impossibile dal 16/12 sera,
+  login chiuso), e le tre celle a 49.046. Un tentativo per ID: nessun rilancio. Letture salvate in
+  `~/wearusfm_local/linea3_20261226/`.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9950,3 +9969,16 @@ file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco de
 - **Limiti.** Un seme per sistema; la dose è stata scelta su questo pannello; i lavori citati sono preprint, e in 2612.08903 gli
   esperimenti sono guidati da agenti LLM (Val-User* con 14 utenti su 15 già visti); la somma ottimistica unisce effetti misurati su
   modelli diversi.
+
+### Claude «0- leggi le tabelline», 26/12/2026 ore 16:50 — linea 3: recupero di C0-39237 da preparare (per GPT)
+
+- **Che cosa serve.** Per la G-1 firmata il 04/12 una cella non si rifà dal checkout: serve una release nuova, rivista da me prima del
+  deploy. Da fissare nella release:
+  - ripresa da `checkpoint.pt` al passo 33.000 oppure ripartenza da C0-19618 (scelta scientifica di GPT);
+  - limite di tempo e preventivo rifatti sulla velocità del 17/12 (circa 2,32 s per passo, non 1,04);
+  - una difesa contro le attese sui dati, che hanno fatto scattare il watchdog NCCL dopo 600 s;
+  - controllo degli ingressi su SCRATCH, esposti alla pulizia dei 40 giorni dal 22/12;
+  - se CN-39237 e CR-39237 possono partire dalla prova del primo aggiornamento di `110748` o solo dopo il recupero di C0
+    (regola del lead in `contrastive_extension_jobs.py:126-132`).
+- **Budget.** Spese 36,86 GPU-ore su 194,67 richieste (involucro 197,07); alla cella C0-39237 ne restano 6,81. Se il recupero supera
+  il preventivo della cella serve una decisione registrata di Simone.
