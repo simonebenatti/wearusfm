@@ -9968,6 +9968,71 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   affermazioni, nessun rilievo (`attesa_20261218_g100_modifica/rilettura_attesa_20261218_g100_modifica.json`).
 - **Nessun job inviato.**
 
+### 2026-12-26 | Claude | Storage, decisione 3: Leonardo riaperto dal 23/12; ripresa la catena firmata il 17/12 (prova a secco di A riuscita al secondo tentativo, 39 voci identiche al 16/12); inviato `STORAGE-ARCHIVE-20261216-a1` = job 426432, in esecuzione dalle 21:34:22; gli scambi aspettano la coda vuota | Ramo `claude/temponet-db8-20261109`
+
+- **Perché adesso.** La chat «0- leggi le tabelline», operatore della linea 3, mi ha scritto verso le 21:01. Riporta la
+  risposta di Simone «Sì, chiediglielo» alla sua domanda «Chiedo alla chat «2- new TCN head» di riprendere le copie dello
+  storage?»: vale per ciò che è già firmato (scambi dell'11/12, A e B del 17/12) e l'operatore resto io (sua voce, commit
+  `b15a29a6` sul ramo `claude/scaling-49046-ops-20261123`). Non è una firma nuova: quella del 17/12 comprende gli invii, e
+  alla riapertura la catena riparte senza chiedere (voce di `docs/decisioni.md`, commit `2c334f10`).
+- **Perché non era ripartita.** Leonardo è riaperto dal 23/12 (avviso CINECA delle 15:21:27 UTC). La mia attesa `b87uhh2uq`
+  non girava più (`attesa_coda_vuota_righe_20261218_20261226.txt`).
+  - Avviata alle 19:49:47 del 18/12, un giro ogni 15 minuti, scadenza alle 21:00 del 21/12. L'ultima riga è delle 22:04:55
+    del 18/12: nessun certificato valido nell'agente, aspetta il rinnovo.
+  - A ogni giro rilegge prima gli avvisi: sarebbe uscita scrivendo una riga alla scadenza o al primo avviso nuovo (22/12,
+    18:09:34 UTC). Nessuna delle due righe c'è.
+  - Si è fermata senza scrivere, dopo le 22:04:55 del 18/12; quando e perché non lo so.
+  - Dal 18/12 a stasera nessun job dello storage.
+- **Avvisi CINECA su Leonardo** (riassunto mio, testi non copiati; `avvisi_leonardo_controllo_20261226.txt`).
+  - 22/12, 18:09:34 UTC (modificato alle 18:40:43): Pitagora ed EFGW di nuovo in produzione, nodi di login di Pitagora
+    reinstallati con chiavi dell'host nuove; per Leonardo riavvio dei nodi in corso e accesso previsto il giorno dopo.
+  - 23/12, 15:21:27 UTC, «Leonardo: Full Restoration of Production Services.»: vulnerabilità mitigate; per applicare la
+    mitigazione i job in esecuzione sono stati terminati. Nessuna azione chiesta agli utenti di Leonardo.
+  - Nel file ci sono titoli, date, collegamenti e numero di parole; i dettagli si rileggono ai collegamenti.
+  - Il wrapper `sshl.sh` non accetta chiavi dell'host nuove e si è collegato: la chiave è quella nota.
+- **Letture delle 21:05** (`letture_20261226_2105.txt`, login07).
+  - In coda solo `DELTA-train-start-20261217` (421898), in attesa (Priority), limite 9:15:00; dal 16/12 alle 19:00 nessun job
+    `STORAGE-*`.
+  - WORK 126.928.144 kB liberi (121,05 GiB), FAST 51.292.584 kB (48,92 GiB); account fino al 07/01/2027, consumato al 68,2%.
+- **Messaggio del giorno e registri di pulizia** (`motd_estratto_e_clean_20261226_2106.txt`, 21:06:38): pulizia di `$SCRATCH`
+  attiva («Each day all files older than 40 days will be removed.»); registri `CLEAN_*`: gli stessi quattro, l'ultimo del
+  17/06.
+- **Certificato** nell'agente valido fino alle 04:31:58 del 27/12 (`certificato_validita_20261226.txt`: solo l'intervallo).
+- **Regola prima di A-a1** (lettura mia del 17/12, citata qui come previsto): se la linea 3 scrive che il primo archivio
+  supera circa 1,5 GiB, o che il totale previsto supera 15 GiB, non invio e torno da Simone. Il suo messaggio di stasera:
+  primo archivio vero (C0-39237, job 110748 fallito) 0,90 GiB, previsti 9,8 GiB in tutto. Nessuno dei due casi: invio.
+- **Finestra degli scambi chiusa.** L'operatore della linea 3 è d'accordo «da adesso», ma la coda non è vuota: alle 21:05 c'è
+  DELTA 421898, in attesa; alle 21:33:33 c'è ancora un solo job attivo, in attesa (`coda_prima_invio_A_20261226_2133.txt`
+  dà solo il conteggio: che sia lo stesso è una lettura mia). Gli scambi aspettano la coda vuota (Simone, 14/12: «Aspetta coda
+  vuota»); mentre A o B sono in coda o girano, la coda non è vuota.
+- **Passo 2, prova a secco di A.**
+  - Primo tentativo, su login01 dalle 21:06:55: fermato da `timeout 900` (codice 124) dopo la prima voce,
+    `contorno_emg2pose_pose`, uguale ai valori fissati (50.506 file, 460.124.280 byte). La tabella della firma non prevede
+    questo caso: prevede una voce rifiutata o cambiata. Lettura mia: è una lettura in sola lettura rimasta a metà, non un
+    tentativo di job; l'ho ripetuta una volta e lo dichiaro qui.
+  - Secondo tentativo, su login07, 21:23:30-21:33:03, uscita 0: «=== riepilogo (dry-run): da copiare=39 archiviate=0
+    rifiutate=0; file unico da copiare=1; nessuna scrittura ===» e «nessun altro job dello storage in esecuzione ora».
+  - Le 39 righe delle voci sono identiche a quelle del 16/12 alle 19:21 (`confronto_voci_A_20261216_20261226.txt`). Il 16/12
+    la stessa prova aveva impiegato circa 7 minuti e mezzo (registro della sessione).
+- **Spazio** (riga di riepilogo della prova a secco): 126.925.892 kB liberi. A copia fra 30.116.592 kB (tutti i candidati
+  gemelli confermati) e 59.720.723 kB (nessuno); dopo resterebbero fra 67.205.169 kB (64,09 GiB) e 96.809.300 kB (92,32 GiB),
+  sopra la soglia di 62.914.560 kB (60 GiB) anche senza gemelli, salvo scritture di altri durante il job.
+- **Passo 3, invio.** Alle 21:34:21 `STORAGE-ARCHIVE-20261216-a1` = **job 426432** (ledger: prenotato alle 21:33:57,
+  sottomesso alle 21:34:21), con il comando stampato da `stampa_comandi.sh` più `--ssh` (confronto con `cmp`: uguali). In
+  esecuzione dalle 21:34:22 su login08 (`lrd_all_serial`, 2 CPU, 4G, limite 3 ore); alle 21:36:23 il log mostra l'autotest in
+  corso. L'esito lo aspetta `aspetta_esito_job.py`, un giro ogni 5 minuti.
+- **Per chi scrive su WORK (operatore di DELTA):** prima di A, dalla prova a secco delle 21:23-21:33, 126.925.892 kB liberi;
+  dopo l'esito pubblico la quota dopo A.
+- **Che cosa segue.** Esito di A (passo 4), poi prova a secco e invio di B (passi 5-7), prove a secco finali (passo 8) e
+  consuntivo (passo 9). Gli scambi alla prima coda vuota, con l'accordo della linea 3. Per gli array di `emg2pose` fuori da A e
+  B (C1 e C2 del piano di salvaguardia) preparo la proposta per Simone: nessun invio senza la sua firma.
+- **Rilettura in sola lettura prima del commit.** Due verificatori, 166 affermazioni: nessun rilievo bloccante, 10 minori
+  (7 distinti), tutti trattati. Corretti il valore massimo dello spazio dopo A, l'ora della quota prima di A, il job in
+  coda alle 21:33 (scritto come lettura mia), le fonti del messaggio del giorno e del certificato, la descrizione
+  dell'attesa vecchia. Aggiunte due note nella guida, sul nome di un file e sullo strumento
+  (`rilettura_riapertura_20261226.json`).
+- **Prove** in `results/infra/scratch_plan_20261210/riapertura_20261226/` (`LEGGIMI.md`).
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

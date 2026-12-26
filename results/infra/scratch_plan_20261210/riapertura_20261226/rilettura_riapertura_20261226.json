@@ -1,0 +1,109 @@
+{
+ "data": "2026-12-26",
+ "oggetto": "rilettura in sola lettura della voce del registro del 26/12 sera (ripresa della catena firmata il 17/12, prova a secco di A, invio di STORAGE-ARCHIVE-20261216-a1) e della cartella riapertura_20261226, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac, segmento dei percorsi personali)",
+ "verificatori": [
+  {
+   "compito": "fatti e numeri",
+   "affermazioni_controllate": 88,
+   "rilievi": [
+    {
+     "dove": "voce_registro_20261226.md, riga 40-41 (punto «Spazio (dalla prova a secco)»)",
+     "testo": "dopo resterebbero fra 67.205.169 kB (64,09 GiB) e 96.809.280 kB (92,32 GiB)",
+     "problema": "La voce cita «dalla prova a secco», ma la riga di riepilogo della prova dice 96.809.300 kB. Il valore 96.809.280 è quello dell'ultima riga della tabella voce per voce (w1cat_1510), che differisce di 20 kB. In GiB resta 92,32.",
+     "gravita": "minore",
+     "fonte": "dryrun_login_A_20261226_2123_login07.txt riga 66 («dopo resterebbero fra 67205169 e 96809300 kB») e riga 106 («dopo: 67205169 | 96809280 kB»)",
+     "correzione": "Scrivere 96.809.300 kB (riga di riepilogo), oppure dire che il valore è quello dell'ultima riga della tabella per voce."
+    },
+    {
+     "dove": "voce_registro_20261226.md, righe 28-29 (punto «Finestra degli scambi chiusa»)",
+     "testo": "ma la coda non è vuota: alle 21:05 e alle 21:33:33 (`coda_prima_invio_A_20261226_2133.txt`: un job attivo, in attesa) c'è DELTA 421898.",
+     "problema": "La lettura delle 21:33:33 dà solo il conteggio (un job attivo, PENDING), senza ID né nome. Che sia DELTA 421898 è una deduzione dalla lettura delle 21:05, scritta come fatto.",
+     "gravita": "minore",
+     "fonte": "coda_prima_invio_A_20261226_2133.txt righe 1-10 («job attivi dell'utente: 1», «1 PENDING»); letture_20261226_2105.txt riga 5",
+     "correzione": "«alle 21:05 c'è DELTA 421898; alle 21:33:33 c'è ancora un solo job in attesa (la lettura non ne dà il nome: che sia lo stesso è una lettura mia)»."
+    },
+    {
+     "dove": "voce_registro_20261226.md, righe 14-16 (punto «Avvisi CINECA su Leonardo»)",
+     "testo": "Pitagora ed EFGW di nuovo in produzione, nodi di login di Pitagora reinstallati con chiavi dell'host nuove; per Leonardo riavvio dei nodi in corso e accesso previsto il giorno dopo. [...] vulnerabilità mitigate; per applicare la mitigazione i job in esecuzione sono stati terminati. Nessuna azione chiesta agli utenti di Leonardo.",
+     "problema": "Non verificabile dalle prove. I file conservano solo titolo, date, collegamento e numero di parole (172 e 87). I titoli sostengono il ripristino della produzione (Pitagora ed EFGW il 22/12, Leonardo il 23/12), non le reinstallazioni, le chiavi nuove, il riavvio, l'accesso previsto il giorno dopo, i job terminati o l'assenza di azioni richieste. La voce lo dichiara come «riassunto mio, testi non copiati». Non è emersa alcuna contraddizione.",
+     "gravita": "minore",
+     "fonte": "avvisi_leonardo_controllo_20261226.txt righe 3-8; avvisi_cineca_ultimi_20261226_2106.json righe 10-33",
+     "correzione": "Si può lasciare com'è, dato che è dichiarato come riassunto. Se serve la verificabilità, aggiungere che i dettagli si controllano solo ai collegamenti."
+    },
+    {
+     "dove": "voce_registro_20261226.md, righe 18-24",
+     "testo": "**Letture delle 21:05** (`letture_20261226_2105.txt`, login07). [...] Messaggio del giorno: pulizia di `$SCRATCH` attiva [...] Certificato nell'agente valido fino alle 04:31:58 del 27/12.",
+     "problema": "Sotto l'intestazione delle 21:05 e di quel file stanno anche il messaggio del giorno e i registri CLEAN_*, letti alle 21:06:38 e salvati in un altro file, e la scadenza del certificato, che non è in quel file e non risulta in nessuna prova della cartella del repo (sta solo in certificato_validita.txt, fuori dal repo).",
+     "gravita": "minore",
+     "fonte": "motd_estratto_e_clean_20261226_2106.txt righe 1-2; letture_20261226_2105.txt (nessuna riga su messaggio del giorno o certificato); verifica_20261226/certificato_validita.txt",
+     "correzione": "Citare motd_estratto_e_clean_20261226_2106.txt (21:06:38) per messaggio del giorno e registri. Per il certificato, salvare la riga di validità fra le prove o indicare che viene da una lettura sul Mac non conservata nel repo."
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/riapertura_20261226/comando_invio_A_a1_20261226.txt, riga 3 (file di prova elencato nella guida)",
+     "testo": "(riapertura_20261226/comandi_stampati_2110.txt), con la sola aggiunta dell'opzione --ssh",
+     "problema": "Il percorso citato non esiste con quel nome nella cartella delle prove: la guida e le altre prove chiamano il file comandi_stampati_20261226_2110.txt. Il nome vecchio è quello del file di lavoro locale.",
+     "gravita": "minore",
+     "fonte": "LEGGIMI.md riga 19; salva_prove_riapertura_20261226.sh riga 87",
+     "correzione": "Aggiungere nella guida una nota sul nome (il file nel repo è comandi_stampati_20261226_2110.txt), senza toccare il comando."
+    }
+   ],
+   "note": "Nessun rilievo bloccante. Tornano ore, ID dei job (421898, 110748, 426432), codici d'uscita, conversioni in GiB (121,05; 48,92; 64,09; 92,32; 60), differenze di quota, titoli e date degli avvisi, citazioni del riepilogo e della pulizia, le 39 voci identiche al 16/12 e i circa 7 minuti e mezzo (19:21:52 - 19:29:16).\n\nLa frase «alla riapertura la catena riparte senza chiedere» è sostenuta da docs/decisioni.md righe 8552-8555, subito dopo l'intervallo 8432-8537 che mi era stato indicato. «La chiave è quella nota» è sostenuta da sshl.sh (StrictHostKeyChecking=yes), e «un giro ogni 5 minuti» da aspetta_esito_job.py (--ogni in minuti).\n\nIl conteggio di 88 affermazioni è approssimativo. Non ho potuto controllare con sola lettura l'hash del commit 2c334f10, né il ramo del commit b15a29a6 (negli ingressi il ramo claude/scaling-49046-ops-20261123 è nominato per 9171ccea), né gli sha256 rispetto ai file veri. Ho verificato solo che le coppie nel file degli sha256 coincidono."
+  },
+  {
+   "compito": "firma, deduzioni e riservatezza",
+   "affermazioni_controllate": 78,
+   "rilievi": [
+    {
+     "dove": "voce_registro_20261226.md, righe 28-29",
+     "testo": "alle 21:05 e\n  alle 21:33:33 (`coda_prima_invio_A_20261226_2133.txt`: un job attivo, in attesa) c'è DELTA 421898",
+     "problema": "La lettura delle 21:33:33 riporta solo il conteggio (1 PENDING), senza ID né nome. Che il job sia DELTA 421898 è una deduzione (dalla lettura delle 21:05), scritta come fatto e attribuita a quel file.",
+     "gravita": "minore",
+     "fonte": "coda_prima_invio_A_20261226_2133.txt, righe 6-9 («job attivi dell'utente: 1», «1 PENDING»); l'ID compare solo in letture_20261226_2105.txt, riga 5",
+     "correzione": "«alle 21:05 c'è DELTA 421898; alle 21:33:33 un solo job attivo, in attesa (solo conteggio: ne deduco che sia lo stesso)»."
+    },
+    {
+     "dove": "voce_registro_20261226.md, righe 40-41",
+     "testo": "dopo resterebbero fra 67.205.169 kB\n  (64,09 GiB) e 96.809.280 kB (92,32 GiB)",
+     "problema": "La riga di riepilogo della prova a secco dice «fra 67205169 e 96809300 kB». Il valore 96.809.280 è quello dell'ultima riga voce per voce (w1cat_1510), che differisce di 20 kB. Il GiB non cambia.",
+     "gravita": "minore",
+     "fonte": "dryrun_login_A_20261226_2123_login07.txt, riga 66 (riepilogo: 96809300) e riga 106 (tabella per voce: 96809280)",
+     "correzione": "Scrivere 96.809.300 kB (come il riepilogo), oppure indicare che il valore viene dalla tabella voce per voce."
+    },
+    {
+     "dove": "voce_registro_20261226.md, riga 47",
+     "testo": "prima di A, alle 21:23, 126.925.892 kB liberi",
+     "problema": "Alle 21:23 (inizio della prova) la quota letta è 946815096 kB usati, cioè 126.926.728 kB liberi. Il valore 126.925.892 corrisponde a 946815932 usati e sta nel riepilogo finale: ne deduco che sia stato letto verso la fine della prova (21:33), non alle 21:23.",
+     "gravita": "minore",
+     "fonte": "dryrun_login_A_20261226_2123_login07.txt, righe 4 e 7 (inizio 21:23:31, 946815096 usati), riga 66 (126925892 liberi), righe 110 e 114 (946815940 usati, fine 21:33:03)",
+     "correzione": "«prima di A, dalla prova a secco delle 21:23-21:33, 126.925.892 kB liberi»."
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/riapertura_20261226/comando_invio_A_a1_20261226.txt, riga 3",
+     "testo": "(riapertura_20261226/comandi_stampati_2110.txt)",
+     "problema": "Il file citato non esiste con questo nome nella cartella delle prove: si chiama comandi_stampati_20261226_2110.txt. comandi_stampati_2110.txt è il nome del file di ingresso locale, non della copia nel repo.",
+     "gravita": "minore",
+     "fonte": "strumenti/salva_prove_riapertura_20261226.sh, riga 87 (copia con il nome comandi_stampati_20261226_2110.txt); LEGGIMI.md, riga 19",
+     "correzione": "Correggere il riferimento in comandi_stampati_20261226_2110.txt, o annotarlo nel LEGGIMI."
+    },
+    {
+     "dove": "results/infra/scratch_plan_20261210/riapertura_20261226/strumenti/salva_prove_riapertura_20261226.sh, righe 12, 15, 16, 18 (percorsi ~/...), 21 (percorso con '(segmento dei percorsi personali)', nome utente in variabile), 23 e 110 (stesse stringhe nei modelli di pulizia e di controllo)",
+     "testo": "R=$W/results/infra/scratch_plan_20261210/riapertura_20261226 ... SR=\"/leonardo_scratch/large/(segmento dei percorsi personali)/$U\"",
+     "problema": "La cartella delle prove contiene la cartella di casa del Mac scritta per intero e un percorso con '(segmento dei percorsi personali)'. Il controllo finale dello script esclude gli strumenti dai modelli 'home del Mac ' e '(segmento dei percorsi personali)' (righe 112), quindi non li segnala. Il nome utente di Leonardo non compare. Il LEGGIMI, sotto «Pulizie», dice che la casa del Mac è scritta `~`: vale per le prove, non per lo strumento.",
+     "gravita": "minore",
+     "fonte": "strumenti/salva_prove_riapertura_20261226.sh, righe 12-23, 110-112; LEGGIMI.md, riga 28",
+     "correzione": "Nella copia nel repo sostituire la casa del Mac con $HOME e comporre '(segmento dei percorsi personali)' senza la stringa letterale, oppure precisare nel LEGGIMI che le pulizie non riguardano lo strumento."
+    }
+   ],
+   "note": "Nessun rilievo bloccante.\n\nFirma: i passi 2 e 3, l'ordine alla riapertura (avviso, motd, coda e quote, poi scambi o passo 2) e la precedenza degli scambi corrispondono a decisioni.md 8497-8513, 8526-8529 e 8552-8555.\n\nPrima prova a secco scaduta: è dichiarata come caso non previsto, e la ripetizione è presentata come «lettura mia». Non la trovo in contrasto con il testo firmato. «Una voce rifiutata o cambiata: fermo» (riga 8501-8502) non si applica. I codici del punto 6 (righe 8515-8525, compresi interruzione e «Nessun retry cieco») riguardano i job e i loro tentativi.\n\nRegola prima di A-a1: riportata e applicata correttamente (0,90 e 9,8 GiB contro 1,5 e 15).\n\nCitazioni di Simone: «Sì, chiediglielo» e «Aspetta coda vuota» sono alla lettera e attribuite correttamente. «Si è fermata prima» è marcata come lettura di Claude.\n\nRiservatezza: nella voce e nelle prove non ho visto indirizzi di posta, prefissi di account estranei, nomi di soggetti o sessioni, certificati o impronte, né testo intero degli avvisi. L'unica occorrenza è quella nello strumento (ultimo rilievo).\n\nNon verificabili con sola lettura dei file: i riassunti del contenuto degli avvisi CINECA (il testo non è copiato), gli SHA dei commit, il confronto con cmp.\n\nNel repo manca lo script scrivi_rilettura_riapertura_20261226.py, che lo strumento copia solo se esiste."
+  }
+ ],
+ "totali": {
+  "affermazioni": 166,
+  "rilievi": 10,
+  "bloccanti": 0,
+  "minori": 10,
+  "distinti": 7
+ },
+ "esito": "tutti i rilievi trattati prima del commit: nella voce del registro (valore massimo dello spazio dopo A dalla riga di riepilogo, ora della quota prima di A, job in coda alle 21:33 come lettura mia, fonti del messaggio del giorno e del certificato, riassunto degli avvisi da rileggere ai collegamenti) e nella guida (nome del file dei comandi stampati, strumento copiato com'e'); aggiunta la descrizione dell'attesa vecchia con le sue righe"
+}

@@ -1,0 +1,28 @@
+# letture_firma_20261217.sh (sola lettura) eseguita dal Mac alle 21:05 del 26/12/2026: bash sshl.sh 'bash -s' < letture_firma_20261217.sh.
+# Tolta la riga del saldo di un altro account (non del progetto).
+# Letture su Leonardo (sola lettura), 2026-12-26 21:05:31 CET, nodo login07
+## coda dell'utente (id|nome|stato|tempo|limite|motivo)
+421898|DELTA-train-start-20261217|PENDING|0:00|9:15:00|(Priority)
+## sacct dell'utente dal 16/12 alle 19:00 (id|nome|stato|uscita|inizio|fine|durata|limite)
+110247|CE19-CN-pose-20261216|TIMEOUT|0:0|2026-12-16T18:08:56|2026-12-16T19:12:23|01:03:27|01:00:00
+110257|CE19-CR-pose-20261216|COMPLETED|0:0|2026-12-16T18:08:56|2026-12-16T19:08:23|00:59:27|01:00:00
+110271|CE19-C0-pose-20261216|COMPLETED|0:0|2026-12-16T18:08:56|2026-12-16T19:09:36|01:00:40|01:00:00
+110319|CE19-CR-ridge-20261216|COMPLETED|0:0|2026-12-16T19:08:26|2026-12-16T19:09:46|00:01:20|00:45:00
+110549|CE19-C0-ridge-20261216|COMPLETED|0:0|2026-12-16T19:09:47|2026-12-16T19:11:01|00:01:14|00:45:00
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|2026-12-17T00:59:06|2026-12-17T10:12:00|09:12:54|10:55:00
+412981|DELTA-checkout-20261217|COMPLETED|0:0|2026-12-26T17:02:40|2026-12-26T17:03:36|00:00:56|00:04:00
+413349|DELTA-bench-20261217|COMPLETED|0:0|2026-12-26T17:45:57|2026-12-26T18:00:21|00:14:24|01:00:00
+421898|DELTA-train-start-20261217|PENDING|0:0|Unknown|Unknown|00:00:00|09:15:00
+## quota WORK (progetto 20147512, kB)
+     Filesystem  kbytes   quota   limit   grace   files   quota   limit   grace
+ /leonardo_work 946813680  1073741824       0       - 1033955       0       0       -
+## quota FAST (progetto 22147512, kB)
+/leonardo_scratch/fast
+                1022449240  1073741824       0       - 6069365       0       0       -
+## saldo -b (account e date)
+-----------------------------------------------------------------------------------------------------------------------------------------
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+                                             (local h)   Consumed(local h)     (local h)               %      (local h)         (local h)
+-----------------------------------------------------------------------------------------------------------------------------------------
+IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887
+# fine letture, 2026-12-26 21:05:45 CET
