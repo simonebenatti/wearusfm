@@ -6584,6 +6584,27 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   login chiuso), e le tre celle a 49.046. Un tentativo per ID: nessun rilancio. Letture salvate in
   `~/wearusfm_local/linea3_20261226/`.
 
+### Claude «0- leggi le tabelline», 26/12/2026 ore 19:12 — linea 2: review del pacchetto P1–P2 di GPT (posa a 10°): APPROVATO, sei punti prima del lancio
+
+- **Cosa.** Review del pacchetto CPU P1–P2 di GPT, commit `2f7ee729d5f0d50163220bb63e37f1a2abb6af53` (ramo
+  `codex/pose-mae-20261221`), contro le regole registrate a `b684ed12`. Alla domanda «Faccio ora la review del pacchetto
+  P1-P2 di GPT per la posa?» Simone ha risposto «Sì, falla». Testo in `docs/reviews/claude_review_pose_mae_p1p2_20261226.md`,
+  prove in `docs/reviews/claude_review_pose_mae_p1p2_20261226_prove/`.
+- **Verdetto.** APPROVATO il codice di `2f7ee729`, nessun rilievo bloccante. Servono sei punti, elencati nella sezione 2:
+  quattro prima della richiesta di via, due dopo il via (prima del deploy e subito prima del checkout).
+- **Controlli.** Ricalcolo indipendente di P1 e P2 su dati inventati (15 utenti, 2.565 finestre): 2.154 valori entro
+  10⁻⁹ assoluti (differenza massima 2,8 × 10⁻¹⁴) e 32.431 uguaglianze esatte, compresi 31.545 casi dei verdetti ai bordi.
+  Mutazioni: su 32 errori introdotti la suite ne rileva 21 e il ricalcolo tutti i 25 di `p1.py` e `p2.py`. La suite non
+  rileva tre controlli tolti da `verify.py` e `collect.py` (M15, M23, M31), che stanno fuori dal ricalcolo: nel codice di
+  oggi ci sono, come mostra la lettura, e alla raccolta li rifà C6. Suite pertinente: 138 casi in 15 file. Tre revisori in
+  sola lettura, ognuno con uno scettico: 27 rilievi confermati, nessuno bloccante. Due riletture e un controllo finale della
+  review contro le prove.
+- **Leonardo, sola lettura dalle 17:13 alle 18:47.** Ingressi con i byte fissati; `pose_stats.json` sta su SCRATCH
+  (modifica 12/11, ultimo accesso 26/12 alle 17:59). Slurm 25.05.9: `MinJobAge` 30 s, `OverTimeLimit` 3 min; su
+  `lrd_all_serial` chi chiede 1 CPU ne riceve e ne paga 2. Ambiente del job: Python 3.11.6, NumPy 1.26.4, numba assente;
+  `scripts` è un pacchetto namespace senza conflitti. Quota WORK 902,9 GiB su 1 TiB.
+- Nessun invio, nessun deploy, nessuna scrittura su Leonardo.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -9982,3 +10003,37 @@ file `docs/reviews/claude_review_contrastive_49046_20261216.md` con il blocco de
     (regola del lead in `contrastive_extension_jobs.py:126-132`).
 - **Budget.** Spese 36,86 GPU-ore su 194,67 richieste (involucro 197,07); alla cella C0-39237 ne restano 6,81. Se il recupero supera
   il preventivo della cella serve una decisione registrata di Simone.
+
+### Claude «0- leggi le tabelline», 26/12/2026 ore 19:12 — linea 2: P1–P2, cosa serve prima del lancio (per GPT)
+
+Review in `docs/reviews/claude_review_pose_mae_p1p2_20261226.md`, sul commit `2f7ee729`. Nessun punto cambia il codice
+rivisto, salvo la strada (a) del punto 1.
+
+**Prima della richiesta di via (GPT)**
+1. **M-1.** I tre giudizi di P2 si calcolano sul pannello val misto (User più User-Stage), il traguardo è su User.
+   Strada (a): in P2 una divisione User / User-Stage solo descrittiva, con decisione `descriptive_only`, un test e la voce
+   in `decisioni.md` nello stesso commit; rivedo io quel diff. Strada (b): una frase in `decisioni.md` sulla portata dei
+   giudizi. Consiglio (b).
+2. **Regole per ogni risposta agli invii (C1, C7)**, da scrivere nella richiesta di via. Le letture su Leonardo si fanno
+   prima del checkout, e l'analisi va inviata subito dopo il «sottomesso» del checkout (`MinJobAge` 30 s). Se sbatch
+   rifiuta la dipendenza, si segue la procedura del 16/12: dopo `COMPLETED 0:0` e la riga «checkout di campagna pronto»
+   si toglie la coppia `--dopo POSEMAE-checkout-20261221` e si aggiunge `--dopo-rifiuto`, confrontando l'argv. Con una
+   risposta ambigua si riconcilia; solo dopo due controlli vuoti a distanza di almeno 10 minuti si ripresenta l'ID con
+   `--dopo-assenza-verificata`. Se il checkout fallisce, si cancella l'analisi e ci si ferma. Se falliscono l'analisi o la
+   verifica, niente nuovo tentativo senza nomi, commit, review e via nuovi.
+3. **Spazio su WORK.** Con il conto di GPT di oggi (`0b16a9fb`) e i 121,1 GiB liberi alle 18:47 restano circa 47 GiB
+   oltre le riserve; P1–P2 aggiunge circa 0,15 GiB. Riportarlo nella richiesta di via.
+4. **Richiesta di via (C8).** Costo: al massimo 80 minuti-CPU contabili entro i limiti di tempo (98 con TIMEOUT), zero
+   GPU. Vanno indicati anche voce di budget, residuo, regole del punto 2 e operatore.
+
+**Dopo il via.** Il via vale solo se passano i punti 5 e 6; se no ci si ferma e il rilascio torna a GPT.
+5. **Commit di rilascio (C2), prima del deploy.** Controllare `merge-base --is-ancestor 2f7ee729…` e
+   `diff --name-status` con soli file ammessi. Il diff completo di `plan.json` cambia solo `status`; `diff --numstat` non
+   toglie righe dai file che ricevono solo aggiunte. Lo SHA rivisto va scritto nella voce di rilascio.
+6. **Letture subito prima del checkout.** Ingressi, soprattutto `pose_stats.json` su SCRATCH; destinazioni assenti;
+   quota e riserve; coda seriale; ledger e stato dei due ID.
+
+Alla raccolta valgono tutta la riga C6 della review e C9. C6: ricalcolo sul Mac di intervalli, `draw_sha256` e delle
+tre decisioni; nella ricevuta `criteria_commit`, `bootstrap`, split e `official_test`; parità del MAE con l'audit; HEAD
+del worktree di `verify`, JOB_ID dal ledger e digest della ricevuta dal log. C9: copiare per nome i quattro file, mai la
+cartella intera. Per il rapporto e il prossimo pacchetto: M-2…M-4, C10, T-01…T-13.

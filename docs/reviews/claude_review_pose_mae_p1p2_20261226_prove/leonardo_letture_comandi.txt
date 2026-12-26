@@ -1,0 +1,63 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+26/12 18:47:13 CET
+
+$ echo WORK=$WORK
+WORK=/leonardo_work/IscrB_WearUsFM
+
+$ readlink -f /leonardo_work/IscrB_WearUsFM /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns
+/leonardo_work/IscrB_WearUsFM
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns
+
+$ git -C /leonardo_work/IscrB_WearUsFM/wearusfm status --porcelain | wc -l
+0
+
+$ git -C /leonardo_work/IscrB_WearUsFM/wearusfm for-each-ref --format=%\(refname\) refs/heads/deploy refs/tags/deploy | grep -c pose_mae
+0
+
+$ scontrol show config | grep -E "^(SLURM_VERSION|MinJobAge|OverTimeLimit|KillWait|SelectTypeParameters) "
+KillWait                = 180 sec
+MinJobAge               = 30 sec
+OverTimeLimit           = 3 min
+SelectTypeParameters    = CR_CORE_MEMORY,CR_CORE_DEFAULT_DIST_BLOCK
+SLURM_VERSION           = 25.05.9-BullSequana.2.3
+
+$ scontrol show partition lrd_all_serial | tr " " "\n" | grep -E "^(QoS|MaxTime|DefMemPerCPU|MaxMemPerCPU|MaxMemPerNode|SelectTypeParameters)="
+QoS=lrd_all_serial
+MaxTime=04:00:00
+SelectTypeParameters=NONE
+DefMemPerCPU=3850
+MaxMemPerNode=UNLIMITED
+
+$ sacctmgr -n -P show qos lrd_all_serial format=Name,MaxTRESPU,MaxJobsPU,MaxSubmitPU,MaxWall
+lrd_all_serial|cpu=8,mem=30800M,node=1|2|10|04:00:00
+
+$ sacct -X -n -P -j 64931101,65935308 -o JobID,JobName%45,Partition,ReqCPUS,AllocCPUS,ReqMem,AllocTRES%80,State,Elapsed
+64931101|TCNH-CPU-inventory-login13-20261120|lrd_all_serial|1|2|1G|billing=2,cpu=2,gres/tmpfs=10737418240,mem=1G,node=1|COMPLETED|00:00:03
+65935308|SCALING-49046-archive-20261118|lrd_all_serial|2|2|30G|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1|COMPLETED|00:01:35
+
+$ grep -H -o "\"requested_cpus\": *\"[^\"]*\"" /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/TCNH-CPU-inventory-login13-20261120_64931101.out
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/TCNH-CPU-inventory-login13-20261120_64931101.out:"requested_cpus": "1"
+
+$ stat -c "%n | %s byte | modifica %y | accesso %x" /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json | 7377 byte | modifica 2026-11-12 15:38:44.000000000 +0100 | accesso 2026-12-26 17:59:26.000000000 +0100
+
+$ P=$(lfs project -d /leonardo_work/IscrB_WearUsFM | awk "{print \$1}"); echo progetto $P; lfs quota -hp $P /leonardo_work/IscrB_WearUsFM
+progetto 20147512
+Disk quotas for prj 20147512 (pid 20147512):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_work/IscrB_WearUsFM
+                 902.9G      1T      0k       - 1033955       0       0       -
+
+$ ls -d /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/pose_mae_20261221 /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/pose_mae_20261221
+ls: cannot access '/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/pose_mae_20261221': No such file or directory
+ls: cannot access '/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/pose_mae_20261221': No such file or directory
+
+$ squeue -h -u $USER -o "%i %j %T %M %R" | grep -v -E " (mona_|t1_|t2_|evalf_|evalb_)" ; echo righe: $(squeue -h -u $USER | wc -l)
+righe: 0
+
+$ sacct -X -n -P -j 412981,413349 -o JobID,JobName%30,State,Elapsed,ExitCode,AllocTRES%70
+412981|DELTA-checkout-20261217|COMPLETED|00:00:56|0:0|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+413349|DELTA-bench-20261217|COMPLETED|00:14:24|0:0|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+

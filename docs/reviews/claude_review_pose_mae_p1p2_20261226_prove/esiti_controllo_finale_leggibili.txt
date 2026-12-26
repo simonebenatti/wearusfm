@@ -1,0 +1,120 @@
+Controllo finale della review P1-P2 (workflow wf_7fadcb35-1fe, 26/12/2026), due lettori in sola lettura.
+Totale per gravita': {'errore': 4, 'imprecisione': 10, 'chiarezza': 3}
+
+===== lettore passaggi: 9 problemi, 13 affermazioni verificate
+[passaggi-1] errore
+  CITAZIONE: Poi si rigenera il comando dal preparatore e si cambia soltanto `--dopo` con `--dopo-rifiuto`.
+  PROBLEMA: Nel comando, `--dopo` è seguito dall'ID del checkout, mentre `--dopo-rifiuto` è un interruttore senza valore. Sostituendo solo la parola, `POSEMAE-checkout-20261221` resta come argomento libero: il `REMAINDER` del submitter inghiotte `--script-stdin` e tutto ciò che segue, e l'invio va storto.
+  FONTE: Review riga 24; scripts/pose_mae/launch.py righe 37-38; scripts/submit_job.py righe 309, 311 e 319; docs/decisioni.md riga 7054 (il vincolo afterok viene tolto).
+  RIMEDIO: Scrivere: «si toglie la coppia `--dopo POSEMAE-checkout-20261221` (opzione e valore) e al suo posto si aggiunge `--dopo-rifiuto`, senza altre differenze».
+[passaggi-2] errore
+  CITAZIONE: `collect.main` e `verify` controllano lo SHA scritto nella ricevuta.
+  PROBLEMA: `collect.main` non controlla la ricevuta, la scrive: controlla invece che lo SHA del checkout (`WEARUSFM_CODE_SHA`) sia uguale a `EXPECTED_SHA`. Solo `verify` controlla lo SHA della ricevuta.
+  FONTE: scripts/pose_mae/collect.py righe 71-72 e 88-93; scripts/pose_mae/verify.py riga 20; la riga 94-95 della review lo dice già correttamente.
+  RIMEDIO: Scrivere: «`collect.main` controlla che lo SHA del checkout sia quello atteso e lo scrive nella ricevuta; `verify` controlla lo SHA della ricevuta».
+[passaggi-3] imprecisione
+  CITAZIONE: alla raccolta il punto C6 ricalcola intervalli e decisioni con codice indipendente e ricontrolla split, `official_test` e la parità del MAE con l'audit.
+  PROBLEMA: Il rimedio di C6 chiede di ricalcolare intervalli e `draw_sha256`, ma non le decisioni. Così la lacuna del ricontrollo delle decisioni (M15) non è coperta da C6 com'è scritto.
+  FONTE: Review riga 147 contro riga 213; scripts/pose_mae/verify.py righe 36-40.
+  RIMEDIO: Aggiungere nella riga C6 «e le tre decisioni, dalle regole di `decisioni.md`», oppure togliere «e decisioni» alla riga 147.
+[passaggi-4] imprecisione
+  CITAZIONE: Se trova il job, vale quello e non si invia altro.
+  PROBLEMA: Se il job ritrovato è il checkout, l'analisi va ancora inviata: «non si invia altro» sembra fermare la catena. Il senso è che non si ripresenta quello stesso ID.
+  FONTE: Review riga 25; scripts/pose_mae/launch.py righe 14-17 (due ID distinti); scripts/submit_job.py righe 283-285.
+  RIMEDIO: Scrivere «vale quello e lo stesso ID non si ripresenta; se era il checkout, si prosegue con l'analisi».
+[passaggi-5] imprecisione
+  CITAZIONE: Parte solo dopo il checkout riuscito: con `afterok`, oppure, dopo un rifiuto, inviata solo a checkout `COMPLETED 0:0`.
+  PROBLEMA: Il riquadro omette il caso dell'assenza verificata, in cui per il punto 2 l'analisi si invia pure senza `--dopo` e a checkout concluso.
+  FONTE: Review riga 61 contro righe 25 e 59.
+  RIMEDIO: Scrivere «dopo un rifiuto o un'assenza verificata».
+[passaggi-6] imprecisione
+  CITAZIONE: Prima del lancio servono sei punti: i punti 1-4 prima della richiesta di via, i punti 5-6 dopo il via e prima del deploy.
+  PROBLEMA: Il punto 6 è «subito prima del checkout», e la tabella «Chi fa che cosa» mette il push del riferimento di deploy prima delle letture del punto 6. L'ordine è quindi detto in due modi diversi (anche righe 32 e 189).
+  FONTE: Review righe 13, 32, 48 e 69.
+  RIMEDIO: Scrivere «il punto 5 prima del push di deploy, il punto 6 subito prima del checkout» e allineare le righe 32 e 189.
+[passaggi-7] chiarezza
+  CITAZIONE: Il 16/12 il replay di STREAM49 è stato inviato 31 secondi dopo il suo checkout (ledger: 17:45:36 e 17:46:07).
+  PROBLEMA: Subito dopo la soglia dei «30 secondi», un lettore può credere che 31 secondi abbiano causato un rifiuto. In realtà i 31 secondi si contano dall'invio del checkout, che era ancora in esecuzione, e il replay fu accettato.
+  FONTE: docs/decisioni.md riga 7079 («accodato con afterok sul checkout mentre era in esecuzione»); ledger_estratto.txt righe 6-7.
+  RIMEDIO: Scrivere «inviato 31 secondi dopo l'invio del checkout, ancora in esecuzione, ed è stato accettato».
+[passaggi-8] chiarezza
+  CITAZIONE: Allora si ripresenta lo stesso ID con `--dopo-assenza-verificata`. Per il checkout il comando resta quello originale.
+  PROBLEMA: «Resta quello originale» sembra contraddire l'aggiunta di `--dopo-assenza-verificata` detta nella frase precedente.
+  FONTE: Review riga 25; scripts/submit_job.py righe 155-161.
+  RIMEDIO: Scrivere «per il checkout è il comando originale più quell'opzione».
+[passaggi-9] imprecisione
+  CITAZIONE: `prove_aggiuntive.txt`: lo script del job da 1 CPU con il suo SHA-256, la sua riga del ledger e la ricerca fra i 120 lanciatori `.sbatch`
+  PROBLEMA: Il file contiene solo la riga 10 dello script, non lo script. Allo stesso modo `uscita_suite_v2.txt`, descritto con «conteggi per file», conta i casi solo per i cinque file del pacchetto, non per tutti i 15.
+  FONTE: prove_aggiuntive.txt righe 3-4; uscita_suite_v2.txt righe 7-12; review righe 253 e 255.
+  RIMEDIO: Scrivere «la riga 10 dello script» e «conteggi per i cinque file del pacchetto».
+  -- verificati --
+  + Punto 1: riga 7097 di decisioni.md (User del test ufficiale), User-Stage 3.266 su 18.548, collect.py riga 67 senza condizioni.
+  + Punto 2: MinJobAge 30 s; rifiuto del 16/12 di REALPOSE-infer dipendente dal benchmark (riga 7054); procedura alle righe 7054 e 7058; orari di STREAM49 nel ledger; regola dei due controlli a 10 minuti coerente con submit_job.py; code_dir_setup ricontrolla SHA, pulizia e sola lettura.
+  + Punto 3: «gli eventuali altri impegni» è nella regola del 18/12; 43,90 GiB e job 65935308 in 0b16a9fb; 121,1 GiB liberi alle 18:47 e circa 47 residui.
+  + Punto 5: la voce di decisioni.md fra i file ammessi è coerente con il punto 1; launch.py confronta con il commit piano, launch.py e lo sbatch.
+  + Riquadro e tabella: un solo job per ID; riga Claude coerente con plan.json (claude2_review) e con il punto 2.
+  + Launcher: 120 file .sbatch e solo pose_mae.sbatch nella ricerca di prove_aggiuntive.txt. Non verificabile con il solo Read: l'affermazione sugli import degli altri lanciatori della posa (pose_temponet in particolare).
+  + Identità: i quattro punti di «Codice e piano» corrispondono a launch.py, campaign_checkout.sbatch, lib_code_dir.sh, pose_mae.sbatch, collect.py e verify.py; SHA-256 dei quattro file verificati da panel.load prima della lettura dei dati.
+  + 32.431 uguaglianze = 31.545 casi di verdetto + 886; 2.154 valori e differenza massima 2,8e-14.
+  + Mutazioni: il ricalcolo gira solo per p1.py e p2.py (e M0); 25 rilevate su 25, suite 21 su 32, 8 lacune, M15, M23 e M31 fuori dal ricalcolo.
+  + Leonardo: pose_stats.json (modifica 12/11, accessi 16:34 e 17:59); job 64931101 (1 CPU chiesta, 2 assegnate, inviato il 20/11 alle 10:58, riga 10, SHA efda6a56, requested_cpus 1); job 65935308 con 2 CPU; namespace con tre porzioni e riga 15 dello sbatch.
+  + Seconda rilettura: 36 segnalazioni (6 errori, 18 imprecisioni, 12 chiarezza) e i quattro punti degli errori coincidono con gli esiti.
+  + Rilievi: C3, C4, T-12 (parte delle variabili), C9, T-02, T-09, T-10, riga T-12 dei test e D1-D6 coerenti con gli esiti e il codice.
+  + Prove: i file nominati sono leggibili; non controllate le uscite della prima versione dei controlli né la cartella _prove nel repository.
+
+===== lettore coerenza: 8 problemi, 11 affermazioni verificate
+[coerenza-1] errore
+  CITAZIONE: alla raccolta il punto C6 ricalcola intervalli e decisioni con codice indipendente e ricontrolla split, `official_test` e la parità del MAE con l'audit.
+  PROBLEMA: Il rimedio di C6 non chiede di ricalcolare le decisioni: elenca intervalli, draw_sha256, criteria_commit, bootstrap, split, official_test, parità del MAE, HEAD, JOB_ID e digest. La lacuna M15 (ricontrollo delle decisioni tolto da verify.py) resta quindi fuori da C6, e anche la voce 1 del registro dice che la raccolta la ricontrolla.
+  FONTE: review righe 141, 147 e 213 (riga C6); registro_sezione1.md righe 11-13; scripts/pose_mae/verify.py righe 36-40
+  RIMEDIO: Aggiungere al rimedio di C6 «ricalcolare con codice proprio anche le tre decisioni dagli intervalli ricalcolati» e riportarlo nella riga C6 della voce 2.
+[coerenza-2] errore
+  CITAZIONE: Per il rapporto e il prossimo pacchetto: M-2…M-4, C9, C10, T-01…T-13.
+  PROBLEMA: C9 non riguarda il rapporto né il prossimo pacchetto. È una regola per la raccolta di questa esecuzione: non copiare mai la cartella intera e copiare per nome i quattro file. Con la voce del registro il launcher potrebbe rinviarla.
+  FONTE: registro_sezione2.md righe 28-29; review riga 216 (C9)
+  RIMEDIO: Spostare C9 nella frase sulla raccolta: «Alla raccolta valgono C6 e C9 (copiare per nome i quattro file, mai la cartella intera)».
+[coerenza-3] imprecisione
+  CITAZIONE: Alla raccolta vale C6: ricalcolo sul Mac di intervalli e `draw_sha256`, controllo di `criteria_commit` e `bootstrap`
+nella ricevuta.
+  PROBLEMA: Il riassunto di C6 omette split, official_test, parità del MAE con l'audit, HEAD del worktree di verify, JOB_ID dal ledger e digest della ricevuta dal log. Chi legge solo il registro salta proprio i controlli che la voce 1 dà per ricontrollati alla raccolta.
+  FONTE: registro_sezione2.md righe 28-29; review righe 147 e 213; registro_sezione1.md righe 11-13
+  RIMEDIO: Elencare tutti i controlli di C6, oppure scrivere «Alla raccolta vale tutta la riga C6 della review».
+[coerenza-4] imprecisione
+  CITAZIONE: A entrambi
+  sfuggono tre controlli di `verify.py` e `collect.py` (M15, M23, M31)
+  PROBLEMA: Il ricalcolo indipendente non è stato eseguito su queste tre mutazioni (nell'uscita «ricalcolo -»). «Sfuggono a entrambi» fa credere che sia girato e non le abbia rilevate; la review dice che stanno fuori dal ricalcolo.
+  FONTE: uscita_mutazioni_v2.txt righe 18, 26 e 34; review riga 141
+  RIMEDIO: Scrivere «La suite non rileva tre controlli tolti da verify.py e collect.py (M15, M23, M31), che stanno fuori dal ricalcolo».
+[coerenza-5] imprecisione
+  CITAZIONE: **Dopo il via, prima del deploy**
+  PROBLEMA: La voce 2 omette la condizione della review: il via vale solo se passano i punti 5 e 6, altrimenti ci si ferma e il rilascio torna a GPT. È la voce destinata a GPT, e senza questa frase i due controlli sembrano semplici adempimenti.
+  FONTE: review riga 32; registro_sezione2.md righe 21-26
+  RIMEDIO: Aggiungere sotto il titolo «Il via vale solo se passano i punti 5 e 6; se no ci si ferma e il rilascio torna a GPT».
+[coerenza-6] imprecisione
+  CITAZIONE: `collect.main` e `verify` controllano lo SHA scritto nella ricevuta.
+  PROBLEMA: collect.main non controlla uno SHA scritto nella ricevuta: confronta WEARUSFM_CODE_SHA con EXPECTED_SHA e poi scrive lui la ricevuta. La sezione «Identità» lo dice correttamente in altro modo.
+  FONTE: scripts/pose_mae/collect.py righe 88-93 e 71; review riga 94
+  RIMEDIO: Scrivere «collect.main confronta lo SHA del checkout con quello atteso e lo scrive nella ricevuta; verify lo controlla».
+[coerenza-7] imprecisione
+  CITAZIONE: Nessuna di queste lacune nasconde un errore nel codice di oggi (sezione «Mutazioni»).
+  PROBLEMA: La tabella comprende T-12 (guardie d'ambiente dello sbatch), che le mutazioni non toccano. Per la memoria la review dice che il valore è dedotto e non misurato, quindi l'assenza di errore non è dimostrata per tutte le righe.
+  FONTE: review righe 89, 197, 221 e 236; uscita_mutazioni_v2.txt (nessuna mutazione sullo sbatch)
+  RIMEDIO: Scrivere «Per i calcoli e i controlli in Python nessuna di queste lacune nasconde un errore (Mutazioni e lettura); per le guardie dello sbatch (T-12) vale la riga T-12 sopra, in parte dedotta».
+[coerenza-8] chiarezza
+  CITAZIONE: Parte solo dopo il checkout riuscito: con `afterok`, oppure, dopo un rifiuto, inviata solo a checkout `COMPLETED 0:0`.
+  PROBLEMA: Il riquadro cita solo il rifiuto, ma al punto 2 l'analisi si invia senza afterok anche dopo un'assenza verificata. Il riquadro è ciò che Simone approva.
+  FONTE: review riga 25 («Per l'analisi vale la procedura del rifiuto») e riga 61
+  RIMEDIO: Scrivere «dopo un rifiuto o un'assenza verificata, inviata solo a checkout COMPLETED 0:0».
+  -- verificati --
+  + Ricalcolo: 2.565 finestre, 278 registrazioni, 15 utenti, 168 finestre nel gruppo di B, 2.154 valori, 32.431 uguaglianze (31.545 + 886), differenza massima 2,8e-14, tre decisioni diverse (uscita_controllo_v2.txt).
+  + Mutazioni: suite 21 su 32, ricalcolo 25 su 25 per p1.py e p2.py, 8 lacune con le etichette T corrette, M15, M23 e M31 fuori dal ricalcolo.
+  + Suite: 138 casi in 15 file, 51 casi e 25 funzioni nel pacchetto.
+  + Supporto sui metadati: 18.548 finestre, 1.618/332 registrazioni, 15.282/3.266 finestre, 1.923 su 1.950, 30 coppie con 2-4 sessioni.
+  + Leonardo e Mac: byte dei cinque ingressi, date di pose_stats.json, quota 902,9 GiB, coda vuota, repo pulito, valori Slurm e della coda seriale, ambiente Python/NumPy, SHA del submitter, 2.641 file per 145,1 MiB, punta del ramo GPT a 2f7ee729, zero righe POSEMAE.
+  + Spazio: residuo di A 43,90 GiB, 121,1 - 43,9 - 30 = circa 47 GiB, regola del 18/12 riportata con gli altri impegni.
+  + Costi: 50 minuti-core, 80 e 98 minuti-CPU, job da 1 CPU con 2 assegnate; coerenti fra verdetto, sezione Costi e voce 2.
+  + decisioni.md righe 7054, 7058, 7062, 7093-7109; ledger STREAM49 17:45:36 e 17:46:07.
+  + collect.py, verify.py, launch.py, pose_mae.sbatch e p2.py coerenti con quanto la review descrive (patch di C, k = 4, soglie, controlli di identità), salvo i punti segnalati.
+  + Verdetto, punti 1-6, rimandi ai Rilievi e ID C, M e T coerenti; conteggi delle riletture (62 e 36) tornano.
+  + Voci del registro: SHA, ramo, b684ed12, citazioni di Simone, numeri dei controlli e letture di Leonardo coincidono con la review; ORA_VOCE è un segnaposto da sostituire prima della pubblicazione.
+

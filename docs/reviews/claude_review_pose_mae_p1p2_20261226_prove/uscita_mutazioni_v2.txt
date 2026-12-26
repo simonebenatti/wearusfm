@@ -1,0 +1,39 @@
+26/12/2026 18:57:40 · copia separata a 2f7ee729d5f0d50163220bb63e37f1a2abb6af53
+$ ~/.venvs/wearusfm-tok/bin/python mutazioni_v2.py <copia separata del commit rivisto>
+suite non rilevata | ricalcolo non rilevata | M0 controllo, nessuna modifica
+suite RILEVATA     | ricalcolo RILEVATA     | M1 oracolo: > 10 diventa >= 10 | DIFFERENZA: verdetto window {'corrected': [10.0, 10.0], 'delta_fm': [-2.0, -1.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'translation_insufficient
+suite RILEVATA     | ricalcolo RILEVATA     | M2 B: delta < 0 diventa <= 0 | DIFFERENZA: verdetto cross4 {'corrected': [9.0, 9.0], 'delta_fm': [-2.0, 0.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'promising_in_B' loro 'uncer
+suite RILEVATA     | ricalcolo RILEVATA     | M3 C: offset da due patch e punteggio da 8 | DIFFERENZA: C one elementi u00: mio 293580 loro 307062
+suite RILEVATA     | ricalcolo RILEVATA     | M4 B entro sessione: calibrazione inclusa nel punteggio | DIFFERENZA: B same_session_other_recording k=1 elementi u00: mio 367266 loro 278166
+suite RILEVATA     | ricalcolo RILEVATA     | M5 B: ultima sessione invece della prima | DIFFERENZA: B other_session k=1 righe di calibrazione: mio [('u00', 'left', 's9781', [2091]), ('u00', 'right', 's8900', [1456]), ('u01', 'left', 's328
+suite RILEVATA     | ricalcolo RILEVATA     | M6 C: posa mantenuta dall'ultima patch del prefisso | DIFFERENZA: C ten MAE per utente u00: mio [5.36949259 2.55167524 8.12470957] loro [5.36949259 2.55167524 7.44700336]
+suite RILEVATA     | ricalcolo RILEVATA     | M7 C: prefisso valido in parte | DIFFERENZA: C ten elementi u00: mio 343026 loro 213342
+suite RILEVATA     | ricalcolo RILEVATA     | M8 regola dei 15 utenti tolta | DIFFERENZA: verdetto window {'corrected': [9.0, 9.0], 'delta_fm': [-2.0, -1.0], 'delta_hold': [-2.0, -1.0]} utenti 14: mio 'investigate_level_from_emg
+suite RILEVATA     | ricalcolo RILEVATA     | M9 C: soglia lontano 11 diventa 12 | DIFFERENZA: verdetto initial {'corrected': [11.000000001, 11.000000001], 'delta_fm': [-2.0, -1.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'uncerta
+suite RILEVATA     | ricalcolo RILEVATA     | M10 B: prime k finestre anche incomplete | DIFFERENZA: B other_session k=1 righe di calibrazione: mio [('u00', 'left', 's3549', [500]), ('u00', 'right', 's3749', [2214]), ('u01', 'left', 's2928
+suite RILEVATA     | ricalcolo -            | M11 parita' per utente tolta
+suite RILEVATA     | ricalcolo -            | M12 blocco del rilascio tolto
+suite RILEVATA     | ricalcolo -            | M13 disgiunzione utenti val/altri split tolta
+suite RILEVATA     | ricalcolo RILEVATA     | M14 P1: peso User-Stage sul gruppo invece che sul pannello | DIFFERENZA: P1 peso di User nella media macro: mio 0.7543574295502258 loro 0.06666666666666665
+suite non rilevata | ricalcolo -            | M15 verify: decisione non ricontrollata
+suite RILEVATA     | ricalcolo RILEVATA     | M16 gerarchia: fra utenti con varianza campionaria | ValueError: unbalanced subject decomposition
+suite non rilevata | ricalcolo RILEVATA     | M17 C: lontano con >= 11 (T-01) | DIFFERENZA: verdetto initial {'corrected': [11.0, 11.0], 'delta_fm': [-2.0, -1.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'far_in_C' loro 'uncerta
+suite non rilevata | ricalcolo RILEVATA     | M18 C: delta contro FM non richiesto (T-01) | DIFFERENZA: verdetto initial {'corrected': [9.0, 9.0], 'delta_fm': [-2.0, 0.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'promising_in_C' loro 'unce
+suite non rilevata | ricalcolo RILEVATA     | M19 B: promettente fino a 10,6 (T-02) | DIFFERENZA: verdetto cross4 {'corrected': [9.0, 10.500000001], 'delta_fm': [-2.0, -1.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'promising_in_B' l
+suite non rilevata | ricalcolo RILEVATA     | M20 oracolo: approfondire fino a 10,1 (T-02) | DIFFERENZA: verdetto window {'corrected': [9.0, 10.000000001], 'delta_fm': [-2.0, -1.0], 'delta_hold': [-2.0, -1.0]} utenti 15: mio 'investigate_level
+suite RILEVATA     | ricalcolo RILEVATA     | M21 C: offset da due patch, punteggio da 7: calibrazione e punteggio sovrapposti (T-05) | DIFFERENZA: C one MAE per utente u00: mio [5.39204472 3.39857239 7.68057578] loro [5.39204472        nan 7.68057578]
+suite non rilevata | ricalcolo RILEVATA     | M22 B: blocchi da 127 su passo 128, finestre perse (T-07) | DIFFERENZA: B other_session k=1 elementi u00: mio 274038 loro 275808
+suite non rilevata | ricalcolo -            | M23 verify: controllo dello split tolto (T-11)
+suite non rilevata | ricalcolo RILEVATA     | M24 B: giudizio anche per k diversi da 4 (T-06) | DIFFERENZA: B other_session k=1 decisione: mio 'uncertain' loro 'descriptive_only'
+suite non rilevata | ricalcolo RILEVATA     | M25 gerarchia: sessione prima del polso (T-08) | DIFFERENZA: gerarchia u00 side: mio 2.516416132397155 loro 0.0
+suite RILEVATA     | ricalcolo RILEVATA     | M26 B entro sessione: esclusa solo la finestra, non la registrazione | DIFFERENZA: B same_session_other_recording k=1 elementi u00: mio 360162 loro 278166
+suite RILEVATA     | ricalcolo RILEVATA     | M27 B fra sessioni: punteggio anche sulla sessione di calibrazione | DIFFERENZA: B other_session k=1 elementi u00: mio 365490 loro 275808
+suite RILEVATA     | ricalcolo RILEVATA     | M28 P1: IC pooled calcolato come macro | DIFFERENZA: P1 tutto fm IC pooled: mio [4.87555024 5.34015728] loro [4.84530849 5.28434527]
+suite RILEVATA     | ricalcolo RILEVATA     | M29 P1: seme del bootstrap cambiato | DIFFERENZA: P1 tutto fm IC macro: mio [4.84530849 5.28434527] loro [4.84940593 5.29467497]
+suite non rilevata | ricalcolo RILEVATA     | M30 P2: percentile superiore 97,0 (T-03) | DIFFERENZA: oracolo IC fm: mio [4.84530849 5.28434527] loro [4.84530849 5.27568866]
+suite non rilevata | ricalcolo -            | M31 collect: parita' del MAE con l'audit tolta (T-09)
+suite RILEVATA     | ricalcolo -            | M32 collect: copertura delle condizioni tolta (T-09)
+mutazioni 32: la suite ne rileva 21, il ricalcolo indipendente 25 (applicabile solo a p1.py e p2.py)
+worktree pulito dopo le mutazioni: True
+codice di uscita 0
+fine 18:58:24

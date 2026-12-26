@@ -1,0 +1,28 @@
+26/12 18:47:41 CET
+
+$ /Users/simonebenatti/.venvs/wearusfm-tok/bin/python -c 'import numpy, sys; print("numpy", numpy.__version__, "| python", sys.version.split()[0])'
+numpy 2.3.5 | python 3.11.14
+
+$ grep -c POSEMAE /Users/simonebenatti/wearusfm_local/jobs/ledger.tsv
+0
+
+$ ls -d /Users/simonebenatti/wearusfm_local/jobs/POSEMAE* 2>&1 | head -3
+(eval):1: no matches found: /Users/simonebenatti/wearusfm_local/jobs/POSEMAE*
+
+$ shasum -a 256 "/Users/simonebenatti/Documents/ChatGPT/FM per EMG/wearusfm-gpt-science/scripts/submit_job.py" | cut -c1-64
+814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82
+
+$ git -C /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729 show 2f7ee729d5f0d50163220bb63e37f1a2abb6af53:scripts/submit_job.py | shasum -a 256 | cut -c1-64
+814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82
+
+$ git -C /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729 ls-tree -r -l 2f7ee729d5f0d50163220bb63e37f1a2abb6af53 | awk '{n++; s+=$4} END {printf "%d file, %.1f MiB di contenuto
+", n, s/1048576}'
+2641 file, 145.1 MiB di contenuto
+
+$ git -C /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729 rev-parse HEAD; git -C /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729 status --porcelain | wc -l
+2f7ee729d5f0d50163220bb63e37f1a2abb6af53
+       0
+
+$ git -C /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729 ls-remote origin refs/heads/codex/pose-mae-20261221
+2f7ee729d5f0d50163220bb63e37f1a2abb6af53	refs/heads/codex/pose-mae-20261221
+

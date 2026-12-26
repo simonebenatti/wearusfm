@@ -1,0 +1,13 @@
+26/12/2026 18:57:01 · HEAD 2f7ee729d5f0d50163220bb63e37f1a2abb6af53 · righe porcelain 0
+$ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ~/.venvs/wearusfm-tok/bin/python -c "import sys; sys.path.insert(0, 'src'); import pytest; sys.exit(pytest.main(['-q', '-p', 'no:cacheprovider', <15 file>]))"
+file: tests/cpu/test_pose_mae_collect.py tests/cpu/test_pose_mae_launch.py tests/cpu/test_pose_mae_metadata.py tests/cpu/test_pose_mae_p1.py tests/cpu/test_pose_mae_p2.py tests/cpu/test_pose_streaming.py tests/cpu/test_real_pose_analysis.py tests/cpu/test_real_pose_inference.py tests/cpu/test_real_pose_launcher.py tests/cpu/test_real_pose_preflight.py tests/cpu/test_trajectory_pose_context.py tests/cpu/test_trajectory_pose_events.py tests/cpu/test_trajectory_pose_panel.py tests/cpu/test_trajectory_pose_peaks.py tests/cpu/test_trajectory_pose_summarize.py
+........................................................................ [ 52%]
+..................................................................       [100%]
+138 passed in 5.75s
+--- casi per file del pacchetto ---
+   3 tests/cpu/test_pose_mae_collect.py
+   6 tests/cpu/test_pose_mae_launch.py
+  14 tests/cpu/test_pose_mae_metadata.py
+   9 tests/cpu/test_pose_mae_p1.py
+  19 tests/cpu/test_pose_mae_p2.py
+funzioni di test nel pacchetto: 25

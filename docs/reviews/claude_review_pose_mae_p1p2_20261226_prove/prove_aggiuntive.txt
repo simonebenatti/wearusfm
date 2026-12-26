@@ -1,0 +1,28 @@
+Prove aggiuntive, 26/12/2026 19:04:27, worktree di review a 2f7ee729d5f0d50163220bb63e37f1a2abb6af53
+
+$ sed -n '10p' results/infra/pose_temponet_execution_20261119/launcher_preflight_20261120/cpu_inventory.sbatch
+print(json.dumps({'kind':'serial_cpu_inventory','hostname':platform.node(),'cpu_model':cpu,'machine':platform.machine(),'slurm_job_id':os.environ['SLURM_JOB_ID'],'slurm_job_nodelist':os.environ['SLURM_JOB_NODELIST'],'requested_cpus':os.environ.get('SLURM_CPUS_PER_TASK')}))
+$ shasum -a 256 results/infra/pose_temponet_execution_20261119/launcher_preflight_20261120/cpu_inventory.sbatch
+efda6a567723b22394b72cd42730b1dd977202852ee331debc5e82e94ab0ab7a  results/infra/pose_temponet_execution_20261119/launcher_preflight_20261120/cpu_inventory.sbatch
+$ grep TCNH-CPU-inventory-login13-20261120 ~/wearusfm_local/jobs/ledger.tsv
+2026-11-20T10:58:34+01:00	TCNH-CPU-inventory-login13-20261120	gpt	pose_temponet_20261119	prenotato		0.0		sbatch --parsable --job-name=TCNH-CPU-inventory-login13-20261120 --comment=wearusfm:TCNH-CPU-inventory-login13-20261120 --account=IscrB_WearUsFM --partition=lrd_all_serial --nodes=1 --nodelist=login13 --ntasks=1 --cpus-per-task=1 --mem=1G --time=00:01:00 --no-requeue --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/TCNH-CPU-inventory-login13-20261120_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/TCNH-CPU-inventory-login13-20261120_%j.out
+2026-11-20T10:58:35+01:00	TCNH-CPU-inventory-login13-20261120	gpt	pose_temponet_20261119	sottomesso	64931101	0.0		sbatch --parsable --job-name=TCNH-CPU-inventory-login13-20261120 --comment=wearusfm:TCNH-CPU-inventory-login13-20261120 --account=IscrB_WearUsFM --partition=lrd_all_serial --nodes=1 --nodelist=login13 --ntasks=1 --cpus-per-task=1 --mem=1G --time=00:01:00 --no-requeue --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/TCNH-CPU-inventory-login13-20261120_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/TCNH-CPU-inventory-login13-20261120_%j.out
+$ grep -o script_stdin_sha256 dallo stato dell'ID
+"script_stdin_sha256": "efda6a567723b22394b72cd42730b1dd977202852ee331debc5e82e94ab0ab7a"
+
+$ git ls-files '*.sbatch' | wc -l
+     120
+$ lanciatori .sbatch che importano dal nome generico scripts (python3 -m scripts. / from scripts. / import scripts.)
+scripts/slurm/pose_mae.sbatch
+$ lanciatori .sbatch che mettono $CODE_DIR nel PYTHONPATH come radice
+scripts/slurm/pose_mae.sbatch
+
+Aggiunta delle 19:10:31: come importano gli altri lanciatori della posa
+$ grep -n -E 'PYTHONPATH|python3 -m' scripts/slurm/pose_streaming.sbatch scripts/slurm/pose_temponet.sbatch scripts/slurm/real_pose_paired.sbatch
+scripts/slurm/pose_streaming.sbatch:12:export PYTHONPATH="$CODE_DIR/src:$CODE_DIR/scripts${PYTHONPATH:+:$PYTHONPATH}"
+scripts/slurm/pose_streaming.sbatch:14:exec python3 -m pose_streaming.replay
+scripts/slurm/pose_temponet.sbatch:14:export PYTHONPATH="$CODE_DIR/src:$CODE_DIR/scripts${PYTHONPATH:+:$PYTHONPATH}"
+scripts/slurm/pose_temponet.sbatch:19:python3 -m pose_temponet materialize-plan --commit "$TCN_PLAN_COMMIT" \
+scripts/slurm/pose_temponet.sbatch:21:exec python3 -m pose_temponet run --plan "$TCN_PLAN" --plan-sha256 "$TCN_PLAN_SHA256" --job-id "$TCN_JOB_ID"
+scripts/slurm/real_pose_paired.sbatch:11:export PYTHONPATH="$CODE_DIR/src:$CODE_DIR/scripts${PYTHONPATH:+:$PYTHONPATH}"
+scripts/slurm/real_pose_paired.sbatch:14:exec python3 -m real_pose_paired.stage "$REALPOSE_STAGE"

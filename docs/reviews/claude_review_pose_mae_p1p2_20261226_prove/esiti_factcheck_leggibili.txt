@@ -1,0 +1,380 @@
+============================== cifre | problemi 22 | verificati 28
+[cifre-1] errore
+  CITAZIONE: Leonardo, sola lettura, 26/12 dalle 17:13 alle 18:10.
+  PROBLEMA: L'orario finale è sbagliato. L'ultima delle tre letture comincia alle 18:13:10, cioè dopo le 18:10. Le altre due cominciano alle 17:13:13 e alle 18:07:32.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt riga 4 («26/12 18:13:10»); leonardo_ingressi.txt riga 4; leonardo_slurm.txt riga 4
+  RIMEDIO: «26/12 dalle 17:13 alle 18:13» (sono gli orari d'inizio delle tre letture).
+[cifre-2] errore
+  CITAZIONE: `verify.py` non ha test (T-11).
+  PROBLEMA: È falso: verify.py ha test. test_fake_collection_and_verification chiama verify.verify una volta nel caso positivo e poi in tre casi negativi: job, digest degli artefatti e digest della ricevuta. T-11 non dice che i test mancano. Dice che mancano alcuni casi negativi, fra cui il ricontrollo delle decisioni.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/tests/cpu/test_pose_mae_collect.py righe 71-80; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 204 («verify ha test negativi solo per job, digest degli artefatti e digest della ricevuta»)
+  RIMEDIO: «I test di verify.py coprono il job e i digest, ma non il ricontrollo delle decisioni (T-11).»
+[cifre-3] imprecisione
+  CITAZIONE: Non rileva il sedicesimo: togliere da `verify.py` il ricontrollo delle decisioni.
+  PROBLEMA: Nello script e nella sua uscita, la mutazione non rilevata è la M15. La sedicesima (M16, varianza della gerarchia) risulta RILEVATA. Chi confronta con uscita_mutazioni.txt trova un'etichetta diversa.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_mutazioni.txt righe 15-16; mutazioni.py righe 23-24
+  RIMEDIO: «Non rileva la M15: togliere da verify.py il ricontrollo delle decisioni.»
+[cifre-4] imprecisione
+  CITAZIONE: La suite pertinente passa: 138 test, compresi i 25 del pacchetto.
+  PROBLEMA: I due numeri usano unità diverse. 138 viene da pytest, che conta ogni caso parametrizzato come un test. I cinque file del pacchetto hanno 25 funzioni di test, ma pytest le conta come 51 casi: p2 19, p1 9, launch 6, collect 3, metadata 14. L'uscita della suite non dice quali file formano i 138. Lo stesso vale per «ho rilanciato i 25 test del pacchetto»: mutazioni.py rilancia i cinque file interi, con -x.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_suite.txt riga 3; mutazioni.py riga 7; worktree tests/cpu/test_pose_mae_p2.py righe 126-138 (11 casi), test_pose_mae_p1.py riga 82 (6), test_pose_mae_launch.py righe 34-37 (2), test_pose_mae_metadata.py righe 61-73 (11)
+  RIMEDIO: «138 test pytest passati, di cui 51 casi del pacchetto (25 funzioni di test)». Elencare anche i file che compongono la suite.
+[cifre-5] imprecisione
+  CITAZIONE: Tutto coincide con il codice di GPT entro 10⁻⁹, la gerarchia entro 10⁻⁷.
+  PROBLEMA: Le medie sono confrontate entro 1e-9. Gli IC invece sono confrontati con np.allclose(..., atol=1e-9), che mantiene la tolleranza relativa predefinita di 1e-5: su valori di 5-7 gradi fa circa 5-7·10⁻⁵. Per B entro sessione si confrontano solo il MAE «corrected» macro e il numero di utenti: niente fm e niente IC. Con k=8 i dati sintetici non hanno nessun utente valutabile.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/controllo_indipendente_p2.py riga 43; controllo_indipendente_p1_gerarchia.py righe 47-53; uscita_controllo_p1_gerarchia.txt riga 4
+  RIMEDIO: «Medie entro 10⁻⁹, IC entro la tolleranza di np.allclose (relativa 10⁻⁵), gerarchia entro 10⁻⁷. Per B entro sessione ho confrontato solo il MAE corretto, e con k=8 non c'era nessun utente.» In alternativa, rifare il confronto degli IC con rtol=0.
+[cifre-6] imprecisione
+  CITAZIONE: Il 20/11 un job seriale da 1 CPU, con 2 CPU allocate, ha registrato `SLURM_CPUS_PER_TASK = "1"`.
+  PROBLEMA: Nelle evidenze c'è solo il campo `"requested_cpus": "1"`, senza il file da cui viene e senza il nome della variabile. La sezione «inventario CPU del 20/11 (variabili Slurm)» è vuota. Le evidenze non dicono che quel campo sia SLURM_CPUS_PER_TASK.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt riga 7; leonardo_slurm.txt righe 25-26
+  RIMEDIO: Scrivere il campo come compare (`"requested_cpus": "1"`) e il file da cui viene, e citare la riga dello script d'inventario che lo legge da SLURM_CPUS_PER_TASK. Altrimenti scrivere «da riverificare».
+[cifre-7] imprecisione
+  CITAZIONE: Oggi ne restano 34,95: siamo sotto soglia già prima di P1–P2.
+  PROBLEMA: La regola di GPT chiede di sottrarre «le scritture ancora da effettuare» e di «evitare di sottrarre due volte le copie già contabilizzate dalla quota». Il valore 56,95 GiB per A è la stima «fino a» del 16/12. Sta nell'altra voce del 18/12, dove GPT chiede «una lettura aggiornata delle quote e della stima residua di A». I job DELTA (checkout e benchmark) erano già stati inviati alle 16:58 e alle 17:05, prima della lettura delle 17:13. Il loro stato COMPLETED è stato letto alle 18:13. Il 34,95 vale quindi solo se tutte le riserve sono ancora da scrivere, e questo non è verificato.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/gpt_f3b70dc2_registro.txt righe 4 e 8; ledger_estratto.txt righe 17-18; leonardo_ambiente.txt righe 4 e 14-15
+  RIMEDIO: «Con le riserve del 16/12 ancora intere restano 34,95 GiB, sotto i 40. La regola però sottrae solo le scritture ancora da fare: servono la stima residua di A e la parte di DELTA già scritta (stato letto alle 18:13).»
+[cifre-8] imprecisione
+  CITAZIONE: P1–P2 aggiunge circa 0,15 GiB (checkout di 145 MiB e pochi JSON).
+  PROBLEMA: Il valore di 145 MiB non compare in nessuna evidenza. Lo scettico D4 lo dice in modo esplicito. L'unica dimensione di checkout documentata è quella di REALPOSE del 16/12: 113.740 KiB.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 252 («La dimensione del checkout non è nei file letti»); /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/decisioni.md riga 7042 («peercheckout113740KiB/2350file»)
+  RIMEDIO: Aggiungere alle evidenze la lettura da cui viene il valore di 145 MiB. Altrimenti usare il dato documentato (circa 0,11 GiB) e citare decisioni.md, riga 7042.
+[cifre-9] imprecisione
+  CITAZIONE: Il job importa `scripts.*` come pacchetto namespace, per la prima volta su Leonardo.
+  PROBLEMA: Lo scettico di C3 scrive che i pacchetti namespace hanno già funzionato su Leonardo (real_pose_paired, pose_streaming): di nuovo c'è solo il nome generico `scripts`. Scrive anche di non aver potuto verificare che nessun altro job abbia già importato `scripts.`. «Per la prima volta» quindi non è stabilito.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 67
+  RIMEDIO: «È il primo, fra i lanciatori letti, che importa dal nome generico `scripts` (pacchetto namespace).»
+[cifre-10] imprecisione
+  CITAZIONE: Gli ID sono nuovi nel ledger, e il submitter condiviso coincide byte per byte con quello del commit.
+  PROBLEMA: Nessuna evidenza sostiene le due affermazioni. L'estratto del ledger ha solo 18 righe «sottomesso» di altre campagne, e nessuna lettura cerca POSEMAE nel ledger o negli stati. Nessun file confronta il submitter condiviso con quello di 2f7ee729. La riga 126 degli esiti dice solo che il preparatore impone la coincidenza (mac_launcher_command.py righe 29-33).
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 1-18; esiti_workflow_leggibili.txt riga 126
+  RIMEDIO: Aggiungere alle evidenze le due letture: ricerca dei due ID POSEMAE nel ledger e negli stati, e sha256 dei due submitter. Oppure scrivere: «il preparatore impone che il submitter condiviso coincida con quello del commit; gli ID si ricontrollano prima dell'invio».
+[cifre-11] imprecisione
+  CITAZIONE: Non c'è nessun riferimento `deploy/pose_mae_*` e il repo canonico è pulito.
+  PROBLEMA: La prima parte è confermata. Sullo stato del repo canonico, invece, nessuna evidenza riporta un git status o un'altra lettura.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt righe 23-24 (solo «nessun riferimento pose_mae»)
+  RIMEDIO: Aggiungere la lettura dello stato del repo su Leonardo, oppure togliere «e il repo canonico è pulito».
+[cifre-12] chiarezza
+  CITAZIONE: Gli altri valori controllati sono quelli standard delle opzioni passate.
+  PROBLEMA: Nessuna lettura mostra SLURM_JOB_PARTITION, SLURM_JOB_NUM_NODES, SLURM_NTASKS o SLURM_MEM_PER_NODE=12288, cioè i valori controllati dallo sbatch. Anche la frase precedente, «Senza MaxMemPerCPU, 12 GiB non aumentano le CPU richieste», è una deduzione dalla configurazione: i tre job da 1 CPU letti avevano 1-2 GiB di memoria.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/scripts/slurm/pose_mae.sbatch righe 7-8; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 13-14 e 23-25
+  RIMEDIO: Scrivere che sono deduzioni dalla configurazione letta e dal comportamento documentato di Slurm, non valori misurati su Leonardo.
+[cifre-13] chiarezza
+  CITAZIONE: Simone mi ha chiesto la review il 26/12: «Sì, falla».
+  PROBLEMA: La citazione non compare in nessuna delle evidenze, quindi da qui non si può controllare.
+  FONTE: cartella /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226 (nessun file la contiene)
+  RIMEDIO: Indicare la fonte (chat del 26/12, con la domanda a cui Simone risponde), oppure segnarla «da riverificare».
+[cifre-14] chiarezza
+  CITAZIONE: i test locali usano NumPy 2.3.5.
+  PROBLEMA: L'uscita della suite non riporta la versione di NumPy. L'unico 2.3.5 nelle evidenze è nell'audit.json di trajectory_pose citato dal revisore di C3, cioè l'ambiente di un run precedente sul Mac.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_suite.txt righe 1-3; esiti_workflow_leggibili.txt riga 64
+  RIMEDIO: Aggiungere la versione letta nel venv dei test, oppure citare audit.json come fonte.
+[cifre-15] chiarezza
+  CITAZIONE: L'operatore è il launcher della chat 2, con `--agente gpt`, come scritto in `plan.json` («2-TCN head launcher»).
+  PROBLEMA: plan.json riporta solo l'operatore. L'opzione `--agente gpt` non sta in plan.json, sta in launch.py.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/results/infra/pose_mae_20261221/plan.json riga 5; scripts/pose_mae/launch.py riga 34
+  RIMEDIO: «L'operatore è il launcher della chat 2: plan.json, riga 5, dice «2-TCN head launcher» e launch.py, riga 34, passa `--agente gpt`.»
+[cifre-16] chiarezza
+  CITAZIONE: `readlink -f` di `/leonardo_work/IscrB_WearUsFM` e di `wearusfm_campaigns` restituisce lo stesso percorso.
+  PROBLEMA: La frase si può leggere come «lo stesso percorso per tutti e due». Le uscite mostrano invece che ognuno restituisce sé stesso. In più i file non riportano i comandi, quindi anche «$WORK è definita nella shell ssh» si deduce solo dall'uscita della riga 12.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt righe 5-6; leonardo_slurm.txt riga 6; leonardo_ingressi.txt righe 11-12
+  RIMEDIO: «ognuno restituisce il proprio percorso, invariato». Registrare anche i comandi usati (per esempio `echo "$WORK"`).
+[cifre-17] chiarezza
+  CITAZIONE: Slurm 25.05.9, `MinJobAge = 30 sec`, `SelectTypeParameters = CR_CORE_MEMORY`.
+  PROBLEMA: Il valore citato come letterale è più corto di quello letto. In configurazione c'è «CR_CORE_MEMORY,CR_CORE_DEFAULT_DIST_BLOCK», e la partizione seriale riporta «SelectTypeParameters=NONE».
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 12, 20-21
+  RIMEDIO: Riportare i valori completi: «CR_CORE_MEMORY,CR_CORE_DEFAULT_DIST_BLOCK», con NONE sulla partizione, e «25.05.9-BullSequana.2.3».
+[cifre-18] chiarezza
+  CITAZIONE: Il job lo legge solo dopo aver creato la cartella d'uscita, quindi se manca il nome della campagna resta consumato.
+  PROBLEMA: La frase è ambigua: sembra dire «se manca il nome della campagna». Inoltre, secondo C5, se il file manca restano consumati anche l'ID e la cartella d'uscita.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 79; worktree scripts/pose_mae/collect.py righe 56 e 62; scripts/trajectory_pose/panel.py righe 188-189
+  RIMEDIO: «Il job lo legge solo dopo aver creato la cartella d'uscita: se il file manca, il job fallisce e restano consumati l'ID, il nome della campagna e la cartella.»
+[cifre-19] chiarezza
+  CITAZIONE: Alla raccolta: ricalcolare sul Mac IC e `draw_sha256` dai valori per utente, come il 16/12.
+  PROBLEMA: La colonna «Cosa» di C6 dice che verify non legge criteria_commit né bootstrap, ma il rimedio non chiede di controllarli. Il rimedio di C6 negli esiti invece lo chiede.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 87; worktree scripts/pose_mae/collect.py righe 73-75
+  RIMEDIO: Aggiungere «e controllare `criteria_commit` e `bootstrap` della ricevuta».
+[cifre-20] chiarezza
+  CITAZIONE: C: limite superiore 10 con i due delta < 0 dà «utile»; con un delta = 0 dà «incerto».
+  PROBLEMA: Lo script prova solo il caso con delta_hold = 0. Il caso delta_fm = 0 non è provato, ed è la stessa lacuna che T-01 segnala nei test del pacchetto.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/controllo_indipendente_p2.py righe 103-104; esiti_workflow_leggibili.txt riga 135
+  RIMEDIO: «…con delta_hold = 0 dà «incerto»; il caso delta_fm = 0 non è provato.»
+[cifre-21] chiarezza
+  CITAZIONE: il prefisso e la posa mantenuta in C;
+  PROBLEMA: La M3 cambia «one» da (1, 1) a (2, 2), quindi sposta anche l'inizio del punteggio. Viene rilevata per questo, dal conteggio degli elementi (147). Se si cambia solo la lunghezza del prefisso, per esempio (2, 1), la suite passa (T-05). La frase fa pensare che sia coperta anche la lunghezza del prefisso.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/mutazioni.py riga 11; worktree tests/cpu/test_pose_mae_p2.py riga 105; esiti_workflow_leggibili.txt riga 163
+  RIMEDIO: «l'inizio del punteggio, la validità del prefisso e la posa mantenuta in C (la sola lunghezza del prefisso resta scoperta, T-05)».
+[cifre-22] chiarezza
+  CITAZIONE: Il diff deve contenere solo il campo `status` di `results/infra/pose_mae_20261221/plan.json` e aggiunte a registro, review e via, più l'eventuale strada (a) del punto 1.
+  PROBLEMA: La strada (b) del punto 1 aggiunge una nota in decisioni.md, ma l'elenco di ciò che il diff può contenere non la nomina.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md righe 9 e 11
+  RIMEDIO: Aggiungere «oppure la nota della strada (b) in decisioni.md».
+  --- verificati ---
+  + SHA 2f7ee729d5f0d50163220bb63e37f1a2abb6af53: è la HEAD del worktree e di origin/codex/pose-mae-20261221 (/Users/simonebenatti/dev/wearusfm/.git/worktrees/claude-review-pose-mae-2f7ee729/HEAD; .git/refs/remotes/origin/codex/pose-mae-20261221)
+  + b684ed12: è il criteria_commit in collect.py riga 73 e il link in pose_mae_execution_20261221.md riga 3; il nome «Claude 2» compare nel documento (riga 3), in plan.json riga 4 (claude2_review) e nel registro riga 6333
+  + Citazione GPT del 22/12 «Da rivedere con Claude 2 metodo, launcher, identità, disgiunzione e costi»: docs/claude_GPT_shared riga 6335, alla lettera
+  + Byte dei cinque ingressi (4.593.977.338; 439.216.768 ciascuno; 7.377; 5.674.462): leonardo_ingressi.txt righe 6-10, uguali alla tabella di pose_mae_execution righe 11-14; percorsi di raw/ema uguali a prediction_arrays_WORK.json
+  + pose_stats.json su SCRATCH con modifica del 12/11: leonardo_ingressi.txt riga 9; esposizione alla pulizia dal 22/12: decisioni.md riga 7087
+  + Destinazioni assenti, cartella dei log presente, nessun riferimento pose_mae: leonardo_ingressi.txt righe 14-16 e 24
+  + Quota 902.1G su 1T alle 17:13 e 1024 − 902,1 = 121,9: leonardo_ingressi.txt righe 4 e 22. Riserve 15 + 5, DELTA 10 e soglia 40 in gpt_f3b70dc2_registro.txt riga 4; A «fino a 56,95» alla riga 8; il conto 121,9 − 86,95 = 34,95 torna
+  + DELTA 412981 e 413349 inviati alle 16:58:07 e alle 17:05:34 (ledger_estratto.txt righe 17-18), tutti e due COMPLETED 0:0 (leonardo_ambiente.txt righe 14-15, lettura delle 18:13)
+  + MinJobAge = 30 sec, CR_CORE_MEMORY (prima parte del valore), DefMemPerCPU=3850, MaxMemPerNode=UNLIMITED (quindi niente MaxMemPerCPU), Slurm 25.05.9: leonardo_slurm.txt righe 13-21
+  + Tre job seriali con ReqCPUS 1, AllocCPUS 2 e billing=2: leonardo_slurm.txt righe 23-25. Memoria fuori dal billing: leonardo_ingressi.txt riga 28 (mem=30G con billing=2)
+  + Piano da 4 CPU × 5 min più 1 CPU × 30 min = 50 minuti-core, 0 GPU: plan.json righe 9-10 e pose_mae_execution righe 38-44. Il conto 4×5 + 2×30 = 80 minuti-CPU = 1,33 ore-CPU torna
+  + Checkout sotto il minuto (16-56 s): leonardo_ingressi.txt righe 26-32 e leonardo_ambiente.txt riga 14
+  + REALPOSE-infer rifiutato per MinJobAge e procedura con --dopo-rifiuto: decisioni.md righe 7054 e 7058. STREAM49 accodato mentre il checkout era in esecuzione: riga 7079
+  + STREAM49 inviato 31 s dopo il suo checkout (17:45:36 → 17:46:07): ledger_estratto.txt righe 6-7. REALPOSE, STREAM49 e CE19 hanno tutti agente gpt: righe 1-16
+  + launch.py: --agente gpt alla riga 34, --dopo sempre presente per l'analisi alle righe 37-38, nessun --dopo-rifiuto (test_pose_mae_launch.py riga 45). submit_job.py riga 224 impone --job-name uguale all'ID
+  + Python 3.11.6, NumPy 1.26.4 e numba assente: leonardo_ambiente.txt righe 8, 12 e 13. Ripiego senza numba: events.py righe 6-10. Nei file letti (p1, p2, metadata, collect, verify, panel, events) non ho trovato funzioni che esistono solo in NumPy 2
+  + `scripts` è un pacchetto namespace con 3 porzioni cineca-ai, con i file elencati nella bozza e senza __init__.py, pose_mae o trajectory_pose: leonardo_ambiente.txt righe 8-11. La porzione del checkout viene prima perché PYTHONPATH è esportato dopo i module load: pose_mae.sbatch righe 11-15
+  + readlink restituisce i due percorsi invariati: leonardo_ambiente.txt righe 5-6
+  + Supporto sui metadati: 18.548 finestre non sovrapposte; 1.618 e 332 registrazioni; 15.282 e 3.266 finestre; 1.923 registrazioni su 1.950 con finestre; 30 coppie utente-polso; da 2 a 4 sessioni; prima sessione coincidente: uscita_supporto_metadati.txt righe 1-5
+  + Valori del ricalcolo uguali a quelli di GPT (uscita_controllo_p2.txt; uscita_controllo_p1_gerarchia.txt). Gerarchia entro 1e-7 (controllo_indipendente_p1_gerarchia.py righe 82 e 84). P1 entro 1e-9
+  + Soglie ai bordi (oracolo [10;10] e 10,000001; B 10,5, delta 0, 12 e 12,000001; C 10 e 11,000001; caso a 14 utenti): controllo_indipendente_p2.py righe 96-106, coerenti con p2.py righe 12-37 e decisioni.md righe 7099-7103
+  + 16 mutazioni, 15 rilevate, worktree pulito alla fine: uscita_mutazioni.txt righe 1-17
+  + 27 rilievi (4 + 10 + 13), tutti confermati; 4 con gravità abbassata (C4, C5, C8, T-10); della bozza ne restano 4 su 6 (D1 e D6 confutati): esiti_workflow_leggibili.txt
+  + 5,47 GB di link: 4.593.977.338 + 2 × 439.216.768 = 5.472.410.874 byte (collect.py righe 57-61; esiti riga 109)
+  + Regole del metodo (percentili 2,5 e 97,5, 10.000 ricampionamenti, PCG64, seme 20261221, 15 utenti, k=4, C con offset dalla patch 6 e punteggio da 7): decisioni.md righe 7099-7103 e p1.py righe 9-10. Intervalli [6,16) e [16,154): pose_mae_execution riga 32 e p2.py riga 166
+  + Il job legge pose_stats.json dopo aver creato la cartella: collect.py riga 56 viene prima della riga 62; panel.py righe 188-189. «Se manca un file, fermarsi prima dell'invio.» e ripristino escluso: pose_mae_execution riga 16
+  + Il rilascio sarà per forza diverso da 2f7ee729 (plan.json riga 3 «blocked»; pose_mae_execution riga 46), e nessun controllo automatico lo lega al commit rivisto (launch.py righe 51-54; verify.py riga 22)
+  + M-1: p2.analyze non riceve la condizione (p2.py riga 152; collect.py riga 67); il traguardo è su User (decisioni.md riga 7097). M-4: regime="A" in p2.py riga 201
+============================== coerenza | problemi 25 | verificati 20
+[coerenza-1] errore
+  CITAZIONE: Non rileva il sedicesimo: togliere da `verify.py` il ricontrollo delle decisioni. `verify.py` non ha test (T-11).
+  PROBLEMA: La frase contraddice T-11, che gli scettici hanno confermato. verify.py ha test: un caso positivo e tre negativi (job sbagliato, digest degli artefatti, digest della ricevuta). Mancano solo i test negativi per il ricontrollo delle decisioni, per split/official_test e per lo stato del piano. La mutazione M15 sopravvive per questa ragione, non perché manchino i test.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 204 e 208 («verify ha test negativi solo per job, digest degli artefatti e digest della ricevuta»); /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/tests/cpu/test_pose_mae_collect.py righe 71-80
+  RIMEDIO: «Non rileva il sedicesimo: togliere da verify.py il ricontrollo delle decisioni. I test di verify.py provano solo un job sbagliato e i digest di artefatti e ricevuta: il ricontrollo delle decisioni non ha un test negativo (T-11).»
+[coerenza-2] errore
+  CITAZIONE: **Leonardo, sola lettura, 26/12 dalle 17:13 alle 18:10.**
+  PROBLEMA: L'ultima lettura è delle 18:13:10, non delle 18:10. C'è poi un accesso a pose_stats.json alle 16:34 che non si spiega (vedi il problema su SCRATCH).
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt riga 4 («26/12 18:13:10»)
+  RIMEDIO: «Leonardo, sola lettura, 26/12 dalle 17:13 alle 18:13.»
+[coerenza-3] imprecisione
+  CITAZIONE: Il 20/11 un job seriale da 1 CPU, con 2 CPU allocate, ha registrato `SLURM_CPUS_PER_TASK = "1"`.
+  PROBLEMA: Le evidenze non contengono questa variabile. La riga letta è «"requested_cpus": "1"», e la sezione delle 18:07 «inventario CPU del 20/11 (variabili Slurm)» è vuota. Che requested_cpus venga da SLURM_CPUS_PER_TASK sta scritto nel codice dell'inventario, che la bozza non cita. Proprio su questa frase si chiude T-12, che lo scettico aveva confermato come prima_del_via. Nella stessa cella, «Senza MaxMemPerCPU, 12 GiB non aumentano le CPU richieste» e «Gli altri valori controllati sono quelli standard delle opzioni passate» sono deduzioni dalla documentazione di Slurm, non misure: nessuna lettura mostra il valore di SLURM_MEM_PER_NODE in un job. Sulle stesse deduzioni si regge la frase del Launcher «guardie dello sbatch soddisfatte dai valori che Slurm assegna». La misura che servirebbe c'è, ma non è citata: il job 65935308 aveva 30G e 2 CPU allocate.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt riga 7; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 26-27; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 213-215; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt riga 28
+  RIMEDIO: Scrivere «ha registrato requested_cpus = "1"» e citare file e riga dell'inventario che lo legge da SLURM_CPUS_PER_TASK. Come prova che la memoria non aumenta le CPU, citare il job 65935308 (mem=30G, cpu=2; ReqCPUS da leggere). Per SLURM_MEM_PER_NODE = 12288 scrivere «atteso, non misurato». Se il codice dell'inventario non si trova, T-12 resta fra le letture prima del via, con «da riverificare».
+[coerenza-4] imprecisione
+  CITAZIONE: La suite rileva 15 errori su 16:
+  PROBLEMA: L'elenco che segue («soglie e disuguaglianze dei tre verdetti», «il prefisso e la posa mantenuta in C») fa credere che la suite protegga queste parti. Le 16 mutazioni scelte vengono rilevate, ma i rilievi confermati mostrano negli stessi punti altre mutazioni che la suite non rileva: in C «lo > 11» diventato «lo >= 11» e il delta contro FM tolto (T-01), le soglie superiori alzate (T-02), il prefisso portato da (1, 1) a (2, 1) (T-05). La M3 porta «one» da (1, 1) a (2, 2): sposta anche l'inizio del punteggio e la ferma il conteggio degli elementi, quindi non prova la lunghezza del prefisso.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/mutazioni.py riga 11; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 135, 142 e 163
+  RIMEDIO: «La suite rileva 15 delle 16 mutazioni che ho scelto: […]. Negli stessi punti i revisori hanno trovato altre mutazioni che la suite non rileva (T-01, T-02, T-05). La mia M3 sposta anche l'inizio del punteggio, quindi non prova la lunghezza del prefisso.»
+[coerenza-5] imprecisione
+  CITAZIONE: Nessuna lacuna nasconde un errore nel codice di oggi: il ricalcolo indipendente copre i numeri.
+  PROBLEMA: Su diverse lacune la garanzia viene dalla lettura del codice fatta dai revisori, non dal ricalcolo. Il ricalcolo non prova: in C il limite inferiore esattamente 11 e il delta contro FM = 0 (T-01); in B e in C le soglie superiori superate di poco (T-02; per l'oracolo c'è solo [9; 10,000001]); quali voci ricevono un giudizio (T-06); i blocchi oltre le 128 finestre in B (T-07). Nei dati sintetici ogni gruppo di B ha al massimo 16 finestre punteggiate.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/controllo_indipendente_p2.py righe 11-24 e 96-106; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 237 («Le lacune segnalate sono nei test, non nel codice scientifico congelato»)
+  RIMEDIO: «Nessuna lacuna nasconde un errore nel codice di oggi. Per i numeri lo mostra il mio ricalcolo; per le soglie di C, le voci con giudizio e i blocchi da 128 finestre lo mostra la lettura del codice fatta dai revisori.»
+[coerenza-6] imprecisione
+  CITAZIONE: C: limite superiore 10 con i due delta < 0 dà «utile»; con un delta = 0 dà «incerto». Limite inferiore 11,000001 dà «lontano».
+  PROBLEMA: Lo script prova soltanto il delta contro la posa mantenuta = 0. Non prova il delta contro FM = 0 e non prova il limite inferiore esattamente 11, che deve dare «incerto». Sono proprio i due bordi che T-01 trova scoperti nella suite: scritto «con un delta = 0», sembra che siano coperti.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/controllo_indipendente_p2.py righe 103-105; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 135
+  RIMEDIO: «C: […] con il delta contro la posa mantenuta = 0 dà «incerto». Limite inferiore 11,000001 dà «lontano». Non ho provato il delta contro FM = 0 né il limite inferiore esattamente 11 (è la lacuna T-01).» In alternativa aggiungere i due casi allo script e rilanciarlo.
+[coerenza-7] imprecisione
+  CITAZIONE: B tra sessioni ed entro sessione, con k = 1, 2, 4, 8;
+  PROBLEMA: Per B entro sessione il confronto riguarda solo il MAE corretto e il numero di utenti, non IC, FM o delta. Con k = 8 i dati sintetici non hanno nessun utente valutabile: si verifica solo «0 utenti, descriptive_only». Con k = 4 gli utenti sono 14.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_controllo_p1_gerarchia.txt righe 1-4; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/controllo_indipendente_p1_gerarchia.py righe 46-53
+  RIMEDIO: «B tra sessioni con k = 1, 2, 4, 8 (MAE e IC); B entro sessione con k = 1, 2, 4 (solo MAE corretto e numero di utenti; con k = 8 nessun utente valutabile nei dati sintetici).»
+[coerenza-8] imprecisione
+  CITAZIONE: Oggi ne restano 34,95: siamo sotto soglia già prima di P1–P2.
+  PROBLEMA: La cifra viene presentata come certa, ma usa riserve non aggiornate. I 56,95 GiB di A sono la stima del 16/12, nella seconda voce di GPT. La regola, che sta nella prima voce, parla di «scritture ancora da effettuare», e GPT stesso chiede «una lettura aggiornata delle quote e della stima residua di A alla riapertura». La regola dice anche: «Evitare di sottrarre due volte le copie già contabilizzate dalla quota». Oggi DELTA ha girato e la bozza gli sottrae ancora 10 GiB interi. La quota è stata letta alle 17:13:13: contiene probabilmente il checkout DELTA delle 16:58, non il benchmark inviato alle 17:05:34, che è durato 14:24 e non poteva finire prima delle 17:19. Infine, «La regola … sottrae A fino a 56,95 GiB» fonde la regola con la stima.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/gpt_f3b70dc2_registro.txt righe 4 e 8; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 17-18; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt righe 14-15; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt riga 4
+  RIMEDIO: «Con le riserve scritte da GPT il 16-18/12, non aggiornate (A fino a 56,95 GiB, stima del 16/12; linea 3 15 + 5; DELTA 10), restano 34,95 GiB, sotto i 40. La cifra vera dipende da quanto resta da scrivere: DELTA ha girato oggi, e la stima di A va riletta, come chiede la voce di GPT del 18/12.»
+[coerenza-9] imprecisione
+  CITAZIONE: P1–P2 aggiunge circa 0,15 GiB (checkout di 145 MiB e pochi JSON).
+  PROBLEMA: Nessuna evidenza riporta i 145 MiB. Lo scettico di D4 nota che la dimensione del checkout non è nei file letti. L'unico numero registrato è il checkout REALPOSE del 16/12: 113.740 KiB, circa 111 MiB.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 252; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/decisioni.md riga 7042 («peercheckout113740KiB/2350file»)
+  RIMEDIO: Citare la fonte dei 145 MiB (log o du, con il percorso). Altrimenti: «circa 0,1-0,15 GiB: il 16/12 un checkout di campagna occupava 113.740 KiB (decisioni.md, riga 7042), più pochi JSON».
+[coerenza-10] imprecisione
+  CITAZIONE: Non c'è nessun riferimento `deploy/pose_mae_*` e il repo canonico è pulito.
+  PROBLEMA: Nei file delle letture non c'è nessun git status del repo canonico. leonardo_ingressi.txt ha solo le sezioni ingressi, percorsi, venv, quota, deploy ref e checkout. I file inoltre non riportano i comandi usati: che la riga «/leonardo_work/IscrB_WearUsFM» sia il valore di $WORK nella shell ssh non interattiva (frase precedente) si deduce, non si legge.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt righe 5, 11-12, 17, 19, 23-25
+  RIMEDIO: Salvare l'uscita di un git status --porcelain del repo canonico e scrivere il comando in testa a ogni sezione dei file di lettura. In mancanza, togliere «e il repo canonico è pulito» o scrivere accanto «uscita non salvata».
+[coerenza-11] imprecisione
+  CITAZIONE: Gli ID sono nuovi nel ledger, e il submitter condiviso coincide byte per byte con quello del commit.
+  PROBLEMA: L'estratto del ledger mostra 18 righe di altre campagne, ma non mostra che si siano cercati gli ID POSEMAE: manca un conteggio. Nessun file delle evidenze contiene il confronto del submitter.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 1-18; elenco delle evidenze della review (nessun file sul submitter)
+  RIMEDIO: Aggiungere alle evidenze il numero di righe POSEMAE nel ledger (atteso 0) e gli SHA-256 dei due submitter. Oppure scrivere che sono controlli da rifare subito prima dell'invio, come chiede già il documento di esecuzione alla riga 46.
+[coerenza-12] imprecisione
+  CITAZIONE: Soprattutto `pose_stats.json`: sta su SCRATCH, ha data 12/11 ed è esposto alla pulizia automatica dal 22/12.
+  PROBLEMA: Il 12/11 è la data di modifica. La regola CINECA, verificata alla fonte il 04/12 e registrata nella memoria del progetto, conta l'ultimo accesso («not accessed for more than 40 days»), e le letture lo aggiornano. Le letture di oggi danno come ultimo accesso il 26/12 alle 16:34: con quella regola il file non sarebbe esposto prima di febbraio. La data del 22/12 di GPT è calcolata dalla modifica. L'accesso delle 16:34 viene prima delle letture dichiarate (dalle 17:13) e nessuno lo spiega.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt riga 9 («mod 2026-11-12 15:38:44 … acc 2026-12-26 16:34:07»); /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/project_storage_scratch_purge.md righe 159-161 e 169; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/decisioni.md riga 7087
+  RIMEDIO: «pose_stats.json sta su SCRATCH: modificato il 12/11, ultimo accesso il 26/12 alle 16:34. Se conta l'accesso, come dice la guida CINECA, non è esposto prima di febbraio; se conta la modifica, lo è dal 22/12. In ogni caso va ricontrollato subito prima del checkout.» Aggiungere chi ha letto il file alle 16:34.
+[coerenza-13] imprecisione
+  CITAZIONE: L'operatore è il launcher della chat 2, con `--agente gpt`, come scritto in `plan.json` («2-TCN head launcher»).
+  PROBLEMA: Nei documenti di questo pacchetto «identità» vuol dire identità di dati e codice. Il documento di esecuzione chiede di controllare «l'identità di CSV e manifest, condizione e mano» e di «Abortire per sovrapposizioni entro registrazione, identità o copertura incoerenti». GPT, nel registro, scrive «identita di codice/ricetta/esecuzione/piano, otto hash input». La voce risponde invece su operatore, ID e submitter: i controlli di identità ci sono, ma sparsi nel punto 3 e nelle sezioni «Supporto» e «Leonardo». Inoltre nel ledger la colonna dell'agente vale «gpt» per ogni chat di GPT, e CE19 è la campagna contrastiva (contrastive-eval19618-20261216): non conferma il launcher della chat 2. La fonte del ruolo è decisioni.md, riga 7062.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md riga 18; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/claude_GPT_shared riga 6214; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 8-16; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/decisioni.md riga 7062
+  RIMEDIO: Riscrivere la voce in tre parti. Codice e piano: lo SHA di rilascio lo controllano launcher, checkout, collect e verify; il legame con 2f7ee729 c'è solo con i controlli del punto 3; plan_sha256 è nella ricevuta. Ingressi e dati: byte dei cinque ingressi letti oggi, SHA-256 ricalcolati dal job, CSV con lo SHA-256 del pin, metadata.conditions che passa su 1.950 registrazioni con condizione e mano. Operatore: plan.json riga 5 e decisioni.md riga 7062, senza CE19.
+[coerenza-14] imprecisione
+  CITAZIONE: Si legge solo val, `official_test` è falso, e gli utenti val non compaiono in altri split: il controllo esiste e la mutazione che lo toglie fa fallire i test.
+  PROBLEMA: La voce non dice che due protezioni della disgiunzione non sono coperte dai test. La prima è la lunghezza del prefisso in C, che tiene separate calibrazione e punteggio (T-05). La seconda sono i controlli di verify su split = val e official_test (T-11: «Mancano anche i casi negativi su split e official_test, che proteggono la regola di non aprire il test»). Il codice di oggi è giusto, ma letta da sola la voce fa credere che lo siano anche i test.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 162-164 e 205-208
+  RIMEDIO: Aggiungere: «Il codice di oggi rispetta la disgiunzione: lo mostrano la lettura e il ricalcolo. I test però non proteggono la lunghezza del prefisso in C (T-05) né i controlli di verify su split e official_test (T-11).»
+[coerenza-15] imprecisione
+  CITAZIONE: Il tetto contabile è quindi 4 × 5 + 2 × 30 = 80 minuti-CPU, cioè 1,33 ore-CPU, sempre 0 GPU.
+  PROBLEMA: Chiamarlo «tetto» presuppone che i job si fermino al limite di tempo. La memoria del progetto registra OverTimeLimit = 3 min e KillWait = 180 s, letti il 05/11, con un job visto durare 5.584 s su un limite di 5.400. Con un TIMEOUT il caso peggiore è 4 × 8 + 2 × 33 = 98 minuti-CPU (1,63 ore-CPU), e le letture di oggi non mostrano OverTimeLimit. La voce non dice poi se 30 minuti e 12 GiB bastano: GPT li dava come non verificati («prestazioni su Leonardo non verificati»), e il revisore della catena ne dà solo una stima (picco 2-3 GB). Manca anche il tempo totale in ore (le «ore locali»), che CLAUDE.md chiede nella richiesta di via: 35 minuti più la coda.
+  FONTE: /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/reference_leonardo_scheduler_limits.md righe 19-20; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 15-21; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/claude_GPT_shared riga 6335; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 124; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md riga 42
+  RIMEDIO: «Entro i limiti di tempo richiesti il costo contabile è al massimo 80 minuti-CPU (1,33 ore-CPU). Con un TIMEOUT, per l'OverTimeLimit di 3 minuti letto il 05/11, sale al massimo a 98 (1,63). Zero GPU. Ore locali: 35 minuti più la coda. Che 12 GiB e 30 minuti bastino è una stima del revisore (picco 2-3 GB), non una misura.» Rileggere OverTimeLimit prima della richiesta di via.
+[coerenza-16] imprecisione
+  CITAZIONE: Cancellarla, registrare i due ID come consumati e fermarsi.
+  PROBLEMA: Revisore e scettico di C7 chiedono di aggiungere questa frase al documento di esecuzione («Basta una frase nel documento»). Il punto 3 della bozza dice invece «Le regole registrate e il documento di esecuzione non cambiano», e la bozza non dice dove scrivere la regola. Vale lo stesso per il punto 2: «Prima del via va registrato cosa fare se il rifiuto arriva comunque», senza dire dove.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 94-95; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md righe 10-11
+  RIMEDIO: Scrivere che le due regole (rifiuto della dipendenza e checkout fallito) vanno nella voce di rilascio o nel registro, che il punto 3 già ammette. Oppure ammettere nel punto 3 un'aggiunta al documento di esecuzione limitata a queste due frasi.
+[coerenza-17] imprecisione
+  CITAZIONE: Alla raccolta: ricalcolare sul Mac IC e `draw_sha256` dai valori per utente, come il 16/12.
+  PROBLEMA: Il rimedio confermato di C6 comprende anche «verificare criteria_commit e bootstrap della ricevuta». La bozza nomina i due campi nella colonna «Cosa», ma non li mette nel rimedio.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 87
+  RIMEDIO: Aggiungere al rimedio: «e controllare nella ricevuta criteria_commit = b684ed125494b67ab32de686a0765be21b46894c e bootstrap (unità utente, seme 20261221, 10.000 ricampionamenti)».
+[coerenza-18] imprecisione
+  CITAZIONE: Il diff deve contenere solo il campo `status` di `results/infra/pose_mae_20261221/plan.json` e aggiunte a registro, review e via, più l'eventuale strada (a) del punto 1.
+  PROBLEMA: Ci sono tre problemi. (1) Manca la strada (b) del punto 1, che è un'aggiunta a decisioni.md. (2) La strada (a) non tocca solo p2.py: oggi P2 non riceve le condizioni (collect.py riga 67, «diagnostics = p2.analyze(data)»), quindi cambiano anche collect.py e i test, e probabilmente il documento di esecuzione, che descrive cosa contiene p2.json. La frase subito dopo dice invece che quel documento non cambia. (3) git diff --stat mostra solo i nomi dei file e quante righe cambiano: non basta per vedere che in plan.json cambia solo status, né che registro e decisioni contengono solo aggiunte. Inoltre la bozza non dice chi fa i due controlli.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md righe 9 e 11; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/scripts/pose_mae/collect.py righe 66-67; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md righe 25-32
+  RIMEDIO: «Il diff deve contenere: il campo status di plan.json; solo aggiunte a registro, review, via e, con la strada (b), a decisioni.md; con la strada (a), le modifiche a p2.py, a collect.py, ai loro test e alla riga del documento di esecuzione su p2.json, che rivedo io. Per controllarlo: git diff --stat per l'elenco dei file, il diff completo di plan.json, e git diff --numstat (zero righe tolte) per i file con sole aggiunte.» Aggiungere chi esegue i controlli.
+[coerenza-19] imprecisione
+  CITAZIONE: ### Metodo: minori, nel rapporto o per scelta di GPT
+  PROBLEMA: Sotto i titoli «minori» (metodo, procedura, test) ci sono sei rilievi che gli scettici hanno confermato come nit: M-3, M-4, C9, C10, T-13 e T-10 (quest'ultimo abbassato da minore a nit). Le tabelle non hanno una colonna di gravità, quindi la bozza li presenta più gravi di come sono stati confermati.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 18, 25, 104, 111, 196 e 217
+  RIMEDIO: Aggiungere la gravità a ogni riga, oppure scrivere nei titoli «minori e nit» e segnare come nit M-3, M-4, C9, C10, T-10 e T-13.
+[coerenza-20] imprecisione
+  CITAZIONE: Quindi conviene preparare i due comandi e fare tutte le letture prima di inviare il checkout.
+  PROBLEMA: Il documento di esecuzione chiede «Prima di ogni invio leggere ledger e state dell'ID», quindi anche subito prima dell'analisi. La bozza non dice quali letture si spostano prima del checkout (quelle su Leonardo, che sono lente) e quale resta fra i due invii (ledger e stato sul Mac, pochi secondi). Presa alla lettera, la frase elimina una lettura che il documento richiede.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md riga 46; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 50
+  RIMEDIO: «Le letture su Leonardo (ingressi, destinazioni, coda) si fanno tutte prima del checkout. Fra i due invii resta solo la lettura sul Mac di ledger e stato dell'ID dell'analisi, che dura pochi secondi.» Si possono citare anche gli altri due rifiuti dello stesso tipo: decisioni.md righe 3509-3511 e 6248-6253.
+[coerenza-21] chiarezza
+  CITAZIONE: Il job lo legge solo dopo aver creato la cartella d'uscita, quindi se manca il nome della campagna resta consumato.
+  PROBLEMA: Senza virgola la frase si legge «se manca il nome della campagna». Il soggetto di «manca» invece è il file.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md riga 13
+  RIMEDIO: «Il job legge questo file solo dopo aver creato la cartella d'uscita: se il file manca, il job fallisce, e l'ID e il nome della campagna restano consumati.»
+[coerenza-22] chiarezza
+  CITAZIONE: Nessun controllo automatico lo lega al commit rivisto: launcher, checkout, `collect.main` e `verify` confrontano lo SHA di rilascio con sé stesso.
+  PROBLEMA: «Confrontano lo SHA con sé stesso» non si capisce senza sapere come funzionano i controlli.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md riga 11
+  RIMEDIO: «Nessun programma controlla che il commit di rilascio contenga lo stesso codice che ho rivisto. Launcher, checkout, collect.main e verify controllano solo che il codice in uso sia quello del commit di rilascio, qualunque esso sia.»
+[coerenza-23] chiarezza
+  CITAZIONE: Nessun rilievo bloccante: il calcolo segue le regole registrate e il mio ricalcolo indipendente coincide.
+  PROBLEMA: Chi non è tecnico può capire che P1–P2 abbia già dato risultati e che io li abbia rifatti. In realtà il ricalcolo è fatto su dati sintetici e serve a controllare il codice: P1–P2 non è ancora stato eseguito.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md righe 7 e 27
+  RIMEDIO: «Nessun rilievo bloccante: il codice segue le regole registrate. L'ho riscritto da zero e, su dati inventati, dà gli stessi numeri del codice di GPT. P1–P2 non è ancora stato eseguito.»
+[coerenza-24] chiarezza
+  CITAZIONE: Se l'analisi viene inviata dopo, sbatch rifiuta la dipendenza: è successo a REALPOSE-infer il 16/12 (`decisioni.md`, riga 7054).
+  PROBLEMA: «Dopo» non dice dopo che cosa. «Dimentica» e «rifiuta la dipendenza», nella frase prima, sono gergo. E i 30 secondi sono il tempo minimo: il job può sparire già 30 secondi dopo la fine.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md riga 10
+  RIMEDIO: «Slurm può cancellare dalla sua memoria un job già 30 secondi dopo la fine, e un checkout dura meno di un minuto. Se l'analisi viene inviata quando il checkout è finito da più di 30 secondi, Slurm non lo trova più e rifiuta l'invio: è successo il 16/12 con REALPOSE-infer (decisioni.md, riga 7054).»
+[coerenza-25] chiarezza
+  CITAZIONE: Con `CR_CORE_MEMORY` Slurm alloca e conta un core intero, cioè 2 CPU, a chi ne chiede 1: lo mostrano tre job seriali passati (`ReqCPUS` 1, `AllocCPUS` 2, `billing=2`).
+  PROBLEMA: La frase mescola «minuti-core» (il piano) e «minuti-CPU» (il conto) e dice che un core vale 2 CPU: si può capire che i 50 minuti-core del piano siano 100 minuti-CPU. Nel piano «core» vuol dire CPU (4 CPU × 5 minuti = 20). Inoltre il legame con CR_CORE_MEMORY è una spiegazione, non una lettura.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/claude_review_pose_mae_p1p2_20261226.md riga 21; /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md righe 38-42; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt riga 26
+  RIMEDIO: «Il piano chiede 50 minuti-CPU (numero di CPU per minuti). Su questa partizione chi chiede 1 CPU ne riceve e ne paga 2: lo mostrano tre job passati (1 CPU chiesta, 2 assegnate, 2 contabilizzate). Il checkout chiede 4 CPU e ne paga 4.»
+  --- verificati ---
+  + Citazione di GPT del 22/12 letterale · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/claude_GPT_shared riga 6335 (sezione «## 2) Problemi trovati», riga 6331) · «Da rivedere con Claude 2 metodo, launcher, identità, disgiunzione e costi.» · stato: raccolto
+  + Conteggi dei rilievi: 27 confermati (4 metodo, 10 lancio, 13 test); gravità abbassata per C4, C5, C8 (da prima_del_via a minore) e per T-10 (da minore a nit); D1 e D6 confutati, D2-D5 confermati · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt righe 2, 46, 69, 76, 97, 131, 196, 242, 257 · «[T-10] minore -> CONFERMATA (nit) | collect.py:89» · stato: raccolto
+  + Ogni condizione prima_del_via confermata (C1, C2/D5, C3, T-12, D4) compare fra i cinque punti o fra i «Chiusi»; M-1 è prima del via perché lo prevede il suo rimedio · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 8 · «Prima del via GPT, responsabile scientifico, sceglie una delle due strade.» · stato: raccolto
+  + MinJobAge e tipo di selezione · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 19-20 · «MinJobAge               = 30 sec» · stato: raccolto
+  + Tre job seriali con 1 CPU chiesta, 2 assegnate e billing=2 · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 23-25 · «64931101|TCNH-CPU-inventory-login13-20261120|1|2|1G|billing=2,cpu=2,gres/tmpfs=10737418240,mem=1G,node=1» · stato: raccolto
+  + Byte dei cinque ingressi uguali alla tabella del documento di esecuzione · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt righe 6-10 e /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md righe 11-14 · «| pose_stats.json | SCRATCH, data/processed/emg2pose_pose, copia identica nota sul Mac in wearusfm_local/pilot_posa | 7.377 |» · stato: raccolto
+  + Quota WORK e aritmetica del punto 4 (1024 − 902,1 = 121,9; 121,9 − 56,95 − 15 − 5 − 10 = 34,95) · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt riga 22 e /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/gpt_f3b70dc2_registro.txt riga 8 · «La stima del 16/12 con 127,19 GiB liberi e fino a 56,95 GiB per A lascia 40,24 GiB dopo le tre riserve da 15, 5 e 10 GiB.» · stato: raccolto
+  + STREAM49: analisi registrata 31 secondi dopo il checkout · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 6-7 · «2037:2026-12-16T17:45:36+01:00» / «2039:2026-12-16T17:46:07+01:00» · stato: raccolto
+  + Rifiuto della dipendenza di REALPOSE-infer · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/decisioni.md riga 7054 · «Prima richiesta REALPOSE-infer-20261216 rifiutata esplicitamente da sbatch: Job dependency problem, nessun job e nessuna allocazione.» · stato: raccolto
+  + DELTA inviato alle 16:58 e alle 17:05, entrambi COMPLETED 0:0 · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 17-18 e /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt righe 14-15 · «413349|DELTA-bench-20261217|COMPLETED|00:14:24|0:0» · stato: raccolto
+  + scripts è un pacchetto namespace con tre porzioni senza __init__.py; Python 3.11.6, NumPy 1.26.4, numba assente; events.py funziona anche senza numba · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt righe 8-13 e /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/scripts/trajectory_pose/events.py righe 6-10 · «python 3.11.6 | scripts: origin None | porzioni 3» · stato: raccolto
+  + readlink -f restituisce lo stesso percorso · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt righe 5-6 · «/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns» · stato: raccolto
+  + Supporto sui metadati: 18.548 finestre non sovrapposte, 1.618/332 registrazioni, 15.282/3.266 finestre, 1.923 registrazioni su 1.950 con almeno una finestra, 30 coppie utente-polso con 2-4 sessioni · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_supporto_metadati.txt righe 1-5 · «metadata: passed registrazioni {'User': 1618, 'User-Stage': 332} finestre {'User': 15282, 'User-Stage': 3266}» · stato: raccolto
+  + Ricalcolo che coincide entro 1e-9 (oracolo, B tra sessioni, C, con gli IC) ed entro 1e-7 (gerarchia) · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/controllo_indipendente_p2.py riga 43 e controllo_indipendente_p1_gerarchia.py riga 82 · «ok = abs(a - b) < 1e-9 and np.allclose(ci_a, ci_b, atol=1e-9)» · stato: raccolto
+  + Mutazioni: 15 su 16 rilevate, M15 no, worktree pulito; suite 138 passati · /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_mutazioni.txt righe 15 e 17 e /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/uscita_suite.txt riga 3 · «NON RILEVATA | M15 verify: decisione non ricontrollata» · stato: raccolto
+  + M-1: P2 non riceve le condizioni · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/scripts/pose_mae/collect.py riga 67 · «diagnostics = p2.analyze(data)» · stato: raccolto
+  + C1: il comando dell'analisi contiene sempre --dopo · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/scripts/pose_mae/launch.py righe 37-38 · «args += ["--dopo", STAGES[job["after"]]["id"]]» · stato: raccolto
+  + Operatore indicato nel piano e agente nel comando · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/results/infra/pose_mae_20261221/plan.json riga 5 e launch.py riga 34 · «"operator": "2-TCN head launcher",» · stato: raccolto
+  + Le soglie di p2.verdict seguono decisioni.md righe 7101-7103 · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/scripts/pose_mae/p2.py riga 35 · «if hi <= 10 and bands["delta_fm"][1] < 0 and bands["delta_hold"][1] < 0:» · stato: raccolto
+  + Preventivo del piano: 50 minuti-core, 0 GPU · /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/docs/pose_mae_execution_20261221.md riga 42 · «| Totale | | | | 35 min oltre alla coda | 50 |» · stato: raccolto
+============================== mancanze | problemi 15 | verificati 16
+[mancanze-1] imprecisione
+  CITAZIONE: Il piano chiede 50 minuti-core e 0 GPU.
+  PROBLEMA: La bozza non nomina mai i due job: nelle righe 1-121 non compare «POSEMAE». Partizione, CPU, memoria e limiti di ciascun job non stanno in un solo punto: la memoria compare solo nella riga T-12, la partizione solo come «partizione seriale». Per Simone manca la frase su che cosa approva: due invii, uno solo per ID, niente P3–P7 e nessun seguito automatico. Chi invia è detto solo nella voce «Identità», e la fonte è plan.json, scritto da GPT. La tabella di CLAUDE.md invece dà a Claude le operazioni della linea 2 per EPN15 e la valutazione lunga. Per REALPOSE c'era un incarico diretto di Simone al launcher.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-review-pose-mae-2f7ee729/results/infra/pose_mae_20261221/plan.json righe 5-11; .../docs/pose_mae_execution_20261221.md righe 38-42; .../scripts/pose_mae/launch.py righe 15-16 e 39-44; .../docs/claude_GPT_shared riga 6335 («P3–P7 non sono rilasciati da questo piano»); .../docs/decisioni.md riga 7062 («incarico diretto di Simone all'unico operatore2-TCN head launcher»); /Users/simonebenatti/dev/wearusfm/CLAUDE.md riga 143
+  RIMEDIO: Mettere in testa un riquadro «Che cosa approva Simone» con questi punti. POSEMAE-checkout-20261221: lrd_all_serial, 4 CPU, 2 GiB, 5 min. POSEMAE-analysis-20261221: lrd_all_serial, 1 CPU chiesta e 2 contate, 12 GiB, 30 min, afterok sul checkout, --no-requeue. Nessuna GPU, un invio per ID. Uscite in $WORK/wearusfm_runs/results/pose_mae_20261221, log in $WORK/wearusfm_runs/logs. Invia il 2-TCN head launcher con --agente gpt, come per REALPOSE il 16/12; Claude non invia. Il via non copre P3–P7 né altri job.
+[mancanze-2] imprecisione
+  CITAZIONE: Il job lo legge solo dopo aver creato la cartella d'uscita, quindi se manca il nome della campagna resta consumato.
+  PROBLEMA: È l'unico punto in cui la bozza dice che cosa si perde con un errore, e riguarda solo pose_stats.json. Manca la regola per un'analisi che fallisce per qualunque motivo: FAILED, TIMEOUT, memoria, guardia dello sbatch, verifica non superata alla raccolta. In quel caso gli ID sono consumati e checkout e cartella d'uscita esistono già. Campagna e ID sono scritti nel codice e nello sbatch, quindi una nuova prova vuole nomi nuovi, un commit nuovo, la review del diff e un via nuovo. Per il checkout fallito, C7 dice solo «registrare i due ID come consumati». Non dice che anche il nome della campagna non si può più usare.
+  FONTE: .../scripts/pose_mae/launch.py righe 10 e 15-16; .../scripts/slurm/pose_mae.sbatch righe 4-5; .../scripts/slurm/campaign_checkout.sbatch righe 20-21 e 35; .../scripts/pose_mae/collect.py riga 56; .../docs/pose_mae_execution_20261221.md righe 47-48 («nessun retry automatico», «Una nuova prova richiede una decisione distinta»); /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 215 («Servirebbero quindi nuovo nome, nuovi ID, nuovo commit e nuova review»)
+  RIMEDIO: Aggiungere un paragrafo «Se qualcosa va storto». Checkout fallito: si cancella l'analisi in coda, ID e nome di campagna restano consumati, ci si ferma. Analisi fallita o verifica non superata: nessun rapporto e nessun retry, si torna a GPT e a Simone. Una nuova prova vuole nomi nuovi nel codice, un commit nuovo, la review del diff da parte di Claude e un via nuovo di Simone.
+[mancanze-3] imprecisione
+  CITAZIONE: Prima del via va registrato cosa fare se il rifiuto arriva comunque.
+  PROBLEMA: La regola copre solo il rifiuto della dipendenza dell'analisi. Restano fuori tre casi. Primo: una risposta «ambiguo» a uno dei due invii. Se la riconciliazione arriva ad «assente», la ripresa vuole --dopo-assenza-verificata. Servono almeno 10 minuti, quindi per l'analisi il checkout è già uscito dalla memoria di Slurm. Secondo: un rifiuto per i limiti della QoS seriale, anche sul checkout. Terzo: non è detto chi sceglie fra le due strade, e la bozza non ne raccomanda nessuna. Il comando di launch.py non contiene nessuna opzione --dopo-* (il test lo vieta). Ogni ripresa richiede quindi un argv cambiato a mano, e il via deve coprirlo in modo esplicito.
+  FONTE: .../scripts/submit_job.py righe 155-160, 181-187 e 288-293; .../tests/cpu/test_pose_mae_launch.py riga 45; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 51 («Lo stesso blocco si ha dopo un 'ambiguo' chiarito come 'assente'»); /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/reference_leonardo_scheduler_limits.md righe 16 e 53 (MaxSubmitPU=10, «rifiuto all'invio oltre i 10 sottomessi (DenyOnLimit)», letto il 05/11); .../docs/decisioni.md riga 7054 («differenza argv verificata»)
+  RIMEDIO: Scrivere una sola regola per ogni esito diverso da «sottomesso», su tutti e due gli invii. Elencare le sole modifiche ammesse all'argv di launch.py. Dopo un rifiuto: togliere --dopo e aggiungere --dopo-rifiuto. Dopo un'assenza confermata da due riconciliazioni: aggiungere --dopo-assenza-verificata. Prima della ripresa servono il checkout COMPLETED 0:0 in sacct e la riga «checkout di campagna pronto» nel log. Poi si confronta l'argv con l'originale, come il 16/12. Indicare quale strada raccomanda Claude, così Simone la mette nel via. Anche senza dipendenza code_dir_setup ricontrolla SHA, pulizia e sola lettura del checkout.
+[mancanze-4] chiarezza
+  CITAZIONE: Prima del push di `deploy/pose_mae_20261221` servono due controlli
+  PROBLEMA: Diversi passi non hanno un responsabile. Non è detto chi fa i due controlli git e scrive lo SHA rivisto. Non è detto chi registra la regola del punto 2 e sceglie la strada. Non è detto chi decide il ripristino di pose_stats.json («serve una decisione a parte»), né chi scrive la richiesta di via con voce e residuo. Non è detto nemmeno se questa review valga come la claude2_review chiesta da plan.json. Infine non è detto che con la strada (b) Claude non deve fare altro: c'è solo «Con (a) rivedo solo quel diff».
+  FONTE: .../results/infra/pose_mae_20261221/plan.json riga 4 (release_requires: claude2_review, simone_go); .../docs/pose_mae_execution_20261221.md riga 46; bozza righe 9, 10, 13 e 21
+  RIMEDIO: Aggiungere una tabella «Chi fa che cosa». GPT: strada M-1, regola del punto 2, conto dello spazio, richiesta di via con costo, voce e residuo, commit di rilascio, i due controlli git, push e invii tramite il launcher. Simone: il via, l'eventuale deroga sullo spazio, il ripristino di pose_stats.json, le decisioni nei casi che tornano a lui. Claude: solo il diff della strada (a). Con (b) questa review vale come claude2_review.
+[mancanze-5] imprecisione
+  CITAZIONE: Sono i punti 1-5 del verdetto: M-1, C1, C2, lo spazio su WORK, e le letture prima del checkout, che comprendono C5.
+  PROBLEMA: La bozza mette tutti e cinque i punti prima del via; lo dice anche la riga 7, «Prima del via servono cinque cose». Ma il commit di rilascio registra il via di Simone, quindi i controlli git del punto 3 si fanno dopo il via. Le letture del punto 5 vanno fatte «subito prima del checkout». Così GPT non sa se preparare il rilascio prima o dopo la richiesta a Simone.
+  FONTE: .../docs/pose_mae_execution_20261221.md riga 46 («Al rilascio, registrare la review di Claude 2 e il via di Simone, cambiare lo stato del piano da `blocked` a `released` in commit esplicito»)
+  RIMEDIO: Dividere in due tempi. Prima del via: punti 1, 2 e 4, cioè scelte e regole registrate; con la strada (a) anche il diff rivisto. Dopo il via, prima del push e del checkout: punti 3 e 5. Scrivere che il via vale solo se 3 e 5 passano. Se non passano ci si ferma e il rilascio torna a GPT.
+[mancanze-6] imprecisione
+  CITAZIONE: Il diff deve contenere solo il campo `status` di `results/infra/pose_mae_20261221/plan.json` e aggiunte a registro, review e via, più l'eventuale strada (a) del punto 1.
+  PROBLEMA: La review stessa chiede di registrare cose che questo elenco non prevede: la nota della strada (b) in decisioni.md, la regola del punto 2 e quella di C7 (cancellare l'analisi se il checkout fallisce). La frase dopo dice che il documento di esecuzione non cambia, ma non dice dove scriverle. Un controllo stretto respingerebbe il rilascio. Inoltre `git diff --stat` mostra solo i nomi dei file e il numero di righe. Non prova che in plan.json sia cambiato solo `status`.
+  FONTE: bozza righe 9 («(b) Scrivere in `decisioni.md`…»), 10 («Prima del via va registrato…») e 103 (C7); .../results/infra/pose_mae_20261221/plan.json riga 3
+  RIMEDIO: Elencare i file ammessi. plan.json, solo con la riga `status`. Aggiunte in coda a docs/decisioni.md: via, regola del punto 2, C7, nota della strada (b). Aggiunte in coda a docs/claude_GPT_shared. File nuovi in docs/reviews. Nessun cambio in scripts/, src/, tests/ e results/, salvo plan.json e la strada (a). Controllare con `git diff --name-status` e con il diff completo di plan.json.
+[mancanze-7] imprecisione
+  CITAZIONE: Tocca a GPT rileggere le riserve e decidere se P1–P2 ci sta.
+  PROBLEMA: La regola del 18/12 sottrae solo le scritture di A «ancora da effettuare» e vieta di contare due volte quelle già nella quota. La bozza sottrae invece tutti i 56,95 GiB stimati il 16/12, senza dire quanto A abbia già scritto. Due delle tre riserve le conosce Claude, non GPT. A è la catena d'archivio di Claude. La linea 3 la opera Claude dal 27/11, e la sua catena è ferma (C0-39237 FAILED al passo 33.400). Se A ha già scritto, i 34,95 GiB contano due volte le stesse scritture. La bozza non dice nemmeno che un margine sotto 40 GiB è una deroga da portare a Simone. E la rilettura della quota manca fra le letture del punto 5.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/gpt_f3b70dc2_registro.txt righe 4 («le scritture ancora da effettuare per A», «Evitare di sottrarre due volte») e 8 («fino a 56,95 GiB per A»); /Users/simonebenatti/dev/wearusfm/CLAUDE.md riga 149; /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/project_storage_scratch_purge.md righe 571-577 e 628; .../memory/project_line3_contrastive_comparison.md riga 3; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/ledger_estratto.txt righe 17-18
+  RIMEDIO: Scrivere nella review quanto restava da scrivere su WORK il 26/12 per A e per la linea 3, e rifare il conto. Indicare a GPT il conto con cui DELTA è partito alle 16:58: per partire DELTA doveva superare la stessa regola. Scrivere nel verdetto che con i numeri di oggi la regola ferma il lancio. Se il margine resta sotto 40 GiB, la deroga va dichiarata a Simone nella richiesta di via. Aggiungere la quota alle letture subito prima del checkout.
+[mancanze-8] imprecisione
+  CITAZIONE: Il tetto contabile è quindi 4 × 5 + 2 × 30 = 80 minuti-CPU, cioè 1,33 ore-CPU, sempre 0 GPU.
+  PROBLEMA: Questo non è un tetto. Un job in TIMEOUT viene chiuso circa 3 minuti dopo il limite (OverTimeLimit di 3 minuti, letto il 05/11). Il caso peggiore è quindi 4 × 8 + 2 × 33 = 98 minuti-CPU, cioè circa 1,63 ore. Il 26/12 OverTimeLimit non è stato riletto: non compare nelle righe di configurazione salvate.
+  FONTE: /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/reference_leonardo_scheduler_limits.md riga 19 («costo peggiore = CPU x (walltime + 180 s)»); /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_slurm.txt righe 15-21
+  RIMEDIO: Rileggere OverTimeLimit in sola lettura. Nella richiesta di via scrivere il caso peggiore: 98 minuti-CPU (1,63 ore locali) e 0 GPU-ore, oppure il valore riletto, più voce di budget e residuo.
+[mancanze-9] chiarezza
+  CITAZIONE: (a) Aggiungere in P2 una divisione User / User-Stage solo descrittiva, lasciando i giudizi sul pannello intero.
+  PROBLEMA: Detta così, GPT non sa che cosa implementare. Il rimedio M-1 degli esiti è preciso: solo window_oracle, B other_session k=4 e C one, stesse somme per finestra, decisione sempre descriptive_only. La bozza non dice nemmeno che oggi p2.analyze non riceve le condizioni: collect.py le passa solo a P1. Non dice se servono test nuovi, né dove si registra l'aggiunta prima del via.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 8; .../scripts/pose_mae/collect.py righe 66-67; .../scripts/pose_mae/p2.py riga 152
+  RIMEDIO: Copiare nella bozza la specifica degli esiti. Aggiungere tre cose. collect.py deve passare le condizioni a p2.analyze. Serve un test che fissi la divisione e la decisione descriptive_only. L'aggiunta va scritta in decisioni.md nello stesso commit, prima della review del diff.
+[mancanze-10] imprecisione
+  CITAZIONE: Soprattutto `pose_stats.json`: sta su SCRATCH, ha data 12/11 ed è esposto alla pulizia automatica dal 22/12.
+  PROBLEMA: La stessa lettura delle 17:13 dà due date: modifica il 12/11 e ultimo accesso il 26/12 alle 16:34:07. La guida CINECA, letta il 04/12, cancella i file «not accessed for more than 40 days». Quale data usi davvero la pulizia non è verificato. Scrivere «esposto dal 22/12» presenta come certo un rischio che dipende da quel criterio.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ingressi.txt riga 9; /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/project_storage_scratch_purge.md righe 159-160 e 591
+  RIMEDIO: Scrivere entrambe le date: «modifica 12/11, ultimo accesso 26/12 16:34». Con il criterio scritto da CINECA (l'accesso) il file non sarebbe ancora esposto; con la data di modifica sì. Il criterio non è verificato, quindi il controllo subito prima del checkout resta.
+[mancanze-11] chiarezza
+  CITAZIONE: Ambiente del job, con gli stessi moduli e lo stesso venv: Python 3.11.6, NumPy 1.26.4, numba assente.
+  PROBLEMA: GPT aveva scritto che le prestazioni su Leonardo non erano verificate. La bozza controlla l'ambiente ma non dice se 30 minuti e 12 GiB bastano. La stima del revisore sta negli esiti ma non nella bozza: picco di 2-3 GB, due letture da circa 5,5 GB, checkout di 16-56 s contro un limite di 5 minuti. Un TIMEOUT o un errore di memoria consuma gli ID.
+  FONTE: .../docs/claude_GPT_shared riga 6335 («prestazioni su Leonardo non verificati in questa preparazione»); /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 124; .../leonardo_ingressi.txt righe 26-32; .../leonardo_ambiente.txt riga 14
+  RIMEDIO: Aggiungere una riga: «Tempo e memoria non misurati su Leonardo; stima dalle forme degli array: …». Marcarla come stima e rimandare al paragrafo sugli errori.
+[mancanze-12] errore
+  CITAZIONE: `verify.py` non ha test (T-11).
+  PROBLEMA: Non è vero. verify.py ha un caso positivo e tre negativi: job, digest degli artefatti, digest della ricevuta. Mancano i test sul ricontrollo delle decisioni e su split e official_test, come dice T-11.
+  FONTE: .../tests/cpu/test_pose_mae_collect.py righe 71-80; /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 204
+  RIMEDIO: Scrivere: «verify.py non ha test sul ricontrollo delle decisioni (T-11)».
+[mancanze-13] imprecisione
+  CITAZIONE: Il 20/11 un job seriale da 1 CPU, con 2 CPU allocate, ha registrato `SLURM_CPUS_PER_TASK = "1"`.
+  PROBLEMA: La prova salvata mostra solo `"requested_cpus": "1"`. La sezione delle 18:07 «inventario CPU del 20/11 (variabili Slurm)» è vuota. Nessun file lega requested_cpus a SLURM_CPUS_PER_TASK, che è la variabile controllata dalla guardia dello sbatch.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/leonardo_ambiente.txt riga 7; .../leonardo_slurm.txt riga 26; .../scripts/slurm/pose_mae.sbatch riga 8
+  RIMEDIO: Citare la riga dell'inventario, o del suo script, in cui si legge SLURM_CPUS_PER_TASK. Altrimenti scrivere «da riverificare».
+[mancanze-14] imprecisione
+  CITAZIONE: P1–P2 aggiunge circa 0,15 GiB (checkout di 145 MiB e pochi JSON).
+  PROBLEMA: I 145 MiB non compaiono in nessun file di prova. Lo scettico D4 aveva notato che la dimensione del checkout non è nei file letti. Il checkout REALPOSE del 16/12 misurava 113.740 KiB.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt riga 252; .../docs/decisioni.md riga 7042 («peercheckout113740KiB/2350file»)
+  RIMEDIO: Citare la fonte, per esempio il log di un checkout recente, oppure usare la misura del 16/12. Sul conto l'effetto è trascurabile.
+[mancanze-15] chiarezza
+  CITAZIONE: Gli esiti completi sono sul Mac: `~/wearusfm_local/review_pose_mae_20261226/esiti_workflow_leggibili.txt`.
+  PROBLEMA: Letture di Leonardo, script di ricalcolo e uscite stanno solo in ~/wearusfm_local, fuori da Git (vedi anche la riga 35). Eppure su di esse si reggono la chiusura di C3, C4 e T-12 e i conti di costo e di spazio. GPT dovrà citarle nella voce di rilascio. Nelle review precedenti di Claude le prove erano pubblicate accanto alla review.
+  FONTE: bozza righe 35 e 72; /Users/simonebenatti/.claude/projects/-Users-simonebenatti-dev-wearusfm/memory/project_line3_contrastive_comparison.md riga 29 (review pubblicata con la cartella «_evidence/»)
+  RIMEDIO: Pubblicare nel commit della review i file leonardo_*.txt, le uscite e gli script, e citarne i percorsi nel repo.
+  --- verificati ---
+  + Chi invia: la bozza lo scrive alla riga 19 («L'operatore è il launcher della chat 2, con `--agente gpt`») e aggiunge «Io non invio». È coerente con plan.json riga 5 e con launch.py riga 34.
+  + Che nulla sia partito: lo dice la riga 3. Alle 17:13 le due destinazioni non esistono e non c'è un riferimento deploy pose_mae (leonardo_ingressi.txt righe 14-15 e 24). Nelle righe del ledger estratto (ledger_estratto.txt) non c'è POSEMAE.
+  + La citazione di GPT del 22/12 «Da rivedere con Claude 2 metodo, launcher, identità, disgiunzione e costi» è identica a docs/claude_GPT_shared riga 6335.
+  + Alle 17:13 la quota è 902.1G su 1T (leonardo_ingressi.txt righe 4 e 19-22). Il conto 121,9 − 56,95 − 15 − 5 − 10 = 34,95 è aritmeticamente giusto.
+  + Slurm 25.05.9 con MinJobAge 30 s e CR_CORE_MEMORY; sulla seriale DefMemPerCPU 3850 (leonardo_slurm.txt righe 13 e 19-21).
+  + Tre job seriali da 1 CPU mostrano AllocCPUS 2 e billing=2 (leonardo_slurm.txt righe 23-25). Un job con 30G ha billing=2, quindi la memoria non entra nel billing (leonardo_ingressi.txt riga 28).
+  + STREAM49: il replay è partito 31 s dopo il checkout (ledger_estratto.txt righe 6-7). Il rifiuto di REALPOSE-infer è a decisioni.md riga 7054.
+  + DELTA 412981 e 413349 sono COMPLETED 0:0, inviati alle 16:58:07 e alle 17:05:34 (leonardo_ambiente.txt righe 14-15; ledger_estratto.txt righe 17-18).
+  + I byte dei cinque ingressi coincidono con il documento di esecuzione (leonardo_ingressi.txt righe 6-10; docs/pose_mae_execution_20261221.md righe 11-14).
+  + Ambiente: Python 3.11.6, NumPy 1.26.4, numba assente. `scripts` è un namespace con tre porzioni, nessuna con __init__.py (leonardo_ambiente.txt righe 8-13).
+  + launch.py aggiunge sempre --dopo all'analisi e non produce nessuna opzione --dopo-* (launch.py righe 37-38; test_pose_mae_launch.py riga 45).
+  + Mutazioni: 15 su 16 rilevate, la M15 su verify no (uscita_mutazioni.txt righe 1-17). Suite: 138 test passati (uscita_suite.txt riga 3).
+  + Supporto (uscita_supporto_metadati.txt righe 1-5): 18.548 finestre non sovrapposte. Registrazioni 1.618 User e 332 User-Stage, con 15.282 e 3.266 finestre. 1.923 registrazioni su 1.950 hanno finestre. 30 coppie utente-polso con 2-4 sessioni.
+  + Revisori: 27 rilievi (4+10+13), tutti confermati. Quattro hanno gravità abbassata (C4, C5, C8, T-10). Della bozza D1 e D6 sono confutati (esiti_workflow_leggibili.txt).
+  + Il ricalcolo indipendente coincide nei valori stampati per oracolo, B e C (uscita_controllo_p2.txt righe 1-32) e per B entro sessione, gerarchia e P1 (uscita_controllo_p1_gerarchia.txt righe 1-13).
+  + Preventivo del piano: 4×5 + 1×30 = 50 minuti-core e 0 GPU (plan.json righe 9-10).

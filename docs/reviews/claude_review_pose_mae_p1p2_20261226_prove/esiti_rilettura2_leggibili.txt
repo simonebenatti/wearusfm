@@ -1,0 +1,238 @@
+Seconda rilettura della review P1-P2 (workflow wf_088f608f-a05, 26/12/2026), tre lettori in sola lettura.
+Totale per gravita': {'errore': 6, 'imprecisione': 18, 'chiarezza': 12}
+
+===== lettore cifre: 12 problemi, 14 affermazioni verificate
+[cifre-1] errore
+  CITAZIONE: È successo il 16/12 con REALPOSE-infer (`decisioni.md` riga 7054).
+  PROBLEMA: La frase segue «Slurm non trova più il checkout e rifiuta l'invio», ma il 16/12 il job già dimenticato non era un checkout: era il benchmark 88680, da cui dipendeva REALPOSE-infer.
+  FONTE: docs/decisioni.md riga 7054: «scontrol88680 Invalidjobid, sacctCOMPLETED0:0 … afterok88680»; ledger_estratto.txt riga 3: 88680 = REALPOSE-benchmark-20261216.
+  RIMEDIO: Scrivere: «È successo il 16/12: l'invio di REALPOSE-infer fu rifiutato perché Slurm aveva già dimenticato il benchmark da cui dipendeva (riga 7054)».
+[cifre-2] errore
+  CITAZIONE: Launcher, checkout, `collect.main` e `verify` controllano solo che il codice in uso sia quello del commit di rilascio, qualunque esso sia.
+  PROBLEMA: `verify` non controlla il codice in uso: confronta solo `receipt.code_sha` e il digest del piano letto con `git show`, e gira con il codice del worktree corrente (lo dice anche C6). Anche il launcher confronta col commit soltanto tre file: piano, `launch.py` e lo sbatch.
+  FONTE: scripts/pose_mae/verify.py righe 18-25 e 39; scripts/pose_mae/launch.py righe 51-54.
+  RIMEDIO: Scrivere che checkout e `collect.main` (tramite `code_dir_setup`) controllano il codice del commit di rilascio, il launcher solo tre file e `verify` soltanto lo SHA scritto nella ricevuta.
+[cifre-3] errore
+  CITAZIONE: Launcher, checkout, `collect.main` e `verify` controllano SHA completo, checkout pulito e in sola lettura, nome del job e piano `released`, con il suo digest nella ricevuta.
+  PROBLEMA: La frase attribuisce tutti i controlli a tutti e quattro. `verify` non controlla pulizia né sola lettura di alcun checkout, il job di checkout non controlla che il piano sia `released` e il launcher non controlla pulizia né sola lettura.
+  FONTE: scripts/pose_mae/verify.py righe 13-41; scripts/slurm/campaign_checkout.sbatch righe 29-61; scripts/pose_mae/launch.py righe 20-55; scripts/slurm/lib_code_dir.sh righe 41-59; scripts/slurm/pose_mae.sbatch righe 4-20.
+  RIMEDIO: Dire che i controlli sono distribuiti fra launcher, checkout, sbatch, `collect.main` e `verify`, e indicare che cosa controlla `verify` (SHA e job nella ricevuta, piano, digest, decisioni).
+[cifre-4] imprecisione
+  CITAZIONE: **Due job** sulla partizione seriale `lrd_all_serial`, un solo invio per ID, nessuna GPU:
+  PROBLEMA: Il punto 2, che il via di Simone copre, ammette un secondo invio dello stesso ID dopo un rifiuto (`--dopo-rifiuto`) o un'assenza verificata (`--dopo-assenza-verificata`), in quel caso senza `afterok`. Il riquadro dice invece un solo invio e «con `afterok`».
+  FONTE: Review, punto 2 (righe 24-25 e riquadro righe 60-61); scripts/submit_job.py righe 141-161.
+  RIMEDIO: Scrivere «un solo job per ID; lo stesso ID si ripresenta solo dopo rifiuto o assenza verificata, come al punto 2 (allora senza `afterok`)».
+[cifre-5] imprecisione
+  CITAZIONE: aggiunte in coda a `docs/decisioni.md`: via, regole del punto 2 e, con la strada (b), la frase di M-1;
+  PROBLEMA: Con la strada (a) il punto 1 chiede di scrivere l'aggiunta in `decisioni.md`, ma questa voce non è fra le aggiunte ammesse al punto 5: il commit di rilascio risulterebbe fuori elenco.
+  FONTE: Review, punto 1(a) riga 19: «L'aggiunta va scritta in `decisioni.md` nello stesso commit»; punto 5 riga 42.
+  RIMEDIO: Scrivere «via, regole del punto 2 e la nota su M-1 (l'aggiunta della strada (a) o la frase della strada (b))».
+[cifre-6] imprecisione
+  CITAZIONE: | Claude | Solo il diff della strada (a), se GPT la sceglie.
+  PROBLEMA: Il punto 2 chiede la review di Claude del diff anche dopo un'analisi fallita o una verifica non superata, quindi «Solo» contraddice il verdetto.
+  FONTE: Review, punto 2 riga 28: «un commit nuovo, la mia review del diff e un via nuovo».
+  RIMEDIO: Scrivere «In questo pacchetto, solo il diff della strada (a); una nuova prova dopo un fallimento richiede una nuova review».
+[cifre-7] imprecisione
+  CITAZIONE: Il traguardo dei 10° invece è su User.
+  PROBLEMA: Il traguardo registrato è sulla condizione User del test ufficiale, non sulla parte User del pannello val di cui si parla nella frase precedente.
+  FONTE: docs/decisioni.md riga 7097: «regressione offline su **User del test ufficiale**».
+  RIMEDIO: Scrivere «Il traguardo dei 10° è invece definito sugli utenti User del test ufficiale».
+[cifre-8] imprecisione
+  CITAZIONE: Dai GiB liberi si tolgono le scritture ancora da fare: A, linea 3 (15 + 5 GiB) e DELTA (10 GiB).
+  PROBLEMA: La regola del 18/12 comprende anche «gli eventuali altri impegni», che la review omette.
+  FONTE: gpt_f3b70dc2_registro.txt riga 4.
+  RIMEDIO: Aggiungere «e gli eventuali altri impegni».
+[cifre-9] imprecisione
+  CITAZIONE: Gli SHA-256 li ricalcola il job (`panel.load`, `metadata.conditions`) prima di qualsiasi calcolo.
+  PROBLEMA: Lo SHA del CSV è ricalcolato da `metadata.conditions`, che gira dopo `panel.load`, il quale ha già caricato i dati e calcolato MAE e controlli di parità.
+  FONTE: scripts/pose_mae/collect.py righe 62-63; scripts/trajectory_pose/panel.py righe 188-211.
+  RIMEDIO: Scrivere «prima dei calcoli di P1 e P2».
+[cifre-10] chiarezza
+  CITAZIONE: Se l'analisi parte quando il checkout è finito da più di 30 secondi, Slurm non trova più il checkout e rifiuta l'invio.
+  PROBLEMA: «Parte» fa pensare all'inizio dell'esecuzione mentre si intende l'invio, e l'esito è dato per certo mentre la frase prima dice che Slurm «può» dimenticare il job (`MinJobAge` è un minimo).
+  FONTE: leonardo_letture_comandi.txt riga 21; review riga 23.
+  RIMEDIO: Scrivere «Se l'analisi viene inviata più di 30 secondi dopo la fine del checkout, Slurm può non trovarlo più e rifiutare l'invio».
+[cifre-11] chiarezza
+  CITAZIONE: Prima del via servono alcune cose. Nessuna cambia il codice rivisto, salvo la strada (a) del punto 1.
+  PROBLEMA: La frase annuncia cose da fare prima del via, ma i punti 5 e 6 sono intitolati «Dopo il via, prima del push»; la stessa confusione torna in «Sono i punti 1-6 del verdetto» sotto «Prima del via».
+  FONTE: Review righe 13, 32 e 175.
+  RIMEDIO: Scrivere «Prima di eseguire servono alcune cose: i punti 1-4 prima della richiesta di via, i punti 5-6 dopo il via e prima del deploy».
+[cifre-12] chiarezza
+  CITAZIONE: Si riconcilia come prevede il submitter: due controlli a 10 minuti.
+  PROBLEMA: «Due controlli a 10 minuti» non dice da quando si contano: il primo è ad almeno 10 minuti dal tentativo e il secondo ad almeno 10 minuti dal primo.
+  FONTE: scripts/submit_job.py righe 15-18 e 289-292.
+  RIMEDIO: Scrivere «due controlli vuoti: il primo almeno 10 minuti dopo il tentativo, il secondo almeno 10 minuti dopo il primo».
+  -- verificati --
+  + Durate dei cinque checkout 16-56 s (46, 17, 16, 19, 56): leonardo_ingressi.txt righe 26-32 e leonardo_letture_comandi.txt riga 61.
+  + MinJobAge = 30 sec, OverTimeLimit = 3 min, KillWait = 180 sec, versione Slurm: leonardo_letture_comandi.txt righe 19-24.
+  + STREAM49: checkout 17:45:36 e replay 17:46:07, 31 secondi: ledger_estratto.txt righe 6-7.
+  + Rifiuto e procedura del 16/12 alle righe 7054 e 7058; incarico diretto di Simone alla riga 7062; criteri alle righe 7093-7109: docs/decisioni.md.
+  + Il submitter impone il nome del job uguale all'ID e offre --dopo-rifiuto e --dopo-assenza-verificata: submit_job.py righe 142-161, 224. La riga «checkout di campagna pronto» esiste: campaign_checkout.sbatch riga 60. code_dir_setup controlla SHA, pulizia e sola lettura: lib_code_dir.sh.
+  + collect.py riga 67 chiama p2.analyze senza condizioni; User-Stage 3.266 finestre su 18.548: uscita_supporto_metadati.txt.
+  + Spazio: 1024 - 902,9 = 121,1 GiB alle 18:47; 121,1 - 43,9 - 30 = 47,2 GiB; residuo di A 43,90 e job 65935308: gpt_0b16a9fb_registro_riga187.txt. Checkout 2.641 file per 145,1 MiB: mac_letture_comandi.txt.
+  + Risorse dei due job (4 CPU, 2 GiB, 5 min; 1 CPU, 12 GiB, 30 min), stato blocked, operatore alla riga 5: plan.json, launch.py, documento di esecuzione righe 38-42. afterok, --no-requeue e --agente gpt: launch.py righe 34-45, submit_job.py riga 216.
+  + Costi: 50 minuti-core, 80 minuti-CPU (1,33 ore-CPU), 98 minuti-CPU (1,63 ore-CPU); tre job con 1 CPU chiesta e 2 contabilizzate (leonardo_slurm.txt righe 23-25); checkout 110551 e 412981 con billing=4.
+  + Coda seriale: 8 CPU, 30.800 MB, 2 in esecuzione, 10 inviati; DefMemPerCPU 3850, MaxTime 4 h; requested_cpus = "1": leonardo_letture_comandi.txt.
+  + Metodo: percentili, 10.000 ricampionamenti, PCG64, seme 20261221, k = 4; 31.545 casi di verdetto uguali: decisioni.md righe 7099-7103 e uscita_controllo_v2.txt.
+  + Disgiunzione: solo val e official_test falso; utenti val assenti dagli altri split; calibrazione B sulla prima sessione; registrazioni di calibrazione escluse entro sessione; patch di correzione e punteggio di C: p2.py, metadata.py, collect.py. La mutazione M13 è rilevata dalla suite.
+  + Ingressi: byte dei cinque file uguali alla tabella del documento di esecuzione; 1.950 registrazioni, 1.923 con finestre; zero righe POSEMAE; SHA del submitter 814da4bc: leonardo_ingressi.txt, uscita_supporto_metadati.txt, mac_letture_comandi.txt.
+  + Non verificati (richiedevano ricerche nel repository): «primo lanciatore che importa da scripts», «panel.load usato solo da due pacchetti», NumPy 2.3.5 dell'analisi delle traiettorie.
+
+===== lettore controlli: 11 problemi, 18 affermazioni verificate
+[controlli-1] errore
+  CITAZIONE: Ogni volta ho fatto girare i cinque file di test del pacchetto e il mio ricalcolo, poi ho ripristinato i file.
+  PROBLEMA: Il ricalcolo non è girato per ogni errore. Lo script lo esegue solo per il controllo M0 e per le mutazioni di p1.py e p2.py. Per le 7 mutazioni degli altri file (M11, M12, M13, M15, M23, M31, M32) l'uscita riporta «ricalcolo -».
+  FONTE: mutazioni_v2.py righe 13 e 61-62 (`if (rel is None or rel in NUM) else None`); uscita_mutazioni_v2.txt righe 14-16, 18, 26, 34-36
+  RIMEDIO: Scrivere: «Ogni volta ho fatto girare i cinque file di test del pacchetto e, per gli errori in p1.py e p2.py, anche il mio ricalcolo».
+[controlli-2] imprecisione
+  CITAZIONE: per `verify.py` e `collect.py` lo mostra la lettura del codice, mia e dei revisori;
+- alla raccolta lo ricontrolla il punto C6.
+  PROBLEMA: Il rimedio di C6 ricalcola intervalli e draw_sha256 e controlla criteria_commit, bootstrap, HEAD, JOB_ID e digest. Non ricontrolla due lacune citate subito sopra: la parità del MAE con l'audit (M31) e il controllo dello split (M23). Nemmeno i campi di launch.py (T-13) rientrano nel ricalcolo o nella lettura citata, che nomina solo verify.py e collect.py.
+  FONTE: claude_review_pose_mae_p1p2_20261226.md riga 199 (C6) e righe 135, 139-140; uscita_mutazioni_v2.txt righe 26 e 34
+  RIMEDIO: Limitare la frase a ciò che C6 controlla davvero, oppure aggiungere a C6 il controllo di split, official_test e parità del MAE e citare la lettura di launch.py.
+[controlli-3] imprecisione
+  CITAZIONE: | T-09 | minore | I controlli di `_check_parity`, compresa la parità del MAE con l'audit |
+| T-10 | nit | I controlli di `collect.main` |
+  PROBLEMA: Sotto «Test mancante» sembra che nessuno di questi controlli sia provato. In T-09 ne mancano quattro su sei: «baselines» e «coverage» hanno un test. In T-10 la guardia del rilascio è provata e mancano solo le quattro guardie su checkout, uscita, commit e nome del job.
+  FONTE: esiti_workflow_leggibili.txt righe 190-198
+  RIMEDIO: Scrivere «Quattro dei sei controlli di _check_parity…» e «Le quattro guardie di collect.main oltre a quella del rilascio».
+[controlli-4] imprecisione
+  CITAZIONE: | T-12 | Le guardie dello sbatch su CPU e memoria non hanno precedenti. | Chiuso in parte.
+  PROBLEMA: Il rilievo T-12 confermato dice anche che nessun test esegue le guardie d'ambiente dello sbatch. Questa lacuna di test non compare né qui né nella tabella «Test: per il prossimo pacchetto», che salta T-12. L'esito «chiuso in parte» parla solo dei valori di Slurm.
+  FONTE: esiti_workflow_leggibili.txt righe 210-212; claude_review_pose_mae_p1p2_20261226.md righe 209-222
+  RIMEDIO: Aggiungere alla tabella dei test una riga T-12 «nessun test esegue le guardie dello sbatch».
+[controlli-5] imprecisione
+  CITAZIONE: Oltre a quella del checkout ha tre porzioni nel modulo cineca-ai, nessuna con `__init__.py`, `pose_mae` o `trajectory_pose`, e la porzione del checkout viene prima.
+  PROBLEMA: La lettura delle 18:13 conta esattamente tre porzioni e nessuna è del checkout, che non esiste ancora. Che la porzione del checkout ci sarà e verrà prima è dedotto dal PYTHONPATH dello sbatch, non misurato. La stessa affermazione è nella riga C3.
+  FONTE: leonardo_ambiente.txt righe 8-11; scripts/slurm/pose_mae.sbatch riga 15
+  RIMEDIO: Scrivere: «ha tre porzioni nel modulo cineca-ai; quella del checkout, che lo sbatch mette per prima nel PYTHONPATH, dovrebbe venire prima (dedotto)».
+[controlli-6] imprecisione
+  CITAZIONE: Data di modifica 12/11; ultimo accesso 26/12 alle 17:59, mentre alle 17:13 risultava 16:34. Qualcuno lo sta leggendo, e non ho identificato chi.
+  PROBLEMA: Due date di ultimo accesso mostrano che il file è stato letto oggi, non che qualcuno lo stia leggendo in questo momento.
+  FONTE: leonardo_ingressi.txt riga 9; leonardo_letture_comandi.txt riga 44
+  RIMEDIO: Scrivere: «Oggi è stato letto almeno due volte (16:34 e 17:59); non ho identificato chi».
+[controlli-7] imprecisione
+  CITAZIONE: Il suo script (`cpu_inventory.sbatch`, SHA-256 `efda6a56…`, lo stesso registrato nel ledger) stampa `SLURM_CPUS_PER_TASK` come `requested_cpus`: nel log vale `"1"`.
+  PROBLEMA: Le prove pubblicate contengono solo il valore "requested_cpus": "1". Non contengono la riga dello script che lo legge da SLURM_CPUS_PER_TASK, né il suo SHA-256, né la riga del ledger. La chiusura parziale di T-12 poggia su questo passaggio. Non ho controllato il ledger completo sul Mac.
+  FONTE: leonardo_letture_comandi.txt righe 40-41; ledger_estratto.txt righe 1-18 (nessuna riga TCNH)
+  RIMEDIO: Aggiungere alle prove la riga di cpu_inventory.sbatch, il suo SHA-256 e la riga del ledger.
+[controlli-8] chiarezza
+  CITAZIONE: In più ci sono 32.431 uguaglianze esatte: conteggi, utenti, righe di calibrazione, decisioni, impronta dei ricampionamenti e verdetti. I 31.545 casi dei verdetti comprendono:
+  PROBLEMA: Non si capisce che i 31.545 casi dei verdetti sono già dentro le 32.431 uguaglianze, di cui sono quasi tutte. Un lettore può sommarli o credere che i confronti sui dati siano oltre 32.000, mentre sono 886.
+  FONTE: controllo_indipendente_v2.py righe 49-52 e 340, 352 (ogni verdetto passa da same()); uscita_controllo_v2.txt righe 5-6
+  RIMEDIO: Scrivere «32.431 uguaglianze esatte, di cui 31.545 sono i casi dei verdetti».
+[controlli-9] chiarezza
+  CITAZIONE: | C4 | `collect.main` confronta un percorso risolto con quello scritto. | Nessun link simbolico nei due livelli controllati. Chiuso. |
+  PROBLEMA: «Due livelli» non si capisce e fa pensare che resti un tratto non controllato. readlink -f risolve l'intero percorso, incluso /leonardo_work, e lo ha restituito invariato.
+  FONTE: leonardo_letture_comandi.txt righe 9-11
+  RIMEDIO: Scrivere «readlink -f restituisce il percorso invariato: nessun link simbolico in nessun tratto».
+[controlli-10] chiarezza
+  CITAZIONE: | C9 | nit | Se il job viene ucciso durante la lettura, nella cartella d'uscita restano link simbolici ai 5,47 GB di ingressi. | Alla raccolta copiare i quattro file per nome, mai la cartella intera. |
+  PROBLEMA: Se il job è ucciso durante la lettura, i quattro file non esistono e, per la regola del punto 2, non c'è raccolta. Il rimedio sembra quindi riferirsi a un caso impossibile.
+  FONTE: scripts/pose_mae/collect.py righe 59-79 (i file sono scritti dopo la lettura); esiti_workflow_leggibili.txt riga 109
+  RIMEDIO: Scrivere «Non copiare mai la cartella intera: dopo un'uccisione non c'è niente da raccogliere, altrimenti si copiano i quattro file per nome».
+[controlli-11] chiarezza
+  CITAZIONE: - **D1.** Ho scritto che «quattro finestre di 4 s» nel documento di esecuzione era impreciso.
+  PROBLEMA: Le sigle D1 e D6 non sono spiegate. D2-D5 non compaiono mai, e «Della mia bozza ne restano quattro su sei» non dice di che cosa né dove sono finiti quei quattro.
+  FONTE: claude_review_pose_mae_p1p2_20261226.md righe 167 e 224-227; esiti_workflow_leggibili.txt righe 240-258
+  RIMEDIO: Scrivere «Dei sei dubbi della mia bozza (D1-D6) quattro sono confermati e compaiono sopra come costi, pose_stats.json, spazio e commit di rilascio; questi due sono confutati».
+  -- verificati --
+  + Ricalcolo: 2.565 finestre, 278 registrazioni, 15 utenti, 6 giunti, gruppo di B da 168 finestre (uscita_controllo_v2.txt righe 3-4).
+  + 2.154 valori, 32.431 uguaglianze esatte, differenza massima 2,8e-14, tolleranza assoluta 1e-9 senza relativa (uscita_controllo_v2.txt riga 6; controllo_indipendente_v2.py righe 38-52).
+  + 31.545 casi: 31.500 sulla griglia più 45 con intervalli non validi; soglie 10, 10,5, 11 e 12 a ±1e-9, delta a ±1e-12 e 0, 14/15/16 utenti (controllo_indipendente_v2.py righe 332-353).
+  + Tre decisioni diverse sui dati sintetici: investigate_level_from_emg, uncertain, promising_in_C (uscita_controllo_v2.txt riga 7).
+  + Gerarchia calcolata con gli scarti dalla media del livello superiore, diversa da quella di p2._partition (controllo_indipendente_v2.py righe 252-263; p2.py righe 123-136).
+  + Mutazioni: 32 più M0; la suite ne rileva 21; il ricalcolo rileva tutte le 25 su p1.py e p2.py; worktree pulito (uscita_mutazioni_v2.txt righe 3-37).
+  + Gli 8 errori non rilevati dalla suite sono M17, M18, M19, M20, M22, M24, M25, M30, con le etichette T corrette; M15, M23 e M31 stanno fuori dal ricalcolo (uscita_mutazioni_v2.txt).
+  + M21: correzione dalle patch 6 e 7, punteggio dalla 7; la suite la ferma per il NaN sulla patch non valida, tramite json.dumps in test_pose_mae_p2.py riga 36 (mutazioni_v2.py riga 36; uscita_mutazioni_v2.txt riga 24).
+  + Test: 138 casi in 15 file (5 pose_mae, 5 trajectory_pose, 4 real_pose, 1 pose_streaming); 25 funzioni e 51 casi del pacchetto (uscita_suite_v2.txt).
+  + Supporto sui metadati: 18.548 finestre, 1.618/332 registrazioni, 15.282/3.266 finestre, 1.923 su 1.950, 30 coppie con 2-4 sessioni, prima sessione coincidente (uscita_supporto_metadati.txt).
+  + Letture di Leonardo: orari 17:13, 18:07, 18:13, 18:47; byte dei cinque ingressi; destinazioni assenti; repo pulito; nessun riferimento deploy pose_mae (leonardo_*.txt).
+  + Slurm 25.05.9, MinJobAge 30 s, OverTimeLimit 3 min, KillWait 180 s, limiti della coda seriale; job 64931101 con 1 CPU chiesta e 2 assegnate; 65935308 con 2 CPU chieste (leonardo_letture_comandi.txt).
+  + Ambiente: Python 3.11.6, NumPy 1.26.4, numba assente, tre porzioni di scripts con i file elencati; quota 902,9G; squeue 0 righe; DELTA 412981 e 413349 COMPLETED 0:0 (leonardo_ambiente.txt, leonardo_letture_comandi.txt).
+  + Mac: SHA-256 del submitter 814da4bc uguale al commit, 0 righe POSEMAE, nessuno stato salvato, 2.641 file per 145,1 MiB, NumPy 2.3.5 (mac_letture_comandi.txt).
+  + 27 rilievi (4+10+13) tutti confermati; C4, C5, C8 e T-10 abbassati; D1 e D6 confutati, D2-D5 confermati (esiti_workflow_leggibili.txt).
+  + 62 segnalazioni della rilettura: 5 errori, 37 imprecisioni, 20 chiarezza (esiti_factcheck_leggibili.txt).
+  + Le gravità nelle tabelle M, C e T corrispondono agli esiti dopo lo scettico (esiti_workflow_leggibili.txt).
+  + C3, C5, C6, M-2, M-3, M-4 e T-11 sono descritti in modo coerente con il codice (p2.py, collect.py, verify.py) e con gli esiti.
+
+===== lettore correzioni: 13 problemi, 12 affermazioni verificate
+[correzioni-1] errore
+  CITAZIONE: Sono i punti 1-6 del verdetto: M-1; C1 e C7 nel punto 2; lo spazio su WORK; C8; C2; le letture prima del checkout, con C5.
+  PROBLEMA: Resta aperta mancanze-5. La sezione si intitola «Prima del via», ma il verdetto mette i punti 5 (C2) e 6 (letture, C5) sotto «Dopo il via, prima del push … e del checkout». Lo stesso fatto è detto in due modi opposti.
+  FONTE: claude_review_pose_mae_p1p2_20261226.md righe 32 e 173-175; pose_mae_execution_20261221.md riga 46
+  RIMEDIO: Titolare «Prima del via e prima del checkout» e scrivere: punti 1-4 prima del via; punti 5-6 dopo il via e prima del push e del checkout.
+[correzioni-2] errore
+  CITAZIONE: Launcher, checkout, `collect.main` e `verify` controllano SHA completo, checkout pulito e in sola lettura, nome del job e piano `released`, con il suo digest nella ricevuta.
+  PROBLEMA: verify.py non controlla HEAD, pulizia o sola lettura del checkout, né il nome del job: confronta solo i campi della ricevuta (code_sha, job_id) e il piano letto allo SHA. La riga C6 dice infatti che verify usa il codice del worktree in cui gira e chiede di controllarne HEAD a mano. Lo stesso vale per la riga 34 («controllano solo che il codice in uso sia quello del commit di rilascio»).
+  FONTE: scripts/pose_mae/verify.py righe 13-25; scripts/pose_mae/launch.py righe 48-55; scripts/slurm/lib_code_dir.sh righe 37-59; review righe 34, 91 e 199
+  RIMEDIO: Scrivere che checkout e code_dir_setup controllano SHA, pulizia e sola lettura; collect.main percorso, SHA, nome del job e piano; verify solo ricevuta, piano allo SHA e digest, senza controllare il proprio HEAD.
+[correzioni-3] imprecisione
+  CITAZIONE: `pose_mae.sbatch` è il primo lanciatore del repo che importa dal nome generico `scripts`: gli altri importano `real_pose_paired`, `pose_streaming`, `pose_temponet` da `$CODE_DIR/scripts`.
+  PROBLEMA: Resta aperta cifre-9. «Il primo del repo» e «gli altri» valgono per tutti i lanciatori, ma nessuna prova mostra che siano stati controllati tutti. Lo scettico di C3 scrive di non aver potuto verificare che nessun altro job abbia già importato `scripts.`.
+  FONTE: esiti_workflow_leggibili.txt riga 67; nessun file di prova elenca tutti i lanciatori
+  RIMEDIO: Scrivere «fra i lanciatori letti (real_pose_paired, pose_streaming, pose_temponet) nessuno importa dal nome generico scripts», oppure aggiungere alle prove la ricerca su tutti gli sbatch.
+[correzioni-4] imprecisione
+  CITAZIONE: aggiunte in coda a `docs/decisioni.md`: via, regole del punto 2 e, con la strada (b), la frase di M-1;
+  PROBLEMA: Resta aperta in parte mancanze-6. La strada (a) del punto 1 chiede di scrivere l'aggiunta in decisioni.md, ma l'elenco dei file ammessi prevede per decisioni.md, oltre a via e regole, solo la frase della strada (b). Un controllo stretto respingerebbe il rilascio con la strada (a).
+  FONTE: claude_review_pose_mae_p1p2_20261226.md righe 18 e 42
+  RIMEDIO: Scrivere «via, regole del punto 2 e la nota di M-1 (strada a o b)».
+[correzioni-5] imprecisione
+  CITAZIONE: Vanno scritte nella voce di rilascio, prima del via, così il via di Simone le copre.
+  PROBLEMA: La voce di rilascio registra il via, quindi si scrive dopo il via: il punto 5 la tratta così (via e regole insieme nel commit di rilascio). Non si capisce dove stiano le regole quando Simone dà il via.
+  FONTE: pose_mae_execution_20261221.md riga 46; review righe 22, 34 e 42
+  RIMEDIO: Scrivere «vanno scritte nella richiesta di via (registro) e poi riportate nella voce di rilascio».
+[correzioni-6] chiarezza
+  CITAZIONE: Se l'ID risulta assente, la ripresa è la stessa del rifiuto, con `--dopo-assenza-verificata` al posto di `--dopo-rifiuto`.
+  PROBLEMA: La «ripresa del rifiuto» descritta sopra vale solo per l'analisi (attesa del checkout, cambio di --dopo). Per una risposta ambigua sull'invio del checkout non si capisce cosa fare: il checkout non ha --dopo, e un suo rifiuto ricade in «Altri rifiuti: ci si ferma».
+  FONTE: review righe 24-26; scripts/pose_mae/launch.py righe 37-39; scripts/submit_job.py righe 155-156
+  RIMEDIO: Dire a parte: per il checkout assente si ripete lo stesso comando aggiungendo --dopo-assenza-verificata; per l'analisi vale la procedura del rifiuto.
+[correzioni-7] imprecisione
+  CITAZIONE: Si riconcilia come prevede il submitter: due controlli a 10 minuti.
+  PROBLEMA: Il submitter richiede il primo controllo almeno 10 minuti dopo il tentativo e il secondo almeno 10 minuti dopo il primo, quindi almeno 20 minuti in tutto. La frase fa pensare a 10 minuti.
+  FONTE: scripts/submit_job.py righe 15-17 e 291-292
+  RIMEDIO: Scrivere «due controlli vuoti: il primo almeno 10 minuti dopo l'invio, il secondo almeno 10 minuti dopo il primo».
+[correzioni-8] imprecisione
+  CITAZIONE: Slurm non trova più il checkout e rifiuta l'invio. È successo il 16/12 con REALPOSE-infer (`decisioni.md` riga 7054).
+  PROBLEMA: Il 16/12 il job sparito non era un checkout: REALPOSE-infer dipendeva dal benchmark 88680.
+  FONTE: docs/decisioni.md riga 7054
+  RIMEDIO: Scrivere «È successo il 16/12 a REALPOSE-infer, che dipendeva dal benchmark già concluso».
+[correzioni-9] imprecisione
+  CITAZIONE: Ogni volta ho fatto girare i cinque file di test del pacchetto e il mio ricalcolo, poi ho ripristinato i file.
+  PROBLEMA: Il ricalcolo è stato eseguito solo per il controllo M0 e per le mutazioni su p1.py e p2.py. Per le 7 mutazioni su collect, launch, metadata e verify non è stato eseguito (nell'uscita c'è «-»).
+  FONTE: mutazioni_v2.py righe 13 e 61-62; uscita_mutazioni_v2.txt righe 14-16, 18, 26, 34-35
+  RIMEDIO: Scrivere «Ogni volta ho fatto girare i cinque file di test e, per p1.py e p2.py, anche il mio ricalcolo».
+[correzioni-10] chiarezza
+  CITAZIONE: I tre giudizi di P2 si calcolano sul pannello val intero, cioè User più User-Stage (3.266 finestre su 18.548).
+  PROBLEMA: Si può leggere come se User più User-Stage fossero 3.266 finestre. Sono 3.266 le sole User-Stage.
+  FONTE: uscita_supporto_metadati.txt riga 2
+  RIMEDIO: Scrivere «cioè User più User-Stage (le User-Stage sono 3.266 finestre su 18.548)».
+[correzioni-11] chiarezza
+  CITAZIONE: Il 16/12 STREAM49 è stato inviato 31 secondi dopo il suo checkout (ledger: 17:45:36 e 17:46:07).
+  PROBLEMA: STREAM49 è il nome di tutta la catena: non si capisce che il job inviato 31 secondi dopo è il replay.
+  FONTE: ledger_estratto.txt righe 6-7
+  RIMEDIO: Scrivere «il replay STREAM49 è stato inviato 31 secondi dopo l'invio del suo checkout».
+[correzioni-12] chiarezza
+  CITAZIONE: Limiti superiori presi dall'alto: 10,5 in B, 10 nell'oracolo e in C
+  PROBLEMA: «Presi dall'alto» non dice quale caso di test manca, cioè un valore appena sopra la soglia.
+  FONTE: esiti_workflow_leggibili.txt righe 140-144
+  RIMEDIO: Scrivere «un caso con il limite superiore appena sopra la soglia: 10,5 in B, 10 nell'oracolo e in C».
+[correzioni-13] chiarezza
+  CITAZIONE: **D1.** Ho scritto che «quattro finestre di 4 s» nel documento di esecuzione era impreciso.
+  PROBLEMA: La review attuale non contiene quell'affermazione (stava nella bozza). Il lettore non capisce dove sia stata scritta; lo stesso vale per D6.
+  FONTE: review righe 224-227; esiti_workflow_leggibili.txt righe 242-258
+  RIMEDIO: Scrivere «Nella mia bozza avevo scritto…» per D1 e D6.
+  -- verificati --
+  + Delle 62 segnalazioni precedenti risultano risolte o non più applicabili: cifre-1..8, 10..22; coerenza-1..25; mancanze-1..4 e 7..15. Restano aperte cifre-9, mancanze-5 (nella sezione «Rilievi > Prima del via») e in parte mancanze-6.
+  + Orari delle quattro letture, ingressi e byte, atime di pose_stats 16:34 e 17:59, quota 902,9 GiB, coda vuota, repo pulito, nessun deploy pose_mae, valori Slurm e della coda seriale (leonardo_*.txt).
+  + Mac: NumPy 2.3.5, zero righe POSEMAE, SHA-256 del submitter uguali, 2.641 file e 145,1 MiB, ramo GPT a 2f7ee729 (mac_letture_comandi.txt).
+  + Ricalcolo: 2.565 finestre, 278 registrazioni, 168 finestre nel gruppo, 2.154 valori, 32.431 uguaglianze, 2,8e-14, 31.545 casi, tre decisioni diverse (uscita_controllo_v2.txt, controllo_indipendente_v2.py).
+  + Mutazioni: suite 21/32, ricalcolo 25/25, 8 lacune su p1/p2, M15, M23 e M31 fuori dal ricalcolo; M21 fermata dal json.dumps allow_nan=False (test_pose_mae_p2.py riga 36).
+  + Suite: 138 casi in 15 file; 51 casi e 25 funzioni nel pacchetto (uscita_suite_v2.txt).
+  + Conto spazio: residuo A 43,90 GiB (gpt_0b16a9fb), 121,1 - 43,9 - 30 = circa 47 GiB; regola del 18/12 riportata correttamente (gpt_f3b70dc2).
+  + Costi: 50 minuti-core, 80 e 98 minuti-CPU, job da 1 CPU con 2 assegnate (leonardo_slurm.txt, plan.json).
+  + cpu_inventory.sbatch stampa SLURM_CPUS_PER_TASK come requested_cpus; lo SHA efda6a56… coincide con quello nello state.json del job 64931101.
+  + Supporto sui metadati: 18.548, 1.618/332, 15.282/3.266, 1.923/1.950, 30 coppie con 2-4 sessioni (uscita_supporto_metadati.txt).
+  + Rilievi: 27 confermati, 4 con gravità abbassata, gravità nelle tabelle coerenti con gli esiti; 62 segnalazioni = 5 errori + 37 imprecisioni + 20 chiarezza.
+  + Riferimenti a decisioni.md (7054, 7058, 7062, 7093-7109), plan.json riga 5, collect.py riga 67, launch.py --agente gpt, riga «checkout di campagna pronto» e controlli di code_dir_setup.
+
