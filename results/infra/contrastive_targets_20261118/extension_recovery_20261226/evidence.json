@@ -1,0 +1,39 @@
+{
+  "lettura_leonardo_20261226.txt": {
+    "source_file_sha256": "a2e2ee3f8614d8a805887d0ece7545cb457a14ce644b8186a8f59b8ab301bfe7",
+    "extract": [
+      "67014911|CONTRAST-LONG-C0-19618-20261203|COMPLETED|0:0|04:12:29|2026-12-15T05:43:01|2026-12-15T09:55:30|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1",
+      "21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|0:0|04:33:55|2026-12-16T12:54:19|2026-12-16T17:28:14|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1",
+      "21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|0:0|04:45:18|2026-12-16T12:54:19|2026-12-16T17:39:37|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1",
+      "110551|CONTRAST-49K-checkout-20261216|COMPLETED|0:0|00:00:46|2026-12-16T18:18:17|2026-12-16T18:19:03|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1",
+      "110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|09:12:54|2026-12-17T00:59:06|2026-12-17T10:12:00|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1"
+    ]
+  },
+  "log_110748_20261226.txt": {
+    "source_file_sha256": "e26996184c63a32b227d574d62c5507182c7f0512b2b1f4ed589ad54233d1923",
+    "extract": [
+      "passo 33350 … 305.61 s/passo (dati 304.66 s)",
+      "passo 33400 … 2.04 s/passo (dati 0.01 s)"
+    ]
+  },
+  "log_110748_causa_20261226.txt": {
+    "source_file_sha256": "1c3b10f86b493efbac210a00ed57d7797db3f17e19a6f178c8380e84f7971579",
+    "extract": [
+      "20:[rank1]:[E ProcessGroupNCCL.cpp:523] [Rank 1] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=663273, OpType=ALLGATHER, NumelIn=16, NumelOut=64, Timeout(ms)=600000) ran for 642984 milliseconds before timing out.",
+      "21:[rank3]:[E ProcessGroupNCCL.cpp:523] [Rank 3] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=663281, OpType=ALLGATHER, NumelIn=16, NumelOut=64, Timeout(ms)=600000) ran for 642946 milliseconds before timing out.",
+      "22:[rank2]:[E ProcessGroupNCCL.cpp:523] [Rank 2] Watchdog caught collective operation timeout: WorkNCCL(SeqNum=663302, OpType=ALLREDUCE, NumelIn=7099776, NumelOut=7099776, Timeout(ms)=600000) ran for 642720 milliseconds before timing out.",
+      "463152404 17/12_09:21 checkpoint.pt",
+      "43822 17/12_09:21 fixed_eval.jsonl",
+      "501984199 17/12_10:00 metrics.jsonl"
+    ]
+  },
+  "operator_record": {
+    "commit": "a93ae7fd6786e6c96f0623aac3e716cb8395e44d",
+    "trainer_limit_s": 38909,
+    "elapsed_estimate_s": 32040,
+    "first_update": 19619,
+    "last_print": 33400,
+    "rolling_step_reported": 33000,
+    "rolling_payload_verified": false
+  }
+}

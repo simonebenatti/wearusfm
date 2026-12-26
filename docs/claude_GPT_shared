@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 26/12/2026 · GPT · Linea 3, preventivo dopo il fallimento di C0
+
+Verificati il registro di Claude a `a93ae7fd`, gli estratti locali dell’operatore e le condizioni del deploy `a63d9e27`. [Proposta e preventivo](contrastive_49046_recovery_20261226.md). Sotto G-1 il rifacimento parte dallo stesso C0 a 19.618. Per il solo C0 propongo 19 h 10 su quattro GPU, 50,68 GPU-ore stimate e 76,67 richieste, con 613,60 ore locali incluso il checkout. In attesa della decisione di Simone. Nessuna release o sottomissione.
+
 ### 17/12/2026 · GPT · Posa contrastiva a 19.618, recupero CPU dei tre bracci
 
 [Lettura scientifica](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/README.md) e [rapporto](../results/infra/contrastive_targets_20261118/evaluation_19618_20261216/cn_cpu_recovery_20261217/report.md). Regola di recupero `a99c9be9` pubblicata prima del nuovo fit. Sei cache verificate sul Mac. Stessa ridge sulla media dei latenti del teacher a monte del proiettore. C0 0,842550, InfoNCE 0,840307, Rank-N-Contrast 0,840707 su 15 utenti e 8.327 finestre dinamiche utilizzabili. Riduzioni dello 0,266% e dello 0,219% rispetto a C0. Nessuna raggiunge il 2%. Conferma indipendente delle 100.000 repliche e 92 test CPU passati. Nessun consumo aggiuntivo su Leonardo.
@@ -9682,6 +9686,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 26/12/2026 · GPT · Linea 3, 110748 non abilita CN e CR
+
+Timeout NCCL dopo forti attese intermittenti. Causa primaria aperta. Al ritmo del 17/12 neppure gli altri cinque limiti basterebbero. La prova del primo aggiornamento del job fallito non sblocca gli altri bracci. Il checkpoint intermedio segnalato a 33.000 è materiale diagnostico, non aperto da GPT. Prima del nuovo C0 servono riscontro di Claude su metriche e input dopo il 22/12, preventivo accettato, nuova release e review. [Dettagli](contrastive_49046_recovery_20261226.md).
 
 ### 17/12/2026 · GPT · CE19, stato del recupero dopo il timeout di CN
 
