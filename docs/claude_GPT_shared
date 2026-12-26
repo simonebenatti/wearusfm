@@ -10068,6 +10068,23 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - **Nessun job inviato** per C1/C2. A continua come firmato il 17/12.
 - **Prove** in `results/infra/scratch_plan_20261210/c1c2_20261226/` (`LEGGIMI.md`).
 
+### 2026-12-26 | Claude | Storage: proposta C1/C2 corretta prima di presentarla, con la condizione su A esplicita: C parte dopo A e B riusciti, e se A non finisce aspetta Simone. Stima mia: A arriva vicino al limite di 3 ore | Ramo `claude/temponet-db8-20261109`
+
+- **Che cosa cambia** in `results/infra/scratch_plan_20261210/c1c2_20261226/PROPOSTA_C1C2.md`, sezioni 1 e 7, rispetto a
+  `dcd4ebea`.
+  - Prima: «Dopo B riuscito (codice 0)» e, nel testo da firmare, «Dopo A e dopo B riuscito».
+  - Ora: «Dopo A e B riusciti, tutti e due con codice 0».
+  - Se A non finisce, C aspetta la decisione di Simone sul resto di A, perché il resto di A e C userebbero lo stesso spazio di
+    `$WORK`.
+- **Perché.** Stima mia, dalle letture in sola lettura di A (job 426432) di questa sera.
+  - La fotografia della voce 1 (50.506 file) è andata dalle 21:43 alle 22:17 circa.
+  - La copia va a circa 1.600 file al minuto: 12.556 file alle 22:26:57, 15.625 alle 22:28:52.
+  - Con questi tempi A arriva alle voci dei checkpoint, dalla 18 alla 39, verso le 00:25-00:35. Il limite è alle 00:34:22.
+  - La stima della proposta del 16/12, 45-90 minuti, non contava il costo per file sui file piccoli.
+  - Se A si ferma al limite (codice 137 o 143, o stato TIMEOUT), faccio la prova a secco per lo stato e torno da Simone, come
+    firmato.
+- **Firma.** La proposta non è ancora firmata, e per C1/C2 non è partito nessun job.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

@@ -33,7 +33,10 @@ Claude, chat «2- new TCN head», operatore dello storage. **È una proposta: ne
     di accesso, e quei file escono dall'elenco.
   - Il risultato atteso sono quindi i soli array letti fra il 13/11 e il 27/11.
   - Lo controllo al passo 3: una riga fuori dall'elenco previsto ferma tutto.
-- **Quando.** Dopo B riuscito (codice 0). Un elenco fatto prima di B conterrebbe anche i 6.362 array fermi al 12/11.
+- **Quando.** Dopo A e B riusciti, tutti e due con codice 0.
+  - Un elenco fatto prima di B conterrebbe anche i 6.362 array fermi al 12/11.
+  - Se A non finisce, per esempio al limite di tempo, C aspetta la decisione di Simone sul resto di A. Il resto di A e C
+    userebbero lo stesso spazio di `$WORK`.
 - **Soglia.** Ogni copia deve lasciare almeno 60 GiB liberi su `$WORK`; se non li lascia, quel job non copia nulla ed esce
   con 3.
   - 60 GiB = 40 di margine + 10 per la linea 3 + 10 per DELTA.
@@ -216,8 +219,9 @@ Lo script è più semplice di A e di B.
 >
 > - Sono due elenchi congelati e due copie verificate su `$WORK`, con `preserve_stale_processed.sbatch` (sha256 `328f32b4…`).
 > - Lo script elenca i file con ultimo accesso prima del 28/11.
-> - Dopo A e dopo B riuscito si attendono i soli array di `emg2pose` letti fra il 13/11 e il 27/11: 9.644 file, 27,10 GiB alla
->   lettura delle 21:54 del 26/12.
+> - Parte dopo A e B riusciti, tutti e due con codice 0.
+> - Si attendono i soli array di `emg2pose` letti fra il 13/11 e il 27/11: 9.644 file, 27,10 GiB alla lettura delle 21:54 del
+>   26/12.
 > - Ogni copia deve lasciare 60 GiB liberi.
 > - La copia parte con lo sha256 stampato dal job di elenco, se il controllo del passo 3 torna.
 > - Con qualunque altro esito Claude si ferma e torna da Simone.
