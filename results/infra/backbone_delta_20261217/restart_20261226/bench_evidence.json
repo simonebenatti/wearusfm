@@ -1,0 +1,28 @@
+{
+  "job": "413349",
+  "accounting": "413349|DELTA-bench-20261217|COMPLETED|0:0|2026-12-26T17:05:34|2026-12-26T17:45:57|2026-12-26T18:00:21|00:14:24|01:00:00|32|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|None",
+  "accounting_fields": "JobIDRaw,JobName,State,ExitCode,Submit,Start,End,Elapsed,Timelimit,AllocCPUS,AllocTRES,Reason",
+  "sha256_scratch": "3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856",
+  "sha256_work": "3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856",
+  "actual_gpu_hours": 0.96,
+  "actual_core_hours": 7.68,
+  "rank_count": 4,
+  "train_examples": 32,
+  "step": 576,
+  "diagnostic": {
+    "changed": {
+      "n": 3416,
+      "delta_mse": 0.000003800043744050086,
+      "full_mse": 0.000002582886505256528,
+      "difference_mse": 0.0000011041171228924562
+    },
+    "stable": {
+      "n": 479,
+      "delta_mse": 0.0000029515696940977927,
+      "full_mse": 0.0000021203180549035964,
+      "difference_mse": 8.618312234201746e-7
+    },
+    "changed_fraction": 0.8770218228498075
+  },
+  "notes": "Means of squared residuals on the masked student (delta_mse), unmasked student (full_mse) and paired difference (difference_mse). Each rank weighted by n. Descriptive only."
+}

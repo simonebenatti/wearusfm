@@ -8526,3 +8526,26 @@ Per blocchi ed eventi riusare il [protocollo delle traiettorie](https://github.c
 **Incertezza e bordo del 16/11.** IC95% percentili congiuntamente sui medesimi indici bootstrap dei 15 utenti ordinati, con rimpiazzo, 2.000 repliche, seme 20261102. Conservare hash degli indici. Ricostruire in ogni replica le somme, i rapporti e gli RMS per ciascun modello prima del contrasto. Per il MAE ricalcolare la media fra utenti. Se manca un denominatore anche in una replica, riportarne il conteggio e dichiarare la misura non valutabile. Nessuno scarto di repliche. Per ogni limite decisivo al quantile p = 0,025 o 0,975 calcolare l'errore Monte Carlo come in `scripts/contrastive_compare.py`, metà della distanza tra le statistiche ordinate ai ranghi binomiali 15,8655% e 84,1345% con n = 2.000 e probabilità p (indici da zero 43 e 57, oppure 1.943 e 1.957). Distanza del limite dalla soglia pertinente ≤3 errori Monte Carlo implica esito sospeso al bordo per quel giudizio. La soglia è zero per l'IC del primario, il margine della riga per ciascun vincolo. Il 2% è applicato alla stima puntuale.
 
 **Regola complessiva.** Proporre la residuale come candidata per la posa soltanto con beneficio sul primario e tutti i vincoli rispettati. Conservare il verdetto primario anche in presenza di un compromesso. Se un vincolo è irrisolto, sospeso o non valutabile, nessuna promozione. Gli intervalli sono marginali, senza rivendicare copertura simultanea. Il singolo seme non quantifica la variabilità tra training. Un esito nullo o negativo riguarda questa ricetta e non confuta in generale i percorsi locali. [A-1 e verifiche operative](backbone_delta_execution_20261217.md) restano descrittive.
+
+### 26/12/2026 · Residuo temporale · Collaudo superato e preventivo misurato
+
+Il job `413349` ha completato 0 → 544 → 576 in 864 s su quattro GPU (0,96 GPU-ore, 7,68 core-ore). [Ricevuta](../results/infra/backbone_delta_20261217/restart_20261226/bench_receipt.json) PASSED su SCRATCH e WORK, stesso SHA256 `3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856`, 35 file censiti. Riletti i controlli di fase, il confronto con l'ordine degli esempi di C0, l'inizializzazione e il layout DDP. Picchi 19,21 e 18,52 GiB per GPU, entrambi sotto 36 GiB. La prova tecnica consente il training da zero. L'efficacia sulla posa resta da misurare.
+
+**Preventivo prima di train-start.** La [release](../results/infra/backbone_delta_20261217/training_release.json) fissa la velocità prudenziale a 1,26738 s per aggiornamento, massimo fra 1,05, mediana dal nono passo (0,96482 s) e 689,45662 s divisi per 544. I 32 passi diagnostici non entrano nella stima. Le durate previste escludono la coda. I limiti includono il 30% di margine e 900 s, arrotondati per eccesso a cinque minuti per segmento.
+
+| Segmento | Tempo stimato | Limite Slurm | GPU-ore prenotate | Core-ore prenotate |
+|---|---:|---:|---:|---:|
+| 0 → 19.618 | 6 h 54 min | 9 h 15 min | 37 | 296 |
+| 19.618 → 49.046 | 10 h 22 min | 13 h 45 min | 55 | 440 |
+| Training complessivo | 17 h 16 min | 23 h | 92 | 736 |
+
+Stima di consumo del training 69,07 GPU-ore. Il massimo di prenotazione con il collaudo è 96 GPU-ore e 768 core-ore, più il checkout da 0,27 core-ore al massimo. Tetto originario 120 GPU-ore. Un nodo per volta. Serve la verifica del checkpoint e delle ricevute a 19.618 prima di inviare la ripresa. Restano invariati deploy `654ae34e`, criteri `f4efafb0`, firma `bef7ae04` e review `da5dc074`.
+
+**Diagnostica sui 32 esempi di train.** Al passo 576 cambiano i canali visibili in 3.416 dei 3.895 supporti validi (87,70%). Le medie dei quadrati dell'uscita residua sono pesate per numero di posizioni su ciascuno dei quattro rank. [Evidenza e consuntivo](../results/infra/backbone_delta_20261217/restart_20261226/bench_evidence.json).
+
+| Canali visibili | Posizioni | Con maschera | Senza maschera | Differenza appaiata al quadrato |
+|---|---:|---:|---:|---:|
+| Cambiati | 3.416 | 3,8000 × 10⁻⁶ | 2,5829 × 10⁻⁶ | 1,1041 × 10⁻⁶ |
+| Stabili | 479 | 2,9516 × 10⁻⁶ | 2,1203 × 10⁻⁶ | 0,8618 × 10⁻⁶ |
+
+Le maschere modificano il contesto della maggior parte degli incrementi del campione. Questi valori sullo studente in warmup non misurano il movimento ricostruito dal teacher sui 15 utenti.

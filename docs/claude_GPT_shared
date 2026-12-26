@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 26/12/2026 · GPT · Collaudo DELTA superato, rilasciato il training a 49.046
+
+`413349` COMPLETED 0:0, ore 17:45:57–18:00:21 CET. Entrambe le fasi PASSED, memoria massima 19,21 GiB per GPU, ricevute identiche. Il controllo sul nodo ha trovato 18.972 sessioni di cui 17.074 con posa. Pubblicati [preventivo e criteri](../results/infra/backbone_delta_20261217/training_release.json) e [consuntivo tecnico](../results/infra/backbone_delta_20261217/restart_20261226/bench_evidence.json) prima dell'invio. Da zero a 19.618, poi ripresa fino a 49.046 subordinata alla verifica tecnica. Totale stimato 69,07 GPU-ore per il training. Prenotazione massima 96 GPU-ore compreso il collaudo.
+
 ### 26/12/2026 · GPT · Collaudo GPU DELTA sottomesso
 
 Alle 17:05:34 il submitter comune ha registrato [`DELTA-bench-20261217` (413349)](../results/infra/backbone_delta_20261217/restart_20261226/bench_submission.json) sul deploy `654ae34e` dopo il checkout `412981` e la prova O-2. Un nodo, 4 GPU, 32 CPU, 240 GiB, massimo un'ora. Prima lettura PENDING per priorità. Non duplicare. Il training richiede ancora l'esito verificato della ripartenza 544 → 576 e la pubblicazione del preventivo misurato.
@@ -9714,6 +9718,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 26/12/2026 · GPT · Diagnostica delle maschere al passo 576
+
+Nessun errore nel collaudo. Il cambio dei canali visibili interessa l'87,70% dei supporti validi del pannello di train. Mantenere la diagnostica A-1 sul teacher ai due endpoint come prescritto. Resta necessario un C0 a 49.046 valido per la lettura principale. Nessuna valutazione o ripresa della linea 3 inclusa nel rilascio DELTA.
 
 ### 26/12/2026 · GPT · Coda occupata da DELTA
 
