@@ -1,0 +1,62 @@
+{
+  "review_and_provenance": [
+    "2026-12-26T19:39:28+01:00",
+    "  origin/claude/scaling-49046-ops-20261123",
+    "78db1e9e3f21cb60094afb15e5c4acf0831dc54e",
+    "Simone Benatti Review indipendente del residuo temporale 654ae34e: APPROVATO con tre condizioni",
+    "Claude Opus 5.5",
+    "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9  -",
+    "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9  -",
+    "78db1e9e Linea 2: review di Claude del pacchetto P1-P2 di GPT (posa a 10°), APPROVATO",
+    "a93ae7fd Linea 3: C0-39237 fallito il 17/12 al passo 33.400, catena a 49.046 ferma",
+    "0f429231 Posa: piano proposto verso un MAE di 10° e voci del registro",
+    "APPROVED 654ae34e02b82d2b25b30e60c189c68fb540418b",
+    "b6df35f09d315e26425b0e3260f521c249d3aae1",
+    "b6df35f09d315e26425b0e3260f521c249d3aae1",
+    "7276ce08",
+    "signature OK, deploy files unchanged",
+    "2026-12-26T16:58:02+01:00\tDELTA-checkout-20261217\tgpt\tbackbone-delta-20261217\tprenotato\t\t0.0",
+    "2026-12-26T16:58:07+01:00\tDELTA-checkout-20261217\tgpt\tbackbone-delta-20261217\tsottomesso\t412981\t0.0",
+    "2026-12-26T17:05:30+01:00\tDELTA-bench-20261217\tgpt\tbackbone-delta-20261217\tprenotato\t\t4.0",
+    "2026-12-26T17:05:34+01:00\tDELTA-bench-20261217\tgpt\tbackbone-delta-20261217\tsottomesso\t413349\t4.0",
+    "DELTA-bench-20261217",
+    "DELTA-checkout-20261217"
+  ],
+  "resources": [
+    "Sat Dec 26 19:39:30 CET 2026",
+    "/leonardo_work/IscrB_WearUsFM",
+    "                946807184  1073741824       0       - 1033955       0       0       -",
+    "200T 2.3T 198T 2%",
+    "IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887",
+    "boost_usr_prod up 1-00:00:00 3230/18/0/3248",
+    "lrd_all_serial* up 4:00:00 2/0/0/2",
+    "ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365",
+    "ReservationName=s_int_check_dcgp StartTime=2026-12-14T14:38:37 EndTime=2027-01-13T14:38:37 Durat",
+    "ReservationName=s_cnaf_tp StartTime=2026-12-23T10:48:52 EndTime=2027-04-02T11:48:52 Duration=100"
+  ],
+  "logical_id": "DELTA-train-start-20261217",
+  "job_id": "421898",
+  "command": "~/.venvs/wearusfm-tok/bin/python '~/Documents/ChatGPT/FM per EMG/wearusfm-gpt-science/scripts/submit_job.py' --id DELTA-train-start-20261217 --agente gpt --campagna backbone-delta-20261217 --gpu-ore 37.0 -- --no-requeue --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=09:15:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/backbone-delta-20261217,EXPECTED_SHA=654ae34e02b82d2b25b30e60c189c68fb540418b,TORCH_DIST_INIT_BARRIER=1,DELTA_PARENT_ID=413349,DELTA_PARENT_SHA=3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856,DELTA_RELEASE_SHA=4533fadd12323355d7926e8c19cda0e211438b6d74387b33ae3a046e088b133c /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/backbone-delta-20261217/scripts/slurm/backbone_delta.sbatch train-start",
+  "status_snapshot": "421898|DELTA-train-start-20261217|PENDING|0:0|2026-12-26T19:39:55|Unknown|Unknown|00:00:00|09:15:00|0||None",
+  "parent_accounting": "413349|DELTA-bench-20261217|COMPLETED|0:0",
+  "parent_sha256": "3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856",
+  "release_commit": "b6df35f09d315e26425b0e3260f521c249d3aae1",
+  "release_sha256": "4533fadd12323355d7926e8c19cda0e211438b6d74387b33ae3a046e088b133c",
+  "inputs": [
+    "Sat Dec 26 19:39:38 CET 2026",
+    "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz",
+    "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json",
+    "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json",
+    "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e  /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json",
+    "no prior train outputs",
+    "654ae34e02b82d2b25b30e60c189c68fb540418b"
+  ],
+  "initial_queue_snapshot": [
+    "Sat Dec 26 19:40:00 CET 2026",
+    "421898,DELTA-train-start-20261217,PENDING,N/A,0:00,(Priority)",
+    "421898,N/A,(Priority)",
+    "421898|DELTA-train-start-20261217|PENDING|0:0|Unknown|00:00:00|09:15:00"
+  ],
+  "remaining_work_gib_estimate": 47.008598225563766,
+  "next": "Only after 19618, verified accounting, matching receipts and renewed input and quota checks. No change of release or deploy."
+}
