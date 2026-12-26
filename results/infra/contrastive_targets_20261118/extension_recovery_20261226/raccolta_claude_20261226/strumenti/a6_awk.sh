@@ -1,0 +1,3 @@
+#!/bin/bash
+# Secondo calcolo dei tempi, indipendente da numpy. Argomento: TSV con le colonne step, t_data_s, t_data_s_mean, t_step_s.
+awk -F'\t' 'NR>1 && $1>=19619 {n++; d+=$2; a+=$3; t+=$4; if($2>mx){mx=$2; ms=$1} if($2>1){w1++; if($3/$2<0.30) solo++} if($2>10)w10++; if($2>60)w60++; if($2>300)w300++; if($1>33016){n4++; d4+=$2; a4+=$3; t4+=$4; if($2>1)x1++; if($2>10)x10++; if($2>60)x60++; if($2>300)x300++}} END {printf "nuovo: n=%d t_step=%.3f t_data=%.3f t_data_mean=%.3f quota=%.4f resto/passo=%.4f max=%.3f al passo %d; >1:%d (un rango solo %d) >10:%d >60:%d >300:%d\n", n,t,d,a,d/t,(t-d)/n,mx,ms,w1,solo,w10,w60,w300; printf "ultimi 400: n=%d t_step=%.3f t_data=%.3f t_data_mean=%.3f quota=%.4f >1:%d >10:%d >60:%d >300:%d\n", n4,t4,d4,a4,d4/t4,x1,x10,x60,x300}' "$1"

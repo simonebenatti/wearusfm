@@ -1,0 +1,41 @@
+# 2026-12-26 20:03:20 CET
+## nodi booster in partizione
+3248
+## eventi iniziati fra 2026-12-11T20:00:00 e 2026-12-11T21:10:00: nodi distinti per motivo
+145 Node unexpectedly rebooted
+65 Not responding
+3 Epilog error
+2 NHC: check_nvlink_fatal: pid=<unknown>, name=<unknown>, NVLi
+2 NHC: check_nvlink_fatal: name=<unknown>, NVLink: fatal error
+1 NHC: check_gpu_error: Fri Dec 11 21:08:31 2026       
+1 NHC: check_gpu_error: Fri Dec 11 20:53:42 2026       
+1 NHC: check_gpu_error: Fri Dec 11 20:38:11 2026       
+## eventi iniziati fra 2026-12-17T09:30:00 e 2026-12-17T10:30:00: nodi distinti per motivo
+6 Node unexpectedly rebooted
+## eventi iniziati fra 2026-12-22T00:00:00 e 2026-12-22T23:59:59: nodi distinti per motivo
+1343 Not responding
+46 Node unexpectedly rebooted
+14 Kill task failed 
+10 NHC: check_eth_speed: no link detected on enp1s0 : Not respo
+8 Epilog error
+5 Prolog error : Not responding
+5 NHC: check_fs_mount:  /nvme not mounted
+4 NHC: check_pcie_cable: PCIe Error detected  DarkBlue cable i
+## eventi iniziati fra 2026-12-23T00:00:00 e 2026-12-23T23:59:59: nodi distinti per motivo
+3065 gres/gpu count reported lower than configured 
+449 Not responding
+90 Node unexpectedly rebooted
+17 Kill task failed 
+10 NHC: check_eth_speed: no link detected on enp1s0 : Not respo
+7 NHC: check_fs_mount:  /nvme not mounted
+6 NHC: check_fs_mount:  /leonardo_scratch not mounted
+5 Prolog error : Not responding
+## stato di oggi
+   Gres=gpu:a100:4
+   State=ALLOCATED ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   BootTime=2026-12-22T12:46:19 SlurmdStartTime=2026-12-23T12:20:26
+## lrdn0146 a dicembre
+lrdn0146|2026-12-11T20:06:00|2026-12-11T21:02:59|DOWN*|Not responding
+lrdn0146|2026-12-11T21:02:59|2026-12-12T15:10:27|DOWN|Node unexpectedly rebooted
+lrdn0146|2026-12-22T12:58:49|2026-12-22T18:37:53|DOWN$|Not responding
+lrdn0146|2026-12-23T10:56:51|2026-12-23T11:38:17|INVAL|gres/gpu count reported lower than configured (0 < 4)

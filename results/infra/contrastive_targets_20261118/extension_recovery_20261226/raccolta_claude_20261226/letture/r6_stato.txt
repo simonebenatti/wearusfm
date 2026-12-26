@@ -1,0 +1,73 @@
+# host login07.leonardo.local data 2026-12-26 19:49:49 CET
+## 1) nostri job dal 17/12 (senza quelli fuori perimetro)
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|09:12:54|2026-12-17T00:59:06|2026-12-17T10:12:00
+412981|DELTA-checkout-20261217|COMPLETED|0:0|00:00:56|2026-12-26T17:02:40|2026-12-26T17:03:36
+413349|DELTA-bench-20261217|COMPLETED|0:0|00:14:24|2026-12-26T17:45:57|2026-12-26T18:00:21
+421898|DELTA-train-start-20261217|PENDING|0:0|00:00:00|Unknown|Unknown
+righe fuori perimetro escluse: 0
+## 2) coda adesso (solo nostri nomi in perimetro)
+421898|DELTA-train-start-20261217|PENDING|0:00|9:15:00|N/A|(Priority)
+righe totali in coda: 1
+## 3) nove cartelle su WORK
+contrastive_targets_20261118 | symbolic link | 2026-12-02 16:03:09 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_targets_20261118 | file=275
+    accanto: contrastive_targets_20261118.__copia_work_20261210 | directory | 2026-11-27 16:18:24 | file=275
+contrastive_common_diagnostics_20261118 | symbolic link | 2026-12-02 16:03:10 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_common_diagnostics_20261118 | file=129
+    accanto: contrastive_common_diagnostics_20261118.__copia_work_20261210 | directory | 2026-11-19 11:35:32 | file=129
+contrastive_preflight_20261118_bf16 | symbolic link | 2026-12-02 16:03:10 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_bf16 | file=76
+    accanto: contrastive_preflight_20261118_bf16.__copia_work_20261210 | directory | 2026-11-18 18:40:40 | file=76
+contrastive_preflight_20261118_mmap | symbolic link | 2026-12-02 16:03:10 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/contrastive_preflight_20261118_mmap | file=19
+    accanto: contrastive_preflight_20261118_mmap.__copia_work_20261210 | directory | 2026-11-18 11:03:11 | file=19
+finetune15_20261105 | symbolic link | 2026-12-02 16:03:10 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/finetune15_20261105 | file=110
+    accanto: finetune15_20261105.__copia_work_20261210 | directory | 2026-11-05 13:05:57 | file=110
+passo6/step2c_1410 | symbolic link | 2026-11-06 20:28:06 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step2c_1410 | file=201
+    accanto: step2c_1410.__copia_work_20261210 | directory | 2026-11-12 15:52:26 | file=201
+passo6/step1_downstream_0910 | symbolic link | 2026-11-06 20:28:21 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step1_downstream_0910 | file=37
+    accanto: step1_downstream_0910.__copia_work_20261210 | directory | 2026-11-12 15:52:26 | file=37
+passo6/step1_random_20261014_r3 | symbolic link | 2026-11-06 20:28:31 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step1_random_20261014_r3 | file=23
+    accanto: step1_random_20261014_r3.__copia_work_20261210 | directory | 2026-11-12 15:52:26 | file=23
+passo6/step2a_20261014 | symbolic link | 2026-11-06 20:28:41 | -> /leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/results/passo6/step2a_20261014 | file=41
+    accanto: step2a_20261014.__copia_work_20261210 | directory | 2026-11-12 15:52:26 | file=41
+## 4) audit.json usato dalla release
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json | 20275571 byte | mod 2026-11-20 13:16:55.000000000 +0100 | acc 2026-12-17 01:01:07.000000000 +0100
+eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json
+## 5) quattro ingressi congelati
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz | 1688959 byte | mod 2026-10-15 19:29:43.000000000 +0200 | acc 2026-12-26 19:39:38.000000000 +0100
+6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json | 2234011 byte | mod 2026-10-07 15:21:54.000000000 +0200 | acc 2026-12-26 19:39:38.000000000 +0100
+76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json
+/leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json | 2156652 byte | mod 2026-10-05 18:56:33.000000000 +0200 | acc 2026-12-26 19:39:38.000000000 +0100
+e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json
+/leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json | 7377 byte | mod 2026-11-12 15:38:44.000000000 +0100 | acc 2026-12-26 19:39:38.000000000 +0100
+757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e  /leonardo_scratch/large/userexternal/sbenatti/data/processed/emg2pose_pose/pose_stats.json
+## 6) archivi dei padri a 19.618 su WORK
+-- C0: directory, file=27
+e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/C0/19618/phase_receipt.json
+19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/C0/19618/checkpoint.pt
+59e7f58b95db3df3d2c4b0fd6d42b3eb404ea7a1976708cea3e16ebad4dba627  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/C0/19618/summary.json
+8753617a2c85f0fcb96cf796b97bec7ad0baad090832ea3d0e0db75ad2056688  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/C0/19618/release.json
+70b6b4a1fb9eb609e538de800ebabc2be8158595683129bf7dfdb873e85b47ba  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/C0/19618/metrics.jsonl
+be8a2320dbd153f6308d408b99626440c8db202e6fef0d31d753fee322e83a13  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/C0/19618/config.json
+-- CN: directory, file=27
+8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CN/19618/phase_receipt.json
+1a0223923920c49bf4f6bbd868ec432a18cb6eb73c7d35b652ff55b379ce05ba  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CN/19618/checkpoint.pt
+4332bfccd45f54551826f2a735c3a52c87595cbc08295504e42f18d9e31aff69  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CN/19618/summary.json
+96962852f6d8b3e313acd13c9d23f04d5d22d667764f1ba5158be07526525991  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CN/19618/release.json
+da67bc718a54e6354bc4de9db18f1b79f633bd4c3c8665d0931e67a3a2c95900  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CN/19618/metrics.jsonl
+451ac11a8fc607712e89eea14199e8d4ddf6787b3d6dfe605b0c36500eb98d2a  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CN/19618/config.json
+-- CR: directory, file=27
+75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/phase_receipt.json
+742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/checkpoint.pt
+6b5a96f81518dd2d3c43cc8c09285dc0debff4079d4db8fc692da7ecee342a7e  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/summary.json
+58e1cdb9cb06afd12c353a8efa8470922ceb3c29e43e950665b35f1be4d36450  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/release.json
+28c795ac7466d0d98e98e02aa0e1d17612354897df5d8e02e7f472fbc6bedbdd  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/metrics.jsonl
+e0f9b894c8d92d3be71c1ae4d78285b176d51f237b76bad4e03c341d5076a3bd  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive_targets_long_20261203/CR/19618/config.json
+## 7) registri di pulizia nella HOME
+2026-04-24 19:11:36 731318 /leonardo/home/userexternal/sbenatti/CLEAN_20260424.log
+2026-05-18 08:26:28 3104122 /leonardo/home/userexternal/sbenatti/CLEAN_20260518.log
+2026-05-29 20:47:55 41308223 /leonardo/home/userexternal/sbenatti/CLEAN_20260529.log
+2026-06-17 04:04:42 31987283 /leonardo/home/userexternal/sbenatti/CLEAN_20260617.log
+CLEAN_20260424.log righe=6272 con data/processed=0 con wearusfm_runs=0
+CLEAN_20260518.log righe=32246 con data/processed=0 con wearusfm_runs=0
+CLEAN_20260529.log righe=346147 con data/processed=0 con wearusfm_runs=0
+CLEAN_20260617.log righe=256706 con data/processed=3 con wearusfm_runs=0
+## fine 19:50:17

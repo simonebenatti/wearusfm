@@ -1,0 +1,44 @@
+# host login01.leonardo.local data 2026-12-26 19:50:47 CET
+## quota WORK (progetto)
+Disk quotas for prj 20147512 (pid 20147512):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_work/IscrB_WearUsFM
+                 902.9G      1T      0k       - 1033955       0       0       -
+## quota HOME
+Disk quotas for usr sbenatti (uid 127686):
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo/home/userexternal/sbenatti
+                 10.16G      0k      0k       -   57769       0       0       -
+## saldo
+-----------------------------------------------------------------------------------------------------------------------------------------
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+                                             (local h)   Consumed(local h)     (local h)               %      (local h)         (local h)
+-----------------------------------------------------------------------------------------------------------------------------------------
+IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887
+## prenotazioni
+ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365-00:00:00
+   Nodes=lrdn[0944,1416,1590,3320,4574,4586,4945,4948] NodeCnt=8 CoreCnt=576 Features=(null) PartitionName=(null) Flags=MAINT,SPEC_NODES
+ReservationName=s_int_check_dcgp StartTime=2026-12-14T14:38:37 EndTime=2027-01-13T14:38:37 Duration=30-00:00:00
+   Nodes=lrdn4780 NodeCnt=1 CoreCnt=112 Features=(null) PartitionName=dcgp_usr_prod Flags=MAINT,OVERLAP,IGNORE_JOBS,SPEC_NODES
+ReservationName=s_cnaf_tp StartTime=2026-12-23T10:48:52 EndTime=2027-04-02T11:48:52 Duration=100-00:00:00
+   Nodes=lrdn[3748-3755,3757-3760,3763-3765,3767,3769-3771,3780,3787,3790,3792,3815,3903,3905-3915,3918,3920,3922-3926,3928,3937,3940,3950,3953,3979-3983,3985-3990,3992,3994-3998,4002-4003,4005-4007,4
+## partizione boost_usr_prod
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=boost_usr_prod
+   DefaultTime=00:30:00 DisableRootJobs=NO ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=64 MaxTime=1-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   State=UP TotalCPUs=103936 TotalNodes=3248 SelectTypeParameters=NONE
+## partizione lrd_all_serial
+   AllocNodes=ALL Default=YES QoS=lrd_all_serial
+   MaxNodes=UNLIMITED MaxTime=04:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   State=UP TotalCPUs=256 TotalNodes=2 SelectTypeParameters=NONE
+## nodi per stato
+allocated 2879
+completing 2
+draining 2
+maint 4
+mixed 83
+mixed- 255
+planned 23
+## priorita' del nostro job in coda
+421898|DELTA-train-start-20261217|PENDING|144182|2026-12-26T19:39:55|Priority

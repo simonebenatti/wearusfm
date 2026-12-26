@@ -1,0 +1,9 @@
+# 2026-12-26 20:15:40 CET
+d78b9616e3441cd8141a026c1e308eeb97b152189f3914f69e3530a5a3e062df
+# sorvegliante del watchdog (heartbeatMonitor): spento per default, nessuna variabile TORCH_NCCL_* o NCCL_* nei nostri lanciatori
+ProcessGroupNCCL.cpp:708:  monitorThreadEnabled_.store(getCvarBool(TORCH_NCCL_ENABLE_MONITORING, false));
+ProcessGroupNCCL.cpp:709:  heartbeatTimeoutInSec_ =
+ProcessGroupNCCL.cpp:710:      getCvarInt(TORCH_NCCL_HEARTBEAT_TIMEOUT_SEC, 60 * 2 /*2 Mins*/);
+ProcessGroupNCCL.cpp:1078:void ProcessGroupNCCL::heartbeatMonitor() {
+ProcessGroupNCCL.cpp:1160:    if (monitorThreadEnabled_.load()) {
+ProcessGroupNCCL.cpp:1162:          std::thread(&ProcessGroupNCCL::heartbeatMonitor, this);

@@ -1,0 +1,36 @@
+# host login07.leonardo.local data 2026-12-26 19:55:54 CET
+## macro e valori (hpp)
+83:enum ErrorHandlingMode {
+84-  NoHandling = 0,
+85-  TearDown = 1,
+86-  CleanUpOnly = 2,
+87-  SkipCleanUp = 3
+88-};
+89-
+90-#define SHOULD_CLEAN_UP(a) (a != NoHandling && a != SkipCleanUp)
+91-
+92-#define SHOULD_TEAR_DOWN(a) (a != NoHandling && a != CleanUpOnly)
+93-
+94-// If set, ProcessGroupNCCL doesn't use recordStream calls to ensure
+95-// caching allocator safety for tensors used on both user-facing and
+90:#define SHOULD_CLEAN_UP(a) (a != NoHandling && a != SkipCleanUp)
+91-
+92:#define SHOULD_TEAR_DOWN(a) (a != NoHandling && a != CleanUpOnly)
+93-
+73:constexpr auto kProcessGroupNCCLDefaultTimeout =
+74-    std::chrono::milliseconds(10 * 60 * 1000);
+75-
+## scelta della modalita' (cpp)
+700-  blockingWait_ = getCvarBool(TORCH_NCCL_BLOCKING_WAIT, false);
+701:  asyncErrorHandling_ = static_cast<ErrorHandlingMode>(
+702-      getCvarInt(TORCH_NCCL_ASYNC_ERROR_HANDLING, 3 /*SkipCleanUp*/));
+703-  desyncDebug_ = getCvarBool(TORCH_NCCL_DESYNC_DEBUG, false) ||
+704-      (dist_debug_level_ >= DebugLevel::Detail);
+## variabili NCCL impostate nel job?
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216/scripts/setup_env.sh:8:export TORCH_HOME=$FAST/torch
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216/scripts/slurm/contrastive_extension_training.sbatch:16:[[ "${TORCH_DIST_INIT_BARRIER:-}" == 1 ]]
+(fine ricerca variabili)
+## QoS
+boost_qos_dbg|00:30:00|cpu=256,gres/gpu=32,mem=3952000M,node=8|2|4|cpu=4096,gres/gpu=512,mem=61750G,node=128
+boost_usr_prod||node=256||1000|
+normal|||||

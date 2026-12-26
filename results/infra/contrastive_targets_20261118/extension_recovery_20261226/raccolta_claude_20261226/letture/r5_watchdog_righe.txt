@@ -1,0 +1,13 @@
+# Sorgente usato da CINECA per compilare torch 2.2.0a0+git6c8c5ad (cineca-ai 4.3.0): solo impronta e righe citate nel rapporto. Testo intero sul cluster.
+d78b9616e3441cd8141a026c1e308eeb97b152189f3914f69e3530a5a3e062df  /leonardo/prod/build/libraries/cineca-ai/4.3.0/none/BA_WORK/cineca-ai-4.3.0/work-dir/000002/000000_cineca-ai/work/sources/pytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp
+345:const int64_t ProcessGroupNCCL::kWatchdogThreadSleepMillis = 1000;
+1238:     workMetaListCV_.wait_for(
+1240:         std::chrono::milliseconds(kWatchdogThreadSleepMillis),
+1249:       bool timedOut = work.checkTimeout();
+1318:       if (work.isCompleted()) {
+righe nominate dal log del job, presenti ai numeri attesi:
+523: LOG(ERROR) << exceptionMsg;
+525: std::make_exception_ptr(C10_BUILD_ERROR(DistBackendError, exceptionMsg));
+537: LOG(ERROR) << exceptionMsg;
+1182:       LOG(ERROR) << exitMsg;
+1186:           std::make_exception_ptr(C10_BUILD_ERROR(DistBackendError, exitMsg));

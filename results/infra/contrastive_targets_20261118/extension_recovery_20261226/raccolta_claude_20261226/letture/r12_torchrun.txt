@@ -1,0 +1,25 @@
+# 2026-12-26 20:00:02 CET
+## run.py
+477:        "--monitor_interval",
+478-        action=env,
+479-        type=float,
+480-        default=5,
+481-        help="Interval, in seconds, to monitor the state of workers.",
+482-    )
+483-    parser.add_argument(
+--
+737:        monitor_interval=args.monitor_interval,
+738-        start_method=args.start_method,
+739-        redirects=Std.from_str(args.redirects),
+740-        tee=Std.from_str(args.tee),
+741-        log_dir=args.log_dir,
+742-        log_line_prefix_template=log_line_prefix_template,
+743-        local_addr=args.local_addr,
+## api.py: attesa fra due controlli
+863:        monitor_interval = spec.monitor_interval
+868:            time.sleep(monitor_interval)
+## opzioni del comando nel checkout
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216/scripts/release/contrastive_extension_jobs.py:396:            subprocess.run([sys.executable, "-m", "torch.distributed.run", "--standalone",
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216/scripts/release/contrastive_extension_jobs.py:397:                            "--nproc_per_node=4", *args], check=True)
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216/scripts/release/contrastive_long_jobs.py:322:        subprocess.run([sys.executable, "-m", "torch.distributed.run", "--standalone",
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216/scripts/release/contrastive_long_jobs.py:323:                        "--nproc_per_node=4", *args], check=True)

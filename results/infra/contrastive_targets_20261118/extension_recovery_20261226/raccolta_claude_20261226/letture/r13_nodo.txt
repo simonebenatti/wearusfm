@@ -1,0 +1,21 @@
+# 2026-12-26 20:02:42 CET
+## scontrol show config
+AcctGatherNodeFreq      = 25 sec
+HealthCheckInterval     = 900 sec
+HealthCheckNodeState    = IDLE
+HealthCheckProgram      = /usr/sbin/nhc
+JobAcctGatherFrequency  = 10,energy=1,task=60
+KillWait                = 180 sec
+MessageTimeout          = 60 sec
+ReturnToService         = 1
+SlurmctldTimeout        = 65535 sec
+SlurmdTimeout           = 600 sec
+## eventi del nodo, 10/12 - 26/12
+lrdn0146|2026-12-11T20:06:00|2026-12-11T21:02:59|DOWN*|Not responding
+lrdn0146|2026-12-11T21:02:59|2026-12-12T15:10:27|DOWN|Node unexpectedly rebooted
+lrdn0146|2026-12-22T12:58:49|2026-12-22T18:37:53|DOWN$|Not responding
+lrdn0146|2026-12-23T10:56:51|2026-12-23T11:38:17|INVAL|gres/gpu count reported lower than configured (0 < 4)
+## passi del job
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|2026-12-17T00:59:06|2026-12-17T10:12:00|09:12:54|32
+110748.batch|batch|FAILED|1:0|2026-12-17T00:59:06|2026-12-17T10:12:00|09:12:54|32
+110748.extern|extern|COMPLETED|0:0|2026-12-17T00:59:06|2026-12-17T10:12:00|09:12:54|32

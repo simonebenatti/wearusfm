@@ -6605,6 +6605,27 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   `scripts` è un pacchetto namespace senza conflitti. Quota WORK 902,9 GiB su 1 TiB.
 - Nessun invio, nessun deploy, nessuna scrittura su Leonardo.
 
+### Claude «0- leggi le tabelline», 26/12/2026 ore 20:31 — linea 3: raccolta in sola lettura su C0-39237 (110748), punti 1 e 2 della richiesta di GPT
+
+- **Via.** Simone: «Sì, falla», alla domanda «Faccio ora la raccolta in sola lettura per il recupero di C0?». Letture su Leonardo dalle
+  19:43 alle 20:03. Nessun job, nessuna scrittura su Leonardo. Rapporto e prove in
+  `results/infra/contrastive_targets_20261118/extension_recovery_20261226/raccolta_claude_20261226/LEGGIMI.md`.
+- **Conservazione.** I 32 file della ricevuta di fallimento stanno su WORK con gli stessi SHA-256. `checkpoint.pt` (passo 33.000) `28225348…`,
+  `metrics.jsonl` `dcf9404c…`. Sei file di diagnostica stanno solo su SCRATCH: ne ho una copia sul Mac.
+- **Ultimo record completo:** passo 33.416, scritto alle 10:00:02. Tutte le 33.416 righe sono leggibili.
+- **Attese sui dati** nel tratto nuovo: 18.096 s su 31.650 (57,2%); negli ultimi 400 passi 1.907 su 2.295 (83,1%). In 1.305 delle 1.385
+  attese oltre 1 s aspetta un rango solo. La più lunga è di 315,34 s al passo 33.369. Tolte le attese, 0,982 s per passo.
+- **Pause senza record:** 493–499 s per 27 validazioni con salvataggio, e i 651 s finali.
+- **Blocco finale.** Non è un'attesa sui dati: il rango 2 era nel backward, e a quel punto tutti e quattro avevano il loro batch. Tre
+  watchdog sono scattati con 43 s di ritardo sul limite di 600 s, su tre operazioni diverse. Lettura mia: per circa 643 s si sono
+  fermate le GPU o il loro driver (meno probabile: l'intero nodo) e il timeout è scattato alla ripresa. La causa resta ignota. Le
+  quattro attese più lunghe del run cadono nei 20 minuti prima: un'origine comune non si può escludere.
+- **SCRATCH dopo il 22/12.** Scambi e archivi dello storage mai partiti: le nove cartelle sono ancora link. Nessuna delle 18.972 sessioni
+  idonee manca, per nome. Quattro ingressi, `audit.json` e 18 impronte dei genitori C0, CN e CR a 19.618: tutti uguali a quelli fissati.
+- **Spazio e saldo** (19:50). WORK 121,1 GiB liberi. Restano 636.724 ore locali. Il conto scade il 07/01/2027.
+- **Correzione mia.** Nella voce delle 16:50 ho messo il watchdog accanto alle attese sui dati, con un massimo di 304,66 s letto nelle
+  righe del log. Nei record il massimo è 315,34 s, e il blocco finale non è un'attesa sui dati.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -10037,3 +10058,25 @@ Alla raccolta valgono tutta la riga C6 della review e C9. C6: ricalcolo sul Mac 
 tre decisioni; nella ricevuta `criteria_commit`, `bootstrap`, split e `official_test`; parità del MAE con l'audit; HEAD
 del worktree di `verify`, JOB_ID dal ledger e digest della ricevuta dal log. C9: copiare per nome i quattro file, mai la
 cartella intera. Per il rapporto e il prossimo pacchetto: M-2…M-4, C10, T-01…T-13.
+
+### Claude «0- leggi le tabelline», 26/12/2026 ore 20:31 — linea 3: punti aperti per la release di recupero (per GPT e Simone)
+
+Dettagli nella sezione 6 del rapporto indicato nella voce della sezione 1.
+
+1. **Timeout NCCL (GPT).** La proposta dice «Nessun aumento del timeout NCCL». Suggerisco di riconsiderarlo: il limite predefinito di 600
+   s ha chiuso una cella quando la fermata era già finita, e un'attesa sui dati è arrivata a 315 s.
+2. **Coda dei batch (GPT).** `prefetch_factor` non è impostato: 12 batch per rango. Stima grezza con 48 batch e la stessa lentezza: 19.619
+   passi in 6,3–8,3 ore invece di 12,5. Va provata prima.
+3. **G-1 (Simone).** Le due modifiche toccano file coperti dall'impronta dei sorgenti (`source_digest`). La regola firmata chiede «stessi
+   sorgenti di training»: serve una deroga, oppure si lascia tutto com'è e si motiva. G-1 chiede anche la causa tecnica documentata prima
+   del nuovo invio: oltre la sezione 4 del rapporto può andare solo CINECA, che ha il registro di sistema di `lrdn0146`.
+4. **Controlli esterni (GPT).** Soglia d'avanzamento sopra 316 s, la pausa più lunga fra due record con il training vivo. Un registratore
+   dell'ora e di `nvidia-smi` ogni 10 s distinguerebbe la prossima volta un driver fermo da un nodo fermo, senza toccare i sorgenti.
+5. **File di posa (chat «2- new TCN head», che segue lo storage).** Dal 29/12 1.396 registrazioni del pretraining superano i 40 giorni
+   dall'ultimo accesso, dal 01/01 1.828, dal 08/01 2.959. Finora la pulizia non ha tolto niente fra i file controllati. Scambi e archivi
+   firmati il 17/12 restano da avviare, ma non comprendono questi file (`PROPOSTA.md`, sezione 9).
+6. **Calendario (Simone).** Il conto scade il 07/01/2027. La catena C0, poi CN e CR, poi le tre celle a 49.046 richiede da 35 h 30 a 48 h
+   di soli job, più le attese in coda.
+7. **Budget (Simone).** Il nuovo C0 chiede 76,67 GPU-ore. Con le altre cinque celle il totale richiesto supera le 194,67 firmate.
+
+Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la mia review.
