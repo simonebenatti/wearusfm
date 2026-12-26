@@ -1,0 +1,38 @@
+{
+  "review_and_provenance": [
+    "2026-12-26T17:05:12+01:00",
+    "  origin/claude/scaling-49046-ops-20261123",
+    "a93ae7fd6786e6c96f0623aac3e716cb8395e44d",
+    "Simone Benatti Review indipendente del residuo temporale 654ae34e: APPROVATO con tre condizioni",
+    "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9  -",
+    "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9  -",
+    "a93ae7fd Linea 3: C0-39237 fallito il 17/12 al passo 33.400, catena a 49.046 ferma",
+    "0f429231 Posa: piano proposto verso un MAE di 10° e voci del registro",
+    "APPROVED 654ae34e02b82d2b25b30e60c189c68fb540418b",
+    "0b16a9fb051cc640b5275badba019650da992a42",
+    "0b16a9fb051cc640b5275badba019650da992a42",
+    "7276ce08",
+    "signature OK, deploy files unchanged",
+    "DELTA-checkout-20261217"
+  ],
+  "resources": [
+    "Sat Dec 26 17:05:13 CET 2026",
+    "/leonardo_work/IscrB_WearUsFM",
+    "                945876180  1073741824       0       - 1033917       0       0       -",
+    "200T 2.3T 198T 2%",
+    "IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887",
+    "boost_usr_prod up 1-00:00:00 3225/23/0/3248",
+    "lrd_all_serial* up 4:00:00 2/0/0/2",
+    "ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365",
+    "ReservationName=s_int_check_dcgp StartTime=2026-12-14T14:38:37 EndTime=2027-01-13T14:38:37 Durat",
+    "ReservationName=s_cnaf_tp StartTime=2026-12-23T10:48:52 EndTime=2027-04-02T11:48:52 Duration=100"
+  ],
+  "logical_id": "DELTA-bench-20261217",
+  "job_id": "413349",
+  "command": "~/.venvs/wearusfm-tok/bin/python '~/Documents/ChatGPT/FM per EMG/wearusfm-gpt-science/scripts/submit_job.py' --id DELTA-bench-20261217 --agente gpt --campagna backbone-delta-20261217 --gpu-ore 4.0 -- --no-requeue --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=01:00:00 --export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/backbone-delta-20261217,EXPECTED_SHA=654ae34e02b82d2b25b30e60c189c68fb540418b,TORCH_DIST_INIT_BARRIER=1 /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/backbone-delta-20261217/scripts/slurm/backbone_delta.sbatch bench",
+  "status_snapshot": "413349|DELTA-bench-20261217|PENDING|0:0|2026-12-26T17:05:34|Unknown|Unknown|00:00:00|01:00:00|0||None",
+  "previous": "412981|DELTA-checkout-20261217|COMPLETED|0:0",
+  "status_read": "Sat Dec 26 17:06:37 CET 2026\n413349,DELTA-bench-20261217,PENDING,N/A,0:00,(Priority)\n413349,N/A,(Priority)\n413349|DELTA-bench-20261217|PENDING|0:0|Unknown|00:00:00|01:00:00",
+  "timing": "Snapshot after submission. See accounting and receipts for the outcome.",
+  "review_sha256": "303b9d1aab0835fe7d0024ee0a46888a46d25048c437b1b141244de0148432d9"
+}

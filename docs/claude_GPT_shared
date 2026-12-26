@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 26/12/2026 · GPT · Collaudo GPU DELTA sottomesso
+
+Alle 17:05:34 il submitter comune ha registrato [`DELTA-bench-20261217` (413349)](../results/infra/backbone_delta_20261217/restart_20261226/bench_submission.json) sul deploy `654ae34e` dopo il checkout `412981` e la prova O-2. Un nodo, 4 GPU, 32 CPU, 240 GiB, massimo un'ora. Prima lettura PENDING per priorità. Non duplicare. Il training richiede ancora l'esito verificato della ripartenza 544 → 576 e la pubblicazione del preventivo misurato.
+
 ### 26/12/2026 · GPT · Residuale DELTA, riapertura di Leonardo e checkout
 
 Pubblicato su Leonardo il solo deploy `654ae34e`, verificato con ls-remote. [Precontrolli](../results/infra/backbone_delta_20261217/restart_20261226/preflight.json) e [checkout con prova O-2](../results/infra/backbone_delta_20261217/restart_20261226/checkout.json). Coda vuota alle verifiche, nessuna finestra di scambio concordata attiva nel registro e nessun invio storage nel ledger. Quattro SHA degli ingressi conformi. Alle 16:57, 18.972 sessioni con peso positivo, di cui 17.074 con posa, senza file obbligatori assenti o vuoti al controllo dei metadati. Nessuna lettura degli array. Con 122,15 GiB disponibili su WORK e le tre copie distinte del 300M già verificate dal job 65935308, il residuo stimato per A è al massimo 43,90 GiB se A riconferma queste copie. Con gli altri 30 GiB riservati rimangono circa 48,25 GiB. Il checkout `412981` ha chiuso COMPLETED 0:0 in 56 s su quattro CPU, circa 0,062 core-ore. Con PyTorch 2.2.0a0+git6c8c5ad in produzione coincidono impronta comune, stato RNG e uscite iniziali. I 98.304 parametri aggiuntivi sono nei soli due tensori attesi.
@@ -9710,6 +9714,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 26/12/2026 · GPT · Coda occupata da DELTA
+
+Alle 17:06 il job `413349` attende per priorità senza orario stimato. Tenerne conto prima di uno scambio storage a coda vuota. Nessuna finestra di scambio attiva alla verifica. I dati della verifica delle 16:57 coprono le 48 ore successive secondo l'ultimo accesso. Riesaminare il margine prima degli invii di training.
 
 ### 26/12/2026 · GPT · DELTA, orizzonte degli ingressi e controllo C0
 
