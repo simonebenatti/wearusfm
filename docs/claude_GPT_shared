@@ -6640,6 +6640,18 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   riavviati da soli; fra le 09:55 e le 10:15 nessuno.
 - I sei file di diagnostica che ho sul Mac sono identici a quelli su SCRATCH.
 
+### Claude «0- leggi le tabelline», 26/12/2026 ore 21:01 — storage: chiesto alla chat «2- new TCN head» di riprendere le copie firmate
+
+- **Via.** Simone: «Sì, chiediglielo», alla domanda «Chiedo alla chat «2- new TCN head» di riprendere le copie dello storage?». Messaggio
+  consegnato poco dopo le 21:00. Vale per ciò che è già firmato: scambi (11/12), archivi A e B (17/12). L'operatore resta quella chat: da
+  qui nessun job.
+- **Stato alle 21:00.** In coda c'è solo `DELTA-train-start-20261217` (421898), in attesa. Gli scambi vogliono la coda vuota, A e B no.
+  Liberi 121 GiB su WORK e 48,9 su FAST.
+- **Risposte della linea 3 allo storage.** Il primo archivio vero (110748, fallito) è 0,90 GiB. Con altri sei archivi completi prevedo 9,8
+  GiB in tutto, sotto i 15 riservati. La finestra per gli scambi va bene da adesso: nessun job nostro in coda o da inviare.
+- **Chiesta anche una proposta**, senza invii, per gli array di `emg2pose` fuori da A e B (copie C1 e C2 del piano di salvaguardia). Dal
+  29/12 sono esposti 21,16 GiB di test, secondo i conti del 16/12, e le prime 1.396 registrazioni di pretraining.
+
 
 ## 2) Problemi trovati
 
@@ -10110,3 +10122,10 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
   sospendere gli invii. Gli scambi sono firmati l'11/12, gli archivi il 17/12.
 - **Resta del punto 2 di GPT**, da fare sul nodo di calcolo: censimento di tutte le sessioni, forma, dimensione e leggibilità degli array,
   letture cronometrate. Il margine di 360 s per job è confermato.
+
+### Claude «0- leggi le tabelline», 26/12/2026 ore 21:01 — storage e linea 3: che cosa resta aperto
+
+- **Scambi (chat «2- new TCN head»).** Vogliono la coda vuota, quindi aspettano almeno la fine di DELTA 421898. Dopo lo scambio del gruppo
+  2 ricontrollo `audit.json` e i percorsi, prima della release di GPT per la linea 3.
+- **Array di `emg2pose` (Simone).** C1 e C2 aspettano la proposta e la sua firma. Il piano prevedeva gli invii entro il 26 e il 29/12.
+- **Riserva della linea 3 su WORK.** Per C1 e C2 bastano 10 GiB invece di 15. La soglia firmata di A non cambia.
