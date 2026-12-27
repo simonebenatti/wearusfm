@@ -1,0 +1,58 @@
+== confronto dei due candidati, 27/12/2026 19:27:45
+vecchio: fc113746285f7b144efbf3c8622aa859063733c7
+nuovo:   4ef65e40bed8e9edf4e8c453d82892a9fae5e28a
+genitori del nuovo: 4ef65e40bed8e9edf4e8c453d82892a9fae5e28a fc113746285f7b144efbf3c8622aa859063733c7
+== file cambiati
+M	docs/contrastive_c0_recovery_release_20261226.md
+M	results/infra/contrastive_targets_20261118/c0_recovery_20261226/inventory.json
+M	scripts/release/c0_recovery.py
+M	tests/cpu/test_contrastive_c0_recovery.py
+ 4 files changed, 18 insertions(+), 17 deletions(-)
+== scripts/release/c0_recovery.py nel candidato nuovo: byte e sha256 (attesi quelli della voce nuova di inventory.json)
+13923
+cd5a75db1d1f2fa9d0d47b03a5535760c7fd6709590941bde57b36722d95671b
+== inventory.json: voci diverse fra i due candidati (confronto dell'intero JSON)
+chiavi totali: 194 | chiavi diverse: 2
+   replacement > scripts/release/c0_recovery.py > bytes | 13935 -> 13923
+   replacement > scripts/release/c0_recovery.py > sha256 | 60e0b07679b1de576931de2a28030246f2e1cabea89840545a4232b0da004d78 -> cd5a75db1d1f2fa9d0d47b03a5535760c7fd6709590941bde57b36722d95671b
+== sha256 di decisioni.md e di estimate.json nei due candidati (attesi uguali)
+docs/decisioni.md: d788b8c39fc5d487 d788b8c39fc5d487
+results/infra/contrastive_targets_20261118/c0_recovery_20261226/estimate.json: e4e54c0cb5b29e3e e4e54c0cb5b29e3e
+== date vecchie rimaste nel candidato nuovo (codice, test, sbatch, area dei risultati)
+(fine ricerca)
+== le stesse date nella nota
+39:a GPU il 02/01/2027 alle 05:09. Il limite precedente era il 28/12 alle 04:20. Si invia appena possibile, con le stesse risors
+== righe 28-60 di c0_recovery.py nel candidato nuovo
+PREVIOUS_ID = "CONTRAST-49K-C0-39237-20261216"
+ARM, END = "C0", 39237
+CELLS = ("checkout", CELL)
+# SLURM uses local civil time (CET). The 2026-12-27 stat census puts
+# the earliest input at 40 days since access on 2027-01-08 03:47:19 CET.
+DEADLINE = {"checkout": "2027-01-05T03:45:00", CELL: "2027-01-05T23:30:00"}
+
+
+def latest_start(cell):
+    end = datetime.fromisoformat(DEADLINE[cell]).replace(tzinfo=timezone(timedelta(hours=1)))
+    return end.timestamp() - (240 if cell == "checkout" else 69000)
+
+
+def check_window(cell, now):
+    if now >= latest_start(cell):
+        raise ValueError("outside verified SCRATCH window, update storage evidence and review")
+
+
+def job_id(cell):
+    if cell not in CELLS:
+        raise ValueError("outside the C0 recovery")
+    return f"CONTRAST-REC-{cell}-20261226"
+
+
+def submit_arguments(cell, sha):
+    name = job_id(cell)
+    budget = review.budget()
+    wall = (budget["checkout"] if cell == "checkout" else budget["cells"][CELL])["wall_s"]
+    args = ["python3", "scripts/submit_job.py", "--id", name, "--agente", OPERATOR,
+            "--campagna", CAMPAIGN, "--gpu-ore", str(0 if cell == "checkout" else wall / 900)]
+    if cell == "checkout":
+        return args + ["--script-stdin", "scripts/slurm/campaign_checkout.sbatch", "--", "--no-requeue", "--deadline=" + DEADLINE[cell],
+                       "--cpus-per-task=4", "--mem=2G", "--time=" + old.duration(wall),

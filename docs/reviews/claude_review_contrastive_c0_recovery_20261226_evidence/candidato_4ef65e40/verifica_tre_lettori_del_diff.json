@@ -1,0 +1,234 @@
+[
+ {
+  "key": "codice",
+  "controlli_superati": [
+   "1. Diff: 4 file cambiati (04_confronto_candidati.txt righe 6-10). In c0_recovery.py cambiano solo il commento e DEADLINE (patch righe 81-86). Nel test cambiano solo le due date attese (patch righe 98-101). Gli altri due file sono la nota e inventory.json. Nessun'altra modifica a codice o test.",
+   "2. latest_start, checkout: 05/01/2027 03:45:00 CET meno 240 s = 03:41:00 CET = 02:41:00 UTC. Coincide con il test (riga 175).",
+   "2. latest_start, training: 69.000 s = 19 h 10 min. 05/01/2027 23:30:00 CET meno 19 h 10 min = 04:20:00 CET = 03:20:00 UTC. Coincide con il test (riga 176).",
+   "2. Il 5 gennaio l'Italia è in CET (+01:00), senza ora legale: il fuso fisso di c0_recovery.py riga 37 è corretto.",
+   "3. c0_recovery.py letto per intero (294 righe): nessun confronto fra stringhe di date, nessuno strptime, nessun anno usato in un calcolo. La data passa da datetime.fromisoformat (riga 37) e il confronto è fra secondi epoch (riga 42). Il passaggio 2026 -> 2027 non cambia il comportamento.",
+   "3. Letti per intero anche c0_review.py, contrastive_c0_inputs.py, contrastive_c0_monitor.py, c0_recovery.sbatch e il test: nessuna dipendenza dalla scadenza. I tempi di inputs e monitor usano time.monotonic. Il controllo di freschezza della contabilità (c0_recovery.py riga 76) usa differenze di epoch, max 300 s.",
+   "3. Il suffisso 20261226 in ID, campagna, cartelle, ref e percorso della review è una costante scritta a mano (c0_recovery.py riga 49, c0_review.py righe 16-17 e 21, c0_recovery.sbatch riga 15). Non deriva da DEADLINE ed è uguale nei due candidati.",
+   "3. submit_job.py passa gli argomenti a sbatch senza interpretare --deadline (righe 199-206 e 224). check_resources (contrastive_long_jobs.py righe 141-149) non guarda la scadenza.",
+   "3. Il formato della data è accettato da SLURM: sbatch --test-only esce con 0 per entrambe le scadenze nuove, GPU stimata il 02/01/2027 05:17:14 e checkout il 27/12/2026 21:09:20 (letture05 righe 28-34).",
+   "4. Usi di DEADLINE in c0_recovery.py: definizione riga 33; latest_start riga 37; --deadline del checkout riga 59; --deadline del training riga 63. Nel test: riga 180.",
+   "4. latest_start è usata solo da check_window (riga 42), chiamata sul Mac per entrambe le celle prima di preparare il comando (riga 109) e sul nodo solo per il training (riga 212). Tutto legge lo stesso dizionario: dopo il cambio i tre punti sono coerenti.",
+   "4. I 240 e 69.000 s di riga 38 coincidono con le durate imposte dal budget (c0_review.py riga 51) e passate a --time (test riga 28). L'inizio massimo sul Mac e sul nodo coincide quindi con quello implicito in --deadline. Il job di checkout non ricontrolla la finestra sul nodo: lo limita solo --deadline, come nel candidato vecchio.",
+   "5. Inventario: 2 voci diverse su 194, byte e sha256 di scripts/release/c0_recovery.py (04_confronto righe 21-23; patch righe 66-69).",
+   "5. I valori nuovi (13923, cd5a75db1d1f2fa9d0d47b03a5535760c7fd6709590941bde57b36722d95671b) coincidono con quelli ricalcolati in fondo al confronto (righe 66-67) e con inventory.json righe 238-239.",
+   "5. decisioni.md ed estimate.json hanno lo stesso sha256 nei due candidati, a 16 cifre (04_confronto righe 25-26). I prefissi coincidono con i valori completi di inventory.json righe 247 e 255.",
+   "6. Commento su DEADLINE coerente con il censimento: letture02 riga 19, accesso più vecchio 2026-11-29 03:47:19, più 40 giorni = 2027-01-08 03:47:19. Ricalcolato a mano: torna. È il minimo fra le quattro categorie di file su SCRATCH (righe 18-21), con 72.092 file censiti e 0 errori (riga 15).",
+   "7. Il test verifica più di latest_start: anche --deadline negli argomenti di invio (riga 180) e check_window che accetta 1 s prima e rifiuta all'istante limite (righe 181-183).",
+   "Prove rifatte sul candidato nuovo: 218 test passati, uscita 0 (01_pytest.txt righe 240 e 244); i due casi della finestra passano (righe 85-86); bash -n esce con 0; clone pulito prima e dopo, a 4ef65e40 (00_intestazione.txt)."
+  ],
+  "problemi": [
+   {
+    "titolo": "Il nome del test promette un controllo sull'esposizione che non c'è",
+    "gravita": "NOTA",
+    "dove": "tests/cpu/test_contrastive_c0_recovery.py righe 175-183",
+    "fonte_citata": "riga 177: «def test_bounded_wait_and_walltime_before_exposure(cell, latest):»; riga 179: «assert jobs.latest_start(cell) == stamp»",
+    "spiegazione": "Nessuna asserzione confronta la scadenza con la data dei 40 giorni (08/01/2027 03:47:19 CET). Quella data sta solo nel commento del codice e nella nota. Era così anche nel candidato vecchio. A mano il margine torna: dal 05/01 23:30 all'08/01 03:47:19 ci sono 52 h 17 min.",
+    "rimedio": "Nessuno per l'approvazione. Se il file si ritocca, cambiare il nome o aggiungere il confronto con la data di esposizione."
+   },
+   {
+    "titolo": "«earliest input» nel commento vale per i soli file su SCRATCH",
+    "gravita": "NOTA",
+    "dove": "scripts/release/c0_recovery.py righe 31-32",
+    "fonte_citata": "«The 2026-12-27 stat census puts the earliest input at 40 days since access on 2027-01-08 03:47:19 CET.»",
+    "spiegazione": "Il censimento calcola la data più 40 giorni solo per i file su SCRATCH (letture02 righe 18-21). Per i 746 file su WORK (riga 16) non riporta la data di accesso. La pulizia a 40 giorni riguarda SCRATCH, quindi la conclusione non cambia. La nota di consegna lo dice bene: «Il primo ingresso su SCRATCH».",
+    "rimedio": "Nessuno. Correggere il commento cambierebbe l'impronta del file e richiederebbe un candidato nuovo."
+   },
+   {
+    "titolo": "Il file di confronto contiene un primo calcolo dell'impronta fallito",
+    "gravita": "NOTA",
+    "dove": "docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/candidato_4ef65e40/04_confronto_candidati.txt righe 11-19",
+    "fonte_citata": "riga 12: «fatal: ambiguous argument '4ef65e40bed8e9edf4e8c453d82892a9fae5e28aovery.py': unknown revision or path not in the working tree.»; riga 15: «0»; riga 19: «e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855»",
+    "spiegazione": "È un difetto della prova del revisore, non del candidato: il comando ha unito male SHA e percorso, quindi 0 byte e impronta dell'input vuoto. Il calcolo giusto è alle righe 65-67 e coincide con l'inventario.",
+    "rimedio": "Prima di pubblicare le prove, togliere le righe 11-19 o annotare che valgono le righe 65-67."
+   }
+  ],
+  "non_verificabili": [
+   "Non ho ricalcolato di persona le impronte sha256 né il confronto dell'intero inventory.json: ho solo Read. Mi baso su 04_confronto_candidati.txt e sul test test_inventory_refuses_other_sources_or_recipes, che chiama check_inventory ed è passato.",
+   "scripts/mac_launcher_command.py non esiste nel clone del candidato: il codice lo chiama con percorso assoluto dal main canonico (c0_recovery.py riga 112). Non era fra i file indicati e non ho verificato se tratta date o l'opzione --deadline.",
+   "Non ho riletto dal vivo il fuso del cluster. Le letture riportano l'ora in CET (letture05 riga 1), coerente con il commento del codice.",
+   "Le stime di partenza di sbatch --test-only possono cambiare: non garantiscono che il training parta prima delle 04:20 del 05/01/2027."
+  ]
+ },
+ {
+  "key": "nota",
+  "controlli_superati": [
+   "72.092 file: 18.972 + 53.120 = 72.092, e 53.120 = 18.972 + 2 x 17.074. letture02 riga 15: «file censiti: 72092 | errori di stat: 0». Il codice apre davvero metadata.json e tutti gli array (contrastive_c0_inputs.py righe 63 e 96). Si aggiungono i quattro ingressi fissati (righe 143-145), non compresi nel totale.",
+   "Censimento del 27/12 alle 17:29 con il solo stat, tutti i file presenti: letture02 righe 1, 10 e 15 (0 errori di stat).",
+   "08/01/2027 alle 03:47:19: letture02 riga 19 (data_int16.npy di emg2pose, ultimo accesso 29/11 03:47:19). È il minimo fra i quattro tipi di file su SCRATCH.",
+   "Simulazione delle 17:34, partenza GPU il 02/01/2027 alle 05:09: letture03 righe 1 e 3 («start at 2027-01-02T05:09:11»). Alle 19:29 la stima è 05:17:14 (letture05 riga 29): coerente con «La stima può cambiare».",
+   "Link alla simulazione: percorso e nome coincidono con il file nella cartella delle prove. Lo SHA 4cc90718 è il commit che ha pubblicato la review.",
+   "Scadenze: c0_recovery.py riga 33 ha 05/01 03:45 e 23:30. latest_start (righe 36-38) toglie 240 s e 69.000 s: 03:41 e 04:20. Il rifiuto scatta con «now >=» (riga 42), quindi «prima delle» è esatto.",
+   "52 h 11 min: dalle 23:30 del 05/01 alle 03:47:19 dell'08/01 sono 52 h 17 min 19 s. Meno 6 minuti fanno 52 h 11 min 19 s.",
+   "24 h 24 min: dalle 23:36 del 05/01 alla mezzanotte fra 06/01 e 07/01. Conto esatto; «almeno» è giusto perché conta dall'inizio del 07/01.",
+   "WORK 68,5 GiB alle 17:17: 1024 - 955,5 = 68,5 (letture01 riga 156). Alle 19:29 erano 1024 - 956,2 = 67,8 GiB (letture05 riga 17). La nota dice «da aggiornare».",
+   "Saldo 636.724: 2.000.000 - 1.363.276 (letture01 riga 158, letture05 riga 19). Fine progetto 07/01/2027 confermata («20270107»).",
+   "Nessuna prenotazione generale: letture01 righe 160-165 e letture05 righe 21-26 mostrano solo 8 nodi s_int_SNC e due prenotazioni sulla partizione DCGP.",
+   "218 test su 218: anche il giro del revisore dà «218 passed in 39.68s», compresa la prova su quattro processi (01_pytest.txt righe 114 e 240). bash -n: uscita 0.",
+   "Nell'inventario cambia solo la voce di c0_recovery.py: 04_confronto righe 20-23, solo bytes e sha256. I valori ricalcolati (13923, cd5a75db...) coincidono (righe 66-67).",
+   "18.972 sessioni con peso positivo, 17.074 di posa, 17 dataset: letture02 righe 6 e 8.",
+   "Ancora «#3-storage»: nel documento della chat di lancio esiste «## 3. Storage» (riga 72). Riga 75: «nessuno scambio finché CONTRAST-REC-C0-39237-20261226 non è finito o tolto dalla coda».",
+   "«e alla comunicazione della linea 3»: messaggi dello storage, riga 39 («Ripartono solo quando la linea 3 me lo scrive»).",
+   "Copie A, B, C1 e C2 concluse fuori dalle radici del loader: documento della chat di lancio righe 27-28 (quattro job COMPLETED 0:0) e riga 74 («scrivono fuori dalle cartelle lette dal loader»). I messaggi dello storage lo confermano direttamente solo per C1 e C2 (righe 12-16).",
+   "Lettura intera della nota: il 28/12 resta solo come «Il limite precedente» (riga 39). Sono spariti «Nessuna scrittura o rinnovo artificiale dei dati», i 121 GiB e il 29/12.",
+   "Mia review, sezione 3, nota 1 (ordine): SI'. Riga 46: «solo dopo la validazione positiva del punto 3»; righe 47 e 62.",
+   "Sezione 3, nota 2 (rifiuto o timeout di sbatch): SI'. Riga 46: «Nessun --dopo, requeue o retry» e riconciliazione con ledger, sacct e squeue «anche un timeout del socket dichiarato rifiutato». Era già nella nota vecchia.",
+   "Sezione 3, nota 3 (avvio): SI'. Riga 63: 45 minuti senza input_check.json, controllare SLURM e il log .err «anche in assenza della ricevuta».",
+   "Sezione 3, nota 4 (blocco senza watchdog): SI'. Riga 63: criterio di almeno 15 minuti senza progressi, due riscontri a 5 minuti, richiesta a Simone. Gli allarmi transitori sono ammessi.",
+   "Sezione 3, nota 6 (raccolta): SI'. Riga 64: ci sono tutti e sette i file, con log, tempi e contabilità.",
+   "Sezione 4 (la scansione rilegge tutti gli ingressi): SI'. Riga 36 dichiara la lettura dei 72.092 file, il possibile aggiornamento dell'ultimo accesso e il ricalcolo con lo storage dopo l'avvio."
+  ],
+  "problemi": [
+   {
+    "titolo": "L'operatore scritto nella nota è superato dall'incarico più recente di Simone",
+    "gravita": "MINORE",
+    "dove": "Nota nuova, riga 5 (frase non cambiata nel diff) e titolo «Sequenza operativa GPT» (riga 43)",
+    "fonte_citata": "Nota riga 5: «Claude e 3-launcher non inviano questi due ID». chat_lancio_dc6bc1d3.txt righe 23-25: «si ma non puoi farlo parrire subito ? metti pure l'8 gennaio come termine ma fallo partire» (Simone, verso le 19:22) e «GPT: per favore non inviare questi due ID e non pubblicare il ref di deploy».",
+    "spiegazione": "La nota dice il contrario dell'assegnazione registrata alle 19:26. Il rischio è un doppio operatore. Il codice fissa OPERATOR = \"gpt\" (c0_review.py riga 19), quindi il ledger scriverà «gpt» comunque. La chat di lancio lo ha già dichiarato (righe 42-43 e 67). Che l'invio passi a Claude è una «Lettura di Claude» della frase di Simone (riga 59).",
+    "rimedio": "Nessun candidato nuovo. Dire nella review chi invia davvero. Prima del deploy avere il riscontro di GPT che non invia, e ricontrollare ledger e ref."
+   },
+   {
+    "titolo": "Nel file della review può restare un solo blocco di approvazione",
+    "gravita": "NOTA",
+    "dove": "Nota nuova, riga 30; passo del revisore",
+    "fonte_citata": "c0_review.py riga 95: «if len(blocks) != 1 or json.loads(blocks[0]) != expected». REVIEW (riga 21) è lo stesso file già pubblicato, che contiene il blocco di fc113746 (review righe 201-225).",
+    "spiegazione": "Se il blocco nuovo si aggiunge al vecchio nello stesso formato, il binding si rifiuta. Non è un difetto del candidato.",
+    "rimedio": "Sostituire il blocco vecchio con quello nuovo. Quello vecchio resta nella storia, al commit 4cc90718."
+   },
+   {
+    "titolo": "Sezione 3, nota 5 (fine del training): non recepita",
+    "gravita": "NOTA",
+    "dove": "Nota nuova, riga 63",
+    "fonte_citata": "Mia review righe 163-164: «Con `eta_over_budget` nelle ultime ore, preparare la raccolta da SCRATCH». La nota dice solo che il monitor avvisa «quando la stima cumulativa, dopo 500 passi, supera il tempo rimasto».",
+    "spiegazione": "Manca che cosa fare se l'avviso arriva a fine corsa, quando restano meno di 5 minuti per controlli e archivio. È un'istruzione operativa, non un difetto del pacchetto.",
+    "rimedio": "Ripeterla all'operatore nella review nuova."
+   },
+   {
+    "titolo": "Sezione 3, nota 7 (prima del binding): recepita in parte",
+    "gravita": "NOTA",
+    "dove": "Nota nuova, righe 45-46",
+    "fonte_citata": "Mia review riga 167: «`git fetch` del mio ramo; file di contabilità fuori dal checkout di rilascio, che deve restare pulito». Nota riga 45: «Recuperare la review pubblicata» e «Conservare il checkout locale pulito»; riga 46: «Salvare solo stdout, senza avvisi SSH».",
+    "spiegazione": "Il checkout pulito c'è. Mancano il git fetch esplicito e il posto dove salvare il file di contabilità. require_binding richiama il controllo di pulizia (c0_review.py riga 118): un file nel posto sbagliato dovrebbe fermare il comando, non causare un invio errato.",
+    "rimedio": "Ripeterla all'operatore nella review nuova."
+   },
+   {
+    "titolo": "Sezione 3, nota 8 (relazione finale): recepita in parte",
+    "gravita": "NOTA",
+    "dove": "Nota nuova, riga 64",
+    "fonte_citata": "Mia review righe 168-169: «genitore, ricetta e dose erano già fissati». Nota riga 64: «Riportare la sequenza dei fatti, dalla posa a 19.618 del 17/12 alla decisione tecnica di recupero del 26/12».",
+    "spiegazione": "L'ordine dei fatti c'è. Manca che genitore, ricetta e dose erano già fissati. L'inviluppo di 77,0667 GPU-ore è alla riga 18, ma non è richiamato per il consuntivo.",
+    "rimedio": "Ripeterla nella review o nella relazione finale."
+   },
+   {
+    "titolo": "Condizione della coda vuota per gli scambi non riportata",
+    "gravita": "NOTA",
+    "dove": "Nota nuova, riga 38",
+    "fonte_citata": "messaggi_chat_storage_20261227.md righe 39-40: «Ripartono solo quando la linea 3 me lo scrive, e con la coda dell'utente vuota (Simone, 14/12: «Aspetta coda vuota»)».",
+    "spiegazione": "La nota cita la chiusura o rimozione di C0 e la comunicazione della linea 3, non la coda vuota. Per C0 non cambia nulla: la condizione che manca è più severa.",
+    "rimedio": "Nessuna modifica. Ricordarla quando la linea 3 riapre gli scambi."
+   }
+  ],
+  "non_verificabili": [
+   "Il testo del documento della chat di lancio al commit 2ca8841f, quello del link. La copia che ho è precedente alle 17:54: ha ancora il 02/01 come data consigliata (righe 43-44) e la risposta dello storage non arrivata (righe 77-78). Titolo e sospensione degli scambi ci sono in questa copia.",
+   "I link a GitHub non sono stati aperti. Ho controllato solo percorsi, nomi e SHA sui file locali.",
+   "«62,88 s» e «Alla prima esecuzione il sistema aveva impedito la comunicazione locale tra i processi»: sono dati del Mac di GPT, senza un'uscita fra i file che ho letto.",
+   "«Manifest reale verificato per SHA e riletto con il loader» come azione di GPT: i numeri coincidono con letture02, l'esecuzione sua non è fra i file che ho letto.",
+   "Copie A (426432) e B (429667): la conclusione è riferita dalla chat di lancio. Nei file che ho letto non c'è una riga sacct di quei job. Per C1 e C2 c'è il messaggio dello storage, non una lettura diretta.",
+   "«Partizione boost_usr_prod fino a 24 h, QoS normal senza limite di tempo ulteriore» (frase non cambiata): nessuna delle letture che ho consultato la riporta.",
+   "Quale data guardi la pulizia di SCRATCH. La nota lo dichiara come stima condizionata."
+  ]
+ },
+ {
+  "key": "avversario",
+  "controlli_superati": [
+   "ESITO: non sono riuscito a smentire la parte tecnica. Nessun problema BLOCCANTE per approvare il deploy di 4ef65e40. L'affermazione va però precisata in due punti: la nota cambia anche regole operative (non solo date) e l'operatore scritto nel pacchetto non è più quello registrato la sera del 27/12.",
+   "e) Codice eseguibile: l'unica riga che cambia è DEADLINE (diff righe 81-86, c0_recovery.py 31-33), più il commento sopra. Nel test cambiano due date attese (diff 98-101). Nell'inventario cambiano solo bytes e sha256 di c0_recovery.py (04_confronto_candidati.txt righe 20-23; ricalcolo 13923 e cd5a75db... alle righe 65-67). Launcher, sorgenti di training, c0_review.py, preventivo e decisioni.md non sono fra i file cambiati (righe 5-10 e 24-26).",
+   "a) Tetto e risorse: invariati. budget() impone 76.666667 GPU-ore, 613.6 ore locali, 69.000 s e 240 s (c0_review.py 48-52). Le opzioni di sbatch sono le stesse (c0_recovery.py 52-66). La coda più lunga non consuma GPU-ore.",
+   "a) Aritmetica delle scadenze: 23:30 meno 69.000 s fa 04:20, 03:45 meno 240 s fa 03:41 (c0_recovery.py 36-38). Con 6 minuti di margine si arriva alle 23:36 del 05/01: 52 h 11 min prima dell'08/01 alle 03:47:19 e 24 h 24 min prima dell'inizio del 07/01. Coincide con la nota (riga 40).",
+   "a) Fine del progetto: il saldo indica 20270107 (letture05 riga 19). Il job finisce al più tardi il 05/01 alle 23:30.",
+   "a) Coda: sbatch --test-only delle 19:29 accetta le scadenze nuove e stima la partenza GPU il 02/01/2027 alle 05:17:14 (letture05 righe 28-34), quasi tre giorni prima del limite delle 04:20 del 05/01. Resta una stima.",
+   "a) Conservazione: il primo ingresso di C0 arriva a 40 giorni l'08/01/2027 alle 03:47:19 (letture02 riga 19), con 72.092 file censiti e zero errori (riga 15). audit.json, manifest, scale e durate stanno su WORK, non su SCRATCH (benchmark_C0.job.json righe 9-17 e 30). pose_stats, su SCRATCH, è stato letto il 27/12 (letture02 riga 12). La scadenza più lunga non scopre altri ingressi noti.",
+   "a) Scambi dello storage: la chat dello storage conferma che restano fermi finché la linea 3 non riapre la finestra (messaggi_chat_storage righe 36-40). Non prevede spostamenti, cancellazioni o touch (righe 41-42).",
+   "b) Firma: decisioni.md 8489-8491 fissa risorse, tetto, genitore, ricetta, seme e sorgenti. Non fissa una scadenza di coda. Il candidato non tocca nessuno di quei punti. Anche la proposta approvata non contiene una data limite.",
+   "b) G-1 (contrastive_long_release_20261203.md riga 33): stessi sorgenti, ricetta, seme, dati, checkpoint di partenza e dose. I pin sono imposti da release_for (c0_recovery.py 145-157) e da inventory() (c0_review.py 56-68). Il motivo del cambio è la coda (nota riga 39), non una prestazione. Gli ID sono ancora inutilizzati (mac_ledger righe 2-3), quindi restano validi.",
+   "c) Un solo invio per ID: prenotazione con mkdir atomico (submit_job.py 144-161) più il rifiuto se la cartella dell'ID esiste (c0_recovery.py 70-71). Due operatori sullo stesso Mac e sullo stesso ledger non possono prenotare due volte lo stesso ID.",
+   "c) Deploy misti: la fase GPU richiede che il checkout nel ledger abbia lo stesso codice_sha (c0_recovery.py 85-87). Un checkout fatto con un commit e una GPU chiesta con un altro vengono rifiutati. Sul nodo lo impongono anche check_machine (116-118) e lib_code_dir.sh (37-39).",
+   "c) Un solo training: execute rifiuta cartelle di uscita, controllo o archivio già esistenti (c0_recovery.py 201-203), poi crea la cartella di controllo con mkdir exist_ok=False (216). Anche con due job insieme, uno solo supera quel punto. Il checkout rifiuta una cartella di campagna esistente (campaign_checkout.sbatch 35).",
+   "d) La review nuova non può vincolare il candidato vecchio e la vecchia non può vincolare il nuovo. verify confronta l'intero blocco con quello atteso per HEAD, compresi reviewed_commit e inventory_sha256 (c0_review.py 80-86 e 93-96).",
+   "Test rifatti sul candidato nuovo: 218 superati, uscita 0, checkout pulito prima e dopo (01_pytest.txt righe 240-244, 00_intestazione.txt). bash -n uscita 0.",
+   "Alle 19:29 su Leonardo non esistono destinazioni, ref di deploy, worktree o job CONTRAST-REC (letture05 righe 4-11)."
+  ],
+  "problemi": [
+   {
+    "titolo": "Operatore: pacchetto e firma dicono GPT, il registro della sera dice Claude",
+    "gravita": "MINORE",
+    "dove": "clone2/docs/contrastive_c0_recovery_release_20261226.md riga 5; clone2/docs/decisioni.md riga 8489; clone2/scripts/release/c0_review.py riga 19; uscite2/chat_lancio_dc6bc1d3.txt righe 23-25 e 56-60",
+    "fonte_citata": "Nota: «Per impedire invii doppi, Claude e 3-launcher non inviano questi due ID.» decisioni.md: «Questo incarico esplicito affida a GPT i due invii per questa sola fase. [...] Nessun secondo operatore per i due ID.» Chat di lancio: «**Lettura di Claude.** Per i due soli ID [...] l'invio passa a Claude.»",
+    "spiegazione": "Il blocco da pubblicare contiene operator «gpt». La nota dice a GPT di inviare appena possibile (riga 39). Dopo la pubblicazione entrambi possono sentirsi autorizzati a partire. Il passaggio a Claude è registrato su un altro ramo ed è marcato come lettura di Claude delle parole di Simone. Non ho prova che GPT l'abbia letto. Non causa due training, ma può bruciare un ID. Non richiede di cambiare il codice.",
+    "rimedio": "Scrivere nella review che il blocco approva il pacchetto e non sceglie l'operatore. Prima del binding serve un solo operatore confermato: conferma di Simone, oppure presa d'atto scritta di GPT. L'altro non fa binding, push del ref o invii."
+   },
+   {
+    "titolo": "Con due operatori insieme resta possibile bruciare l'ID del checkout",
+    "gravita": "MINORE",
+    "dove": "clone2/scripts/release/c0_review.py righe 100-126; clone2/scripts/release/c0_recovery.py righe 69-113; clone2/scripts/slurm/campaign_checkout.sbatch righe 35-38",
+    "fonte_citata": "campaign_checkout.sbatch riga 37: «commit $SHA non presente in $CANONICAL: va prima pubblicato». c0_recovery.py riga 71: «ID already used, reconcile instead of submitting»",
+    "spiegazione": "Due binding dello stesso candidato danno in pratica due commit di deploy diversi, entrambi validi per require_binding. Il comando sul Mac non controlla quale SHA sia pubblicato su Leonardo. Se un operatore pubblica il suo e l'altro invia il checkout con il proprio, il job esce con errore. L'ID resta usato, la fase GPU viene rifiutata e servono nuovi ID, un'altra release e un'altra review. Restano fuori dalle protezioni anche un sbatch diretto, un --registro diverso e un --dopo-rifiuto dato senza riconciliare. In quei casi può partire una seconda allocazione da 4 GPU, che si ferma prima del training ma consuma qualche minuto.",
+    "rimedio": "Un solo binding, fatto e pubblicato dall'operatore unico. Prima del checkout: ls-remote del ref di deploy su origin e su Leonardo, uguale allo SHA del comando. Push senza forzare. Nessun --dopo-rifiuto senza sacct e squeue."
+   },
+   {
+    "titolo": "L'etichetta «gpt» nel ledger è vincolante: correggerla a mano blocca la fase GPU",
+    "gravita": "NOTA",
+    "dove": "clone2/scripts/release/c0_recovery.py righe 56 e 85-87",
+    "fonte_citata": "«record[\"stato\"], record[\"agente\"]) != (logical, CAMPAIGN, sha, \"sottomesso\", OPERATOR): raise ValueError(\"wrong checkout ledger\")»",
+    "spiegazione": "Se Claude invia il checkout sostituendo --agente gpt con claude, il comando per la GPU viene rifiutato. L'ID del checkout e la cartella di campagna sono ormai usati. Se invece lascia «gpt», il ledger attribuisce l'invio a chi non l'ha fatto.",
+    "rimedio": "Lasciare «gpt» nel comando e scrivere nel registro chi ha inviato davvero, come già previsto dalla chat di lancio (chat_lancio_dc6bc1d3.txt righe 42-43)."
+   },
+   {
+    "titolo": "Il candidato vecchio resta vincolabile e inviabile con la review vecchia fino alle scadenze del 28/12",
+    "gravita": "MINORE",
+    "dove": "clone/scripts/release/c0_review.py righe 100-114; clone/scripts/release/c0_recovery.py righe 33-49",
+    "fonte_citata": "bind verifica solo che la review sia antenata del ramo pubblicato: «merge-base\", \"--is-ancestor\", review, ref». Scadenze vecchie: «\"checkout\": \"2026-12-28T03:45:00\", CELL: \"2026-12-28T23:30:00\"»",
+    "spiegazione": "4cc90718 resta antenato del ramo di Claude anche dopo la review nuova. Il suo blocco corrisponde ancora a fc113746 e non esiste un meccanismo di revoca. Chi parte da un checkout di fc113746 con quella review ottiene un binding valido. Il comando lo ferma solo dalle 03:41 (checkout) e dalle 04:20 (GPU) del 28/12. ID, ref e cartelle sono gli stessi del candidato nuovo: un invio per errore li brucia.",
+    "rimedio": "Dichiarare nella review e nel registro che fc113746 è superato e non va inviato. Prima dell'invio controllare che c0_review.py check dia reviewed_commit 4ef65e40 e che le righe sbatch abbiano --deadline=2027-01-05T03:45:00 e 2027-01-05T23:30:00."
+   },
+   {
+    "titolo": "Se nel file di review restano due blocchi, nessun candidato si può vincolare",
+    "gravita": "MINORE",
+    "dove": "clone2/scripts/release/c0_review.py righe 22 e 93-96; review attuale righe 201-225",
+    "fonte_citata": "«if len(blocks) != 1 or json.loads(blocks[0]) != expected: raise ValueError(\"one favorable Claude block matching this C0 replacement required\")»",
+    "spiegazione": "La review vecchia ha già un blocco nello stesso file. Aggiungere quello nuovo senza togliere il vecchio dà due blocchi e il binding fallisce. L'errore è sicuro, ma costa un altro commit.",
+    "rimedio": "Sostituire il blocco vecchio con quello nuovo e lasciare un solo recinto contrastive-c0-recovery-review. Il blocco vecchio si cita con il commit 4cc90718, senza ricopiarlo in quel recinto. Aggiornare anche titolo e verdetto, che nominano fc113746."
+   },
+   {
+    "titolo": "La nota non cambia solo le date: aggiunge una regola d'arresto e toglie un divieto",
+    "gravita": "MINORE",
+    "dove": "Diff righe 31-32 e 54-56; nota nuova righe 36 e 63",
+    "fonte_citata": "Tolto: «Nessuna scrittura o rinnovo artificiale dei dati.» Aggiunto: «Chiedere a Simone di valutare l’arresto se la preparazione resta bloccata o se in training mancano progressi per almeno 15 minuti, dopo due riscontri a 5 minuti di distanza senza avanzamento né salvataggio o validazione in corso.»",
+    "spiegazione": "Sono documentazione, quindi l'affermazione regge alla lettera. Però la prima è una soglia operativa nuova. È compatibile con la firma (decisioni.md 8491: monitor «senza arresti automatici»), perché decide Simone. La seconda toglie un divieto esplicito. Al suo posto ci sono «Il contenuto resta invariato» e la dichiarazione che la scansione può aggiornare le date di accesso. Quella dichiarazione è corretta e risponde alla review vecchia.",
+    "rimedio": "Nominare entrambi i cambi nella review. Ribadire come condizione: nessun touch e nessuna lettura fatta apposta per rinnovare le date. Non serve un candidato nuovo."
+   },
+   {
+    "titolo": "La scadenza lunga lascia poco tempo per scambi e fasi successive prima del 07/01",
+    "gravita": "NOTA",
+    "dove": "Nota nuova righe 38 e 40; letture05 riga 29; messaggi_chat_storage righe 38-40",
+    "fonte_citata": "Nota: «almeno 24 h 24 min prima del 07/01». Storage: «Ripartono solo quando la linea 3 me lo scrive, e con la coda dell'utente vuota». Scheduler: «start at 2027-01-02T05:17:14»",
+    "spiegazione": "Con la stima attuale il job finirebbe al più tardi verso le 00:27 del 03/01. Al limite finirebbe il 05/01 alle 23:30. Gli scambi possono quindi restare fermi fino a poco più di nove giorni, e per farli resterebbe circa un giorno. Se il job non parte, la scansione non aggiorna gli ultimi accessi e i file del 29/11 restano esposti dall'08/01. CN, CR e il tratto fino a 49.046 difficilmente entrano prima della fine del progetto. Non è un difetto del candidato: quelle fasi sono fuori dal via.",
+    "rimedio": "Dirlo a Simone nella review. Concordare con lo storage una data entro cui rivalutare se il job è ancora in attesa, per esempio il 03/01. Inviare appena possibile."
+   }
+  ],
+  "non_verificabili": [
+   "Se GPT ha letto il passaggio dell'invio a Claude, e le parole di Simone all'origine: ho solo la trascrizione nel registro della chat di lancio.",
+   "Quale data guarda la pulizia di SCRATCH. Il margine fino all'08/01 vale solo se guarda l'ultimo accesso.",
+   "Quando parte davvero il job: 02/01/2027 alle 05:17 è una stima di sbatch --test-only.",
+   "Se l'ultimo giorno del progetto (20270107) è compreso. La nota conta in modo prudente dall'inizio del 07/01.",
+   "Se nei prossimi nove giorni verrà annunciata una manutenzione generale. Nelle letture del 27/12 (letture01 righe 160-165) non ce n'è una sui nodi Booster, a parte 8 nodi in manutenzione.",
+   "Il testo del blocco generato da describe per 4ef65e40: non è fra i file che ho letto.",
+   "I 62,88 s dei test dichiarati da GPT nella nota: ho solo l'uscita rifatta, 218 superati in 39,68 s.",
+   "Lo stato del ramo di GPT e del ledger dopo le 19:29 del 27/12: va riletto subito prima della pubblicazione e prima del binding."
+  ]
+ }
+]

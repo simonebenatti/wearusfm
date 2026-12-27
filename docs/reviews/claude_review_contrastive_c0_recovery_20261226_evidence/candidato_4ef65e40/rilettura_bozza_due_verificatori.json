@@ -1,0 +1,76 @@
+[
+ {
+  "key": "aggiornamento-1",
+  "affermazioni_controllate": 56,
+  "discordanze": [
+   {
+    "dove": "«Verifica indipendente del diff», righe 98-100 della review",
+    "affermazione": "«I minori riguardano l'operatore, i due binding possibili, il candidato vecchio ancora vincolabile, il blocco unico nel file e i due cambi della nota: sono tutti nelle condizioni qui sopra.»",
+    "fonte": "Condizioni 1-6 della review (righe 82-91) e verifica_tre_lettori_del_diff.json, lettore «avversario», minori «Se nel file di review restano due blocchi, nessun candidato si può vincolare» e «La nota non cambia solo le date: aggiunge una regola d'arresto e toglie un divieto»",
+    "cosa_dice_la_fonte": "Conteggi ed elenco dei temi tornano (58 controlli = 18+24+16; 16 rilievi = 6 MINORE + 10 NOTA; l'operatore compare in due minori). Non torna «tutti nelle condizioni». Il blocco unico non compare in nessuna delle sei condizioni: sta nel Verdetto («il suo blocco resta soltanto nella storia di questo file») e nella sezione 2, punto 5 («Il binding accetta un solo blocco»). Dei due cambi della nota, la condizione 5 copre solo il divieto di rinnovare le date; la regola d'arresto sta nel paragrafo «La nota: che cosa ha recepito».",
+    "correzione": "Per esempio: «sono tutti trattati in questa review: operatore, binding, candidato vecchio e divieto di rinnovo nelle condizioni; regola d'arresto nel paragrafo sulla nota; blocco unico risolto sostituendo il vecchio».",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "«Stato alle 19:29», riga 52 della review",
+    "affermazione": "«In coda c'è solo DELTA.»",
+    "fonte": "letture05_candidato_4ef65e40_20261227.out.txt, righe 2-3",
+    "cosa_dice_la_fonte": "«== 1 coda dell'utente (senza i job di altri progetti)» e «421898|DELTA-train-start-20261217|RUNNING|None|2026-12-27T15:57:37|9:15:00|3:31:26|…». La lettura esclude i job di altri progetti, e DELTA è in esecuzione, non in attesa.",
+    "correzione": "«Fra i job di questo progetto c'è solo DELTA (421898), in esecuzione.»",
+    "gravita": "imprecisione"
+   }
+  ],
+  "non_verificabili": [
+   "Che il blocco in fondo sia proprio l'uscita di describe: 03_describe_sha256.txt riporta solo l'impronta (8e241af9…) e con Read non si ricalcola. Campi e ordine coincidono con c0_review.py; reviewed_commit è giusto; decision_sha256 e budget_sha256 concordano con i prefissi di 04_confronto_candidati.txt. L'inventory_sha256 (d6a34412…) non compare nelle fonti lette.",
+   "«Nel blocco cambiano solo reviewed_commit e inventory_sha256»: coerente con c0_review.py e con i file cambiati, ma il blocco vecchio (commit 4cc90718) non è fra le fonti indicate.",
+   "Clone «staccato»: 00_intestazione.txt mostra HEAD e stato pulito prima e dopo, non lo stato detached.",
+   "«Li ho ricalcolati» (byte e SHA di c0_recovery.py): i valori in 04_confronto_candidati.txt coincidono con l'inventario; non rifatti da me."
+  ]
+ },
+ {
+  "key": "aggiornamento-2",
+  "affermazioni_controllate": 52,
+  "discordanze": [
+   {
+    "dove": "«La nota: che cosa ha recepito», primo punto (righe 57-58), confrontato con la sezione 3, nota 8 (righe 256-258)",
+    "affermazione": "«Recepite le mie osservazioni sull'ordine […], sull'avvio […], sulla raccolta a mano dei sette file e sulla relazione finale.»",
+    "fonte": "verifica_tre_lettori_del_diff.json, lettore «nota», riga 119; nota nuova riga 64",
+    "cosa_dice_la_fonte": "«Sezione 3, nota 8 (relazione finale): recepita in parte». Anche la sezione 3 della review dice «Recepita in parte».",
+    "correzione": "Scrivere «e, in parte, sulla relazione finale».",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 3, nota 8 (righe 257-258)",
+    "affermazione": "«Recepita in parte: c'è l'ordine dei fatti, mancano le ultime due cose.» La seconda è il consuntivo fino a 77,07 GPU-ore.",
+    "fonte": "nota nuova riga 18; JSON, lettore «nota», riga 123",
+    "cosa_dice_la_fonte": "Nota: «Con 180 s di OverTimeLimit e 180 s di KillWait per job, inviluppo contabile 77,0667 e 617,20.» JSON: «L'inviluppo di 77,0667 GPU-ore è alla riga 18, ma non è richiamato per il consuntivo.»",
+    "correzione": "Per esempio: «manca che genitore, ricetta e dose erano già fissati; l'inviluppo di 77,07 GPU-ore è nella nota (riga 18), ma non è richiamato per la relazione finale».",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "«Per Simone: i tempi» (righe 93-94)",
+    "affermazione": "«Gli scambi dello storage restano fermi finché il job è in coda, quindi anche per nove giorni.»",
+    "fonte": "nota nuova riga 38; JSON righe 74 e 219; c0_recovery.py righe 33-38",
+    "cosa_dice_la_fonte": "Nota: «Gli scambi restano sospesi […] fino alla chiusura o rimozione di C0 e alla comunicazione della linea 3.» JSON riga 74: «nessuno scambio finché CONTRAST-REC-C0-39237-20261226 non è finito o tolto dalla coda». In coda il job può restare al massimo fino alle 04:20 del 05/01, circa 8 giorni e 9 ore. I nove giorni tornano solo contando anche l'esecuzione, fino alle 23:30 del 05/01.",
+    "correzione": "Scrivere «finché il job è in coda o in esecuzione, quindi anche per nove giorni», come nella sezione 2, punto 4.",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "«Verifica indipendente del diff» (righe 99-100), che rimanda a «Condizioni per l'invio»",
+    "affermazione": "«I minori riguardano l'operatore, i due binding possibili, il candidato vecchio ancora vincolabile, il blocco unico nel file e i due cambi della nota: sono tutti nelle condizioni qui sopra.»",
+    "fonte": "le sei condizioni della review (righe 82-91); JSON righe 199-212",
+    "cosa_dice_la_fonte": "Nessuna delle sei condizioni parla del blocco unico nel file: il rimedio del JSON è «Sostituire il blocco vecchio con quello nuovo e lasciare un solo recinto contrastive-c0-recovery-review». Dei due cambi della nota, le condizioni riprendono solo il divieto di «touch» (condizione 5). La regola d'arresto è nel paragrafo sulla nota, non nelle condizioni.",
+    "correzione": "Per esempio: «sono trattati qui sopra; il blocco unico è già risolto, perché nel file resta solo quello nuovo».",
+    "gravita": "imprecisione"
+   }
+  ],
+  "non_verificabili": [
+   "«Lo diceva anche la richiesta che Simone ha dato a me» (riga 69): la richiesta non è fra i file indicati.",
+   "Le parole di Simone delle 19:22 si riscontrano solo nel registro della chat di lancio (dc6bc1d3), come la review dichiara.",
+   "«CN, CR e il tratto fino a 49.046 difficilmente entrano prima del 07/01»: è una valutazione. La riporta anche il JSON (riga 219), ma nessuna fonte la misura.",
+   "Sezione 4, citazione di Simone del 16/12 («si allora se  li leggi tutti con uno script…») e risposta della chat dello storage: nessuno dei file che ho letto le contiene.",
+   "Sezione 3, nota 5, «316 s, di cui 315 di attesa sui dati»: nessuno dei file che ho letto lo contiene.",
+   "Sezione 5, «le date degli accessi possono solo avanzare»: è una deduzione, senza una fonte. Che il modulo della scansione sia identico risulta invece dal diff, che non lo tocca."
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+ora del cluster: 27/12/2026 19:29:02 CET
+== 1 coda dell'utente (senza i job di altri progetti)
+421898|DELTA-train-start-20261217|RUNNING|None|2026-12-27T15:57:37|9:15:00|3:31:26|2026-12-26T19:39:55|boost_usr_prod|gres/gpu:4
+== 2 job con nome CONTRAST-REC nella contabilita' dal 26/12 (attese 0 righe)
+righe: 0
+== 3 destinazioni e riferimenti che non devono esistere
+non esiste: /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226
+non esiste: /leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/contrastive-c0-recovery-20261226
+non esiste: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive-c0-recovery-20261226
+ref di deploy con questo nome: 0
+worktree con questo nome: 0
+commit fc113746285f7b144efbf3c8622aa859063733c7 presente nel repo di Leonardo: no
+commit 4ef65e40bed8e9edf4e8c453d82892a9fae5e28a presente nel repo di Leonardo: no
+== 4 quota di WORK, saldo
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_work/IscrB_WearUsFM
+                 956.2G      1T      0k       - 1195702       0       0       -
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887
+== 5 prenotazioni e manutenzioni
+ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48 Duration=365-00:00:00
+   Nodes=lrdn[0944,1416,1590,3320,4574,4586,4945,4948] NodeCnt=8 CoreCnt=576 Features=(null) PartitionName=(null) Flags=MAINT,SPEC_NODES
+ReservationName=s_int_check_dcgp StartTime=2026-12-14T14:38:37 EndTime=2027-01-13T14:38:37 Duration=30-00:00:00
+   Nodes=lrdn4780 NodeCnt=1 CoreCnt=112 Features=(null) PartitionName=dcgp_usr_prod Flags=MAINT,OVERLAP,IGNORE_JOBS,SPEC_NODES
+ReservationName=s_cnaf_tp StartTime=2026-12-23T10:48:52 EndTime=2027-04-02T11:48:52 Duration=100-00:00:00
+   Nodes=lrdn[3748-3755,3757-3760,3763-3765,3767,3769-3771,3780,3787,3790,3792,3815,3903,3905-3915,3918,3920,3922-3926,3928,3937,3940,3950,3953,3979-3983,3985-3990,3992,3994-3998,4002-4003,4005-4007,4021,4027,4032,4034,4
+== 6 sbatch --test-only con le scadenze nuove (nessun job creato)
+-- fase GPU, scadenza 2027-01-05T23:30:00
+sbatch: Job 473358 to start at 2027-01-02T05:17:14 a using 32 processors on nodes lrdn0118 in partition boost_usr_prod
+uscita: 0
+-- checkout, scadenza 2027-01-05T03:45:00
+sbatch: no gres/tmpfs specified, using default: gres/tmpfs:10g
+sbatch: Job 473362 to start at 2026-12-27T21:09:20 a using 4 processors on nodes login08 in partition lrd_all_serial
+uscita: 0
+== 7 dopo la prova: coda dell'utente e job di prova nella contabilita' (attese 0 righe con REVIEW-TESTONLY)
+421898|DELTA-train-start-20261217|RUNNING
+righe REVIEW-TESTONLY: 0
+fine: 19:29:21

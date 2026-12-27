@@ -1,0 +1,104 @@
+diff --git a/docs/contrastive_c0_recovery_release_20261226.md b/docs/contrastive_c0_recovery_release_20261226.md
+index fc5493f1..437af03b 100644
+--- a/docs/contrastive_c0_recovery_release_20261226.md
++++ b/docs/contrastive_c0_recovery_release_20261226.md
+@@ -1,6 +1,6 @@
+ # Linea 3 · recupero C0 da 19.618 a 39.237
+ 
+-**26/12/2026 · candidato in attesa di review.** [Firma e perimetro](decisioni.md) · [G-1](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio) · [proposta approvata](contrastive_49046_recovery_20261226.md) · [preventivo](../results/infra/contrastive_targets_20261118/c0_recovery_20261226/estimate.json).
++**27/12/2026 · nuove scadenze in attesa di review.** [Firma e perimetro](decisioni.md) · [G-1](contrastive_long_release_20261203.md#g-1--quando-un-controllo-ferma-un-solo-braccio) · [proposta approvata](contrastive_49046_recovery_20261226.md) · [preventivo](../results/infra/contrastive_targets_20261118/c0_recovery_20261226/estimate.json).
+ 
+ Il mandato specifico «Procedi con il pacchetto e lancia» assegna a GPT questo checkout e il singolo recupero. Claude rivede il candidato. Per impedire invii doppi, Claude e 3-launcher non inviano questi due ID. La review non richiede una nuova firma di Simone entro il perimetro approvato. Restano sospesi CN, CR, il tratto 39.237 → 49.046 e le valutazioni. L’operatore delle altre fasi resta Claude.
+ 
+@@ -19,7 +19,7 @@ Proiezione di solo training 12 h 40 e 50,68 GPU-ore. Richiesta totale 76,6667 GP
+ 
+ ## Review tecnica di Claude
+ 
+-Esaminare il diff da `c7440eace6c894e319782ae5b6287926569ab428` sul ramo `codex/contrastive-target-windows-20261118`. Verificare anche la finestra storage con la chat che la gestisce. Da un checkout pulito e staccato del candidato, con la venv di progetto, usare
++La [review del 27/12](https://github.com/simonebenatti/wearusfm/blob/4cc90718a13b1db3f3a3fd58a71134165785bfa1/docs/reviews/claude_review_contrastive_c0_recovery_20261226.md) approva solo il candidato precedente. Per il nuovo blocco esaminare il diff delle scadenze da `fc113746285f7b144efbf3c8622aa859063733c7` sul ramo `codex/contrastive-target-windows-20261118`. Verificare anche la finestra storage con la chat che la gestisce. Da un checkout pulito e staccato del candidato, con la venv di progetto, usare
+ 
+ ```sh
+ GLOO_SOCKET_IFNAME=lo0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:scripts ~/.venvs/wearusfm-tok/bin/python -B -m pytest -q -p no:cacheprovider tests/cpu/test_contrastive_c0_*.py tests/cpu/test_contrastive_extension_*.py
+@@ -29,20 +29,21 @@ PYTHONPATH=src:scripts python3 -B scripts/release/c0_review.py describe
+ 
+ Solo con verdetto favorevole riportare **una volta, integralmente**, il blocco restituito da `describe` in `docs/reviews/claude_review_contrastive_c0_recovery_20261226.md`. Pubblicare sul proprio ramo `claude/scaling-49046-ops-20261123` oppure `worktree-claude-training-engine`, comunicare SHA e condizioni. Nessun binding, deploy o invio da parte del revisore.
+ 
+-Riscontro Mac di GPT. 211 test superati inclusa la ripresa Gloo reale su quattro processi. Dopo le guardie per deadline e secondo ramo e i test aggiuntivi, 217 superati sui 217 selezionati, esclusa la sola prova Gloo appena passata sui medesimi sorgenti di training. Il primo tentativo Gloo con rete locale inaccessibile era fallito prima dell’addestramento. Manifest reale verificato per SHA e riletto con il loader, 18.972 sessioni con peso positivo, 17.074 di posa, 17 dataset.
++Riscontro Mac di GPT del 27/12 sul nuovo candidato. Superati 218 test su 218 in 62,88 s, compresa la ripresa Gloo reale su quattro processi. Alla prima esecuzione il sistema aveva impedito la comunicazione locale tra i processi. Superato il controllo Bash. Nell’inventario cambia solo la voce di `scripts/release/c0_recovery.py`. Manifest reale verificato per SHA e riletto con il loader, 18.972 sessioni con peso positivo, 17.074 di posa, 17 dataset.
+ 
+ ## Condizioni di invio e conservazione
+ 
+-Prima di ciascun invio ricontrollare ledger, coda e contabilità, saldo, quote, vincoli e reservation, spazio netto, stato dei due scambi e nove cartelle, disponibilità e conservazione degli ingressi, audit, genitori e destinazioni. [Disposizione di Simone del 16/12](https://github.com/simonebenatti/wearusfm/commit/2be43a92927aeae8eb1a578aea176b25315c1432) sulle continuazioni prima degli scambi. Nessun invio durante uno scambio o con modifica programmata degli input della cella. In caso di discordanza sospendere e coordinare con lo storage. Nessuna scrittura o rinnovo artificiale dei dati.
++Prima di ciascun invio ricontrollare ledger, coda e contabilità, saldo, quote, vincoli e reservation, spazio netto, stato dei due scambi e nove cartelle, disponibilità e conservazione degli ingressi, audit, genitori e destinazioni. [Disposizione di Simone del 16/12](https://github.com/simonebenatti/wearusfm/commit/2be43a92927aeae8eb1a578aea176b25315c1432) sulle continuazioni prima degli scambi. Nessun invio durante uno scambio o con modifica programmata degli input della cella. In caso di discordanza sospendere e coordinare con lo storage. La scansione di integrità apre in lettura 72.092 file (18.972 metadati e 53.120 array). Il contenuto resta invariato. Il filesystem può aggiornare la data di ultimo accesso per tutti gli ingressi. Dopo l’avvio aggiornare con lo storage le stime di conservazione, senza fare affidamento su questo effetto.
+ 
+-- Al 26/12 le nove cartelle sono ancora link, le copie WORK separate. Claude ha verificato le presenze, gli SHA dei quattro input, dell’audit e dei genitori. WORK prima di SCRATCH. Il [censimento delle esposizioni](https://github.com/simonebenatti/wearusfm/blob/fd4f9d6c8dd8dbf122d22b88b159739817098ef2/results/infra/backbone_delta_20261217/restart_20261226/preflight.json) indica il 29/12 alle 00:02:28 CET per il primo metadata a 40 giorni dall’accesso. È una stima condizionale e non garantisce il mantenimento. Confermare la conservazione con chi segue lo storage prima di iniziare. Se non copre il tratto o le date anticipano, fermarsi.
+-- Deadline locali SLURM del 28/12 alle 03:45 per il checkout e 23:30 per il training. Inizi massimi rispettivamente alle 03:41 e 04:20 CET. Margine rispetto all’esposizione superiore a 32 minuti compresi i 6 minuti di margine contabile. Scadenza senza inizio, attesa incompatibile o stato ambiguo richiedono riconciliazione. Nessuna ripetizione del comando.
+-- Riscontro del 26/12, da aggiornare. A 20:57 WORK ha 121,05 GiB liberi sul progetto 20147512, SCRATCH senza quota numerica utente. A 20:06 saldo residuo 636.724 ore locali, scadenza progetto 07/01/2027. Partizione boost_usr_prod fino a 24 h, QoS normal senza limite di tempo ulteriore, nessuna prenotazione generale. Contare scritture e impegni delle altre linee, mantenere gli spazi netti del [piano](contrastive_49046_plan_20261216.md#vincoli-prima-del-primo-invio) e verificare assenza di cartelle o ref preesistenti.
++- Il 27/12 le copie A, B, C1 e C2 risultano concluse fuori dalle radici del loader. Gli [scambi restano sospesi](https://github.com/simonebenatti/wearusfm/blob/2ca8841fc93dc4eae3f8bfcb35f36ba74145ed43/docs/reviews/claude_verifiche_c0_recovery_20261227.md#3-storage) fino alla chiusura o rimozione di C0 e alla comunicazione della linea 3. Nel censimento del 27/12 alle 17:29 CET con il solo stat risultano presenti tutti i file. Il primo ingresso su SCRATCH arriva a 40 giorni dall’ultimo accesso l’08/01/2027 alle 03:47:19 CET. È una stima condizionata alla politica di pulizia. Ricontrollare prima degli invii e sospendere se la conservazione non copre il tratto.
++- La [simulazione SLURM del 27/12 alle 17:34](https://github.com/simonebenatti/wearusfm/blob/4cc90718a13b1db3f3a3fd58a71134165785bfa1/docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/leonardo/letture03_test_only_20261227.out.txt) stimava la partenza GPU il 02/01/2027 alle 05:09. Il limite precedente era il 28/12 alle 04:20. Si invia appena possibile, con le stesse risorse, ID e durate. La stima può cambiare.
++- Scadenze SLURM del **05/01/2027** alle **03:45** per il checkout e **23:30** per il training, ora italiana. Il checkout deve iniziare prima delle 03:41 e il controllo GPU sul nodo deve avvenire prima delle 04:20 CET. Considerare anche il tempo fra fine checkout, validazione sul login e invio GPU. Sottratti i 6 minuti di margine contabile restano 52 h 11 min prima dei 40 giorni e almeno 24 h 24 min prima del 07/01. Scadenza senza inizio, attesa incompatibile o stato ambiguo richiedono riconciliazione. Nessuna ripetizione del comando.
++- Riscontro del 27/12, da aggiornare. Alle 17:17 WORK ha 68,5 GiB liberi sul progetto 20147512. Saldo residuo 636.724 ore locali, scadenza progetto 07/01/2027. Partizione boost_usr_prod fino a 24 h, QoS normal senza limite di tempo ulteriore, nessuna prenotazione generale. Contare scritture e impegni delle altre linee, mantenere gli spazi netti del [piano](contrastive_49046_plan_20261216.md#vincoli-prima-del-primo-invio) e verificare assenza di cartelle o ref preesistenti.
+ 
+ ## Sequenza operativa GPT
+ 
+ 1. Recuperare la review pubblicata. Sul candidato pulito `python3 -B scripts/release/c0_review.py bind-review "$REVIEW_SHA"`. Commit figlio con **solo** `results/infra/contrastive_targets_20261118/c0_recovery_20261226/release_binding.json`. Eseguire `python3 -B scripts/release/c0_review.py check`. Verificare SHA su origin e pubblicare lo stesso SHA su Leonardo come `refs/heads/deploy/contrastive-c0-recovery-20261226`. Conservare il checkout locale pulito a quel commit per i due invii.
+-2. Ottenere `sacct -X -n -P -j 110748 -o JobIDRaw,JobName,State,ExitCode,ElapsedRaw`. Salvare solo stdout, senza avvisi SSH. Poi includere anche l’ID di checkout, separato da virgola, nella seconda lettura. Ciascuna prova dura 300 s. Sul Mac eseguire `python3 -B scripts/release/c0_recovery.py command checkout --sha "$SHA" --accounting "$FILE"`, poi per la fase GPU sostituire checkout con `C0-39237`. Il comando chiama il preparatore mac_launcher_command.py. Verificare ID e opzioni prima di passare direttamente i due campi cmd e workdir. Nessun --dopo, requeue o retry. Riconciliare qualunque stato incerto con ledger, nome, commento, sacct e squeue, anche un timeout del socket dichiarato rifiutato.
++2. Per il solo checkout ottenere `sacct -X -n -P -j 110748 -o JobIDRaw,JobName,State,ExitCode,ElapsedRaw`. Salvare solo stdout, senza avvisi SSH. Poi includere anche l’ID di checkout, separato da virgola, nella seconda lettura. Ciascuna prova dura 300 s. Sul Mac eseguire `python3 -B scripts/release/c0_recovery.py command checkout --sha "$SHA" --accounting "$FILE"`, solo dopo la validazione positiva del punto 3 ripetere la preparazione con `C0-39237` e la seconda lettura aggiornata. Il comando chiama il preparatore mac_launcher_command.py. Verificare ID e opzioni prima di passare direttamente i due campi cmd e workdir. Nessun --dopo, requeue o retry. Riconciliare qualunque stato incerto con ledger, nome, commento, sacct e squeue, anche un timeout del socket dichiarato rifiutato.
+ 3. Per la GPU attendere checkout COMPLETED 0:0, log pronto, SHA pulito in sola lettura. Sul login eseguire il controllo seguente nel checkout di campagna, con SHA di deploy già definito.
+ 
+ ```sh
+@@ -59,5 +60,5 @@ python3 scripts/release/c0_recovery.py run --validate-only
+ ```
+ 
+ 4. Esigere validazione positiva senza esecuzione. Riconciliare ogni invio con ledger e stato SLURM. Uscite in `$SCRATCH/wearusfm_runs/contrastive-c0-recovery-20261226/{runs,control}/C0-39237`. Su nodo, 1.800 s massimi per la scansione con 8 thread. Controllo dei metadati per SHA, intestazioni NPY, dimensioni e forme dei 53.120 array. Letture a inizio, centro e fine di un massimo di 3 sessioni scelte per impronta per dataset. Questo non è un checksum integrale dei segnali. Rifiutare se il tempo disponibile di 68.700 s meno preparazione scende sotto 45.614 s.
+-5. Con lo stesso ambiente del login, `python3 scripts/release/c0_recovery.py first-update` controlla il vero passo 19.619. Il monitor campiona le righe complete ogni 10 s, registra avanzamento ogni 300 s, avvisa dopo 180 s di silenzio o quando la stima cumulativa, dopo 500 passi, supera il tempo rimasto. Un allarme può essere transitorio. Consultare stderr e `control/C0-39237/progress.jsonl`. Il monitor non termina i rank e non diagnostica un guasto del driver. Nessun altro braccio può partire da questa prova.
+-6. Richiesti primo aggiornamento verificato, O-A, O-C, profili dei quattro rank, stato di studente, EMA, ottimizzatore, RNG, coda, dose e prefisso delle metriche. Verificare snapshot pre-decay e checkpoint corrente, ricevuta PASSED, due copie e SHA dei file, archivio `$WORK/wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237`, sacct COMPLETED 0:0. Archiviare separatamente log, progress.jsonl, tempi e contabilità. La futura release dovrà riconoscere percorso, ID e binding sostitutivi dopo verifica, prima del 39.238. Nessun avanzamento implicito della vecchia release.
++5. Con lo stesso ambiente del login, `python3 scripts/release/c0_recovery.py first-update` controlla il vero passo 19.619. Il monitor campiona le righe complete ogni 10 s, registra avanzamento ogni 300 s, avvisa dopo 180 s di silenzio o quando la stima cumulativa, dopo 500 passi, supera il tempo rimasto. Un allarme può essere transitorio. Consultare stderr e `control/C0-39237/progress.jsonl`. Se dopo 45 minuti manca `input_check.json`, controllare SLURM e il log .err anche in assenza della ricevuta. Chiedere a Simone di valutare l’arresto se la preparazione resta bloccata o se in training mancano progressi per almeno 15 minuti, dopo due riscontri a 5 minuti di distanza senza avanzamento né salvataggio o validazione in corso. Il monitor non termina i rank e non diagnostica un guasto del driver. Nessun altro braccio può partire da questa prova.
++6. Richiesti primo aggiornamento verificato, O-A, O-C, profili dei quattro rank, stato di studente, EMA, ottimizzatore, RNG, coda, dose e prefisso delle metriche. Verificare snapshot pre-decay e checkpoint corrente, ricevuta PASSED, due copie e SHA dei file, archivio `$WORK/wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237`, sacct COMPLETED 0:0. Raccogliere separatamente i log, i tempi, la contabilità, `progress.jsonl`, `fixed_eval.jsonl`, `fixed_eval_set.json`, `origin_sessions.json`, `pose_panel.jsonl`, `pose_panel_set.json` e `pose_provenance.json`. Riportare la sequenza dei fatti, dalla posa a 19.618 del 17/12 alla decisione tecnica di recupero del 26/12, con la causa a monte ancora incerta. La futura release dovrà riconoscere percorso, ID e binding sostitutivi dopo verifica, prima del 39.238. Nessun avanzamento implicito della vecchia release.
+diff --git a/results/infra/contrastive_targets_20261118/c0_recovery_20261226/inventory.json b/results/infra/contrastive_targets_20261118/c0_recovery_20261226/inventory.json
+index 9f0350a5..4e46c7ac 100644
+--- a/results/infra/contrastive_targets_20261118/c0_recovery_20261226/inventory.json
++++ b/results/infra/contrastive_targets_20261118/c0_recovery_20261226/inventory.json
+@@ -235,8 +235,8 @@
+       "sha256": "db04634dc375b4239da0a30f5843c846414e9f09bf6745336b8b2e91a8ee0b7c"
+     },
+     "scripts/release/c0_recovery.py": {
+-      "bytes": 13935,
+-      "sha256": "60e0b07679b1de576931de2a28030246f2e1cabea89840545a4232b0da004d78"
++      "bytes": 13923,
++      "sha256": "cd5a75db1d1f2fa9d0d47b03a5535760c7fd6709590941bde57b36722d95671b"
+     },
+     "scripts/slurm/c0_recovery.sbatch": {
+       "bytes": 951,
+diff --git a/scripts/release/c0_recovery.py b/scripts/release/c0_recovery.py
+index b6af60ca..a83cedde 100644
+--- a/scripts/release/c0_recovery.py
++++ b/scripts/release/c0_recovery.py
+@@ -28,9 +28,9 @@ PARENT = "C0-19618"
+ PREVIOUS_ID = "CONTRAST-49K-C0-39237-20261216"
+ ARM, END = "C0", 39237
+ CELLS = ("checkout", CELL)
+-# SLURM uses local civil time. Both dates are in CET. First observed exposure
+-# to the 40-day threshold is 2026-12-29 00:02:28 CET, before any new reads.
+-DEADLINE = {"checkout": "2026-12-28T03:45:00", CELL: "2026-12-28T23:30:00"}
++# SLURM uses local civil time (CET). The 2026-12-27 stat census puts
++# the earliest input at 40 days since access on 2027-01-08 03:47:19 CET.
++DEADLINE = {"checkout": "2027-01-05T03:45:00", CELL: "2027-01-05T23:30:00"}
+ 
+ 
+ def latest_start(cell):
+diff --git a/tests/cpu/test_contrastive_c0_recovery.py b/tests/cpu/test_contrastive_c0_recovery.py
+index 51ea6577..661a57db 100644
+--- a/tests/cpu/test_contrastive_c0_recovery.py
++++ b/tests/cpu/test_contrastive_c0_recovery.py
+@@ -172,8 +172,8 @@ def test_reject_partial_population(key):
+         jobs.check_totals({**totals, key: totals[key] - 1})
+ 
+ 
+-@pytest.mark.parametrize("cell,latest", [("checkout", "2026-12-28T02:41:00+00:00"),
+-                                         (jobs.CELL, "2026-12-28T03:20:00+00:00")])
++@pytest.mark.parametrize("cell,latest", [("checkout", "2027-01-05T02:41:00+00:00"),
++                                         (jobs.CELL, "2027-01-05T03:20:00+00:00")])
+ def test_bounded_wait_and_walltime_before_exposure(cell, latest):
+     stamp = jobs.datetime.fromisoformat(latest).timestamp()
+     assert jobs.latest_start(cell) == stamp
