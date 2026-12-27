@@ -1,0 +1,29 @@
+# letture in sola lettura, 27/12/2026 19:42:56 CET
+## coda (solo job del progetto)
+421898|DELTA-train-start-20261217|boost_usr_prod|RUNNING|3:45:19|9:15:00|2026-12-27T15:57:37|None
+## contabilita'
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|2026-12-17T00:59:06|2026-12-17T10:12:00|33174
+426432|STORAGE-ARCHIVE-20261216-a1|COMPLETED|0:0|2026-12-26T21:34:22|2026-12-26T23:39:56|7534
+429667|STORAGE-ARCHIVE-FAST-20261216-a1|COMPLETED|0:0|2026-12-26T23:47:50|2026-12-27T00:01:08|798
+465234|STORAGE-C12-COPY-EMG-20261226-a1|COMPLETED|0:0|2026-12-27T16:45:26|2026-12-27T17:01:38|972
+466739|STORAGE-C12-COPY-POSE-20261226-a1|COMPLETED|0:0|2026-12-27T17:08:28|2026-12-27T17:09:48|80
+## prenotazioni
+StartTime=2026-07-22T18:17:48	EndTime=2027-07-22T18:17:48	NodeCnt=8	PartitionName=(null)	Flags=MAINT,SPEC_NODES
+StartTime=2026-12-14T14:38:37	EndTime=2027-01-13T14:38:37	NodeCnt=1	PartitionName=dcgp_usr_prod	Flags=MAINT,OVERLAP,IGNORE_JOBS,SPEC_NODES
+StartTime=2026-12-23T10:48:52	EndTime=2027-04-02T11:48:52	NodeCnt=204	PartitionName=dcgp_usr_prod	Flags=FLEX,IGNORE_JOBS,SPEC_NODES,MAGNETIC
+## saldo (ore locali)
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887
+## quota WORK (kB usati, limite)
+                1003024976  1073741824       0       - 1203270       0       0       -
+## destinazioni e ref di deploy
+ESISTE $WORK/wearusfm_campaigns/contrastive-c0-recovery-20261226
+assente $WORK/wearusfm_runs/archive/contrastive-c0-recovery-20261226
+assente $SCRATCH/wearusfm_runs/contrastive-c0-recovery-20261226
+ref: 1
+## sha256 di ricevute, audit e genitore
+a3cc268dd52fae5545c07ad9703198dda3b2cffdf8394ef476ac4169552c7cf4  archive/contrastive-extension-20261216/C0/39237/phase_receipt.json
+e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168  archive/contrastive_targets_long_20261203/C0/19618/phase_receipt.json
+59e7f58b95db3df3d2c4b0fd6d42b3eb404ea7a1976708cea3e16ebad4dba627  archive/contrastive_targets_long_20261203/C0/19618/summary.json
+19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58  archive/contrastive_targets_long_20261203/C0/19618/checkpoint.pt
+## fine 19:42:57

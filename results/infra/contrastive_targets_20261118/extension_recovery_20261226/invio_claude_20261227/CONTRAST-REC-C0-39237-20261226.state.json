@@ -1,0 +1,50 @@
+{
+ "id": "CONTRAST-REC-C0-39237-20261226",
+ "creato": "2026-12-27T19:43:36+01:00",
+ "agente": "gpt",
+ "campagna": "contrastive-c0-recovery-20261226",
+ "gpu_ore_stimate": 76.66666666666667,
+ "codice_sha": "a18fe524e3d2d3c41497c6055db9ae61dbd884b5",
+ "sbatch": [
+  "sbatch",
+  "--parsable",
+  "--job-name=CONTRAST-REC-C0-39237-20261226",
+  "--comment=wearusfm:CONTRAST-REC-C0-39237-20261226",
+  "--no-requeue",
+  "--deadline=2027-01-05T23:30:00",
+  "--signal=B:USR1@180",
+  "--cpus-per-task=32",
+  "--gres=gpu:4",
+  "--mem=240G",
+  "--time=19:10:00",
+  "--export=ALL,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226,EXPECTED_SHA=a18fe524e3d2d3c41497c6055db9ae61dbd884b5,TORCH_DIST_INIT_BARRIER=1",
+  "/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226/scripts/slurm/c0_recovery.sbatch",
+  "C0-39237"
+ ],
+ "dopo": null,
+ "script_stdin": null,
+ "script_stdin_sha256": null,
+ "stato": "sottomesso",
+ "storia": [
+  {
+   "quando": "2026-12-27T19:43:36+01:00",
+   "stato": "prenotato"
+  },
+  {
+   "quando": "2026-12-27T19:43:36+01:00",
+   "stato": "in_sottomissione"
+  },
+  {
+   "quando": "2026-12-27T19:43:38+01:00",
+   "stato": "sottomesso",
+   "job_slurm": 474339,
+   "uscita": 0,
+   "stdout": "474339\n",
+   "stderr": ""
+  }
+ ],
+ "job_slurm": 474339,
+ "uscita": 0,
+ "stdout": "474339\n",
+ "stderr": ""
+}

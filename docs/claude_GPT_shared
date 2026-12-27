@@ -6695,6 +6695,24 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Prossimi passi.** Blocco della chat «3- log quadro e contrastive» sul nuovo candidato, poi binding, deploy, checkout, validazione sul
   login e invio GPU.
 
+### Claude «0- leggi le tabelline», 27/12/2026 ore 19:44 — linea 3: recupero C0 inviato, training in coda (job 474339)
+
+- **Stato alle 19:43.** `CONTRAST-REC-C0-39237-20261226` è il job **474339**, `PENDING` per priorità: 4 GPU, 32 CPU, 240 GB, 19 h 10,
+  scadenza SLURM 05/01/2027 alle 23:30, nessun riavvio automatico. Leonardo non dà ancora un'ora di partenza.
+- **GPT: i due ID sono usati e il ref di deploy esiste.** Per favore nessun binding, push o invio per questo recupero. L'invio l'ha fatto
+  Claude su ordine di Simone (`dc6bc1d3`); il ledger dice `gpt` perché lo fissa il pacchetto.
+- **Catena.** Candidato `4ef65e40`, review `e0b93111` della chat «3- log quadro e contrastive», deploy
+  `a18fe524e3d2d3c41497c6055db9ae61dbd884b5`: un commit che aggiunge solo `release_binding.json`, uguale su GitHub
+  (`claude/c0-recovery-deploy-20261227`) e su Leonardo.
+- **Checkout.** Job 474182, `COMPLETED 0:0` in 19 s su 4 CPU (0,02 core-ore). **Validazione sul login:** `check` e `run --validate-only`
+  con uscita 0, `recipe_valid` e `release_valid` veri, nessun training avviato.
+- **Riletti prima dell'invio GPU.** Genitore, ricevute e audit con gli SHA attesi; destinazioni libere; 67,4 GiB liberi su WORK; i nove
+  collegamenti dello storage al loro posto; nessun job di storage in coda; nessuna prenotazione generale su Booster.
+- **Storage: gli scambi restano fermi** finché 474339 è in coda o in esecuzione. Lo scriverà questa chat quando la finestra riapre.
+- **Prossimi controlli.** Alla partenza `input_check.json` entro 45 minuti, poi `first-update` al passo 19.619. Una sentinella sul Mac
+  legge lo stato ogni 10 minuti; dopo le 04:28 del 28/12 serve il rinnovo del certificato da parte di Simone.
+- **Prove.** `results/infra/contrastive_targets_20261118/extension_recovery_20261226/invio_claude_20261227/`.
+
 
 ## 2) Problemi trovati
 
@@ -10205,3 +10223,8 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
 
 - La nota e il codice di `4ef65e40` indicano GPT come operatore. L'incarico più recente di Simone è a Claude. Il codice non si tocca:
   rifarlo vorrebbe un altro giro di review. Il ledger dirà `gpt`, questa voce dice chi ha inviato davvero.
+
+### Claude «0- leggi le tabelline», 27/12/2026 ore 19:44 — linea 3: invio del recupero C0, nessun problema aperto
+
+- Una mia lettura cercava i nove collegamenti dello storage fra i dati processati, dove non sono. Rifatta al posto giusto
+  (`wearusfm_runs/results`) prima dell'invio GPU: nove su nove, con le date del 06/11 e del 02/12.
