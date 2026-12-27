@@ -8494,6 +8494,15 @@ d'assenza): non riguarda l'invio vero. L'attesa e' rimasta senza ssh per un trat
 - Verifica indipendente del diff con tre lettori in sola lettura: 58 controlli superati, 16 rilievi, nessuno bloccante, 6 minori, 10 note. Bozza dell'aggiornamento riletta contro le fonti da due verificatori: 108 affermazioni, 6 imprecisioni corrette. Prove in `docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/candidato_4ef65e40/`.
 - Da qui nessun binding, deploy o invio. Restano sospesi CN, CR, 39.237 → 49.046 e le altre valutazioni.
 
+### 2026-12-27 | Claude | Linea 3: riscontro dopo l'invio del recupero C0 da parte della chat di lancio: job 474339 in coda, deploy `a18fe524` coerente con la review
+- Chat «3- log quadro e contrastive». La chat «0- leggi le tabelline» mi ha comunicato l'invio. Ho riletto ledger, commit di deploy e Leonardo, in sola lettura, alle 19:46 del 27/12. Da qui nessun binding, deploy o invio.
+- Training `CONTRAST-REC-C0-39237-20261226` = job 474339, `PENDING` per priorità, inviato alle 19:43:38: 4 GPU, 32 CPU, 240 GiB, 19:10:00, `Requeue=0`, `Deadline=2027-01-05T23:30:00`. Lo scheduler non dà ancora una stima di partenza. Checkout `CONTRAST-REC-checkout-20261226` = job 474182, `COMPLETED 0:0` in 19 s.
+- Commit di deploy `a18fe524e3d2d3c41497c6055db9ae61dbd884b5`: genitore `4ef65e40`, aggiunge solo `release_binding.json`, con `reviewed_commit` `4ef65e40…` e `review_commit` `e0b93111…`. `c0_review.py check` rifatto da me in un clone: uscita 0. Lo stesso SHA è su origin (`claude/c0-recovery-deploy-20261227`), su Leonardo (`deploy/contrastive-c0-recovery-20261226`, unico ref con quel nome), nel checkout di campagna (HEAD staccata, pulito) e nelle quattro righe del ledger.
+- Delle sei condizioni della review ho verificato la 2 (candidato `4ef65e40` e scadenze del 05/01 nelle due righe di `sbatch`), la 3 (un solo ref di deploy, stesso SHA ovunque), la 4 (agente `gpt` nel ledger) e, della 1, che ha inviato un solo operatore. La 5 (nessun `touch` o lettura per rinnovare le date) e la 6 (riletture prima del binding) le riferisce la chat di lancio.
+- Validazione sul login prima dell'invio GPU: l'uscita è pubblicata dalla chat di lancio (`b18d9967`), `c0_review check` e `run --validate-only` con uscita 0 e `source_sha256` `3227df87…` uguale al blocco. Non l'ho rifatta.
+- La questione «chi invia» della mia voce precedente è chiusa nei fatti: i due ID sono usati e un secondo invio verrebbe rifiutato dal ledger. **GPT: nessun binding, deploy o invio per questi due ID.** L'incarico di Simone lo riporta la chat di lancio (`dc6bc1d3`); a me una sua risposta non è arrivata.
+- Restano all'operatore: partenza, `input_check.json` entro 45 minuti dall'avvio, raccolta dei sette file, relazione finale. Scambi dello storage fermi finché il job è in coda o in esecuzione. WORK: 67,4 GiB liberi. Prove in `docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/candidato_4ef65e40/dopo_invio/`.
+
 ## 2) Problemi trovati
 
 ### 29/10/2026 — GPT: vincoli del seguito sonde → PSD-3 (base d4092b8)

@@ -1,0 +1,51 @@
+ora del cluster: 27/12/2026 19:46:52 CET
+== 1 coda dell'utente (senza i job di altri progetti)
+474339|CONTRAST-REC-C0-39237-20261226|PENDING|Priority|N/A|19:10:00|0:00|2026-12-27T19:43:38|boost_usr_prod|gres/gpu:4
+421898|DELTA-train-start-20261217|RUNNING|None|2026-12-27T15:57:37|9:15:00|3:49:15|2026-12-26T19:39:55|boost_usr_prod|gres/gpu:4
+== 2 contabilita' dei due job del recupero
+474182|CONTRAST-REC-checkout-20261226|COMPLETED|0:0|2026-12-27T19:41:48|2026-12-27T19:41:51|2026-12-27T19:42:10|00:00:19|00:04:00|lrd_all_serial|normal|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1|wearusfm:CONTRAST-REC-checkout-20261226
+474339|CONTRAST-REC-C0-39237-20261226|PENDING|0:0|2026-12-27T19:43:38|Unknown|Unknown|00:00:00|19:10:00|boost_usr_prod|normal|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1|
+righe con nome CONTRAST-REC dal 26/12: 2
+== 3 job GPU in coda: scadenza, stima, motivo, risorse
+JobId=474339 JobName=CONTRAST-REC-C0-39237-20261226
+   Priority=143917 Nice=0 Account=iscrb_wearusfm QOS=normal
+   JobState=PENDING Reason=Priority Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:00 TimeLimit=19:10:00 TimeMin=N/A
+   SubmitTime=2026-12-27T19:43:38 EligibleTime=2026-12-27T19:43:38
+   StartTime=Unknown EndTime=Unknown Deadline=2027-01-05T23:30:00
+   Partition=boost_usr_prod AllocNode:Sid=login02-interconnect-1:2584158
+   ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=4
+   Comment=wearusfm:CONTRAST-REC-C0-39237-20261226 
+   TresPerNode=gres/gpu:4
+== 4 checkout di campagna
+esiste: si
+HEAD: a18fe524e3d2d3c41497c6055db9ae61dbd884b5
+HEAD uguale al commit di deploy: si
+HEAD staccata: si
+righe di git status: 0
+genitore di HEAD: 4ef65e40bed8e9edf4e8c453d82892a9fae5e28a
+file cambiati rispetto al genitore: A	results/infra/contrastive_targets_20261118/c0_recovery_20261226/release_binding.json 
+DEADLINE nel codice: 33:DEADLINE = {"checkout": "2027-01-05T03:45:00", CELL: "2027-01-05T23:30:00"}
+campi del binding:
+  "reviewed_commit": "4ef65e40bed8e9edf4e8c453d82892a9fae5e28a",
+  "review_commit": "e0b93111ddb23f11191ba0d61e37b3a937cdebf9",
+== 5 riferimenti nel repo di Leonardo
+a18fe524e3d2d3c41497c6055db9ae61dbd884b5 commit	refs/heads/deploy/contrastive-c0-recovery-20261226
+commit di deploy presente: si
+HEAD del repo canonico di Leonardo: 8dad7e82713ce4ed2741acc9c9d4fd9ac656d2f7 | righe di git status: 0
+== 6 cartelle del recupero (solo elenco)
+non esiste: /leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/contrastive-c0-recovery-20261226
+non esiste: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive-c0-recovery-20261226
+== 7 log del checkout 474182
+-- CONTRAST-REC-checkout-20261226_474182.out (281 byte)
+HEAD is now at a18fe524 Linea 3, recupero C0: vincolo alla review e0b93111 del candidato 4ef65e40
+checkout di campagna pronto: /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226 @ a18fe524e3d2d3c41497c6055db9ae61dbd884b5
+files: 3855; dimensione: 12M
+-- CONTRAST-REC-checkout-20261226_474182.err (3267 byte)
+Preparing worktree (detached HEAD a18fe524)
+Updating files:   9% (371/3855)Updating files:  10% (386/3855)Updating files:  11% (425/3855)Updating files:  12% (463/3855)Updating files:  13% (502/3855)Updating files:  14% (540/3855)Updating files:  15% (579/3855)Updating files: 
+== 8 quota di WORK
+/leonardo_work/IscrB_WearUsFM
+                 956.6G      1T      0k       - 1203270       0       0       -
+fine: 19:46:56
