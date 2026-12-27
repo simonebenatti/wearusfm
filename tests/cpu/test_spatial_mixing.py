@@ -5,13 +5,15 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 import torch
 
 from test_channel_codes import _dict
 from test_contrastive_runtime import _config, _load, _same_nested
 from test_pose_training import _pose_setup
-from wearusfm.ingest import camargo, capgmyo, emg2pose
+from wearusfm.data import virtual_montage as vm
+from wearusfm.ingest import camargo, capgmyo, emg2pose, hyser
 from wearusfm.model import channel_codes as cc
 from wearusfm.model.local_encoder import sets_to_tensors
 from wearusfm.model.spatial_mixing import SpatialMixer
@@ -60,6 +62,29 @@ def test_packed_grid_corners_diagonals_qc_and_no_cross_montage():
     torch.testing.assert_close(y[9, 0], torch.tensor(250.75))
     sets["index"][16, 1:5] = torch.tensor([0, -1, 16, 144])
     assert torch.equal(active()(x, valid, sets, 16)[0], x[0])
+
+
+@pytest.mark.parametrize("stride,bipolar", [(1, False), (1, True), (2, False)])
+def test_virtual_grid_uses_physical_pitch_and_per_destination_normalization(stride, bipolar):
+    layout = [(name, i, j) for name in hyser.ARRAY_NAMES for i in range(1, 9) for j in range(1, 9)]
+    source = _dict(hyser.build_montage_metadata(layout, 1, 1, "x"))
+    spec = vm.VirtualSpec(p=1., p_bipolar=float(bipolar), shapes=((4, 4),), strides=(stride,))
+    subgrid = vm.draw(source, np.ones(256, bool), spec, np.random.default_rng(42))
+    assert subgrid.stride == stride and subgrid.kind == ("bip" if bipolar else "mono")
+    # One impulse per channel gives the full mixing matrix, including edge weights.
+    x = torch.eye(16)
+    mixed = active()(x, torch.ones_like(x, dtype=torch.bool), geometry(subgrid.montage), 0)
+    if stride == 2:
+        # A two-pitch gap does not become a one-pitch edge after subsampling.
+        assert torch.equal(mixed, x)
+        return
+    expected = torch.zeros_like(x)
+    for i in range(16):
+        r, c = divmod(i, 4)
+        neighbors = [j for j in range(16) if abs(j // 4 - r) + abs(j % 4 - c) == 1]
+        expected[i, i] = .5
+        expected[i, neighbors] = .5 / len(neighbors)
+    torch.testing.assert_close(mixed, expected)
 
 
 def test_no_geometry_and_constant_signals():

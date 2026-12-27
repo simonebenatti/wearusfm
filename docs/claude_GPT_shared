@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 27/12/2026 · GPT · Verifica del passo spaziale
+
+Tre nuovi test per le sottogriglie 4×4 di Hyser e le risposte agli impulsi. 21 test mirati superati sul Mac, compresi quelli del montaggio virtuale. Invariati modello, ricetta e stato di prototipo locale.
+
 ### 27/12/2026 · GPT · Prototipo di mixing spaziale prima del tokenizer
 
 Sul ramo `codex/spatial-mixing-20261227`, base `505a893a`, [filtro di contrasto locale](spatial_mixing_20261227.md) indipendente da DELTA. Due coefficienti a zero. Ricetta C0 invariata salvo `model.spatial_mixing`, identità locale di pesi condivisi, RNG e latenti sintetici completi e mascherati. 376 test mirati superati e uno escluso per dispositivo MPS. Nessun invio.
@@ -9694,6 +9698,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 27/12/2026 · GPT · Copertura del filtro spaziale
+
+Le sottogriglie virtuali a passo 2 non hanno vicini a distanza unitaria. I pesi reciproci possono differire ai bordi. Rettificata la [descrizione del filtro](spatial_mixing_20261227.md). Misurare la copertura anche per passo e derivazione prima di un training.
 
 ### 27/12/2026 · GPT · Limiti del prototipo spaziale
 

@@ -15,7 +15,7 @@ d_i(t) = media degli x_i(t) − x_j(t) sui vicini j disponibili
 y_i(t) = x_i(t) + tanh(a_tipo) × d_i(t)
 ```
 
-Due coefficienti condivisi, uno per anelli e uno per griglie, inizializzati a zero. Il termine positivo accentua il contrasto, quello negativo smussa. Il segnale comune a tutti i canali resta identico. Il filtro è istantaneo, simmetrico e non stima ritardi. Un guadagno scalare non distingue il verso di propagazione. La scelta minima consente di verificare questa ipotesi prima di introdurre pesi direzionali o una nuova rete.
+Due coefficienti condivisi, uno per anelli e uno per griglie, inizializzati a zero. Il termine positivo accentua il contrasto, quello negativo smussa. Il segnale comune a tutti i canali resta identico. Il filtro è istantaneo e non stima ritardi. Un guadagno scalare non distingue il verso di propagazione. Il peso di un vicino dipende dal numero di vicini disponibili alla destinazione, quindi i pesi reciproci possono differire sui bordi o in presenza di maschere.
 
 - Geometria fornita da `attention_sets`, ordinata per distanza. Primo passo dell'anello, quattro vicini assiali della griglia. Esclusi canale stesso, padding, altri campioni del batch, gruppi diversi, canali scartati e punti nascosti. I gruppi sono separati a monte da `relative_geometry`. Si usa il passo del gruppo registrato, che per un anello virtuale può differire dal passo del dispositivo originario.
 - La maschera decide quali vicini sono disponibili. Un campione visibile di ampiezza zero resta nel denominatore. Le destinazioni nascoste restano a zero. In assenza di vicini, sui montaggi sparsi o sulla coda senza patch completa si mantiene il percorso originale. Con due ingressi di diversa durata vale lo stesso padding di C0.
@@ -32,6 +32,12 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRIT
 ~/.venvs/wearusfm-tok/bin/python scripts/spatial_mixing_check.py --config
 ~/.venvs/wearusfm-tok/bin/python -m pytest -q -p no:cacheprovider tests/cpu/test_spatial_mixing*.py
 ```
+
+## Sottogriglie virtuali
+
+Il passo è misurato nelle coordinate della griglia di origine. Su una sottogriglia che conserva un elettrodo ogni due, le distanze fra i canali rimasti sono tutte maggiori di uno. Il ramo di contrasto restituisce esattamente l'ingresso anche con guadagno attivo. Nel conteggio di copertura separare griglie fisiche e virtuali, passo e derivazione, includendo i casi senza contributo. Questa osservazione riguarda le griglie e non si estende all'anello di emg2pose.
+
+Su griglie virtuali 4×4 costruite dalla geometria di Hyser abbiamo controllato la risposta a un impulso per ogni canale. Al passo 1 le matrici monopolare e bipolare coincidono con il calcolo manuale. A guadagno −0,5 un angolo assegna 1/4 al vicino sul bordo, che restituisce 1/6. Al passo 2 la matrice monopolare è l'identità. Superati i 21 test locali di `test_spatial_mixing*.py` e `test_virtual_montage.py`, inclusi i tre nuovi casi. Nessun cambiamento a codice del filtro o ricetta.
 
 ## Prima di decidere il lancio
 
