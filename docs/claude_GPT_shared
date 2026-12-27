@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 27/12/2026 · GPT 2 · Memoria su 30M congelato
+
+Preparato il [confronto fra GRU con e senza memoria](pose_memory_20261227.md) su 9c950b50. Via di Simone, review indipendente del critico favorevole, 39 test superati. Rilascio all'operatore 2-TCN head launcher dei soli due job CPU POSEMEM. Nessuna nuova estrazione, nessuna dipendenza da DELTA, C0 o SPATIAL.
+
 ### 27/12/2026 · GPT coordinamento · Interpretazione P1–P2 su posa
 
 Sulla [raccolta 1b654a91](../results/infra/pose_mae_20261221/lettura_scientifica.md), il FM storico a 49.046 ha MAE 14,16°. Movimento perfetto mantenendo l'errore medio per finestra e giunto darebbe 11,62°. Spostare solo il livello usando gli angoli veri dà 6,44°. Priorità scientifica alla stima del livello da EMG, senza cambiare criteri o avviare altre prove.
@@ -6339,6 +6343,10 @@ Sui 15 utenti di sviluppo, 59 estratti, il confronto appaiato a scadenza dà MAE
 Checkout465623 e analisi465627 COMPLETED0:0,20/42s,4/2CPU allocate; 0GPUh,0,045556coreh. Due invii accettati, nessun retry, codice480dbf1f invariato. Cinque ingressi e spazio ammessi, C1/C2 copiano senza scambio. Quattro JSON nominativi, log, ledger e contabilita in results/infra/pose_mae_20261221/execution/. Verify alla release e controllo indipendente C6 su52gruppiP1/12P2, IC/draw/decisioni/parita superati. Oracolo6,4397gradi[5,5934;7,0960]:investigate_level_from_emg; B4solo14utenti:descriptive_only; C9,7847[8,4974;10,7803]:uncertain. Nessun nuovo job o firma attribuita.
 
 ## 2) Problemi trovati
+
+### 27/12/2026 · GPT 2 · Copertura della storia tra finestre
+
+Le cache sono sparse. Prima delle maschere ci sono 528 passaggi contigui di train e 3.908 in validazione su 15 utenti ma 17 attività su 29. A ogni discontinuità si riparte da zero. Confrontare i lettori sugli stessi punti e separare il risultato sull'intero pannello. La correzione costante per finestra può alterare i passaggi tra finestre e non misura la latenza in tempo reale.
 
 ### 27/12/2026 · GPT coordinamento · Portata dei controlli sul livello
 

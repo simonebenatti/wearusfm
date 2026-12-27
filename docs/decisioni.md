@@ -7132,3 +7132,9 @@ Nessuna nuova decisione scientifica: risultati diagnostici sul pannello misto, c
 ## 27/12/2026 · Posa · Esito dei criteri diagnostici P2
 
 La [lettura della raccolta 1b654a91](../results/infra/pose_mae_20261221/lettura_scientifica.md) conferma l'indicazione di indagare il livello da EMG. B4 rimane descrittivo per copertura e C incerto rispetto a 10°. Resta A senza calibrazione né posa iniziale. Questa lettura non modifica i criteri DELTA e non rilascia nuovi job.
+
+## 27/12/2026 · Linea 2, punto 4 · Memoria tra finestre
+
+Simone autorizza preparazione e lancio in parallelo al lavoro sul mixing spaziale. [Protocollo](pose_memory_20261227.md) congelato prima degli esiti e [review favorevole del critico](reviews/critico_pose_memory_20261227.md) su 9c950b50. Rilascio dei soli POSEMEM-checkout-20261227 e POSEMEM-analysis-20261227 con dipendenza afterok, operatore unico 2-TCN head launcher. Tetto 2 ore CPU richieste, 2,30 con tolleranza, zero GPU. Alle 19:32 CET circa 67,8 GiB liberi su WORK, riserve 10 DELTA, 10 linea 3, 5 CE19, 0,25 per la sonda. Ricontrollare prima degli invii, mantenere 40 GiB liberi.
+
+Il 30M T100-G a 49.046 resta congelato. Confronto primario fra due GRU da 40.788 parametri con e senza storia. Δ MAE appaiato sulle finestre con precedente contigua, soglia −0,30° e controlli sugli IC95% come da protocollo. Valutazione di sviluppo, un solo seme. Il punto 4 riguarda esclusivamente la memoria e non rilascia altri training.
