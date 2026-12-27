@@ -172,8 +172,8 @@ def test_reject_partial_population(key):
         jobs.check_totals({**totals, key: totals[key] - 1})
 
 
-@pytest.mark.parametrize("cell,latest", [("checkout", "2026-12-28T02:41:00+00:00"),
-                                         (jobs.CELL, "2026-12-28T03:20:00+00:00")])
+@pytest.mark.parametrize("cell,latest", [("checkout", "2027-01-05T02:41:00+00:00"),
+                                         (jobs.CELL, "2027-01-05T03:20:00+00:00")])
 def test_bounded_wait_and_walltime_before_exposure(cell, latest):
     stamp = jobs.datetime.fromisoformat(latest).timestamp()
     assert jobs.latest_start(cell) == stamp

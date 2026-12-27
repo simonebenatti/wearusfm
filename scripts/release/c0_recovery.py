@@ -28,9 +28,9 @@ PARENT = "C0-19618"
 PREVIOUS_ID = "CONTRAST-49K-C0-39237-20261216"
 ARM, END = "C0", 39237
 CELLS = ("checkout", CELL)
-# SLURM uses local civil time. Both dates are in CET. First observed exposure
-# to the 40-day threshold is 2026-12-29 00:02:28 CET, before any new reads.
-DEADLINE = {"checkout": "2026-12-28T03:45:00", CELL: "2026-12-28T23:30:00"}
+# SLURM uses local civil time (CET). The 2026-12-27 stat census puts
+# the earliest input at 40 days since access on 2027-01-08 03:47:19 CET.
+DEADLINE = {"checkout": "2027-01-05T03:45:00", CELL: "2027-01-05T23:30:00"}
 
 
 def latest_start(cell):
