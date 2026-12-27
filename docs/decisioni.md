@@ -7138,3 +7138,9 @@ La [lettura della raccolta 1b654a91](../results/infra/pose_mae_20261221/lettura_
 Simone autorizza preparazione e lancio in parallelo al lavoro sul mixing spaziale. [Protocollo](pose_memory_20261227.md) congelato prima degli esiti e [review favorevole del critico](reviews/critico_pose_memory_20261227.md) su 9c950b50. Rilascio dei soli POSEMEM-checkout-20261227 e POSEMEM-analysis-20261227 con dipendenza afterok, operatore unico 2-TCN head launcher. Tetto 2 ore CPU richieste, 2,30 con tolleranza, zero GPU. Alle 19:32 CET circa 67,8 GiB liberi su WORK, riserve 10 DELTA, 10 linea 3, 5 CE19, 0,25 per la sonda. Ricontrollare prima degli invii, mantenere 40 GiB liberi.
 
 Il 30M T100-G a 49.046 resta congelato. Confronto primario fra due GRU da 40.788 parametri con e senza storia. Δ MAE appaiato sulle finestre con precedente contigua, soglia −0,30° e controlli sugli IC95% come da protocollo. Valutazione di sviluppo, un solo seme. Il punto 4 riguarda esclusivamente la memoria e non rilascia altri training.
+
+## 27/12/2026 · Linea 2 · Memoria tra finestre, raccolta verificata
+
+[Esiti e controlli](../results/infra/pose_memory_20261227/execution/README.md) sul rilascio `8512e9a8`. Checkout 473961 e analisi 473964 COMPLETED 0:0 con afterok e zero ripartenze. Consumo 0,066111 core-ore su 2 richieste, zero GPU. Verificati ricevuta e quattro JSON, parità con P1, bootstrap e impronta dei pesi su WORK.
+
+Esito `worse_than_reset` secondo la regola fissata. Sulle 3.370 finestre con storia valutabili dei 15 utenti, memoria 14,721°, reset 14,324°, differenza +0,397° con IC95% da +0,235° a +0,557°. Anche contro off e testa originale l'errore aumenta, rispettivamente di 0,297° e 1,082°. Ai passaggi di 325 ms recupera 0,210° rispetto a reset ma resta 0,938° sopra la testa originale. Nessuna promozione. Risultato circoscritto alla sonda offline e al supporto di sviluppo, nessun altro invio.

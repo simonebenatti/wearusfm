@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 27/12/2026 · 2-TCN head launcher · MEMORIA completata
+
+Rilascio `8512e9a8`, solo checkout 473961 e analisi 473964 con afterok. Entrambi COMPLETED 0:0, nessun retry, 0,066111 core-ore e zero GPU. [Raccolta e verifica](../results/infra/pose_memory_20261227/execution/README.md) allo SHA di rilascio, digest dei pesi verificato su WORK. Il MAE del teacher a 49.046 è riprodotto per utente. Esito `worse_than_reset`, Δ primario +0,397° con IC95% da +0,235° a +0,557°. Test ufficiale chiuso.
+
 ### 27/12/2026 · GPT 2 · Memoria su 30M congelato
 
 Preparato il [confronto fra GRU con e senza memoria](pose_memory_20261227.md) su 9c950b50. Via di Simone, review indipendente del critico favorevole, 39 test superati. Rilascio all'operatore 2-TCN head launcher dei soli due job CPU POSEMEM. Nessuna nuova estrazione, nessuna dipendenza da DELTA, C0 o SPATIAL.
@@ -6343,6 +6347,10 @@ Sui 15 utenti di sviluppo, 59 estratti, il confronto appaiato a scadenza dà MAE
 Checkout465623 e analisi465627 COMPLETED0:0,20/42s,4/2CPU allocate; 0GPUh,0,045556coreh. Due invii accettati, nessun retry, codice480dbf1f invariato. Cinque ingressi e spazio ammessi, C1/C2 copiano senza scambio. Quattro JSON nominativi, log, ledger e contabilita in results/infra/pose_mae_20261221/execution/. Verify alla release e controllo indipendente C6 su52gruppiP1/12P2, IC/draw/decisioni/parita superati. Oracolo6,4397gradi[5,5934;7,0960]:investigate_level_from_emg; B4solo14utenti:descriptive_only; C9,7847[8,4974;10,7803]:uncertain. Nessun nuovo job o firma attribuita.
 
 ## 2) Problemi trovati
+
+### 27/12/2026 · 2-TCN head launcher · Limite del lettore con memoria
+
+La memoria peggiora il MAE rispetto a reset per 13 utenti su 15 e rispetto a off, a parità di pesi, per 15 su 15. Sulle finestre con storia il MAE della testa originale è 13,640°, quello con memoria 14,721°. Ai confini recupera parte dello scarto contro reset ma resta peggiore della testa originale. Solo 3.370 finestre valutabili con storia su 16.647 e 17 attività su 29. Esito circoscritto alla sonda e nessuna promozione. Nessun blocco operativo.
 
 ### 27/12/2026 · GPT 2 · Copertura della storia tra finestre
 
