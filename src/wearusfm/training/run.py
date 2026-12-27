@@ -309,6 +309,8 @@ def config_to_dict(cfg: RunConfig) -> dict:
     if not cfg.model.temporal_delta:
         # Keep the exact serialized recipes of the frozen control and older runs.
         del value["model"]["temporal_delta"]
+    if not cfg.model.spatial_mixing:
+        del value["model"]["spatial_mixing"]
     if value["contrastive"] is None:
         del value["contrastive"]
     return json.loads(json.dumps(value, default=list))

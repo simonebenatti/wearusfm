@@ -23,12 +23,13 @@ import torch
 from torch import nn
 
 from wearusfm.model.frontend import ContinuousKernelFrontEnd
+from wearusfm.model.spatial_mixing import SpatialMixer
 
 
 class PatchTokenizer(nn.Module):
     def __init__(self, dim: int, frontend: ContinuousKernelFrontEnd | None = None, *,
                  tokenizer_activation: str = "identity", tokenizer_logsquare: bool = False,
-                 tokenizer_logsquare_eps: float = 1e-3, **frontend_kwargs):
+                 tokenizer_logsquare_eps: float = 1e-3, spatial_mixing: bool = False, **frontend_kwargs):
         super().__init__()
         if not isinstance(tokenizer_activation, str) or tokenizer_activation not in ("identity", "gelu"):
             raise ValueError("tokenizer_activation deve essere identity o gelu")
@@ -36,6 +37,7 @@ class PatchTokenizer(nn.Module):
         self.tokenizer_activation = tokenizer_activation
         self.tokenizer_logsquare = tokenizer_logsquare
         self.tokenizer_logsquare_eps = float(tokenizer_logsquare_eps)
+        self.spatial_mixer = SpatialMixer() if spatial_mixing else None
         self.frontend = frontend if frontend is not None else ContinuousKernelFrontEnd(**frontend_kwargs)
         self.proj = nn.Linear(self.frontend.d_out, dim)
         # Equivalent to [W_linear,W_log] @ [x,log(eps+x²)] + bias. Separate

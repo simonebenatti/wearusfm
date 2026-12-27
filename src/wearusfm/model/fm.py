@@ -73,10 +73,15 @@ class FMConfig:
     tokenizer_logsquare: bool = False
     tokenizer_logsquare_eps: float = 1e-3
     temporal_delta: bool = False  # residual Conv1d on consecutive Perceiver increments
+    spatial_mixing: bool = False  # signed local contrast in raw EMG
 
     def __post_init__(self) -> None:
         if not isinstance(self.temporal_delta, bool):
             raise ValueError("temporal_delta deve essere bool")
+        if type(self.spatial_mixing) is not bool:
+            raise ValueError("spatial_mixing deve essere bool")
+        if self.spatial_mixing and self.temporal_delta:
+            raise ValueError("spatial_mixing e temporal_delta sono prove separate")
         if not isinstance(self.tokenizer_activation, str) or self.tokenizer_activation not in ("identity", "gelu"):
             raise ValueError("tokenizer_activation deve essere identity o gelu")
         validate_logsquare(self.tokenizer_logsquare, self.tokenizer_logsquare_eps, self.tokenizer_activation)
@@ -142,6 +147,16 @@ class Encoded:
     visible: torch.Tensor  # (C_tot, P) token visti dal modello
 
 
+def _sample_mask(x, f, vis, patch_s):
+    # Same float64 boundaries as the frontend. FP32 can expose a hidden sample.
+    bounds = torch.from_numpy(np.ceil(np.arange(vis.shape[1] + 1) * patch_s * f - 1e-9).astype(np.int64)).to(x.device)
+    patch_of = torch.searchsorted(bounds, torch.arange(x.shape[-1], device=x.device), right=True) - 1
+    in_patch = patch_of < vis.shape[1]
+    keep = torch.ones_like(x, dtype=torch.bool)
+    keep[:, in_patch] = vis[:, patch_of[in_patch]]
+    return keep
+
+
 def zero_hidden_samples(signals: list[torch.Tensor], fs: list[float], visible: torch.Tensor, counts: list[int], patch_s: float) -> list[torch.Tensor]:
     """Azzera i campioni grezzi delle patch nascoste, canale per canale: patch p = campioni [ceil(p*patch*fs), ceil((p+1)*patch*fs)), la stessa
     griglia del front-end (ancorata al primo campione)."""
@@ -149,15 +164,7 @@ def zero_hidden_samples(signals: list[torch.Tensor], fs: list[float], visible: t
     for x, f, c in zip(signals, fs, counts):
         vis = visible[a:a + c]
         a += c
-        n = x.shape[-1]
-        # inizio delle patch 0..P (l'ultimo = fine della P-1), in float64 con la stessa espressione del front-end (`frontend.py`): in float32
-        # l'1e-9 si perdeva e il confine si spostava di un campione in ~20% delle patch a 2 kHz (un campione nascosto restava visibile)
-        bounds = torch.from_numpy(np.ceil(np.arange(vis.shape[1] + 1) * patch_s * f - 1e-9).astype(np.int64)).to(x.device)
-        # patch di ogni campione; i campioni oltre l'ultima patch (resto finale) restano come sono
-        patch_of = torch.searchsorted(bounds, torch.arange(n, device=x.device), right=True) - 1
-        in_patch = patch_of < vis.shape[1]
-        keep = torch.ones(c, n, dtype=torch.bool, device=x.device)
-        keep[:, in_patch] = vis[:, patch_of[in_patch]]
+        keep = _sample_mask(x, f, vis, patch_s)
         out.append(x * keep.to(x.dtype))
     return out
 
@@ -169,6 +176,7 @@ class WearUsFM(nn.Module):
         from wearusfm.model.frontend import window_kwargs
 
         self.tokenizer = PatchTokenizer(cfg.dim, tokenizer_activation=cfg.tokenizer_activation,
+                                        spatial_mixing=cfg.spatial_mixing,
                                         tokenizer_logsquare=cfg.tokenizer_logsquare,
                                         tokenizer_logsquare_eps=cfg.tokenizer_logsquare_eps,
                                         patch_ms=cfg.patch_ms, **window_kwargs(cfg.patch_ms, cfg.window_ms))
@@ -204,9 +212,29 @@ class WearUsFM(nn.Module):
     def n_patches(self, inp: ModelInputs) -> int:
         return max(int(math.floor(x.shape[-1] / f / self.tokenizer.patch_s + 1e-9)) for x, f in zip(inp.signals, inp.fs))
 
+    def _spatial_inputs(self, inp: ModelInputs, visible: torch.Tensor | None) -> list[torch.Tensor]:
+        signals, offset = [], 0
+        patch_s = self.tokenizer.patch_s
+        for x, fs, count in zip(inp.signals, inp.fs, inp.counts, strict=True):
+            rows = slice(offset, offset + count)
+            # Do not extend spatial mixing into a final incomplete patch.
+            patches = math.floor(x.shape[-1] / fs / patch_s + 1e-9)
+            end = math.ceil(patches * patch_s * fs - 1e-9)
+            available = inp.qc_valid[rows, None].expand_as(x)
+            if visible is not None:
+                keep = _sample_mask(x, fs, visible[rows], patch_s)
+                x = x.masked_fill(~keep, 0.)
+                available = available & keep
+            mixed = self.tokenizer.spatial_mixer(x[:, :end], available[:, :end], inp.sets, offset)
+            signals.append(mixed if end == x.shape[-1] else torch.cat((mixed, x[:, end:]), dim=-1))
+            offset += count
+        return signals
+
     def encode(self, inp: ModelInputs, visible: torch.Tensor | None = None, generator: torch.Generator | None = None) -> Encoded:
         signals = inp.signals
-        if visible is not None:
+        if self.tokenizer.spatial_mixer is not None:
+            signals = self._spatial_inputs(inp, visible)
+        elif visible is not None:
             signals = zero_hidden_samples(signals, inp.fs, visible, inp.counts, self.tokenizer.patch_s)
         tokens, patch_valid, time_valid = self.tokenizer(signals, inp.fs)
         vis = patch_valid & inp.qc_valid[:, None]

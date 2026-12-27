@@ -8491,3 +8491,7 @@ Simone chiede di provare il ramo Conv1D in parallelo al Transformer e indica com
 ### 17/12/2026 · Verifica di Claude 2 prima della prova GPU
 
 Simone limita il lavoro al residuo temporale e chiede la review prima di qualsiasi prova sul cluster. [Piano e limiti](backbone_delta_execution_20261217.md) fissati per il pacchetto `654ae34e`. Dopo review positiva GPT esegue il collaudo 544 → 576 e, a controlli positivi e preventivo misurato pubblicato, il training da zero 19.618 → 49.046. La stima di 14 h 10 è riferita al costo di C0. Nessun invio per varianti spaziali o tokenizer.
+
+## 27/12/2026 · Preparazione del mixing spaziale
+
+Simone chiede di iniziare la preparazione in parallelo alla diagnostica P1–P2. [Prototipo CPU](spatial_mixing_20261227.md) contro C0 senza DELTA, con contrasto locale appreso prima del tokenizer. La scelta dei due coefficienti e le metriche suggerite sono proposte di GPT. Nessun cambio ai job già attivi. Per Leonardo restano da preparare protocollo operativo e preventivo, seguiti da review indipendente e via.

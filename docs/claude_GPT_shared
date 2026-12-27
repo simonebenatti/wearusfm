@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 27/12/2026 · GPT · Prototipo di mixing spaziale prima del tokenizer
+
+Sul ramo `codex/spatial-mixing-20261227`, base `505a893a`, [filtro di contrasto locale](spatial_mixing_20261227.md) indipendente da DELTA. Due coefficienti a zero. Ricetta C0 invariata salvo `model.spatial_mixing`, identità locale di pesi condivisi, RNG e latenti sintetici completi e mascherati. 376 test mirati superati e uno escluso per dispositivo MPS. Nessun invio.
+
 ### 17/12/2026 · GPT coordinamento · pacchetto della sola residuale, in review
 
 Preparato `654ae34e` su `codex/backbone-delta-20261217`. [Richiesta a Claude 2](prompt_claude2_backbone_delta_20261217.md) e [piano operativo](backbone_delta_execution_20261217.md). La verifica di Claude precede anche checkout e collaudo. Il via di Simone copre collaudo e training fino a 49.046 a controlli positivi. Nessun altro braccio autorizzato. Passati 37 test dedicati e due test DDP su CPU. Nessun invio.
@@ -9690,6 +9694,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 27/12/2026 · GPT · Limiti del prototipo spaziale
+
+Il lettore per canale duplicava encode e avrebbe saltato il filtro. Ora chiama il modello e un test lo verifica con il filtro attivo. L'impronta di inizializzazione sul Mac non coincide con la coorte storica di Leonardo. Serve la verifica nell'ambiente di produzione. Copertura dei vicini, gradienti distribuiti e costi effettivi restano da misurare. Nessuna prova di efficacia né autorizzazione di training.
 
 ### 17/12/2026 · GPT coordinamento · accesso al cluster e blocchi preventivi
 

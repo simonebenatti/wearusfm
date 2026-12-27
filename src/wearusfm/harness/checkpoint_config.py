@@ -4,20 +4,25 @@ import json
 
 from wearusfm.model.fm import FMConfig
 
+_OPTIONAL_FLAGS = ("temporal_delta", "spatial_mixing")
+
 
 def model_fields(raw: dict) -> dict:
     """Match config_to_dict: an absent flag and literal False encode the same model."""
-    if not isinstance(raw, dict) or type(raw.get("temporal_delta", False)) is not bool:
-        raise ValueError("invalid model or non-boolean temporal_delta")
+    if not isinstance(raw, dict):
+        raise ValueError("invalid model")
     result = raw.copy()
-    if result.get("temporal_delta") is False:
-        del result["temporal_delta"]
+    for flag in _OPTIONAL_FLAGS:
+        if type(result.get(flag, False)) is not bool:
+            raise ValueError(f"non-boolean {flag}")
+        if result.get(flag) is False:
+            del result[flag]
     return result
 
 
 def full_model_schema(raw: dict) -> bool:
     """Other defaults, missing keys and extra fields remain the caller's responsibility."""
-    return set(model_fields(raw)) | {"temporal_delta"} == {f.name for f in fields(FMConfig)}
+    return set(model_fields(raw)).union(_OPTIONAL_FLAGS) == {f.name for f in fields(FMConfig)}
 
 
 def loaded_model_fields(cfg: FMConfig) -> dict:

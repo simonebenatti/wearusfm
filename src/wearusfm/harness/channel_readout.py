@@ -40,21 +40,12 @@ def forward_layers(model, inp):
     valide. Ritorna (enc, dec (C_tot, P, d): 0 dove non valido)."""
     import torch
 
-    from wearusfm.model.fm import Encoded
-    from wearusfm.model.perceiver import offsets_from_counts
     from wearusfm.training.jepa import hidden_queries
 
-    tokens, patch_valid, time_valid = model.tokenizer(inp.signals, inp.fs)
-    vis = patch_valid & inp.qc_valid[:, None]
-    ids = model.identity(inp.codes, None)  # in eval: nessun dropout del muscolo
-    local = model.local(tokens + ids[:, None, :], inp.sets, vis)
-    offsets = offsets_from_counts(inp.counts)
-    lat = model.pool(local, offsets, vis)
-    per_sample = torch.stack([vis[a:b].any(dim=0) for a, b in zip(offsets[:-1].tolist(), offsets[1:].tolist())])
-    key_tv = time_valid & per_sample
-    enc = Encoded(local, model.backbone(lat, key_tv), key_tv, ids, patch_valid, vis)
-    q_ch, q_t, q_off = hidden_queries(vis, inp.counts)  # tutte le (canale, patch) valide, in ordine di canale
-    dec = torch.zeros_like(local)
+    # Use the same input path as training, including any pre-tokenizer mixing.
+    enc = model.encode(inp)
+    q_ch, q_t, q_off = hidden_queries(enc.visible, inp.counts)
+    dec = torch.zeros_like(enc.local)
     if q_ch.numel():
         dec[q_ch, q_t] = model.decode(enc, q_ch, q_t, q_off).to(dec.dtype)
     return enc, dec
