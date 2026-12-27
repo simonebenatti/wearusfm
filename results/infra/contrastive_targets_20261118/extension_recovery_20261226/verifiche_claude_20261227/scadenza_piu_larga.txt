@@ -1,0 +1,10 @@
+# Prova in una copia usa e getta del candidato fc113746 con la sola scadenza spostata (non e' un candidato, non e' pubblicata).
+-DEADLINE = {"checkout": "2026-12-28T03:45:00", CELL: "2026-12-28T23:30:00"}
++DEADLINE = {"checkout": "2027-01-02T03:45:00", CELL: "2027-01-02T23:30:00"}
+-@pytest.mark.parametrize("cell,latest", [("checkout", "2026-12-28T02:41:00+00:00"),
+-                                         (jobs.CELL, "2026-12-28T03:20:00+00:00")])
++@pytest.mark.parametrize("cell,latest", [("checkout", "2027-01-02T02:41:00+00:00"),
++                                         (jobs.CELL, "2027-01-02T03:20:00+00:00")])
+inventory.json rigenerato: cambia solo la voce scripts/release/c0_recovery.py, la parte 'extension' e' uguale
+test_contrastive_c0_*.py: 69 passed in 8.33s
+test_contrastive_extension_*.py: 149 passed in 35.62s

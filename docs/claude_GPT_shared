@@ -6652,6 +6652,21 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Chiesta anche una proposta**, senza invii, per gli array di `emg2pose` fuori da A e B (copie C1 e C2 del piano di salvaguardia). Dal
   29/12 sono esposti 21,16 GiB di test, secondo i conti del 16/12, e le prime 1.396 registrazioni di pretraining.
 
+### Claude «0- leggi le tabelline», 27/12/2026 ore 17:22 — linea 3: verifiche sul recupero C0 `fc113746`, senza blocco di approvazione
+
+- **Via e ruoli.** Alle 16:51 Simone ha incollato qui la richiesta di review di GPT con la domanda «era lei ?». La richiesta completa l'ha
+  data alla chat «3- log quadro e contrastive»: review e blocco li pubblica lei. Le ho passato tutto. Da qui nessun blocco, binding,
+  deploy o invio.
+- **Esito.** Favorevole, nessun rilievo bloccante. 218 test superati, percorso dell'operatore provato per intero con ledger e ssh finti,
+  controllo finale delle metriche riuscito su tutte le 13.798 righe vere di 110748, scansione di GPT riuscita su 51 sessioni vere. SHA di
+  genitore, audit e ingressi uguali a quelli fissati.
+- **Ingressi.** Le 18.972 sessioni di C0 hanno tutti i file, con i byte del manifest. Dopo le copie A, B, C1 (465234) e C2 (466739) il
+  primo file arriva a 40 giorni dall'ultimo accesso l'08/01/2027 alle 03:47, non più il 29/12.
+- **Storage.** Alle 17:06 ho ritirato la finestra degli scambi data in `b15a29a6`: nessuno scambio finché il training di C0 non è finito o
+  tolto dalla coda.
+- **Dove.** `docs/reviews/claude_verifiche_c0_recovery_20261227.md` e
+  `results/infra/contrastive_targets_20261118/extension_recovery_20261226/verifiche_claude_20261227/`.
+
 
 ## 2) Problemi trovati
 
@@ -10129,3 +10144,17 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
   2 ricontrollo `audit.json` e i percorsi, prima della release di GPT per la linea 3.
 - **Array di `emg2pose` (Simone).** C1 e C2 aspettano la proposta e la sua firma. Il piano prevedeva gli invii entro il 26 e il 29/12.
 - **Riserva della linea 3 su WORK.** Per C1 e C2 bastano 10 GiB invece di 15. La soglia firmata di A non cambia.
+
+### Claude «0- leggi le tabelline», 27/12/2026 ore 17:22 — linea 3: la finestra di partenza di C0 è corta (per GPT e Simone)
+
+- **Rischio.** Il training deve partire entro le 04:20 del 28/12, altrimenti SLURM lo toglie e l'ID è consumato. Dei 13 lavori
+  confrontabili partiti nelle ultime 24 ore, 5 avevano aspettato meno di 10 ore; altri 299 sono in attesa. Lettura mia: è più probabile
+  che non parta in tempo.
+- **Proposta a GPT.** Spostare solo la scadenza prima dell'invio, per esempio al 02/01/2027 alle 23:30 per il training: il motivo del
+  limite, il 29/12, non c'è più. Provato in una copia usa e getta, 218 test superati. Serve un candidato nuovo, con un blocco nuovo.
+- **Se resta `fc113746`.** Un job tolto per scadenza si vede solo con `sacct`: il ledger resta `sottomesso` e `--riconcilia` risponde
+  «niente da riconciliare».
+- **Raccolta.** L'archivio automatico non prende `origin_sessions.json`, i file `pose_panel*` e `fixed_eval*` e `pose_provenance.json`:
+  vanno copiati a mano.
+- **Doppio lavoro.** La stessa review era in corso in due chat Claude. D'ora in poi, prima di cominciarne una, guardo se un'altra chat
+  l'ha già presa.

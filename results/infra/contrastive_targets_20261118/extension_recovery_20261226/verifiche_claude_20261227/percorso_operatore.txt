@@ -1,0 +1,15 @@
+candidato fc113746285f7b144efbf3c8622aa859063733c7
+results/infra/contrastive_targets_20261118/c0_recovery_20261226/release_binding.json
+bind-review: uscita 0
+binding: A	results/infra/contrastive_targets_20261118/c0_recovery_20261226/release_binding.json
+check: uscita 0
+command checkout: uscita 0
+invio finto: uscita 0 | CONTRAST-REC-checkout-20261226: sottomesso, job 999001
+sbatch --parsable --job-name=CONTRAST-REC-checkout-20261226 --comment=wearusfm:CONTRAST-REC-checkout-20261226 --no-requeue --deadline=2026-12-28T03:45:00 --cpus-per-task=4 --mem=2G --time=00:04:00 --output=$SCRATCH/wearusfm_runs/%x_%j.out --error=$SCRATCH/wearusfm_runs/%x_%j.err --export=ALL,CAMPAIGN=contrastive-c0-recovery-20261226,CAMPAIGN_SHA=0751cf7a8a551a3e2363f08a95f7fa88aa2b39f4,EXPECTED_SHA=0751cf7a8a551a3e2363f08a95f7fa88aa2b39f4
+checkout fallito -> ValueError: checkout did not complete successfully
+command C0-39237: uscita 0
+invio finto: uscita 0 | CONTRAST-REC-C0-39237-20261226: sottomesso, job 999002
+sbatch --parsable --job-name=CONTRAST-REC-C0-39237-20261226 --comment=wearusfm:CONTRAST-REC-C0-39237-20261226 --no-requeue --deadline=2026-12-28T23:30:00 --signal=B:USR1@180 --cpus-per-task=32 --gres=gpu:4 --mem=240G --time=19:10:00 --export=ALL,CODE_DIR=$WORK/wearusfm_campaigns/contrastive-c0-recovery-20261226,EXPECTED_SHA=0751cf7a8a551a3e2363f08a95f7fa88aa2b39f4,TORCH_DIST_INIT_BARRIER=1 $WORK/wearusfm_campaigns/contrastive-c0-recovery-20261226/scripts/slurm/c0_recovery.sbatch C0-39237
+stesso ID una seconda volta -> ValueError: ID already used, reconcile instead of submitting
+registro vero: righe CONTRAST-REC 0, cartelle 0
+/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/a3a79795-3e40-4a64-ad24-2de4e704d76d/scratchpad/percorso.T7eh9P
