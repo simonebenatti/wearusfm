@@ -7132,3 +7132,11 @@ Nessuna nuova decisione scientifica: risultati diagnostici sul pannello misto, c
 ## 27/12/2026 · Posa · Esito dei criteri diagnostici P2
 
 La [lettura della raccolta 1b654a91](../results/infra/pose_mae_20261221/lettura_scientifica.md) conferma l'indicazione di indagare il livello da EMG. B4 rimane descrittivo per copertura e C incerto rispetto a 10°. Resta A senza calibrazione né posa iniziale. Questa lettura non modifica i criteri DELTA e non rilascia nuovi job.
+
+## 27/12/2026 · Linea 2 · Preparazione P4 per la review di Claude 2
+
+Simone chiede «va bene, prepara P4 con confronto MSE e L1 e controllo sulla dinamica, poi fammi il prompt per la review di claude prima di lanciare». [Protocollo, preventivo e procedura](pose_p4_execution_20261227.md) e [piano in attesa di review](../results/infra/pose_p4_20261227/plan.json). Nessun lancio o deploy.
+
+Proposta di GPT per le scelte aperte del 21 dicembre. Adattare l'intero percorso di posa da T100-G 30M a 49.046 passi, solo posa in radianti e nessuna maschera artificiale. Due adattamenti appaiati di 4.096 passi da otto finestre, LR massimo 3e−5, seme 0. Dei 158 utenti del train, 146 per adattare e 12 per scegliere prima dei 15 in validazione. Massimo 16 registrazioni per utente. Si conserva il primario unico e il doppio criterio del 21 dicembre. Il MAE del livello è descrittivo. Test ufficiale chiuso.
+
+Sette allocazioni proposte, al massimo 15 GPUh e 128,67 coreh richieste. Il benchmark precede entrambi i fit e deve ammettere anche la valutazione. Prima del rilascio documentare l'esito della review, la posizione di P3 e il via alla catena. Nessuna modifica alle altre linee.

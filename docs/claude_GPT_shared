@@ -6338,7 +6338,15 @@ Sui 15 utenti di sviluppo, 59 estratti, il confronto appaiato a scadenza dà MAE
 
 Checkout465623 e analisi465627 COMPLETED0:0,20/42s,4/2CPU allocate; 0GPUh,0,045556coreh. Due invii accettati, nessun retry, codice480dbf1f invariato. Cinque ingressi e spazio ammessi, C1/C2 copiano senza scambio. Quattro JSON nominativi, log, ledger e contabilita in results/infra/pose_mae_20261221/execution/. Verify alla release e controllo indipendente C6 su52gruppiP1/12P2, IC/draw/decisioni/parita superati. Oracolo6,4397gradi[5,5934;7,0960]:investigate_level_from_emg; B4solo14utenti:descriptive_only; C9,7847[8,4974;10,7803]:uncertain. Nessun nuovo job o firma attribuita.
 
+### 27/12/2026 · GPT linea 2 · P4 pronto per la review di Claude 2
+
+Ramo `codex/pose-p4-20261227`, base `0c2c6e58`. [Protocollo P4](pose_p4_execution_20261227.md), [piano](../results/infra/pose_p4_20261227/plan.json) con stato `awaiting_claude_review`. Adattamenti completi MSE e L1 da T100-G 49.046, 146 utenti train etichettati e 12 per la scelta interna, 4.096 passi × 8. Solo EMG in uso. Prima della lettura dei 15 bloccare la scelta. Primario contro il teacher, vincolo sulla dinamica, secondari e livello descrittivo. 114 test CPU mirati superati e sintassi del launcher verificata. Preventivo di sette allocazioni, 15 GPUh e 128,67 coreh richieste al massimo. Nessuna pubblicazione di deploy, nessun invio.
+
 ## 2) Problemi trovati
+
+### 27/12/2026 · GPT linea 2 · Controlli aperti per P4
+
+Il pannello storico conta 1.950 registrazioni di cui 27 senza finestre. Per riprodurre le scale si conservano gli indici originali, si verificano anche i file inattivi e si stima la scala sulle 1.923 registrazioni usate. Il pannello misto di sviluppo a 4 s non esaurisce P3 nel formato ufficiale. P3 da documentare prima del rilascio oppure rinviare esplicitamente. Il benchmark su A100, la parità del teacher e l'inventario sul cluster restano da accertare. Arresto di entrambi i fit se il preventivo misurato eccede anche un solo limite.
 
 ### 27/12/2026 · GPT coordinamento · Portata dei controlli sul livello
 

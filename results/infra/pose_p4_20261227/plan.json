@@ -1,0 +1,100 @@
+{
+  "campaign": "pose_p4_20261227",
+  "status": "awaiting_claude_review",
+  "review_commit": null,
+  "simone_go": null,
+  "p3_status": "unresolved",
+  "operator": "2-TCN head launcher",
+  "criteria_commit": "b684ed125494b67ab32de686a0765be21b46894c",
+  "work": "/leonardo_work/IscrB_WearUsFM",
+  "teacher_sha256": "bfa6141fc2ed6505d2f582a46f0c04f36fd35f867e8cff2b11555b241947a490",
+  "teacher": "wearusfm_runs/results/consolidation_20261104/continuation/checkpoints/checkpoint_postdecay.pt",
+  "recipe": {
+    "steps": 4096,
+    "batch": 8,
+    "warmup": 205,
+    "seed": 0,
+    "peak_lr": 0.00003,
+    "decay": 0.01,
+    "clip": 1,
+    "bench_steps": 72,
+    "bench_warmup": 8,
+    "workers": 4,
+    "window_ms": 100,
+    "tokenizer_activation": "gelu",
+    "patch_ms": 25,
+    "rms_window_ms": 100,
+    "ms_fast_window_ms": 125,
+    "anchor_weight": 0,
+    "jepa_weight": 0
+  },
+  "stages": {
+    "checkout": {
+      "id": "POSEP4-checkout-20261227",
+      "cpus": 4,
+      "gpus": 0,
+      "mem_gib": 2,
+      "minutes": 5,
+      "parents": []
+    },
+    "index": {
+      "id": "POSEP4-index-20261227",
+      "cpus": 4,
+      "gpus": 0,
+      "mem_gib": 12,
+      "minutes": 120,
+      "parents": []
+    },
+    "bench": {
+      "id": "POSEP4-bench-20261227",
+      "cpus": 8,
+      "gpus": 1,
+      "mem_gib": 64,
+      "minutes": 60,
+      "parents": [
+        "index"
+      ]
+    },
+    "mse": {
+      "id": "POSEP4-mse-20261227",
+      "cpus": 8,
+      "gpus": 1,
+      "mem_gib": 64,
+      "minutes": 300,
+      "parents": [
+        "bench"
+      ]
+    },
+    "l1": {
+      "id": "POSEP4-l1-20261227",
+      "cpus": 8,
+      "gpus": 1,
+      "mem_gib": 64,
+      "minutes": 300,
+      "parents": [
+        "bench"
+      ]
+    },
+    "select": {
+      "id": "POSEP4-select-20261227",
+      "cpus": 2,
+      "gpus": 0,
+      "mem_gib": 6,
+      "minutes": 10,
+      "parents": [
+        "mse",
+        "l1"
+      ]
+    },
+    "evaluate": {
+      "id": "POSEP4-evaluate-20261227",
+      "cpus": 8,
+      "gpus": 1,
+      "mem_gib": 64,
+      "minutes": 240,
+      "parents": [
+        "select"
+      ]
+    }
+  }
+}
