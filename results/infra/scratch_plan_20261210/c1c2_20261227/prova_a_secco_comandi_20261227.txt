@@ -1,0 +1,48 @@
+# Prova a secco dei quattro comandi di C1/C2 sul Mac, 2026-12-27 16:36:33: nessun accesso a Leonardo, nessun invio.
+# Comandi stampati da stampa_comandi_c12.sh con SSH_CMD = ssh_finto_c12.sh e REGISTRO = una cartella temporanea, eseguiti uno
+# per riga dalla radice del worktree; per le copie, come sha256 dell'elenco, gli sha256 previsti (quelli veri li stampano i job di
+# elenco). L'ssh finto scrive gli argomenti come li dividerebbe la shell remota (uno per riga, fra < >) e lo sha256 dello stdin.
+## comandi stampati
+python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/ssh_finto_c12.sh' --registro (cartella temporanea) --id STORAGE-C12-LIST-EMG-20261226-a1 --agente claude --campagna infra_storage_c12_20261226 --gpu-ore 0 --script-stdin ~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch -- --no-requeue '--export=ALL,MODE=list,ROOT=$SCRATCH/data/processed/emg2pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60'
+python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/ssh_finto_c12.sh' --registro (cartella temporanea) --id STORAGE-C12-COPY-EMG-20261226-a1 --agente claude --campagna infra_storage_c12_20261226 --gpu-ore 0 --script-stdin ~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch -- --no-requeue '--export=ALL,MODE=copy,ROOT=$SCRATCH/data/processed/emg2pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60,EXPECTED_LIST_SHA256=aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0'
+python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/ssh_finto_c12.sh' --registro (cartella temporanea) --id STORAGE-C12-LIST-POSE-20261226-a1 --agente claude --campagna infra_storage_c12_20261226 --gpu-ore 0 --script-stdin ~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch -- --no-requeue '--export=ALL,MODE=list,ROOT=$SCRATCH/data/processed/emg2pose_pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose_pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60'
+python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/ssh_finto_c12.sh' --registro (cartella temporanea) --id STORAGE-C12-COPY-POSE-20261226-a1 --agente claude --campagna infra_storage_c12_20261226 --gpu-ore 0 --script-stdin ~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch -- --no-requeue '--export=ALL,MODE=copy,ROOT=$SCRATCH/data/processed/emg2pose_pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose_pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60,EXPECTED_LIST_SHA256=c07430c06053b12942a3acb31fc9b356ad6b8aadb5c36da05e1a5f1fa04be71e'
+## remoto_0.argv: sha256 dello stdin 328f32b4203f6efb6fd694a9661a4672812a8b790defea071ddbad3e232bd8c4
+<sbatch>
+<--parsable>
+<--job-name=STORAGE-C12-LIST-EMG-20261226-a1>
+<--comment=wearusfm:STORAGE-C12-LIST-EMG-20261226-a1>
+<--no-requeue>
+<--export=ALL,MODE=list,ROOT=$SCRATCH/data/processed/emg2pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60>
+## remoto_1.argv: sha256 dello stdin 328f32b4203f6efb6fd694a9661a4672812a8b790defea071ddbad3e232bd8c4
+<sbatch>
+<--parsable>
+<--job-name=STORAGE-C12-COPY-EMG-20261226-a1>
+<--comment=wearusfm:STORAGE-C12-COPY-EMG-20261226-a1>
+<--no-requeue>
+<--export=ALL,MODE=copy,ROOT=$SCRATCH/data/processed/emg2pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60,EXPECTED_LIST_SHA256=aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0>
+## remoto_2.argv: sha256 dello stdin 328f32b4203f6efb6fd694a9661a4672812a8b790defea071ddbad3e232bd8c4
+<sbatch>
+<--parsable>
+<--job-name=STORAGE-C12-LIST-POSE-20261226-a1>
+<--comment=wearusfm:STORAGE-C12-LIST-POSE-20261226-a1>
+<--no-requeue>
+<--export=ALL,MODE=list,ROOT=$SCRATCH/data/processed/emg2pose_pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose_pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60>
+## remoto_3.argv: sha256 dello stdin 328f32b4203f6efb6fd694a9661a4672812a8b790defea071ddbad3e232bd8c4
+<sbatch>
+<--parsable>
+<--job-name=STORAGE-C12-COPY-POSE-20261226-a1>
+<--comment=wearusfm:STORAGE-C12-COPY-POSE-20261226-a1>
+<--no-requeue>
+<--export=ALL,MODE=copy,ROOT=$SCRATCH/data/processed/emg2pose_pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose_pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60,EXPECTED_LIST_SHA256=c07430c06053b12942a3acb31fc9b356ad6b8aadb5c36da05e1a5f1fa04be71e>
+## registro di prova (ledger: id, stato, job)
+id	stato	job_slurm
+STORAGE-C12-LIST-EMG-20261226-a1	prenotato	
+STORAGE-C12-LIST-EMG-20261226-a1	sottomesso	900000
+STORAGE-C12-COPY-EMG-20261226-a1	prenotato	
+STORAGE-C12-COPY-EMG-20261226-a1	sottomesso	900001
+STORAGE-C12-LIST-POSE-20261226-a1	prenotato	
+STORAGE-C12-LIST-POSE-20261226-a1	sottomesso	900002
+STORAGE-C12-COPY-POSE-20261226-a1	prenotato	
+STORAGE-C12-COPY-POSE-20261226-a1	sottomesso	900003
+## ledger comune: righe STORAGE-C12 dopo la prova: 0

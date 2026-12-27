@@ -8679,3 +8679,120 @@ Congelato qui, prima di qualunque invio:
 
 Prove: `results/infra/scratch_plan_20261210/riapertura_20261226/`, `esito_A_20261226/` e `esito_B_20261227/`, ciascuna con il suo
 `LEGGIMI.md`.
+
+### 2026-12-27 — Storage, C1/C2 FIRMATA da Simone: due elenchi congelati e due copie verificate su `$WORK` degli array di `emg2pose` letti fra il 13/11 e il 27/11; script, parametri, elenchi previsti, soglia, ordine, codici e risorse congelati prima del primo invio (Claude)
+
+Alla domanda «Firmi C1/C2 come nella sezione 7 della proposta?» Simone risponde «Sì, firmo» (27/12/2026; il registro della
+sessione di Claude segna il messaggio alle 16:30:26). La domanda era nel riquadro di chiusura dei turni del 26/12 alle 22:30 e
+alle 23:53 e del 27/12 alle 00:53; nel messaggio del 26/12 alle 22:31 Claude aveva riassunto la proposta e collegato la sezione 7,
+senza riportarne il testo per intero.
+
+- **La proposta** e' `results/infra/scratch_plan_20261210/c1c2_20261226/PROPOSTA_C1C2.md` nella versione del commit
+  `33d1e8deec894b190600e21a7524230a014d2732`, l'ultimo che la modifica.
+- **La punta del ramo** `claude/temponet-db8-20261109` al momento della firma e' `29c6266440b809976311a9f82acc4494626315c0`.
+- **Il testo firmato** e' quello della sezione 7:
+
+```text
+Firmo C1/C2 come nelle sezioni 1-5 di `c1c2_20261226/PROPOSTA_C1C2.md`.
+
+- Sono due elenchi congelati e due copie verificate su `$WORK`, con `preserve_stale_processed.sbatch` (sha256 `328f32b4…`).
+- Lo script elenca i file con ultimo accesso prima del 28/11.
+- Parte dopo A e B riusciti, tutti e due con codice 0.
+- Si attendono i soli array di `emg2pose` letti fra il 13/11 e il 27/11: 9.644 file, 27,10 GiB alla lettura delle 21:54 del
+  26/12.
+- Ogni copia deve lasciare 60 GiB liberi.
+- La copia parte con lo sha256 stampato dal job di elenco, se il controllo del passo 3 torna.
+- Con qualunque altro esito Claude si ferma e torna da Simone.
+```
+
+Lettura di Claude, come per le firme dell'11/12 e del 17/12: la firma comprende sottomissione ed esecuzione dei quattro job
+della sezione 4 (regola del 28/10), senza una seconda richiesta di via. La condizione su A e B c'e': A (426432) e B (429667)
+sono riusciti, tutti e due con codice 0 (voce precedente).
+
+Restano le istruzioni di Simone del 16/12: «Nessuna cancellazione di dati o checkpoint.» e «Nessun touch o manipolazione
+artificiale delle date.» Gli scambi firmati l'11/12 restano distinti e non cambiano. Hanno la precedenza se la loro finestra si
+apre prima (coda vuota e accordo dell'operatore della linea 3; sezione 4, passo 1).
+
+Congelato qui, prima di qualunque invio:
+
+1. **Script.**
+   - E' `scripts/slurm/preserve_stale_processed.sbatch` del commit `64b17d0c810991f1ab4070a2b7674498cf4dd805` (ramo
+     `claude/scaling-49046-ops-20261123`), sha256 `328f32b4203f6efb6fd694a9661a4672812a8b790defea071ddbad3e232bd8c4`.
+   - Va a sbatch su stdin dal Mac, con il submitter comune, come il job 106486.
+   - La copia sul Mac e' `~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch`,
+     estratta con `git show` il 26/12. Il suo sha256, riletto il 27/12 dopo la firma, e' questo; lo stampatore dei comandi lo
+     ricontrolla a ogni stampa.
+   - Uno script con un altro sha256 richiede un'altra firma.
+2. **Parametri** (sezione 4, passi 2 e 4), in `--export`:
+   - `MODE=list` per l'elenco, `MODE=copy` per la copia;
+   - `ROOT=$SCRATCH/data/processed/<cartella>`, scritto come percorso assoluto: contiene il nome utente, che nel repo non si
+     scrive;
+   - `DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/<cartella>`;
+   - `CUTOFF=2026-11-28 00:00:00` e `MIN_FREE_GIB=60`;
+   - nella copia anche `EXPECTED_LIST_SHA256`, lo sha256 stampato dal job di elenco della stessa cartella.
+   - Le cartelle sono `emg2pose` ed `emg2pose_pose`.
+   - Le risorse sono quelle dell'intestazione dello script: `lrd_all_serial`, 2 CPU, 4G, 2 ore. Sulla riga di sbatch ci sono
+     solo `--no-requeue` e `--export`.
+3. **Elenchi previsti** (sezione 4, passo 3). Vengono dalla lettura delle 21:54:56 del 26/12 e stanno sul Mac, in
+   `~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/previsione/`:
+   - `emg2pose`: 7.667 righe, 28.314.352.960 byte, sha256 `aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0`;
+   - `emg2pose_pose`: 1.977 righe, 785.195.016 byte, sha256
+     `c07430c06053b12942a3acb31fc9b356ad6b8aadb5c36da05e1a5f1fa04be71e`.
+4. **Ordine** (sezione 4): per `emg2pose` e poi per `emg2pose_pose`, i passi 1-5.
+   1. Stato: coda, quota, sha256 dello script.
+      - Prima del primo elenco: `$WORK/data` e' una cartella vera e la destinazione non esiste.
+      - Prima degli altri invii: la destinazione e' una cartella vera, non un link, con il solo contenuto atteso.
+      - Gli scambi hanno la precedenza, se la loro finestra si apre prima.
+   2. Elenco: `STORAGE-C12-LIST-EMG-20261226-a1`, poi `STORAGE-C12-LIST-POSE-20261226-a1`.
+   3. Controllo dell'elenco sul Mac, in sola lettura, con `controllo_elenco_c12.py`.
+      - Una riga fuori dall'elenco previsto ferma tutto.
+      - Per ogni riga prevista che manca, si rileggono i metadati con lo strumento delle 21:54
+        (`decisione3_20261216/strumenti/letture_decisione3_20261216_e.sh`). Il file deve esserci ancora, con accesso dal 28/11
+        in poi; altrimenti si ferma tutto.
+   4. Copia: `STORAGE-C12-COPY-EMG-20261226-a1`, poi `STORAGE-C12-COPY-POSE-20261226-a1`, con lo sha256 stampato dal job di
+      elenco.
+   5. Esito atteso:
+      - «COPIATI n GIA_PRESENTI 0 PROBLEMI 0 SU n» e «ESITO: COPIA VERIFICATA»;
+      - la ricevuta `sha256_copie.txt` con n righe;
+      - poi la quota.
+5. **Codici** (sezione 4).
+   - Qualunque codice diverso da 0 ferma tutto, e Claude torna da Simone.
+   - Nessun tentativo nuovo senza Simone.
+   - Un elenco scartato non si rifa' nella stessa cartella: serve una destinazione nuova, e la decide Simone.
+6. **Comandi.**
+   - Li stampa `~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/stampa_comandi_c12.sh` (copia nelle prove) subito prima di
+     ogni invio; per le copie, con lo sha256 dell'elenco.
+   - Ogni riga e' `python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/sshl.sh' --id <ID> --agente
+     claude --campagna infra_storage_c12_20261226 --gpu-ore 0 --script-stdin <copia dello script> -- --no-requeue
+     '--export=ALL,MODE=…,ROOT=…,DEST=…,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60[,EXPECTED_LIST_SHA256=…]'`. Nel comando vero
+     la cartella di casa e' scritta per intero.
+   - Provati a secco sul Mac alle 16:36:33, con un ssh finto e un registro temporaneo:
+     - quattro righe;
+     - il `--export` arriva intero alla shell remota, ora della soglia compresa;
+     - lo stdin ha lo sha256 dello script;
+     - il ledger comune non e' toccato.
+   - Il nome della campagna e' una scelta di Claude.
+7. **Risorse e tetto.** Quattro job, ciascuno con 2 CPU, 4G e limite di 2 ore: al piu' 16 core-ore, 0 GPU-ore. Stima della
+   proposta: 1-3 core-ore.
+8. **Fuori da questa firma.**
+   - Dalla sezione 6: gli array esposti dopo il 07/01, gli array di Kaifosh, i grezzi (decisione 6), la richiesta a CINECA
+     (decisione 4), il data mover (decisione 7).
+   - Cancellazioni, `touch` e tentativi nuovi.
+   - La copia di conservazione della linea 3 del 16/12: C1/C2 usa lo stesso script, con altri parametri.
+9. **Alla fine:** consuntivo in questo file, voce di registro, commit e push con lo SHA remoto verificato.
+
+**Stato alle 16:33:30 del 27/12** (passo 1 per `emg2pose`; login02, sola lettura; `letture_stato_20261227_1633.txt`):
+
+- In coda c'e' un solo job dell'utente, `DELTA-train-start-20261217` (421898), RUNNING: la finestra degli scambi resta chiusa.
+- `$WORK` ha 100.470.072 kB liberi (95,82 GiB), con il calcolo dello script.
+  - Dopo la copia intera (28.417.526 kB) ne resterebbero 72.052.546 (68,72 GiB), sopra i 60 della soglia.
+  - Alla prova a secco finale di A, alle 00:08, erano 102.534.232. Lettura di Claude: la differenza l'ha scritta DELTA, che
+    ora gira e ha 10 GiB di riserva nella soglia.
+- `$WORK/data` e' una cartella; `processed_exposed_from_scratch_20261226` non esiste.
+- L'archivio della linea 3 su `$WORK` (`wearusfm_runs/archive/contrastive-extension-20261216`) occupa 943.176 kB (0,90 GiB):
+  il doppio conteggio della soglia e' quello stimato nella proposta (sezione 1).
+- Nessun job CE19 in coda. La soglia resta quella firmata, 60 GiB. Lettura di Claude: anche con 65 la copia intera entrerebbe.
+- Il controllo del passo 3, provato su otto copie alterate dell'elenco previsto, da' l'esito atteso in tutti e otto i casi
+  (`prove_controllo_elenco_c12_20261227.txt`).
+
+Prove: `results/infra/scratch_plan_20261210/c1c2_20261227/` (`LEGGIMI.md`).

@@ -1,0 +1,66 @@
+# prove_controllo_elenco_c12.sh, eseguito sul Mac: 2026-12-27 16:38:43
+# sha256 del controllo provato: 88689f5b58d8fb34c7b71fa259e29a04a9dd06e21e927838226198b11175ff7e
+## P0: copia intatta, con lo sha256 previsto come sha256 stampato dal job
+elenco del job: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 0
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: UGUALE all'elenco previsto
+codice d'uscita: 0
+## P1: una riga prevista tolta (un job ha riletto un array scelto)
+elenco del job: righe 7666, byte 28310602432, sha256 0eb7e022df7f2f2004222f3ede46e36af57694af528c7dd7b993bd372801f1cf
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 0
+righe previste che mancano dall'elenco del job: 1, byte 3750528
+percorsi mancanti scritti sul Mac: 1 righe
+ESITO: SOTTOINSIEME dell'elenco previsto: rileggere i metadati delle righe mancanti prima della copia
+codice d'uscita: 4
+## P2: una riga in piu', fuori dall'elenco previsto (per esempio un file non riletto da A o da B)
+elenco del job: righe 7668, byte 28314353083, sha256 e74b2dd0a2d02abc011f765185755bb64bc066577a7f78da7ab52385e14d3d9b
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 1
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: FERMO. 1 righe fuori dall'elenco previsto
+codice d'uscita: 1
+## P3: byte cambiati in una riga
+elenco del job: righe 7667, byte 28314352961, sha256 eb00a9998873a4b17c4353edb2f56386c1fa5702070d37d209023872563fc656
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 1
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: FERMO. 1 righe fuori dall'elenco previsto
+codice d'uscita: 1
+## P4: una riga ripetuta
+elenco del job: righe 7668, byte 28317312032, sha256 87cfa319df6507094b5da13040c95579fa5bb75ff9d6c52c15c8487d0fbbb7ae
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 0
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: FERMO. elenco del job: 1 percorsi ripetuti
+codice d'uscita: 1
+## P5: due righe scambiate (ordine diverso da LC_ALL=C sul percorso)
+elenco del job: righe 7667, byte 28314352960, sha256 44ce54765fcfc3e75208464aeb51fb4caf3bb23756aefb7a0248dad67bcd088c
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 0
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: FERMO. elenco del job: non ordinato come LC_ALL=C sul percorso
+codice d'uscita: 1
+## P6: copia intatta, ma sha256 stampato dal job diverso
+elenco del job: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 0
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: FERMO. sha256 stampato dal job 0000000000000000000000000000000000000000000000000000000000000000 diverso da quello della copia sul Mac
+codice d'uscita: 1
+## P7: una riga malformata (byte non numerici)
+elenco del job: righe 7667, byte 28314352960, sha256 76e7335339991884368ac7d5a3683b4252eeea9f24b0af2d165d8e88347091c7
+elenco previsto: righe 7667, byte 28314352960, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+righe fuori dall'elenco previsto (percorso assente o byte diversi): 0
+righe previste che mancano dall'elenco del job: 0, byte 0
+percorsi mancanti scritti sul Mac: 0 righe
+ESITO: FERMO. elenco del job: 1 problemi di formato (riga 4 malformata)
+codice d'uscita: 1
