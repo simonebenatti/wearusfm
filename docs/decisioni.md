@@ -7128,3 +7128,7 @@ Simone ha dato il via in questa chat con «intanto fai partire la diagnostica P1
 Checkout465623 e analisi465627 COMPLETED0:0,20/42s,4/2CPU allocate; 0GPUh,0,045556coreh. Due invii accettati, nessun retry, codice480dbf1f invariato. Cinque ingressi e spazio ammessi, C1/C2 copiano senza scambio. Quattro JSON nominativi, log, ledger e contabilita in results/infra/pose_mae_20261221/execution/. Verify alla release e controllo indipendente C6 su52gruppiP1/12P2, IC/draw/decisioni/parita superati. Oracolo6,4397gradi[5,5934;7,0960]:investigate_level_from_emg; B4solo14utenti:descriptive_only; C9,7847[8,4974;10,7803]:uncertain. Nessun nuovo job o firma attribuita.
 
 Nessuna nuova decisione scientifica: risultati diagnostici sul pannello misto, correzioni con posa vera escluse da A, lettura al responsabile.
+
+## 27/12/2026 · Posa · Esito dei criteri diagnostici P2
+
+La [lettura della raccolta 1b654a91](../results/infra/pose_mae_20261221/lettura_scientifica.md) conferma l'indicazione di indagare il livello da EMG. B4 rimane descrittivo per copertura e C incerto rispetto a 10°. Resta A senza calibrazione né posa iniziale. Questa lettura non modifica i criteri DELTA e non rilascia nuovi job.

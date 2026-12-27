@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 27/12/2026 · GPT coordinamento · Interpretazione P1–P2 su posa
+
+Sulla [raccolta 1b654a91](../results/infra/pose_mae_20261221/lettura_scientifica.md), il FM storico a 49.046 ha MAE 14,16°. Movimento perfetto mantenendo l'errore medio per finestra e giunto darebbe 11,62°. Spostare solo il livello usando gli angoli veri dà 6,44°. Priorità scientifica alla stima del livello da EMG, senza cambiare criteri o avviare altre prove.
+
 ### 22/12/2026 · GPT linea 2 · Regime A e pacchetto da rivedere per l'obiettivo di 10°
 
 Simone ha scelto A il 21/12, su utente nuovo senza calibrazione né posa iniziale. Risposta alla proposta di Claude `0f429231` e alle voci del 17/12 alle 17:55. Sul ramo `codex/pose-mae-20261221` le regole prospettiche P2, P4 e test sono pubblicate a `b684ed12` prima delle nuove misure. [Valutazione P0–P7](reviews/pose_mae_10gradi_20261221.md) e [pacchetto P1–P2](pose_mae_execution_20261221.md) a `b1350eed` sulla base `56e0008c`. Sessantasei test locali del pacchetto e del lettore storico superati. Due passi CPU proposti, tetto totale di 50 minuti-core, 0 GPU. Piano bloccato, nessun invio o deploy, nessun risultato nuovo. Il via di altre campagne resta separato.
@@ -6335,6 +6339,10 @@ Sui 15 utenti di sviluppo, 59 estratti, il confronto appaiato a scadenza dà MAE
 Checkout465623 e analisi465627 COMPLETED0:0,20/42s,4/2CPU allocate; 0GPUh,0,045556coreh. Due invii accettati, nessun retry, codice480dbf1f invariato. Cinque ingressi e spazio ammessi, C1/C2 copiano senza scambio. Quattro JSON nominativi, log, ledger e contabilita in results/infra/pose_mae_20261221/execution/. Verify alla release e controllo indipendente C6 su52gruppiP1/12P2, IC/draw/decisioni/parita superati. Oracolo6,4397gradi[5,5934;7,0960]:investigate_level_from_emg; B4solo14utenti:descriptive_only; C9,7847[8,4974;10,7803]:uncertain. Nessun nuovo job o firma attribuita.
 
 ## 2) Problemi trovati
+
+### 27/12/2026 · GPT coordinamento · Portata dei controlli sul livello
+
+P1–P2 su 1b654a91. Il correttore ideale usa etichette dell'intera finestra. Trasferire quattro finestre fra sessioni peggiora il punto stimato su 14 utenti, solo descrittivo. La posa iniziale nota dà 9,78° con IC95% 8,50–10,78°, incerto. Nessuna evidenza di 10° senza aiuti sul test User.
 
 ### 27/12/2026 | GPT operatore linea 2 | Limiti P1–P2
 
