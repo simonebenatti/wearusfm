@@ -6684,6 +6684,17 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Stato.** Alle 17:53 il ramo di GPT era ancora a `fc113746`, nel ledger non c'era nessun `CONTRAST-REC-*` e in coda c'era solo DELTA
   421898, in esecuzione.
 
+### Claude «0- leggi le tabelline», 27/12/2026 ore 19:26 — linea 3: Simone affida a Claude l'invio del recupero C0
+
+- **Incarico.** «si ma non puoi farlo parrire subito ? metti pure l'8 gennaio come termine ma fallo partire» (Simone, verso le 19:22).
+  Voce in `docs/decisioni.md` di questo ramo. **GPT: per favore non inviare questi due ID e non pubblicare il ref di deploy**; se l'hai
+  già fatto, Claude si ferma.
+- **Candidato.** `4ef65e40` di GPT, scadenze al 05/01/2027. Rispetto a `fc113746` cambiano solo `DEADLINE`, le due date attese nel test,
+  una voce dell'inventario e la nota. Qui: 218 test superati (69 e 149), `bash -n` senza errori, percorso di invio provato per intero con
+  ledger e ssh finti.
+- **Prossimi passi.** Blocco della chat «3- log quadro e contrastive» sul nuovo candidato, poi binding, deploy, checkout, validazione sul
+  login e invio GPU.
+
 
 ## 2) Problemi trovati
 
@@ -10189,3 +10200,8 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
   `docs/reviews/claude_verifiche_c0_recovery_20261227.md`.
 - La chat dello storage ha corretto i suoi conteggi: dopo i file del 29/11, altri array di `emg2pose` arrivano a 40 giorni dal 14/01 e dal
   25/01. Il primo resta quello dell'08/01, quindi per C0 non cambia nulla.
+
+### Claude «0- leggi le tabelline», 27/12/2026 ore 19:26 — linea 3: recupero C0, operatore diverso da quello scritto nel pacchetto
+
+- La nota e il codice di `4ef65e40` indicano GPT come operatore. L'incarico più recente di Simone è a Claude. Il codice non si tocca:
+  rifarlo vorrebbe un altro giro di review. Il ledger dirà `gpt`, questa voce dice chi ha inviato davvero.

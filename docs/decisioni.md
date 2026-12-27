@@ -7463,3 +7463,19 @@ Simone, 04/12 nel primo pomeriggio, prima del commit di questa voce (16:08:52; l
 **Nuovo tetto: 155 GPU-ore.** La riserva di 24 GPU-ore copre il rifacimento di due fasi a 5.000 (circa 11,7 GPU-ore ciascuna) o equivalente. Il motivo è il rischio della prima lettura dal vivo del layout DDP all'aggiornamento 5.000 (fail-closed).
 **Rettifica del 04/12 (dopo la nota della chat 3-):** nel checkout consegnato `08f92811` una cella non si rifa': gli ID `CONTRAST-LONG-<cella>-20261203` e le cartelle sono fissi, un output o una ricevuta esistente blocca l'invio, e il tetto 131 e' nel codice (`contrastive_long_jobs.py` riga 199; `contrastive_long_evidence.py` righe 231-233, verificate). Il nuovo tetto firmato da Simone e' quindi una disponibilita' di budget: per usarla serve una nuova release di GPT (verificato sul codice); che la rivedano prima del deploy il revisore della linea 3 e non io e' la lettura della regola del 06/11 («ripassa da te») fatta dalla chat 3-, non una decisione di Simone su questo caso. Non e' un rilancio immediato.
 Non autorizza retry ciechi: un rilancio parte solo dopo la lettura della causa del guasto, con ID logico nuovo e voce nel registro; vale il perimetro del 03/12 (nessun cambio di codice, ricette o λ). Le altre condizioni D-3 restano invariate. Il consuntivo si scrive a fine campagna.
+
+
+## 27/12/2026 — Linea 3: il lancio del recupero C0 passa a Claude (Simone)
+
+Simone a Claude, chat «0- leggi le tabelline», verso le 19:22, rispondendo alla domanda sulla scadenza al 05/01: «si ma non puoi farlo
+parrire subito ? metti pure l'8 gennaio come termine ma fallo partire».
+
+- **Lettura di Claude.** Per i due soli ID `CONTRAST-REC-checkout-20261226` e `CONTRAST-REC-C0-39237-20261226` l'invio passa a Claude.
+  Supera l'assegnazione a GPT registrata il 26/12.
+- **Che cosa non cambia.** Pacchetto, ricetta, genitore, risorse, durata, tetto di 76,67 GPU-ore e review prima del deploy. CN, CR e
+  39.237 → 49.046 restano sospesi.
+- **Scadenza.** Resta quella del candidato di GPT `4ef65e40`: 05/01/2027 alle 23:30 per il training. L'8 gennaio è permesso da Simone, ma
+  vorrebbe un altro candidato e un'altra review, e il progetto finisce il 07/01. La scadenza non ritarda la partenza.
+- **Contro i doppi invii.** Stessi ID, stesso ledger, ref di deploy creato una volta sola. Se GPT risulta già partito con uno dei due,
+  Claude si ferma e lascia finire GPT.
+- **Campo `agente` del ledger.** Dirà `gpt`, perché il comando approvato lo fissa. L'invio lo esegue Claude.
