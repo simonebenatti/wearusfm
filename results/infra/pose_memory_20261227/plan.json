@@ -1,0 +1,12 @@
+{
+  "campaign": "pose_memory_20261227",
+  "status": "review",
+  "release_requires": ["critico_review", "simone_go"],
+  "operator": "2-TCN head launcher",
+  "work": "/leonardo_work/IscrB_WearUsFM",
+  "partition": "lrd_all_serial",
+  "stages": {
+    "checkout": {"id": "POSEMEM-checkout-20261227", "after": null, "cpus": 4, "gpus": 0, "mem_gib": 2, "minutes": 5},
+    "analysis": {"id": "POSEMEM-analysis-20261227", "after": "checkout", "cpus": 2, "gpus": 0, "mem_gib": 16, "minutes": 50}
+  }
+}
