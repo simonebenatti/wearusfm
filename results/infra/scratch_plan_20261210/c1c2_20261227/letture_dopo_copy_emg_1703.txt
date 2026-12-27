@@ -1,0 +1,36 @@
+@@QUANDO
+2026-12-27 17:03:47 CET
+login02
+@@SACCT (job 465234)
+465234|STORAGE-C12-COPY-EMG-20261226-a1|COMPLETED|0:0|2026-12-27T16:45:26|2026-12-27T17:01:38|00:16:12|login08|2|4G|1944
+465234|COMPLETED|0:0||00:16:12
+465234.batch|COMPLETED|0:0|4191048K|00:16:12
+465234.extern|COMPLETED|0:0||00:16:14
+@@CODA_UTENTE
+job attivi dell'utente: 1
+421898|RUNNING|None|DELTA-train-start-20261217
+@@LOG (senza le righe per soggetto)
+log: /leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/STORAGE-C12-COPY-EMG-20261226-a1_465234.out
+PRESERVE-STALE modo=copy radice=$SCRATCH/data/processed/emg2pose destinazione=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose soglia=2026-11-28 00:00:00 2026-12-27 16:45:29
+COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+RICEVUTA /leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose/sha256_copie.txt righe 7667 sha256 ec28857a4f1c332c9ff259167ab7dac923cc3e7f53cf82e7bb1396a5dce2d321
+ESITO: COPIA VERIFICATA; WORK liberi kB 72579688
+FINE 2026-12-27 17:01:36
+righe del log per soggetto: 0
+sha256 del log: a61921a206b67455c206a7b784918264ccece95d4246d524ededf62bdf15e115
+@@DESTINAZIONE
+directory /leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226
+directory /leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose
+d emg2pose 4096
+d processed_exposed_from_scratch_20261226 4096
+d emg2pose 4096
+d files 12288
+f elenco_congelato.tsv 803146
+f sha256_copie.txt 1247811
+@@ELENCO
+righe 7667 byte 28314352960 sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+@@RICEVUTA
+righe 7667 sha256 ec28857a4f1c332c9ff259167ab7dac923cc3e7f53cf82e7bb1396a5dce2d321
+@@QUOTA_WORK (come free_kb dello script)
+usati kB 1001162560 quota kB 1073741824 liberi kB 72579264
+@@END

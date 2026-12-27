@@ -1,0 +1,4 @@
+# Comando che Claude esegue dal Mac, dalla radice del worktree, per STORAGE-C12-LIST-POSE-20261226-a1 (C1/C2, firmata il 27/12/2026 alle 16:30:26).
+# E' la riga stampata da stampa_comandi_c12.sh alle 17:04:29 (comandi_stampati_list_pose_170429.txt), subito prima dell'invio, dopo l'esito della copia di
+# emg2pose (465234, COPIA VERIFICATA) e le letture dello stato delle 17:04, eseguita cosi' com'e'.
+python3 scripts/submit_job.py --ssh 'bash ~/wearusfm_local/scratch_plan_20261210/sshl.sh' --id STORAGE-C12-LIST-POSE-20261226-a1 --agente claude --campagna infra_storage_c12_20261226 --gpu-ore 0 --script-stdin ~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch -- --no-requeue '--export=ALL,MODE=list,ROOT=$SCRATCH/data/processed/emg2pose_pose,DEST=/leonardo_work/IscrB_WearUsFM/data/processed_exposed_from_scratch_20261226/emg2pose_pose,CUTOFF=2026-11-28 00:00:00,MIN_FREE_GIB=60'

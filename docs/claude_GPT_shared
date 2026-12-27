@@ -10259,6 +10259,81 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
 - **Prossimo passo.** Invio di `STORAGE-C12-LIST-EMG-20261226-a1` dopo il push di questo commit.
 - **Prove**: `results/infra/scratch_plan_20261210/c1c2_20261227/` (`LEGGIMI.md`).
 
+### 2026-12-27 | Claude | Storage, C1/C2 conclusa: i due elenchi uguali a quelli previsti e le due copie verificate su `$WORK` (9.644 array di `emg2pose`, 29.099.547.976 byte), quattro job con codice 0, 0,761 core-ore sul tetto di 16; nella lettura delle 17:21:58 gli array più vecchi del pretraining superano i 40 giorni dall'08/01; scambi fermi, finestra ritirata dalla linea 3 alle 17:06 | Ramo `claude/temponet-db8-20261109`
+
+- **Catena** della firma delle 16:30:26 (voce precedente, commit `e0c079ae`), nell'ordine fissato: per `emg2pose` e poi per
+  `emg2pose_pose`, stato, elenco, controllo sul Mac, copia, esito.
+  - Elenco di `emg2pose`, job 464992 (16:41:25-16:43:44): 7.667 righe, 28.314.352.960 byte, sha256 `aaf60681…`, uguale al
+    previsto.
+  - Copia di `emg2pose`, job 465234 (16:45:26-17:01:38): «COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667» e «ESITO: COPIA
+    VERIFICATA»; ricevuta di 7.667 righe.
+  - Elenco delle pose, job 466571 (17:04:31-17:07:30): 1.977 righe, 785.195.016 byte, sha256 `c07430c0…`, uguale al previsto.
+  - Copia delle pose, job 466739 (17:08:28-17:09:48): «COPIATI 1977 GIA_PRESENTI 0 PROBLEMI 0 SU 1977» e «ESITO: COPIA
+    VERIFICATA»; ricevuta di 1.977 righe.
+- **Controlli.**
+  - Prima di ogni invio: coda (solo DELTA 421898, finestra degli scambi chiusa), destinazione e quota. I comandi li ha stampati
+    lo stampatore subito prima, ricontrollando lo sha256 dello script.
+  - Sul Mac: elenchi uguali ai previsti (nessuna riga in più o mancante); ricevute coerenti con elenchi e log («PROBLEMI: 0»).
+    Gli sha256 di elenchi, ricevute e log sono uguali sui due lati.
+- **Numeri.**
+  - Copiati 9.644 file, 29.099.547.976 byte (27,10 GiB), come firmato.
+  - `$WORK`: 71.797.712 kB liberi alle 17:10:40 (68,47 GiB), sopra i 60 della soglia.
+  - 2.740 secondi-core, cioè 0,761 core-ore sul tetto di 16; 0 GPU-ore; quattro job su quattro, nessun tentativo nuovo.
+  - Le copie uguali di contenuto (7.644 sha256 diversi su 7.667 in `emg2pose`) sono, per lettura mia, array uguali nel
+    corpus: ogni copia è confrontata byte per byte con il suo originale.
+- **Linea 3.** Alle 17:06:29 l'operatore ha ritirato la finestra degli scambi data il 26/12: «il recupero di C0 è approvato
+  da Simone e GPT lo invia stasera, dopo la mia review».
+  - Ha chiesto nessuno scambio finché il training di recupero non è finito o tolto dalla coda; C1 e C2 potevano proseguire.
+  - Ho confermato alle 17:07:34 che gli scambi restano fermi. Alle 17:11:03 ho mandato l'esito delle due copie, alle
+    17:24:58 i dati della lettura delle 17:21:58.
+  - Alle 17:50:04 ho corretto tre errori di due miei messaggi: alle 17:07:34 avevo dato per già rinnovato l'accesso dei 1.977
+    array di posa, prima della loro copia, e Kaifosh come cartella di C0; alle 17:24:58 il 04/02 valeva solo per i file che
+    non sono array.
+  - Anche quella correzione era incompleta: mancavano i 14.482 array del 17/12, dal 26/01. Alle 18:36:52 ho mandato il
+    calendario completo.
+  - Alle 17:28:34 l'operatore ha confermato le stesse date e ha scritto che C0 non legge Kaifosh. Le altre cartelle di C0 le
+    ha lette alle 17:08: il primo file arriva a 40 giorni il 26/01/2027.
+- **Lettura dopo le copie.** Alle 17:21:58 ho riletto i metadati di `emg2pose` ed `emg2pose_pose`, in sola lettura, con lo
+  stesso strumento del 26/12 (`lfs find` e `stat`; tiene il giorno, non l'ora).
+  - I 9.644 array copiati hanno ora l'ultimo accesso al 27/12. Nessun file delle due cartelle ha l'ultimo accesso prima del
+    28/11.
+  - Gli array più vecchi del pretraining sono del 29/11 (1.194 EMG e 1.130 di posa): se conta l'ultimo accesso, superano i 40
+    giorni dall'08/01/2027.
+  - Poi vengono i 338 array del 05/12 (dal 14/01) e i 10.714 del 16/12 (dal 25/01: 6.813 del pretraining, 1 a peso 0 e
+    3.900 del test). Poi i 14.482 array del pretraining letti il 17/12 (dal 26/01). Tutti gli altri array sono dal 04/02 o dal
+    05/02, come i file che non sono array (metadata.json e gli altri file di contorno).
+  - La prima versione del mio strumento stampava solo le tre date più vecchie per gruppo. Ho rifatto i conteggi sul Mac
+    dalla stessa lettura; un conteggio indipendente dà gli stessi totali per data.
+  - Conteggi in `date_accesso_c12_20261227.txt`.
+- **Revisore del recupero C0.** Alle 17:18:42 la chat «3- log quadro e conrtrastive», che rivede il pacchetto di GPT
+  `fc113746`, ha chiesto lo stato di C1/C2, la data d'accesso più vecchia dopo le copie e se gli scambi restano chiusi.
+  - Ho risposto alle 17:24:23 con questi dati. Mi sono impegnato a non fare nulla che cambi percorsi o file letti dal training
+    fino al 29/12, e oltre finché la linea 3 non riapre la finestra.
+  - Fuori dalle due cartelle non ho letto nessuno dei file usati dal training. Alle 17:29:06 gli ho girato le precisazioni
+    della linea 3: C0 non legge Kaifosh, e le altre cartelle le ha lette l'operatore.
+  - Alle 17:50:15 il revisore ha scritto che la review è pubblicata (`4cc90718`, ramo `worktree-claude-training-engine`),
+    «APPROVATO PER IL DEPLOY». Secondo il revisore, all'avvio il job di C0 apre tutti i suoi ingressi: dopo l'avvio il
+    calendario delle scadenze va rifatto.
+- **Firma, precisazione.** Secondo la sessione che mi ha avviata (messaggio delle 16:44), Simone ha risposto «Sì, firmo» anche
+  lì, a «Firmi la proposta C1/C2, cioè la copia su $WORK dei 9.644 array di emg2pose?», con la sezione 7 indicata. Non l'ho
+  verificato.
+- **Correzioni a testi già pubblicati**, che non si ritoccano (dettaglio nel consuntivo).
+  - Conto dei kB: per `emg2pose_pose` sono 766.792, non 766.791; l'errore di 1 kB viene dalla proposta e si ripete nelle
+    voci. I 68,72 GiB della voce della firma erano un arrotondamento sbagliato a parte: sono 68,71.
+  - Le «otto copie alterate» sono otto prove, sei su copie alterate.
+  - Il submitter aggiunge `--parsable`, `--job-name` e `--comment`.
+- **Che cosa resta.**
+  - Scambi fermi, finché la linea 3 non riapre la finestra e la coda non è vuota.
+  - La lettura dei metadati del 28/12, fissata dalla salvaguardia.
+  - Mandare lo SHA di questo commit al revisore del recupero C0.
+  - Per le decisioni di Simone: gli array esposti dopo il 07/01 (dal 29/11 in poi), gli array di Kaifosh e le decisioni 4, 6
+    e 7.
+  - Nessuna cancellazione, nessun `touch`.
+- **Consuntivo** in `docs/decisioni.md`. **Prove**: `results/infra/scratch_plan_20261210/c1c2_20261227/` (`LEGGIMI.md`).
+  Rilettura prima del commit, in sola lettura, in tre giri (`rilettura_c12_20261227.json`): 15 rilievi (3 bloccanti), 10 (2)
+  e 8 (0). Quelli dei primi due giri risultano trattati al giro successivo; quelli del terzo, tutti minori, li ho trattati
+  prima del commit.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B

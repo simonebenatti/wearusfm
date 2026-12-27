@@ -1,0 +1,593 @@
+{
+ "data": "2026-12-27",
+ "oggetto": "rilettura in sola lettura del consuntivo di C1/C2 (docs/decisioni.md), della voce di registro, del LEGGIMI e delle prove di c1c2_20261227 e dei messaggi inviati, prima del commit",
+ "nota": "percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac, segmento dei percorsi personali)",
+ "giri": [
+  {
+   "giro": "1",
+   "verificatori": [
+    {
+     "compito": "fatti e numeri",
+     "affermazioni_controllate": 360,
+     "rilievi": [
+      {
+       "dove": "docs/decisioni.md, consuntivo C1/C2, righe 8840-8842 (punto «Quota di $WORK»)",
+       "testo": "le copie valgono 27.650.735 + 766.791 = 28.417.526 kB: conto di Claude. […] Il resto della differenza, 233.346 kB",
+       "problema": "Lo script calcola need con awk, printf \"%d\", s / 1024 (troncato). Per emg2pose_pose: 785.195.016 / 1.024 = 766.792,0078, quindi 766.792 e non 766.791 (766.791 × 1.024 = 785.193.984, con resto 1.032 > 1.024). La somma è 28.417.527 kB (anche dal totale: 29.099.547.976 / 1.024 = 28.417.527,3). Il resto è 28.650.872 − 28.417.527 = 233.345 kB (100.448.584 − 71.797.712 = 28.650.872). Lo scarto è di 1 kB e non tocca soglia né esiti, ma il numero scritto è sbagliato. L'errore nasce nella proposta (sezione 3, riga 111: «766.791 per `emg2pose_pose`, 28.417.526 in tutto») e si ritrova in due punti. Nella voce della firma, riga 8788: «Dopo la copia intera (28.417.526 kB) ne resterebbero 72.052.546 (68,72 GiB)». Nella voce di registro della firma, riga 10251. Valori corretti: 28.417.527 e 72.052.545 kB. Inoltre 72.052.545 kB = 68,71 GiB: il 68,72 coincide con 95,82 − 27,10, sottratti dopo l'arrotondamento. Per lo stesso motivo i 91.332.086 kB della proposta (riga 112) diventano 91.332.087. Anche la riga 8670 («11.206.630 kB liberi in piu' dei 91.332.086 richiesti») va corretta in 11.206.629 e 91.332.087.",
+       "gravita": "bloccante",
+       "fonte": "~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch righe 41 e 51 (need=$(awk -F '\\t' '{s += $1} END {printf \"%d\", s / 1024}' \"$LIST\")); c1c2_20261227/log_STORAGE-C12-LIST-POSE-20261226-a1_466571.txt riga 3 («TOTALE file 1977 byte 785195016 GiB 0.73»); c1c2_20261227/letture_stato_20261227_1641.txt riga 11 (liberi kB 100448584); c1c2_20261227/letture_dopo_copy_pose_1710.txt riga 37 (liberi kB 71797712); c1c2_20261226/PROPOSTA_C1C2.md righe 111-112",
+       "correzione": "«27.650.735 + 766.792 = 28.417.527 kB» e «Il resto della differenza, 233.345 kB». Nella «Precisazione alla voce della firma» aggiungere che i valori della proposta e delle voci precedenti vanno letti così: 766.791 → 766.792; 28.417.526 → 28.417.527; 72.052.546 (68,72 GiB) → 72.052.545 (68,71 GiB); 91.332.086 → 91.332.087. Le soglie non cambiano."
+      },
+      {
+       "dove": "messaggi_alla_linea3_20261227.txt, messaggio inviato alle 17:07:34 (riga 14). Il consuntivo (righe 8884-8885) e la voce di registro (righe 10287-10288) descrivono quel messaggio senza registrare l'errore",
+       "testo": "La copia rilegge gli originali, quindi i 9.644 su SCRATCH hanno ora l'ultimo accesso al 27/12. È un effetto inevitabile, non lo scopo.",
+       "problema": "Alle 17:07:34 la copia delle pose non era ancora partita. Lo dice lo stesso messaggio («COPY-POSE non è ancora partita», riga 7) e sacct dà l'inizio di 466739 alle 17:08:28. Il job 466571 (17:04:31-17:07:30) aveva appena elencato i 1.977 array di posa come letti prima del 28/11. In quel momento l'affermazione era falsa per 1.977 dei 9.644. Per i 7.667 di emg2pose era una deduzione, non una misura. È diventata vera solo con 466739 (fine alle 17:09:48), è stata misurata alle 17:21:58 e comunicata alle 17:24:58. Nessun effetto sugli esiti, ma l'errore non compare da nessuna parte: il consuntivo presenta il messaggio delle 17:07:34 solo come conferma che gli scambi restano fermi.",
+       "gravita": "minore",
+       "fonte": "sacct_c12_20261227.txt righe 8-9; log_STORAGE-C12-LIST-POSE-20261226-a1_466571.txt righe 2-3; messaggi_alla_linea3_20261227.txt righe 7 e 14; date_accesso_c12_20261227.txt riga 29",
+       "correzione": "Nel consuntivo (punto «Linea 3») e nella voce di registro aggiungere: «Nel messaggio delle 17:07:34 Claude ha scritto che i 9.644 originali avevano già l'ultimo accesso al 27/12. Per i 1.977 di posa non era ancora vero: COPY-POSE è partita alle 17:08:28. La lettura delle 17:21:58 lo conferma per tutti e 9.644, dopo le copie.» Mandare la stessa precisazione alla linea 3 in un messaggio nuovo."
+      },
+      {
+       "dove": "messaggi_alla_linea3_20261227.txt, messaggio delle 17:24:58 (riga 30); voce di registro riga 10294; consuntivo riga 8869",
+       "testo": "«Gli altri file delle due cartelle sono dal 04/02.» (messaggio e registro); «Altri file delle due cartelle, in tutti gli split: accesso al 26/12 (64.131) o al 27/12 (12.205). Superano i 40 giorni dal 04/02.» (consuntivo)",
+       "problema": "In date_accesso_c12.py «altri file» sono i file che non sono data_int16.npy né pose_200hz_f16.npy. Senza questa precisazione la frase comprende anche gli array, e per loro è falsa. Nel pretraining, dopo i 2.324 del 29/11, ci sono 62 array EMG e 276 di posa al 05/12 (oltre i 40 giorni dal 14/01) e 3.223 EMG e 3.590 di posa al 16/12 (dal 25/01). Nel test ci sono 1.950 EMG e 1.950 di posa al 16/12 (dal 25/01). Nel consuntivo gli array del test non compaiono in nessun punto. Inoltre uno dei 12.205 è fuori dal manifest («(1 componenti)»): non tutti sono «in tutti gli split». Nel messaggio al revisore la frase è corretta («metadata.json e gli altri file di contorno»). Tutte le date sono dopo il 07/01: nessun effetto sul progetto né su C0.",
+       "gravita": "minore",
+       "fonte": "date_accesso_c12_20261227.txt righe 6, 7, 8, 12, 16, 18 e 25; strumenti/date_accesso_c12.py righe 21, 65-67 (tipo) e 110 («altri file delle due cartelle, tutti gli split e fuori dal manifest»); messaggi_al_revisore_c0_20261227.txt riga 15",
+       "correzione": "Scrivere: «I file che non sono array (metadata.json e gli altri file di contorno), in tutti gli split più uno fuori dal manifest: accesso al 26/12 (64.131) o al 27/12 (12.205), oltre i 40 giorni dal 04/02.» Aggiungere: «Array del test: accesso più vecchio al 16/12 (1.950 EMG e 1.950 di posa), oltre i 40 giorni dal 25/01. Nel pretraining, dopo il 29/11, vengono 338 array del 05/12 (dal 14/01).» Mandare la stessa precisazione nel messaggio nuovo alla linea 3."
+      },
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/LEGGIMI.md righe 52 e 88",
+       "testo": "«Il controllo del passo 3 su otto copie alterate dell'elenco previsto» (riga 52); «Le otto prove su copie alterate:» (riga 88)",
+       "problema": "Le prove sono otto, ma le copie alterate sono sei. P0 e P6 usano la copia intatta dell'elenco previsto: «copia intatta, con lo sha256 previsto come sha256 stampato dal job» (P0) e «copia intatta, ma sha256 stampato dal job diverso» (P6). La tabella dello stesso LEGGIMI scrive «nessuna» alterazione per P0 e P6. La stessa espressione è nella voce della firma (riga 8795) e nella sua voce di registro (riga 10257), che non si ritoccano.",
+       "gravita": "minore",
+       "fonte": "prove_controllo_elenco_c12_20261227.txt righe 3 e 51; strumenti/prove_controllo_elenco_c12.sh righe 21-22 e 33-34 (cp \"$E\" senza modifiche)",
+       "correzione": "«Il controllo del passo 3 in otto prove: sei copie alterate dell'elenco previsto, la copia intatta (P0) e la copia intatta con uno sha256 stampato diverso (P6).» Correggere allo stesso modo la riga 88."
+      },
+      {
+       "dove": "docs/decisioni.md, consuntivo righe 8857-8858; LEGGIMI.md riga 55",
+       "testo": "sha256 `286f8808…`, invariato dal commit `aa23e24e` del 16/12",
+       "problema": "Le prove del 27/12 non contengono lo sha256 dello strumento usato alle 17:21:58. sha256_strumenti_c12_20261227.txt elenca solo lo script firmato, i due elenchi previsti e gli strumenti di strumenti/, perché così lo costruisce salva_prove_c12_20261227.sh. L'unico riscontro di 286f8808… è il file del 26/12. Nella cartella non c'è nessuna prova che lo strumento fosse «invariato» il 27/12.",
+       "gravita": "minore",
+       "fonte": "c1c2_20261227/sha256_strumenti_c12_20261227.txt righe 1-28 (nessuna riga per letture_decisione3_20261216_e.sh); c1c2_20261227/strumenti/salva_prove_c12_20261227.sh righe 54-59; c1c2_20261226/sha256_strumenti_c1c2_20261226.txt riga 9 (286f8808cbc3…)",
+       "correzione": "Prima del commit, calcolare lo sha256 dello strumento il 27/12 e aggiungerlo a sha256_strumenti_c12_20261227.txt. In alternativa scrivere: «sha256 `286f8808…`, registrato il 26/12 in c1c2_20261226/sha256_strumenti_c1c2_20261226.txt e non ricalcolato il 27/12».."
+      },
+      {
+       "dove": "messaggi_alla_linea3_20261227.txt, messaggio delle 17:07:34 (riga 13)",
+       "testo": "Per i file di altre cartelle che C0 usa non ho dati: per esempio gli array di Kaifosh fermi al 12/11, su cui decide Simone.",
+       "problema": "La frase presenta Kaifosh come esempio di cartella letta da C0, e nella stessa frase dice di non avere dati. Nessuna fonte dice che C0 legga Kaifosh. La lettura copre solo le due cartelle, e il dato del 12/11 viene dalla linea 3 (proposta, sezione 2: «i 200 file di `kaifosh` fermi al 12/11»). La sezione 6 riporta «secondo GPT non servono». Il censimento di GPT, citato dal revisore alle 17:18:42, mette la prima scadenza dei file letti da C0 il 29/12 alle 00:02:28. Se C0 leggesse file fermi al 12/11, la prima scadenza sarebbe stata il 22/12. Nel messaggio al revisore delle 17:24:23 lo stesso dato compare senza questo sottinteso.",
+       "gravita": "minore",
+       "fonte": "c1c2_20261226/PROPOSTA_C1C2.md righe 99 e 210; ~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/ricevuti_da_sessioni_20261227.txt riga 30; messaggi_al_revisore_c0_20261227.txt riga 16",
+       "correzione": "Nel messaggio nuovo alla linea 3: «Non so se C0 legga file di Kaifosh: il 12/11 viene dalla tua lettura del 26/12 (proposta, sezione 2), non da una mia.»"
+      }
+     ],
+     "note": "Ho confrontato, in sola lettura, consuntivo, voce di registro, LEGGIMI e i quattro messaggi inviati con sacct, ledger, log (anche quelli completi sul Mac), letture, controlli, date_accesso, messaggi ricevuti, script firmato e strumenti.\n\n**Che cosa torna:**\n- Orari di inizio e fine, invii (16:41:24, 16:45:24, 17:04:30, 17:08:26), ore delle stampe e delle letture, stati COMPLETED 0:0 e durate.\n- Secondi-core: 278 + 1.944 + 358 + 160 = 2.740, cioè 0,761 core-ore, sotto il tetto di 16 e sotto la stima di 1-3.\n- Conteggi:\n  - righe, byte e GiB: 7.667 / 1.977 / 9.644, 7.644 sha256 diversi, 26,37 / 27,10 / 68,47 / 95,82 GiB;\n  - 178 e 158 righe per soggetto;\n  - 126.842 file, 1.194 / 1.130, 64.131 / 12.205, 11.476 / 4.804, con le loro somme;\n  - le date più 40 giorni (08/01 e 04/02).\n- Memoria contro 4.194.304 kB, e il confronto con A e B.\n- Gli sha256 citati e tutte le citazioni fra virgolette caporali, che sono alla lettera.\n- Il LEGGIMI elenca esattamente i 39 file della cartella (più sé stesso) e i 12 strumenti, escluso il json della rilettura che ancora non esiste.\n- Nessun nome utente o percorso di soggetto nel testo nuovo.\n\n**L'unico errore nei numeri del testo nuovo** è il primo rilievo: 766.791 al posto di 766.792, con le somme che ne dipendono. Viene già dalla proposta.\n\n**Dettagli trascurabili, non messi fra i rilievi:**\n- Alle 17:07:34 il messaggio dice che l'elenco delle pose «gira dalle 17:04», ma sacct lo dà finito alle 17:07:30.\n- Il messaggio al revisore promette «ti mando lo SHA quando lo è», ma la promessa manca nel «Che cosa resta» del consuntivo e della voce.\n- La partizione lrd_all_serial non compare nell'uscita di sacct: viene dall'intestazione dello script.\n- «Fuori dalle due cartelle Claude non ha letto nulla», nel consuntivo e nella voce, ha perso il contesto del messaggio, cioè i file letti dal training. Le letture dello stato hanno letto $WORK/data, la destinazione e l'archivio della linea 3 su $WORK."
+    },
+    {
+     "compito": "logica dei controlli, firma e riservatezza",
+     "affermazioni_controllate": 450,
+     "rilievi": [
+      {
+       "dove": "docs/claude_GPT_shared, riga 10294 (voce del consuntivo, punto «Lettura dopo le copie»)",
+       "testo": "Gli altri file delle due cartelle sono dal 04/02.",
+       "problema": "La frase segue «Gli array più vecchi del pretraining sono del 29/11 (1.194 EMG e 1.130 di posa)» e dice che tutto il resto delle due cartelle supera i 40 giorni solo dal 04/02. È falso. Dal 04/02 partono solo i file che non sono array (categoria «altri file» dello strumento: 64.131 al 26/12 e 12.205 al 27/12, in tutto 76.336). Fra gli array:\n- pretraining: 62 EMG e 276 di posa con l'ultimo accesso al 05/12 (esposti dal 14/01), 3.223 EMG e 3.590 di posa al 16/12 (dal 25/01);\n- test: 1.950 EMG e 1.950 di posa al 16/12 (dal 25/01);\n- peso 0: 1 EMG al 16/12 (dal 25/01).\nSono le date che servono alla decisione di Simone sugli array esposti dopo il 07/01.",
+       "gravita": "bloccante",
+       "fonte": "results/infra/scratch_plan_20261210/c1c2_20261227/date_accesso_c12_20261227.txt, righe 6, 7, 8, 16, 18 e 25; strumenti/date_accesso_c12.py, righe 65-67: «altri file» è tutto ciò che non è data_int16.npy o pose_200hz_f16.npy.",
+       "correzione": "«I file che non sono array (metadata.json e gli altri file di contorno, 76.336) hanno l'ultimo accesso al 26/12 o al 27/12: superano i 40 giorni dal 04/02. Fra gli array, dopo i 2.324 del 29/11 vengono quelli del 05/12 (62 EMG e 276 di posa del pretraining, dal 14/01) e quelli del 16/12 (3.223 EMG e 3.590 di posa del pretraining, 1.950 EMG e 1.950 di posa del test, 1 EMG a peso 0: dal 25/01).»"
+      },
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/messaggi_alla_linea3_20261227.txt, righe 30 e 32 (messaggio delle 17:24:58, già inviato all'operatore della linea 3)",
+       "testo": "- Gli altri file delle due cartelle sono dal 04/02. […] Gli stessi dati li ho mandati alla chat «3- log quadro e conrtrastive»",
+       "problema": "La stessa affermazione falsa del rilievo precedente è arrivata all'operatore della linea 3. Anche fra i file letti da C0 (array del pretraining) ci sono 62 EMG e 276 di posa al 05/12, esposti dal 14/01, e 3.223 EMG e 3.590 di posa al 16/12, esposti dal 25/01. Anche «Gli stessi dati» non è esatto: il revisore ha ricevuto la versione corretta («metadata.json e gli altri file di contorno») e la riga sul peso 0. La linea 3 non ha ricevuto nessuna delle due.",
+       "gravita": "bloccante",
+       "fonte": "date_accesso_c12_20261227.txt, righe 6, 16 e 25; messaggi_al_revisore_c0_20261227.txt, righe 14-15.",
+       "correzione": "Un messaggio nuovo alla linea 3 che corregge la riga: dal 04/02 partono solo i file che non sono array; per gli array valgono le date del 14/01 e del 25/01, con i conteggi del rilievo precedente. Nel consuntivo, una riga con l'ora e il testo della correzione."
+      },
+      {
+       "dove": "docs/decisioni.md, riga 8869 (consuntivo, lettura dei metadati)",
+       "testo": "Altri file delle due cartelle, in tutti gli split: accesso al 26/12 (64.131) o al 27/12 (12.205). Superano i 40 giorni dal 04/02.",
+       "problema": "«Altri file» è la categoria dello strumento, cioè i file che non sono array, ma il lettore non lo sa. Con «in tutti gli split», i tre punti sembrano coprire tutti i file. Gli array del test (8.117 EMG e 8.117 di posa) però non compaiono da nessuna parte: 1.950 + 1.950 hanno l'ultimo accesso al 16/12, esposti dal 25/01. Mancano anche le date successive degli array del pretraining (05/12 e 16/12).",
+       "gravita": "minore",
+       "fonte": "date_accesso_c12_20261227.txt, righe 6, 8, 16, 18 e 25.",
+       "correzione": "«File che non sono array (metadata.json e gli altri file di contorno), in tutti gli split: …». Aggiungere: «Array del test: l'accesso più vecchio è al 16/12 (1.950 EMG e 1.950 di posa), oltre i 40 giorni dal 25/01». Aggiungere anche le date del pretraining del 05/12 e del 16/12 e la correzione del messaggio delle 17:24:58."
+      },
+      {
+       "dove": "docs/decisioni.md, righe 8840-8842 (consuntivo, quota di $WORK)",
+       "testo": "le copie valgono 27.650.735 + 766.791 = 28.417.526 kB: conto di Claude. […] Il resto della differenza, 233.346 kB",
+       "problema": "La formula dello script è awk printf \"%d\", s / 1024. Con questa formula, 785.195.016 / 1.024 = 766.792,0078, che troncato dà 766.792 e non 766.791 (766.791 × 1.024 = 785.193.984, resto 1.032). Il totale è quindi 28.417.527 kB (anche 29.099.547.976 / 1.024 = 28.417.527,3) e il resto della differenza è 233.345 kB. L'errore di 1 kB viene dalla sezione 3 della proposta e si ripete nelle voci già pubblicate. Non cambia nulla per la soglia.",
+       "gravita": "minore",
+       "fonte": "~/wearusfm_local/scratch_plan_20261210/c1c2_20261226/preserve_stale_processed_64b17d0c.sbatch, righe 41 e 51; controllo_elenco_emg2pose_pose.txt, riga 6 (byte 785195016); PROPOSTA_C1C2.md, riga 111; docs/decisioni.md, righe 8670 e 8788.",
+       "correzione": "«27.650.735 + 766.792 = 28.417.527 kB» e «Il resto della differenza, 233.345 kB». Aggiungere una riga che segnala l'errore di 1 kB nella sezione 3 della proposta (e quindi i 91.332.086 kB diventano 91.332.087), senza toccare il testo firmato."
+      },
+      {
+       "dove": "docs/decisioni.md, riga 8892, e docs/claude_GPT_shared, riga 10298",
+       "testo": "Fino al 29/12 nessuna operazione cambia percorsi o file, e gli scambi restano fermi. / Fino al 29/12 nessuna operazione cambia percorsi o file letti dal training.",
+       "problema": "Il messaggio inviato contiene un impegno di Claude sulle proprie operazioni. Il riassunto lo trasforma in un fatto generale (nessuna operazione, di nessuno), che Claude non può garantire: ci sono gli altri job e la pulizia automatica. Il riassunto perde anche «e oltre finché la linea 3 non riapre la finestra».",
+       "gravita": "minore",
+       "fonte": "messaggi_al_revisore_c0_20261227.txt, riga 19: «Fino al 29/12, e oltre finché la linea 3 non riapre la finestra, non farò niente che cambi i percorsi o i file letti dal training.»",
+       "correzione": "«Claude si è impegnato a non fare nulla che cambi percorsi o file letti dal training fino al 29/12, e oltre finché la linea 3 non riapre la finestra.»"
+      },
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/messaggi_alla_linea3_20261227.txt, riga 14 (messaggio delle 17:07:34, già inviato)",
+       "testo": "La copia rilegge gli originali, quindi i 9.644 su SCRATCH hanno ora l'ultimo accesso al 27/12.",
+       "problema": "Alle 17:07:34 la copia delle pose non era ancora partita: invio alle 17:08:26, inizio alle 17:08:28, e lo stesso messaggio dice «COPY-POSE non è ancora partita». I 1.977 originali delle pose non erano quindi ancora stati riletti: la frase valeva solo per 7.667 file. È una deduzione non marcata. Il dato misurato alle 17:21:58 e inviato alle 17:24:58 la supera.",
+       "gravita": "minore",
+       "fonte": "sacct_c12_20261227.txt, righe 9 e 31; date_accesso_c12_20261227.txt, righe 28-29.",
+       "correzione": "Una riga nel consuntivo: alle 17:07:34 la frase valeva per i 7.667 file di emg2pose; per tutti i 9.644 la conferma è la lettura delle 17:21:58, nel messaggio delle 17:24:58. Non serve un messaggio nuovo per questo punto."
+      },
+      {
+       "dove": "docs/decisioni.md, righe 8842-8843 e 8871-8872",
+       "testo": "Il resto della differenza, 233.346 kB, comprende i blocchi delle copie, elenchi e ricevute e le altre scritture del periodo. / di cui 7.667 negli elenchi, e 4.804 di posa, di cui 1.977",
+       "problema": "Nessuna delle due frasi è marcata come lettura o conto di Claude.\n- La prima è un'interpretazione, non una misura: lo stesso consuntivo aggiunge «Claude non le separa».\n- La seconda è derivata dalla sezione 2 e dalla lettura del 26/12: la sezione 4 dello strumento non incrocia i cambi di data con gli elenchi.",
+       "gravita": "minore",
+       "fonte": "strumenti/date_accesso_c12.py, righe 129-134; date_accesso_c12_20261227.txt, righe 28-29 e 37.",
+       "correzione": "«Lettura di Claude: comprende …» e «di cui 7.667 negli elenchi (conto di Claude, dalla sezione 2 e dalla lettura del 26/12)»."
+      },
+      {
+       "dove": "docs/decisioni.md, riga 8857, e LEGGIMI.md, riga 55",
+       "testo": "(sha256 `286f8808…`, invariato dal commit `aa23e24e` del 16/12)",
+       "problema": "Lo sha256 dello strumento _e non compare in sha256_strumenti_c12_20261227.txt né in altre prove della cartella: salva_prove_c12_20261227.sh calcola solo gli sha256 dello script firmato, degli elenchi previsti e di strumenti/. Non è registrato neppure il manifest passato a date_accesso_c12.py: l'uscita stampa solo le testate delle letture, e il nome manifest_v1_1_nested_1 si trova solo nella docstring.",
+       "gravita": "minore",
+       "fonte": "sha256_strumenti_c12_20261227.txt, righe 1-28; strumenti/salva_prove_c12_20261227.sh, righe 54-59; date_accesso_c12_20261227.txt, righe 1-3.",
+       "correzione": "Aggiungere alle prove lo sha256 di letture_decisione3_20261216_e.sh e quello del manifest usato, oppure citare la prova dove sono già registrati."
+      },
+      {
+       "dove": "docs/decisioni.md, righe 8894-8903, e docs/claude_GPT_shared, righe 10303-10308 («Che cosa resta»)",
+       "testo": "**Che cosa resta.**",
+       "problema": "Al revisore Claude ha scritto «Il consuntivo è in rilettura e non è ancora pubblicato: ti mando lo SHA quando lo è.». L'impegno non compare fra le cose che restano, e manca anche il messaggio di correzione alla linea 3.",
+       "gravita": "minore",
+       "fonte": "messaggi_al_revisore_c0_20261227.txt, riga 9.",
+       "correzione": "Aggiungere: «mandare alla chat «3- log quadro e conrtrastive» lo SHA del commit del consuntivo» e «messaggio di correzione alla linea 3 sulle date dopo l'08/01»."
+      }
+     ],
+     "note": "Esito: 2 rilievi bloccanti e 7 minori. I due bloccanti sono la stessa affermazione falsa: «gli altri file delle due cartelle sono dal 04/02». Sta nella voce (non ancora pubblicata) e nel messaggio delle 17:24:58, già inviato alla linea 3. In realtà dal 04/02 partono solo i file che non sono array; diversi array scadono dal 14/01 o dal 25/01.\n\nConteggio per gruppi, approssimato: consuntivo 164, voce 52, LEGGIMI 85, messaggi 63, logica degli strumenti e delle prove 35, riservatezza 51 file.\n\nControlli:\n- Il codice controlla davvero le proprietà dichiarate da LEGGIMI, voce e consuntivo.\n- «UGUALE» con codice 0 vuol dire elenco identico byte per byte a quello previsto. passo3_c12.sh si ferma anche se gli sha256 sui due lati non tornano o manca quello stampato.\n- Non ho trovato casi in cui l'uscita dica «UGUALE» o «PROBLEMI: 0» nonostante un difetto. Resta il limite dichiarato: gli sha256 delle copie non si confrontano con gli originali sul Mac; quel confronto lo fa `cmp` nel job.\n- Formati verificati a campione sul Mac: elenchi «byte<TAB>percorso» e ricevute «sha256  percorso», con gli stessi percorsi relativi. I file dei mancanti sono vuoti. Nei log di elenco ci sono 178 e 158 righe per soggetto.\n- Le prove P0-P7 e R0-R8 coprono quanto dice il LEGGIMI.\n- date_accesso_c12.py ha le stesse regole di split e di tipo di analisi_c1c2_20261226.py, con una sola differenza: i file che non sono array finiscono in «altri file» invece di essere scartati. Le cifre riportate corrispondono all'uscita.\n\nFirma e autorizzazioni:\n- Ordine, parametri dei quattro comandi sul Mac (MODE, ROOT assoluta, DEST, CUTOFF, MIN_FREE_GIB=60, EXPECTED_LIST_SHA256 uguale a quello stampato), codici, soglia e passo 1 corrispondono alla catena congelata.\n- Non ho trovato scostamenti non dichiarati.\n- La lettura delle 17:21:58 è solo metadati, presentata come operazione a parte e non come parte della firma.\n- Le frasi sugli scambi restringono e non allargano: in più c'è solo l'impegno preso con la linea 3.\n- Gli altri messaggi sono attribuiti correttamente e le citazioni sono letterali.\n\nRiservatezza: nei file nuovi della cartella c1c2_20261227, negli strumenti, nel consuntivo e nella voce non ho trovato email, dati di certificati, job di altri utenti, nomi di persona, nomi di soggetti o sessioni, nome utente di Leonardo né la radice dello scratch scritta per intero. Le pulizie fatte da salva_prove corrispondono a quelle dichiarate nel LEGGIMI.\n\nOsservazioni fuori dalla parte nuova:\n- decisione3_20261216/strumenti/letture_decisione3_20261216_e.sh, riga 7, contiene la radice dello scratch con il nome utente di Leonardo in chiaro. È nel repo dal 16/12 ed è citato dal nuovo consuntivo.\n- salva_prove_c12_20261227.sh, riga 21, ricostruisce con printf il prefisso dell'altro account; è facile da ricostruire.\n- Righe 8788 e 10251: 72.052.546 kB fanno 68,71 GiB, non 68,72.\n- Riga 8735: oltre a --no-requeue ed --export, il submitter aggiunge --parsable, --job-name e --comment (prova_a_secco, righe 11-16).\n\nNon verificabile con Read: chi abbia scritto il messaggio delle 16:30:26 nella sessione di Claude. L'«anche lì» della precisazione presuppone che fosse di Simone."
+    }
+   ]
+  },
+  {
+   "giro": "2",
+   "verificatori": [
+    {
+     "compito": "trattamento dei rilievi del primo giro",
+     "affermazioni_controllate": 252,
+     "rilievi": [
+      {
+       "dove": "Consuntivo, docs/decisioni.md righe 8872-8875 (e il rimando alle righe 8911-8912); voce di registro, docs/claude_GPT_shared riga 10299; LEGGIMI riga 55",
+       "testo": "«Gli altri array vengono dopo. / Quelli letti il 05/12 superano i 40 giorni dal 14/01: 62 EMG e 276 di posa, tutti del pretraining. / Quelli letti il 16/12 dal 25/01: [...]» (consuntivo); «Fra gli array vengono poi quelli del 05/12 (dal 14/01) e del 16/12 (dal 25/01).» (voce)",
+       "problema": "Il calendario degli array dopo il 29/11 omette il gruppo del 17/12, il più numeroso del pretraining. date_accesso_c12.py stampa per ogni gruppo solo le tre date più vecchie (riga 98, date[:3]); per EMG e posa del pretraining sono 29/11, 05/12 e 16/12. Conto dalle fonti: alle 17:21:58 hanno la stessa data della lettura del 26/12 27.864 array (50.506 meno i 22.642 cambiati: 283 + 11.476 + 6.079 + 4.804, sezione 4). Di questi, 2.324 sono al 29/11, 338 al 05/12 e 10.714 al 16/12 (sezione 1). Restano 14.488 array del pretraining con peso (7.064 EMG e 7.424 di posa), con la data della sera del 26/12: il 17/12 (17.455 array allora) o il 26/12 (1.339). Quindi almeno 13.149 array hanno ancora l'ultimo accesso al 17/12 e superano i 40 giorni dal 26/01/2027, prima del 04/02 dei file che non sono array. La correzione dei bloccanti logica 1 e logica 3 torna con le righe stampate dallo strumento, non con i dati: così il calendario è fuorviante.",
+       "gravita": "bloccante",
+       "fonte": "results/infra/scratch_plan_20261210/c1c2_20261227/strumenti/date_accesso_c12.py riga 98; c1c2_20261227/date_accesso_c12_20261227.txt righe 6-8, 16-18, 35-37; c1c2_20261226/analisi_c1c2_20261226.txt righe 7, 9 e 31; c1c2_20261226/cambi_data_accesso_20261226.txt riga 4",
+       "correzione": "Rifare i conteggi sul Mac dalla lettura delle 17:21:58 già fatta, senza nuove letture su Leonardo, stampando tutte le date di ogni gruppo. Poi aggiungere nel consuntivo e nella voce il gruppo del 17/12 (dal 26/01, se conta l'ultimo accesso) e quello rimasto al 26/12. Se non si rifanno, scrivere il conto qui sopra come conto di Claude: 14.488 array del pretraining fra il 17/12 e il 26/12, almeno 13.149 al 17/12. Nel LEGGIMI (riga 55) dire che lo strumento stampa le tre date più vecchie per gruppo. Se lo strumento cambia, rieseguire lo script delle prove per aggiornare gli sha256."
+      },
+      {
+       "dove": "Messaggio alla linea 3 delle 17:50:04, già inviato (c1c2_20261227/messaggi_alla_linea3_20261227.txt righe 34-38)",
+       "testo": "«la data del 04/02 vale solo per i file che non sono array. Alcuni array delle due cartelle superano i 40 giorni prima, dal 14/01 e dal 25/01. La prima scadenza resta l'08/01.»",
+       "problema": "Il messaggio di correzione chiesto dal rilievo logica 2 elenca, dopo i 2.324 del 29/11, solo i gruppi del 05/12 e del 16/12: chi legge ne ricava che gli altri array sono dal 04/02. Mancano gli almeno 13.149 array del pretraining al 17/12, che superano i 40 giorni dal 26/01 (rilievo precedente). In più «scadenza» (righe 34 e 36) è scritta senza «se conta l'ultimo accesso», mentre i messaggi delle 17:07:34 e delle 17:11:03 riportavano la condizione.",
+       "gravita": "bloccante",
+       "fonte": "c1c2_20261227/messaggi_alla_linea3_20261227.txt righe 11, 24 e 34-38; c1c2_20261227/date_accesso_c12_20261227.txt righe 6, 16 e 37; c1c2_20261226/analisi_c1c2_20261226.txt riga 31",
+       "correzione": "Dopo i conteggi rifatti, mandare un breve messaggio aggiuntivo alla linea 3: dopo quelli del 16/12 (dal 25/01) vengono gli array del pretraining letti il 17/12 (numero esatto, almeno 13.149), dal 26/01; tutte le date valgono se conta l'ultimo accesso; nessuna risposta richiesta. Nel consuntivo (righe 8906-8912) e nella voce (righe 10289-10291) registrare che la correzione delle 17:50:04 era incompleta, con l'ora del messaggio nuovo."
+      },
+      {
+       "dove": "Consuntivo, docs/decisioni.md riga 8906; voce di registro, docs/claude_GPT_shared riga 10289",
+       "testo": "«Due errori nei messaggi gia' inviati, corretti alle 17:50:04 con un messaggio nuovo:» (consuntivo); «Alle 17:50:04 ho corretto due errori dei miei messaggi:» (voce)",
+       "problema": "Gli errori corretti sono tre, in due messaggi: alle 17:07:34 l'accesso dei 9.644 (per i 1.977 di posa non ancora vero) e Kaifosh dato come cartella di C0; alle 17:24:58 il 04/02. Il messaggio delle 17:50:04 parla di «due miei messaggi» e per quello delle 17:07:34 conta «prima frase sbagliata» e «seconda frase sbagliata».",
+       "gravita": "minore",
+       "fonte": "c1c2_20261227/messaggi_alla_linea3_20261227.txt righe 34, 36, 39 e 40; docs/decisioni.md righe 8907-8912",
+       "correzione": "Scrivere «tre errori in due messaggi» (o «errori in due messaggi») nel consuntivo e nella voce."
+      },
+      {
+       "dove": "Consuntivo, docs/decisioni.md righe 8886-8893 (precisazione «Conto dei kB»)",
+       "testo": "«L'errore viene dalla sezione 3 della proposta e si ripete nella voce della firma, nella sua voce di registro e nel consuntivo della decisione 3.»",
+       "problema": "L'elenco dei numeri da rileggere e dei testi è incompleto. (a) Nella sezione 3 della proposta anche il limite alto «fra 90.565.295 e 91.332.085 kB liberi» viene dai 766.791. Con la formula dello script e con 766.792, la copia delle pose esce con 3 fino a 91.332.086. (b) L'errore si ripete anche nella voce di registro della decisione 3 («almeno 91.332.086 kB», «11.206.630 kB in più»), che non è fra i testi elencati.",
+       "gravita": "minore",
+       "fonte": "results/infra/scratch_plan_20261210/c1c2_20261226/PROPOSTA_C1C2.md riga 116; docs/claude_GPT_shared righe 10196-10197; copia dello script firmato, righe 51-52 (need troncato, controllo (free - need) / 1048576)",
+       "correzione": "Aggiungere «91.332.086 invece di 91.332.085 (sezione 3, limite alto dell'intervallo in cui la copia delle pose esce con 3)» e mettere la voce di registro della decisione 3 fra i testi in cui l'errore si ripete."
+      },
+      {
+       "dove": "Consuntivo, docs/decisioni.md riga 8889",
+       "testo": "«72.052.545 kB (68,71 GiB) invece di 72.052.546 (68,72 GiB);»",
+       "problema": "Sotto «Vanno quindi letti» il passaggio da 68,72 a 68,71 GiB sembra un effetto dell'errore di 1 kB. Ma anche 72.052.546 kB sono 68,71 GiB (72.052.546 / 1.048.576 = 68,7147). Il 68,72 della voce della firma e della sua voce di registro è un errore di arrotondamento a parte, verosimilmente 95,82 - 27,10 calcolato su valori già arrotondati.",
+       "gravita": "minore",
+       "fonte": "docs/decisioni.md righe 8787-8788; docs/claude_GPT_shared riga 10251",
+       "correzione": "Scrivere «72.052.545 kB invece di 72.052.546» e a parte «68,71 GiB, non 68,72: arrotondamento sbagliato già nella voce della firma, indipendente dal kB»."
+      }
+     ],
+     "note": "Tutti i 15 rilievi del primo giro sono trattati nei testi, e i numeri nuovi tornano: 766.792; 28.417.527; 233.345; 72.052.545 kB = 68,71 GiB; 91.332.087; 11.206.629. I due rilievi nuovi bloccanti hanno una sola causa. date_accesso_c12.py stampa solo le tre date più vecchie per gruppo, e il calendario (consuntivo, voce, messaggio delle 17:50:04) omette almeno 13.149 array del pretraining fermi al 17/12, che superano i 40 giorni dal 26/01 se conta l'ultimo accesso. Si corregge sul Mac dalla lettura già fatta, senza nuove letture su Leonardo. La prima scadenza, l'08/01, resta giusta. Altri tre rilievi minori sulle precisazioni. Osservazioni senza azione: nel messaggio delle 17:07:34 l'elenco delle pose «gira dalle 17:04», ma per sacct era finito alle 17:07:30; nel messaggio delle 17:24:23 «in tutti gli split» comprende anche il file alla radice. Con Read non si possono ricalcolare gli sha256 dei file né verificare gli SHA dei commit.",
+     "rilievi_primo_giro": [
+      {
+       "rilievo": "fatti 1: 766.791 -> 766.792 e numeri derivati, ripetuti in proposta, voce e registro della firma, consuntivo della decisione 3",
+       "trattato": true,
+       "nota": "Consuntivo corretto: 27.650.735 + 766.792 = 28.417.527 (righe 8841-8842), resto 233.345 (riga 8843). Precisazione alle righe 8886-8893 con 72.052.545 kB = 68,71 GiB, 91.332.087 e 11.206.629. Ho rifatto i conti e tornano: 785.195.016 / 1.024 = 766.792,0078; 100.470.072 - 28.417.527; 62.914.560 + 28.417.527; 102.538.716 - 91.332.087. Restano due omissioni (limite 91.332.085 della sezione 3, voce di registro della decisione 3) e l'attribuzione del 68,72: rilievi nuovi minori."
+      },
+      {
+       "rilievo": "fatti 2: messaggio delle 17:07:34, i 9.644 dati al 27/12 prima della copia delle pose",
+       "trattato": true,
+       "nota": "Corretto nel consuntivo (righe 8907-8909), nella voce (10289-10290) e nel messaggio delle 17:50:04 (riga 39). Coerente con sacct (COPY-POSE Start 17:08:28) e con date_accesso, sezione 2 (7.667 e 1.977 file al 27/12)."
+      },
+      {
+       "rilievo": "fatti 3: «altri file dal 04/02» vale solo per i file che non sono array; mancavano 05/12, 16/12, test e il file fuori dal manifest",
+       "trattato": true,
+       "nota": "Consuntivo righe 8872-8877: il 04/02 vale per i 76.336 file non array (64.131 + 12.205, compreso il file alla radice di emg2pose_pose); aggiunti 05/12, 16/12 e test, con numeri uguali a date_accesso righe 6-18 e 25. Il messaggio delle 17:50:04 (righe 36-38) riporta gli stessi numeri. Ma il calendario resta incompleto, manca il gruppo del 17/12: rilievo nuovo bloccante."
+      },
+      {
+       "rilievo": "fatti 4: «otto copie alterate» -> otto prove, sei copie alterate",
+       "trattato": true,
+       "nota": "Corretto nel LEGGIMI (righe 52 e 90-101), nel consuntivo (8894-8895) e nella voce (10317). Coerente con prove_controllo_elenco_c12_20261227.txt: P0 (riga 3) e P6 (riga 51) usano la copia intatta."
+      },
+      {
+       "rilievo": "fatti 5: sha256 286f8808 dello strumento della lettura assente dalle prove",
+       "trattato": true,
+       "nota": "È in sha256_strumenti_c12_20261227.txt riga 6, uguale al valore di c1c2_20261226/sha256_strumenti_c1c2_20261226.txt riga 9. Lo script delle prove lo calcola (righe 56-61); il consuntivo lo cita alle righe 8860-8861."
+      },
+      {
+       "rilievo": "fatti 6: Kaifosh dato come esempio di cartella usata da C0",
+       "trattato": true,
+       "nota": "Corretto nel consuntivo (8909-8910), nella voce (10290) e nel messaggio delle 17:50:04 (riga 40). Coerente con la risposta dell'operatore delle 17:28:34 («C0 non lo legge»)."
+      },
+      {
+       "rilievo": "logica 1: nella voce «Gli altri file delle due cartelle sono dal 04/02» era falso per gli array",
+       "trattato": true,
+       "nota": "Voce righe 10299-10300: il 04/02 vale ora per i soli file non array; gli array del 05/12 (dal 14/01) e del 16/12 (dal 25/01) sono nominati. Il punto segnalato è corretto, ma la sequenza resta incompleta perché manca il gruppo del 17/12, dal 26/01: rilievo nuovo bloccante."
+      },
+      {
+       "rilievo": "logica 2: stessa frase nel messaggio delle 17:24:58; servono un messaggio nuovo e una riga nel consuntivo",
+       "trattato": true,
+       "nota": "Messaggio nuovo inviato alle 17:50:04 e riga nel consuntivo (8911-8912). «Gli stessi dati» non è ripreso, ma senza conseguenze: al revisore era già arrivata la versione qualificata (messaggio delle 17:24:23, riga 15). Il messaggio nuovo è a sua volta incompleto (17/12) e dà «scadenza» senza condizione: rilievo nuovo bloccante."
+      },
+      {
+       "rilievo": "logica 3: nel consuntivo «altri file» da dire file non array; mancavano il test, il 05/12 e il 16/12",
+       "trattato": true,
+       "nota": "Consuntivo righe 8872-8877 con «file che non sono array», gli array del test e le date del 05/12 e del 16/12, coerenti con date_accesso. Manca il 17/12: rilievo nuovo."
+      },
+      {
+       "rilievo": "logica 4: come fatti 1 (766.792)",
+       "trattato": true,
+       "nota": "Vedi fatti 1: numeri giusti; la precisazione va completata (rilievi nuovi minori)."
+      },
+      {
+       "rilievo": "logica 5: l'impegno fino al 29/12 perdeva «e oltre finche' la linea 3 non riapre la finestra»",
+       "trattato": true,
+       "nota": "Consuntivo (8923-8925) e voce (10304-10305) riportano l'impegno di Claude con «e oltre finche' la linea 3 non riapre la finestra», come nel messaggio delle 17:24:23, riga 19."
+      },
+      {
+       "rilievo": "logica 6: come fatti 2, basta una riga nel consuntivo",
+       "trattato": true,
+       "nota": "La riga è nel consuntivo (8907-8909); il punto è anche nel messaggio delle 17:50:04."
+      },
+      {
+       "rilievo": "logica 7: non marcati «Il resto della differenza ... comprende» (lettura) e «di cui 7.667 negli elenchi» (conto)",
+       "trattato": true,
+       "nota": "Ora c'è «Lettura di Claude: comprende...» (8843-8844) e «Conto di Claude: di questi, 7.667 e 1.977...» (8879-8880). «Fra il 16/11 e il 22/11» torna con analisi_c1c2_20261226.txt riga 31: 88 + 8.769 + 2 + 785 = 9.644."
+      },
+      {
+       "rilievo": "logica 8: sha256 dello strumento e del manifest non registrati nelle prove",
+       "trattato": true,
+       "nota": "sha256_strumenti_c12_20261227.txt righe 6-9: strumento, manifest, letture del 26/12 e del 27/12. Lo script delle prove li calcola (righe 54-63), con la stessa intestazione del file. LEGGIMI righe 55 e 58; consuntivo 8860-8863."
+      },
+      {
+       "rilievo": "logica 9: in «Che cosa resta» mancavano lo SHA promesso al revisore e il messaggio di correzione alla linea 3",
+       "trattato": true,
+       "nota": "Consuntivo (8941) e voce (10322) mettono lo SHA da mandare al revisore, come promesso alle 17:24:23 (riga 9) e alle 17:29:06 (riga 29). Il messaggio di correzione alla linea 3 è partito alle 17:50:04 ed è registrato (8906-8912)."
+      }
+     ]
+    },
+    {
+     "compito": "parte nuova o corretta dopo il primo giro",
+     "affermazioni_controllate": 410,
+     "rilievi": [
+      {
+       "dove": "consuntivo (docs/decisioni.md righe 8872-8875); voce (docs/claude_GPT_shared riga 10299); messaggio delle 17:50:04 (c1c2_20261227/messaggi_alla_linea3_20261227.txt righe 34-38)",
+       "testo": "«Gli altri array vengono dopo.» / «Fra gli array vengono poi quelli del 05/12 (dal 14/01) e del 16/12 (dal 25/01).» / «Alcuni array delle due cartelle superano i 40 giorni prima, dal 14/01 e dal 25/01.»",
+       "problema": "Il calendario degli array si ferma al 16/12 perché date_accesso_c12.py stampa solo le tre date più vecchie di ogni gruppo: per il pretraining EMG e posa la quarta data non compare. I conteggi pubblicati mostrano però un gruppo grande di array letti il 17/12. Il 26/12 erano 17.455. Alle 17:21:58 hanno cambiato data solo tre insiemi: i 6.362 array di B (passati al 26/12), i 9.644 degli elenchi e altri 6.636 (passati al 27/12). Di questi 6.636, 1.039 vengono dal 05/12 (da 1.377 a 338) e 1.291 dal 16/12 (da 12.005 a 10.714). Conto mio: al 17/12 restano almeno 17.455 − 4.306 = 13.149 array. Sono tutti del pretraining, perché i gruppi del test e del peso 0 sono completi e non hanno il 17/12. Superano i 40 giorni dal 26/01, cioè prima del 04/02. Il testo non è falso. Dopo la correzione del 04/02 lascia però intendere che fra gli array ci siano solo le scadenze dell'08/01, del 14/01 e del 25/01. La prima scadenza (08/01) non cambia.",
+       "gravita": "minore",
+       "fonte": "c1c2_20261227/strumenti/date_accesso_c12.py riga 98 (date[:3]); c1c2_20261227/date_accesso_c12_20261227.txt righe 6, 7, 8, 16, 18, 28-29, 37; c1c2_20261226/analisi_c1c2_20261226.txt riga 31 («2026-12-16: 12005, 2026-12-17: 17455, 2026-12-26: 1339»); docs/claude_GPT_shared riga 10047 («17.455 dei quali ora al 17/12»)",
+       "correzione": "Nel consuntivo e nella voce scrivere che i conteggi danno le tre date più vecchie per gruppo. Aggiungere, marcato come conto di Claude: «poi quelli letti il 17/12, che superano i 40 giorni dal 26/01: almeno 13.149, del pretraining». In alternativa rifare sul Mac i conteggi con tutte le date. Nel LEGGIMI (riga 55) scrivere «le tre date più vecchie». Una riga alla linea 3 è facoltativa: non cambia la prima scadenza."
+      },
+      {
+       "dove": "consuntivo, «Precisazioni a testi gia' pubblicati», conto dei kB (docs/decisioni.md righe 8886-8893)",
+       "testo": "«L'errore viene dalla sezione 3 della proposta e si ripete nella voce della firma, nella sua voce di registro e nel consuntivo della decisione 3.»",
+       "problema": "L'elenco dei punti da rileggere è incompleto in due punti. (1) L'errore si ripete anche nella voce di registro della decisione 3: «almeno 91.332.086 kB» e «11.206.630 kB in più». (2) La sezione 3 della proposta ha un altro numero derivato: «fra 90.565.295 e 91.332.085 kB liberi». Con 766.792 il limite superiore diventa 91.332.086: con la formula dello script, la copia delle pose esce con 3 sotto i 91.332.087 kB.",
+       "gravita": "minore",
+       "fonte": "docs/claude_GPT_shared righe 10196-10197; c1c2_20261226/PROPOSTA_C1C2.md righe 111-117; preserve_stale_processed_64b17d0c.sbatch righe 51-53",
+       "correzione": "Aggiungere «e nella voce di registro della decisione 3». Aggiungere la riga «91.332.086 invece di 91.332.085 (sezione 3, limite superiore dell'intervallo in cui passa solo la copia di emg2pose)»."
+      },
+      {
+       "dove": "consuntivo, «Precisazioni», conto dei kB (docs/decisioni.md riga 8889)",
+       "testo": "«72.052.545 kB (68,71 GiB) invece di 72.052.546 (68,72 GiB);»",
+       "problema": "Anche 72.052.546 kB sono 68,71 GiB (72.052.546 / 1.048.576 = 68,7147). Il 68,72 pubblicato viene da un arrotondamento (95,82 − 27,10), non dal kB di differenza. Il «quindi» della frase lo attribuisce invece all'errore di 1 kB.",
+       "gravita": "minore",
+       "fonte": "docs/decisioni.md righe 8787-8788 («100.470.072 kB liberi (95,82 GiB)», «72.052.546 (68,72 GiB)»); docs/claude_GPT_shared riga 10251; conto mio",
+       "correzione": "Scrivere «72.052.545 kB invece di 72.052.546; in GiB sono 68,71 in tutti e due i casi: il 68,72 pubblicato era un errore di arrotondamento a parte»."
+      },
+      {
+       "dove": "consuntivo (docs/decisioni.md riga 8906); voce (docs/claude_GPT_shared riga 10289)",
+       "testo": "«Due errori nei messaggi gia' inviati, corretti alle 17:50:04 con un messaggio nuovo:» / «Alle 17:50:04 ho corretto due errori dei miei messaggi:»",
+       "problema": "Gli errori corretti sono tre, in due messaggi. Nel messaggio delle 17:07:34 sono due: l'accesso già rinnovato dei 9.644 array (non vero per i 1.977 di posa) e Kaifosh come cartella di C0. Nel messaggio delle 17:24:58 è uno: il 04/02. Consuntivo e voce ne descrivono tre. Il messaggio delle 17:50:04 dice correttamente «correzione a due miei messaggi» e ha tre punti.",
+       "gravita": "minore",
+       "fonte": "c1c2_20261227/messaggi_alla_linea3_20261227.txt righe 34-40",
+       "correzione": "«Tre errori in due messaggi gia' inviati» nel consuntivo e «ho corretto tre errori di due miei messaggi» nella voce."
+      },
+      {
+       "dove": "c1c2_20261227/strumenti/salva_prove_c12_20261227.sh riga 68; c1c2_20261227/strumenti/scrivi_rilettura_c12_20261227.py righe 5-6",
+       "testo": "«\"$R\"/*.txt \"$R\"/*.md» / «perche' il file passi anche il controllo di salva_prove_c12_20261227.sh»",
+       "problema": "Il controllo di riservatezza dei dati di salva_prove legge solo i file .txt e .md della cartella delle prove. Non legge il .json della rilettura, che la riga 40 copia nella stessa cartella. La docstring di scrivi_rilettura dà per presente un controllo che su quel file non c'è. Oggi il JSON passa solo dal controllo interno di scrivi_rilettura (righe 72-93). La riga «nessuna occorrenza» di salva_prove sembrerebbe valere per tutta la cartella, ma il JSON ne resta fuori.",
+       "gravita": "minore",
+       "fonte": "c1c2_20261227/strumenti/salva_prove_c12_20261227.sh righe 40 e 68; c1c2_20261227/strumenti/scrivi_rilettura_c12_20261227.py righe 5-6 e 72-93",
+       "correzione": "Aggiungere \"$R\"/*.json alla riga 68 di salva_prove. In alternativa togliere dalla docstring il riferimento al controllo di salva_prove."
+      }
+     ],
+     "note": "Ho controllato la parte nuova o corretta di consuntivo, voce, LEGGIMI e messaggi. Tornano con le fonti: orari (sacct, ledger, letture), quote, kB, memoria, secondi-core, sha256, prove P0-P7 e R0-R8, conteggi della lettura delle 17:21:58 e citazioni fra caporali. Le cose dette dall'operatore della linea 3 e dal revisore sono attribuite a loro e corrispondono al file dei ricevuti; le deduzioni sono marcate. Nessun rilievo bloccante: i cinque rilievi sono minori. Nessun impegno allarga la firma: sono tutte restrizioni (scambi fermi, nessuna modifica dei percorsi fino al 29/12 e oltre) o letture già in programma. Riservatezza dei file nuovi o cambiati: nessun indirizzo email, dato di certificato, job di altri utenti, nome di persona diverso da Simone, nome utente di Leonardo o radice dello scratch per intero. Due osservazioni fuori dai rilievi. (1) estrai_messaggi_c12.py, righe 15-16, contiene gli identificativi locali di due sessioni dell'app (non soggetti né sessioni del dataset); se si vuole lo stesso trattamento della cartella temporanea, si possono leggere da un file locale. (2) Lo strumento del 16/12 citato dal consuntivo ha la radice dello scratch per intero alla riga 7, ma non è un file nuovo né cambiato. In scrivi_rilettura (riga 70) il campo «esito» è un testo fisso che dice i rilievi trattati: va bene solo se lo sono davvero. Gli SHA dei commit non sono controllati, come da istruzioni. Il numero di affermazioni è una stima.",
+     "rilievi_primo_giro": [
+      {
+       "rilievo": "fatti 1: errore di 1 kB (766.791 → 766.792) e numeri derivati in proposta, voci della firma e consuntivo della decisione 3",
+       "trattato": true,
+       "nota": "Nel consuntivo ora ci sono 766.792, 28.417.527 e 233.345 (righe 8842-8843). La precisazione è alle righe 8886-8893. Restano due lacune minori: la voce di registro della decisione 3 e il limite 91.332.085 della sezione 3 non sono elencati, e il 68,72 è attribuito al kB (rilievi nuovi 2 e 3)."
+      },
+      {
+       "rilievo": "fatti 2: il messaggio delle 17:07:34 dava l'accesso al 27/12 ai 9.644 array prima della copia delle pose",
+       "trattato": true,
+       "nota": "Registrato nel consuntivo (righe 8907-8909) e corretto alla linea 3 nel messaggio delle 17:50:04 (riga 39 del file dei messaggi)."
+      },
+      {
+       "rilievo": "fatti 3: il «dal 04/02» vale solo per i file che non sono array; mancavano gli array del 05/12 e del 16/12, quelli del test e il file fuori dal manifest",
+       "trattato": true,
+       "nota": "Consuntivo righe 8872-8877 (05/12, 16/12 per split, test, uno alla radice di emg2pose_pose) e messaggio delle 17:50:04. Il calendario però si ferma al 16/12 e non dice nulla del gruppo del 17/12 (rilievo nuovo 1)."
+      },
+      {
+       "rilievo": "fatti 4: «otto copie alterate» erano otto prove, di cui sei su copie alterate",
+       "trattato": true,
+       "nota": "LEGGIMI righe 52 e 90, con la tabella P0-P7 coerente con il file delle prove; precisazione nel consuntivo (righe 8894-8895) e nella voce (riga 10317)."
+      },
+      {
+       "rilievo": "fatti 5: lo sha256 286f8808 dello strumento della lettura mancava fra le prove del 27/12",
+       "trattato": true,
+       "nota": "Ora è alla riga 6 di sha256_strumenti_c12_20261227.txt e citato nel consuntivo (riga 8860)."
+      },
+      {
+       "rilievo": "fatti 6: nel messaggio delle 17:07:34 Kaifosh era dato come cartella usata da C0",
+       "trattato": true,
+       "nota": "Corretto nel messaggio delle 17:50:04 (riga 40) e registrato nel consuntivo (righe 8909-8910)."
+      },
+      {
+       "rilievo": "logica 1: nella voce, «Gli altri file delle due cartelle sono dal 04/02» era falso per gli array",
+       "trattato": true,
+       "nota": "La voce ora distingue gli array del 05/12 e del 16/12 dai file che non sono array (righe 10299-10300)."
+      },
+      {
+       "rilievo": "logica 2: la stessa frase nel messaggio delle 17:24:58 già inviato; «Gli stessi dati» non esatto; servivano un messaggio nuovo e una riga nel consuntivo",
+       "trattato": true,
+       "nota": "Il messaggio nuovo delle 17:50:04 e la riga del consuntivo (8911-8912) ci sono. «Gli stessi dati» non è ripreso: è marginale, perché il messaggio al revisore distingueva già i file di contorno."
+      },
+      {
+       "rilievo": "logica 3: nel consuntivo «Altri file» andava detto «file che non sono array»; mancavano gli array del test e le date del 05/12 e del 16/12",
+       "trattato": true,
+       "nota": "Consuntivo righe 8872-8877, con i conteggi per split che tornano con date_accesso_c12_20261227.txt."
+      },
+      {
+       "rilievo": "logica 4: come fatti 1 (766.792)",
+       "trattato": true,
+       "nota": "Come fatti 1. Le lacune residue della precisazione sono nei rilievi nuovi 2 e 3."
+      },
+      {
+       "rilievo": "logica 5: «Fino al 29/12 nessuna operazione cambia percorsi o file» generalizzava un impegno di Claude e perdeva «e oltre finche' la linea 3 non riapre la finestra»",
+       "trattato": true,
+       "nota": "Ora è un impegno di Claude, con la clausola intera: consuntivo righe 8923-8925, voce righe 10304-10305. È uguale al messaggio delle 17:24:23 (punto 3)."
+      },
+      {
+       "rilievo": "logica 6: come fatti 2, con una riga nel consuntivo",
+       "trattato": true,
+       "nota": "La riga c'è (righe 8907-8909). In più è stata inviata la correzione delle 17:50:04."
+      },
+      {
+       "rilievo": "logica 7: due deduzioni non marcate, «Il resto della differenza ... comprende» e «di cui 7.667 negli elenchi»",
+       "trattato": true,
+       "nota": "Ora sono marcate «Lettura di Claude» (riga 8843) e «Conto di Claude» (riga 8879). Il conto torna: elenchi fra il 16/11 e il 22/11 (file_prima_soglia_20261226.txt) e tutti al 27/12."
+      },
+      {
+       "rilievo": "logica 8: sha256 dello strumento e del manifest non registrati nelle prove",
+       "trattato": true,
+       "nota": "Registrati nelle righe 6-9 di sha256_strumenti_c12_20261227.txt: strumento, manifest e le due letture. Citati nel consuntivo (righe 8860-8863) e nel LEGGIMI (righe 55 e 58)."
+      },
+      {
+       "rilievo": "logica 9: nel «Che cosa resta» mancavano lo SHA promesso al revisore e il messaggio di correzione alla linea 3",
+       "trattato": true,
+       "nota": "Lo SHA da mandare è nel consuntivo (riga 8941) e nella voce (riga 10322). La correzione alla linea 3 è già stata inviata alle 17:50:04 (riga 8906)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "giro": "3",
+   "verificatori": [
+    {
+     "compito": "trattamento dei rilievi del secondo giro",
+     "affermazioni_controllate": 281,
+     "rilievi": [
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/strumenti/estrai_messaggi_c12.py righe 77-79; stessa frase nella riga 2 di results/infra/scratch_plan_20261210/c1c2_20261227/messaggi_alla_linea3_20261227.txt",
+       "testo": "Rispondono ai messaggi della linea 3 delle 17:06:29 e dopo; l'ultimo corregge il terzo e il primo.",
+       "problema": "L'intestazione è scritta fissa nello strumento. Oggi è vera, perché il file ha quattro messaggi e il quarto (17:50:04) corregge il terzo e il primo. Ma il LEGGIMI (riga 58) annuncia già cinque messaggi, compresa l'aggiunta. Quando l'aggiunta sarà inviata e i messaggi riestratti, «l'ultimo» sarà l'aggiunta, che completa il quarto e non corregge il terzo e il primo: l'intestazione del file di prova diventerà falsa.",
+       "gravita": "minore",
+       "fonte": "estrai_messaggi_c12.py righe 77-79 (INTEST['linea3']); LEGGIMI.md riga 58; ~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/bozza_aggiunta_linea3_20261227.txt riga 1 («aggiunta alla mia correzione delle 17:50:04»)",
+       "correzione": "Prima di riestrarre i messaggi e rieseguire salva_prove, cambiare la nota in INTEST['linea3'], per esempio: «il quarto corregge il terzo e il primo; il quinto completa il quarto»."
+      },
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/strumenti/salva_prove_c12_20261227.sh riga 40 (fra i file da copiare c'è \"$D\"/rilettura_c12_*.json), riga 42 e funzione pulisci alla riga 22",
+       "testo": "pulisci < \"$f\" > \"$R/$(basename \"$f\")\"",
+       "problema": "Il .json della rilettura viene copiato attraverso pulisci, che è fatta per testo a righe. La sostituzione della cartella temporanea della sessione usa un modello che va avanti fino al primo spazio o apice, quindi si mangia anche le virgolette e la virgola che chiudono un campo. I due grep -v tolgono righe intere (avvisi di ssh, prefisso degli account estranei). Il JSON di scrivi_rilettura ha un campo per riga (indent=1), e scrivi_rilettura non sostituisce la cartella temporanea. Se un testo dei verificatori finisce con un percorso della cartella temporanea, o contiene una frase degli avvisi di ssh, il .json nel repo non è più valido, e nessun controllo se ne accorge. Il rischio dipende dal contenuto e vale solo se il .json passa da $D; non l'ho verificato sul file, che non esiste ancora.",
+       "gravita": "minore",
+       "fonte": "salva_prove_c12_20261227.sh righe 22, 40, 42 e 68; scrivi_rilettura_c12_20261227.py righe 36-43 (sostituzioni) e riga 73 (json.dumps con indent=1)",
+       "correzione": "Dopo la copia, controllare il .json in $R con python3 -I -m json.tool (o json.load) e fermarsi se fallisce. In alternativa, far sostituire la cartella temporanea a scrivi_rilettura e copiare il .json con cp -p invece che con pulisci."
+      },
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/strumenti/date_accesso_c12.py riga 7 (docstring); confronto con LEGGIMI.md riga 56 e docs/decisioni.md riga 8885",
+       "testo": "(Fino alla versione delle 17:3x del 27/12 la sezione stampava solo le tre date piu' vecchie di ogni gruppo.)",
+       "problema": "«17:3x» non è un'ora. I numeri della versione con le tre date compaiono già nei messaggi delle 17:24:23 e delle 17:24:58 (per esempio 1.194 e 1.130 al 29/11; 64.131 e 12.205 per gli altri file), quindi una versione esisteva prima delle 17:25. Se la prima versione è di prima delle 17:25, l'ora è sbagliata. Se invece le versioni con le tre date sono due, «questa è la seconda» (LEGGIMI riga 56) e «La prima versione» (consuntivo riga 8885) non tornano. Da riverificare sulla cronologia della sessione.",
+       "gravita": "minore",
+       "fonte": "date_accesso_c12.py riga 7; messaggi_al_revisore_c0_20261227.txt righe 13-15; messaggi_alla_linea3_20261227.txt righe 29-30; LEGGIMI.md riga 56",
+       "correzione": "Scrivere l'ora vera della versione o delle versioni con le tre date, oppure togliere l'ora («Nella prima versione...»), e allineare docstring, LEGGIMI riga 56 e consuntivo riga 8885."
+      }
+     ],
+     "note": "I 10 rilievi del secondo giro sono trattati nei testi. Per il secondo bloccante mancano solo l'invio della bozza e l'ora al posto del segnaposto. Tornano tutti, contro le sezioni 1 e 5 di date_accesso e contro il conteggio indipendente: calendario, somme per split e per tipo, date + 40 giorni. Torna anche la coerenza con la lettura del 26/12 (14.482 <= 17.455; 14.482 + 6 = 14.488; almeno 13.149). La precisazione dei kB è giusta e completa nelle righe citate. Ho trovato tre rilievi nuovi, tutti minori: l'intestazione fissa del file dei messaggi alla linea 3, che diventerà falsa con il quinto messaggio; la copia del .json attraverso pulisci, che a certe condizioni può renderlo non valido; l'ora «17:3x» nella docstring di date_accesso. Ho guardato «il gruppo più grande» nella bozza: è vero per i gruppi per split e data che la bozza elenca, quindi non lo segnalo. Ho letto solo i file indicati: per altre ripetizioni dell'errore di 1 kB non ho guardato, per esempio, il LEGGIMI di c1c2_20261226.",
+     "rilievi_secondo_giro": [
+      {
+       "rilievo": "primo_giro 1: nel calendario degli array mancava il gruppo del 17/12 perché lo strumento stampava solo date[:3]",
+       "trattato": true,
+       "nota": "date_accesso_c12.py: la riga 101 stampa tutte le date, le righe 139-146 aggiungono la sezione 5. Consuntivo righe 8869-8882: ogni numero e ogni data coincide con le sezioni 1 e 5 di date_accesso_c12_20261227.txt. Per esempio, al 17/12 14.482 = 7.060 + 7.422, dal 26/01; al 26/12 6 = 4 + 2, dal 04/02. Somme per split giuste: 34.148, 124 e 16.234. Tutte le date + 40 giorni tornano (29/11 -> 08/01, 05/12 -> 14/01, 16/12 -> 25/01, 17/12 -> 26/01, 26/12 -> 04/02, 27/12 -> 05/02). Sommando sugli split si ottengono, per tipo e data, i totali di conteggio_array_c12_20261227.txt: EMG 5.174 / 287 / 11.476 al 16/12, 26/12 e 27/12; posa 5.540 / 6.081 / 4.804; 25.253 per tipo; non array 64.131 + 12.205 = 76.336; 126.842 righe. Il LEGGIMI, riga 56, dice delle tre date."
+      },
+      {
+       "rilievo": "primo_giro 2: la correzione delle 17:50:04 era incompleta (mancava il 17/12; «scadenza» senza «se conta l'ultimo accesso»); serve un messaggio aggiuntivo, registrato nel consuntivo e nella voce",
+       "trattato": true,
+       "nota": "La bozza dà il 17/12 (14.482, cioè 7.060 + 7.422, dal 26/01) e scrive «Tutte le date valgono se conta l'ultimo accesso». Tutti i numeri della bozza coincidono con la sezione 5. Consuntivo righe 8926-8927 e voce righe 10292-10293 registrano che la correzione era incompleta, con il segnaposto dell'ora. Restano l'invio, l'ora al posto del segnaposto (consuntivo, voce, LEGGIMI riga 58) e la riestrazione dei messaggi (vedi il rilievo nuovo sull'intestazione)."
+      },
+      {
+       "rilievo": "primo_giro 3: «Due errori» invece di tre errori in due messaggi",
+       "trattato": true,
+       "nota": "Consuntivo riga 8919: «Tre errori in due messaggi»; voce riga 10289: «tre errori di due miei messaggi». Le fonti confermano. Il messaggio delle 17:07:34 ne ha due: l'accesso dei 9.644 dato per già al 27/12, mentre COPY-POSE è partita alle 17:08:28; Kaifosh come esempio di cartella di C0. Quello delle 17:24:58 ne ha uno: «Gli altri file delle due cartelle sono dal 04/02»."
+      },
+      {
+       "rilievo": "primo_giro 4: precisazione dei kB incompleta (limite alto dell'intervallo e voce di registro della decisione 3)",
+       "trattato": true,
+       "nota": "Consuntivo righe 8895-8904, cifre tutte giuste: 766.792 (785.195.016 / 1.024 = 766.792,0078); 28.417.527 = 27.650.735 + 766.792; 72.052.545 = 100.470.072 - 28.417.527; 91.332.087 = 62.914.560 + 28.417.527; 91.332.086 come limite alto dell'intervallo (proposta riga 116; lo script esce con 3 se (liberi - servono) / 1.048.576 < 60); 11.206.629 = 102.538.716 - 91.332.087. I testi con l'errore coincidono con quelli elencati: proposta righe 111, 112 e 116; voce della firma riga 8788; consuntivo della decisione 3 riga 8670; registro righe 10196 e 10251. Le voci di registro della proposta (righe 10036-10086) non hanno cifre in kB."
+      },
+      {
+       "rilievo": "primo_giro 5: 68,72 GiB è un arrotondamento sbagliato a parte, non un effetto del kB",
+       "trattato": true,
+       "nota": "Consuntivo righe 8905-8906: 72.052.546 / 1.048.576 = 68,7147, e anche 72.052.545 dà 68,71; «E' un arrotondamento sbagliato a parte». I 68,72 sono nella riga 8788 e nella riga 10251 del registro, come scritto. La voce, righe 10321-10322, è coerente."
+      },
+      {
+       "rilievo": "parte_nuova 1: calendario fermo al 16/12; almeno 13.149 array al 17/12, dal 26/01",
+       "trattato": true,
+       "nota": "Come primo_giro 1. I 14.482 al 17/12 stanno nei limiti del secondo giro: sono almeno 13.149, e 14.482 + 6 al 26/12 = 14.488. Non superano i 17.455 al 17/12 della lettura del 26/12 (analisi_c1c2_20261226.txt riga 31). Nessun gruppo cresce rispetto al 26/12: 29/11 2.324 = 2.324; 05/12 338 <= 1.377; 16/12 10.714 <= 12.005. Il 26/12 tutti i 17.455 erano del pretraining, e la differenza (6.636 array fuori dagli elenchi passati al 27/12) coincide con 16.280 - 9.644."
+      },
+      {
+       "rilievo": "parte_nuova 2: come primo_giro 4 (kB)",
+       "trattato": true,
+       "nota": "Vedi primo_giro 4: le cinque coppie di cifre e l'elenco dei testi sono giusti e completi nelle righe citate."
+      },
+      {
+       "rilievo": "parte_nuova 3: come primo_giro 5 (68,71 GiB)",
+       "trattato": true,
+       "nota": "Vedi primo_giro 5."
+      },
+      {
+       "rilievo": "parte_nuova 4: come primo_giro 3 (tre errori in due messaggi)",
+       "trattato": true,
+       "nota": "Vedi primo_giro 3."
+      },
+      {
+       "rilievo": "parte_nuova 5: il controllo di riservatezza di salva_prove non leggeva il .json della rilettura",
+       "trattato": true,
+       "nota": "salva_prove_c12_20261227.sh riga 68: il controllo dei dati legge anche \"$R\"/*.json, quindi la docstring di scrivi_rilettura (righe 5-6) ora è vera. Resta una questione diversa: il .json viene copiato attraverso pulisci (rilievo nuovo)."
+      }
+     ]
+    },
+    {
+     "compito": "correzioni nuove dopo il secondo giro",
+     "affermazioni_controllate": 212,
+     "rilievi": [
+      {
+       "dove": "results/infra/scratch_plan_20261210/c1c2_20261227/strumenti/estrai_messaggi_c12.py, riga 79 (nota fissa, che diventa la riga 2 di messaggi_alla_linea3_20261227.txt); LEGGIMI.md riga 58",
+       "testo": "«Rispondono ai messaggi della linea 3 delle 17:06:29 e dopo; l'ultimo corregge il terzo e il primo.»",
+       "problema": "Il LEGGIMI (riga 58) annuncia cinque messaggi, compresa «l'aggiunta delle ORA_AGGIUNTA». Quando la bozza sarà inviata e i messaggi estratti di nuovo, l'ultimo messaggio del file sarà l'aggiunta, che completa il quarto (17:50:04), e non corregge il terzo e il primo. L'intestazione è scritta fissa nello strumento, che in questo giro non è cambiato: diventerebbe falsa nel file di prova committato.",
+       "gravita": "minore",
+       "fonte": "estrai_messaggi_c12.py righe 77-79; messaggi_alla_linea3_20261227.txt riga 2 e righe 33-41; LEGGIMI.md riga 58; bozza_aggiunta_linea3_20261227.txt riga 1",
+       "correzione": "Cambiare la nota in «il quarto corregge il terzo e il primo; il quinto completa il quarto». Dopo l'invio estrarre di nuovo i messaggi, poi rieseguire salva_prove, che aggiorna gli sha256."
+      },
+      {
+       "dove": "strumenti/date_accesso_c12.py riga 7 (docstring); LEGGIMI.md riga 56",
+       "testo": "«(Fino alla versione delle 17:3x del 27/12 la sezione stampava solo le tre date piu' vecchie di ogni gruppo.)»; nel LEGGIMI: «La prima versione dello strumento stampava solo le tre date più vecchie di ogni gruppo; questa è la seconda»",
+       "problema": "«17:3x» non è un orario verificabile. I dati della lettura delle 17:21:58 sono già nei messaggi delle 17:24:23 (punto 2: peso 0, file di contorno 64.131/12.205) e delle 17:24:58. Se quei numeri venivano dallo strumento, esisteva una versione prima delle 17:3x. In quel caso o «la versione delle 17:3x» non è la prima, e l'uscita di adesso non è «la seconda», oppure l'ora è sbagliata. Leggendo i file non si ricostruisce quante versioni ci sono state.",
+       "gravita": "minore",
+       "fonte": "date_accesso_c12.py riga 7; LEGGIMI.md riga 56; decisioni.md righe 8885-8886; messaggi_al_revisore_c0_20261227.txt righe 3 e 11-15; messaggi_alla_linea3_20261227.txt righe 25-30",
+       "correzione": "Scrivere l'ora esatta presa dalla storia del file, oppure «Nella prima versione (usata per i messaggi delle 17:24:23, 17:24:58 e 17:50:04)». Allineare «questa è la seconda» del LEGGIMI al numero vero di versioni."
+      },
+      {
+       "dove": "docs/claude_GPT_shared righe 10305-10306 (voce); bozza_aggiunta_linea3_20261227.txt riga 1",
+       "testo": "«un conteggio indipendente dà gli stessi totali»",
+       "problema": "Il conteggio indipendente non usa il manifest. Dà totali per tipo e data, non per split. Consuntivo (riga 8882) e LEGGIMI (riga 57) lo scrivono giusto: «gli stessi totali per data». Nella voce e nella bozza, che subito dopo dà il calendario per split, la frase può far credere confermata anche la ripartizione per split, per esempio 6.813 / 1 / 3.900 del 16/12. Quella ripartizione il conteggio indipendente non la controlla.",
+       "gravita": "minore",
+       "fonte": "conteggio_array_c12_20261227.txt righe 2-15; conta_array_c12.sh righe 2-4 e 8-11; date_accesso_c12_20261227.txt righe 40-42; decisioni.md righe 8881-8882; LEGGIMI.md riga 57",
+       "correzione": "Nella voce e nella bozza scrivere «dà gli stessi totali per data»."
+      },
+      {
+       "dove": "strumenti/salva_prove_c12_20261227.sh riga 40 (copia di \"$D\"/rilettura_c12_*.json con pulisci) e riga 22 (pulisci)",
+       "testo": "for f in ... \"$D\"/rilettura_c12_*.json ...; do ... pulisci < \"$f\" > \"$R/$(basename \"$f\")\"",
+       "problema": "pulisci è un filtro per righe pensato per log di testo, e sul JSON non è sicuro. grep -v toglie righe intere: basta un testo di verificatore con 'post-quantum' o 'openssh.com/pq'. La sostituzione della cartella temporanea ('(cartella temporanea) ']*') si mangia anche le virgolette e la virgola che chiudono una stringa JSON. In tutti e due i casi il .json copiato nel repo non sarebbe più valido. scrivi_rilettura non sostituisce questi due casi: lo fa solo per chiocciola, personale, prefisso, casa del Mac e segmento dello scratch.",
+       "gravita": "minore",
+       "fonte": "salva_prove_c12_20261227.sh righe 22 e 40; scrivi_rilettura_c12_20261227.py righe 36-43 e 96",
+       "correzione": "Il .json è già ripulito da scrivi_rilettura: copiarlo con cp, oppure scriverlo direttamente in $R, e lasciare solo il controllo di riga 68. In alternativa, dopo la copia, controllare che resti JSON valido (json.load) e fermarsi se non lo è."
+      },
+      {
+       "dove": "strumenti/scrivi_rilettura_c12_20261227.py riga 72 (campo esito)",
+       "testo": "out[\"esito\"] = \"rilievi trattati nel consuntivo, nella voce e nella guida prima del commit; il dettaglio e' nella voce del registro\"",
+       "problema": "L'esito è una stringa fissa. Lo script la scrive anche se un giro ha rilievi non trattati: legge i campi «trattato» delle liste rilievi_* (righe 63-65) ma non li usa per l'esito. In più, i rilievi del secondo giro sono stati trattati anche negli strumenti (date_accesso_c12.py, salva_prove, scrivi_rilettura) e con il messaggio aggiuntivo alla linea 3, e l'esito non li nomina.",
+       "gravita": "minore",
+       "fonte": "scrivi_rilettura_c12_20261227.py righe 63-65 e 72",
+       "correzione": "Passare l'esito come argomento, scritto dopo aver trattato i rilievi, oppure ricavarlo dai dati e fermarsi se una voce rilievi_* ha trattato false. Nominare anche gli strumenti e il messaggio aggiuntivo."
+      }
+     ],
+     "note": "Lettura fatta solo con Read. Correzioni del secondo giro: le 10 sono tutte presenti nei testi. Nessun rilievo bloccante nuovo; cinque minori, su strumenti e precisione, nessuno su esiti, scadenze o autorizzazioni.\n\nNumeri. Il calendario per split torna con la sezione 1 di date_accesso e con il conteggio indipendente: 2.324, 338, 10.714, 14.482, 6.368 e 16.280 array per data, 76.336 file non array, 126.842 file in tutto. Le date più 40 giorni sono esatte. Le precisioni dei kB tornano con la formula dello script firmato: need troncato, controllo (free-need)/1048576 >= 60. Anche 233.345 kB e 68,47 GiB sono esatti. Consuntivo, voce, LEGGIMI e bozza danno gli stessi numeri e le stesse date.\n\nCoerenza con le fonti. La frase sulle letture del revisore delle 17:30 è attribuita al revisore e corrisponde al suo messaggio delle 17:50:15 (51 sessioni; 3 EMG, 3 pose, 3 maschere, 3 metadati; «può differire di tanto»). Anche i dati dell'operatore delle 17:28:34 corrispondono ai ricevuti.\n\nStrumenti. conta_array_c12.sh è indipendente dal manifest e dal codice di date_accesso, e conta lo stesso numero di righe.\n\nRiservatezza. Nei file nuovi o cambiati del repo non ci sono nomi utente di Leonardo, email, dati di certificato, job di altri utenti, nomi di soggetti o sessioni, né la radice dello scratch per intero; l'unico nome di persona è Simone. La copia dello script firmata sul Mac ha la radice per intero nel valore predefinito di ROOT (riga 17). È solo sul Mac e salva_prove ne calcola solo lo sha256.\n\nDa fare prima del commit: inviare la bozza, sostituire ORA_AGGIUNTA e RILETTURA_C12, estrarre di nuovo i messaggi.",
+     "rilievi_secondo_giro": [
+      {
+       "rilievo": "primo_giro 1: nel calendario degli array mancava il gruppo del 17/12, perché lo strumento stampava solo date[:3]",
+       "trattato": true,
+       "nota": "date_accesso_c12.py stampa tutte le date (riga 101) e ha la sezione 5 nuova (righe 139-146). Il calendario del consuntivo (righe 8869-8880) ha il 17/12 (14.482: 7.060 EMG e 7.422 di posa, dal 26/01) e il 26/12 (6 e 6.362, dal 04/02). Il LEGGIMI (riga 56) parla di tutte le date. Somme rifatte sulla sezione 1 e sul conteggio indipendente: tornano tutte (50.506 array, 126.842 file)."
+      },
+      {
+       "rilievo": "primo_giro 2: la correzione delle 17:50:04 era incompleta (senza il 17/12 e senza «se conta l'ultimo accesso»); servono un messaggio aggiuntivo e la registrazione",
+       "trattato": true,
+       "nota": "Nei testi sì. La bozza ha il 17/12, il calendario completo e «Tutte le date valgono se conta l'ultimo accesso»; non chiede azioni e non allarga nulla. Consuntivo (righe 8926-8927) e voce (righe 10292-10293) registrano l'incompletezza, con ORA_AGGIUNTA. Restano da fare l'invio, l'ora al posto del segnaposto e la nuova estrazione dei messaggi (vedi il rilievo sull'intestazione)."
+      },
+      {
+       "rilievo": "primo_giro 3: «Due errori» va corretto in tre errori in due messaggi",
+       "trattato": true,
+       "nota": "Consuntivo riga 8919 «Tre errori in due messaggi», voce riga 10289 «tre errori di due miei messaggi». L'elenco corrisponde ai messaggi delle 17:07:34 (9.644 al 27/12 e Kaifosh) e delle 17:24:58 (04/02)."
+      },
+      {
+       "rilievo": "primo_giro 4: precisazione dei kB incompleta (91.332.085 diventa 91.332.086; manca la voce di registro della decisione 3)",
+       "trattato": true,
+       "nota": "Le righe 8900-8901 aggiungono il limite alto 91.332.086. Le righe 8903-8904 dicono «e nelle loro voci di registro» (registro righe 10196-10197 e 10251). Conti rifatti con la formula dello script (righe 41 e 51-52, awk con %d): 766.792, 28.417.527, 72.052.545, 91.332.087 e 11.206.629, tutti esatti."
+      },
+      {
+       "rilievo": "primo_giro 5: 68,72 GiB è un arrotondamento sbagliato a parte, che non dipende dal kB",
+       "trattato": true,
+       "nota": "Consuntivo righe 8905-8906 e voce righe 10321-10322: 72.052.546 / 1.048.576 = 68,7147, cioè 68,71."
+      },
+      {
+       "rilievo": "parte_nuova 1: calendario fermo al 16/12 (come primo_giro 1)",
+       "trattato": true,
+       "nota": "Come primo_giro 1: il gruppo del 17/12 è di 14.482 array, compatibile con l'«almeno 13.149» del rilievo."
+      },
+      {
+       "rilievo": "parte_nuova 2: come primo_giro 4",
+       "trattato": true,
+       "nota": "Vedi primo_giro 4."
+      },
+      {
+       "rilievo": "parte_nuova 3: come primo_giro 5",
+       "trattato": true,
+       "nota": "Vedi primo_giro 5."
+      },
+      {
+       "rilievo": "parte_nuova 4: come primo_giro 3",
+       "trattato": true,
+       "nota": "Vedi primo_giro 3."
+      },
+      {
+       "rilievo": "parte_nuova 5: il controllo di riservatezza di salva_prove non leggeva il .json della rilettura",
+       "trattato": true,
+       "nota": "La riga 68 ora legge \"$R\"/*.json e la riga 40 copia rilettura_c12_*.json. Però la copia passa da pulisci, che non è sicuro sul JSON: vedi il rilievo nuovo."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totali": {
+  "affermazioni": 1965,
+  "rilievi": 33,
+  "bloccanti": 5,
+  "minori": 28
+ },
+ "esito": "Giri 1 e 2: tutti i rilievi trattati prima del commit, come controllato dal giro successivo (liste rilievi_primo_giro e rilievi_secondo_giro). Giro 3: nessun rilievo bloccante; i cinque rilievi minori distinti (intestazione del file dei messaggi alla linea 3, copia del .json in salva_prove, ora della prima versione di date_accesso_c12.py, «totali per data» nella voce e nel messaggio, campo esito di questo file) trattati da Claude prima del commit, senza un quarto giro. Correzioni anche negli strumenti e con due messaggi alla linea 3 (17:50:04 e 18:36:52). Il dettaglio è nel consuntivo in docs/decisioni.md e nella voce del registro."
+}

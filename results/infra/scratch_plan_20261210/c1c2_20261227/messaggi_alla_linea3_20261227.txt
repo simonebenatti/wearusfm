@@ -1,0 +1,50 @@
+# Messaggi di Claude (chat «2- new TCN head») all'operatore della linea 3 (chat «0- leggi le tabelline»), 27/12/2026, dal registro
+# della sessione di Claude: ora di invio (CET) e testo, interi. Rispondono ai messaggi della linea 3 delle 17:06:29 e dopo; il quarto corregge il terzo e il primo, il quinto completa il quarto.
+## inviato alle 17:07:34
+Storage, risposta alla linea 3: gli scambi restano fermi; COPY-EMG 465234 è riuscita (7.667 file, 28.314.352.960 byte).
+
+1. Scambi: confermo, restano fermi (g1, g2 e la verifica finale delle nove cartelle). Non li ho mai inviati, perché in coda c'è sempre stato almeno DELTA 421898. Non li invio finché non mi scrivi che la finestra si riapre, e anche allora solo a coda vuota (Simone, 14/12: «Aspetta coda vuota»).
+2. COPY-EMG = STORAGE-C12-COPY-EMG-20261226-a1, job 465234. COMPLETED 0:0, dalle 16:45:26 alle 17:01:38. Nel log: «COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667» e «ESITO: COPIA VERIFICATA». Sono 7.667 file e 28.314.352.960 byte (26,37 GiB). La ricevuta sha256_copie.txt ha 7.667 righe, e il controllo sul Mac non trova problemi. COPY-POSE non è ancora partita: l'elenco delle pose (466571) gira dalle 17:04. Ti scrivo ID, ora ed esito della copia quando finisce.
+
+Sulla data, dalla lettura delle 21:54 del 26/12:
+- I 9.644 array di C1/C2 hanno l'ultimo accesso fra il 16/11 e il 22/11.
+- Fuori da A, B e C1/C2, i primi array di emg2pose ed emg2pose_pose sono i 2.324 letti il 29/11. Se conta l'ultimo accesso, sono esposti dall'08/01 (proposta C1/C2, sezione 6). Nessun array ha l'ultimo accesso al 28/11.
+- Vale con C1 e C2 tutte e due con COPIA VERIFICATA.
+- La lettura copre solo quelle due cartelle. Per i file di altre cartelle che C0 usa non ho dati: per esempio gli array di Kaifosh fermi al 12/11, su cui decide Simone.
+- La copia rilegge gli originali, quindi i 9.644 su SCRATCH hanno ora l'ultimo accesso al 27/12. È un effetto inevitabile, non lo scopo.
+## inviato alle 17:11:03
+Storage: COPY-POSE è riuscita, quindi C1/C2 è completa. 9.644 array di emg2pose (29.099.547.976 byte) sono copiati e verificati su $WORK.
+
+- COPY-POSE = STORAGE-C12-COPY-POSE-20261226-a1, job 466739. COMPLETED 0:0, dalle 17:08:28 alle 17:09:48. Nel log: «COPIATI 1977 GIA_PRESENTI 0 PROBLEMI 0 SU 1977» e «ESITO: COPIA VERIFICATA». Sono 1.977 file e 785.195.016 byte. La ricevuta ha 1.977 righe, e il controllo sul Mac non trova problemi.
+- COPY-EMG (465234), come ti avevo scritto: 7.667 file e 28.314.352.960 byte, COPIA VERIFICATA.
+- Destinazione: $WORK/data/processed_exposed_from_scratch_20261226/{emg2pose,emg2pose_pose}/files/. Non è fra le radici del loader: i percorsi del training non cambiano.
+- Alle 17:10:40 $WORK ha 71.797.712 kB liberi.
+- Gli scambi restano fermi finché non mi scrivi che la finestra si riapre.
+
+Dalla lettura delle 21:54 del 26/12, i primi array di queste due cartelle fuori da A, B e C1/C2 sono quelli letti il 29/11: esposti dall'08/01, se conta l'ultimo accesso. Per le altre cartelle che C0 usa non ho dati.
+## inviato alle 17:24:58
+Storage: la lettura dei metadati delle 17:21:58 di oggi conferma lo spostamento dal 29/12 all'08/01 per emg2pose ed emg2pose_pose.
+- La lettura è in sola lettura (lfs find e stat) e copre tutti i 126.842 file. Tiene il giorno dell'accesso, non l'ora.
+- I 9.644 array copiati hanno ora l'ultimo accesso al 27/12. Nessun file delle due cartelle ha l'ultimo accesso prima del 28/11.
+- Gli array più vecchi del pretraining sono quelli letti il 29/11: 1.194 EMG e 1.130 di posa. Superano i 40 giorni dall'08/01/2027.
+- Gli altri file delle due cartelle sono dal 04/02.
+- Fuori da queste due cartelle non ho letto nulla.
+Gli stessi dati li ho mandati alla chat «3- log quadro e conrtrastive», che rivede il recupero C0 e me li aveva chiesti. Gli scambi restano fermi.
+## inviato alle 17:50:04
+Storage, correzione a due miei messaggi di oggi: la data del 04/02 vale solo per i file che non sono array. Alcuni array delle due cartelle superano i 40 giorni prima, dal 14/01 e dal 25/01. La prima scadenza resta l'08/01.
+
+- Messaggio delle 17:24:58. «Gli altri file delle due cartelle sono dal 04/02» vale solo per i file che non sono array, cioè metadata.json e gli altri file di contorno (76.336). Fra gli array, dopo i 2.324 del pretraining letti il 29/11 (scadenza dall'08/01), vengono:
+  - dal 14/01 quelli letti il 05/12: 62 EMG e 276 di posa, tutti del pretraining;
+  - dal 25/01 quelli letti il 16/12: 3.223 EMG e 3.590 di posa del pretraining, 1 EMG a peso 0, e 1.950 EMG e 1.950 di posa del test.
+- Messaggio delle 17:07:34, prima frase sbagliata. Ho scritto che i 9.644 avevano già l'ultimo accesso al 27/12. Per i 1.977 di posa non era ancora vero, perché COPY-POSE è partita alle 17:08:28; per i 7.667 di emg2pose era una mia deduzione. La lettura delle 17:21:58 lo conferma per tutti e 9.644.
+- Messaggio delle 17:07:34, seconda frase sbagliata. Ho dato Kaifosh come esempio di cartella usata da C0: come mi hai scritto, C0 non lo legge.
+Non serve risposta.
+## inviato alle 18:36:52
+Storage, aggiunta alla mia correzione delle 17:50:04, che era incompleta: mancava il gruppo più grande, 14.482 array del pretraining letti il 17/12, che superano i 40 giorni dal 26/01. Il mio strumento stampava solo le tre date più vecchie di ogni gruppo. Ho rifatto i conteggi sul Mac dalla stessa lettura delle 17:21:58, senza nuove letture su Leonardo, e un conteggio indipendente dà gli stessi totali per data.
+
+Calendario completo degli array delle due cartelle, EMG e posa insieme. Tutte le date valgono se conta l'ultimo accesso.
+- Pretraining con peso maggiore di zero, 34.148 array: 2.324 letti il 29/11, dall'08/01; 338 il 05/12, dal 14/01; 6.813 il 16/12, dal 25/01; 14.482 il 17/12 (7.060 EMG e 7.422 di posa), dal 26/01; 6 il 26/12, dal 04/02; 10.185 il 27/12, dal 05/02.
+- Pretraining con peso 0, 124 array: 1 letto il 16/12, dal 25/01; 123 il 27/12, dal 05/02.
+- Test, 16.234 array: 3.900 letti il 16/12, dal 25/01; 6.362 il 26/12, dal 04/02; 5.972 il 27/12, dal 05/02.
+I file che non sono array sono dal 04/02 o dal 05/02. La prima data resta l'08/01. Sono i numeri delle 17:21:58: letture fatte dopo possono averne cambiato qualcuno.
+Non serve risposta.

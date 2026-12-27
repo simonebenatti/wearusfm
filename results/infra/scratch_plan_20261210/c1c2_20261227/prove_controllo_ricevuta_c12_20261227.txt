@@ -1,0 +1,95 @@
+# prove_controllo_ricevuta_c12.sh, eseguito sul Mac: 2026-12-27 16:46:19
+# sha256 del controllo provato: a0fecf659274d03edd82e1f0f7673032a6b1e56c9dc1daa3fc959d9bf46d4553
+## R0: ricevuta e log finti di una copia riuscita, con lo sha256 atteso dell'elenco
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 0
+codice d'uscita: 0
+## R1: una riga tolta dalla ricevuta (log coerente con la ricevuta)
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7666, sha256 b3c478ef84ed0b7a4c2eccf88b402db778a59d28fcd12ec7bac3ec1d99f966ed, sha256 diversi fra le copie 7666
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7666, sha256 b3c478ef84ed0b7a4c2eccf88b402db778a59d28fcd12ec7bac3ec1d99f966ed
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 3
+  - ricevuta con 7666 righe, elenco con 7667
+  - 7658 percorsi della ricevuta diversi da quelli dell'elenco, nello stesso ordine
+  - il log scrive 7666 righe nella ricevuta, l'elenco ne ha 7667
+codice d'uscita: 1
+## R2: due righe della ricevuta scambiate
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 1972369d19d5fd9ed93abbbc3d5cbb9a832c088d8f89f79f76e02911d604c1d6, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 1972369d19d5fd9ed93abbbc3d5cbb9a832c088d8f89f79f76e02911d604c1d6
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 1
+  - 2 percorsi della ricevuta diversi da quelli dell'elenco, nello stesso ordine
+codice d'uscita: 1
+## R3: uno sha256 della ricevuta non esadecimale
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7666, sha256 cb9ad709ebce3f216b878a7e25a516372eb4a876d6f2f50a4d6cb267a783061d, sha256 diversi fra le copie 7666
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 cb9ad709ebce3f216b878a7e25a516372eb4a876d6f2f50a4d6cb267a783061d
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 3
+  - ricevuta, riga 4: formato inatteso
+  - ricevuta con 7666 righe, elenco con 7667
+  - 7663 percorsi della ricevuta diversi da quelli dell'elenco, nello stesso ordine
+codice d'uscita: 1
+## R4: log con PROBLEMI 1
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7666 GIA_PRESENTI 0 PROBLEMI 1 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 1
+  - riga dei conteggi diversa da «COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667»
+codice d'uscita: 1
+## R5: log senza la riga ESITO
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: assente
+log, ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 1
+  - manca la riga «ESITO: COPIA VERIFICATA», o non e' l'unica riga d'esito
+codice d'uscita: 1
+## R6: sha256 della ricevuta nel log diverso da quello della ricevuta
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 0000000000000000000000000000000000000000000000000000000000000000
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 1
+  - lo sha256 della ricevuta scritto nel log e' diverso da quello della copia sul Mac
+codice d'uscita: 1
+## R7: una riga DIVERSO nel log
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 1
+PROBLEMI: 1
+  - 1 righe MANCA/DIVERSO/CANCELLO/ERRORE nel log
+codice d'uscita: 1
+## R8: sha256 atteso dell'elenco diverso
+elenco congelato: righe 7667, sha256 aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0
+ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d, sha256 diversi fra le copie 7667
+log, riga dei conteggi: COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667
+log, riga dell'esito: ESITO: COPIA VERIFICATA; WORK liberi kB 72000000
+log, ricevuta: righe 7667, sha256 922eb1f52940a202b355b1ba35744b4c448b2fbcbe7f2187619e0bc6034e041d
+log, righe MANCA/DIVERSO/CANCELLO/ERRORE: 0
+PROBLEMI: 1
+  - sha256 dell'elenco aaf606810df949df12439e9fcc14787556f8ec37cf882d329417b3a87dcaa9a0 diverso dall'atteso 0000000000000000000000000000000000000000000000000000000000000000
+codice d'uscita: 1

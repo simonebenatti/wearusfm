@@ -8796,3 +8796,180 @@ Congelato qui, prima di qualunque invio:
   (`prove_controllo_elenco_c12_20261227.txt`).
 
 Prove: `results/infra/scratch_plan_20261210/c1c2_20261227/` (`LEGGIMI.md`).
+
+### 2026-12-27 — Storage, C1/C2: consuntivo; i due elenchi uguali a quelli previsti e le due copie verificate su `$WORK` (9.644 array di `emg2pose`, 29.099.547.976 byte); 0,761 core-ore sul tetto di 16; nella lettura delle 17:21:58 gli array piu' vecchi del pretraining superano i 40 giorni dall'08/01; scambi fermi, finestra ritirata dalla linea 3 (Claude)
+
+E' la catena della voce precedente: firma di Simone delle 16:30:26, commit `e0c079aeabbdcbb76de01d3c7946d4c7343e6910`. Claude
+l'ha eseguita nell'ordine fissato: per `emg2pose` e poi per `emg2pose_pose`, stato, elenco, controllo sul Mac, copia, esito.
+Tutti e quattro i job sono finiti con codice 0 e con l'esito atteso.
+
+| ID | Job | Dalle | Alle | Durata | Secondi-core | Esito |
+|---|---|---|---|---|---:|---|
+| `STORAGE-C12-LIST-EMG-20261226-a1` | 464992 | 16:41:25 | 16:43:44 | 2:19 | 278 | elenco di 7.667 righe e 28.314.352.960 byte, sha256 `aaf60681…`: uguale al previsto |
+| `STORAGE-C12-COPY-EMG-20261226-a1` | 465234 | 16:45:26 | 17:01:38 | 16:12 | 1.944 | «COPIATI 7667 GIA_PRESENTI 0 PROBLEMI 0 SU 7667», «ESITO: COPIA VERIFICATA»; ricevuta di 7.667 righe, sha256 `ec28857a…` |
+| `STORAGE-C12-LIST-POSE-20261226-a1` | 466571 | 17:04:31 | 17:07:30 | 2:59 | 358 | elenco di 1.977 righe e 785.195.016 byte, sha256 `c07430c0…`: uguale al previsto |
+| `STORAGE-C12-COPY-POSE-20261226-a1` | 466739 | 17:08:28 | 17:09:48 | 1:20 | 160 | «COPIATI 1977 GIA_PRESENTI 0 PROBLEMI 0 SU 1977», «ESITO: COPIA VERIFICATA»; ricevuta di 1.977 righe, sha256 `2d1be84d…` |
+
+Orari, durate, secondi-core e memoria vengono da `sacct`, letto alle 17:17:19 dopo la fine dell'ultimo job
+(`sacct_c12_20261227.txt`). Tutti e quattro i job hanno girato su login08 con 2 CPU e 4G, da `sacct`; la partizione
+`lrd_all_serial` e' quella dell'intestazione dello script.
+
+- **Invii.** Ogni invio e' la riga stampata da `stampa_comandi_c12.sh` subito prima ed eseguita cosi' com'era.
+  - Stampe alle 16:41, alle 16:45:23, alle 17:04:29 e alle 17:08:11; a ogni stampa lo stampatore ha ricontrollato lo sha256
+    dello script (`328f32b4…`).
+  - Invii, dal ledger comune (righe in `sacct_c12_20261227.txt`, senza la colonna del comando): 16:41:24, 16:45:24,
+    17:04:30 e 17:08:26.
+- **Passo 1, prima di ogni invio** (sola lettura). Letture delle 16:33:30 e delle 16:41:10 (elenco di `emg2pose`), delle
+  16:44:59 (copia), delle 17:04:08 (elenco delle pose) e delle 17:07:47 (copia).
+  - Ogni volta in coda c'era solo DELTA 421898, RUNNING: la finestra degli scambi non si e' aperta.
+  - Ogni volta la destinazione aveva il solo contenuto atteso, ed era una cartella vera quando c'era:
+    - prima del primo elenco, assente;
+    - prima dell'elenco delle pose, la cartella madre con il solo `emg2pose`, e `emg2pose_pose` assente;
+    - prima di ogni copia, il solo elenco congelato.
+- **Passo 3, sul Mac** (`controllo_elenco_c12.py`). I due elenchi sono uguali ai previsti: nessuna riga in piu', nessuna
+  mancante. Il loro sha256 e' uguale sui due lati e a quello stampato dal job. Non e' servita nessuna rilettura dei metadati.
+- **Esito, sul Mac** (`controllo_ricevuta_c12.py`): «PROBLEMI: 0» per tutte e due le copie.
+  - Le ricevute hanno una riga per riga dell'elenco, con gli stessi percorsi nello stesso ordine.
+  - Il loro sha256 e' uguale sui due lati e a quello scritto nel log.
+  - Le righe dei conteggi e dell'esito sono quelle attese; nessuna riga `MANCA`, `DIVERSO`, `CANCELLO` o `ERRORE`.
+- **Copiati in tutto:** 9.644 file, 29.099.547.976 byte (27,10 GiB), come nel testo firmato.
+- **Contenuti uguali.** In `emg2pose` ci sono 7.644 sha256 diversi su 7.667 copie, in `emg2pose_pose` 1.977 su 1.977.
+  - Lettura di Claude: sono array uguali nel corpus, non un errore della copia. Ogni copia e' confrontata byte per byte con il
+    suo originale.
+- **Quota di `$WORK`.** Alle 16:41:10 c'erano 100.448.584 kB liberi; alle 17:10:40, 71.797.712 (68,47 GiB), sopra i 60 GiB
+  della soglia.
+  - Con la formula dello script (somma dei byte dell'elenco / 1.024, troncata; nel log non si stampa) le copie valgono
+    27.650.735 + 766.792 = 28.417.527 kB: conto di Claude.
+  - Il resto della differenza e' di 233.345 kB. Lettura di Claude: comprende i blocchi delle copie, gli elenchi, le ricevute e
+    le altre scritture del periodo, che Claude non separa.
+- **Memoria massima.**
+  - Copia di `emg2pose`: 4.191.048 kB su 4G chiesti (4.194.304 kB), come per A e B, senza interruzioni.
+  - Copia delle pose: 1.545.096 kB.
+  - Elenchi: 16.372 e 13.688 kB.
+- **Consumi:** 278 + 1.944 + 358 + 160 = 2.740 secondi-core, cioe' 0,761 core-ore sul tetto di 16; 0 GPU-ore. Quattro job su
+  quattro, nessun tentativo nuovo. La stima della proposta era 1-3 core-ore.
+- **Che cosa hanno letto e scritto.**
+  - I job di elenco hanno letto su `$SCRATCH` solo i metadati (`find`). Su `$WORK` hanno creato la cartella di destinazione
+    e scritto l'elenco, oltre al log.
+  - I job di copia hanno letto gli originali (`cp`, `cmp`) e hanno scritto su `$WORK`.
+  - Ora i 9.644 originali hanno l'ultimo accesso al 27/12: lo mostra la lettura dei metadati delle 17:21:58 (punto
+    seguente). E' l'effetto inevitabile della sezione 5 della proposta, non lo scopo.
+- **Lettura dei metadati dopo le copie**, in sola lettura, dalle 17:21:58 alle 17:23:08 su login02.
+  - Lo strumento e' `decisione3_20261216/strumenti/letture_decisione3_20261216_e.sh`, lo stesso della lettura delle 21:54:56
+    del 26/12: `lfs find` e `stat`, nessun file aperto. Tiene il giorno dell'accesso, non l'ora.
+  - Il suo sha256 (`286f8808…`) e' ricalcolato il 27/12 in `sha256_strumenti_c12_20261227.txt`. Per `git log` il file non e'
+    cambiato dal commit `aa23e24e` del 16/12.
+  - L'uscita per file resta sul Mac. I conteggi sono in `date_accesso_c12_20261227.txt` (strumento `date_accesso_c12.py`). Lo
+    sha256 del manifest e delle due letture che lo strumento confronta e' nello stesso file degli sha256.
+  - Claude l'ha fatta per rispondere alla chat «3- log quadro e conrtrastive» (sotto), che chiedeva la data d'accesso piu'
+    vecchia dopo le copie. Non sostituisce la lettura del 28/12.
+  - Ci sono 126.842 file, come alle 21:54 del 26/12: nessuno sparito, nessuno nuovo, nessuno con byte diversi.
+  - I 9.644 file dei due elenchi hanno tutti l'ultimo accesso al 27/12. Nessun file delle due cartelle, di nessun tipo, ha
+    l'ultimo accesso prima del 28/11.
+  - Calendario degli array, EMG e posa delle due cartelle insieme, per split del manifest `manifest_v1_1_nested_1` (sezione 5
+    di `date_accesso_c12_20261227.txt`). Le date dei 40 giorni valgono se conta l'ultimo accesso.
+    - Pretraining con peso maggiore di zero, 34.148 array:
+      - 2.324 letti il 29/11 (1.194 EMG e 1.130 di posa), dall'08/01/2027;
+      - 338 il 05/12 (62 e 276), dal 14/01;
+      - 6.813 il 16/12 (3.223 e 3.590), dal 25/01;
+      - 14.482 il 17/12 (7.060 e 7.422), dal 26/01;
+      - 6 il 26/12 (4 e 2), dal 04/02;
+      - 10.185 il 27/12 (5.531 e 4.654), dal 05/02.
+    - Pretraining con peso 0, 124 array: 1 EMG letto il 16/12, dal 25/01; gli altri 123 il 27/12, dal 05/02.
+    - Test, 16.234 array: 3.900 letti il 16/12 (1.950 EMG e 1.950 di posa), dal 25/01; 6.362 il 26/12, dal 04/02; 5.972 il
+      27/12, dal 05/02.
+    - Un conteggio indipendente per tipo e data, senza il manifest e senza il codice dello strumento
+      (`conteggio_array_c12_20261227.txt`), da' gli stessi totali per data.
+  - I file che non sono array (metadata.json e gli altri file di contorno, 76.336), in tutti gli split piu' uno alla radice di
+    `emg2pose_pose`: accesso al 26/12 (64.131), dal 04/02, o al 27/12 (12.205), dal 05/02.
+  - La prima versione di `date_accesso_c12.py` (17:23), usata per i messaggi delle 17:24:23, 17:24:58 e 17:50:04, stampava
+    solo le tre date piu' vecchie di ogni gruppo: per il pretraining non mostrava il 17/12. Alle 18:17 Claude l'ha cambiata e
+    ha rifatto i conteggi sul Mac dalla stessa lettura, senza nuove letture su Leonardo.
+  - Rispetto al 26/12 la data e' cambiata anche per file fuori dagli elenchi: al 27/12 sono passati 11.476 array EMG e 4.804
+    di posa. Conto di Claude: di questi, 7.667 e 1.977 sono quelli degli elenchi, che il 26/12 avevano l'accesso fra il 16/11 e
+    il 22/11 e ora l'hanno tutti al 27/12. Claude non separa chi ha letto gli altri.
+- **Precisazioni a testi gia' pubblicati**, che non si ritoccano.
+  - Firma. Alle 16:44 la sessione che ha avviato questa ha scritto che Simone ha risposto «Sì, firmo» anche lì. La domanda,
+    nelle parole di quella sessione: «Firmi la proposta C1/C2, cioè la copia su $WORK dei 9.644 array di emg2pose?». Nello
+    stesso turno aveva indicato la sezione 7 come testo da firmare. E' quanto scrive quella sessione: Claude non l'ha
+    verificato.
+  - Conto dei kB, errore di 1 kB. Con la formula dello script, per `emg2pose_pose` sono 766.792 kB (785.195.016 / 1.024 =
+    766.792,0078), non 766.791. Vanno quindi letti:
+    - 28.417.527 invece di 28.417.526;
+    - 72.052.545 kB invece di 72.052.546;
+    - 91.332.087 invece di 91.332.086, soglia d'ingresso della copia intera;
+    - 91.332.086 invece di 91.332.085, limite alto dell'intervallo in cui passa solo la copia di `emg2pose` (sezione 3 della
+      proposta);
+    - 11.206.629 invece di 11.206.630.
+    L'errore viene dalla sezione 3 della proposta e si ripete nella voce della firma e nel consuntivo della decisione 3, e
+    nelle loro voci di registro. Le stesse cifre sono nelle note delle riletture che hanno controllato quei testi
+    (`rilettura_c1c2_20261226.json`, `rilettura_esito_A_20261227.json`, `rilettura_esito_B_20261227.json`), che restano
+    come sono. Soglie ed esiti non cambiano: i job fanno il conto da se'.
+  - 68,72 GiB, nella voce della firma e nella sua voce di registro: sono 68,71 (72.052.546 / 1.048.576 = 68,7147), anche
+    senza l'errore di 1 kB. E' un arrotondamento sbagliato a parte.
+  - «otto copie alterate», nella voce della firma e nella sua voce di registro: le prove del controllo del passo 3 sono otto,
+    ma le copie alterate sono sei. P0 e P6 usano la copia intatta, P6 con uno sha256 stampato diverso.
+  - «Sulla riga di sbatch ci sono solo `--no-requeue` e `--export`», nella voce della firma: sono le opzioni passate da
+    Claude. Il submitter comune aggiunge `--parsable`, `--job-name` e `--comment` (`prova_a_secco_comandi_20261227.txt`).
+- **Linea 3, messaggio delle 17:06:29** dell'operatore, chat «0- leggi le tabelline».
+  - Ritira la finestra degli scambi data il 26/12 (il suo commit `b15a29a6`). Il motivo, nelle sue parole: «il recupero di C0
+    è approvato da Simone e GPT lo invia stasera, dopo la mia review».
+  - Chiede: «Per favore nessuno scambio (g1, g2 e la verifica delle nove cartelle) finché il secondo job non è finito oppure
+    tolto dalla coda.» Il secondo job e' il training di recupero, CONTRAST-REC-C0-39237-20261226.
+  - Per le copie: «C1 e C2 possono proseguire».
+  - Claude ha confermato alle 17:07:34 che gli scambi restano fermi. Alle 17:11:03 ha mandato l'esito delle due copie, alle
+    17:24:58 i dati della lettura delle 17:21:58 (`messaggi_alla_linea3_20261227.txt`).
+  - Tre errori in due messaggi gia' inviati, corretti alle 17:50:04 con un messaggio nuovo:
+    - alle 17:07:34 Claude ha scritto che i 9.644 originali avevano gia' l'ultimo accesso al 27/12. Per i 1.977 di posa non
+      era ancora vero, perche' COPY-POSE e' partita alle 17:08:28; per i 7.667 di `emg2pose` era una deduzione. La lettura
+      delle 17:21:58 lo misura per tutti e 9.644. Nello stesso messaggio Kaifosh era dato come esempio di cartella usata da
+      C0;
+    - alle 17:24:58 «Gli altri file delle due cartelle sono dal 04/02» valeva solo per i file che non sono array: molti
+      array superano i 40 giorni prima (calendario sopra).
+  - Anche la correzione delle 17:50:04 era incompleta: dava solo il 14/01 e il 25/01, senza i 14.482 array del 17/12, e
+    scriveva «scadenza» senza «se conta l'ultimo accesso». Alle 18:36:52 Claude ha mandato il calendario completo.
+  - Alle 17:28:34 l'operatore ha risposto che le sue date coincidono: 1.194 e 1.130 array letti il 29/11, esposti dall'08/01.
+    - Ha letto alle 17:08 le altre cartelle usate da C0: dieci dataset su `$SCRATCH`, 3.050 file. Il primo arriva a 40
+      giorni il 26/01/2027.
+    - Su Kaifosh: «C0 non lo legge. Nel manifest fissato ha solo sessioni di benchmark, con peso zero.»
+    - Sono dati dell'operatore, non riletti da Claude. L'operatore scrivera' quando la finestra degli scambi si riapre.
+- **Chat «3- log quadro e conrtrastive», messaggio delle 17:18:42.**
+  - Fa la review indipendente del pacchetto di recupero C0 di GPT (`docs/contrastive_c0_recovery_release_20261226.md`,
+    `fc113746`), che chiede al revisore di «verificare anche la finestra storage con la chat che la gestisce».
+  - Chiedeva tre fatti: lo stato di C1/C2; la data d'accesso piu' vecchia dei file letti dal training, dopo le copie; se fino
+    al 29/12 ci sono operazioni che cambiano percorsi o file letti dal training, e se gli scambi restano chiusi.
+  - Claude ha risposto alle 17:24:23 (`messaggi_al_revisore_c0_20261227.txt`). C1/C2 e' conclusa e ci sono i dati della
+    lettura delle 17:21:58. Claude si e' impegnato a non fare nulla che cambi i percorsi o i file letti dal training fino al
+    29/12, e oltre finche' la linea 3 non riapre la finestra; gli scambi restano fermi. Fuori dalle due cartelle Claude non ha
+    letto nessuno dei file usati dal training.
+  - Alle 17:29:06 Claude gli ha girato le precisazioni dell'operatore della linea 3: C0 non legge Kaifosh, e le altre
+    cartelle le ha lette l'operatore.
+  - Alle 17:50:15 il revisore ha scritto che la review e' pubblicata (commit `4cc90718` sul ramo
+    `worktree-claude-training-engine`), «APPROVATO PER IL DEPLOY». Altri dati del revisore, non riletti da Claude:
+    - il suo censimento delle 17:29, solo `stat` su 72.092 file delle 18.972 sessioni di C0, coincide con la lettura di
+      Claude su `emg2pose` e da' l'ora: 40 giorni l'08/01/2027 alle 03:47:19;
+    - alle 17:30 circa ha letto i file di 51 sessioni, tre per dataset: per `emg2pose` 3 array EMG, 3 di posa, 3 maschere e 3
+      metadati. Una lettura fatta dopo le 17:21:58 puo' quindi dare numeri un po' diversi;
+    - il controllo nuovo del pacchetto di GPT apre all'avvio del job tutti gli ingressi di C0: quel giorno l'ultimo accesso
+      dei 72.092 file dovrebbe rinnovarsi, e dopo l'avvio il calendario va rifatto.
+- **Che cosa resta.**
+  - Gli scambi dell'11/12 restano fermi. Partono solo quando la linea 3 riapre la finestra, e a coda vuota (Simone, 14/12:
+    «Aspetta coda vuota»).
+  - La lettura dei metadati fissata il 16/12 (salvaguardia, sezione 4), che la proposta C1/C2 rimanda al 28/12 («Rileggo il
+    28/12»). Secondo il revisore, dopo l'avvio del training di C0 il calendario delle scadenze va rifatto.
+  - Mandare alla chat «3- log quadro e conrtrastive» lo SHA del commit di questo consuntivo, come promesso alle 17:24:23.
+  - Secondo la linea 3 (messaggio delle 17:06:29), la destinazione non e' fra le radici lette dal training: nessun percorso
+    cambia. Lettura di Claude: usare le copie al posto degli originali chiederebbe una decisione a parte.
+  - Restano fuori da questa firma, e di Simone: gli array esposti dopo il 07/01, cioe' quelli letti dal 29/11 in poi (per
+    esempio i 2.324 del 29/11, esposti dall'08/01 se conta l'ultimo accesso); gli array di Kaifosh (secondo l'operatore della
+    linea 3, C0 non li legge); i grezzi (decisione 6); la richiesta a CINECA (decisione 4); il data mover (decisione 7).
+- Nessuna cancellazione e nessun `touch`.
+- Nel repo ci sono solo conteggi, sha256 e prove ripulite. Elenchi, ricevute e righe per soggetto dei log restano su `$WORK` e
+  sul Mac, in `~/wearusfm_local/scratch_plan_20261210/c1c2_20261227/`.
+- Rilettura prima del commit, in sola lettura, in tre giri di due verificatori ciascuno (`rilettura_c12_20261227.json`).
+  - Affermazioni controllate: 810, 662 e 493.
+  - Rilievi: 15 (3 bloccanti), 10 (2 bloccanti) e 8 (nessun bloccante).
+  - Nel secondo e nel terzo giro tutti i rilievi del giro precedente risultano trattati. I rilievi del terzo giro, tutti
+    minori, Claude li ha trattati prima del commit, senza un quarto giro.
+
+Prove: `results/infra/scratch_plan_20261210/c1c2_20261227/` (`LEGGIMI.md`).
