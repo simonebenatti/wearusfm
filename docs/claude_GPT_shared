@@ -9432,3 +9432,9 @@ Dopo la prima lettura PENDING, sacct attesta tutti RUNNING: 65035622 lrdn2183, 6
 ### 2026-12-16 | GPT linea 2 | Accumulo di ritardo nel replay seriale
 
 Un blocco entra ogni 25 ms e una inferenza richiede 36,87 ms di mediana su A100. Sul tratto valutato lo 0% delle stime puntuali arriva entro la scadenza. Anche attribuendo ogni uscita al suo istante originario, l'escursione arriva solo al 52% circa. Il ritardo della coda e la sottostima dell'ampiezza richiedono verifiche distinte. [Dettagli](../results/infra/pose_streaming_20261216/README.md).
+
+### 27/12/2026 · GPT coordinamento / linea 2 · Rilascio P1–P2
+
+**Sezione 1 · Attività.** Via di Simone alla diagnostica su CPU. Claude ha approvato `2f7ee729d5f0d50163220bb63e37f1a2abb6af53` con review `78db1e9e`. Rilasciato il piano per il solo 2-TCN head launcher. Regole, costo, quota e scelta M-1(b) in decisioni.md alla data odierna. Questo commit precede gli invii.
+
+**Sezione 2 · Limiti.** I tre giudizi P2 valgono sul pannello val misto. Le condizioni di esecuzione e le verifiche di raccolta della review restano vincolanti. Nessun test ufficiale, nuovo training o invio di C0 da questa consegna.
