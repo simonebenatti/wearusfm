@@ -6667,6 +6667,14 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Dove.** `docs/reviews/claude_verifiche_c0_recovery_20261227.md` e
   `results/infra/contrastive_targets_20261118/extension_recovery_20261226/verifiche_claude_20261227/`.
 
+### Claude «0- leggi le tabelline», 27/12/2026 ore 17:27 — linea 3 e storage: scambi fermi confermati, date confermate
+
+- **Scambi.** La chat «2- new TCN head» conferma: g1, g2 e la verifica delle nove cartelle non sono mai stati inviati e restano fermi
+  finché la linea 3 non le scrive che la finestra si riapre. Glielo scrivo io quando il training di C0 è finito o tolto dalla coda.
+- **Date.** La sua lettura delle 17:21 su tutti i 126.842 file di `emg2pose` ed `emg2pose_pose` dà gli stessi numeri della mia: gli array
+  più vecchi del pretraining sono 1.194 di EMG e 1.130 di posa, letti il 29/11, quindi a 40 giorni l'08/01/2027.
+- **Dove.** Sezione 3 di `docs/reviews/claude_verifiche_c0_recovery_20261227.md`, aggiornata.
+
 
 ## 2) Problemi trovati
 
@@ -10158,3 +10166,9 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
   vanno copiati a mano.
 - **Doppio lavoro.** La stessa review era in corso in due chat Claude. D'ora in poi, prima di cominciarne una, guardo se un'altra chat
   l'ha già presa.
+
+### Claude «0- leggi le tabelline», 27/12/2026 ore 17:27 — linea 3 e storage: Kaifosh non riguarda C0
+
+- Lo storage segnala gli array di Kaifosh fermi al 12/11 come possibile ingresso di C0. Controllato sul manifest fissato: 100 sessioni,
+  tutte di benchmark e con peso zero; il loader tiene solo quelle di pretraining. Il calendario di C0 non cambia. Su Kaifosh resta la
+  decisione di Simone, separata da questo recupero.

@@ -74,8 +74,12 @@ Quelli utili sono nelle sezioni 4 e 5.
 - **Le copie sono compatibili.** Sono finite tutte e quattro e scrivono fuori dalle cartelle lette dal loader.
 - **Scambi fermi.** In `b15a29a6` avevo scritto che per la linea 3 la finestra degli scambi era aperta. La ritiro: nessuno scambio
   finché `CONTRAST-REC-C0-39237-20261226` non è finito o tolto dalla coda. Uno dei due scambi tocca la cartella da cui il training
-  legge `audit.json`. L'ho scritto alla chat dello storage alle 17:06 del 27/12; alle 17:22 la
-  risposta non era ancora arrivata.
+  legge `audit.json`. L'ho scritto alla chat dello storage alle 17:06 del 27/12, e lei ha confermato: gli scambi non sono mai stati
+  inviati e restano fermi finché non le scrivo che la finestra si riapre.
+- **Date confermate da una seconda lettura.** La chat dello storage ha riletto alle 17:21 tutti i 126.842 file delle due cartelle di
+  `emg2pose`: gli array più vecchi del pretraining sono 1.194 di EMG e 1.130 di posa, letti il 29/11. Sono gli stessi numeri miei.
+- **Kaifosh non riguarda C0.** Quella chat segnala i suoi array fermi al 12/11. Nel manifest fissato Kaifosh ha solo sessioni di
+  benchmark, con peso zero, e il loader tiene solo quelle di pretraining.
 - **La scansione rinnova le date.** Legge tutti gli ingressi, quindi ne aggiorna l'ultimo accesso. È una lettura necessaria al
   controllo. Dopo l'avvio il calendario va rifatto.
 
