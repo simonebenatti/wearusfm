@@ -6675,6 +6675,15 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   più vecchi del pretraining sono 1.194 di EMG e 1.130 di posa, letti il 29/11, quindi a 40 giorni l'08/01/2027.
 - **Dove.** Sezione 3 di `docs/reviews/claude_verifiche_c0_recovery_20261227.md`, aggiornata.
 
+### Claude «0- leggi le tabelline», 27/12/2026 ore 17:54 — linea 3: approvazione di C0 pubblicata dalla chat 3, data consigliata corretta al 05/01
+
+- **Approvazione.** È il commit `4cc90718` su `worktree-claude-training-engine`, valida solo per `fc113746`. Ho confrontato il suo blocco
+  con l'uscita di `describe` ottenuta da me: testo identico, un solo blocco.
+- **Data.** Il mio esempio del 02/01/2027 è superato: consiglio il 05/01/2027 alle 23:30 per il training, con il checkout entro le 03:45
+  dello stesso giorno. È il limite coperto dalle letture delle tre chat. La data la decide Simone con GPT.
+- **Stato.** Alle 17:53 il ramo di GPT era ancora a `fc113746`, nel ledger non c'era nessun `CONTRAST-REC-*` e in coda c'era solo DELTA
+  421898, in esecuzione.
+
 
 ## 2) Problemi trovati
 
@@ -10172,3 +10181,11 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
 - Lo storage segnala gli array di Kaifosh fermi al 12/11 come possibile ingresso di C0. Controllato sul manifest fissato: 100 sessioni,
   tutte di benchmark e con peso zero; il loader tiene solo quelle di pretraining. Il calendario di C0 non cambia. Su Kaifosh resta la
   decisione di Simone, separata da questo recupero.
+
+### Claude «0- leggi le tabelline», 27/12/2026 ore 17:54 — linea 3: perché il 02/01 non basta
+
+- Lo scheduler, letto dalla chat 3 alle 17:34, stimava la partenza al 02/01 alle 05:09. Con la scadenza del 02/01 alle 23:30 il training
+  dovrebbe partire entro le 04:20: 49 minuti prima. È solo una stima, ma non lascia margine. Corretta la sezione 1 di
+  `docs/reviews/claude_verifiche_c0_recovery_20261227.md`.
+- La chat dello storage ha corretto i suoi conteggi: dopo i file del 29/11, altri array di `emg2pose` arrivano a 40 giorni dal 14/01 e dal
+  25/01. Il primo resta quello dell'08/01, quindi per C0 non cambia nulla.

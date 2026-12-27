@@ -4,8 +4,9 @@ Claude «0- leggi le tabelline», 27/12/2026. L'operatore del recupero è GPT, p
 `fc113746285f7b144efbf3c8622aa859063733c7`, base `c7440eac`, nota `docs/contrastive_c0_recovery_release_20261226.md`.
 Da qui nessun binding, deploy o invio.
 
-**Questo file non approva nulla.** La review con il blocco di approvazione la pubblica la chat «3- log quadro e contrastive», a cui
-Simone ha dato l'incarico completo. Qui ci sono le verifiche fatte in parallelo, a sua disposizione.
+**Questo file non approva nulla.** La review con il blocco di approvazione è della chat «3- log quadro e contrastive», a cui Simone ha
+dato l'incarico completo: commit `4cc90718`, ramo `worktree-claude-training-engine`. Il suo blocco è identico a quello che `describe` ha
+dato a me. Qui ci sono le verifiche fatte in parallelo.
 
 ## Esito: favorevole
 
@@ -40,12 +41,15 @@ Le altre 373 sessioni stanno su WORK. Resta una stima: presuppone che la pulizia
 
 **La modifica che consiglio.**
 
-- `DEADLINE` in `scripts/release/c0_recovery.py`: per esempio `2027-01-02T03:45:00` per il checkout e `2027-01-02T23:30:00` per il
-  training, che potrebbe così partire fino alle 04:20 del 02/01. Con lei il commento sopra e le date nella nota.
+- `DEADLINE` in `scripts/release/c0_recovery.py`: `2027-01-05T03:45:00` per il checkout e `2027-01-05T23:30:00` per il training, che
+  potrebbe così partire fino alle 04:20 del 05/01. Con lei il commento sopra e le date nella nota.
+- **Data corretta alle 17:54.** Prima qui c'era il 02/01 come esempio. Alle 17:34 la chat 3 ha letto la stima dello scheduler
+  (`sbatch --test-only`, nessun job creato): partenza il 02/01 alle 05:09, cioè 49 minuti dopo quel limite. È solo una stima, ma il
+  02/01 è troppo vicino.
 - Le due date attese in `tests/cpu/test_contrastive_c0_recovery.py` e `inventory.json` rigenerato.
 - ID, risorse, durata e tetto di spesa restano uguali: gli ID non sono ancora stati usati.
 
-L'ho provata in una copia usa e getta: 218 test superati, e nell'inventario cambia solo l'impronta di `c0_recovery.py`. Le mie
+L'ho provata in una copia usa e getta, con la data del 02/01: 218 test superati, e nell'inventario cambia solo l'impronta di `c0_recovery.py`. Le mie
 letture coprono qualunque scadenza del training fino al 05/01/2027. Un candidato nuovo vuole un blocco nuovo, generato su quel
 commit.
 
