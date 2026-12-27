@@ -1,0 +1,57 @@
+# Indice dei rilievi dei cinque lettori in sola lettura e dei cinque verificatori (candidato fc113746).
+# Per esteso: rilievi_lettori_e_verificatori.json. Le note non sono state passate al verificatore.
+
+## identita: Identita del checkpoint, ripristino degli stati, parita della ricetta
+controlli trovati corretti: 16 | rilievi: 4 | punti dichiarati non verificati: 6
+- [D1-1] MINORE, certezza alta, verificatore: CONFERMATO. I sei file diagnostici del trainer restano fuori dall'archivio WORK e dal documento (scripts/release/contrastive_long_jobs.py, righe 255-262 (chiamata da c0_recovery.py:258-259; documento di consegna riga 62))
+- [D1-2] NOTA, certezza alta, verificatore: non passato (nota). check_failed_attempt gira fuori dal blocco che produce la ricevuta (scripts/release/c0_recovery.py, righe 205 (sacct a 123-124; control creato a 216; try a 228))
+- [D1-3] NOTA, certezza alta, verificatore: non passato (nota). La release del recupero conserva il nome della campagna del 16/12 (scripts/release/c0_recovery.py, righe 151-157 (valore da contrastive_extension_jobs.py:243))
+- [D1-4] NOTA, certezza alta, verificatore: non passato (nota). Il test nuovo non esercita il runner vero con la release di recupero (tests/cpu/test_contrastive_c0_recovery.py, righe 140-155, 207-210)
+
+## ingressi: Scansione degli ingressi sul nodo
+controlli trovati corretti: 14 | rilievi: 7 | punti dichiarati non verificati: 7
+- [2a-1] BLOCCANTE, certezza media, verificatore: INCERTO. Limite di 1800 s sulla scansione senza nessuna misura della sua durata (scripts/release/c0_recovery.py, righe 231-234)
+- [2a-2] MINORE, certezza bassa, verificatore: INCERTO. Il timeout non garantisce un limite se un thread e' bloccato in I/O non interrompibile (scripts/release/c0_recovery.py, righe 231-234)
+- [2a-3] MINORE, certezza alta, verificatore: CONFERMATO. La ricevuta di fallimento non riporta quale sessione o quale conteggio ha fallito (scripts/release/c0_recovery.py, righe 190-193, 231-246)
+- [2a-4] NOTA, certezza alta, verificatore: non passato (nota). La scansione non controlla pose_meta.json, che il loader invece pretende coerente (scripts/release/contrastive_c0_inputs.py, righe 112-123)
+- [2a-5] NOTA, certezza alta, verificatore: non passato (nota). L'impronta d'inventario e' solo registrata e dipende dal percorso assoluto (scripts/release/contrastive_c0_inputs.py, righe 160-178)
+- [2a-6] NOTA, certezza bassa, verificatore: non passato (nota). La lettura di circa 72.000 file puo' aggiornarne la data di accesso su SCRATCH (scripts/release/contrastive_c0_inputs.py, righe 57-87, 94-124)
+- [2a-7] NOTA, certezza alta, verificatore: non passato (nota). Le eccezioni non elencate perdono dataset e chiave della sessione (scripts/release/contrastive_c0_inputs.py, righe 157-159)
+
+## monitor: Monitor, diagnosi del fallimento, gestione degli errori
+controlli trovati corretti: 15 | rilievi: 9 | punti dichiarati non verificati: 8
+- [2b-1] MINORE, certezza media, verificatore: INCERTO. progress.json scritto in ritardo puo' far fallire l'archivio di un training riuscito (scripts/release/contrastive_c0_monitor.py, righe 149-151, 187-188 (con contrastive_long_jobs.py 262-271))
+- [2b-2] MINORE, certezza alta, verificatore: CONFERMATO. Gli errori prima di control.mkdir non lasciano ricevuta e consumano l'ID monouso (scripts/release/c0_recovery.py, righe 36-43, 202-217)
+- [2b-3] MINORE, certezza media, verificatore: CONFERMATO. Il limite di 1.800 s sulla scansione non e' garantito se il figlio e' bloccato nel filesystem (scripts/release/c0_recovery.py, righe 230-235)
+- [2b-4] MINORE, certezza alta, verificatore: CONFERMATO. Un blocco in cui non scatta il watchdog arriva al limite SLURM senza ricevuta (scripts/release/c0_recovery.py, righe 220-227, 243-244)
+- [2b-5] NOTA, certezza alta, verificatore: non passato (nota). La telemetria non riporta l'ora assoluta e non aiuta a distinguere nodo, driver e filesystem (scripts/release/contrastive_c0_monitor.py, righe 110-118)
+- [2b-6] NOTA, certezza media, verificatore: non passato (nota). Allarmi: falsi positivi attesi all'avvio e stima cumulativa lenta a reagire (scripts/release/contrastive_c0_monitor.py, righe 92-104)
+- [2b-7] NOTA, certezza alta, verificatore: non passato (nota). Telemetria e file del pannello restano solo su SCRATCH (scripts/release/contrastive_long_jobs.py, righe 255-262)
+- [2b-8] NOTA, certezza alta, verificatore: non passato (nota). In un fallimento l'archivio contiene summary.json del genitore senza segnalarlo (scripts/release/contrastive_extension_jobs.py, righe 269-279)
+- [2b-9] NOTA, certezza alta, verificatore: non passato (nota). Diagnosi corretta, ma il documento omette elementi della raccolta contrari alle sue scelte (docs/contrastive_c0_recovery_release_20261226.md, righe 9-11)
+
+## preventivo: Preventivo di 76,67 GPU-ore e condizioni di arresto
+controlli trovati corretti: 17 | rilievi: 9 | punti dichiarati non verificati: 9
+- [D3-1] MINORE, certezza alta, verificatore: CONFERMATO. La finestra di avvio scade alle 04:20 del 28/12: con le attese in coda viste a dicembre e' probabile che scada senza partire (scripts/release/c0_recovery.py, righe 33, 36-43, 63, 70-71)
+- [D3-2] MINORE, certezza alta, verificatore: CONFERMATO. Deadline SLURM e check_window hanno la stessa soglia: un avvio negli ultimi istanti fallisce dopo l'allocazione (scripts/release/c0_recovery.py, righe 36-43, 212, 216)
+- [D3-3] MINORE, certezza media, verificatore: CONFERMATO. La riserva di 300 s e' piu' corta della singola attesa sui dati gia' osservata (316 s) (src/wearusfm/training/run.py, righe 1244, 1629-1635 (con c0_recovery.py:139 e 242-251))
+- [D3-4] NOTA, certezza alta, verificatore: non passato (nota). Il ritmo massimo sopportabile e' circa 3,50 s per passo: copre la seconda meta' del vecchio run, non la sua ultima ora (results/infra/contrastive_targets_20261118/c0_recovery_20261226/estimate.py, righe 55-57)
+- [D3-5] NOTA, certezza media, verificatore: non passato (nota). Il timeout di 1.800 s copre solo la scansione, non il resto della preparazione (scripts/release/c0_recovery.py, righe 230-238)
+- [D3-6] NOTA, certezza alta, verificatore: non passato (nota). L'inviluppo di 77,07 GPU-ore supera il tetto di 76,67 citato nella firma (docs/contrastive_c0_recovery_release_20261226.md, righe 18)
+- [D3-7] NOTA, certezza alta, verificatore: non passato (nota). Elementi del candidato che non erano nella proposta approvata (docs/contrastive_c0_recovery_release_20261226.md, righe 30, 38-39)
+- [D3-8] NOTA, certezza media, verificatore: non passato (nota). La scansione apre tutti gli ingressi e puo' aggiornarne la data di accesso, mentre il documento esclude rinnovi artificiali (scripts/release/contrastive_c0_inputs.py, righe 63-73, 94-99, 166-167)
+- [D3-9] NOTA, certezza alta, verificatore: non passato (nota). La frase sul margine di 32 minuti si presta a due letture (docs/contrastive_c0_recovery_release_20261226.md, righe 39)
+
+## lancio: Launcher, inventario, binding della review, invii doppi
+controlli trovati corretti: 18 | rilievi: 8 | punti dichiarati non verificati: 8
+- [D5-1] MINORE, certezza media, verificatore: CONFERMATO. Finestra di partenza molto stretta rispetto alle attese in coda: esito probabile DEADLINE con tutta la release da rifare (scripts/release/c0_recovery.py, righe 31-43, 59, 63, 70-71)
+- [D1-1] MINORE, certezza media, verificatore: CONFERMATO. Un timeout del socket di sbatch viene registrato come `rifiutato` e lo strumento di riconciliazione non lo tratta (scripts/submit_job.py, righe 185-186, 155-156, 272-274)
+- [D5-2] MINORE, certezza alta, verificatore: CONFERMATO. Un job partito nell'ultimo minuto utile viene accettato da SLURM e poi respinto dal programma (scripts/release/c0_recovery.py, righe 36-43, 205, 212)
+- [D7-1] MINORE, certezza alta, verificatore: CONFERMATO. La sequenza descrive l'invio GPU prima della validazione sul login e il codice non esige che la validazione sia avvenuta (docs/contrastive_c0_recovery_release_20261226.md, righe 45-46, 61)
+- [D3-1] NOTA, certezza alta, verificatore: non passato (nota). Il binding prova contenuto e appartenenza al ramo, non che la review sia l'ultima ne' chi l'abbia scritta (scripts/release/c0_review.py, righe 76-86, 89-97, 106-109)
+- [D6-1] NOTA, certezza alta, verificatore: non passato (nota). Il preparatore dei comandi e' fuori dal candidato e l'uguaglianza del submitter vale solo al momento del rendering (/Users/simonebenatti/dev/wearusfm/scripts/mac_launcher_command.py, righe 12, 29-35)
+- [D7-2] NOTA, certezza alta, verificatore: non passato (nota). Il file di contabilita' va salvato fuori dal checkout di deploy e il ramo della review va scaricato prima del bind (docs/contrastive_c0_recovery_release_20261226.md, righe 44-45)
+- [D4-1] NOTA, certezza alta, verificatore: non passato (nota). File eseguiti o letti fuori dall'inventario, coperti solo dallo SHA del commit (scripts/release/c0_review.py, righe 27-29, 56-68)
+
+Totale rilievi: 37 = 1 bloccante + 14 minori + 22 note.
+Verificati: 15 = 12 confermati + 3 incerti + 0 smentiti.

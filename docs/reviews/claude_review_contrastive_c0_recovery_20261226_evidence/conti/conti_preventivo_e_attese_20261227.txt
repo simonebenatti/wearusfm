@@ -1,0 +1,40 @@
+# Conti rifatti a mano sul preventivo del candidato fc113746 e attese in coda dei nostri job a 4 GPU.
+## 1. Preventivo
+passi da fare: 19619
+ritmo osservato nel job 110748: 32040 s / 13781 passi = 2.324940 s per passo
+tempo minimo di solo training: 45613.0 s = 12.67 h
+durata chiesta: 300 * ceil((1,5 * minimo + 300) / 300) = 69000 s = 19 h 10 min
+GPU-ore chieste: 76.666667 | ore locali chieste (32 CPU + checkout 4 CPU per 240 s): 613.60
+inviluppo con 360 s per job: 77.066667 GPU-ore | 617.20 ore locali
+proiezione di solo training: 50.68 GPU-ore
+tentativo fallito: 33174 s su 4 GPU = 36.86 GPU-ore | ore locali con il checkout da 46 s su 4 CPU: 294.93
+dal file estimate.json: requested = {'gpu_h': 76.666667, 'core_h': 613.6} | wall_s = 69000 | trainer_limit_s = 68700 | minimum_trainer_s = 45614 | checkout wall_s = 240
+ritmo medio massimo sopportabile con 91 s di preparazione: (68700 - 91) / 19619 = 3.497 s per passo
+ritmo medio massimo sopportabile con 600 s di preparazione: (68700 - 600) / 19619 = 3.471 s per passo
+ritmo medio massimo sopportabile con 1800 s di preparazione: (68700 - 1800) / 19619 = 3.410 s per passo
+preparazione massima prima del rifiuto: 68700 - 45614 = 23086 s
+tutto il tratto a 2.88 s per passo: 56503 s (ci sta nel limite con 91 s di preparazione)
+tutto il tratto a 4.3 s per passo: 84362 s (NON ci sta nel limite con 91 s di preparazione)
+tutto il tratto a 5.738 s per passo: 112574 s (NON ci sta nel limite con 91 s di preparazione)
+
+## 2. Attese in coda dei nostri job a 4 GPU dal 01/12 (da letture01, sezione 10)
+    == 10 attese in coda dei nostri job a 4 GPU dal 01/12 (inviato, partito, limite)
+    66101775|CONTRAST-LONG-C0-5000-20261203|2026-12-03T20:15:51|2026-12-05T03:56:10|01:29:09|02:55:00|COMPLETED
+    66101777|CONTRAST-LONG-CN-5000-20261203|2026-12-03T20:15:53|2026-12-05T17:10:46|01:27:57|02:50:00|COMPLETED
+    66101801|CONTRAST-LONG-CR-5000-20261203|2026-12-03T20:15:56|2026-12-05T17:11:27|01:28:09|02:50:00|COMPLETED
+    67014911|CONTRAST-LONG-C0-19618-20261203|2026-12-14T17:18:28|2026-12-15T05:43:01|04:12:29|08:10:00|COMPLETED
+    21714|CONTRAST-LONG-CN-19618-20261203|2026-12-15T10:21:28|2026-12-16T12:54:19|04:33:55|08:05:00|COMPLETED
+    21716|CONTRAST-LONG-CR-19618-20261203|2026-12-15T10:21:29|2026-12-16T12:54:19|04:45:18|07:55:00|COMPLETED
+    110748|CONTRAST-49K-C0-39237-20261216|2026-12-16T18:20:25|2026-12-17T00:59:06|09:12:54|10:55:00|FAILED
+    413349|DELTA-bench-20261217|2026-12-26T17:05:34|2026-12-26T17:45:57|00:14:24|01:00:00|COMPLETED
+    421898|DELTA-train-start-20261217|2026-12-26T19:39:55|2026-12-27T15:57:37|01:19:40|09:15:00|RUNNING
+    fine: 17:17:17
+
+## 3. Altri conti usati nella review
+spazio dell'archivio del recupero su WORK (due checkpoint da 463.152.404 byte e metriche in proporzione ai passi): (2 * 463152404 + 501984199 * 39237 / 33416) / 1e9 = 1.52 GB
+durata attesa della scansione intera dal campione (51 sessioni in 5,3 s in serie, 8 thread): 18972 * (5.3 / 51) / 8 = 246 s
+EMG su SCRATCH letti dal 16/12 in poi (dal censimento): 3151 + 6895 + 25 + 7334 = 17405 su 18599
+saldo: 2000000 - 1363276 = 636724 ore locali
+WORK libero alle 17:17: 1024 - 955,5 = 68,5 GiB
+dalla prova --test-only delle 17:34:09 alle 04:20:00 del 28/12: 10 h 45 min 51 s
+scadenza al 02/01 alle 23:30 meno 69000 s = 04:20:00 del 02/01; stima dello scheduler 05:09:11: 49 min 11 s dopo

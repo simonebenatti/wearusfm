@@ -1,0 +1,244 @@
+== comando 1 (pytest)
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+==================================== PASSES ====================================
+________________________ test_child_exec_error_no_retry ________________________
+----------------------------- Captured stderr call -----------------------------
+[C0 progress] {"event": "started", "phase": "startup", "elapsed_s": 0.0, "last_observed_step": 19618, "updates": 0, "silence_s": 0.0, "remaining_s": 500.0, "seconds_per_update": null, "eta_s": null, "read_error": null, "alarm_count": 0, "advisory_only": true}
+[C0 progress] {"event": "exit", "phase": "close", "elapsed_s": 0.008, "last_observed_step": 19618, "updates": 0, "silence_s": 0.008, "remaining_s": 499.992, "seconds_per_update": null, "eta_s": null, "read_error": null, "alarm_count": 0, "advisory_only": true, "previous_phase": "startup", "returncode": null, "exception": "FileNotFoundError", "reader_pending": false}
+___________ test_alarms_during_unresponsive_reader_do_not_interfere ____________
+----------------------------- Captured stderr call -----------------------------
+[C0 progress] {"event": "started", "phase": "startup", "elapsed_s": 0.0, "last_observed_step": 19618, "updates": 0, "silence_s": 0.0, "remaining_s": 90.0, "seconds_per_update": null, "eta_s": null, "read_error": null, "alarm_count": 0, "advisory_only": true}
+[C0 progress] {"event": "no_progress_180s", "phase": "startup", "elapsed_s": 0.034, "last_observed_step": 19618, "updates": 0, "silence_s": 0.034, "remaining_s": 89.966, "seconds_per_update": null, "eta_s": null, "read_error": null, "alarm_count": 1, "advisory_only": true}
+[C0 progress] {"event": "exit", "phase": "close", "elapsed_s": 0.258, "last_observed_step": 19618, "updates": 0, "silence_s": 0.258, "remaining_s": 89.742, "seconds_per_update": null, "eta_s": null, "read_error": null, "alarm_count": 1, "advisory_only": true, "previous_phase": "startup", "returncode": 0, "exception": null, "reader_pending": true}
+____ test_two_further_restarts_reproduce_continuous_wsd_on_four_real_ranks _____
+----------------------------- Captured stdout call -----------------------------
+[17:08:53] capgmyo: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[17:08:53] emg2pose: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[17:08:53] ninapro_db2: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+=========================== short test summary info ============================
+PASSED tests/cpu/test_contrastive_c0_budget.py::test_published_recovery_budget_for_single_phase
+PASSED tests/cpu/test_contrastive_c0_budget.py::test_past_consumption_distinct_from_requests_and_new_limit
+PASSED tests/cpu/test_contrastive_c0_budget.py::test_altered_source_bytes_refused_even_if_json_equivalent[extension_49046_20261216/estimate.json]
+PASSED tests/cpu/test_contrastive_c0_budget.py::test_altered_source_bytes_refused_even_if_json_equivalent[training_proposal_20261202/estimate.json]
+PASSED tests/cpu/test_contrastive_c0_budget.py::test_altered_source_bytes_refused_even_if_json_equivalent[extension_recovery_20261226/evidence.json]
+PASSED tests/cpu/test_contrastive_c0_budget.py::test_altered_source_bytes_refused_even_if_json_equivalent[extension_recovery_20261226/estimate.json]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_pinned_input_schema
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_preflight_inputs_sampling_and_evidence
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_one_cell_only[CN-39237]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_one_cell_only[CR-39237]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_one_cell_only[C0-49046]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_one_cell_only[C0-39237.0]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_no_scan_on_login
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sha[manifest]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sha[window_seconds]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sha[scales]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sha[pose_stats]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_priority_and_sidecar_sha
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[emg-data_int16.npy-shape0-int16-EMG shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[emg-data_int16.npy-shape1-int16-EMG shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[emg-data_int16.npy-shape2-uint16-wrong dtype]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[cap-data_int16.npy-shape3-int16-EMG shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[target-pose_200hz_f16.npy-shape4-float16-expected shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[target-pose_200hz_f16.npy-shape5-float16-expected shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[target-pose_200hz_f16.npy-shape6-float32-wrong dtype]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[target-pose_valid.npy-shape7-bool-expected shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[target-pose_valid.npy-shape8-bool-expected shape]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_header_mutations[target-pose_valid.npy-shape9-uint8-wrong dtype]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_bad_files_outside_sample_still_stop[truncate]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_bad_files_outside_sample_still_stop[append]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_bad_files_outside_sample_still_stop[empty]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_bad_files_outside_sample_still_stop[missing]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_bad_files_outside_sample_still_stop[fifo]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_bad_files_outside_sample_still_stop[header]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sample_bytes_and_npy_format[version0]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sample_bytes_and_npy_format[version1]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_sample_bytes_and_npy_format[version2]
+PASSED tests/cpu/test_contrastive_c0_inputs.py::test_short_read_never_succeeds
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_poll_reads_bounded_tail_and_waits_for_newline
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[late]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[early]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[bool]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[missing]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[malformed]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[long]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_bad_row_cannot_signal_progress[cut]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_separate_silence_alarms_and_recovery
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_500_update_wall_projection_and_recovery
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_original_child_status_and_final_poll[0]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_original_child_status_and_final_poll[7]
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_child_exec_error_no_retry
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_alarms_during_unresponsive_reader_do_not_interfere
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_stalled_control_does_not_block_stderr_or_child
+PASSED tests/cpu/test_contrastive_c0_monitor.py::test_unreadable_metrics_and_no_clobber
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_recovery_scope_and_times
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_separate_candidate_and_review_with_both_proofs[refs/remotes/origin/worktree-claude-training-engine]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_separate_candidate_and_review_with_both_proofs[refs/remotes/origin/claude/scaling-49046-ops-20261123]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_no_stale_ledger_wrong_accounting_or_duplicates
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_exact_parent_recipe_time_and_unmodified_training_source
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_inventory_refuses_other_sources_or_recipes
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_reject_partial_population[sessions]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_reject_partial_population[arrays]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_reject_partial_population[pose_sessions]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_bounded_wait_and_walltime_before_exposure[checkout-2026-12-28T02:41:00+00:00]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_bounded_wait_and_walltime_before_exposure[C0-39237-2026-12-28T03:20:00+00:00]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_production_order_and_archive_outcomes[scan]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_production_order_and_archive_outcomes[first]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_production_order_and_archive_outcomes[trainer]
+PASSED tests/cpu/test_contrastive_c0_recovery.py::test_production_order_and_archive_outcomes[None]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_source_and_wsd_positions_match_original_campaign
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_wrong_boundary_is_blocked[19618-49046]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_wrong_boundary_is_blocked[19617-39237]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_wrong_boundary_is_blocked[39237-49045]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_wrong_boundary_is_blocked[39238-49046]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[19618-39237-calibration_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[19618-39237-cohort_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[19618-39237-input_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[19618-39237-source_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[39237-49046-calibration_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[39237-49046-cohort_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[39237-49046-input_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_never_allows_an_unregistered_parent_or_other_changes[39237-49046-source_sha256]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_extension_requires_full_stream_identity[stream]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_extension_requires_full_stream_identity[data_signature]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_and_full_provenance_required[None]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_and_full_provenance_required[provenance1]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_and_full_provenance_required[provenance2]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_new_source_and_full_provenance_required[provenance3]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_altered_schedule_is_rejected_even_at_matching_boundary
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_complete_production_layout_chain_and_mismatches[C0]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_complete_production_layout_chain_and_mismatches[CN]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_complete_production_layout_chain_and_mismatches[CR]
+PASSED tests/cpu/test_contrastive_extension_boundary.py::test_two_further_restarts_reproduce_continuous_wsd_on_four_real_ranks
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_seven_allocations_and_sources_match_frozen_estimate
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[absent]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[pending]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[wrong_arm]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[failed]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[wrong_id]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[old_review]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_parent_collection_fails_closed[duplicate]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_two_git_histories_require_review_of_exact_budget_and_parents
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_first_real_update_required_at_both_boundaries[39237-C0-CR]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_first_real_update_required_at_both_boundaries[49046-CN-C0]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_release_and_immutable_staging[C0-39237]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_release_and_immutable_staging[C0-49046]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_release_and_immutable_staging[CN-39237]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_release_and_immutable_staging[CN-49046]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_release_and_immutable_staging[CR-39237]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_release_and_immutable_staging[CR-49046]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_named_and_rolling_must_match_by_content[39237]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_named_and_rolling_must_match_by_content[49046]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_compute_node_checks_manifest_and_real_paths_in_priority_order
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_validate_only_uses_parent_read_only_without_creating_outputs[control]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_validate_only_uses_parent_read_only_without_creating_outputs[runs]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_validate_only_uses_parent_read_only_without_creating_outputs[archive]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_validate_only_uses_parent_read_only_without_creating_outputs[None]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_compute_preparation_before_training_and_two_verified_archives[39237]
+PASSED tests/cpu/test_contrastive_extension_jobs.py::test_compute_preparation_before_training_and_two_verified_archives[49046]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metric_contract_accepts_actual_archived_trainer_rows[C0]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metric_contract_accepts_actual_archived_trainer_rows[CN]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metric_contract_accepts_actual_archived_trainer_rows[CR]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_extension_postconditions_full_dose[CN-39237]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_extension_postconditions_full_dose[CR-49046]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys0-49045-summary: wrong or missing steps]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys1-39237-contrastive_resume_warmup]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys2-49046-queue_last_step]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys3-9809-optimizer_updates]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys4-0-partial coverage block]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys5-False-coverage block]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[summary.json-keys6-value6-coverage failure]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[config.json-keys7-49045-output recipe]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[parent/summary.json-keys8-39236-previous summary changed]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[parent/phase_receipt.json-keys9-FAILED_REQUIRES_REVIEW-previous phase]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[numeric_profile.resume49046.rank2.json-keys10-True-numeric profile differs]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[numeric_profile.resume49046.rank2.json-keys11-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc-config_sha256]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[ddp_resume_warmup.step0039238.rank3.json-keys12-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd-non-neutral warm-up]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[ddp_resume_warmup.step0039238.rank3.json-keys13-1-non-neutral warm-up]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[ddp_resume_warmup.step0039238.rank3.json-keys14-problem-boundary_failure]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_bad_phase_cannot_pass[ddp_resume_warmup.step0039238.rank3.json-keys15-2-wrong or missing rank]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_neutrality_must_start_at_previous_weights[student]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_neutrality_must_start_at_previous_weights[teacher]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[lr-WSD learning rate]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[step-training record]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[total-nonfinite]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[extra-extend beyond]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[prefix-immutable parent prefix]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[truncated-truncated metrics]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[contrast_nce_weight-weights]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[grad_clip_factor-clipping]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_metrics_fail_closed[contrast_global_grad_base-invalid contrast_global_grad_base]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_first_update_requires_complete_line_and_no_end_of_phase_files[39237]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_first_update_requires_complete_line_and_no_end_of_phase_files[49046]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[short-truncated parent prefix]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[changed-immutable parent prefix]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[step-training record]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[null-first update is not a training record]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[warmup-exactly four warm-up]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[profile-four numeric]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[extra_warmup-four warm-up receipts per restart]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[ddp-first DDP layout differs]
+PASSED tests/cpu/test_contrastive_extension_readout.py::test_live_reader_distinguishes_errors_from_incomplete_append[stop-STOP marker]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_only_dose_changes_from_signed_parent[39237-C0]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_only_dose_changes_from_signed_parent[39237-CN]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_only_dose_changes_from_signed_parent[39237-CR]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_only_dose_changes_from_signed_parent[49046-C0]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_only_dose_changes_from_signed_parent[49046-CN]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_only_dose_changes_from_signed_parent[49046-CR]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[nce_weight-0.1]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[rnc_weight-0.1]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[seed-3]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[max_steps-39238]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[max_steps-39237.0]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[decay_fraction-0.15]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[total_steps-49045]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[keep_checkpoints-value7]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[warmup_steps-1000]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[ms_fast_window_ms-50.0]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[rms_window_ms-25.0]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_new_objective_schedule_stream_or_dose[jepa_weight-1.0]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_refuse_unrelated_calibration_and_wrong_root_priority
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_parent_and_summary_survive_real_mmap_validation[C0-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_parent_and_summary_survive_real_mmap_validation[C0-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_parent_and_summary_survive_real_mmap_validation[CN-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_parent_and_summary_survive_real_mmap_validation[CN-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_parent_and_summary_survive_real_mmap_validation[CR-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_parent_and_summary_survive_real_mmap_validation[CR-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[warmup-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[warmup-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[source-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[source-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[policy-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[policy-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[stream-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[stream-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[teacher-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[teacher-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[student-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[student-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[adam-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[adam-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[rank_cuda-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[rank_cuda-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[rank_cpu-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[rank_cpu-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[dose-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[dose-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[queue-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[queue-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[coverage-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[coverage-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[lambda-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[lambda-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[stop-39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_even_repinned_wrong_parent_is_refused[stop-49046]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_release_dispatch_checks_original_evidence_and_new_budget
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_runner_explicitly_sets_parent_digest_and_preserves_input_order[39237]
+PASSED tests/cpu/test_contrastive_extension_recipe.py::test_runner_explicitly_sets_parent_digest_and_preserves_input_order[49046]
+218 passed in 40.58s
+real 41.28
+user 65.92
+sys 17.10
+uscita pytest: 0

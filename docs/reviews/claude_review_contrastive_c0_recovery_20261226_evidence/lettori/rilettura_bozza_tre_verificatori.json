@@ -1,0 +1,114 @@
+[
+ {
+  "key": "finestre",
+  "affermazioni_controllate": 62,
+  "discordanze": [
+   {
+    "dove": "Sezione 1, riga 51",
+    "affermazione": "Tre letture indipendenti coincidono: la mia, quella della chat dello storage delle 17:21 e quella della chat di lancio delle 17:08.",
+    "fonte": "sorella/ingressi_e_scadenze.txt righe 1, 26, 32; sorella/claude_verifiche_c0_recovery_20261227.md riga 28",
+    "cosa_dice_la_fonte": "«# altri 16 dataset, lettura delle 17:08 del 27/12»; «# emg2pose, EMG e metadati, lettura delle 17:11-17:12»; «# emg2pose, pose, lettura delle 17:13»; «Oggi fra le 17:08 e le 17:14 ho riletto le date di tutti i file che C0 usa su»",
+    "correzione": "La data dell'08/01/2027 viene dalla lettura di emg2pose delle 17:11-17:13; alle 17:08 sono stati letti gli altri dataset. Scrivere «fra le 17:08 e le 17:14».",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 1, riga 51",
+    "affermazione": "Tre letture indipendenti coincidono (detto subito dopo la tabella di tutti i file letti da C0, con le ore)",
+    "fonte": "evidence/storage/messaggi_chat_storage_20261227.md righe 21-22, 27 e 31",
+    "cosa_dice_la_fonte": "«su tutti i 126.842 file di emg2pose ed»; «tiene il giorno dell'accesso, non l'ora»; «Fuori da queste due cartelle non ho letto nulla»",
+    "correzione": "La lettura dello storage copre solo emg2pose ed emg2pose_pose e dà il giorno, non l'ora. Precisare che le tre letture coincidono su emg2pose (1.194 EMG e 1.130 di posa del 29/11, 40 giorni l'08/01/2027).",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 1, righe 31-32",
+    "affermazione": "dei 13 job confrontabili partiti nelle ultime 24 ore, 5 avevano aspettato meno di 10 ore, mediana 19,5 ore",
+    "fonte": "sorella/attese_in_coda.txt riga 3",
+    "cosa_dice_la_fonte": "«avviati nelle ultime 24 h e ancora in esecuzione: 13»",
+    "correzione": "Aggiungere «e ancora in esecuzione»: i job partiti e già finiti non sono nel conteggio. I numeri 13, 5 e 19,5 sono giusti.",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 1, righe 21-22",
+    "affermazione": "Checkout da iniziare entro le 03:41 e training entro le 04:20 [...]. Le applicano il comando sul Mac, `--deadline` di SLURM e il controller sul nodo.",
+    "fonte": "scripts/release/c0_recovery.py righe 109 e 212",
+    "cosa_dice_la_fonte": "Comando sul Mac: «check_window(args.cell, time.time())»; controller: «check_window(CELL, time.time())», con CELL = la sola cella GPU",
+    "correzione": "Il controller sul nodo applica solo la finestra del training (04:20); quella del checkout (03:41) la applicano il comando sul Mac e `--deadline`.",
+    "gravita": "imprecisione"
+   }
+  ],
+  "non_verificabili": [
+   "Intestazione: «un solo commit sopra c7440eac (18 file, nessuno sotto src/)» e il nome del ramo: non ricontrollati sul diff; coincidono con il documento della chat di lancio e con la nota di GPT.",
+   "Riga 49: che anche i «training degli ultimi giorni» abbiano riletto i file più vecchi. La chat di lancio attribuisce la rilettura alle quattro copie dello storage; il censimento dà solo le date, non chi ha letto.",
+   "Righe 54-55: il comportamento di SLURM alla scadenza (job tolto dalla coda, costo zero) non è provato dalle letture; la review stessa lo dichiara non verificato nella sezione 5.",
+   "Righe 16-17: «in pochi minuti» per rifare i tre comandi e il blocco è una stima; l'unica misura è la durata della prova dei comandi, dalle 17:08:45 alle 17:09:27."
+  ]
+ },
+ {
+  "key": "verifiche",
+  "affermazioni_controllate": 78,
+  "discordanze": [
+   {
+    "dove": "Sezione 2, punto 2, terzo elenco puntato (riga 104)",
+    "affermazione": "La scansione nuova non era mai girata su dati veri. L'ho eseguita su Leonardo sul campione che il pacchetto stesso sceglie",
+    "fonte": "<appunti>/sorella/campione_vero.txt, righe 1-3 (e claude_verifiche_c0_recovery_20261227.md, riga 65)",
+    "cosa_dice_la_fonte": "«Le funzioni _array e _inspect del candidato fc113746 (codice copiato da inspect.getsource), eseguite sul login di Leonardo alle 17:15 del 27/12.» e «sessioni accettate 51 su 51». La prova della review è delle 17:29:32 (letture02, riga 1), quindi successiva. La prova delle 17:15 usava altre sessioni e «Solo metadati e intestazioni, nessun segnale».",
+    "correzione": "Per esempio: «Il candidato arrivava senza una prova della scansione su dati veri. La chat di lancio ne ha provato le funzioni alle 17:15 su 51 sessioni (solo metadati e intestazioni); io alle 17:29 sul campione che il pacchetto stesso sceglie, con le letture dei segnali».",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 2, punto 2, fine del terzo elenco puntato (riga 106)",
+    "affermazione": "Il processo non stampa nulla oltre al JSON.",
+    "fonte": "/Users/<utente-mac>/dev/wearusfm/.claude/worktrees/claude-training-engine/docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/leonardo/letture02_accessi_e_campione_20261227.out.txt, riga 4",
+    "cosa_dice_la_fonte": "«byte stampati su stdout da import, ricetta e load_index (attesi 0): 0». La misura copre import, ricetta e load_index, non il comando `scan` intero, che il codice ammette solo con SLURM_JOB_ID (contrastive_c0_inputs.py, righe 131-132).",
+    "correzione": "«Import, ricetta e caricamento dell'indice non stampano nulla su stdout (0 byte), quindi non sporcano il JSON»; il resto del processo è verificato solo per lettura del codice.",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 2, punto 3, secondo elenco puntato (righe 114-115)",
+    "affermazione": "Copre un tratto tutto a 2,88 s, il ritmo del job fallito dopo le 04:00.",
+    "fonte": "<appunti>/uscite/raccolta_20261226_LEGGIMI.md, riga 56",
+    "cosa_dice_la_fonte": "«**Peggiora dalle 04:00** (ora ricostruita): da 1,56–1,68 a 2,54–2,88 s per passo, 4,30 fra le 09 e le 10.» Quindi 2,88 è l'estremo alto di un intervallo, non il ritmo.",
+    "correzione": "«2,88 s, il valore più alto dell'intervallo 2,54-2,88 registrato dalle 04:00, prima dell'ultima ora»",
+    "gravita": "imprecisione"
+   },
+   {
+    "dove": "Sezione 2, punto 4, quarto elenco puntato (riga 125)",
+    "affermazione": "WORK: 68,5 GiB liberi alle 17:17. [...] L'archivio del recupero ne chiede circa 1,5.",
+    "fonte": "/Users/<utente-mac>/dev/wearusfm/.claude/worktrees/claude-training-engine/docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/conti/conti_preventivo_e_attese_20261227.txt, riga 34",
+    "cosa_dice_la_fonte": "«(2 * 463152404 + 501984199 * 39237 / 33416) / 1e9 = 1.52 GB». Sono GB decimali; il «ne» della review rimanda ai GiB. In GiB sono circa 1,41.",
+    "correzione": "«circa 1,4 GiB» oppure «circa 1,5 GB»",
+    "gravita": "imprecisione"
+   }
+  ],
+  "non_verificabili": [
+   "Riga 95: «catena riletta riga per riga» è un'attività del revisore. Il JSON dei lettori riporta la catena come coerente, senza provare chi l'abbia riletta.",
+   "Riga 83: l'uscita di `bash -n` non è fra i file indicati e non l'ho aperta. La chat di lancio riporta «`bash -n` senza errori» per la propria prova.",
+   "Riga 84: l'uscita 0 di `describe` e il testo del blocco. In mac_ledger_e_submitter c'è solo lo SHA dell'uscita («non ripubblicata»). Combaciano con le fonti i sei pin, lo SHA della ricevuta fallita e quello dei sorgenti; non ho potuto ricalcolare decision_sha256, budget_sha256 e inventory_sha256.",
+   "Riga 124: «Legge gli stessi dati» (DELTA). Letture01 dà solo stato, orari e limite del job; nessuna fonte aperta lo dice in modo esplicito.",
+   "Riga 132: che la prova con `--test-only` abbia passato tutte le opzioni dei due invii. L'uscita di letture03 mostra risorse, scadenze e uscita 0, non le righe di comando complete.",
+   "Riga 121: «Le copie scrivono fuori dalle cartelle lette dal loader». La destinazione ($WORK/data/processed_exposed_from_scratch_20261226/) è nel messaggio dello storage e la conclusione è nel file della chat di lancio; non ho confrontato direttamente le radici del loader."
+  ]
+ },
+ {
+  "key": "operatore",
+  "affermazioni_controllate": 46,
+  "discordanze": [
+   {
+    "dove": "Sezione 3, punto 5 (riga 153)",
+    "affermazione": "meno di una singola attesa sui dati già vista (316 s)",
+    "fonte": "<appunti>/uscite/raccolta_20261226_LEGGIMI.md, righe 46, 47, 51 e 180",
+    "cosa_dice_la_fonte": "Riga 47: «`t_data_s`: media, mediana, p95, massimo | 1,312 · 0,005 · 9,004 · 315,340». Riga 46: «`t_step_s`: media, mediana, p95, massimo | 2,294 · 0,988 · 9,951 · 316,206». Riga 180: «La pausa più lunga fra due record è stata di 316 s (passo 33.369)». I 316 s sono la durata dell'intero passo; l'attesa sui dati è 315,34 s.",
+    "correzione": "Scrivere «meno di una singola attesa sui dati già vista (315 s)» oppure «meno di un singolo passo già visto (316 s, di cui 315 di attesa sui dati)». La conclusione non cambia. Lo stesso scambio è nel titolo del rilievo D3-3 dei lettori.",
+    "gravita": "imprecisione"
+   }
+  ],
+  "non_verificabili": [
+   "Sezione 5, riga 181: che la prova a campione abbia aggiornato l'ultimo accesso delle 51 sessioni. In letture02 il censimento precede le letture e non viene ripetuto dopo: è una deduzione, non una misura. Le 51 sessioni e le tre di emg2pose sono invece confermate.",
+   "Sezione 4, riga 168: che dopo la scansione l'ultimo accesso di tutti gli ingressi diventi il giorno dell'avvio. È un effetto atteso; nessuna fonte lo misura per la scansione (rilievi 2a-6 e D3-8: dipende da come il file system registra gli accessi).",
+   "Sezione 3, punto 4: che l'allarme no_progress_180s sia «atteso» all'avvio. Il rilievo 2b-6 dice che «Puo' scattare anche all'avvio», e lo stesso lettore mette fra i non verificati se scatterà davvero.",
+   "Prove, comandi_del_documento/: non ho trovato lo script dei tre comandi, perché con il solo Read non posso elencare la cartella e i due nomi provati (tre_comandi.sh, comandi_del_documento.sh) non esistono. Esistono 00_intestazione.txt, 01_pytest.txt, 02_bash_n.txt e 03_describe_sha256.txt. La cartella esiste.",
+   "Prove, ultima riga: commit 1f94807d, ramo e percorso del file delle verifiche parallele. Ho letto solo la copia locale del file, che non riporta il proprio SHA.",
+   "Citazione di Simone del 16/12: parole identiche alla memoria (righe 499-500), dove però c'è un doppio spazio in «se  li». La data del 16/12 è dedotta dal contesto: la riga dice solo «domanda delle 16:30»."
+  ]
+ }
+]

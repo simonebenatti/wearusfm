@@ -1,0 +1,104 @@
+ora del cluster: 27/12/2026 17:29:32 CET
+checkout usato per i sorgenti di training: a63d9e275a8ae9eea401e062717b4d06e14d7896
+sha256 del modulo candidato: bfd0d849b1a4dc5d146503c0f1c22f603942d020d8edac082d91c5b697829c58
+byte stampati su stdout da import, ricetta e load_index (attesi 0): 0
+insieme degli ingressi atteso: True | pose_stats sotto pose_root: True
+sessioni con peso positivo: 18972 | di posa: 17074 | array: 53120 | il pacchetto pretende: 18972 17074 53120
+righe caricate dal manifest: 19034 | con peso zero: 62
+dataset: 17 {'camargo2021': 17, 'capgmyo': 14, 'csl_hdemg': 20, 'emg2pose': 17074, 'emg2qwerty': 1035, 'grabmyo': 102, 'hyser': 192, 'ninapro_db10': 36, 'ninapro_db2': 32, 'ninapro_db3': 8, 'ninapro_db4': 10, 'ninapro_db5': 10, 'ninapro_db6': 80, 'ninapro_db7': 22, 'ninapro_db8': 12, 'putemg': 210, 'zhang2026': 98}
+
+=== A. CENSIMENTO DEGLI ULTIMI ACCESSI (solo stat, prima di ogni lettura di questo script)
+ingresso manifest        WORK    ultimo accesso 2026-12-27 17:19:11 | 1688959 byte
+ingresso pose_stats      SCRATCH ultimo accesso 2026-12-27 17:19:11 | 7377 byte
+ingresso scales          WORK    ultimo accesso 2026-12-27 17:19:11 | 2234011 byte
+ingresso window_seconds  WORK    ultimo accesso 2026-12-27 17:19:11 | 2156652 byte
+file censiti: 72092 | errori di stat: 0 | secondi del censimento: 6.1
+WORK: file 746, 33.27 GiB
+SCRATCH: file 71346, 285.07 GiB
+SCRATCH metadata.json        file  18599 | accesso piu' vecchio 2026-12-26 23:24:52 (emg2pose) | piu' 40 giorni: 2027-02-04 23:24:52
+SCRATCH data_int16.npy       file  18599 | accesso piu' vecchio 2026-11-29 03:47:19 (emg2pose) | piu' 40 giorni: 2027-01-08 03:47:19
+SCRATCH pose_200hz_f16.npy   file  17074 | accesso piu' vecchio 2026-11-29 03:47:42 (emg2pose) | piu' 40 giorni: 2027-01-08 03:47:42
+SCRATCH pose_valid.npy       file  17074 | accesso piu' vecchio 2026-12-26 22:53:42 (emg2pose) | piu' 40 giorni: 2027-02-04 22:53:42
+SCRATCH, file per giorno dell'ultimo accesso (giorno: tipo numero):
+  2026-11-29: data_int16.npy 1194, pose_200hz_f16.npy 1130
+  2026-12-05: pose_200hz_f16.npy 205
+  2026-12-16: data_int16.npy 3151, pose_200hz_f16.npy 3501
+  2026-12-17: data_int16.npy 6895, pose_200hz_f16.npy 7259
+  2026-12-26: metadata.json 12690, data_int16.npy 25, pose_200hz_f16.npy 2, pose_valid.npy 12702
+  2026-12-27: metadata.json 5909, data_int16.npy 7334, pose_200hz_f16.npy 4977, pose_valid.npy 4372
+SCRATCH, per dataset (accesso piu' vecchio e piu' recente fra tutti i file del dataset):
+  emg2pose           file  68296 | piu' vecchio 2026-11-29 03:47:19 | piu' recente 2026-12-27 17:30:03
+  emg2qwerty         file   2070 | piu' vecchio 2026-12-17 07:08:19 | piu' recente 2026-12-27 17:30:04
+  hyser              file    384 | piu' vecchio 2026-12-17 02:43:33 | piu' recente 2026-12-27 17:30:01
+  ninapro_db10       file     72 | piu' vecchio 2026-12-26 17:58:54 | piu' recente 2026-12-27 17:29:59
+  ninapro_db2        file     64 | piu' vecchio 2026-12-27 16:24:25 | piu' recente 2026-12-27 17:29:57
+  ninapro_db3        file     16 | piu' vecchio 2026-12-26 17:58:51 | piu' recente 2026-12-27 17:29:51
+  ninapro_db4        file     20 | piu' vecchio 2026-12-26 17:58:59 | piu' recente 2026-12-27 17:29:53
+  ninapro_db6        file    160 | piu' vecchio 2026-12-17 09:04:27 | piu' recente 2026-12-27 17:29:56
+  ninapro_db7        file     44 | piu' vecchio 2026-12-26 17:58:57 | piu' recente 2026-12-27 17:30:03
+  ninapro_db8        file     24 | piu' vecchio 2026-12-26 18:00:12 | piu' recente 2026-12-27 17:29:48
+  zhang2026          file    196 | piu' vecchio 2026-12-17 09:24:36 | piu' recente 2026-12-27 17:30:04
+WORK, per dataset: {'camargo2021': 17, 'capgmyo': 14, 'csl_hdemg': 20, 'grabmyo': 102, 'ninapro_db5': 10, 'putemg': 210}
+
+=== B. PROVA A CAMPIONE DELLA SCANSIONE DEL CANDIDATO
+ingresso manifest: uguale al pin (1688959 byte)
+ingresso pose_stats: uguale al pin (7377 byte)
+ingresso scales: uguale al pin (2234011 byte)
+ingresso window_seconds: uguale al pin (2156652 byte)
+sessioni nel campione del pacchetto: 51 | secondi fin qui: 32.0
+OK  camargo2021      28a1d214e7 WORK    data_int16.npy:v1:<i2:3441323x11 | 67 ms
+OK  camargo2021      2b0bc82355 WORK    data_int16.npy:v1:<i2:3544813x11 | 100 ms
+OK  camargo2021      079986a2e6 WORK    data_int16.npy:v1:<i2:3132765x11 | 77 ms
+OK  capgmyo          272050e4cf WORK    data_int16.npy:v1:<i2:80x1000x128 | 103 ms
+OK  capgmyo          2cb1aa7fcc WORK    data_int16.npy:v1:<i2:80x1000x128 | 69 ms
+OK  capgmyo          0182433e08 WORK    data_int16.npy:v1:<i2:80x1000x128 | 99 ms
+OK  csl_hdemg        0a983f5607 WORK    data_int16.npy:v1:<i2:290x6144x168 | 100 ms
+OK  csl_hdemg        1e16f681bb WORK    data_int16.npy:v1:<i2:290x6144x168 | 94 ms
+OK  csl_hdemg        18acb6857c WORK    data_int16.npy:v1:<i2:290x6144x168 | 91 ms
+OK  emg2pose         000d194d42 SCRATCH data_int16.npy:v1:<i2:90403x16 pose_200hz_f16.npy:v1:<f2:9040x20 pose_valid.npy:v1:|b1:9040 | 132 ms
+OK  emg2pose         00120d4666 SCRATCH data_int16.npy:v1:<i2:90946x16 pose_200hz_f16.npy:v1:<f2:9094x20 pose_valid.npy:v1:|b1:9094 | 137 ms
+OK  emg2pose         00093ed07b SCRATCH data_int16.npy:v1:<i2:120507x16 pose_200hz_f16.npy:v1:<f2:12050x20 pose_valid.npy:v1:|b1:12050 | 175 ms
+OK  emg2qwerty       0085c3ba98 SCRATCH data_int16.npy:v1:<i2:1773568x32 | 91 ms
+OK  emg2qwerty       00162d0ecf SCRATCH data_int16.npy:v1:<i2:2520342x32 | 129 ms
+OK  emg2qwerty       0090cfd8ba SCRATCH data_int16.npy:v1:<i2:2006295x32 | 93 ms
+OK  grabmyo          05c5fcb0fd WORK    data_int16.npy:v1:<i2:119x10240x28 | 74 ms
+OK  grabmyo          01d3c578a5 WORK    data_int16.npy:v1:<i2:119x10240x28 | 82 ms
+OK  grabmyo          00db178d34 WORK    data_int16.npy:v1:<i2:119x10240x28 | 72 ms
+OK  hyser            04037a2342 SCRATCH data_int16.npy:v1:<i2:204800x256 | 133 ms
+OK  hyser            01aad1c7eb SCRATCH data_int16.npy:v1:<i2:768000x256 | 153 ms
+OK  hyser            0120266c9e SCRATCH data_int16.npy:v1:<i2:417792x256 | 146 ms
+OK  ninapro_db10     01480b527f SCRATCH data_int16.npy:v1:<i2:8852256x12 | 148 ms
+OK  ninapro_db10     0b3a1ba747 SCRATCH data_int16.npy:v1:<i2:9061443x12 | 89 ms
+OK  ninapro_db10     0a0d7f98c9 SCRATCH data_int16.npy:v1:<i2:7753370x12 | 98 ms
+OK  ninapro_db2      089b325590 SCRATCH data_int16.npy:v1:<i2:5229334x12 | 100 ms
+OK  ninapro_db2      0130fec136 SCRATCH data_int16.npy:v1:<i2:5228523x12 | 99 ms
+OK  ninapro_db2      004507406c SCRATCH data_int16.npy:v1:<i2:5217126x12 | 83 ms
+OK  ninapro_db3      474c8d8454 SCRATCH data_int16.npy:v1:<i2:3988400x12 | 117 ms
+OK  ninapro_db3      0b712dbaa6 SCRATCH data_int16.npy:v1:<i2:4439781x12 | 178 ms
+OK  ninapro_db3      b79b473240 SCRATCH data_int16.npy:v1:<i2:5148456x12 | 121 ms
+OK  ninapro_db4      463d8a47ff SCRATCH data_int16.npy:v1:<i2:5472588x12 | 89 ms
+OK  ninapro_db4      43906dd42b SCRATCH data_int16.npy:v1:<i2:5473489x12 | 91 ms
+OK  ninapro_db4      1b270d90d5 SCRATCH data_int16.npy:v1:<i2:5472398x12 | 136 ms
+OK  ninapro_db5      18264d4729 WORK    data_int16.npy:v1:<i2:568540x16 | 52 ms
+OK  ninapro_db5      66fa0e43d5 WORK    data_int16.npy:v1:<i2:575831x16 | 41 ms
+OK  ninapro_db5      317abe0b55 WORK    data_int16.npy:v1:<i2:650177x16 | 84 ms
+OK  ninapro_db6      04b0aa5de5 SCRATCH data_int16.npy:v1:<i2:1423156x16 | 103 ms
+OK  ninapro_db6      035822f586 SCRATCH data_int16.npy:v1:<i2:1427036x16 | 125 ms
+OK  ninapro_db6      06425b81ae SCRATCH data_int16.npy:v1:<i2:1430610x16 | 89 ms
+OK  ninapro_db7      040dbebd1f SCRATCH data_int16.npy:v1:<i2:4325971x12 | 102 ms
+OK  ninapro_db7      06c3de250e SCRATCH data_int16.npy:v1:<i2:4328488x12 | 82 ms
+OK  ninapro_db7      0eba9b3b31 SCRATCH data_int16.npy:v1:<i2:4327092x12 | 100 ms
+OK  ninapro_db8      0de0d0625f SCRATCH data_int16.npy:v1:<i2:5101925x16 | 68 ms
+OK  ninapro_db8      350fd48220 SCRATCH data_int16.npy:v1:<i2:4923750x16 | 147 ms
+OK  ninapro_db8      0818cfd20c SCRATCH data_int16.npy:v1:<i2:5079279x16 | 94 ms
+OK  putemg           0237d1c0a4 WORK    data_int16.npy:v1:<i2:1347584x24 | 121 ms
+OK  putemg           02470109c2 WORK    data_int16.npy:v1:<i2:1746944x24 | 66 ms
+OK  putemg           04bf9e3b0f WORK    data_int16.npy:v1:<i2:1347584x24 | 118 ms
+OK  zhang2026        056fe6c12e SCRATCH data_int16.npy:v1:<i2:1262061x8 | 77 ms
+OK  zhang2026        019eb7f908 SCRATCH data_int16.npy:v1:<i2:1499877x8 | 95 ms
+OK  zhang2026        053b32ce10 SCRATCH data_int16.npy:v1:<i2:1445526x8 | 122 ms
+esito del campione: 51 riuscite, 0 fallite
+tempo per sessione (sidecar, intestazioni e tre letture da 64 KiB per array): mediana 99 ms, massimo 178 ms, somma 5.3 s
+secondi totali: 37.3
+uscita di python: 0
+fine: 17:30:11

@@ -1,0 +1,697 @@
+[
+ {
+  "key": "identita",
+  "titolo": "Identita del checkpoint, ripristino degli stati, parita della ricetta",
+  "lettura": {
+   "verificati_ok": [
+    "D1, quale file si riprende. runner_args (c0_recovery.py:170-177) passa come --out-dir la cartella `parent` = base.archive('C0', 19618) sul login (204, 209) e `out` = RUNS/runs/C0-39237 sul nodo (201, 241). contrastive_run.validate_resume legge solo out_dir/checkpoint.pt (contrastive_run.py:249) e run.train solo out_dir/checkpoint.pt (run.py:1318, 1323). base.archive per 19618 usa old.ARCHIVE su WORK, cartella contrastive_targets_long_20261203 (contrastive_extension_jobs.py:159-161).",
+    "D1, dove e' imposto lo SHA 19d8ed21. (a) verified_parent: receipt_for confronta i sei pin del genitore con quelli firmati (contrastive_extension_jobs.py:178-180, contrastive_extension_binding.py:28-43) e poi rilegge ogni file dell'archivio (211-213). (b) stage confronta i byte copiati su SCRATCH (277-279). (c) release_for esige result['resume_checkpoint_sha256'] == expected['checkpoint.pt'] (c0_recovery.py:149-154). (d) runner --validate-only, su login e nodo: validate_resume (contrastive_run.py:250-252). (e) ogni rank ripete validate_resume (367-368) prima di init_process_group (379), quindi prima di qualunque scrittura del rank 0.",
+    "D1, residuo non nuovo: run.train ricarica checkpoint.pt per percorso senza un nuovo SHA (run.py:1323), subito dopo la verifica dello stesso processo. Restano i controlli su config, sorgente genitore, firma dei dati e stato iniziale (run.py:1334-1337, 1391-1395, 1457). Il percorso non cambia rispetto alla release del 16/12.",
+    "D1, tentativo fallito: verified_parent itera (5000, 19618, 39237) ma ritorna quando step == PARENTS[39237] = 19618 (contrastive_extension_jobs.py:200, 222-223). Non arriva al 39237. base.archive('C0', 39237) serve solo a check_failed_attempt, che legge phase_receipt.json (c0_recovery.py:125-132). Il checkpoint a 33.000 ha SHA 28225348..., diverso dal pin. `out`, `control` e ARCHIVE devono essere assenti (202-203) e stage usa exist_ok=False. Non ho trovato un percorso che riprenda dal tentativo fallito o da un file SCRATCH non verificato.",
+    "D2, controlli alla ripresa. validate_resume: passo 19618, stopped=max_steps, 4 rank, SHA dello stato iniziale, provenienza, coda last_step = 19617, 4 rank_rng, STOP assente (contrastive_run.py:253-270). validate_parent: config, stream, data_signature, policy DDP, provenienza ff722178, warm-up a 5001, dose, pose_stats, blocchi di copertura, SHA di studente e teacher contro il summary, AdamW non vuoto, torch_rng e cuda_rng per rank (contrastive_extension_recipe.py:100-147).",
+    "D2, ripristino: studente, teacher, ottimizzatore, passo, stato contrastivo con la coda, contatori d'allarme, RNG CPU e CUDA del rank (run.py:1450-1467). Lo stream riparte da start=step (1559-1560). Il contenuto di AdamW e degli RNG non ha uno SHA proprio, ma e' coperto dallo SHA dell'intero file.",
+    "D3, campi di release_for del recupero rispetto alla funzione del 16/12. Aggiunti: recovery_campaign, supersedes_failed_job, failed_receipt_sha256. Sovrascritti: preparation_s, time_limit_s, measured_budget_sha256 (c0_recovery.py:155-157). Diversi per costruzione: review_pin e deployment_commit. Gli altri campi (campaign, inputs, audit, cohort, calibration, config_sha256, source_sha256, world_size, worker, policy, pin di ripresa) vengono dalla stessa base.release_for (contrastive_extension_jobs.py:239-255).",
+    "D3, catena nel trainer invariato. contrastive_run.py:192-197 -> contrastive_extension_recipe.py:39-53 -> contrastive_extension_jobs.py:258-261 -> c0_recovery.py:160-167. `campaign` resta contrastive-extension-20261216, quindi il ramo dell'estensione si attiva. Nessun KeyError trovato. budget_path e BUDGET sono entrambi Path da ROOT risolto. time_limit_s arriva float (contrastive_run.py:332) e si confronta con un int: uguaglianza numerica valida. La release si confronta con json.dumps ordinato di valori con gli stessi tipi.",
+    "D3, estimate.json nuovo: il vecchio codice non lo legge mai. base.budget() e trainer_limit usano base.BUDGET dell'estensione. Il nuovo file e' letto solo da c0_review.budget (45-53) e da limit (c0_recovery.py:135-142), con le chiavi presenti trainer_limit_s e minimum_trainer_s. Conti ricontrollati: 19619 x 2,32494 = 45613,0; 69000 s = 76,6667 GPU-ore; 613,6 ore locali con il checkout.",
+    "D4, controlli vecchi rieseguiti da base.release_for con preparation_s=0. budget() dell'estensione (contrastive_extension_jobs.py:59-66) dipende solo da file versionati. trainer_limit('C0-39237', 0) resta sopra il minimo (circa 39000 s contro circa 25957) e il valore viene poi sovrascritto. verify_sources trova l'inventario del 16/12 diverso e passa a c0_review.check_inventory (49-56), che ammette solo i tre controlli previsti e pretende uguali current, recipes, delta, budget e predecessor (c0_review.py:61-67). binding.require_binding del 16/12 non viene chiamato. Nessuno di questi puo' fallire solo perche' il checkout e' nuovo.",
+    "D4, sorgenti: source_digest prende scripts/contrastive_*.py e scripts/slurm/contrastive*.sbatch senza ricorsione (contrastive_prepare.py:192-201). I file nuovi in scripts/release/ e scripts/slurm/c0_recovery.sbatch non lo cambiano. L'inventario riporta 3227df87... (inventory.json:64).",
+    "D5, runner_args: stesso costruttore old.runner_args e stesso benchmark_C0.job.json del 16/12 (c0_recovery.py:176-177, contrastive_extension_jobs.py:288-289). Stesso ordine degli ingressi e delle radici, prima WORK poi SCRATCH (benchmark_C0.job.json:25-28), con validate_roots (contrastive_run.py:358). Cambiano solo config e release nel nuovo control, out-dir, budget e tempo.",
+    "D5, check_final con checkout=CHECKOUT: il summary registra dir = WEARUSFM_CODE_DIR e sha = WEARUSFM_CODE_SHA (run.py:1870), esportati da lib_code_dir.sh:63. c0_recovery.sbatch:15 obbliga CODE_DIR a $WORK/wearusfm_campaigns/contrastive-c0-recovery-20261226, uguale a CHECKOUT se $WORK e' /leonardo_work/IscrB_WearUsFM. Il confronto (contrastive_extension_jobs.py:298) e' giusto per la nuova campagna.",
+    "D5, first_update rieseguita a fine training non viene rotta dai file finali: verify_layout apre solo i percorsi dei passi attesi (ddp_layout.py:128-143), _warm_receipts si aspetta 5001 e 19619 (contrastive_extension_readout.py:51-56), _profiles cerca solo resume39237.",
+    "D6, pin del genitore. I sei valori C0 di original_binding.json:5-12, che c0_review.block riporta (79-82), coincidono con letture01 righe 50-55: ricevuta e35c56eb, checkpoint 19d8ed21, summary 59e7f58b, release 8753617a, config be8a2320, metrics 70b6b4a1. La ricevuta su WORK riporta C0-19618, PASSED, job 67014911 (riga 57) e sacct COMPLETED 0:0 (riga 9). Il legame col job e' imposto anche da c0_recovery.py:152.",
+    "D6, tentativo fallito. In incident.json lo SHA della ricevuta a3cc268d, le impronte di checkpoint, metrics, release, input_check e allocation e la riga sacct coincidono con letture01 (righe 6, 101-104, 118-119, 141-142, 147). check_failed_attempt passerebbe con lo stato letto il 27/12."
+   ],
+   "rilievi": [
+    {
+     "id": "D1-1",
+     "gravita": "MINORE",
+     "titolo": "I sei file diagnostici del trainer restano fuori dall'archivio WORK e dal documento",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_long_jobs.py",
+     "righe": "255-262 (chiamata da c0_recovery.py:258-259; documento di consegna riga 62)",
+     "affermazione": "archive_phase copia checkpoint, summary, config, metrics, snapshot, ricevute ddp, profili e i JSON di control. Non copia fixed_eval.jsonl, fixed_eval_set.json, origin_sessions.json, pose_panel.jsonl, pose_panel_set.json e pose_provenance.json, che la raccolta del 26/12 (righe 33-35) segnala presenti solo su SCRATCH per il tentativo precedente. Il punto 6 del documento chiede di archiviare a parte log, progress.jsonl, tempi e contabilita', e non cita questi sei file. Il comportamento e' ereditato dalla release del 16/12.",
+     "scenario": "Il recupero finisce PASSED e nessuno copia a mano i sei file. La pulizia di SCRATCH a 40 giorni li cancella: si perdono le curve del pannello fisso e del pannello di posa del tratto 19.619-39.237, con la ricevuta che resta PASSED e non ne segnala l'assenza. Checkpoint e metrics non sono toccati. Basta aggiungere i sei file al passo 6 operativo, senza cambiare codice.",
+     "citazione": "names = [\"checkpoint.pt\", \"summary.json\", \"config.json\", \"metrics.jsonl\", *extra_files]",
+     "certezza": "alta"
+    },
+    {
+     "id": "D1-2",
+     "gravita": "NOTA",
+     "titolo": "check_failed_attempt gira fuori dal blocco che produce la ricevuta",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "205 (sacct a 123-124; control creato a 216; try a 228)",
+     "affermazione": "Sul nodo il controllo del tentativo fallito, con una chiamata sacct limitata a 30 s, precede la creazione di control e il try che porta ad archive_phase. Un errore qui chiude il job senza phase_receipt.",
+     "scenario": "slurmdbd non risponde per 30 s all'avvio: TimeoutExpired, job FAILED in meno di un minuto, nessuna ricevuta in control o ARCHIVE e ID monouso consumato. Il costo in GPU e' minimo, ma si perde l'attesa in coda dentro una finestra stretta. Lo stato di partenza non e' a rischio. Anche verified_parent usa sacct e fallirebbe, ma lasciando una ricevuta.",
+     "citazione": "parent = base.archive(ARM, 19618)\n    check_failed_attempt()",
+     "certezza": "alta"
+    },
+    {
+     "id": "D1-3",
+     "gravita": "NOTA",
+     "titolo": "La release del recupero conserva il nome della campagna del 16/12",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "151-157 (valore da contrastive_extension_jobs.py:243)",
+     "affermazione": "release.json del recupero avra' campaign = contrastive-extension-20261216 e, a parte, recovery_campaign = contrastive-c0-recovery-20261226. E' necessario perche' il trainer invariato sceglie il ramo da campaign (contrastive_run.py:192). La ricevuta di fase non ha un campo campagna: la distinguono binding.deployment_commit e slurm_job_id.",
+     "scenario": "Uno strumento futuro di lettura o valutazione che identifica la fase dal solo campo campaign, o dalla cella C0-39237, non distingue il recupero dal tentativo fallito. Deve usare recovery_campaign, deployment_commit e il percorso dell'archivio. Il documento (riga 62) prevede gia' che la prossima release riconosca percorso, ID e binding sostitutivi.",
+     "citazione": "return {**result, \"recovery_campaign\": CAMPAIGN, \"preparation_s\": preparation_s,",
+     "certezza": "alta"
+    },
+    {
+     "id": "D1-4",
+     "gravita": "NOTA",
+     "titolo": "Il test nuovo non esercita il runner vero con la release di recupero",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/tests/cpu/test_contrastive_c0_recovery.py",
+     "righe": "140-155, 207-210",
+     "affermazione": "In questo file di test la release di recupero si valida chiamando direttamente base.validate_extension_release, con require_binding e CHECKOUT sostituiti. Nel test dell'ordine di produzione subprocess.run e' finto. La catena completa contrastive_run.main -> validate_release -> validate_training -> validate_resume con recovery_campaign non viene eseguita qui. Alla lettura la catena e' coerente.",
+     "scenario": "Un'incompatibilita' sfuggita alla lettura emergerebbe solo nel --validate-only sul login (documento, riga 58) o, saltandolo, nel job a pagamento durante la prova a secco sul nodo. Il validate-only positivo sul login va quindi trattato come condizione obbligatoria prima dell'invio GPU.",
+     "citazione": "monkeypatch.setattr(jobs.subprocess, \"run\", dry)",
+     "certezza": "alta"
+    }
+   ],
+   "non_verificato": [
+    "Nessun SHA-256 e nessun test ricalcolato: avevo solo lo strumento Read. Le impronte dei file del clone, l'uguaglianza fra inventory.json e file reali, le prove di review in base64 e l'esito di describe/check vanno eseguiti dal revisore principale.",
+    "Non ho letto il diff da c7440eac ne' la versione precedente di contrastive_extension_jobs.py. Che le modifiche siano solo in tre punti e che i sorgenti di training siano invariati lo deduco dagli inventari dichiarati, non da un confronto diretto. Per lo stesso motivo il confronto con la release del 16/12 si basa sulla funzione release_for presente nel clone, non sul release.json archiviato (di cui ho solo lo SHA).",
+    "Impronte dell'archivio del genitore 66101775 (C0 a 5.000) su WORK: letture01 ne riporta solo la contabilita'. verified_parent le ricontrolla sul login e sul nodo.",
+    "File non letti: src/wearusfm/training/contrastive_objectives.py (load_state_dict di coda e copertura), src/wearusfm/training/pairing.py, scripts/contrastive_numeric_profile.py, scripts/slurm/campaign_checkout.sbatch, docs/decisioni.md, altri test della suite, file di extension_recovery_20261226 usati da estimate.py.",
+    "Che $WORK su Leonardo valga esattamente /leonardo_work/IscrB_WearUsFM non e' stato letto direttamente. I percorsi del tentativo del 16/12 in letture01 (riga 115) sono coerenti con questo.",
+    "Contenuto della scansione degli ingressi, monitor, finestra di SCRATCH, deadline e margini di walltime: letti solo quanto serve a questa dimensione, senza un giudizio completo."
+   ]
+  },
+  "verifica": {
+   "verdetti": [
+    {
+     "id": "D1-1",
+     "verdetto": "CONFERMATO",
+     "motivo": "Lo scenario regge sul codice e la citazione è fedele (contrastive_long_jobs.py:255). archive_phase copia solo i quattro nomi fissi, extra_files, ddp_*.json e numeric_profile*.json (255-257), più control/*.json (262). c0_recovery.py:258-259 passa come extra il solo SNAPSHOT[39237], cioè checkpoint_predecay.pt (contrastive_extension_jobs.py:33). Il trainer scrive i sei file nella cartella del run: pose_provenance.json (run.py:1516), fixed_eval_set.json (1532), pose_panel_set.json (1540), origin_sessions.json (1556), fixed_eval.jsonl (1568 e 1580-1583), pose_panel.jsonl (1569 e 1588-1594). Nessuno dei sei rientra nei pattern.\n\nHo cercato controlli che lo impediscano e non ne ho trovati. L'assenza produce un errore solo per i nomi già in elenco (264-266). verify_phase (contrastive_extension_readout.py:229-252) e check_final (contrastive_extension_jobs.py:292-307) non citano i sei file. Il monitor scrive solo progress.jsonl e progress.json in control. La ricevuta può quindi essere PASSED senza segnalare nulla. Le curve non sono recuperabili altrove: panel_eval e fixed_eval non entrano nel record di metrics.jsonl (run.py:1827-1833) e summary.json contiene solo i tempi del pannello (1907-1909). Il punto 6 del documento (riga 63) chiede di archiviare a parte log, progress.jsonl, tempi e contabilità, senza nominare i sei file. La raccolta del 26/12 (righe 33-35) conferma che nel tentativo precedente erano solo su SCRATCH. Il comportamento è ereditato: la release del 16/12 fa la stessa chiamata (contrastive_extension_jobs.py:412-413).\n\nPrecisazioni che non cambiano l'esito. (1) La cancellazione a 40 giorni è un rischio, non un fatto certo: la stessa raccolta (righe 136-138) riporta file oltre i 40 giorni ancora presenti. (2) La perdita vera riguarda fixed_eval.jsonl e pose_panel.jsonl. Gli altri quattro sono identità o provenienza, ricostruibili da manifest, configurazione e dati finché disponibili; lo SHA di pose_stats è già in summary.json (run.py:1872). (3) origin_sessions.json serve a decodificare il campo origin di metrics.jsonl (run.py:1796-1798), quindi conviene copiarlo. Gravità MINORE adeguata: nessun effetto su checkpoint, ripresa o validità della ricevuta. Basta aggiungere i sei file al passo 6 operativo, senza cambiare codice.",
+     "righe_lette": "Percorsi sotto /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone: scripts/release/contrastive_long_jobs.py 200-349; scripts/release/c0_recovery.py 1-294; scripts/release/contrastive_extension_jobs.py 1-450; scripts/release/contrastive_extension_readout.py 1-252; scripts/release/contrastive_c0_monitor.py 1-188; scripts/slurm/c0_recovery.sbatch 1-24; scripts/contrastive_run.py 1-425; src/wearusfm/training/run.py 850-1923; docs/contrastive_c0_recovery_release_20261226.md 1-63; docs/contrastive_49046_plan_20261216.md 1-66; docs/contrastive_49046_recovery_20261226.md 1-50. Inoltre /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/uscite/raccolta_20261226_LEGGIMI.md 1-211. Non letti: la ricetta C0 (valori di fixed_eval_every e pose_panel_every); che i pannelli siano attivi lo ricavo dai file prodotti dal job 110748 con la stessa ricetta."
+    }
+   ]
+  }
+ },
+ {
+  "key": "ingressi",
+  "titolo": "Scansione degli ingressi sul nodo",
+  "lettura": {
+   "verificati_ok": [
+    "Metodo: tutto verificato per sola lettura del codice; nessun test e nessuna scansione eseguiti. Non ho trovato nessun falso allarme certo nei controlli di formato.",
+    "Forma, n_samples, n_channels, n_segments: contrastive_c0_inputs.py:107-111 segue le stesse regole di scripts/build_manifest.py:36-44 (3D: shape[0]*shape[1], shape[2], shape[0]; per il 2D n_segments non e' confrontato, correttamente, perche' vale il numero di prove).",
+    "meta[\"shape\"]: tutti gli ingest letti scrivono la forma dell'array salvato (emg2pose.py:154, emg2qwerty.py:148, kaifosh.py:162, zhang2026.py:246, ninapro_std.py:260, ninapro_db5.py:209, db6:168, db8:172, db10:149, putemg.py:95, camargo.py:111, hyser.py:203; scripts/ingest_capgmyo.py:122, ingest_csl_hdemg.py:115, ingest_grabmyo.py:118). fix_capgmyo_grid.py:32-46 cambia solo grid_row/grid_col.",
+    "dtype: int16 per tutti gli EMG (GRABMyo '<i2' equivale a np.int16 su little endian); posa float16 e maschera bool (emg2pose_pose.py:133-139). Lunghezza file = offset + prodotto*itemsize vale per np.save e open_memmap; ordine Fortran accettato (contrastive_c0_inputs.py:79-83).",
+    "Posa: n = shape[0] // PT.BLOCK (contrastive_c0_inputs.py:116) e' la stessa regola T//10 dell'ingest (emg2pose_pose.py:133-139) e di check_length (pose_targets.py:123-125); native_fs_hz 2000.0 coerente (emg2pose.py:154, pose_targets.py:31).",
+    "Righe vuote: le sessioni senza finestre hanno peso 0 nel manifest derivato (pretraining_manifest.py:276-278), quindi i controlli su dimensioni nulle non dovrebbero scattare sulle righe idonee.",
+    "path_of, priorita' delle radici e load_index sono quelli del training (pretraining_loader.py:143-149, training/run.py:316-327).",
+    "stdout del figlio scan: solo print(json.dumps(...)) in c0_recovery.py:290. Nessun print in load_index, ManifestIndex.load, c0_review, contrastive_extension_binding/recipe, contrastive_long_*; nessun print all'import nei moduli wearusfm letti (rvq_codes, virtual_montage, anchor_targets, channel_codes, masking, fm, jepa, spectral_calibration, spectral_targets, spectral_step1, anchors, query_decoder). I warning vanno su stderr, che check_output non cattura.",
+    "Thread: path_of legge soltanto; pool.map conserva l'ordine e zip usa strict=True; la prima eccezione viene rilanciata al genitore (contrastive_c0_inputs.py:166-170).",
+    "Fallimento o timeout: il figlio viene ucciso e non scrive nulla, quindi non lascia stato a meta'; lo stage del checkpoint viene dopo la scansione (c0_recovery.py:231-235) e la fase archivia comunque una ricevuta di fallimento (c0_recovery.py:245-246).",
+    "Sola lettura: open(path, 'rb') con O_NONBLOCK (contrastive_c0_inputs.py:63, 90-91), nessuna scrittura.",
+    "Quantita' lette: 18.972 metadata.json interi (per lo SHA); 53.120 array aperti per l'header; 4 file d'ingresso interi per SHA; payload solo a campione, al piu' 3 sessioni per dataset e 192 KiB per array (i file piu' piccoli interi). Il punto 4 della sequenza operativa del documento di consegna (riga 61) lo descrive in modo sostanzialmente corretto, compresa l'avvertenza che non e' un checksum integrale.",
+    "check_totals: 18.972 + 2 x 17.074 = 53.120, coerente con arrays = len(rows) + 2 * poses (contrastive_c0_inputs.py:171, c0_recovery.py:190-193). 18.972 e 17.074 coincidono con input_check.json del job 110748 (letture01, righe 106-110).",
+    "_sample e _probe: deterministici (ordinamento per SHA della chiave; i tempi di lettura non entrano nel digest d'inventario). Per size > 3*CHUNK gli intervalli sono disgiunti e dentro il file; per size <= 3*CHUNK il file si legge intero; una lettura corta da' errore (contrastive_c0_inputs.py:36-54)."
+   ],
+   "rilievi": [
+    {
+     "id": "2a-1",
+     "gravita": "BLOCCANTE",
+     "titolo": "Limite di 1800 s sulla scansione senza nessuna misura della sua durata",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "231-234",
+     "affermazione": "La scansione apre circa 72.000 file (18.972 sidecar e 53.120 array) entro 1800 s, ma nei file letti non c'e' nessuna misura della sua durata. Il precedente di 91 s (letture01, riga 109) riguarda la vecchia preparazione, che faceva solo stat. scripts/build_manifest.py:106-107 documenta un TIMEOUT a 1 ora su circa 27.000 sessioni lette in serie: da li' una mia stima grossolana e' di almeno 10 minuti con 8 thread, senza limite superiore noto. Il bilancio ammetterebbe fino a 23.086 s di preparazione (limit(), righe 135-142), quindi 1800 s e' molto piu' stretto del necessario. BLOCCANTE secondo la definizione data (puo' far fallire il job a pagamento); la probabilita' non e' misurata. Rimedi: alzare il limite, compatibilmente con la finestra di scadenza, oppure misurare prima la scansione con un job CPU autorizzato.",
+     "scenario": "SCRATCH lento come il 17/12 (attese fino a 316 s) e metadati freddi: tutti i dati sono validi, ma la scansione supera 1800 s -> TimeoutExpired -> fase FAILED prima del training, ID logico monouso consumato, fino a circa 2 GPU-ore perse e nuova release da rivedere.",
+     "citazione": "text=True, timeout=1800",
+     "certezza": "media"
+    },
+    {
+     "id": "2a-2",
+     "gravita": "MINORE",
+     "titolo": "Il timeout non garantisce un limite se un thread e' bloccato in I/O non interrompibile",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "231-234",
+     "affermazione": "Alla scadenza check_output uccide il figlio e poi ne attende la fine. Se un thread e' in attesa non interrompibile sul file system, il segnale non ha effetto finche' l'I/O non torna; O_NONBLOCK non cambia le letture di file regolari. Il commento promette quindi piu' di quanto il codice assicuri.",
+     "scenario": "Un server di Lustre non risponde: a 1800 s parte il kill ma il figlio resta bloccato, il genitore aspetta oltre il limite e le 4 GPU restano allocate senza lavoro fino al ritorno dell'I/O o al walltime.",
+     "citazione": "Bound a filesystem stall before starting any ranks",
+     "certezza": "bassa"
+    },
+    {
+     "id": "2a-3",
+     "gravita": "MINORE",
+     "titolo": "La ricevuta di fallimento non riporta quale sessione o quale conteggio ha fallito",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "190-193, 231-246",
+     "affermazione": "Il genitore registra solo l'eccezione di subprocess (codice d'uscita diverso da zero o timeout). Dataset, chiave e motivo restano solo nello stderr del job; check_totals non riporta i conteggi trovati; durante la scansione non c'e' avanzamento, quindi un timeout non dice quanto mancava.",
+     "scenario": "Un sidecar con SHA diverso fa uscire il figlio con errore: phase_receipt.json su WORK dice solo che il comando scan e' fallito; se il log del job manca o viene perso, la causa non e' ricostruibile dalla ricevuta.",
+     "citazione": "subprocess.check_output(... \"scan\" ...)",
+     "certezza": "alta"
+    },
+    {
+     "id": "2a-4",
+     "gravita": "NOTA",
+     "titolo": "La scansione non controlla pose_meta.json, che il loader invece pretende coerente",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_inputs.py",
+     "righe": "112-123",
+     "affermazione": "Per la posa si controllano header, forma e dtype dei due array, non l'identita' (utente, registrazione, lato) che PoseStore verifica da pose_meta.json (src/wearusfm/data/pose_targets.py:99-111). Una scansione PASSED non esclude quindi quell'errore nel training.",
+     "scenario": "pose_meta.json mancante o riferito a un'altra registrazione, con array della lunghezza giusta: la scansione passa e un worker solleva l'errore durante il training, a GPU gia' in uso.",
+     "citazione": "n = shape[0] // PT.BLOCK",
+     "certezza": "alta"
+    },
+    {
+     "id": "2a-5",
+     "gravita": "NOTA",
+     "titolo": "L'impronta d'inventario e' solo registrata e dipende dal percorso assoluto",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_inputs.py",
+     "righe": "160-178",
+     "affermazione": "metadata_and_header_inventory_sha256 non e' confrontato con nessun valore atteso e comprende il percorso della cartella. Non prova l'identita' dei dati con quelli del run originale; la prova effettiva sono gli SHA dei sidecar del manifest e degli ingressi.",
+     "scenario": "Una cartella identica viene risolta su WORK invece che su SCRATCH: l'impronta cambia senza che i dati siano cambiati; al contrario, payload diversi con lo stesso header danno la stessa impronta.",
+     "citazione": "str(folder)",
+     "certezza": "alta"
+    },
+    {
+     "id": "2a-6",
+     "gravita": "NOTA",
+     "titolo": "La lettura di circa 72.000 file puo' aggiornarne la data di accesso su SCRATCH",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_inputs.py",
+     "righe": "57-87, 94-124",
+     "affermazione": "Il vecchio controllo dichiarava di non aprire le registrazioni (contrastive_extension_jobs.py:351, «Never open the recordings»); il nuovo le apre tutte. Se il file system aggiorna l'atime, cambia il censimento usato per la cancellazione a 40 giorni, anche se il documento di consegna (riga 36) esclude rinnovi artificiali. Conviene avvisare chi gestisce lo storage.",
+     "scenario": "Dopo la scansione un censimento basato sull'atime mostra come recenti quasi tutti gli array del corpus e porta a una scadenza sbagliata nel piano di rinnovo.",
+     "citazione": "open(path, \"rb\", buffering=128, opener=_nonblocking)",
+     "certezza": "bassa"
+    },
+    {
+     "id": "2a-7",
+     "gravita": "NOTA",
+     "titolo": "Le eccezioni non elencate perdono dataset e chiave della sessione",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_inputs.py",
+     "righe": "157-159",
+     "affermazione": "L'errore viene arricchito con l'identita' della sessione solo per quattro tipi di eccezione. Un TypeError fa comunque fallire la scansione, come deve, ma senza dire su quale sessione.",
+     "scenario": "Un sidecar con un campo di tipo inatteso solleva TypeError: la fase fallisce e il traceback non nomina la sessione fra le 18.972.",
+     "citazione": "except (OSError, EOFError, ValueError, KeyError)",
+     "certezza": "alta"
+    }
+   ],
+   "non_verificato": [
+    "Durata reale della scansione su Lustre: nessuna misura nei file letti; la stima di almeno 10 minuti e' mia, ricavata dal commento di build_manifest.py.",
+    "Nessun test eseguito: esito della suite e versione di numpy su Leonardo non controllati.",
+    "Comportamento di Lustre su atime e su processi bloccati in I/O non interrompibile.",
+    "Contenuto vero del manifest e dei file sul cluster: le conclusioni valgono per file scritti dagli ingest letti e non modificati dopo.",
+    "Script che ha aggiunto constant_runs ai sidecar, e altri eventuali script che abbiano riscritto data_int16.npy dopo il manifest: non trovati o non letti.",
+    "Alcuni moduli wearusfm importati in modo transitivo (per esempio model/backbone.py, patch_tokens.py, perceiver.py, frontend.py, channel_identity.py, local_encoder.py, spectral_branches.py, preprocessing/canonical_view.py, metadata/taxonomy.py) non letti: un print all'import renderebbe non valido il JSON del figlio. training/run.py letto solo fino alla riga 340.",
+    "contrastive_extension_readout.py, scripts/contrastive_run.py e scripts/submit_job.py non letti: fuori da questa dimensione."
+   ]
+  },
+  "verifica": {
+   "verdetti": [
+    {
+     "id": "2a-1",
+     "verdetto": "INCERTO",
+     "motivo": "Il meccanismo regge. c0_recovery.py:232-233 ha timeout=1800. TimeoutExpired e' raccolto a 245-246, il training non parte, release.json manca e archive_phase scrive FAILED_REQUIRES_REVIEW (contrastive_long_jobs.py:248-284). L'ID resta consumato (c0_recovery.py:70-71 e 202-203). Regge anche il conto dei file: 18.972 sidecar + 53.120 array = 72.092 aperture. Il precedente di 91 s riguarda solo stat, senza aprire gli array (contrastive_extension_jobs.py:335-354). Il bilancio ammetterebbe 23.086 s di preparazione (68.700 - 45.614, righe 135-142).\n\nIl titolo 'senza nessuna misura' e' pero' da ridimensionare: nel clone, in docs/decisioni.md, ci sono due misure di un'operazione molto simile. build_manifest con 8 thread legge sidecar e intestazione EMG di 27.560 sessioni, circa 55.120 aperture, compresa la scoperta delle cartelle: 16 min (job 59204297, riga 1152) e 9 min 48 s (job 59253155, riga 1341). Mia proporzione sul numero di aperture: circa 770-1.255 s per la scansione, sotto 1800 s con margine di 1,4-2,3 volte. E' una stima, non una misura: cambiano nodo, file di posa (non letti da build_manifest) e campione di payload. Il TIMEOUT a 1 h citato era la lettura in serie, con un altro job che leggeva gli stessi dati sullo stesso nodo; quest'ultima e' un'ipotesi dichiarata in decisioni.md:1133-1137.\n\nIl superamento dipende quindi dallo stato di Lustre e dei metadati al momento del job, che non posso leggere. Con SCRATCH lento come il 17/12 (attese fino a 315 s su un rango, raccolta 26/12 righe 46-51) il margine puo' non bastare. Rischio reale, probabilita' non dimostrata: BLOCCANTE solo per la definizione 'puo' far fallire'. Alzare il limite sposterebbe pero' solo il tetto della scansione, perche' limit() continua a proteggere il tempo del trainer.",
+     "righe_lette": "c0_recovery.py 1-294; contrastive_c0_inputs.py 1-178; contrastive_extension_jobs.py 322-358; contrastive_long_jobs.py 248-284; build_manifest.py 1-134; build_manifest.sbatch 1-31; estimate.json 45-60; docs/decisioni.md 1133-1137, 1146-1154, 1338-1351; letture01 righe 105-110; raccolta_20261226_LEGGIMI.md 40-58; docs/contrastive_c0_recovery_release_20261226.md riga 61"
+    },
+    {
+     "id": "2a-2",
+     "verdetto": "INCERTO",
+     "motivo": "La parte di codice regge. c0_recovery.py:231-233 usa subprocess.check_output con timeout, e il commento e' citato fedelmente. Per comportamento noto della libreria standard Python (non riletto nel sorgente installato sul cluster), alla scadenza il figlio riceve SIGKILL e il genitore ne attende la fine senza un secondo limite. Non c'e' un altro sorvegliante: il monitor parte solo a riga 243, il gestore di SIGUSR1 (220-227) scrive solo un avviso, e resta il walltime di SLURM. O_NONBLOCK (contrastive_c0_inputs.py:90-91) serve per le FIFO, come dice il commento a riga 60, e non rende interrompibili le letture di file regolari.\n\nLo scenario richiede pero' che un thread resti in un'attesa del kernel che non risponde nemmeno a SIGKILL. Dipende dalla versione e dal comportamento del client Lustre sul nodo e dal tipo di guasto: non lo posso leggere, e nessun file letto lo documenta. Se l'attesa e' interrompibile con SIGKILL, il limite funziona. Gravita' MINORE e certezza bassa sono adeguate.",
+     "righe_lette": "c0_recovery.py 218-262; contrastive_c0_inputs.py 57-91, 163-170; c0_recovery.sbatch 1-24"
+    },
+    {
+     "id": "2a-3",
+     "verdetto": "CONFERMATO",
+     "motivo": "Regge riga per riga. Il figlio solleva ValueError con dataset, chiave e motivo (contrastive_c0_inputs.py:154-159), ma c0_recovery.py:232-233 cattura solo stdout: lo stderr va nel log del job, che sta su SCRATCH (c0_recovery.sbatch:10-11). Il genitore registra soltanto tipo e testo dell'eccezione (245-246), cioe' comando e codice d'uscita, oppure il timeout. Quella stringa finisce in 'errors' della ricevuta (contrastive_long_jobs.py:251-253).\n\ncheck_totals (190-193) solleva un messaggio fisso senza i conteggi trovati. In quel caso i valori non compaiono nemmeno nello stderr: lo stdout del figlio e' stato catturato e input_check.json si scrive solo dopo, a riga 240. La scansione non stampa avanzamento (contrastive_c0_inputs.py:163-178), quindi un timeout non dice a che punto era.\n\nEffetto limitato: per un errore su una sessione la causa resta nel log .err, e il documento di consegna chiede di archiviare i log separatamente (riga 63). La ricevuta resta corretta come FAILED: e' un difetto diagnostico, MINORE. La citazione e' abbreviata con puntini ma fedele.",
+     "righe_lette": "c0_recovery.py 190-193, 228-263; contrastive_c0_inputs.py 154-178; contrastive_long_jobs.py 248-284; c0_recovery.sbatch 10-11; docs/contrastive_c0_recovery_release_20261226.md riga 63; test_contrastive_c0_recovery.py 167-237"
+    }
+   ]
+  }
+ },
+ {
+  "key": "monitor",
+  "titolo": "Monitor, diagnosi del fallimento, gestione degli errori",
+  "lettura": {
+   "verificati_ok": [
+    "D1, il monitor non ferma il training: ogni accesso al filesystem sta in thread daemon (contrastive_c0_monitor.py:169-172). Il comando gira una volta sola con check=True (177), l'eccezione viene rilanciata (180-182) e il blocco finally aspetta al massimo 4 join da 1 s (185-188). Nel trainer non cambia nulla.",
+    "D1, code e lettura concorrente: un campione ogni 10 s (POLL_S, riga 12), cioe' meno di 7.000 elementi in 19 ore. metrics.jsonl si apre in sola lettura e una riga a meta' viene riletta al giro dopo (30-34). progress.jsonl non rientra nel glob '*.json' di archive_phase (contrastive_long_jobs.py:262). FileExistsError chiude solo il thread di scrittura (monitor 152-153). Se progress.json manca, la ricevuta non ne risente.",
+    "D2, stato iniziale: la prima riga letta ha step 19618, uguale a self.step, quindi non produce ne' falso avanzamento ne' errore (monitor 73 e 80). TAIL_BYTES basta: nel job fallito la riga media pesa 501.984.199/33.416 = circa 15 KB, quindi in 256 KiB ne entrano circa 17. L'errore 'exceeds tail' richiede una riga di oltre meta' della coda, circa 128 KiB.",
+    "D2, passo finale: il trainer scrive la riga del passo 39.237 prima del pannello e di save (run.py:1827-1840). Il monitor passa quindi a 'validation_save' e usa 'save_pending_180s' al posto di 'no_progress_180s' (monitor 82 e 99).",
+    "D3, un training fallito non puo' ricevere PASSED: ogni eccezione finisce in errors (c0_recovery.py:245-246, 256-257) e PASSED richiede errors vuoto (contrastive_long_jobs.py:275-276). Inoltre contrastive_run.py:418-419 esce con errore se la fase e' incompleta. verify_phase rifiuta il summary del genitore, perche' vuole steps = 39237 (contrastive_extension_readout.py:237).",
+    "D3, first_update a training finito e' compatibile con lo stato finale: verify_layout legge solo i passi richiesti e non rifiuta i file di 39.237 (ddp_layout.py:127-143). _warm_receipts attende esattamente 5001 e 19619 (readout 53-56). I suoi controlli ripetono in sostanza quelli gia' superati da verify_phase.",
+    "D3, percorsi dentro il try: verified_parent, scansione (anche TimeoutExpired), totali, stage, --validate-only, limit() e torchrun che falliscono portano tutti ad archive_phase, che copia cio' che esiste, segna 'archive: missing ...' e scrive FAILED_REQUIRES_REVIEW su WORK e in control. Il job esce con RuntimeError (c0_recovery.py:262-263). Se fallisce la copia, la ricevuta FAILED resta solo in control (contrastive_long_jobs.py:278-281).",
+    "D4, segnali: con exec (c0_recovery.sbatch:24) il PID del batch e' Python, quindi B:USR1 arriva al controllore e non ai rank. Durante subprocess.run il gestore gira nel thread principale, scrive la nota (c0_recovery.py:220-225) e l'attesa del figlio riprende. Fuori dal try USR1 terminerebbe il processo, ma parte solo 180 s prima della fine: all'avvio non puo' accadere.",
+    "D5, le differenze da execute() del 16/12 sono coerenti: tempo misurato dall'inizio della funzione (riga 200), scansione in un figlio con timeout, --validate-only prima di misurare prep, input_check scritto dopo, secondo limit() per il budget del monitor, validate_release esplicito, check_final con checkout=CHECKOUT, first_update nel job. La sequenza verify_phase, check_final, archive_phase con checkpoint_predecay.pt e' la stessa.",
+    "D5, totali: 18972 + 2*17074 = 53120, coerente con check_totals (c0_recovery.py:191) e con arrays di contrastive_c0_inputs.py:171.",
+    "D6, numeri: 57,2% = 18.096,2/31.649,5 e 83,1% = 1.907,3/2.295,2 (raccolta, tabella dei tempi). 4,76817/5,73791 di incident.json da' ancora 83,1%. Coincidono anche passo 33.416, 32 file, SHA di ricevuta, checkpoint e metriche, contabilita' 110748 FAILED 1:0 33174 (letture01, righe 6 e 116).",
+    "D6, i p95 di incident.json (17,406 e 18,440) differiscono da quelli della raccolta (17,488 e 18,512) solo per il metodo, dichiarato in observations_scope ('p95 at rank 380/400').",
+    "D6, 'La fase avrebbe sforato il tempo disponibile' regge: il limite del trainer era 38.909 s per 19.619 passi (1,983 s/passo), il ritmo osservato 2,325 s/passo. Costi corretti: 33174*4/3600 = 36,86 GPU-ore, 45.614 s = 50,68 GPU-ore.",
+    "D7, limite del trainer: run.py:1629-1632 decide insieme su tutti i rank e solo fra un passo e l'altro. Poi save() scrive checkpoint.pt (1851-1852), il summary dice 'limite di tempo', contrastive_run.py:418 solleva l'errore e la fase e' archiviata FAILED. Il controllore resta con circa 300 s, meno l'avvio di torchrun, per l'archivio.",
+    "D7, timeout NCCL: contrastive_run.py:379 chiama init_process_group('nccl') senza timeout, come nella release precedente. Se il watchdog scatta, torchrun esce non zero e il controllore archivia una ricevuta FAILED, come per il job 110748. Il documento lo dichiara."
+   ],
+   "rilievi": [
+    {
+     "id": "2b-1",
+     "gravita": "MINORE",
+     "titolo": "progress.json scritto in ritardo puo' far fallire l'archivio di un training riuscito",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_monitor.py",
+     "righe": "149-151, 187-188 (con contrastive_long_jobs.py 262-271)",
+     "affermazione": "progress.json nasce in control/ con un nome che archive_phase copia, e il controllore smette di aspettare lo scrittore dopo 1 s. Se il thread e' ancora vivo, il file puo' cambiare fra copia e impronta. La telemetria consultiva puo' quindi cambiare la ricevuta. Rimedio semplice: nome non *.json, oppure file temporaneo e rename.",
+     "scenario": "SCRATCH risponde lentamente a fine training. Lo scrittore supera il join di 1 s e crea progress.json vuoto mentre archive_phase copia control/*.json. shutil.copyfile copia 0 byte, poi la riga arriva e identity(src) differisce: 'archive checksum mismatch: progress.json'. Un training da circa 51-77 GPU-ore riceve FAILED_REQUIRES_REVIEW e per G-1 la cella e' esclusa. Probabilita' bassa: il blocco deve durare quanto verify_phase, check_final e first_update.",
+     "citazione": "with (control / \"progress.json\").open(\"xb\") as stream: ... thread.join(timeout=JOIN_S) // files.extend((file, file.name) for file in control.glob(\"*.json\"))",
+     "certezza": "media"
+    },
+    {
+     "id": "2b-2",
+     "gravita": "MINORE",
+     "titolo": "Gli errori prima di control.mkdir non lasciano ricevuta e consumano l'ID monouso",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "36-43, 202-217",
+     "affermazione": "check_failed_attempt (nuova chiamata a sacct), check_window, scontrol e check_resources stanno fuori dal try e prima di control.mkdir. Se uno fallisce, resta solo lo stderr del job, senza ricevuta ne' cartella control. L'ID resta usato nel ledger. Il documento non descrive questo esito.",
+     "scenario": "A) SLURM avvia il job alle 04:19:50 del 28/12, ammesso dalla deadline delle 23:30. Fra controllo del checkout, moduli, verifica del binding e sacct passano decine di secondi: check_window trova now >= 04:20:00 e solleva ValueError. B) slurmdbd non risponde entro 30 s: TimeoutExpired. In entrambi i casi job FAILED 1:0, costo minimo, e serve una release nuova con un altro ID.",
+     "citazione": "check_failed_attempt() ... check_window(CELL, time.time()) ... control.mkdir(parents=True, exist_ok=False)",
+     "certezza": "alta"
+    },
+    {
+     "id": "2b-3",
+     "gravita": "MINORE",
+     "titolo": "Il limite di 1.800 s sulla scansione non e' garantito se il figlio e' bloccato nel filesystem",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "230-235",
+     "affermazione": "Allo scadere del timeout subprocess uccide il figlio e poi ne aspetta la fine senza limite. Se il figlio e' in un'attesa di I/O non interrompibile, il controllore resta fermo. Inoltre verified_parent e stage, che leggono e copiano centinaia di MB, non hanno alcun limite. Il commento e il documento ('1.800 s massimi per la scansione') promettono di piu'.",
+     "scenario": "Una lettura su Lustre si blocca nel nucleo. A 1.800 s parte SIGKILL, ma il processo non muore e la wait interna non ritorna. Le 4 GPU restano allocate e ferme fino allo sblocco o al limite di 19 h 10, senza ricevuta. Se il blocco e' interrompibile da SIGKILL, il limite funziona.",
+     "citazione": "# Bound a filesystem stall before starting any ranks. ... text=True, timeout=1800)",
+     "certezza": "media"
+    },
+    {
+     "id": "2b-4",
+     "gravita": "MINORE",
+     "titolo": "Un blocco in cui non scatta il watchdog arriva al limite SLURM senza ricevuta",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "220-227, 243-244",
+     "affermazione": "Nessun componente termina i rank: il monitor avvisa soltanto, il limite del trainer si controlla solo fra i passi (run.py:1629) e USR1 scrive solo una nota. Se il watchdog NCCL non conclude, il job finisce ucciso da SLURM prima di verify_phase e archive_phase. E' lo stesso comportamento del 16/12, ed e' dichiarato che il monitor non termina i rank. Manca pero' un'istruzione all'operatore su quando chiedere l'arresto.",
+     "scenario": "Si ripete il fermo del 17/12, che secondo la raccolta aveva bloccato anche i watchdog, ma senza ripartenza. Dopo 180 s compare 'no_progress_180s' e poi solo heartbeat. Il job consuma fino a 76,67 GPU-ore e viene ucciso: nessuna ricevuta e nessun archivio su WORK, solo i file su SCRATCH.",
+     "citazione": "os.write(2, b\"SLURM walltime notice. Preserve evidence, no retry.\\n\")",
+     "certezza": "alta"
+    },
+    {
+     "id": "2b-5",
+     "gravita": "NOTA",
+     "titolo": "La telemetria non riporta l'ora assoluta e non aiuta a distinguere nodo, driver e filesystem",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_monitor.py",
+     "righe": "110-118",
+     "affermazione": "I record contengono solo secondi dall'avvio, e l'heartbeat e' ogni 300 s. La raccolta segnalava che le metriche non hanno l'ora e proponeva un registratore ogni 10 s in locale, con nvidia-smi e una lettura di SCRATCH. Basterebbe aggiungere l'ora UTC a ogni record per il confronto con gli eventi SLURM. Il documento dichiara correttamente che il monitor non diagnostica il driver.",
+     "scenario": "Secondo blocco NCCL. L'operatore deve ricostruire gli orari dalle date dei file, con l'incertezza della volta scorsa, e la causa resta di nuovo ignota.",
+     "citazione": "record = {\"event\": event, \"phase\": self.phase, \"elapsed_s\": round(elapsed, 3),",
+     "certezza": "alta"
+    },
+    {
+     "id": "2b-6",
+     "gravita": "NOTA",
+     "titolo": "Allarmi: falsi positivi attesi all'avvio e stima cumulativa lenta a reagire",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_monitor.py",
+     "righe": "92-104",
+     "affermazione": "La soglia di 180 s e' sotto le tre attese piu' lunghe da cui il training era ripartito (304,66, 315,34 e 246,39 s). Puo' scattare anche all'avvio: nel job 110748 il primo record arrivo' circa 5 minuti dopo l'inizio, con 91 s di preparazione. La stima usa il ritmo medio dall'inizio, quindi segnala tardi un rallentamento finale. Con circa 68.400 s disponibili l'allarme scatta oltre circa 3,5 s/passo cumulativi.",
+     "scenario": "Ritmo a 2,3 s/passo per due terzi del run, poi 5,7 s/passo come negli ultimi 400 del job fallito. La media cumulativa sale piano e 'eta_over_budget' arriva quando il margine e' in gran parte consumato. L'effetto e' solo informativo.",
+     "citazione": "rate = elapsed / updates if updates >= 500 else None",
+     "certezza": "media"
+    },
+    {
+     "id": "2b-7",
+     "gravita": "NOTA",
+     "titolo": "Telemetria e file del pannello restano solo su SCRATCH",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_long_jobs.py",
+     "righe": "255-262",
+     "affermazione": "archive_phase non copia progress.jsonl, fixed_eval.jsonl, pose_panel.jsonl, origin_sessions.json, fixed_eval_set.json, pose_panel_set.json e pose_provenance.json. Il punto 6 del documento chiede di archiviare a parte log, progress.jsonl, tempi e contabilita', ma non nomina gli altri sei, che la raccolta aveva gia' trovato solo su SCRATCH. Conviene aggiungerli all'elenco dell'operatore.",
+     "scenario": "L'operatore segue il punto 6 alla lettera. Dopo 40 giorni la pulizia di SCRATCH puo' rimuovere pannello di posa e valutazione fissa del nuovo C0.",
+     "citazione": "names = [\"checkpoint.pt\", \"summary.json\", \"config.json\", \"metrics.jsonl\", *extra_files]",
+     "certezza": "alta"
+    },
+    {
+     "id": "2b-8",
+     "gravita": "NOTA",
+     "titolo": "In un fallimento l'archivio contiene summary.json del genitore senza segnalarlo",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_extension_jobs.py",
+     "righe": "269-279",
+     "affermazione": "stage copia nella cartella nuova il summary.json del genitore, che il trainer sovrascrive solo a fine run. Se il training muore prima, la ricevuta FAILED elenca quel file come proprio. E' gia' successo: il summary archiviato da 110748 ha lo stesso SHA di quello di 67014911 (59e7f58b...). Non puo' produrre un PASSED.",
+     "scenario": "Il nuovo C0 fallisce a meta'. Chi legge summary.json nell'archivio trova 'max_steps' e 19.618 passi, e puo' scambiarlo per il riepilogo del tentativo.",
+     "citazione": "if name not in (\"checkpoint.pt\", \"summary.json\", \"metrics.jsonl\") and not name.startswith(\"ddp_\"):",
+     "certezza": "alta"
+    },
+    {
+     "id": "2b-9",
+     "gravita": "NOTA",
+     "titolo": "Diagnosi corretta, ma il documento omette elementi della raccolta contrari alle sue scelte",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/docs/contrastive_c0_recovery_release_20261226.md",
+     "righe": "9-11",
+     "affermazione": "Il testo scrive 'Mancano evidenze di un beneficio' per timeout e prefetch. La raccolta (sezioni 4 e 6) riportava pero' watchdog scattati a 643 s invece di 600, la lettura non dimostrata che i processi fossero gia' ripartiti, e una stima grezza di 6,3-8,3 ore con 48 batch. Sono indizi, non prove, ma andrebbero citati. G-1 chiede inoltre una scelta basata 'sulla causa tecnica documentata prima del nuovo invio', mentre qui la causa a monte 'resta incerta': la firma dovrebbe accettarlo in modo esplicito. Il 57,2% viene dalla raccolta, non da incident.json, che copre solo gli ultimi 400 passi.",
+     "scenario": "Chi firma leggendo solo questo documento non sa che un limite NCCL piu' lungo era stato proposto con un argomento, ne' che resta aperta la condizione di G-1 sulla causa.",
+     "citazione": "Mancano evidenze di un beneficio e, per il prefetch, la misura di memoria. Entrambi restano invariati.",
+     "certezza": "alta"
+    }
+   ],
+   "non_verificato": [
+    "Nessun test eseguito: tutto deriva dalla lettura del codice.",
+    "Che la scansione scriva su stdout soltanto il JSON atteso da json.loads (c0_recovery.py:232-234): load_index in run.py non stampa nulla, ma chiama ManifestIndex.load in src/wearusfm/data/pretraining_loader.py, non letto.",
+    "Se docs/decisioni.md registri l'accettazione esplicita della causa incerta rispetto a G-1: file non letto.",
+    "La dimensione massima reale di una riga di metrics.jsonl: ho solo la media, circa 15 KB.",
+    "Quanto dura l'avvio di torchrun fino al primo record nella nuova configurazione, quindi se l'allarme a 180 s scattera' davvero all'avvio.",
+    "Se un'attesa Lustre su SCRATCH o WORK sia interrompibile da SIGKILL su questi nodi (rilievo 2b-3).",
+    "Le analisi grezze della raccolta (cartelle analisi/, letture/ e log/) e il sorgente di ProcessGroupNCCL: ho letto solo il LEGGIMI.",
+    "Il dettaglio di contrastive_long_readout.py, contrastive_long_binding.py e contrastive_long_evidence.py: non letti."
+   ]
+  },
+  "verifica": {
+   "verdetti": [
+    {
+     "id": "2b-1",
+     "verdetto": "INCERTO",
+     "motivo": "Il difetto esiste, ma la sequenza descritta va corretta. Regge: progress.json nasce con open('xb') e viene scritto dopo (monitor 150-151); il controllore aspetta ogni scrittore al massimo 1 s (187-188); il nome rientra in control.glob('*.json') (contrastive_long_jobs.py 262). archive_phase fa copyfile, poi identity(src), poi il confronto (268-271): se il file cresce fra copia e impronta esce 'archive checksum mismatch'. Il ValueError e' catturato (278-280) e l'esito e' FAILED_REQUIRES_REVIEW. G-1 esclude il checkpoint anche se e' fallita solo la copia (contrastive_long_release_20261203.md:31). Non regge alla lettera: «crea progress.json vuoto mentre archive_phase copia control/*.json». L'elenco e' chiuso alla riga 262, prima di ogni copia: un file creato dopo il glob non entra in archivio e non fa danno. Serve quindi che la creazione sia gia' visibile al glob, che il contenuto manchi ancora dopo la copia di checkpoint, metriche e snapshot (copiati prima, 255-261), e che arrivi proprio fra copyfile e identity(src). Se arriva prima della copia, o dopo l'impronta, l'archivio passa; nel secondo caso contiene un progress.json vuoto. Nessun controllo nel codice lo impedisce, ma la finestra e' molto stretta. Che si verifichi dipende dal comportamento di Lustre su SCRATCH (creazione riuscita e scrittura bloccata, con letture e copie sulla stessa area che procedono), che non posso leggere. Il rimedio proposto (nome non *.json) resta valido e semplice.",
+     "righe_lette": "contrastive_c0_monitor.py 137-188; contrastive_long_jobs.py 39-52, 248-284; c0_recovery.py 243-263; contrastive_long_release_20261203.md 31"
+    },
+    {
+     "id": "2b-2",
+     "verdetto": "CONFERMATO",
+     "motivo": "In c0_recovery.execute i controlli check_failed_attempt (205), check_window (212), scontrol con timeout 30 (214) e check_resources (215) precedono control.mkdir (216) e il try (228-229). Una loro eccezione esce da main senza ricevuta ne' cartella control; resta lo stderr del job. Scenario A: la deadline 23:30 (33) meno 69.000 s (38) da' 04:20:00 e check_window rifiuta con now >= quel limite (42). SLURM puo' avviare il job fino alla stessa ora, senza margine, mentre prima di check_window passano code_dir_setup, moduli e venv (sbatch 17-22), require_binding, check_inventory e budget (280-283) e sacct (205). Scenario B: check_failed_attempt chiama sacct con timeout=30 e nessuna gestione (123-124); anche un'uscita non zero solleva. L'ID e' monouso: prerequisites rifiuta se la sua cartella esiste nel ledger (70-71). Il documento cita gli inizi massimi e la «Scadenza senza inizio», ma non il caso di job avviato e rifiutato prima della ricevuta (39). Precisazioni: il costo e' di secondi o pochi minuti di 4 GPU; nessun training parte e nessuno stato viene alterato. Anche la release del 16/12 aveva scontrol e check_resources prima di mkdir (contrastive_extension_jobs.py 379-381); di nuovo ci sono sacct e la finestra oraria.",
+     "righe_lette": "c0_recovery.py 31-43, 63-71, 121-132, 196-229, 266-285; c0_recovery.sbatch 13-24; lib_code_dir.sh 16-65; contrastive_extension_jobs.py 361-393; contrastive_c0_recovery_release_20261226.md 34-46"
+    },
+    {
+     "id": "2b-3",
+     "verdetto": "CONFERMATO",
+     "motivo": "La scansione usa subprocess.check_output(..., timeout=1800) (c0_recovery.py 232-233), sotto il commento «Bound a filesystem stall before starting any ranks» (231). Su POSIX, allo scadere, subprocess.run chiama process.kill() e poi process.wait() senza limite: se il figlio e' in attesa non interrompibile, il controllore non prosegue. E' il comportamento noto della libreria standard, che non ho riletto qui. La scansione apre file su SCRATCH con 8 thread (contrastive_c0_inputs.py 63, 96, 166) e delega la scadenza al chiamante (righe 5-6 del modulo). O_NONBLOCK (90-91) non limita le letture di file ordinari. verified_parent (230) e stage (235) rileggono e copiano gli archivi senza limite di tempo complessivo (contrastive_extension_jobs.py 196-224, 269-279); solo sacct ha un timeout di 30 s. Nessun altro sorvegliante interviene in questa fase: il monitor parte alla riga 243 e USR1 scrive solo una nota (220-225). Due precisazioni. Se il blocco si scioglie, il timeout viene sollevato e catturato (245) e la ricevuta di fallimento si scrive: manca solo se il fermo dura fino al limite SLURM. Il caso richiede un'attesa che SIGKILL non interrompe, e la sua frequenza sui client Lustre di Leonardo non si legge dal codice. Il rilievo lo dichiara gia' come condizione.",
+     "righe_lette": "c0_recovery.py 196-246, 258-263; contrastive_c0_inputs.py 1-7, 57-66, 90-103, 154-171; contrastive_extension_jobs.py 164-224, 269-279; contrastive_c0_recovery_release_20261226.md 61"
+    },
+    {
+     "id": "2b-4",
+     "verdetto": "CONFERMATO",
+     "motivo": "Il monitor non termina nulla: subprocess.run(command, check=True) e' senza timeout (contrastive_c0_monitor.py 177) e ogni record porta advisory_only (115). Il limite del trainer si valuta solo in testa al ciclo, e con un flag comune fra i rank (run.py 1628-1632): un rank fermo in un passo non ci arriva. USR1 scrive il messaggio e il file SLURM_WALLTIME_NOTICE, poi il controllore continua ad aspettare (c0_recovery.py 220-227). Non c'e' un gestore di SIGTERM, quindi se il job finisce per limite SLURM verify_phase e archive_phase (247-259) non vengono eseguiti: niente ricevuta e niente archivio su WORK. L'unico arresto automatico e' il watchdog NCCL (init_process_group senza timeout esplicito, contrastive_run.py 379). Il documento dice che un allarme puo' essere transitorio e che il monitor non termina i rank (62), ma non dice all'operatore quando chiedere l'arresto. Correzioni: 1) dopo no_progress_180s non ci sono solo heartbeat; con almeno 500 passi la stima cumulativa peggiora e prima o poi compare anche eta_over_budget (monitor 93-104). 2) Per la release del 03/12 una regola generale c'era: l'arresto anticipato e' decisione di Simone (contrastive_long_release_20261203.md:39) e, se il termine SLURM precede la ricevuta, si archiviano le evidenze (75). Manca la soglia operativa per questo job. 3) Che il 17/12 si fossero fermati anche i watchdog e' una lettura della raccolta, non un fatto dimostrato (LEGGIMI 100-111).",
+     "righe_lette": "contrastive_c0_monitor.py 90-118, 160-188; c0_recovery.py 218-263; run.py 1626-1636; contrastive_run.py 375-421; contrastive_c0_recovery_release_20261226.md 61-63; contrastive_long_release_20261203.md 31-39, 75; raccolta_20261226_LEGGIMI.md 71-122; contrastive_49046_recovery_20261226.md 40"
+    }
+   ]
+  }
+ },
+ {
+  "key": "preventivo",
+  "titolo": "Preventivo di 76,67 GPU-ore e condizioni di arresto",
+  "lettura": {
+   "verificati_ok": [
+    "D1 passi e ritmo: 39237-19618 = 19.619; 33400-19619 = 13.781 intervalli; 32040/13781 = 2,324940135 s/passo. Coincidono estimate.json:49-51, extension_recovery_20261226/estimate.json:22 e proposta:11.",
+    "D1 proiezione: 19.619 x 2,32494 = 45.613,0005 s = 12 h 40 min 13 s; minimo ceil = 45.614 (estimate.json:53,58; documento:18 e :61). GPU-ore 50,681112; ore locali 405,448893.",
+    "D1 wall: (1,5 x 45.613,0005 + 300)/300 = 229,065, arrotondato a 230, x 300 = 69.000 s = 19 h 10. Limite del trainer 68.700 s (estimate.py:57 e 71; c0_review.py:51).",
+    "D1 richieste: 69000 x 4/3600 = 76,666667 GPU-ore; 69000 x 32/3600 = 613,333333; checkout 240 x 4/3600 = 0,266667; totale 613,60. Uguali in estimate.json:61-74, tabella e testo del documento:13-18, decisioni.md:8489 e proposta:27. 76,67 e' solo l'arrotondamento a due decimali di 76,666667.",
+    "D1 margine e inviluppo: 360 x 4/3600 = 0,4 GPU-ore; (360 x 32 + 360 x 4)/3600 = 3,6; inviluppo 77,066667 e 617,20 (estimate.json:75-82; documento:18; decisioni.md:8489; proposta:30).",
+    "D1 tentativo fallito: 33.174 s = 09:12:54 e 46 s, confermati da letture01:6, :13 e :14. Consumo 36,86 GPU-ore e 294,931111 ore locali; non usate 6,806667 e 54,668889; consumato + richiesta 113,526667 e 908,531111; somma delle richieste 120,333333 e 963,2. Tutti coincidono con estimate.json:19-38 e con la proposta:32.",
+    "D1 robustezza: con i tempi della raccolta (circa 32.146 s su 13.797 intervalli, 2,330 s/passo) il wall resta 69.000 s: (1,5 x 45.712 + 300)/300 = 229,6, arrotondato a 230.",
+    "D3 scadenze: 28/12 03:45 meno 240 s = 03:41; 28/12 23:30 meno 69.000 s (19 h 10) = 04:20. Fuso +01:00 giusto per il 28/12 (CET). c0_recovery.py:33-38, documento:39.",
+    "D3 margine: dalle 23:30 alle 00:02:28 del 29/12 passano 32 min 28 s. «Superiore a 32 minuti» e' giusto; tolti i 6 minuti di margine contabile restano 26 min 28 s.",
+    "D3 segnali e requeue: --no-requeue per entrambi gli ID e --signal=B:USR1@180 per il training (c0_recovery.py:59 e :63). Il launcher usa `exec python3` (c0_recovery.sbatch:24), quindi il segnale arriva al controller; il gestore scrive solo un avviso e non ferma il training (c0_recovery.py:220-227), come dice il documento.",
+    "D3 limit(): 68.700 meno preparazione, rifiuto sotto 45.614 (c0_recovery.py:135-142), uguale a documento:61. Ricontrollato subito prima di torchrun (riga 242). La preparazione massima accettata e' 23.086 s.",
+    "D3 limite del trainer: c0_recovery.py:156 lo scrive nella release, contrastive_long_jobs.py:215 lo passa a --time-limit-s, run.py:1629-1632 lo applica; se scatta, contrastive_run.py:418-419 da' errore e la ricevuta non puo' essere PASSED.",
+    "D3 monitor: solo consultivo (contrastive_c0_monitor.py:1 e :160-181); soglie 10 s, 180 s, 300 s e 500 passi uguali a documento:62; nessun arresto automatico, come in decisioni.md:8491.",
+    "D4 --gpu-ore: 69000/900 = 76,6667 = wall x 4/3600; 0 per il checkout (c0_recovery.py:57). --time = duration(69000) = 19:10:00 e duration(240) = 00:04:00 (contrastive_long_jobs.py:71-72).",
+    "D4 vincoli: c0_review.budget() fissa requested, wall 69.000, checkout 240, una sola cella e uguaglianza con estimate.py, che verifica gli SHA-256 delle quattro sorgenti (estimate.py:18-22). Sul nodo check_resources ricontrolla TimeLimit, 32 CPU, 4 GPU, 240G, partizione e QoS (c0_recovery.py:215). Nel codice letto nulla trasferisce le 6,81 GPU-ore non usate o allunga il job (estimate.py:72 «Never subtract unused time from the new request»).",
+    "D4 doppio invio: prerequisites rifiuta un ID gia' presente nel ledger (c0_recovery.py:70-71) e submit_job.py riserva l'ID con mkdir atomico (submit_job.py:141-161).",
+    "D5 perimetro: una sola cella C0-39237 piu' un checkout, genitore WORK 67014911, sorgenti 3227df87, stesse durate e risorse della proposta. Scansione estesa, monitor consultivo e rifiuto sotto 45.614 s erano chiesti dalla proposta (righe 39-40). Il passaggio dell'operatore da Claude a GPT e' registrato in decisioni.md:8489."
+   ],
+   "rilievi": [
+    {
+     "id": "D3-1",
+     "gravita": "MINORE",
+     "titolo": "La finestra di avvio scade alle 04:20 del 28/12: con le attese in coda viste a dicembre e' probabile che scada senza partire",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "33, 36-43, 63, 70-71",
+     "affermazione": "Le scadenze sono scritte nel codice e la proposta approvata non le conteneva. Alla lettura del 27/12 alle 17:17 mancavano circa 11 ore all'ultimo avvio utile, con review, binding, deploy, checkout e controllo sul login ancora da fare. Se la finestra passa, serve una nuova release: gli ID inviati sono consumati e la data sta in un file coperto dall'inventario (c0_review.py:27).",
+     "scenario": "Training inviato alle 20:00 del 27/12: deve partire entro 8 h 20. Dei nove job a 4 GPU in letture01:182-190 solo due hanno atteso meno: 110748 (6 h 39) e il bench DELTA da 1 ora (40 min). Gli altri vanno da 12 h 25 a circa 45 h. In quel caso SLURM toglie il job per deadline, l'ID e' bruciato e si rifanno candidato, review e deploy. Costo in GPU nullo, costo di calendario reale (conto in scadenza il 07/01/2027). Prima del via va deciso se aggiornare la finestra con nuove prove sullo storage o accettare questo rischio.",
+     "citazione": "DEADLINE = {\"checkout\": \"2026-12-28T03:45:00\", CELL: \"2026-12-28T23:30:00\"}",
+     "certezza": "alta"
+    },
+    {
+     "id": "D3-2",
+     "gravita": "MINORE",
+     "titolo": "Deadline SLURM e check_window hanno la stessa soglia: un avvio negli ultimi istanti fallisce dopo l'allocazione",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "36-43, 212, 216",
+     "affermazione": "SLURM ammette l'avvio fino alle 04:20:00, perche' 23:30 meno 19 h 10 fa 04:20. Il controller ricontrolla la stessa soglia con l'orologio corrente, ma solo dopo controllo del checkout, moduli, venv, binding, inventario e check_failed_attempt. Manca una tolleranza per questo tempo.",
+     "scenario": "Il job parte alle 04:19:40; il controller arriva alla riga 212 alle 04:20:10 e solleva ValueError. Il job risulta FAILED e l'ID e' bruciato. La cartella control non esiste ancora (si crea alla riga 216), quindi non c'e' ricevuta. La finestra critica e' breve (durata della preparazione del launcher, non misurata) e il costo e' di pochi minuti di GPU.",
+     "citazione": "if now >= latest_start(cell):\n        raise ValueError(\"outside verified SCRATCH window, update storage evidence and review\")",
+     "certezza": "alta"
+    },
+    {
+     "id": "D3-3",
+     "gravita": "MINORE",
+     "titolo": "La riserva di 300 s e' piu' corta della singola attesa sui dati gia' osservata (316 s)",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/src/wearusfm/training/run.py",
+     "righe": "1244, 1629-1635 (con c0_recovery.py:139 e 242-251)",
+     "affermazione": "Il limite di tempo si controlla solo fra un passo e l'altro, e il suo orologio parte dentro train(), dopo l'avvio di torchrun e le validazioni. I 300 s devono coprire preludio del launcher, avvio dei rank, ultimo passo, salvataggio, verify_phase, check_final e archivio (53,9 s la sola copia nel tentativo fallito, letture01:149).",
+     "scenario": "Run lento vicino al limite: a 68.600 s comincia un passo che aspetta i dati 316 s, come il 33.369. Restano meno di 100 s, meno preludio e avvio, per salvataggio, verifiche e archivio. SLURM puo' uccidere il job prima della ricevuta, anche se quel passo era l'ultimo. OverTimeLimit di 3 minuti attenua il rischio. Conta solo se il run arriva a ridosso di 68.600 s.",
+     "citazione": "out_of_time, = _any_flag(ctx, device, time_limit_s is not None and time.time() - t_start > time_limit_s)",
+     "certezza": "media"
+    },
+    {
+     "id": "D3-4",
+     "gravita": "NOTA",
+     "titolo": "Il ritmo massimo sopportabile e' circa 3,50 s per passo: copre la seconda meta' del vecchio run, non la sua ultima ora",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/results/infra/contrastive_targets_20261118/c0_recovery_20261226/estimate.py",
+     "righe": "55-57",
+     "affermazione": "Con 91 s di preparazione (come nel vecchio job): 68.609/19.619 = 3,497 s/passo. Con 1.800 s di preparazione: 66.900/19.619 = 3,410. Il margine 1,5 si applica alla media dell'intero tratto, che nasconde il peggioramento dalle 04:00.",
+     "scenario": "(a) Tutto al ritmo dalle 04:00 alle 10:00. Mia ricostruzione: 21.602 s per 7.040-7.520 passi, cioe' 2,87-3,07 s, danno 56.300-60.200 s. Ci sta, con 8.400-12.300 s di scarto. (b) Tutto a 2,88 s: 56.503 s, ci sta. (c) Tutto a 4,30 s (ultima ora): 84.362 s, non ci sta. (d) Tutto a 5,738 s (ultimi 400 passi): 112.574 s, non ci sta. (e) Si ripete il vecchio profilo (circa 32.146 s fino a 33.416) e gli ultimi 5.821 passi vanno a 4,30 s: 57.200 s, ci sta; a 5,738 s: 65.550 s, ci sta con circa 3.060 s di scarto. In quel tratto finale il massimo sopportabile e' 6,26 s/passo. Se il limite scatta, G-1 non consente di ripartire dal passo raggiunto: si perdono fino a 76,67 GPU-ore. Il margine non protegge da un nuovo blocco NCCL.",
+     "citazione": "wall = 300 * math.ceil((1.5 * minimum + 300) / 300)",
+     "certezza": "alta"
+    },
+    {
+     "id": "D3-5",
+     "gravita": "NOTA",
+     "titolo": "Il timeout di 1.800 s copre solo la scansione, non il resto della preparazione",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/c0_recovery.py",
+     "righe": "230-238",
+     "affermazione": "verified_parent, stage e la prova con --validate-only non hanno timeout. Inoltre, allo scadere, check_output termina il figlio e ne aspetta la chiusura: un processo fermo in I/O non interrompibile puo' prolungare l'attesa oltre 1.800 s.",
+     "scenario": "Il file system si blocca durante la lettura del genitore o la validazione: le 4 GPU restano allocate senza un limite proprio. Dopo lo sblocco limit() rifiuta solo se la preparazione supera 23.086 s, cioe' fino a circa 25,7 GPU-ore spese senza training. Se la scansione e' solo lenta e supera 1.800 s, il job chiude FAILED con circa 2 GPU-ore spese e l'ID bruciato: e' l'arresto voluto, ma il vecchio controllo durava al massimo 91 s con la sola stat dei file.",
+     "citazione": "scan = subprocess.check_output([sys.executable, str(Path(__file__).resolve()), \"scan\"],\n                                           text=True, timeout=1800)",
+     "certezza": "media"
+    },
+    {
+     "id": "D3-6",
+     "gravita": "NOTA",
+     "titolo": "L'inviluppo di 77,07 GPU-ore supera il tetto di 76,67 citato nella firma",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/docs/contrastive_c0_recovery_release_20261226.md",
+     "righe": "18",
+     "affermazione": "La richiesta (76,666667) sta nel tetto. L'inviluppo con OverTimeLimit e KillWait lo supera di 0,40 GPU-ore. Era gia' scritto nella proposta approvata (riga 30) e in decisioni.md:8489, quindi non e' un'aggiunta nascosta.",
+     "scenario": "Il job arriva al limite e SLURM lo chiude 3-6 minuti dopo: il consuntivo puo' segnare 76,87-77,07 GPU-ore contro il tetto letterale di 76,67. Conviene dichiararlo prima del lancio, cosi' il consuntivo non risulta fuori budget.",
+     "citazione": "Con 180 s di OverTimeLimit e 180 s di KillWait per job, inviluppo contabile 77,0667 e 617,20.",
+     "certezza": "alta"
+    },
+    {
+     "id": "D3-7",
+     "gravita": "NOTA",
+     "titolo": "Elementi del candidato che non erano nella proposta approvata",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/docs/contrastive_c0_recovery_release_20261226.md",
+     "righe": "30, 38-39",
+     "affermazione": "Due aggiunte: (1) le deadline SLURM del 28/12, che cambiano il rischio di calendario (D3-1) ma non il costo; (2) la review accettata anche dal ramo claude/scaling-49046-ops-20261123 (c0_review.py:106), senza effetto sul costo. Durata, GPU, checkout, genitore, sorgenti e celle escluse restano quelli approvati.",
+     "scenario": "Simone ha approvato recupero e tetto senza una data limite. Se il job scade senza partire, dal suo punto di vista il lancio approvato non e' avvenuto. Va informato della scadenza prima dell'invio.",
+     "citazione": "Deadline locali SLURM del 28/12 alle 03:45 per il checkout e 23:30 per il training.",
+     "certezza": "alta"
+    },
+    {
+     "id": "D3-8",
+     "gravita": "NOTA",
+     "titolo": "La scansione apre tutti gli ingressi e puo' aggiornarne la data di accesso, mentre il documento esclude rinnovi artificiali",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/scripts/release/contrastive_c0_inputs.py",
+     "righe": "63-73, 94-99, 166-167",
+     "affermazione": "Il vecchio controllo faceva solo stat. Il nuovo legge metadata.json di 18.972 sessioni e l'intestazione di 53.120 array, comprese le registrazioni di posa che superano i 40 giorni dal 29/12. La lettura e' chiesta dalla proposta (riga 39), ma l'effetto sulla data di accesso non e' dichiarato.",
+     "scenario": "Dopo la scansione le date di accesso su SCRATCH possono risultare aggiornate per tutti gli ingressi, e il censimento delle esposizioni usato per la deadline non varrebbe piu'. Va detto a chi segue lo storage. L'effetto dipende da come il file system registra gli accessi, che non ho verificato.",
+     "citazione": "with open(path, \"rb\", buffering=128, opener=_nonblocking) as stream:",
+     "certezza": "media"
+    },
+    {
+     "id": "D3-9",
+     "gravita": "NOTA",
+     "titolo": "La frase sul margine di 32 minuti si presta a due letture",
+     "file": "/private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_c0/clone/docs/contrastive_c0_recovery_release_20261226.md",
+     "righe": "39",
+     "affermazione": "Il conto e' giusto solo se i 6 minuti sono dentro i 32: 32 min 28 s lordi, 26 min 28 s netti dopo OverTimeLimit e KillWait.",
+     "scenario": "Chi segue lo storage legge 32 minuti di scarto gia' al netto dei 6 e pianifica un'operazione alle 23:58: il margine vero dopo una chiusura forzata comincia alle 23:36 e finisce alle 00:02:28. Basta scrivere entrambi i valori.",
+     "citazione": "Margine rispetto all’esposizione superiore a 32 minuti compresi i 6 minuti di margine contabile.",
+     "certezza": "alta"
+    }
+   ],
+   "non_verificato": [
+    "Nulla e' stato eseguito: conti rifatti a mano; SHA-256 delle quattro sorgenti di estimate.py, inventory.json e test non ricalcolati.",
+    "training_proposal_20261202/estimate.json non letto: il ritmo di benchmark 1,3230032784 di C0 e' stato confrontato solo con extension_49046_20261216/estimate.json:77.",
+    "I 32.040 s sono una stima dell'operatore registrata in evidence.json:33. L'ho confrontata solo con gli orari ricostruiti della raccolta (circa 32.146 s), non con il log.",
+    "Il numero di passi dopo le 04:00 e' una mia ricostruzione dai ritmi della raccolta: il file dei tempi passo per passo non era fra quelli indicati.",
+    "Data di esposizione 29/12 00:02:28 CET: viene dal censimento citato nel documento (preflight.json), non letto. Verificata solo l'aritmetica.",
+    "Testo della regola G-1 (contrastive_long_release_20261203.md) non letto: usato come riportato nel compito e nella proposta.",
+    "Comportamento di SLURM con --deadline (stato finale, istante esatto di rifiuto) e aggiornamento delle date di accesso su Lustre: conoscenza generale, non verificati sul cluster.",
+    "campaign_checkout.sbatch, lib_code_dir.sh e mac_launcher_command.py non letti: non ho verificato che il preparatore lasci invariate --deadline e --time, ne' quanto duri il preludio del launcher.",
+    "contrastive_extension_recipe.py (validate_training) e contrastive_extension_readout.py (verify_phase) non letti: durata delle verifiche finali su un run completo non nota."
+   ]
+  },
+  "verifica": {
+   "verdetti": [
+    {
+     "id": "D3-1",
+     "verdetto": "CONFERMATO",
+     "motivo": "La citazione è fedele (c0_recovery.py:33). 23:30 meno 69.000 s dà 04:20 CET (righe 36-38). La finestra vale in tre punti: comando sul Mac (riga 109), --deadline di sbatch (riga 63) e controller (riga 212). Dopo l'invio l'ID non si riusa (righe 70-71) e non esiste un'opzione per spostare la data. c0_recovery.py è in EXTRA (c0_review.py:27), quindi cambiare la data cambia l'inventario e richiede un nuovo candidato. La proposta approvata non contiene queste scadenze: chiede solo di verificare la conservazione per coda e job (contrastive_49046_recovery_20261226.md:39). Attese ricalcolate da letture01:182-190: 31 h 40, 44 h 55, 44 h 55, 12 h 25, 26 h 33, 26 h 33, 6 h 39, 40 min, 20 h 18. Solo due su nove stanno sotto 8 h 20, come scritto. Il job nuovo chiede inoltre 19 h 10, più di tutti quelli elencati. Due precisazioni. (1) È un arresto voluto e dichiarato nel documento di consegna (riga 39, inizi massimi 03:41 e 04:20), non un difetto del codice: resta un rischio di calendario da accettare o rivedere. (2) L'ID si consuma solo se il job è stato inviato; se la finestra passa prima, check_window rifiuta il comando, ma serve comunque una nuova release. «Probabile» è una stima da nove attese passate, non una previsione dello scheduler. La rimozione per deadline è il comportamento noto di SLURM, non verificato qui sul cluster.",
+     "righe_lette": "c0_recovery.py:30-71, 104-113, 196-217; c0_review.py:27-29, 56-73; contrastive_c0_recovery_release_20261226.md:34-46; contrastive_49046_recovery_20261226.md:1-41 (intero file letto); letture01:1-3, 157-158, 174, 178, 180-190"
+    },
+    {
+     "id": "D3-2",
+     "verdetto": "CONFERMATO",
+     "motivo": "La citazione è fedele (c0_recovery.py:42-43). La soglia del controller e quella implicita in --deadline sono lo stesso istante, 04:20:00, senza tolleranza. Prima della riga 212 vengono eseguiti: code_dir_setup, con git status e find su tutto il checkout (lib_code_dir.sh:41-59), moduli e venv (c0_recovery.sbatch:17-22), require_binding, check_machine, check_inventory e budget (c0_recovery.py:280-283), poi check_failed_attempt con sacct e una impronta (righe 205, 121-132). Un avvio alle 04:19:40 può quindi arrivare al controllo dopo le 04:20:00 e sollevare ValueError. La cartella control si crea solo alla riga 216 e l'archiviazione è dentro il try della riga 228: nessuna ricevuta, solo il log di SLURM. L'ID è già nel ledger e non si riusa (righe 70-71). Nessun altro controllo lo impedisce. La finestra critica dura quanto la preparazione, non misurata, e il costo è di pochi minuti di GPU: evento raro, gravità MINORE corretta. L'ammissione di SLURM fino all'istante limite deriva dal comportamento noto di --deadline, non provato sul cluster.",
+     "righe_lette": "c0_recovery.py:33-43, 63-64, 69-71, 116-132, 196-228, 276-285; c0_recovery.sbatch:13-24; lib_code_dir.sh:16-65; c0_review.py:56-73, 117-126"
+    },
+    {
+     "id": "D3-3",
+     "verdetto": "CONFERMATO",
+     "motivo": "La citazione è fedele (run.py:1629). Il tempo si controlla solo a inizio passo, con t_start preso dentro train() (run.py:1244). Il limite è 68.700 s meno la preparazione misurata dal controller (c0_recovery.py:135-142, 239-241), quindi non toglie né il preludio del launcher né l'avvio di torchrun e le validazioni ripetute dai rank (contrastive_run.py:334-379). run_monitored non impone il limite: usa remaining_s solo per gli avvisi (contrastive_c0_monitor.py:121-134, 160-182). SIGUSR1 scrive solo un avviso (c0_recovery.py:220-227). Dopo l'ultimo passo restano salvataggio e somme finali (run.py:1839-1840, 1852, 1866-1912), verify_phase, che rilegge tutte le metriche, check_final, first_update e archive_phase, che scrive la ricevuta per ultima (c0_recovery.py:247-259; contrastive_long_jobs.py:248-284). Un ultimo passo da 316 s iniziato entro il limite supera quindi da solo i 300 s. Lo scenario del rilievo è semmai prudente: con circa 100 s di preparazione, un passo iniziato a 68.600 s sull'orologio di train finisce oltre i 69.000 s del job. I 180 s di OverTimeLimit (confermati in LEGGIMI:158-159) possono bastare: nel tentativo fallito fra la chiusura di torchrun (10:10:53) e la fine del job (10:12:00) sono passati circa 67 s, ma senza una verify_phase completa. L'uccisione prima della ricevuta è quindi possibile, non certa. Serve un run arrivato quasi al limite (circa 3,5 s per passo contro i 2,325 osservati) e un'attesa lunga proprio alla fine: gravità MINORE corretta. Attesa di 316,206 s confermata (LEGGIMI:46, 180), copia d'archivio di 53,9 s confermata (letture01:149).",
+     "righe_lette": "run.py:1232-1250, 1596-1640, 1775-1912; c0_recovery.py:135-142, 196-263; contrastive_c0_monitor.py:1-188; contrastive_long_jobs.py:213-284; contrastive_run.py:334-421; contrastive_extension_readout.py:133-167, 202-252; estimate.json:45-65; raccolta_20261226_LEGGIMI.md:40-53, 63-69, 158-159, 180; letture01:14, 149"
+    }
+   ]
+  }
+ },
+ {
+  "key": "lancio",
+  "titolo": "Launcher, inventario, binding della review, invii doppi",
+  "lettura": {
+   "verificati_ok": [
+    "D1, comando rieseguito o due operatori: la prenotazione e' un mkdir atomico seguito dal lock, e una cartella gia' presente viene respinta salvo flag esplicito (submit_job.py:144-161). Rendere due volte il comando non prenota nulla, ma il secondo invio dello stesso ID si ferma con «gia' prenotato».",
+    "D1, risposta ambigua: codice 255, timeout del Mac o uscita illeggibile diventano `ambiguo` (submit_job.py:181-187). Da `ambiguo` non si risottomette. Lo stato passa ad `assente` solo con due controlli vuoti distanziati (submit_job.py:288-296) e serve poi --dopo-assenza-verificata. Un Ctrl-C lascia `in_sottomissione`, che la riconciliazione tratta come ambiguo (269-271).",
+    "D1, command() non aiuta mai un reinvio: rifiuta se la cartella dell'ID esiste in qualunque stato, anche rifiutato o assente (c0_recovery.py:70-71), e non rende mai --dopo-rifiuto ne' --dopo-assenza-verificata (c0_recovery.py:52-66). Per `checkout` rifiuta anche se e' gia' registrato il rimpiazzo (79-81).",
+    "D1, ultima barriera sul cluster se il ledger fosse cancellato o si usasse sbatch diretto: il secondo checkout si ferma perche' DEST esiste (campaign_checkout.sbatch:35). Il secondo job GPU si ferma su out/control/ARCHIVE esistenti (c0_recovery.py:202-203) e su control.mkdir(exist_ok=False), che e' atomico (216). Quindi niente doppio addestramento, ma un secondo job occuperebbe 4 GPU per poco. command() da solo non interroga il cluster.",
+    "D1, rifiuto di sbatch (codice diverso da 0/255 con «sbatch: error»): stato `rifiutato` (submit_job.py:185-186). Per lo strumento `command` l'ID e' bruciato (c0_recovery.py:70-71). Resta riusabile solo aggiungendo a mano --dopo-rifiuto. Se e' il checkout a essere rifiutato, anche la cella GPU non si puo' rendere, perche' serve stato `sottomesso` (c0_recovery.py:85-87).",
+    "D2, fattibile con i fatti veri: job_slurm intero 110748 convertito con str() (c0_recovery.py:73-74). La riga sacct letta oggi (letture01, riga 6) e' identica a incident.json:54.",
+    "D2, nessun falso via libera trovato: la riga del checkout deve avere il numero registrato nel ledger, il nome logico, COMPLETED e 0:0 (c0_recovery.py:88-95), cinque campi con secondi numerici (96-98). L'insieme delle righe deve coincidere esattamente (100-101). Il record del checkout deve avere SHA di deploy, campagna e agente gpt (85-87). L'ordine delle righe non conta e il newline finale singolo e' accettato.",
+    "D2, falsi rifiuti possibili ma sicuri: una riga vuota in piu', spazi in coda, avvisi ssh nel file o mtime oltre 300 s o nel futuro fanno rifiutare (c0_recovery.py:76-77, 100-101). Si rimedia rifacendo la lettura, senza consumare l'ID.",
+    "D3, blocco: recinto a inizio riga ```contrastive-c0-recovery-review chiuso da ``` (c0_review.py:22), esattamente uno, JSON uguale a quello atteso con candidato, pin del genitore, ricevuta fallita, impronte di decisioni, preventivo e inventario (80-96). Due blocchi o un blocco per un altro candidato vengono respinti.",
+    "D3, prova offline: SHA-1 ricalcolati di commit, tre alberi e blob, modo 100644 per il file e 40000 per le cartelle (contrastive_long_binding.py:53-71). Il numero di alberi prodotto da review_proof (90-91) coincide con quello atteso (60).",
+    "D3, require_binding: checkout pulito, un solo genitore e unico cambiamento «A <release_binding.json>» (c0_review.py:118-122). Un merge, un commit successivo o un file in piu' vengono respinti. Un binding gia' presente blocca bind (c0_review.py:102). Il ramo viene controllato solo al bind (106-109), non sul nodo.",
+    "D4, check_inventory consente esattamente i tre controlli cambiati (`changed != allowed`, c0_review.py:61-67). Tutto il resto dell'inventario del 16/12 deve essere identico e il digest dei sorgenti di training deve essere 3227df87... I nuovi file c0_*.py e c0_recovery.sbatch sono coperti da `replacement` (c0_review.py:27-29). lib_code_dir.sh e' coperto dal digest dei sorgenti (contrastive_long_sources.py:22).",
+    "D4, verify_sources passa dall'inventario nuovo solo se quello del 16/12 non coincide (contrastive_extension_jobs.py:49-56). validate_extension_release instrada al recupero solo con la chiave recovery_campaign (259-261). Senza quella chiave richiederebbe il vecchio binding, che nel deploy nuovo non e' il file aggiunto.",
+    "D5, risorse coerenti: 69000 s -> 19:10:00 (contrastive_long_jobs.py:71-72). Nome = ID logico imposto dal submitter (submit_job.py:224). 32 CPU, 4 GPU, 240G, partizione e QOS dal launcher (c0_recovery.sbatch:5-9) coincidono con check_resources (contrastive_long_jobs.py:141-149). GPU-ore 69000/900 = 76,67.",
+    "D5, launcher: un solo argomento C0-39237 e CODE_DIR esatto (c0_recovery.sbatch:15), stessa struttura del launcher del 16/12, barriera e SHA esportati (c0_recovery.py:65).",
+    "D5, checkout: script su stdin con sole opzioni e nessun argomento. E' corretto, perche' campaign_checkout.sbatch legge solo CAMPAIGN e CAMPAIGN_SHA dall'ambiente (righe 29-30) e le opzioni da riga di comando prevalgono sugli #SBATCH. Lo script viene letto prima della prenotazione (submit_job.py:219 prima di 222): un percorso relativo sbagliato non brucia l'ID.",
+    "D6, mac_launcher_command.py impone SHA di 40 caratteri, submitter della campagna o condiviso, presenza di --id, e uguaglianza byte per byte di entrambi i submitter con quello del commit (righe 18-33). Se il workspace di GPT ha un submitter diverso, il rendering fallisce. HEAD del checkout e pulizia li impone invece command() tramite require_binding e il confronto di SHA (c0_recovery.py:105-108).",
+    "D7, nomi dei comandi, argomenti, ID, nome del ref di deploy e formato sacct a cinque campi del documento corrispondono al codice (documento 44-45, 57-58, 62; c0_recovery.py:269-275; c0_review.py:132-134). Le destinazioni e il ref non esistono ancora sul cluster (letture01, righe 15-21)."
+   ],
+   "rilievi": [
+    {
+     "id": "D5-1",
+     "gravita": "MINORE",
+     "titolo": "Finestra di partenza molto stretta rispetto alle attese in coda: esito probabile DEADLINE con tutta la release da rifare",
+     "file": "scripts/release/c0_recovery.py",
+     "righe": "31-43, 59, 63, 70-71",
+     "affermazione": "Il job GPU deve partire entro le 04:20 CET del 28/12 e la scadenza e' una costante nel codice inventariato. Alla lettura delle 17:17 del 27/12 restano circa 11 ore, ancora da ridurre per review, binding, push, checkout e validazione. Degli 8 job a 4 GPU con limite di almeno 2h50 elencati in letture01 (righe 182-190), solo il 110748 e' partito in meno di 11 ore (6h39). Gli altri hanno atteso da 12h25 a quasi 45 ore. Questo job chiede 19h10, piu' di tutti.",
+     "scenario": "Checkout completato e job GPU inviato in serata. Alle 04:20 e' ancora in coda e SLURM lo toglie per deadline. Nessun costo GPU, ma il ledger resta `sottomesso`, `command` rifiuta l'ID e la cartella di campagna e' gia' creata. Servono ID, date, candidato e review nuovi. Il controllo evita danni ai dati, ma l'invio ha scarse probabilita' di produrre il risultato: e' una scelta da fare prima di consumare gli ID.",
+     "citazione": "DEADLINE = {\"checkout\": \"2026-12-28T03:45:00\", CELL: \"2026-12-28T23:30:00\"}",
+     "certezza": "media"
+    },
+    {
+     "id": "D1-1",
+     "gravita": "MINORE",
+     "titolo": "Un timeout del socket di sbatch viene registrato come `rifiutato` e lo strumento di riconciliazione non lo tratta",
+     "file": "scripts/submit_job.py",
+     "righe": "185-186, 155-156, 272-274",
+     "affermazione": "classify considera rifiuto certo qualunque «sbatch: error» con codice diverso da 0/255, compreso un timeout di comunicazione con il controller, dopo il quale il job puo' esistere. Da `rifiutato` il submitter accetta --dopo-rifiuto senza interrogare il cluster, mentre --riconcilia risponde «niente da riconciliare» ed esce con 0. Il documento (riga 45) avverte del caso, ma la riconciliazione va fatta a mano con squeue e sacct.",
+     "scenario": "sbatch accetta il job GPU ma risponde con un errore di timeout: stato `rifiutato`. L'operatore lancia --riconcilia, vede uscita 0 e ripete il comando con --dopo-rifiuto: due job con lo stesso nome. Il secondo si ferma sulle cartelle esistenti (c0_recovery.py:202-203, 216), quindi il danno e' un'allocazione breve e non un doppio training. Se succede al checkout, il ledger non puo' diventare `sottomesso` e la cella GPU non e' piu' rendibile anche se il checkout e' riuscito.",
+     "citazione": "if code not in (None, 0, 255) and \"sbatch: error\" in err and not any(JOBID_RE.match(ln) for ln in lines):\n        return \"rifiutato\", None",
+     "certezza": "media"
+    },
+    {
+     "id": "D5-2",
+     "gravita": "MINORE",
+     "titolo": "Un job partito nell'ultimo minuto utile viene accettato da SLURM e poi respinto dal programma",
+     "file": "scripts/release/c0_recovery.py",
+     "righe": "36-43, 205, 212",
+     "affermazione": "La soglia di check_window (04:20:00) coincide con l'ultimo istante di partenza ammesso da --deadline, ma il controllo gira dopo il caricamento dei moduli, i controlli del checkout e check_failed_attempt. Manca un margine fra partenza del job e controllo. La finestra a rischio e' breve.",
+     "scenario": "SLURM avvia il job alle 04:19:40. Il programma arriva alla riga 212 dopo le 04:20:00 e solleva «outside verified SCRATCH window». Il job finirebbe comunque entro le 23:30, invece esce FAILED prima di creare control: nessuna ricevuta e ID bruciato.",
+     "citazione": "check_window(CELL, time.time())\n    number = os.environ[\"SLURM_JOB_ID\"]",
+     "certezza": "alta"
+    },
+    {
+     "id": "D7-1",
+     "gravita": "MINORE",
+     "titolo": "La sequenza descrive l'invio GPU prima della validazione sul login e il codice non esige che la validazione sia avvenuta",
+     "file": "docs/contrastive_c0_recovery_release_20261226.md",
+     "righe": "45-46, 61",
+     "affermazione": "Il passo 2 descrive rendering e passaggio di entrambi i comandi, compreso quello GPU. L'attesa del checkout e `run --validate-only` arrivano solo ai passi 3 e 4. prerequisites (c0_recovery.py:82-101) verifica che il checkout sia COMPLETED, ma non chiede alcuna prova della validazione.",
+     "scenario": "L'operatore segue l'ordine numerico: checkout COMPLETED, rende e invia la cella GPU al passo 2, poi esegue la validazione. Se questa fallisce (archivio, sacct o runner), il job e' gia' in coda. Fallira' sul nodo per lo stesso motivo, consumando l'unico ID e un tratto di 4 GPU.",
+     "citazione": "poi per la fase GPU sostituire checkout con `C0-39237`",
+     "certezza": "alta"
+    },
+    {
+     "id": "D3-1",
+     "gravita": "NOTA",
+     "titolo": "Il binding prova contenuto e appartenenza al ramo, non che la review sia l'ultima ne' chi l'abbia scritta",
+     "file": "scripts/release/c0_review.py",
+     "righe": "76-86, 89-97, 106-109",
+     "affermazione": "bind accetta qualunque commit antenato di uno dei due rami di Claude, senza controllare che il file di review sia ancora uguale in punta. Il blocco e' generato da `describe` nel candidato e non contiene nulla che dipenda dall'autore. Il testo fuori dal blocco non viene letto.",
+     "scenario": "Claude pubblica l'approvazione nel commit A e la ritira nel commit B, togliendo il blocco. `bind-review A` passa ancora, perche' A e' antenato del ramo. Prima del bind va controllato che la punta del ramo contenga la stessa versione della review.",
+     "citazione": "\"merge-base\", \"--is-ancestor\", review, ref]",
+     "certezza": "alta"
+    },
+    {
+     "id": "D6-1",
+     "gravita": "NOTA",
+     "titolo": "Il preparatore dei comandi e' fuori dal candidato e l'uguaglianza del submitter vale solo al momento del rendering",
+     "file": "/Users/simonebenatti/dev/wearusfm/scripts/mac_launcher_command.py",
+     "righe": "12, 29-35",
+     "affermazione": "Il file e' richiamato con percorso assoluto dal checkout principale (c0_recovery.py:112) e non e' coperto ne' dall'inventario ne' dallo SHA di deploy. Non verifica HEAD, pulizia, ID atteso o opzioni di sbatch. Il comando reso esegue il submitter nel workspace di GPT, confrontato con il commit solo durante il rendering, e non ha scadenza propria.",
+     "scenario": "Fra rendering e invio il workspace di GPT cambia ramo: parte un submitter diverso da quello rivisto, senza alcun rifiuto. Conviene rendere e inviare di seguito, e registrare lo SHA-256 del preparatore usato.",
+     "citazione": "direct = [str(PYTHON), str(SUBMITTER), *argv[2:]]",
+     "certezza": "alta"
+    },
+    {
+     "id": "D7-2",
+     "gravita": "NOTA",
+     "titolo": "Il file di contabilita' va salvato fuori dal checkout di deploy e il ramo della review va scaricato prima del bind",
+     "file": "docs/contrastive_c0_recovery_release_20261226.md",
+     "righe": "44-45",
+     "affermazione": "Il documento non dice dove mettere \"$FILE\" ne' che il ramo remoto di Claude deve essere aggiornato nel clone locale. command() esige un checkout senza file non tracciati (c0_recovery.py:105; contrastive_long_binding.py:84-86) e bind usa solo i riferimenti locali refs/remotes/origin (c0_review.py:106-109).",
+     "scenario": "L'operatore salva sacct.txt nel checkout: `command` si ferma con «the release checkout must be clean». Oppure il ramo non e' stato scaricato: bind risponde «review not published» anche se la review e' su GitHub. Entrambi i rifiuti sono sicuri e non consumano ID, ma fanno perdere tempo con una finestra stretta.",
+     "citazione": "Salvare solo stdout, senza avvisi SSH.",
+     "certezza": "alta"
+    },
+    {
+     "id": "D4-1",
+     "gravita": "NOTA",
+     "titolo": "File eseguiti o letti fuori dall'inventario, coperti solo dallo SHA del commit",
+     "file": "scripts/release/c0_review.py",
+     "righe": "27-29, 56-68",
+     "affermazione": "Non compaiono nell'inventario extension_49046_20261216/estimate.py, eseguito da base.budget() durante release_for (contrastive_extension_jobs.py:59-61, 227-251), ne' il documento operativo e i test. Il primo e' confrontato nel risultato con estimate.json, che e' inventariato. Sul nodo tutto e' comunque fissato dallo SHA di deploy e dal checkout pulito. Restano fuori anche dal commit la venv, i moduli e mac_launcher_command.py. Non ho trovato una mancanza che cambi l'esito.",
+     "scenario": "Una modifica a estimate.py dopo la review non passerebbe dall'inventario, ma cambierebbe il commit e verrebbe respinta da require_binding (c0_review.py:121-122). Il rischio residuo riguarda solo l'ambiente esterno al repository.",
+     "citazione": "\"replacement\": {p: identity(ROOT / p) for p in EXTRA}",
+     "certezza": "alta"
+    }
+   ],
+   "non_verificato": [
+    "Comportamento di --deadline nella versione di SLURM di Leonardo: testo e codice d'uscita del rifiuto se la data e' passata, stato finale registrato alla scadenza, e se il campo TimeLimit in scontrol resti 19:10:00 con una deadline impostata. Il ledger non contiene precedenti di --deadline. Se TimeLimit venisse modificato, check_resources farebbe fallire il job prima del training.",
+    "Messaggio e codice d'uscita esatti di sbatch per un timeout del socket: D1-1 si basa sulla regola di classify e sull'avvertenza del documento, non su un log letto.",
+    "Uguaglianza effettiva fra il submitter nel workspace di GPT e quello del commit: non letto ne' confrontato. Il preparatore la controlla al rendering.",
+    "Impronte SHA-256 e byte di inventory.json, ORIGINAL, FAILURE e del blocco: non ricalcolabili con il solo strumento Read.",
+    "Esecuzione dei test: letti ma non eseguiti.",
+    "Contenuto dei moduli non letti (contrastive_extension_readout.py, contrastive_long_readout.py, contrastive_c0_inputs.py, contrastive_run.py, resto di contrastive_long_evidence.py, estimate.py) e del file original_binding.json.",
+    "Finestra dello storage (29/12 alle 00:02:28 CET), stato degli scambi e delle nove cartelle: fuori dai file letti, riportati solo dal documento di consegna.",
+    "Durata di `run --validate-only` rispetto al limite di 10 minuti di CPU del login node."
+   ]
+  },
+  "verifica": {
+   "verdetti": [
+    {
+     "id": "D5-1",
+     "verdetto": "CONFERMATO",
+     "motivo": "Il meccanismo e i numeri reggono. In c0_recovery.py la scadenza e' una costante (riga 33) e l'ultimo inizio e' 23:30 meno 69.000 s = 04:20 CET (36-38), passato a sbatch con --deadline (63). Dalle 17:17 del 27/12 restano 11h03. letture01, righe 182-190: gli 8 job a 4 GPU con limite di almeno 2h50 hanno atteso 31h40, 44h55, 44h55, 12h25, 26h33, 26h33, 6h39 e 20h18. Solo il 110748 e' sotto le 11 ore. Dopo un invio scaduto l'ID resta inutilizzabile: `sottomesso` e' finale (submit_job.py:50-58, 161) e prerequisites rifiuta ogni ID con cartella nel ledger (c0_recovery.py:70-71). La cartella di campagna esiste gia' e il checkout si rifiuta di rifarla (campaign_checkout.sbatch:35). c0_recovery.py e' nell'inventario (c0_review.py:27), quindi cambiare la data richiede un nuovo candidato e una nuova review. Limite: «esito probabile» e' un'inferenza da 8 attese passate, alcune inviate insieme. L'attesa effettiva di stanotte dipende dalla coda e non si ricava dal codice. Nessun danno a dati o genitori. La gravita' MINORE e' adeguata: e' una scelta operativa da fare prima dell'invio.",
+     "righe_lette": "scripts/release/c0_recovery.py:31-43, 52-71; scripts/submit_job.py:50-59, 141-161; scripts/slurm/campaign_checkout.sbatch:34-35; scripts/release/c0_review.py:27-29, 56-73; uscite/letture01_stato_leonardo_20261227.out.txt:1-3, 177-190"
+    },
+    {
+     "id": "D1-1",
+     "verdetto": "CONFERMATO",
+     "motivo": "La citazione e' fedele (submit_job.py:185-186). Un sbatch che esce con 1 e stderr «sbatch: error: ...» per timeout di comunicazione diventa `rifiutato`, senza distinguere il messaggio. --riconcilia su uno stato diverso da `ambiguo` stampa «niente da riconciliare» e restituisce 0 (272-274). reserve accetta `rifiutato` con --dopo-rifiuto senza interrogare il cluster (155-156). Attenuanti: `command` non rigenera il comando perche' la cartella del ledger esiste gia' (c0_recovery.py:70-71), quindi l'operatore dovrebbe riusare a mano quello vecchio e aggiungere il flag. Il documento, riga 45, lo vieta («Nessun --dopo, requeue o retry») e chiede di riconciliare anche «un timeout del socket dichiarato rifiutato». Il doppio training resta impedito: controllo delle cartelle esistenti (202-203) e control.mkdir con exist_ok=False (216). Regge anche il caso del checkout: da `rifiutato` si passa solo a `prenotato_di_nuovo` (submit_job.py:53), il secondo checkout esce con 2 perche' DEST esiste (campaign_checkout.sbatch:35), e la fase GPU esige `sottomesso` e COMPLETED 0:0 (c0_recovery.py:84-95). Non verificabile qui: se il timeout si presenti davvero e se il job venga comunque creato. Il difetto sta nel submitter comune, non e' introdotto dal candidato.",
+     "righe_lette": "scripts/submit_job.py:50-59, 141-161, 181-187, 198-239, 259-300; scripts/release/c0_recovery.py:69-101, 196-217; scripts/slurm/campaign_checkout.sbatch:34-37; docs/contrastive_c0_recovery_release_20261226.md:39, 45"
+    },
+    {
+     "id": "D5-2",
+     "verdetto": "CONFERMATO",
+     "motivo": "latest_start per la cella vale 23:30:00 meno 69.000 s = 04:20:00 (c0_recovery.py:36-38). Il wall richiesto e' lo stesso, 69.000 s (estimate.json:59; c0_recovery.py:55, 64), quindi SLURM ammette partenze fino a quell'istante, senza margine. Il controllo `now >= latest_start` (42) usa l'ora in cui viene eseguito, alla riga 212. Prima girano code_dir_setup con un find sull'intero checkout, il caricamento dei moduli e la venv (c0_recovery.sbatch:17-24), poi require_binding, check_inventory e budget (280-283) e check_failed_attempt con sacct (205). Un job partito alle 04:19:40 puo' quindi superare le 04:20:00 e sollevare ValueError. control nasce solo alla riga 216 e la ricevuta alla 258: nessuna ricevuta e ID consumato. Nessun controllo altrove lo evita: quello in `command` (109) avviene sul Mac all'invio. La finestra a rischio dura quanto la preparazione prima della riga 212, non misurata, quindi la probabilita' e' bassa e la gravita' MINORE e' corretta.",
+     "righe_lette": "scripts/release/c0_recovery.py:33-43, 52-66, 104-113, 121-132, 196-217, 258, 280-285; scripts/slurm/c0_recovery.sbatch:13-24; scripts/slurm/lib_code_dir.sh:16-65; results/infra/contrastive_targets_20261118/c0_recovery_20261226/estimate.json:40-65"
+    },
+    {
+     "id": "D7-1",
+     "verdetto": "CONFERMATO",
+     "motivo": "La citazione e' fedele (documento, riga 45): il passo 2 descrive la generazione di entrambi i comandi e il passaggio di cmd e workdir. L'attesa del checkout e il blocco con `run --validate-only` stanno al passo 3 (46-59), «Esigere validazione positiva» al passo 4 (61). Nel codice, `command` e prerequisites (c0_recovery.py:69-113) controllano ledger, contabilita' del fallito e checkout COMPLETED 0:0, ma non chiedono alcuna prova della validazione. Con validate_only, execute esce senza scrivere un esito (206-211), quindi non c'e' nemmeno un file da esigere. Precisazioni che riducono la portata: il passo 3 si apre con «Per la GPU attendere checkout COMPLETED», e letto insieme al passo 4 l'intento e' validare prima dell'invio, quindi e' un'ambiguita' d'ordine e non un'istruzione contraria. L'attesa del checkout e' comunque imposta dal codice (94-95). «Fallira' per lo stesso motivo» vale per un difetto persistente, non per un errore transitorio del login, e un job ancora in coda si puo' cancellare prima che usi GPU, perdendo solo l'ID. Sul nodo gli stessi controlli precedono il training (205, 230, 238), quindi non si parte da uno stato sbagliato. MINORE e' adeguata; basta esplicitare nel documento l'ordine checkout, validazione, invio GPU.",
+     "righe_lette": "docs/contrastive_c0_recovery_release_20261226.md:42-61; scripts/release/c0_recovery.py:69-113, 196-243, 266-290"
+    }
+   ]
+  }
+ }
+]
