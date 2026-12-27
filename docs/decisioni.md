@@ -7121,3 +7121,10 @@ Simone ha dato il via in questa chat con «intanto fai partire la diagnostica P1
 - Solo per rifiuto della dipendenza dovuto alla rimozione del job attendere COMPLETED 0:0 e la riga del log «checkout di campagna pronto». Rigenerare e confrontare gli argomenti, sostituendo soltanto `--dopo POSEMAE-checkout-20261221` con `--dopo-rifiuto`. Ogni altro rifiuto ferma la fase.
 - Se ambiguo, usare `--riconcilia`. Se trovato vale l'ID esistente. Per assenza verificata servono due letture vuote, la prima almeno 10 min dopo il tentativo e la seconda almeno 10 min dopo la prima. Solo allora usare lo stesso ID con `--dopo-assenza-verificata`. Per l'analisi valgono anche i due controlli di successo del checkout e la rimozione della coppia di dipendenza come sopra.
 - Se fallisce il checkout annullare l'analisi ancora in coda e fermarsi. Se falliscono analisi o verifica, nessun rapporto parziale e nessun nuovo tentativo. Per una nuova prova occorrono nomi, commit, review e via nuovi. Alla raccolta applicare C6, C8 e C9 della review sui quattro file nominativi, compreso il ricalcolo indipendente di intervalli, impronte, decisioni e parità.
+
+
+### 27/12/2026 | GPT operatore linea 2 | P1–P2 concluse e verificate
+
+Checkout465623 e analisi465627 COMPLETED0:0,20/42s,4/2CPU allocate; 0GPUh,0,045556coreh. Due invii accettati, nessun retry, codice480dbf1f invariato. Cinque ingressi e spazio ammessi, C1/C2 copiano senza scambio. Quattro JSON nominativi, log, ledger e contabilita in results/infra/pose_mae_20261221/execution/. Verify alla release e controllo indipendente C6 su52gruppiP1/12P2, IC/draw/decisioni/parita superati. Oracolo6,4397gradi[5,5934;7,0960]:investigate_level_from_emg; B4solo14utenti:descriptive_only; C9,7847[8,4974;10,7803]:uncertain. Nessun nuovo job o firma attribuita.
+
+Nessuna nuova decisione scientifica: risultati diagnostici sul pannello misto, correzioni con posa vera escluse da A, lettura al responsabile.

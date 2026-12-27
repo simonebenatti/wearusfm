@@ -1,0 +1,46 @@
+[
+  {
+    "quando": "2026-12-27T16:50:57+01:00",
+    "id": "POSEMAE-checkout-20261221",
+    "agente": "gpt",
+    "campagna": "pose_mae_20261221",
+    "stato": "prenotato",
+    "job_slurm": "",
+    "gpu_ore_stimate": "0.0",
+    "codice_sha": "",
+    "comando": "sbatch --parsable --job-name=POSEMAE-checkout-20261221 --comment=wearusfm:POSEMAE-checkout-20261221 --account=IscrB_WearUsFM --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=2G --time=5 --no-requeue --export=ALL,CAMPAIGN=pose_mae_20261221,CAMPAIGN_SHA=480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731 --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-checkout-20261221_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-checkout-20261221_%j.out"
+  },
+  {
+    "quando": "2026-12-27T16:50:58+01:00",
+    "id": "POSEMAE-checkout-20261221",
+    "agente": "gpt",
+    "campagna": "pose_mae_20261221",
+    "stato": "sottomesso",
+    "job_slurm": "465623",
+    "gpu_ore_stimate": "0.0",
+    "codice_sha": "",
+    "comando": "sbatch --parsable --job-name=POSEMAE-checkout-20261221 --comment=wearusfm:POSEMAE-checkout-20261221 --account=IscrB_WearUsFM --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=2G --time=5 --no-requeue --export=ALL,CAMPAIGN=pose_mae_20261221,CAMPAIGN_SHA=480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731 --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-checkout-20261221_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-checkout-20261221_%j.out"
+  },
+  {
+    "quando": "2026-12-27T16:50:58+01:00",
+    "id": "POSEMAE-analysis-20261221",
+    "agente": "gpt",
+    "campagna": "pose_mae_20261221",
+    "stato": "prenotato",
+    "job_slurm": "",
+    "gpu_ore_stimate": "0.0",
+    "codice_sha": "480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731",
+    "comando": "sbatch --parsable --job-name=POSEMAE-analysis-20261221 --comment=wearusfm:POSEMAE-analysis-20261221 --dependency=afterok:465623 --account=IscrB_WearUsFM --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=12G --time=30 --no-requeue --export=ALL,CAMPAIGN=pose_mae_20261221,CAMPAIGN_SHA=480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/pose_mae_20261221,EXPECTED_SHA=480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731 --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-analysis-20261221_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-analysis-20261221_%j.out"
+  },
+  {
+    "quando": "2026-12-27T16:50:59+01:00",
+    "id": "POSEMAE-analysis-20261221",
+    "agente": "gpt",
+    "campagna": "pose_mae_20261221",
+    "stato": "sottomesso",
+    "job_slurm": "465627",
+    "gpu_ore_stimate": "0.0",
+    "codice_sha": "480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731",
+    "comando": "sbatch --parsable --job-name=POSEMAE-analysis-20261221 --comment=wearusfm:POSEMAE-analysis-20261221 --dependency=afterok:465623 --account=IscrB_WearUsFM --partition=lrd_all_serial --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=12G --time=30 --no-requeue --export=ALL,CAMPAIGN=pose_mae_20261221,CAMPAIGN_SHA=480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731,CODE_DIR=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/pose_mae_20261221,EXPECTED_SHA=480dbf1f5e9bf2bdd3c9f0582ec63c8c2c4ac731 --output=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-analysis-20261221_%j.out --error=/leonardo_work/IscrB_WearUsFM/wearusfm_runs/logs/POSEMAE-analysis-20261221_%j.out"
+  }
+]
