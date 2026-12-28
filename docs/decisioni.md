@@ -8549,3 +8549,9 @@ Stima di consumo del training 69,07 GPU-ore. Il massimo di prenotazione con il c
 | Stabili | 479 | 2,9516 × 10⁻⁶ | 2,1203 × 10⁻⁶ | 0,8618 × 10⁻⁶ |
 
 Le maschere modificano il contesto della maggior parte degli incrementi del campione. Questi valori sullo studente in warmup non misurano il movimento ricostruito dal teacher sui 15 utenti.
+
+## 28/12/2026 · DELTA · Ripresa da 19.618 a 49.046
+
+Il primo segmento `421898` del 27/12 è [verificato](../results/infra/backbone_delta_20261217/restart_20261226/train_start_receipt.json). Sono stati completati 19.618 aggiornamenti in 5 h 41 min 38 s di allocazione (22,78 GPU-ore e 182,20 core-ore). Il trainer riporta 1,037 s per aggiornamento e un picco di 22,90 GiB per GPU. Sono state verificate le due ricevute, le impronte dei 25 file su entrambe le radici, la release, la review indipendente, gli ingressi e le risorse.
+
+Il 28/12 alle 10:39:58 CET il submitter ha registrato [`513183`](../results/infra/backbone_delta_20261217/restart_20261226/train_resume_submission.json) per gli ultimi 29.428 aggiornamenti. Rimangono il limite pubblicato di 13 h 45 min su quattro GPU, la prenotazione di 55 GPU-ore e il deploy `654ae34e`. La stima al ritmo osservato è di circa 8 h 29 min più coda e costi di avvio e chiusura. Primo riscontro PENDING per Priority. Proseguire manualmente senza reinvio. Restano separati C0, la valutazione contro C0 a pari passo e la review del prototipo spaziale.

@@ -1,0 +1,173 @@
+{
+  "cell": "DELTA-19618",
+  "arm": "DELTA",
+  "endpoint": 19618,
+  "binding": {
+    "job": "DELTA-train-start-20261217",
+    "deploy": "654ae34e02b82d2b25b30e60c189c68fb540418b",
+    "benchmark_sha256": "3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856",
+    "initial_sha256": "f80ecdedb6b9e547da3daa2349ef471fb31dbb8cfc00544e2e592a3fef6cb067",
+    "release_sha256": "4533fadd12323355d7926e8c19cda0e211438b6d74387b33ae3a046e088b133c",
+    "parent_id": "413349",
+    "parent_sha256": "3b418da5aabd6af0d526d635f5f0ce5ef48f167eaba999106701be3ec676a856"
+  },
+  "slurm_job_id": "421898",
+  "errors": [],
+  "observations": {
+    "gates": {
+      "train-start": {
+        "status": "PASSED",
+        "phase": "train-start",
+        "steps": 19618,
+        "trainable_tensors": 272,
+        "initial_sha256": "f80ecdedb6b9e547da3daa2349ef471fb31dbb8cfc00544e2e592a3fef6cb067",
+        "layout_sha256": "b43c8dda007ae6c351f63e4d5d6d3029baa716fbf216ac912c4d7a8f44bf94d5",
+        "checkpoint_sha256": "3f85ff17e8a5c5444da24391a3e50c8ab59935f91dca9f389366e5335548830e",
+        "coverage": {
+          "complete_blocks": 18,
+          "partial_updates": 930
+        },
+        "boundary": {
+          "student": "e9c7b02f36c98474ca9d836b5b9e8f0492a1acf3ff054500009d3c37e6a01190",
+          "teacher": "dfb35e990aea343e29b84ce7195d315c93e3431f1e886ec5bf10f4aa9f694bdb"
+        },
+        "metrics_sha256": "ca414790016d6033393fcc4323e2168c53c9db09996018c01df2b5531eecaf5a",
+        "origin_sha256": "190e631f47dd04686c10aefe80514adda8f5ec137ed48aac96d2b73b22b28603",
+        "elapsed_s": 20343.999980211258,
+        "seconds_per_step": 1.0370068294531174,
+        "median_s": 0.9680030345916748,
+        "p90_s": 1.1363202571868896,
+        "peak_memory_gib": 22.903464794158936,
+        "rank_peak_gib": [
+          20.01658344268799,
+          20.439362049102783,
+          22.903464794158936,
+          20.869399547576904
+        ],
+        "channel_changes": []
+      }
+    },
+    "availability": {
+      "sessions": 18972,
+      "pose_sessions": 17074
+    },
+    "estimate": {
+      "wall_s": {
+        "checkout": 240,
+        "bench": 3600,
+        "train-start": 33300,
+        "train-resume": 49500
+      },
+      "rate": 1.2673834974274916,
+      "initial_sha256": "f80ecdedb6b9e547da3daa2349ef471fb31dbb8cfc00544e2e592a3fef6cb067",
+      "layout_sha256": "b43c8dda007ae6c351f63e4d5d6d3029baa716fbf216ac912c4d7a8f44bf94d5",
+      "train_gpu_hours_est": 69.06676779425416,
+      "reserved_gpu_hours_including_bench": 96.0
+    }
+  },
+  "files": {
+    "checkpoint.pt": {
+      "bytes": 464639106,
+      "sha256": "3f85ff17e8a5c5444da24391a3e50c8ab59935f91dca9f389366e5335548830e"
+    },
+    "summary.json": {
+      "bytes": 66054,
+      "sha256": "779f617d2376e204eb01d003f3dbf13cf73452d8042769d5deaf8b36e4e96c50"
+    },
+    "config.json": {
+      "bytes": 4822,
+      "sha256": "dbce41deb339bc5749aced6039404fa6a94baa4102b0bd0878e1e6cd6af9f85e"
+    },
+    "metrics.jsonl": {
+      "bytes": 294947683,
+      "sha256": "ca414790016d6033393fcc4323e2168c53c9db09996018c01df2b5531eecaf5a"
+    },
+    "origin_sessions.json": {
+      "bytes": 1757497,
+      "sha256": "aa837c099d43b4e52bba68b31aabc4e0d40a385c7291dffd2a0ebee600e4dc9d"
+    },
+    "fixed_eval_set.json": {
+      "bytes": 22232,
+      "sha256": "de09b6d2fe731659ce6bf22c6582cf2e5b91da4d1f91e178ca322f4ddeae155f"
+    },
+    "pose_panel_set.json": {
+      "bytes": 83267,
+      "sha256": "9529baa1432fe5b19d0b1b939833e529c73ee4dbe3addee6a32206e3771a0ad7"
+    },
+    "pose_provenance.json": {
+      "bytes": 210,
+      "sha256": "0463d2b9ac3cc49abf1667e91ff9594581dc623997a8318b1b9a457c8a03322e"
+    },
+    "fixed_eval.jsonl": {
+      "bytes": 64917,
+      "sha256": "6663fd0553f39ef7566d945b3e56db263bdc2eb5ec698e6660722bcd0fc51243"
+    },
+    "pose_panel.jsonl": {
+      "bytes": 14428945,
+      "sha256": "657be1fb3228f8e6b7e437945bd7ce0acdb253a392a19e7508fe4be0eb4d6c14"
+    },
+    "gate.train-start.json": {
+      "bytes": 1127,
+      "sha256": "c03b8453dc3a1411f408703fc94b1b328913ecf4f1cfac4a66712e5c7fee4ca1"
+    },
+    "delta.train-start.rank0.json": {
+      "bytes": 3011,
+      "sha256": "740d0c0b157942bc37f4dc6640c9f72b3de979a4fd2e7ac3658e22c206fa78b8"
+    },
+    "delta.train-start.rank1.json": {
+      "bytes": 2920,
+      "sha256": "d02e9a6df0038a6988fb8d332c3d4c33946440912028a472f1b02a58b23d443e"
+    },
+    "delta.train-start.rank2.json": {
+      "bytes": 2920,
+      "sha256": "e509f32dc5db9cff914a1c866012fc235cfe65e32048f14bf927491dc4d4a638"
+    },
+    "delta.train-start.rank3.json": {
+      "bytes": 2920,
+      "sha256": "44a612c77d72fe9ec5d34b4bd472a73f6b5d5017bee5dee8179857ec833c8d65"
+    },
+    "checkpoint_step0005000.pt": {
+      "bytes": 464859592,
+      "sha256": "7645c2507d50c648376223dde1f20b09076e3431aabbcdea25f9b40dacf33ea6"
+    },
+    "checkpoint_step0019618.pt": {
+      "bytes": 464639106,
+      "sha256": "3f85ff17e8a5c5444da24391a3e50c8ab59935f91dca9f389366e5335548830e"
+    },
+    "ddp_layout.step0005000.rank0.json": {
+      "bytes": 40575,
+      "sha256": "4d0e93bf1df890dd8e43e588ed638cfc703a23a952066d511f9125e0aeaf413e"
+    },
+    "ddp_layout.step0005000.rank1.json": {
+      "bytes": 40575,
+      "sha256": "41e5052cfba5d4626932d45552f30295b12774a8600eda2f197761f64005f4e2"
+    },
+    "ddp_layout.step0005000.rank2.json": {
+      "bytes": 40575,
+      "sha256": "124122e5004bf8f6875326b8efadf119ce6f7da7d58cd3abede923268ed87b51"
+    },
+    "ddp_layout.step0005000.rank3.json": {
+      "bytes": 40575,
+      "sha256": "adb7c260a5b2bfed66d61f1279b6f80f3136f016b3135a81ed6a9812e267ebd6"
+    },
+    "ddp_layout.step0019618.rank0.json": {
+      "bytes": 40576,
+      "sha256": "4332a2463d656057ca9c86dbdee27a80a11761671d7993b15d0d57a0e74eb546"
+    },
+    "ddp_layout.step0019618.rank1.json": {
+      "bytes": 40576,
+      "sha256": "406749cd4f02351d7a5a63d1ecc9e044201cf81e4becdc6885bdf0f8476cf300"
+    },
+    "ddp_layout.step0019618.rank2.json": {
+      "bytes": 40576,
+      "sha256": "509e5f8727d0a6428b477df678663d4320e0d953d64de35cef9c7b75f8996fb3"
+    },
+    "ddp_layout.step0019618.rank3.json": {
+      "bytes": 40576,
+      "sha256": "7ea960bf87b93b757b3fabcad9e014591bd0d0bf904f2e1299742310c65a1514"
+    }
+  },
+  "status": "PASSED",
+  "archive_copy_verify_s": 5.080405325978063,
+  "slurm_walltime_notice": false
+}
