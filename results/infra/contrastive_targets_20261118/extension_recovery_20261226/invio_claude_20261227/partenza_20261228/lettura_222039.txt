@@ -1,0 +1,133 @@
+--- Leonardo
+28/12 22:20:39
+== coda
+513183|DELTA-train-resume-20261217|PENDING|Priority|inizio N/A|corre da 0:00|limite 13:45:00|
+474339|CONTRAST-REC-C0-39237-20261226|RUNNING|None|inizio 2026-12-28T19:16:36|corre da 3:04:04|limite 19:10:00|lrdn0704
+== sacct
+474339|RUNNING|0:0|2026-12-27T19:43:38|2026-12-28T19:16:36|Unknown|03:04:04|lrdn0704
+513183|PENDING|0:0|2026-12-28T10:39:58|Unknown|Unknown|00:00:00|None assigned
+== file del job
+ Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+ WorkDir=/leonardo/home/userexternal/sbenatti
+ StdErr=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/CONTRAST-REC-C0-39237-20261226_474339.err
+ StdOut=/leonardo_scratch/large/userexternal/sbenatti/wearusfm_runs/CONTRAST-REC-C0-39237-20261226_474339.out
+== cartella di controllo
+total 92
+drwxr-xr-x. 2 sbenatti interactive  4096 28/12_19:21:27 .
+drwxr-xr-x. 3 sbenatti interactive  4096 28/12_19:17:03 ..
+-rw-r--r--. 1 sbenatti interactive   103 28/12_19:17:03 allocation.json
+-rw-r--r--. 1 sbenatti interactive  5316 28/12_19:21:27 C0.39237.config.json
+-rw-r--r--. 1 sbenatti interactive 54993 28/12_19:21:26 input_check.json
+-rw-r--r--. 1 sbenatti interactive 10470 28/12_22:16:28 progress.jsonl
+-rw-r--r--. 1 sbenatti interactive  1978 28/12_19:21:27 release.json
+== allocation.json
+{
+  "slurm_job_id": "474339",
+  "cell": "C0-39237",
+  "campaign": "contrastive-c0-recovery-20261226"
+}
+
+== input_check.json
+{
+  "sessions": 18972,
+  "pose_sessions": 17074,
+  "arrays": 53120,
+  "sessions_by_dataset": {
+    "camargo2021": 17,
+    "capgmyo": 14,
+    "csl_hdemg": 20,
+    "emg2pose": 17074,
+    "emg2qwerty": 1035,
+    "grabmyo": 102,
+    "hyser": 192,
+    "ninapro_db10": 36,
+    "ninapro_db2": 32,
+    "ninapro_db3": 8,
+    "ninapro_db4": 10,
+    "ninapro_db5": 10,
+    "ninapro_db6": 80,
+    "ninapro_db7": 22,
+    "ninapro_db8": 12,
+    "putemg": 210,
+    "zhang2026": 98
+  },
+  "inputs_sha256": {
+    "manifest": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+    "scales": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+    "window_seconds": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+    "pose_stats": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e"
+  },
+  "metadata_and_header_inventory_sha256": "3786138ba483e1c52a36f213aeff7f69b454c61a6b50e434d69d41d4520f561f",
+  "sampling": {
+    "method": "lowest_session_sha256_per_dataset",
+    "limit": 3,
+    "chunk_bytes": 65536,
+    "sessions": [
+      {
+        "dataset": "camargo2021",
+        "session_sha256": "28a1d214e790a03b383753744aab7569226dc4c3bcdcdcf2df88adeb865a6ee8",
+        "arrays": [
+          {
+            "ranges": [
+              [
+                0,
+                65536
+              ],
+              [
+                37821785,
+                65536
+              ],
+              [
+                75643570,
+                65536
+              ]
+            ],
+            "payload_sample_sha256": "d69ef4321d543079afe0af7c2b09a009050b6f5d9d03b606a7935850805a59c1",
+            "read_s": 0.11257224797736853,
+            "name": "data_int16.npy",
+            "version": [
+              1,
+              0
+            ],
+            "dtype": "<i
+== release.json
+{
+  "campaign": "contrastive-extension-20261216",
+  "stage": "training",
+  "phase": "resume",
+  "endpoint": 39237,
+  "arm": "C0",
+  "status": "APPROVED_FOR_TRAINING",
+  "ddp_resume_policy": "neutral_backward_v1",
+  "world_size": 4,
+  "workers_per_rank": 6,
+  "review_pin": "e0b93111ddb23f11191ba0d61e37b3a937cdebf9",
+  "deployment_commit": "a18fe524e3d2d3c41497c6055db9ae61dbd884b5",
+  "source_sha256": "3227df877ac9028b27822985e0bc2d713ec4c0656377d07bf35cdfbcfff55151",
+  "inputs": {
+    "manifest": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+    "scales": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+    "window_seconds": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+    "pose_stats": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e"
+  },
+  "audit_sha256": "eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3",
+  "audit_sacct": {
+    "path": "results/infra/contrastive_targets_20261118/audit_execution_20261120/audit_accounting.json",
+    "sha256": "594d72932f2ca15440ee4bf1255a0abe035467933703efcd23309a6e14a32726",
+    "bytes": 516
+  },
+  "cohort_sha256": "2e611964c76c6f8e7622a89ecb407c1175ec31502e77b2a64d66efb5236b9c3a",
+  "calibration_sha256": "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532",
+  "config_sha256": "3509edd22e0971cb84004edaa4760eb8e9130feb0e4dc341c08d5c7a18bd2b70",
+  "preparation_s": 266,
+  "time_limit_s": 68434,
+  "measured_budget_sha256": "e4e54c0cb5b29e3ece2fde18bc9021c14c191a0a6c438a303db636da29aa10c6",
+  "parent_slurm_job_id": "67014911",
+  "resume_checkpoint_sha256": "19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58",
+  "resume_summary_sha256": "59e7f58b95db3df3d2c4b0fd6d42b3eb404ea7a1976708cea3e16ebad4dba627",
+  "recovery_ca
+== progress.jsonl
+37
+{"event": "heartbeat", "phase": "train", "elapsed_s": 9901.133, "last_observed_step": 29178, "updates": 9560, "silence_s": 10.0, "remaining_s": 58532.867, "seconds_per_update": 1.0356833895688358, "eta_s": 10417.939215672919, "read_error": null, "alarm_count": 0, "advisory_only": true}
+{"event": "heartbeat", "phase": "train", "elapsed_s": 10201.166, "last_observed_step": 29483, "updates": 9865, "silence_s": 10.0, "remaining_s": 58232.834, "seconds_per_update": 1.0340766090293025, "eta_s": 10086.383244471817, "read_error": null, "alarm_count": 0, "advisory_only": true}
+{"event": "heartbeat", "phase": "train", "elapsed_s": 10501.201, "last_observed_step": 29766, "updates": 10148, "silence_s": 10.0, "remaining_s": 57932.799, "seconds_per_update": 1.0348049523386882, "eta_s": 9800.637703599716, "read_error": null, "alarm_count": 0, "advisory_only": true}

@@ -6713,6 +6713,23 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
   legge lo stato ogni 10 minuti; dopo le 04:28 del 28/12 serve il rinnovo del certificato da parte di Simone.
 - **Prove.** `results/infra/contrastive_targets_20261118/extension_recovery_20261226/invio_claude_20261227/`.
 
+### Claude «0- leggi le tabelline», 28/12/2026 ore 23:06 — linea 3: recupero C0 partito, riprende da 19.618 (job 474339)
+
+- **Partenza.** Job 474339 `RUNNING` dalle 19:16:36 del 28/12 sul nodo lrdn0704, dopo 23 h 33 in coda. Limite 19 h 10, cioè le 14:26:36
+  del 29/12.
+- **Ingressi.** `input_check.json` scritto alle 19:21:26, meno di 5 minuti dopo l'avvio: 18.972 sessioni, 17.074 con posa, 53.120 array,
+  scansione 249,4 s. Gli SHA di manifest, scale, finestre e statistiche della posa coincidono con quelli di `release.json`.
+- **Ripresa.** Il log dice «ripresa dal passo 19618»; il monitor parte da 19.618 con zero aggiornamenti; layout DDP e ricevuta di
+  riscaldamento del passo 19.619 ci sono per tutti e quattro i rank (19:22:46-47).
+- **Andamento.** Alle 22:16:28 passo 29.766, 1,035 s per passo; alle 22:20 il log arriva a 30.000. Le 37 righe del monitor hanno tutte
+  zero allarmi. Stima: passo 33.416, dove 110748 si era fermato, verso le 23:20; passo 39.237 verso le 01:00 del 29/12, poi verifiche
+  finali e archivio su WORK.
+- **DELTA (GPT).** 513183 alle 22:20 era ancora in attesa.
+- **Storage: gli scambi restano fermi** finché 474339 è in esecuzione.
+- **Prossimi controlli.** A fine corsa: esito in `sacct`, ricevuta, `first_update.json`, archivio su WORK e copia a mano dei file che
+  l'archivio non prende. Serve il rinnovo del certificato da parte di Simone.
+- **Prove.** `results/infra/contrastive_targets_20261118/extension_recovery_20261226/invio_claude_20261227/partenza_20261228/` (due
+  letture, tolte le righe sul certificato).
 
 ## 2) Problemi trovati
 
@@ -10228,3 +10245,13 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
 
 - Una mia lettura cercava i nove collegamenti dello storage fra i dati processati, dove non sono. Rifatta al posto giusto
   (`wearusfm_runs/results`) prima dell'invio GPU: nove su nove, con le date del 06/11 e del 02/12.
+
+### Claude «0- leggi le tabelline», 28/12/2026 ore 23:06 — linea 3: due controlli di C0 arrivati tardi, nessun problema sul training
+
+- **Partenza vista in ritardo.** Il Mac è stato chiuso alle 16:44:57 e da allora si risveglia per pochi secondi ogni quarto d'ora circa:
+  la sentinella ha visto l'avvio delle 19:16 solo alle 22:05. Il controllo degli ingressi entro 45 minuti è quindi verificato a
+  posteriori, dall'ora del file.
+- **`first-update` non eseguito.** Il certificato è scaduto alle 22:35:25 e il tentativo delle 22:36:24 è stato rifiutato. La ripresa dal
+  passo giusto poggia per ora su log, monitor e ricevute dei rank. Il job ripete la stessa verifica alla chiusura (`c0_recovery.py`,
+  `execute`) e, se non passa, non chiude in `PASSED`.
+- **Fino al rinnovo non c'è nessuna lettura.** Il training non ne dipende. Nessuna richiesta a GPT.
