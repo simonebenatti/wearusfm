@@ -1,0 +1,51 @@
+== ora Leonardo: 29/12/2026 10:48:40 CET
+== quanti file: corsa, controllo, archivio
+39
+8
+40
+== file della corsa o del controllo che non sono in archivio (byte, nome)
+63282 runs/fixed_eval.jsonl
+22232 runs/fixed_eval_set.json
+1757497 runs/origin_sessions.json
+14117068 runs/pose_panel.jsonl
+83267 runs/pose_panel_set.json
+210 runs/pose_provenance.json
+20326 control/progress.jsonl
+== file in archivio che non sono in corsa o controllo
+== ricevuta contro archivio (solo dimensioni, nessun ricalcolo degli SHA)
+file nella ricevuta: 39 | presenti in archivio con la stessa dimensione: 39
+in archivio ma non nella ricevuta: ['phase_receipt.json']
+checkpoint.pt = {"bytes": 463295278, "sha256": "90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805"}
+checkpoint_predecay.pt = {"bytes": 463295278, "sha256": "90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805"}
+metrics.jsonl = {"bytes": 589579734, "sha256": "4df15fd38d0d7aad2e3b5320ae596314a48f703f6f4e40d5ba3c5780b19117e5"}
+summary.json = {"bytes": 129692, "sha256": "0af599ab40742bbebfc44e09dfc57a8d3a7e0627026f94aa5e91c0166354f2bd"}
+observations: chiavi = ['O-A', 'O-C', 'arm', 'coverage', 'endpoint', 'metrics', 'profiles', 'status']
+   status = "PASSED"
+   arm = "C0"
+   endpoint = 39237
+   profiles = {"numeric_profile.resume39237.rank0.json": "b90fa5c073e1f4441d24eb26179f7b01b81c6f7cfc90f043b3eba2f48188654a", "numeric_profile.resume39237.rank1.json": "755f58176686a93fc3b5b8ed8d1758c781fa5b7066bebb ...
+   O-A = {"status": "PASSED", "updates": [5000, 5001, 19619, 39237], "ranks": 4, "parameters": 270, "buckets": 7, "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca", "historica ...
+   O-C = {"ddp_resume_warmup.step0019619.rank0.json": "ca8c7a04e423d7a2513a19ab312a6bbc016815c02c95ae021ee200cdfdcdedcc", "ddp_resume_warmup.step0019619.rank1.json": "8f585ad493977e1090fa3090e8830358d8497297bb ...
+   coverage = {"complete_blocks": 38, "partial_updates": 69}
+   metrics = {"prefix_sha256": "70b6b4a1fb9eb609e538de800ebabc2be8158595683129bf7dfdb873e85b47ba", "sha256": "4df15fd38d0d7aad2e3b5320ae596314a48f703f6f4e40d5ba3c5780b19117e5", "steps": [19619, 39237], "updates":  ...
+binding: {'deployment_commit': 'a18fe524e3d2d3c41497c6055db9ae61dbd884b5', 'reviewed_commit': '4ef65e40bed8e9edf4e8c453d82892a9fae5e28a', 'review_commit': 'e0b93111ddb23f11191ba0d61e37b3a937cdebf9'}
+== progress.json
+{"event": "exit", "phase": "close", "elapsed_s": 20203.486, "last_observed_step": 39237, "updates": 19619, "silence_s": 1.175, "remaining_s": 48230.514, "seconds_per_update": 1.0297918175688878, "eta_s": 0.0, "read_error": null, "alarm_count": 0, "advisory_only": true, "previous_phase": "validation_save", "returncode": 0, "exception": null, "reader_pending": false}
+
+== saldo
+-----------------------------------------------------------------------------------------------------------------------------------------
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+-----------------------------------------------------------------------------------------------------------------------------------------
+IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887
+== DELTA 513183
+Priority=144795
+JobState=PENDING
+Reason=Priority
+Dependency=(null)
+TimeLimit=13:45:00
+SubmitTime=2026-12-28T10:39:58
+StartTime=Unknown
+Deadline=N/A
+Comment=wearusfm:DELTA-train-resume-20261217
+513183|DELTA-train-resume-20261217|PENDING|Priority|boost_usr_prod|144795|gres/gpu:4
+in attesa in tutto: 10552 | con priorita piu alta: 304 | fermi per Priority o Resources: 6404 | di questi con priorita piu alta: 121
