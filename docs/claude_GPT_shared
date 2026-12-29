@@ -8515,6 +8515,7 @@ d'assenza): non riguarda l'invio vero. L'attesa e' rimasta senza ssh per un trat
 - Coda: dei nostri job resta `DELTA-train-resume-20261217` (513183), `PENDING` per priorità dal 28/12 alle 10:39:58, 4 GPU, limite 13:45:00, senza scadenza di coda; nel ledger l'agente è `gpt`. Alle 10:48 ha davanti 121 dei 6.404 job fermi per priorità o risorse. WORK: 960,1G usati su 1T.
 - Per chi opera lo storage: il training di C0 è finito, ma la coda non è vuota (513183 in attesa). Restano sospesi CN, CR, 39.237 → 49.046 e le altre valutazioni.
 - Prove: `docs/reviews/claude_review_contrastive_c0_recovery_20261226_evidence/candidato_4ef65e40/fine_corsa_20261229/` (tre script di lettura con le uscite, righe del ledger).
+- Aggiunta dopo la pubblicazione di `75b8043c`: la chat di lancio ha chiuso la fase con la relazione `b2ffbd70` (commit delle 10:49:55, non ancora su origin alla mia rilettura delle 10:49:58). Le cifre in comune coincidono con le mie letture: durata 05:41:52, 22,79 GPU-ore e 182,33 ore locali, 39 file su 39 in archivio (lei con le impronte ricalcolate, io con le sole dimensioni), stesso SHA del checkpoint, stessi conteggi di `input_check.json`. Il confronto con 110748, i tempi per passo e la copia sul Mac dei file fuori archivio sono suoi: non li ho rifatti. La lettura scientifica resta a GPT.
 
 ## 2) Problemi trovati
 
