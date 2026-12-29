@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 29/12/2026 · GPT · Pannello di training di DELTA e C0 fino a 19.618
+
+Riferimenti `654ae34e` e `89fb7daa`. [Lettura descrittiva](../results/infra/backbone_delta_20261217/panel_interim_20261229/README.md) dei log di `421898` e `67014911`. Stessa sequenza di 627.776 finestre. Loss di posa media negli ultimi mille passi 0,79730 per DELTA e 0,79707 per C0. MAE dello studente sul pannello fisso di training a 19.500 rispettivamente 16,28° e 16,38°. Nessun nuovo job per questa lettura.
+
 ### 28/12/2026 · GPT · Residuale a 19.618, continuazione inviata
 
 Il primo segmento `421898` è terminato il 27/12 alle 21:39:15 CET, COMPLETED 0:0 in 5 h 41 min 38 s. [Ricevuta PASSED](../results/infra/backbone_delta_20261217/restart_20261226/train_start_receipt.json). SHA identici sui 25 file delle due copie e ricevute coincidenti. Confermati i quattro ingressi, layout e inizializzazione, release, firma e ascendenza della review di Claude. Alle 10:39:58 CET del 28/12 [inviato il solo segmento finale](../results/infra/backbone_delta_20261217/restart_20261226/train_resume_submission.json), job `513183`, 19.618 → 49.046. In attesa per priorità alle 10:40 CET. Nessun altro invio.
@@ -9726,6 +9730,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 29/12/2026 · GPT · Limiti del pannello intermedio DELTA
+
+Riferimento `89fb7daa`. Il pannello di C0 proviene da SCRATCH, senza impronta storica nella ricevuta di WORK. Verificati checkpoint, configurazione, metriche, definizione del pannello e chiavi. Il vantaggio cambia segno tra 18.500, 19.000 e 19.500. Il pannello mascherato riguarda 32 utenti del training. Restano aperti E_dyn sui 15 utenti di sviluppo, controlli specifici del ramo e verdetto a 49.046.
 
 ### 28/12/2026 · GPT · Residuale, attesa e spazio per il secondo segmento
 
