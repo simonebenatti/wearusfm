@@ -29,13 +29,19 @@ def save_json(path, data):
 
 @pytest.fixture
 def checkpoint(tmp_path):
+    return make_checkpoint(tmp_path)
+
+
+def make_checkpoint(tmp_path, delta=None):
     cfg = replace(R.sanity_config(), max_steps=5000, model=FMConfig(dim=16, n_heads=4, k_latents=4,
                   local_layers=1, backbone_layers=1, decoder_layers=1, muscle_dropout=0., pose_head=True,
-                  window_ms=100., tokenizer_activation="gelu"))
+                  window_ms=100., tokenizer_activation="gelu", temporal_delta=delta is True))
     model = WearUsFM(cfg.model)
     # A deliberately saved gain unlike constructor initialization proves restore.
     model.tokenizer.fe_gain.fill_(3.125)
     config = R.config_to_dict(cfg)
+    if delta is not None:
+        config["model"]["temporal_delta"] = delta
     signature = {"manifest_sha256": "d" * 64, "scales_sha256": "e" * 64, "loader": config["loader"]}
     state = {"step": 5000, "config": config, "teacher": model.state_dict(), "pose_stats_sha256": STATS, "data_signature": signature}
     cp = tmp_path / "checkpoint_step0005000.pt"
@@ -64,6 +70,32 @@ def test_actual_gelu_checkpoint_load_restores_saved_gain_and_preserves_source(ch
     assert got["model_config"]["tokenizer_activation"] == "gelu"
     assert got["model_config"]["window_ms"] == 100.
     assert before == E.P.file_identity(checkpoint[0]["path"])
+
+
+@pytest.mark.parametrize("delta", [None, False, True])
+def test_delta_config_load_and_exact_arm(tmp_path, delta):
+    # None denotes an old checkpoint where this field did not exist.
+    p, saved, signature, _, _ = make_checkpoint(tmp_path, delta)
+    expected = copy.deepcopy(saved)
+    if delta is False:
+        expected["model"].pop("temporal_delta")
+    before = {name: Path(p[name]).read_bytes() for name in ("config_path", "receipt_path")}
+    receipt = E.validate_checkpoint(p, expected, "T100-G", 5000, STATS, signature)
+    assert receipt["model_config"] == expected["model"]
+    assert before == {name: Path(p[name]).read_bytes() for name in before}
+    assert E.R.sha256_file(p["path"]) == p["sha256"]
+    expected["model"]["temporal_delta"] = not bool(delta)
+    with pytest.raises(ValueError, match="source config"):
+        E.validate_checkpoint(p, expected, "T100-G", 5000, STATS, signature)
+
+
+@pytest.mark.parametrize("bad", [0, 1, None, "false"])
+def test_malformed_delta_is_not_a_legacy_default(checkpoint, bad):
+    p, saved, signature, _, _ = checkpoint
+    expected = copy.deepcopy(saved)
+    expected["model"]["temporal_delta"] = bad
+    with pytest.raises(ValueError, match="temporal_delta"):
+        E.validate_checkpoint(p, expected, "T100-G", 5000, STATS, signature)
 
 
 @pytest.mark.parametrize("corruption", ["step", "config", "signature", "stats", "missing_weight", "nan", "receipt", "sha", "STOP"])

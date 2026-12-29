@@ -1,7 +1,7 @@
 """Provenance and execution gates for the reviewed long-dose evaluation only."""
 from __future__ import annotations
 
-from dataclasses import asdict, replace
+from dataclasses import replace
 import gc
 import hashlib
 import json
@@ -18,6 +18,7 @@ import tokenizer_train as T
 import tokenizer_evaluation as E
 import train_jepa as J
 from wearusfm.harness import fm_features as FF
+from wearusfm.harness.checkpoint_config import loaded_model_fields
 from wearusfm.training.pairing import state_sha256
 
 PROTOCOL = 'consolidation-long-evaluation-20261105-v1'
@@ -178,7 +179,7 @@ def load_teacher(ctx, step, device='cpu'):
             torch.equal(v.detach().cpu(), teacher[k]) for k, v in actual.items()), 'teacher tensors/gain not restored exactly')
     del state, teacher, actual
     gc.collect()
-    require(canonical(asdict(model.cfg)) == T.R.config_to_dict(cfg)['model'], 'loaded teacher config differs')
+    require(loaded_model_fields(model.cfg) == T.R.config_to_dict(cfg)['model'], 'loaded teacher config differs')
     require(model.tokenizer.tokenizer_activation == 'gelu' and model.tokenizer.window_s == .1,
             'loaded tokenizer differs')
     require(np.isfinite(float(model.tokenizer.fe_gain)) and float(model.tokenizer.fe_gain) > 0, 'invalid restored gain')

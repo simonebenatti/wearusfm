@@ -20,6 +20,7 @@ RUNS = old.SCRATCH / "wearusfm_runs/backbone_delta_20261217"
 ARCHIVE = old.WORK / "wearusfm_runs/archive/backbone_delta_20261217"
 RELEASE = ROOT / "results/infra/backbone_delta_20261217/training_release.json"
 PREPARER = "/Users/simonebenatti/dev/wearusfm/scripts/mac_launcher_command.py"
+REVIEW_REF = "refs/remotes/origin/claude/scaling-49046-ops-20261123"
 PARENT = {"checkout": None, "bench": "checkout", "train-start": "bench", "train-resume": "train-start"}
 PHASES = {"bench": ("bench-start", "bench-resume"), "train-start": ("train-start",),
           "train-resume": ("train-resume",)}
@@ -97,9 +98,19 @@ def prerequisites(cell, sha, accounting, ledger):
 
 
 def check_review(sha, ref):
-    if not ref or not re.fullmatch(r"[a-f0-9]{40}:docs/[^:]+", ref):
+    """The operator refreshes origin before each phase. Check one local snapshot of Claude's branch."""
+    if not ref or not re.fullmatch(r"[a-f0-9]{40}:docs/reviews/[A-Za-z0-9_][A-Za-z0-9_.-]*\.md", ref):
         raise ValueError("Claude 2 review commit and document required before any job")
-    verdict = subprocess.check_output(["git", "show", ref], cwd=ROOT)
+    review, path = ref.split(":")
+    try:
+        tip = subprocess.check_output(["git", "rev-parse", "--verify", REVIEW_REF + "^{commit}"], cwd=ROOT).decode().strip()
+        subprocess.check_output(["git", "merge-base", "--is-ancestor", review, tip], cwd=ROOT)
+        verdict = subprocess.check_output(["git", "cat-file", "blob", ref], cwd=ROOT)
+        current = subprocess.check_output(["git", "cat-file", "blob", f"{tip}:{path}"], cwd=ROOT)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("review or its ancestry cannot be verified on " + REVIEW_REF) from exc
+    if current != verdict:
+        raise ValueError("Claude 2 review changed or was withdrawn on " + REVIEW_REF)
     if f"APPROVED {sha}".encode() not in verdict.splitlines():
         raise ValueError("approval for this deployment is missing")
 

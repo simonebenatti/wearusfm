@@ -17,6 +17,7 @@ import sys
 
 import torch
 
+from wearusfm.harness.checkpoint_config import recipe_fields
 from wearusfm.training import run as R
 from wearusfm.training.pairing import state_sha256
 
@@ -88,8 +89,9 @@ def checkpoint_identity(path, cfg, step, data_signature):
     before = P.file_identity(path)
     state = torch.load(path, map_location="cpu", weights_only=False)
     require(state.get("step") == step, "wrong checkpoint step")
-    # Checkpoint di prima del 18/11 senza i due campi dei target = 25/50; nessun altro campo viene completato.
-    require(R.with_legacy_target_windows(state.get("config") or {}) == R.config_to_dict(cfg), "checkpoint configuration mismatch")
+    # Legacy targets are 25/50. Only an explicitly disabled residual may be omitted.
+    saved = R.with_legacy_target_windows(state.get("config") or {})
+    require(recipe_fields(saved) == R.config_to_dict(cfg), "checkpoint configuration mismatch")
     require(state.get("world_size") == 4, "checkpoint world size mismatch")
     require(state.get("stream") == {"num_workers": 6, "segment": cfg.stream_segment, "world_size": 4}, "checkpoint stream mismatch")
     validate_rng(state.get("rank_rng"))

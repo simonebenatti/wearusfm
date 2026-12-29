@@ -48,6 +48,20 @@ def test_initial_state_not_learned_state_rng_restored_and_frozen(tmp_path):
     assert state_sha256(torch.load(path, weights_only=False)["teacher"]) != initial
 
 
+def test_historical_schema_can_omit_only_the_residual(tmp_path):
+    path, _, initial = _reference(tmp_path)
+    state = torch.load(path, weights_only=False)
+    cfg = state["config"]["model"]
+    del cfg["temporal_delta"]
+    torch.save(state, path)
+    model, original = initial_teacher(path, reference_sha256=sha256_file(path), seed=0, initial_sha256=initial)
+    assert not model.cfg.temporal_delta and original["model"] == cfg
+    del cfg["pose_head"]
+    torch.save(state, path)
+    with pytest.raises(ValueError, match="schema"):
+        initial_teacher(path, reference_sha256=sha256_file(path), seed=0, initial_sha256=initial)
+
+
 @pytest.mark.parametrize("drift", ["file", "seed", "initial", "buffer", "schema"])
 def test_reconstruction_rejects_drift(tmp_path, drift):
     path, checksum, initial = _reference(tmp_path)

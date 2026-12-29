@@ -8,6 +8,7 @@ import time
 
 import pytest
 import torch
+from frozen_campaign_support import archive
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from release import contrastive_extension_jobs as jobs
@@ -16,10 +17,45 @@ from release.contrastive_long_binding import git
 from test_contrastive_extension_recipe import make_parent
 
 SHA = "a" * 40
+EXTENSION_COMMIT = "d4972eebb0f58533d9be9bb494189d6d933c1bbe"
 
 
-def test_seven_allocations_and_sources_match_frozen_estimate():
-    assert jobs.verify_sources() != jobs.sources.RELEASE_SOURCE
+@pytest.fixture(scope="module")
+def extension_tree(tmp_path_factory):
+    return archive(tmp_path_factory.mktemp("extension"), EXTENSION_COMMIT,
+                   "src", "scripts", binding.AREA / "inventory.json")
+
+
+@pytest.fixture
+def extension_sources(extension_tree, monkeypatch):
+    # Replay the actual signed bytes. Leave verify_sources(), the pinned inventory,
+    # the budget and all parent/recipe validation on the production code path.
+    assert (extension_tree / binding.AREA / "inventory.json").read_bytes() == jobs.INVENTORY.read_bytes()
+    monkeypatch.setattr(jobs, "ROOT", extension_tree)
+    monkeypatch.setattr(jobs.sources, "ROOT", extension_tree)
+
+
+def test_extension_rejects_live_backbone_changes():
+    assert jobs.inventory()["current"]["source_sha256"] != jobs.read(jobs.INVENTORY)["current"]["source_sha256"]
+    with pytest.raises(ValueError, match="inventory changed"):
+        jobs.verify_sources()
+
+
+def test_extension_rejects_altered_pin(extension_sources, tmp_path, monkeypatch):
+    jobs.verify_sources()
+    altered = jobs.read(jobs.INVENTORY)
+    altered["current"]["files"]["src/wearusfm/model/backbone.py"] = "0" * 64
+    copy = tmp_path / "inventory.json"
+    jobs.write(copy, altered)
+    monkeypatch.setattr(jobs, "INVENTORY", copy)
+    with pytest.raises(ValueError, match="inventory changed"):
+        jobs.verify_sources()
+
+
+def test_seven_allocations_and_sources_match_frozen_estimate(extension_sources):
+    observed = jobs.verify_sources()
+    assert observed == jobs.read(jobs.INVENTORY)["current"]["source_sha256"]
+    assert observed != jobs.sources.RELEASE_SOURCE
     data = jobs.budget()
     assert data["envelope"] == {"gpu_h": 197.066667, "core_h": 1577.2}
     assert [jobs.allocation(cell) for cell in jobs.CELLS] == [39300, 19800, 39000, 19800, 38100, 19200]
@@ -167,7 +203,7 @@ def test_first_real_update_required_at_both_boundaries(tmp_path, end, lead, next
 
 
 @pytest.mark.parametrize("cell", list(jobs.CELLS))
-def test_release_and_immutable_staging(tmp_path, monkeypatch, cell):
+def test_release_and_immutable_staging(tmp_path, monkeypatch, cell, extension_sources):
     arm, end = jobs.CELLS[cell]
     start = jobs.PARENTS[end]
     directory = parents(tmp_path)
