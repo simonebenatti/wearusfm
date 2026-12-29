@@ -1,0 +1,230 @@
+{
+  "scope": "contrastive-finish-20261229",
+  "snapshot": "2026-12-29",
+  "source_sha256": {
+    "extension_49046_20261216/estimate.json": "513494994216da14a53f558bf21b4df34497a67cc1c65d9b940dc4795d116039",
+    "training_proposal_20261202/estimate.json": "0880c156947e2e364a9604d37a556af1c3df2364b5140b125748e611fce04b46",
+    "c0_recovery_20261226/estimate.json": "e4e54c0cb5b29e3ece2fde18bc9021c14c191a0a6c438a303db636da29aa10c6",
+    "c0_recovery_20261226/original_binding.json": "afb5457fa46322292fa03aadd1d190acefc633ae48ad782127b74c4866df70cd",
+    "finish_49046_20261229/parents/C0-39237.json": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6"
+  },
+  "history": {
+    "C0": {
+      "cell": "C0-39237",
+      "job": 474339,
+      "accounting": "COMPLETED 0:0",
+      "elapsed_s": 20512,
+      "updates": 19619,
+      "elapsed_s_per_update": 1.045517100769662,
+      "receipt_sha256": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6",
+      "accounting_source": "b2ffbd70cbac7bf6f851f88ed0868de8f4838dfe:results/infra/contrastive_targets_20261118/extension_recovery_20261226/esito_claude_20261229/letture/contabilita.txt"
+    },
+    "CN": {
+      "cell": "CN-19618",
+      "job": 21714,
+      "accounting": "COMPLETED 0:0",
+      "elapsed_s": 16435,
+      "updates": 14618,
+      "elapsed_s_per_update": 1.1242988096866877,
+      "receipt_sha256": "8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c",
+      "accounting_source": "e3edaf5db04cc7b6e8d8e15c8eb6ecfcc630bc6c:docs/claude_GPT_shared"
+    },
+    "CR": {
+      "cell": "CR-19618",
+      "job": 21716,
+      "accounting": "COMPLETED 0:0",
+      "elapsed_s": 17118,
+      "updates": 14618,
+      "elapsed_s_per_update": 1.1710220276371597,
+      "receipt_sha256": "75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20",
+      "accounting_source": "e3edaf5db04cc7b6e8d8e15c8eb6ecfcc630bc6c:docs/claude_GPT_shared"
+    }
+  },
+  "prior_extension": {
+    "failed_job": 110748,
+    "failed_elapsed_s": 33174,
+    "failed_checkout": 110551,
+    "failed_checkout_elapsed_s": 46,
+    "recovery_job": 474339,
+    "recovery_elapsed_s": 20512,
+    "recovery_checkout": 474182,
+    "recovery_checkout_elapsed_s": 19,
+    "accounting_source": "b2ffbd70cbac7bf6f851f88ed0868de8f4838dfe:results/infra/contrastive_targets_20261118/extension_recovery_20261226/esito_claude_20261229/letture/contabilita.txt",
+    "consumed": {
+      "gpu_h": 59.651111,
+      "core_h": 477.281111
+    },
+    "requested": {
+      "gpu_h": 120.333333,
+      "core_h": 963.2
+    },
+    "consumed_plus_new_request": {
+      "gpu_h": 210.651111,
+      "core_h": 1685.547778
+    },
+    "all_requests_including_new": {
+      "gpu_h": 271.333333,
+      "core_h": 2171.466667
+    }
+  },
+  "checkout": {
+    "wall_s": 240,
+    "cpu": 4,
+    "mem_gib": 2,
+    "deadline": "2027-01-03T23:30:00"
+  },
+  "cells": {
+    "C0-49046": {
+      "start": 39237,
+      "end": 49046,
+      "updates": 9809,
+      "reference": "C0-39237",
+      "observed_s_per_update": 1.045517100769662,
+      "benchmark_s_per_update": 1.3230032784243424,
+      "projection_s": 10255.477,
+      "projection": {
+        "gpu_h": 11.394975,
+        "core_h": 91.159798
+      },
+      "minimum_trainer_s": 12978,
+      "wall_s": 19800,
+      "trainer_limit_s": 19500,
+      "requested": {
+        "gpu_h": 22.0,
+        "core_h": 176.0
+      },
+      "deadline": "2027-01-05T23:30:00",
+      "slow_projection_s": 22805.338,
+      "slow_exceeds_trainer_limit_before_preparation": true
+    },
+    "CN-39237": {
+      "start": 19618,
+      "end": 39237,
+      "updates": 19619,
+      "reference": "CN-19618",
+      "observed_s_per_update": 1.1242988096866877,
+      "benchmark_s_per_update": 1.3073538930879698,
+      "projection_s": 22057.618,
+      "projection": {
+        "gpu_h": 24.508465,
+        "core_h": 196.067719
+      },
+      "minimum_trainer_s": 25649,
+      "wall_s": 39000,
+      "trainer_limit_s": 38700,
+      "requested": {
+        "gpu_h": 43.333333,
+        "core_h": 346.666667
+      },
+      "deadline": "2027-01-04T23:30:00",
+      "slow_projection_s": 45613.001,
+      "slow_exceeds_trainer_limit_before_preparation": true
+    },
+    "CR-39237": {
+      "start": 19618,
+      "end": 39237,
+      "updates": 19619,
+      "reference": "CR-19618",
+      "observed_s_per_update": 1.1710220276371597,
+      "benchmark_s_per_update": 1.2810034507678614,
+      "projection_s": 22974.281,
+      "projection": {
+        "gpu_h": 25.526979,
+        "core_h": 204.215833
+      },
+      "minimum_trainer_s": 25133,
+      "wall_s": 38100,
+      "trainer_limit_s": 37800,
+      "requested": {
+        "gpu_h": 42.333333,
+        "core_h": 338.666667
+      },
+      "deadline": "2027-01-04T23:30:00",
+      "slow_projection_s": 45613.001,
+      "slow_exceeds_trainer_limit_before_preparation": true
+    },
+    "CN-49046": {
+      "start": 39237,
+      "end": 49046,
+      "updates": 9809,
+      "reference": "CN-19618",
+      "observed_s_per_update": 1.1242988096866877,
+      "benchmark_s_per_update": 1.3073538930879698,
+      "projection_s": 11028.247,
+      "projection": {
+        "gpu_h": 12.253608,
+        "core_h": 98.028862
+      },
+      "minimum_trainer_s": 12824,
+      "wall_s": 19800,
+      "trainer_limit_s": 19500,
+      "requested": {
+        "gpu_h": 22.0,
+        "core_h": 176.0
+      },
+      "deadline": "2027-01-05T23:30:00",
+      "slow_projection_s": 22805.338,
+      "slow_exceeds_trainer_limit_before_preparation": true
+    },
+    "CR-49046": {
+      "start": 39237,
+      "end": 49046,
+      "updates": 9809,
+      "reference": "CR-19618",
+      "observed_s_per_update": 1.1710220276371597,
+      "benchmark_s_per_update": 1.2810034507678614,
+      "projection_s": 11486.555,
+      "projection": {
+        "gpu_h": 12.762839,
+        "core_h": 102.102712
+      },
+      "minimum_trainer_s": 12566,
+      "wall_s": 19200,
+      "trainer_limit_s": 18900,
+      "requested": {
+        "gpu_h": 21.333333,
+        "core_h": 170.666667
+      },
+      "deadline": "2027-01-05T23:30:00",
+      "slow_projection_s": 22805.338,
+      "slow_exceeds_trainer_limit_before_preparation": true
+    }
+  },
+  "updates": 68665,
+  "deadline_zone": "Europe/Rome",
+  "training_projection": {
+    "gpu_h": 86.446865,
+    "core_h": 691.574923
+  },
+  "benchmark_projection": {
+    "gpu_h": 99.052799,
+    "core_h": 792.422392
+  },
+  "slow_sensitivity": {
+    "reference": "110748",
+    "s_per_update": 2.324940134968435,
+    "uncapped_training": {
+      "gpu_h": 177.380016,
+      "core_h": 1419.040128
+    },
+    "exceeds_limit_cells": [
+      "C0-49046",
+      "CN-39237",
+      "CR-39237",
+      "CN-49046",
+      "CR-49046"
+    ]
+  },
+  "requested": {
+    "gpu_h": 151.0,
+    "core_h": 1208.266667
+  },
+  "accounting_margin": {
+    "gpu_h": 2.0,
+    "core_h": 16.4
+  },
+  "envelope": {
+    "gpu_h": 153.0,
+    "core_h": 1224.666667
+  }
+}

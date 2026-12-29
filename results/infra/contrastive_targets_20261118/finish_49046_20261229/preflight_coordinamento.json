@@ -1,0 +1,181 @@
+{
+  "title": "Controlli preliminari del coordinamento per le continuazioni a 49.046 passi",
+  "effective": "2026-12-29, CET. Da ripetere ai rispettivi controlli di rilascio, senza valore di autorizzazione al deploy.",
+  "scope": "contrastive-finish-20261229",
+  "operator": "gpt",
+  "accounting_fields": "JobIDRaw,JobName,State,ExitCode,Start,End,ElapsedRaw,Timelimit",
+  "accounting": [
+    "66101775|CONTRAST-LONG-C0-5000-20261203|COMPLETED|0:0|2026-12-05T03:56:10|2026-12-05T05:25:19|5349|02:55:00",
+    "66101777|CONTRAST-LONG-CN-5000-20261203|COMPLETED|0:0|2026-12-05T17:10:46|2026-12-05T18:38:43|5277|02:50:00",
+    "66101801|CONTRAST-LONG-CR-5000-20261203|COMPLETED|0:0|2026-12-05T17:11:27|2026-12-05T18:39:36|5289|02:50:00",
+    "67014911|CONTRAST-LONG-C0-19618-20261203|COMPLETED|0:0|2026-12-15T05:43:01|2026-12-15T09:55:30|15149|08:10:00",
+    "21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|0:0|2026-12-16T12:54:19|2026-12-16T17:28:14|16435|08:05:00",
+    "21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|0:0|2026-12-16T12:54:19|2026-12-16T17:39:37|17118|07:55:00",
+    "474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0|2026-12-28T19:16:36|2026-12-29T00:58:28|20512|19:10:00"
+  ],
+  "historical_reference": "4ef65e40bed8e9edf4e8c453d82892a9fae5e28a",
+  "recovery_reference": "b2ffbd70cbac7bf6f851f88ed0868de8f4838dfe",
+  "recovery_check": "8548c7c812950c29bbf3f588567c23494cfa873a",
+  "phase_receipts": [
+    {
+      "cell": "CN-19618",
+      "job": "21714",
+      "receipt_sha256": "8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c",
+      "checkpoint_sha256": "1a0223923920c49bf4f6bbd868ec432a18cb6eb73c7d35b652ff55b379ce05ba",
+      "files_verified": 26,
+      "sha256_matches": true
+    },
+    {
+      "cell": "CR-19618",
+      "job": "21716",
+      "receipt_sha256": "75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20",
+      "checkpoint_sha256": "742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90",
+      "files_verified": 26,
+      "sha256_matches": true
+    },
+    {
+      "cell": "C0-39237",
+      "job": "474339",
+      "receipt_sha256": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6",
+      "checkpoint_sha256": "90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805",
+      "files_verified": 39,
+      "sha256_matches": true
+    },
+    {
+      "cell": "C0-19618",
+      "job": "67014911",
+      "receipt_sha256": "e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168",
+      "checkpoint_sha256": "19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58",
+      "files_verified": 26,
+      "sha256_matches": true
+    },
+    {
+      "cell": "C0-5000",
+      "job": "66101775",
+      "receipt_sha256": "fe55dc9e2502a856cfc2830e40e2a041da3bb79989c16ee6523c902ac3635e6a",
+      "checkpoint_sha256": "8dbb8948e876cc9fe44764edeb5ba333b701ae1e0778172829dc4e6fb85573b9",
+      "files_verified": 14,
+      "sha256_matches": true
+    },
+    {
+      "cell": "CN-5000",
+      "job": "66101777",
+      "receipt_sha256": "364a496a0eadeb609e350b50c6f712ead712dcb5f69c0651f669fa384c4b685c",
+      "checkpoint_sha256": "7b96e04b683a46b805d5e0ca39158aae8990581eac2f792fa1f9effaae2793ca",
+      "files_verified": 14,
+      "sha256_matches": true
+    },
+    {
+      "cell": "CR-5000",
+      "job": "66101801",
+      "receipt_sha256": "65801cd04f8da42d67cc057b7312d1c9b4278b3ddf3fb47048f05928169b939e",
+      "checkpoint_sha256": "67611301c8b2fa14806be86a59858aa409abd3d8bfdf5be99f5f439c7d206bf2",
+      "files_verified": 14,
+      "sha256_matches": true
+    }
+  ],
+  "verified_file_count": 159,
+  "start_checks": "Tue Dec 29 11:00:06 CET 2026",
+  "end_checks": "Tue Dec 29 11:00:23 CET 2026",
+  "method": "SHA-256 delle sette ricevute contro le impronte del rilascio originale, del recupero e delle fasi a 5.000. SHA-256 di tutti i file elencati nelle ricevute contro gli archivi WORK. Verifiche separate dei quattro ingressi, audit e calibrazione e dei nove collegamenti. La validazione del runner sul login e i controlli sul nodo restano necessari.",
+  "input_hashes_match": true,
+  "inputs_storage": [
+    "Tue Dec 29 11:00:59 CET 2026",
+    "contrastive_common_diagnostics_20261118 linked",
+    "contrastive_preflight_20261118_bf16 linked",
+    "contrastive_preflight_20261118_mmap linked",
+    "contrastive_targets_20261118 linked",
+    "finetune15_20261105 linked",
+    "passo6/step1_downstream_0910 linked",
+    "passo6/step1_random_20261014_r3 linked",
+    "passo6/step2a_20261014 linked",
+    "passo6/step2c_1410 linked",
+    "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/derived_v1_1/manifest_v1_1_nested_1.json.gz",
+    "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/loader_59623700/session_scales.json",
+    "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/passo6/window_seconds_59425316.json",
+    "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e  $SCRATCH/data/processed/emg2pose_pose/pose_stats.json",
+    "eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/audit.json",
+    "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/calibration_report.json",
+    "7cdf45af1b0b1250445844f4fe2955a12640d95cbf10729fb80d91a06d5855cd  /leonardo_work/IscrB_WearUsFM/wearusfm_runs/results/contrastive_targets_20261118/calibration/summary.json",
+    "20147512 P /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237",
+    "1481576\t/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237",
+    "20147512 P /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/backbone_delta_20261217/train-start",
+    "1665940\t/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/backbone_delta_20261217/train-start",
+    "20147512 P /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/backbone_delta_20261217/bench",
+    "919052\t/leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/backbone_delta_20261217/bench",
+    "Tue Dec 29 11:01:00 CET 2026"
+  ],
+  "account_resources": [
+    "Tue Dec 29 11:00:31 CET 2026",
+    "513183,DELTA-train-resume-20261217,PENDING,0:00,N/A,(Priority)",
+    "20147512 P /leonardo_work/IscrB_WearUsFM",
+    "Disk quotas for prj 20147512 (pid 20147512):",
+    "/leonardo_work/IscrB_WearUsFM",
+    "                1006743424  1073741824       0       - 1203450       0       0       -",
+    "                2454324252       0       0       -  968518       0       0       -",
+    "IscrB_WearUsFM      20260107    20270107       2000000             1363276       1363276            68.2        164383               9887",
+    "boost_usr_prod up 1-00:00:00 3209/38/6/3253",
+    "lrd_all_serial* up 4:00:00 2/0/0/2",
+    "KillWait                = 180 sec",
+    "OverTimeLimit           = 3 min",
+    "normal||||",
+    "boost_usr_prod||1000|node=256|||||",
+    "lrd_all_serial|2|10|cpu=8,mem=30800M,node=1|04:00:00||||"
+  ],
+  "paths": [
+    "Tue Dec 29 11:01:28 CET 2026",
+    "513183,DELTA-train-resume-20261217,PENDING,0:00,N/A,(Priority)",
+    "absent /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-finish-20261229",
+    "absent $SCRATCH/wearusfm_runs/contrastive-finish-20261229",
+    "absent /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive-finish-20261229",
+    "474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0",
+    "513183|DELTA-train-resume-20261217|PENDING|0:0"
+  ],
+  "work_gib": {
+    "free": 63.8946533203125,
+    "future_delta": 10,
+    "full_extension": 15,
+    "already_present_c0_bytes": 1517038500,
+    "extension_net": 13.587147798389196,
+    "remaining": 40.307505521923304,
+    "minimum": 40
+  },
+  "budget": [
+    {
+      "cell": "C0-49046",
+      "updates": 9809,
+      "est_seconds": 10255.477,
+      "seconds_requested": 19800,
+      "latest_end": "2027-01-05T23:30:00"
+    },
+    {
+      "cell": "CN-39237",
+      "updates": 19619,
+      "est_seconds": 22057.618,
+      "seconds_requested": 39000,
+      "latest_end": "2027-01-04T23:30:00"
+    },
+    {
+      "cell": "CR-39237",
+      "updates": 19619,
+      "est_seconds": 22974.281,
+      "seconds_requested": 38100,
+      "latest_end": "2027-01-04T23:30:00"
+    },
+    {
+      "cell": "CN-49046",
+      "updates": 9809,
+      "est_seconds": 11028.247,
+      "seconds_requested": 19800,
+      "latest_end": "2027-01-05T23:30:00"
+    },
+    {
+      "cell": "CR-49046",
+      "updates": 9809,
+      "est_seconds": 11486.555,
+      "seconds_requested": 19200,
+      "latest_end": "2027-01-05T23:30:00"
+    }
+  ],
+  "launch_eligible": false
+}

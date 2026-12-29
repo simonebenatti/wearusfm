@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from release import c0_recovery as jobs
 from release import c0_review as review
+from release import finish_review
 from release import contrastive_extension_jobs as base
 from release.contrastive_long_binding import git
 
@@ -130,6 +131,9 @@ def signed(tmp_path, monkeypatch):
     monkeypatch.setattr(jobs, "CHECKOUT", jobs.ROOT)
     monkeypatch.setenv("EXPECTED_SHA", SHA)
     monkeypatch.setattr(review, "require_binding", lambda: record)
+    # Exercise the historical controller as a unit under the current frozen tree.
+    # Its actual old package gate must reject this checkout (tested separately).
+    monkeypatch.setattr(review, "check_inventory", finish_review.check_inventory)
     monkeypatch.setattr(jobs.old, "ARCHIVE", tmp_path / "history")
     folder = base.archive("C0", 19618)
     folder.mkdir(parents=True)
@@ -156,12 +160,16 @@ def test_exact_parent_recipe_time_and_unmodified_training_source(signed):
 
 
 def test_inventory_refuses_other_sources_or_recipes():
-    review.check_inventory()
+    with pytest.raises(ValueError, match="replacement inventory changed"):
+        review.check_inventory()
+    finish_review.check_inventory()
     for field in ("current", "recipes", "controls"):
         observed = base.inventory()
         observed[field]["unexpected"] = True
         with pytest.raises(ValueError, match="scientific sources"):
             review.check_inventory(observed)
+        with pytest.raises(ValueError, match="scientific sources"):
+            finish_review.check_inventory(observed)
 
 
 @pytest.mark.parametrize("key", ["sessions", "arrays", "pose_sessions"])

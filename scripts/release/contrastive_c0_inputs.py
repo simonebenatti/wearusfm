@@ -1,4 +1,4 @@
-"""Read-only, compute-node input check for the replacement C0 19,618 -> 39,237.
+"""Compute-node integrity check for C0 recovery or an explicit remaining segment.
 
 One pass in manifest order, with bounded I/O concurrency. Authenticate metadata and
 check every eligible NPY header and length. Only the deterministic sample reads
@@ -124,9 +124,14 @@ def _inspect(index, row, pose_root, sample):
     return folder, headers, probes
 
 
-def check_inputs(arm, end):
+def check_inputs(arm, end, *, finish=False):
     """Same pins, eligibility and roots as contrastive_extension_jobs.check_inputs."""
-    if arm != "C0" or type(end) is not int or end != 39237:
+    if finish is True:
+        if (type(end) is not int or type(arm) is not str
+                or (arm, end) not in (("CN", 39237), ("CR", 39237),
+                                     ("C0", 49046), ("CN", 49046), ("CR", 49046))):
+            raise ValueError("not a remaining contrastive segment")
+    elif finish is not False or arm != "C0" or type(end) is not int or end != 39237:
         raise ValueError("input recovery only for C0-39237")
     if not os.environ.get("SLURM_JOB_ID", "").isdigit():
         raise ValueError("compute allocation required for input recovery")
@@ -134,7 +139,7 @@ def check_inputs(arm, end):
 
     started = time.monotonic()
     cfg = jobs.recipe(arm, end)
-    history = jobs.read(jobs.old.HISTORICAL / "benchmark_C0.job.json")
+    history = jobs.read(jobs.old.HISTORICAL / f"benchmark_{arm}.job.json")
     inputs = history["inputs"]
     pose_root = Path(cfg["loader"]["pose_root"])
     if (set(inputs) != {"manifest", "window_seconds", "pose_stats", "scales"}

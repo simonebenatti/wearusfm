@@ -48,11 +48,10 @@ def inventory():
 
 def verify_sources():
     observed = inventory()
-    if read(INVENTORY) != observed:
-        # The replacement has its own complete control inventory. The scientific
-        # source digest and every recipe must still match the December 16 set.
-        from release.c0_review import check_inventory
-        check_inventory(observed)
+    # This candidate freezes the operational changes separately. The source
+    # fingerprint and all historical recipes still have to match exactly.
+    from release.finish_review import check_inventory
+    check_inventory(observed)
     return observed["current"]["source_sha256"]
 
 
@@ -238,8 +237,12 @@ def trainer_limit(cell, preparation_s):
 
 def release_for(arm, end, signed, preparation_s=0):
     receipt = receipt_for(arm, PARENTS[end], signed)
+    return release_fields(arm, end, signed, receipt, preparation_s,
+                          trainer_limit(f"{arm}-{end}", preparation_s), BUDGET)
+
+
+def release_fields(arm, end, signed, receipt, preparation_s, limit, budget_path):
     history = read(old.HISTORICAL / f"benchmark_{arm}.job.json")
-    cell = f"{arm}-{end}"
     return {"campaign": CAMPAIGN, "stage": "training", "phase": "resume", "endpoint": end,
             "arm": arm, "status": "APPROVED_FOR_TRAINING", "ddp_resume_policy": "neutral_backward_v1",
             "world_size": 4, "workers_per_rank": 6, "review_pin": signed["review_commit"],
@@ -248,14 +251,17 @@ def release_for(arm, end, signed, preparation_s=0):
             "audit_sha256": history["audit"]["sha256"], "audit_sacct": history["audit_sacct"],
             "cohort_sha256": history["cohort"]["sha256"], "calibration_sha256": history["calibration_report"]["sha256"],
             "config_sha256": recipe_hashes()[f"{arm}.{end}.config.json"],
-            "preparation_s": preparation_s, "time_limit_s": trainer_limit(cell, preparation_s),
-            "measured_budget_sha256": identity(BUDGET)["sha256"],
+            "preparation_s": preparation_s, "time_limit_s": limit,
+            "measured_budget_sha256": identity(budget_path)["sha256"],
             "parent_slurm_job_id": receipt["slurm_job_id"],
             "resume_checkpoint_sha256": receipt["files"]["checkpoint.pt"]["sha256"],
             "resume_summary_sha256": receipt["files"]["summary.json"]["sha256"]}
 
 
 def validate_extension_release(release, budget_path, time_limit_s):
+    if "finish_campaign" in release:
+        from release.finish_49046 import validate_release
+        return validate_release(release, budget_path, time_limit_s)
     if "recovery_campaign" in release:
         from release.c0_recovery import validate_release
         return validate_release(release, budget_path, time_limit_s)

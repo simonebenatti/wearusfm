@@ -1,4 +1,5 @@
-"""Advisory C0 recovery telemetry. No process control or scientific admission here."""
+"""Advisory C0 recovery and continuation telemetry. No process control or scientific admission here."""
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,15 @@ TAIL_BYTES = 256 * 1024
 JOIN_S = 1.0
 
 
-def _tail(path, offset):
+def _bounds(cell):
+    if cell is None or cell in ("CN-39237", "CR-39237"):
+        return START, END
+    if cell in ("C0-49046", "CN-49046", "CR-49046"):
+        return END, 49046
+    raise ValueError("not a remaining contrastive segment")
+
+
+def _tail(path, offset, *, cell=None):
     """Sample the latest newline-terminated record, never the whole training history.
 
     Skip already consumed bytes, re-read an incomplete suffix. After a long gap
@@ -37,17 +46,18 @@ def _tail(path, offset):
         raise ValueError("latest metrics row exceeds tail")
     row = json.loads(chunk[first:pos])
     step = row.get("step") if isinstance(row, dict) else None
-    if type(step) is not int or not START <= step <= END:
-        raise ValueError("invalid C0 metrics step")
+    lower, upper = _bounds(cell)
+    if type(step) is not int or not lower <= step <= upper:
+        raise ValueError(f"invalid {cell or 'C0'} metrics step")
     return begin + pos + 1, step
 
 
-def _read(path, stop, samples):
+def _read(path, stop, samples, tail):
     offset = 0
     while True:
         final = stop.is_set()
         try:
-            offset, step = _tail(path, offset)
+            offset, step = tail(path, offset)
             samples.put(("sample", step))
         except (OSError, ValueError, RecursionError) as exc:
             samples.put(("error", type(exc).__name__ + ": " + str(exc)[:160]))
@@ -57,9 +67,11 @@ def _read(path, stop, samples):
 
 
 class _Progress:
-    def __init__(self, budget):
+    def __init__(self, budget, *, cell=None):
         self.budget = budget
-        self.step = START
+        self.cell = cell
+        self.lower, self.upper = _bounds(cell)
+        self.step = self.lower
         self.phase = "startup"
         self.last = self.heartbeat = 0.
         self.silent = self.late = False
@@ -79,7 +91,7 @@ class _Progress:
                 events.append("read_error" if error else "read_restored")
         if kind == "sample" and value is not None and value > self.step:
             self.step, self.last = value, elapsed
-            phase = "validation_save" if value == END else "train"
+            phase = "validation_save" if value == self.upper else "train"
             if self.phase != phase:
                 self.phase = phase
                 events.append("phase")
@@ -87,16 +99,16 @@ class _Progress:
                 events.append("progress_restored")
                 self.silent = False
 
-        updates = self.step - START
+        updates = self.step - self.lower
         remaining = max(0., self.budget - elapsed)
         # Conservative cumulative rate includes torchrun startup and waits.
         rate = elapsed / updates if updates >= 500 else None
-        eta = (END - self.step) * rate if rate is not None else None
+        eta = (self.upper - self.step) * rate if rate is not None else None
         if elapsed - self.last >= SILENCE_S and not self.silent:
             self.silent = True
             self.alarms += 1
-            # At END another metrics row is not expected.
-            events.append("save_pending_180s" if self.step == END else "no_progress_180s")
+            # At the endpoint another metrics row is not expected.
+            events.append("save_pending_180s" if self.step == self.upper else "no_progress_180s")
         late = eta is not None and eta > remaining
         if late != self.late:
             self.late = late
@@ -113,13 +125,14 @@ class _Progress:
                       "silence_s": round(elapsed - self.last, 3), "remaining_s": round(remaining, 3),
                       "seconds_per_update": rate, "eta_s": eta, "read_error": self.error,
                       "alarm_count": self.alarms, "advisory_only": True}
+            if self.cell is not None:
+                record["cell"] = self.cell
             if event == "exit":
                 record.update(phase="close", previous_phase=self.phase, **value)
             yield record
 
 
-def _watch(samples, outputs, start, budget):
-    progress = _Progress(budget)
+def _watch(samples, outputs, start, progress):
     kind, value = "start", None
     while True:
         for record in progress.observe(time.monotonic() - start, kind, value):
@@ -141,7 +154,7 @@ def _write(records, control):
         final = row["event"] == "exit"
         try:
             if control is None:
-                os.write(2, b"[C0 progress] " + line)
+                os.write(2, f"[{row.get('cell', 'C0')} progress] ".encode() + line)
             else:
                 mode = "xb" if row["event"] == "started" else "ab"
                 with (control / "progress.jsonl").open(mode) as stream:
@@ -157,17 +170,21 @@ def _write(records, control):
             return
 
 
-def run_monitored(command, out, control, remaining_s):
+def run_monitored(command, out, control, remaining_s, *, cell=None):
     """Run torchrun once, propagating its result. remaining_s excludes the archive reserve.
 
     All filesystem access, including stderr, is on daemon threads. An unavailable
     sink can lose records but cannot condition the result or delay exit indefinitely.
     """
+    # Validate the cell before starting any daemon or executing the child.
+    # With cell=None preserve the original 19,618 -> 39,237 C0 recovery log format.
+    progress = _Progress(remaining_s, cell=cell)
+    tail = _tail if cell is None else partial(_tail, cell=cell)
     stop, samples = Event(), SimpleQueue()
     outputs = (SimpleQueue(), SimpleQueue())
     start = time.monotonic()
-    reader = Thread(target=_read, args=(Path(out) / "metrics.jsonl", stop, samples), daemon=True)
-    watch = Thread(target=_watch, args=(samples, outputs, start, remaining_s), daemon=True)
+    reader = Thread(target=_read, args=(Path(out) / "metrics.jsonl", stop, samples, tail), daemon=True)
+    watch = Thread(target=_watch, args=(samples, outputs, start, progress), daemon=True)
     writers = [Thread(target=_write, args=(q, dest), daemon=True)
                for q, dest in zip(outputs, (Path(control), None))]
     for thread in (*writers, watch, reader):
