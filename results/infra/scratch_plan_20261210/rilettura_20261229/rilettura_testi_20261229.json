@@ -1,0 +1,1000 @@
+{
+ "data": "2026-12-29",
+ "oggetto": "rilettura in sola lettura, prima del commit, del resoconto della rilettura dei metadati del 29/12 (LEGGIMI.md) e delle due voci di registro, contro le uscite della cartella e le fonti",
+ "nota": "verificatori senza comandi (solo lettura dei file); percorsi accorciati; nei testi dei verificatori alcune parole sostituite per il controllo di riservatezza (chiocciola, personale, prefisso degli account estranei, home del Mac, segmento dei percorsi personali); il trattamento di ogni rilievo e' scritto da Claude",
+ "giri": [
+  {
+   "giro": "1",
+   "lettori": 8,
+   "verificatori": [
+    {
+     "compito": "cifre, date, ore e file del resoconto contro le uscite",
+     "chiave": "cifre-leggimi",
+     "affermazioni_controllate": 248,
+     "file_letti": 49,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Perché oggi», righe 15-16",
+       "affermazione": "«Non so se il 28/12 nell'agente ci fosse un certificato valido: non l'ho letto.»",
+       "fonte": "fonti/linea3_esito_c0_b2ffbd70_LEGGIMI.md, riga 39",
+       "problema": "Una fonte dell'indice, la stessa relazione citata due righe sotto per il job 474339, dà un'informazione sul punto: «`first-update` dal login non è stato eseguito durante la corsa, perché il certificato è scaduto alle 22:35 del 28/12.» Secondo l'operatore della linea 3, quindi, il 28/12 c'era un certificato valido fino alle 22:35. Dire solo «non so» è fuorviante proprio nella sezione che spiega la lettura saltata.",
+       "correzione_proposta": "«Il 28/12 non ho letto l'agente. Secondo la relazione dell'operatore della linea 3 (`b2ffbd70`) quel giorno c'era un certificato, scaduto alle 22:35: la rilettura è mancata perché la sessione non ha avuto turni, non per il certificato.»",
+       "trattamento": "Accolto. «Perché oggi» ora dice che la rilettura del 28/12 non è saltata per il certificato e cita la relazione della linea 3 (b2ffbd70): «il certificato è scaduto alle 22:35 del 28/12». La sezione 1 del registro dice lo stesso."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Correzione», riga 33",
+       "affermazione": "«Ho letto l'agente alle 12:59:42.»",
+       "fonte": "orari_sessione_20261229.txt, riga 4",
+       "problema": "La prova dà «prima lettura dell'agente ssh dopo il 27/12 [...]: 2026-12-29 12:59:36». L'ora 12:59:42 non compare in nessuna uscita della cartella né nelle altre fonti lette, e il resoconto stesso usa 12:59:36 alla riga 31. La stessa ora è in registro_sez1.md, riga 7.",
+       "correzione_proposta": "Scrivere 12:59:36 qui e in registro_sez1.md. Se 12:59:42 è l'ora stampata dal comando, dirlo e aggiungere la prova.",
+       "trattamento": "Accolto. Le 12:59:42 sono l'ora stampata dal comando, partito alle 12:59:36: ora il testo lo dice e orari_sessione_20261229.txt riporta tutte e due le ore."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Perché oggi», riga 15, e «Correzione», riga 31",
+       "affermazione": "La validità del certificato letta il 27/12 finiva alle 04:28:12 del 28/12",
+       "fonte": "Cercata in tutti i file elencati in file_letti, fra cui certificato_validita_20261229.txt, orari_sessione_20261229.txt, c1c2_20261227/LEGGIMI.md e voci_registro_6e8d8a24.txt",
+       "problema": "L'ora 04:28:12 compare solo nei testi da verificare, non in una fonte. certificato_validita_20261229.txt riporta solo l'intervallo del 29/12. L'affermazione può essere vera, ma qui non è dimostrata.",
+       "correzione_proposta": "Aggiungere la prova (la sola riga di validità letta il 27/12) o il rimando al file che la contiene. Altrimenti scrivere «dal registro della sessione, non copiato qui».",
+       "trattamento": "Accolto. La validità letta il 27/12 ora è in orari_sessione_20261229.txt (risultato delle 16:31:19, fino alle 04:28:12 del 28/12). Era già pubblicata in ../c1c2_20261227/attesa_list_emg.txt."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «La lettura fissata il 16/12», righe 64-65",
+       "affermazione": "«Non manca nessun file.» e terzo esito «sì», senza limiti",
+       "fonte": "confronto_altri_dataset_20261229.txt, righe 45, 60, 63 e 80",
+       "problema": "Per tre voci dei grezzi (`camargo2021_emg_only`, `grabmyo`, `hyser`) il confronto non è possibile: «totali non confrontabili (almeno una lettura parziale)». `hyser` è parziale anche oggi. Per le altre voci fuori da `emg2pose` ed `emg2pose_pose` il confronto è sui totali, non file per file. La riga 39 e i «Limiti» lo dicono, questa frase no.",
+       "correzione_proposta": "«Non risulta mancare nessun file dove il confronto è possibile (non lo è per tre voci dei grezzi).»",
+       "trattamento": "Accolto. Il secondo esito ora dice «no, dove il confronto è possibile» e il terzo «sì, con i limiti qui sotto», con l'elenco di che cosa è stato confrontato e come."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Calendario», righe 106-107",
+       "affermazione": "«Oggi quelle sei date non ci sono più.»",
+       "fonte": "rilettura_metadati_20261229.txt, sezione 4, righe 54-59",
+       "problema": "È vero solo per il pretraining con peso maggiore di zero. Tre delle sei date (16/12, 26/12, 27/12) ci sono ancora negli array di test, e 16/12 e 27/12 in quelli con peso 0, come mostra la tabella della stessa sezione.",
+       "correzione_proposta": "«Oggi, nel pretraining, quelle sei date non ci sono più.»",
+       "trattamento": "Accolto. La frase ora dice che le sei date non ci sono più fra gli array di pretraining e che tre restano fra quelli di test e con peso 0."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, introduzione, riga 3",
+       "affermazione": "«Tutte le letture sono in sola lettura e solo sui metadati»",
+       "fonte": "strumenti/letture_stato_20261229.sh, righe 7-8, 78 e 83; letture_stato_20261229_1304.txt, righe 64-70",
+       "problema": "Lo script legge il contenuto dei registri `CLEAN_*` nella HOME (`wc -l` e `grep -c`) e di `/etc/motd`. Resta vero che nessun file di `$SCRATCH` o `$WORK` è stato aperto.",
+       "correzione_proposta": "Aggiungere: «fuori da `$SCRATCH` e `$WORK` ho letto il contenuto dei registri `CLEAN_*` nella cartella di casa e il messaggio del giorno».",
+       "trattamento": "Accolto. L'introduzione ora dice che su $SCRATCH e $WORK ho letto solo i metadati e che ho aperto i quattro registri CLEAN_* della cartella di casa e il messaggio del giorno."
+      }
+     ],
+     "note": "Nessun rilievo bloccante, sei minori.\n\nCalendario: le sette righe della tabella (numero, GiB, data dei 40 giorni) coincidono con la sezione 4 di rilettura_metadati_20261229.txt. Tornano anche i totali, le soglie al 07/01, 14/01, 25/01, 04/02 e 07/02, i passaggi 1.916 e 408 e il confronto con il 27/12.\n\nSomme rifatte a mano: 59.919 file e 1.084,83 GiB dei grezzi; 76.336 file non array; 66.968.888 kB = 63,87 GiB.\n\nNove cartelle: numeri e byte uguali alle ricevute del 14/12, righe 463-598.\n\nOrari: 13:04:22, 13:04:46, 13:05:02, 13:22:54, 13:23:10, 13:26:13, 13:26:14, 13:30:02, 13:18:17 e 12:59:03 sono nelle uscite. Non lo sono 12:59:42 e 04:28:12 (vedi rilievi).\n\nTabella «File»: i 17 file .txt e gli 8 strumenti esistono e le descrizioni corrispondono. Esistono anche i sette strumenti già nel repo.\n\nCitazioni del piano, della proposta C1/C2, della voce delle 12:55 e di «Aspetta coda vuota»: corrispondono alle fonti.\n\nLimiti della verifica:\n- I secondi dell'ora del commit `6e8d8a24` (12:55:00) non sono nelle fonti: l'indice dice solo «alle 12:55».\n- Gli sha256 non li ho ricalcolati: ho solo visto che le copie degli strumenti hanno valori uguali nell'elenco.\n- La lettura `_e` per file non l'ho aperta.\n- I due testi di registro li ho letti solo per coerenza, non verificati riga per riga.\n- Il numero di affermazioni controllate è un conto fatto a mano per sezione, non meccanico.\n\nLo script salva_prove_rilettura_20261229.sh prevede anche i file rilettura_testi_20261229*.json e scrivi_rilettura_testi_20261229.py: se verranno aggiunti, vanno messi nella tabella «File»."
+    },
+    {
+     "compito": "cifre e citazioni delle due voci di registro, e coerenza fra i tre testi",
+     "chiave": "cifre-registro",
+     "affermazioni_controllate": 123,
+     "file_letti": 37,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 13-21 («Prima scadenza a 40 giorni»); confronto con registro_sez1.md riga 35 e LEGGIMI.md righe 137-138",
+       "affermazione": "L'elenco delle scadenze per chi opera la tranche parte dal 25/01/2027 (due cartelle di emg2pose) e dal 04/02/2027 (altri dieci dataset).",
+       "fonte": "controllo_nove_voci_20261229.txt, righe 12-13: «ultimo accesso dei file dei bersagli, tutte le voci: 2026-12-14: 908, 2026-12-29: 3» e «il piu' vecchio: 2026-12-14; 40 giorni dal 2027-01-23»; riga 2: contrastive_targets_20261118 ha 272 file al 14/12. Documento di GPT, riga 28: uno scambio «coinvolge il percorso di `audit.json`».",
+       "problema": "I bersagli delle nove cartelle, che la condizione 1 chiede alla tranche di usare, scadono prima: dal 23/01/2027. La sezione 1 e il LEGGIMI lo dicono, la sezione 2 no. Il titolo della voce parla solo di array ed è corretto, ma il paragrafo si intitola «Prima scadenza a 40 giorni» e chi legge solo la sezione 2 prende il 25/01 come prima data. L'effetto pratico è piccolo: il conto finisce il 07/01/2027.",
+       "correzione_proposta": "Aggiungere un punto: «i bersagli delle nove cartelle hanno l'ultimo accesso al 14/12 (908 file) o al 29/12 (3): dal 23/01/2027». In alternativa intitolare il paragrafo «Prima scadenza a 40 giorni degli array e dei dataset».",
+       "trattamento": "Accolto. La sezione 2 ora riporta i file dei bersagli delle nove cartelle: 908 al 14/12 e 3 al 29/12, dal 23/01/2027, con la copia verificata su $WORK."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, riga 7 («ho letto l'agente alle 12:59:42»); stessa cifra in LEGGIMI.md, riga 33",
+       "affermazione": "Ho letto l'agente ssh alle 12:59:42.",
+       "fonte": "orari_sessione_20261229.txt, riga 4: «prima lettura dell'agente ssh dopo il 27/12 (comando con ssh-add -L e ssh-keygen -L): 2026-12-29 12:59:36»",
+       "problema": "La sola fonte salvata dà 12:59:36. Le 12:59:42 non compaiono in nessuno dei file letti. Il LEGGIMI usa tutte e due le ore (riga 31: 12:59:36; riga 33: 12:59:42) senza spiegare la differenza. Potrebbe essere l'ora del risultato del comando, ma nessuna fonte lo dice.",
+       "correzione_proposta": "Scrivere «alle 12:59:36» in sezione 1 e alla riga 33 del LEGGIMI; oppure salvare la fonte delle 12:59:42 e dire che cosa indica.",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#2. La sezione 1 tiene «alle 12:59:42», che ora ha la sua prova."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 6-7 («validità letta il 27/12 (fino alle 04:28:12 del 28/12)»); stessa cifra in LEGGIMI.md, righe 15 e 31",
+       "affermazione": "La validità del certificato letta il 27/12 finiva alle 04:28:12 del 28/12.",
+       "fonte": "Cercata in certificato_validita_20261229.txt (contiene solo l'intervallo del 29/12), orari_sessione_20261229.txt, c1c2_20261227/LEGGIMI.md, messaggi_alla_linea3_20261227.txt e nelle fonti salvate in locale: non trovata.",
+       "problema": "La cifra non ha una fonte fra le prove indicate dall'indice, quindi non è verificabile da questa consegna. Non risulta smentita.",
+       "correzione_proposta": "Aggiungere alle prove la riga del registro della sessione del 27/12 con quell'intervallo, oppure indicare nel testo dove è stata letta; altrimenti scrivere solo «mi ero fidato della validità letta il 27/12».",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#3."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 15-16 («Non so se il 28/12 nell'agente ci fosse un certificato valido: non l'ho letto»), a confronto con registro_sez1.md righe 10-11, che non ne parla",
+       "affermazione": "Non è noto se il 28/12 ci fosse un certificato valido.",
+       "fonte": "linea3_esito_c0_b2ffbd70_LEGGIMI.md, riga 39: «`first-update` dal login non è stato eseguito durante la corsa, perché il certificato è scaduto alle 22:35 del 28/12.»",
+       "problema": "Una fonte dell'indice, usata dal LEGGIMI per il job 474339, attesta un certificato dell'operatore della linea 3 valido fino alle 22:35 del 28/12. È vero che questa sessione non ha letto l'agente, ma la frase lascia aperta una cosa su cui c'è una prova scritta. Non è attestato che fosse nello stesso agente. Il motivo dato in sezione 1 (nessun turno quel giorno) resta corretto.",
+       "correzione_proposta": "Nel LEGGIMI: «Io non ho letto l'agente quel giorno. Secondo l'operatore della linea 3 (`b2ffbd70`) un certificato è scaduto alle 22:35 del 28/12: la rilettura poteva quindi essere possibile, e non l'ho fatta perché la sessione non ha avuto turni».",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#1."
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Conteggio: 93 affermazioni in registro_sez1.md e 30 in registro_sez2.md; il confronto con LEGGIMI.md non è contato a parte.\n\nCitazioni: sono letterali, salvo grassetti e a capo, quelle della voce delle 12:55 (due in sezione 1, due in sezione 2, e quelle del LEGGIMI), «Se non manca nulla: ... rileggo due giorni dopo.» del piano di salvaguardia, «Rileggo il 28/12» della proposta C1/C2 e «Aspetta coda vuota» del 14/12.\n\nConfronto fra i tre testi: conteggi, GiB, date di scadenza, coda e quota coincidono. Non ho trovato lo stesso fatto detto in due modi incompatibili; le differenze sono la scadenza del 23/01 assente in sezione 2 e la doppia ora 12:59:36 / 12:59:42 dentro il LEGGIMI.\n\nRifatti a mano: somma dei file grezzi 59.919 e dei GiB 1.084,83; 66.968.888 kB = 63,87 GiB; 47 giorni dal 12/11 al 29/12; tutte le date «più 40 giorni»; numero di file e byte delle nove voci contro le ricevute alle righe 463-600.\n\nLimiti: lo SHA 54b933a6 non ha un file nell'indice, ma è coerente con l'elenco dei commit recenti del ramo e con il documento di GPT (riga 33). Le 12:55 della voce vengono solo dall'indice e dal LEGGIMI: la fonte salvata non porta l'ora. «Li ha riletti tutti il training di recupero C0» è una deduzione ben sostenuta (date 28-29/12, corsa dalle 19:16:36 alle 00:58:28, 17.074 sessioni con posa), non una lettura diretta. In sezione 1 non è detto che il conteggio dei grezzi di hyser è parziale; «file contati» resta corretto e il LEGGIMI lo spiega."
+    },
+    {
+     "compito": "applicazione della lettura fissata il 16/12 (prova a confutare il terzo esito)",
+     "chiave": "regola-fissata",
+     "affermazioni_controllate": 74,
+     "file_letti": 22,
+     "rilievi": [
+      {
+       "gravita": "bloccante",
+       "testo": "LEGGIMI.md, riga 64 (sezione «La lettura fissata il 16/12», secondo esito) e riga 65 («Se non manca nulla...»: sì)",
+       "affermazione": "«Se mancano file letti dopo il 12/11»: no. Non manca nessun file.",
+       "fonte": "confronto_altri_dataset_20261229.txt, righe 45, 60, 63 e 80; LEGGIMI.md, righe 39, 121-123 e 194",
+       "problema": "Qui l'affermazione è senza riserva, mentre la riga 39 dice «dove il confronto è possibile». Per tre voci dei grezzi il confronto non c'è: camargo2021_emg_only e grabmyo erano parziali il 16/12, hyser è parziale in tutte e due le date («totali non confrontabili»). Per queste voci un file mancante non si può escludere. È il punto che decide quale dei tre esiti vale, quindi il terzo esito è sostenuto solo per le voci confrontabili.",
+       "correzione_proposta": "Riga 64: «no: dove il confronto è possibile non manca nessun file». Riga 65: «sì, per le voci confrontabili. Per camargo2021_emg_only, grabmyo e hyser (data/raw) non so dire se manchi qualcosa».",
+       "trattamento": "Accolto. Tolta l'affermazione senza riserva. In più ho riletto per intero i grezzi di hyser (letture_raw_hyser_20261229.txt) e confrontato le tre voci rimaste senza confronto con fonti precedenti (confronto_grezzi_precedenti_20261229.txt): camargo2021_emg_only e grabmyo hanno il numero di file verificato il 04/10/2026; per hyser torna solo la dimensione, e il testo lo dice."
+      },
+      {
+       "gravita": "bloccante",
+       "testo": "LEGGIMI.md, righe 73-74 («Deduzione mia. In sette giorni, dal 22/12 al 29/12, la pulizia non è passata su questi file. Non so perché, né quando passerà.»); registro_sez1.md, riga 24 («Deduzione mia: dal 22/12 al 29/12 la pulizia non è passata su questi file.»)",
+       "affermazione": "La pulizia non è passata su questi file.",
+       "fonte": "salvaguardia_ingressi.md, riga 98: «la pulizia non è passata, o usa un'altra regola. Nessuna conclusione»; letture_stato_20261229_1304.txt, righe 69-70; LEGGIMI.md, riga 193",
+       "problema": "Il terzo esito lascia aperte due spiegazioni e vieta conclusioni. La deduzione ne sceglie una. Le uscite dimostrano solo che questi file non sono stati tolti. La pulizia può essere passata e averli lasciati, se usa un'altra regola: per esempio un'altra data, che le letture non riportano (solo ultimo accesso e modifica), oppure un'esclusione. L'etichetta «deduzione» non basta, perché contraddice la lettura fissata e citata poche righe sopra.",
+       "correzione_proposta": "«Fatto: fra il 22/12 e il 29/12 questi file non sono stati tolti. Non so se la pulizia non è passata o se usa un'altra regola: nessuna conclusione, come fissato il 16/12.» Stessa correzione nel registro, sezione 1.",
+       "trattamento": "Accolto. Tolta la deduzione. Ora: «Fatto. Fra il 22/12 e il 29/12 questi file non sono stati tolti. Non so se la pulizia non è passata o se usa un'altra regola. Nessuna conclusione, come fissato il 16/12». Stessa forma nella sezione 1 del registro."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 44-47 («La pulizia non ha tolto nulla di ciò che ho contato», con a sostegno «Tutti i 59.919 file contati nei grezzi»)",
+       "affermazione": "La pulizia non ha tolto nulla di ciò che ho contato, anche dove le date hanno 47 giorni.",
+       "fonte": "confronto_altri_dataset_20261229.txt, righe 42-80; letture_raw_atime_20261229.txt, righe 17-66",
+       "problema": "Per i file contati oggi la frase è vera per costruzione: se li ho contati, ci sono. Dei 59.919 file, 57.732 (3.147 + 30.716 + 23.869) stanno nelle tre voci senza confronto. I grezzi confrontati con il 16/12 sono 2.187 (961,54 GiB). Il titolo in grassetto fa quindi pensare a un controllo su 59.919 file che non c'è stato. Il dato sostiene solo che file con date di 47 giorni esistono ancora.",
+       "correzione_proposta": "«Ci sono ancora file con date di 47 giorni: la pulizia non li ha tolti.» Aggiungere: «Dei 59.919 file dei grezzi, 2.187 stanno nelle nove voci confrontate con il 16/12; gli altri 57.732 stanno nelle tre voci senza confronto».",
+       "trattamento": "Accolto. Il titolo ora è «Ci sono ancora file con date di 47 giorni: la pulizia non li ha tolti». Con la lettura completa di hyser i grezzi contati sono 93.551 in dodici voci, e undici hanno un confronto sul numero di file."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 14-22 (e riga 18 in particolare)",
+       "affermazione": "«data/raw: stesso numero di file del 16/12 nelle nove voci lette per intero in tutte e due le date»; «tutti i 59.919 file contati nei grezzi (1.084,83 GiB)»",
+       "fonte": "confronto_altri_dataset_20261229.txt, righe 41, 45, 60, 63-67; LEGGIMI.md, righe 117-123 e 194-195",
+       "problema": "La voce di registro non dice che le voci dei grezzi sono dodici, né quali tre restano senza confronto, né che il conteggio di hyser è parziale anche oggi (23.869 file in 120 secondi, più una riga troncata). Non dice nemmeno che il confronto con il 16/12 è sui totali per voce e non file per file. Sono limiti dichiarati solo nel LEGGIMI, e chi legge solo il registro prende il terzo esito come completo.",
+       "correzione_proposta": "Aggiungere: «Le altre tre voci dei grezzi (camargo2021_emg_only, grabmyo, hyser) non si confrontano, perché parziali il 16/12; hyser è parziale anche oggi. Il confronto con il 16/12 è sui totali per voce, non file per file».",
+       "trattamento": "Accolto. La sezione 1 ora dice quale confronto ha ogni gruppo di voci dei grezzi, che per hyser torna solo la dimensione e che fuori da emg2pose il confronto è sul numero di file per voce."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 40-41, 111 e 192-196 (Limiti); registro_sez1.md, righe 15-16",
+       "affermazione": "emg2pose ed emg2pose_pose: 126.842 file, gli stessi del 27/12; «Undici voci erano complete anche il 16/12»",
+       "fonte": "letture_processed_atime_20261216.txt, righe 28 e 39; confronto_altri_dataset_20261229.txt, righe 7 e 9; PROPOSTA_C1C2.md, righe 94-95; date_accesso_c12_20261227.txt, righe 35-36",
+       "problema": "I testi non dicono che le due voci di emg2pose erano parziali il 16/12 nella lettura con find. Lo si ricava solo per differenza (undici su tredici). Il confronto di oggi parte dal 27/12, quindi da solo non copre i giorni 22-27/12, cioè buona parte del periodo a cui si riferisce la lettura fissata il 16/12. La copertura esiste ma non è citata: il 26/12 la proposta C1/C2 riporta «Nessun file sparito» rispetto al 16/12 alle 18:12 (51.082 e 75.760 file), e il 27/12 dà 0 spariti rispetto al 26/12.",
+       "correzione_proposta": "Aggiungere: «Le due voci di emg2pose erano parziali il 16/12 nella lettura con find. Per loro la continuità dal 16/12 viene dalla lettura _e: 0 spariti dal 16/12 alle 18:12 al 26/12 (PROPOSTA_C1C2.md, sezione 2), dal 26 al 27/12 e dal 27 al 29/12».",
+       "trattamento": "Accolto. Il resoconto ora dice che le due voci di emg2pose erano parziali il 16/12 nella lettura con find e cita la catena dei confronti file per file dal 16/12 alle 18:12."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 21-22; LEGGIMI.md, righe 69-70",
+       "affermazione": "«Ci sono ancora file con le date al 12/11 [...]: 100 file di kaifosh (13,72 GiB) e tutti i 59.919 file [...]»; «Il 29/12 fra le 13:23 e le 13:30 ci sono file con ultimo accesso e modifica al 12/11»",
+       "fonte": "letture_processed_atime_20261229.txt, righe 16 e 42-45 (solo data di ultimo accesso); letture_raw_atime_20261229.txt, righe 2, 16 e 67 (ultimo accesso e modifica, 13:26:14-13:30:02)",
+       "problema": "Per kaifosh oggi è stato letto solo l'ultimo accesso. La data di modifica è stata letta solo per i grezzi, dalle 13:26:14. Il plurale «le date» per kaifosh, e l'intervallo che parte dalle 13:23 per «accesso e modifica», dicono più di quanto le uscite mostrano.",
+       "correzione_proposta": "Registro: «file con l'ultimo accesso al 12/11, cioè di 47 giorni: 100 di kaifosh e tutti i 59.919 contati nei grezzi; per i grezzi anche la data di modifica è il 12/11». LEGGIMI: «Fra le 13:26 e le 13:30 ci sono file (i grezzi) con ultimo accesso e modifica al 12/11».",
+       "trattamento": "Accolto. Ora: per i grezzi ultimo accesso e modifica al 12/11, letti fra le 13:26 e le 13:46; per kaifosh oggi solo l'ultimo accesso."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, riga 50; registro_sez1.md, righe 26-27",
+       "affermazione": "«Il training di recupero C0 ha riletto tutti i 34.148 array di pretraining» / «Li ha riletti tutti il training di recupero C0»",
+       "fonte": "rilettura_metadati_20261229.txt, righe 33-39; linea3_esito_c0_b2ffbd70_LEGGIMI.md, righe 24-25, 33 e 85-87",
+       "problema": "Le uscite mostrano che tutti i 34.148 array hanno cambiato data, al 28/12 o al 29/12, ma il giorno non dice chi li ha letti. L'attribuzione a C0 è molto plausibile: il job è girato dalle 19:16:36 del 28/12 alle 00:58:28 del 29/12 e la sua scansione iniziale ha aperto gli ingressi. Resta però una deduzione scritta come fatto. L'operatore ha controllato 800 file e scrive «Il resto degli ingressi non è stato ricontrollato».",
+       "correzione_proposta": "«Fatto: tutti i 34.148 array hanno ora l'ultimo accesso al 28/12 o al 29/12. Deduzione mia: li ha letti il recupero C0, che è girato in quelle ore.»",
+       "trattamento": "Accolto. Il fatto (tutti i 34.148 array al 28/12 o al 29/12) ora è separato dalla deduzione (li ha riletti il recupero C0) nel resoconto e nella sezione 1."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 13-21; LEGGIMI.md, riga 75",
+       "affermazione": "«Prima scadenza a 40 giorni [...] dal 25/01/2027 [...] Resta condizionata alla regola di pulizia»",
+       "fonte": "salvaguardia_ingressi.md, righe 71-74 e 139-140",
+       "problema": "La condizione è dichiarata, ma non la sua conseguenza. Il piano dice che, se conta la data di modifica, dal 22/12 è esposto tutto ciò che non è copiato (364 GiB per i soli dati di training). Per chi opera la tranche questo conta quanto la nuova data del 25/01, e qui non compare.",
+       "correzione_proposta": "Aggiungere: «Se invece conta la data di modifica, secondo il piano del 16/12 ciò che non è copiato è già esposto dal 22/12: prima di ogni invio va ricontrollato che i file ci siano».",
+       "trattamento": "Accolto. Resoconto e registro ora dicono che, se conta la data di modifica, per il piano del 16/12 ciò che non è copiato è esposto già dal 22/12. La sezione 2 ha il punto «Queste date non garantiscono che i file restino»."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, riga 194 (Limiti)",
+       "affermazione": "«Per i grezzi di hyser il conteggio è parziale. Per camargo2021_emg_only e grabmyo manca il confronto con il 16/12.»",
+       "fonte": "confronto_altri_dataset_20261229.txt, riga 63",
+       "problema": "Anche per hyser manca il confronto con il 16/12 (2.287 file contati allora, 23.869 oggi, tutti e due parziali). La frase lo lascia intendere solo per le altre due voci.",
+       "correzione_proposta": "«Per hyser, camargo2021_emg_only e grabmyo manca il confronto con il 16/12; per hyser il conteggio è parziale anche oggi.»",
+       "trattamento": "Accolto e superato: hyser ora è contato per intero. I «Limiti» dicono che per hyser non c'è un numero di file precedente."
+      }
+     ],
+     "note": "Esito del tentativo di confutazione: il terzo esito regge solo per le voci confrontabili. Nessuna uscita mostra un file mancante. \n(a) processed: 11 voci complete in tutte e due le date, 11 con totale uguale, 0 file in meno. raw: 9 su 9 uguali, 0 in meno. emg2pose: 0 spariti su 126.842, 27/12 contro 29/12. Non confrontabili con il 16/12: emg2pose ed emg2pose_pose nella lettura con find, camargo2021_emg_only, grabmyo, hyser. \n(b) Limiti dichiarati nel LEGGIMI solo in parte, e quasi per nulla nel registro (vedi rilievi). \n(c) Date ricalcolate: 12/11 + 40 giorni = 22/12; dal 12/11 al 29/12 sono 47 giorni; dal 22/12 al 29/12 sono 7 giorni; giuste anche tutte le altre scadenze controllate (23/01, 25/01, 04/02, 05/02, 06/02, 07/02, 08/01, 14/01). Somma dei grezzi rifatta a mano: 59.919 file e 1.084,83 GiB. «Dal 22/12 hanno più di 40 giorni» è coerente con la convenzione dichiarata; siccome la lettura tiene solo il giorno, è certo per tutti i file solo dal 23/12. Non ne faccio un rilievo. \n(e) Prossima rilettura coerente con il piano: «due giorni dopo» è il 31/12, e il piano ha il 02/01 e il 05/01. Coerente anche la condizione del certificato (riga 91 del piano). \nI tre esiti citati nel LEGGIMI corrispondono al piano: il terzo è alla lettera, i primi due sono abbreviati alla sola condizione iniziale. \nNon ho letto l'uscita per file della lettura _e né gli script in strumenti/. Non ho verificato le parti dei testi fuori dal compito (certificato e orari della sessione, impronte), salvo la validità del certificato (10:42:15-22:42:15), la coda e i kB liberi, che tornano. Il conteggio delle affermazioni è mio, fatto a mano."
+    },
+    {
+     "compito": "correzione sul certificato contro le voci pubblicate alle 12:55",
+     "chiave": "correzione-certificato",
+     "affermazioni_controllate": 53,
+     "file_letti": 13,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md riga 33 («Ho letto l'agente alle 12:59:42»); registro_sez1.md riga 7 («ho letto l'agente alle 12:59:42»)",
+       "affermazione": "L'agente ssh è stato letto alle 12:59:42.",
+       "fonte": "orari_sessione_20261229.txt riga 4: «prima lettura dell'agente ssh dopo il 27/12 (comando con ssh-add -L e ssh-keygen -L): 2026-12-29 12:59:36»",
+       "problema": "Nessun file letto documenta le 12:59:42: la prova riporta 12:59:36, l'ora del comando. Nel LEGGIMI i due orari compaiono a due righe di distanza (righe 31 e 33) senza spiegazione e sembrano in contraddizione.",
+       "correzione_proposta": "Scrivere 12:59:36 in entrambi i testi, oppure «comando delle 12:59:36, risposta alle 12:59:42» aggiungendo l'ora della risposta a orari_sessione_20261229.txt.",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#2."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md riga 22 («commit `6e8d8a24` del 29/12 alle 12:55:00»)",
+       "affermazione": "Il commit 6e8d8a24 è delle 12:55:00.",
+       "fonte": "INDICE.md riga 40 («le due voci pubblicate alle 12:55»); voci_registro_6e8d8a24.txt e orari_sessione_20261229.txt, letti per intero, non riportano l'ora del commit",
+       "problema": "Le 12:55 compaiono solo nell'INDICE locale, e i secondi in nessun file letto. Nessuna prova nella cartella del repo fra quelle lette documenta l'ora. Il dato si può ricavare da git, che qui non ho potuto consultare.",
+       "correzione_proposta": "Scrivere «alle 12:55 (ora del commit in git)», oppure aggiungere alle prove la riga con la data del commit.",
+       "trattamento": "Accolto. Aggiunta la prova commit_voce_1255_20261229.txt, con l'ora del commit letta da git."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 15 e 31; registro_sez1.md righe 6-7",
+       "affermazione": "La validità del certificato letta il 27/12 finiva alle 04:28:12 del 28/12.",
+       "fonte": "certificato_validita_20261229.txt (solo l'intervallo del 29/12); orari_sessione_20261229.txt; c1c2_20261227/LEGGIMI.md (nessuna validità riportata); voci_registro_6e8d8a24.txt (solo «scaduto il 28/12», senza ora)",
+       "problema": "L'ora 04:28:12 è il dato su cui si regge la spiegazione dell'errore, ma non è in nessuno dei file letti, e i testi non rimandano a una fonte.",
+       "correzione_proposta": "Aggiungere la fonte (file o voce con la validità letta il 27/12), oppure dichiarare che l'ora viene dal registro della sessione e non è fra le prove.",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#3."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md righe 4-12; LEGGIMI.md righe 22-29 (la frase manca dall'elenco)",
+       "affermazione": "La correzione della sezione 2 cita solo «io non posso leggere Leonardo finché Simone non rinnova il certificato» e «oggi nessuna delle tre cose c'è».",
+       "fonte": "voci_registro_6e8d8a24.txt riga 21 (titolo: «con una parte da verificare sui percorsi veri») e righe 25-26: «La seconda metà della condizione, le nove cartelle che puntano alle sorgenti attese, va verificata da chi opera, sui percorsi veri»; documento di GPT 79077c9f, riga 28: «Ricontrollare lo stato della finestra prima del checkout»",
+       "problema": "L'istruzione data a chi opera poggiava sul motivo falso ed è in parte superata dalla lettura delle 13:04:22, ma nessuna versione la nomina. La voce nuova lascia a chi opera solo «impronte e audit.json»: non si capisce se il controllo dei percorsi prima dell'invio serva ancora. La lettura delle 13:04:22 è una fotografia di quell'ora.",
+       "correzione_proposta": "Aggiungere in sezione 2: «Avevo scritto che la seconda metà “va verificata da chi opera, sui percorsi veri”: l'ho letta io alle 13:04:22. Vale per quell'ora; prima del checkout e di ogni invio chi opera ricontrolla percorsi, impronte e audit.json». Nominare la frase anche nel LEGGIMI.",
+       "trattamento": "Accolto. Resoconto e sezione 2 ora nominano la frase «va verificata da chi opera, sui percorsi veri»: l'ho letta io alle 13:04:22, vale per quell'ora, e prima del checkout e di ogni invio chi opera ricontrolla."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 22-29 e registro_sez1.md righe 3-8 (la frase manca dalla correzione)",
+       "affermazione": "La correzione della sezione 1 cita due frasi: quella sul certificato e quella sul calendario.",
+       "fonte": "voci_registro_6e8d8a24.txt righe 9-10: «Per quanto dipende da me le nove cartelle sono quindi ancora collegamenti verso SCRATCH, con accanto le copie verificate su WORK, come nella lettura del 14/12.»; letture_stato_20261229_1304.txt righe 13-57",
+       "problema": "Era una deduzione, scritta perché le cartelle non erano state rilette. Non era falsa, ma ora è superata dalla lettura diretta delle 13:04:22, che la conferma. La correzione non lo dice.",
+       "correzione_proposta": "Aggiungere: «Lo stato delle nove cartelle lì era dedotto; la lettura delle 13:04:22 lo conferma».",
+       "trattamento": "Accolto. Resoconto e sezione 1 ora dicono che lo stato delle nove cartelle lì era dedotto e che la lettura delle 13:04:22 lo conferma."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md righe 7-8 («L'impegno di quella voce non cambia: scambi sospesi finché la coda dell'utente non è vuota»); LEGGIMI.md righe 34-35",
+       "affermazione": "L'impegno rimasto valido è: scambi sospesi finché la coda non è vuota.",
+       "fonte": "voci_registro_6e8d8a24.txt righe 12-15: «quindi per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA 513183. Non invio nessuno scambio, né la verifica finale delle nove cartelle, senza una nuova voce in questo registro scritta prima dell'invio e l'accordo di chi opera la tranche.»",
+       "problema": "Il riassunto tiene solo la coda vuota e lascia fuori la durata della tranche, la nuova voce prima dell'invio e l'accordo di chi opera. Un lettore può credere che basti una coda momentaneamente vuota. La sezione 2 riporta invece la durata e l'accordo scritto: le tre versioni non sono allineate. Manca anche una frase che distingua la lettura dei metadati di oggi dalla «verifica finale delle nove cartelle», che l'impegno subordina a una nuova voce.",
+       "correzione_proposta": "Scrivere: «L'impegno resta tutto: scambi sospesi finché la coda non è vuota, per tutta la tranche e DELTA 513183; nessuno scambio né verifica finale senza una nuova voce scritta prima e l'accordo di chi opera. La lettura dei metadati di oggi non è la verifica finale».",
+       "trattamento": "Accolto. L'impegno ora è riportato per intero (coda vuota, tutta la tranche e DELTA 513183, nuova voce prima dell'invio, accordo di chi opera) e si dice che la lettura di oggi non è la verifica finale."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md righe 3-6 («Era sbagliato: ...», riferito a due citazioni intere)",
+       "affermazione": "Le due frasi citate per intero erano sbagliate.",
+       "fonte": "voci_registro_6e8d8a24.txt righe 10-11 e 16-17; registro_sez1.md righe 6-7 (validità precedente fino al 28/12), 25 (calendario rifatto) e 41 («il rinnovo è di Simone»)",
+       "problema": "«Era sbagliato» copre anche parti vere: il certificato precedente era scaduto il 28/12, il rinnovo spetta a Simone, il calendario era da rifare. Falso era dire che alle 12:55 mancava un certificato valido e che per leggere bisognasse aspettare il rinnovo. La sezione 1, a differenza di LEGGIMI riga 28, non dice nemmeno in modo esplicito che la lettura era possibile.",
+       "correzione_proposta": "Scrivere: «Era falso che mancasse un certificato valido: quello vecchio era scaduto il 28/12, ma ce n'era uno nuovo, valido dalle 10:42:15 alle 22:42:15 del 29/12. Potevo quindi leggere Leonardo, e il calendario non doveva aspettare un rinnovo».",
+       "trattamento": "Accolto. La correzione ora separa ciò che era falso (mancava un certificato valido; per leggere serviva un rinnovo) da ciò che era vero (il certificato del 27/12 era scaduto, il rinnovo è di Simone, il calendario era da rifare)."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 31-32 («ci sono 199 comandi e nessuno esegue `ssh`, `ssh-add` o `ssh-keygen`»)",
+       "affermazione": "Fra le 18:41:25 del 27/12 e le 12:59:36 del 29/12 ci sono 199 comandi.",
+       "fonte": "orari_sessione_20261229.txt riga 5: «comandi Bash fra le 18:41:25 del 27/12 e quella lettura: 199»; strumenti/orari_sessione_20261229.py riga 49 (conta solo lo strumento Bash)",
+       "problema": "Il conteggio riguarda solo i comandi Bash di questa sessione, non tutte le azioni. Il testo non lo precisa.",
+       "correzione_proposta": "Scrivere «199 comandi Bash».",
+       "trattamento": "Accolto: «199 comandi Bash»."
+      }
+     ],
+     "note": "Nessun rilievo bloccante.\n(1) Le frasi citate come sbagliate nelle tre versioni sono alla lettera; cambiano solo gli a capo. \n(2) Frasi non nominate: due, la deduzione sullo stato delle nove cartelle (sezione 1) e «va verificata da chi opera, sui percorsi veri» con il titolo della sezione 2. «Nessun job e nessuna lettura di Leonardo» descriveva quel momento e non è resa falsa. \n(3) Sostenuti dai file: validità 10:42:15-22:42:15; 12:59:03; 12:59:36; 18:41:25; 10:44:11; 199 comandi Bash, 0 che eseguono ssh; nessuna riga di sessione il 28/12. «Non avevo riletto l'agente» è sostenuto per i comandi Bash di questa sessione. Non documentati nei file letti: 12:59:42, 04:28:12 e i secondi di 12:55:00. Non ho letto tutti i file della cartella, quindi il «non documentato» vale per quelli elencati. Che il certificato fosse già nell'agente alle 12:55 è una deduzione solida, non una lettura: la validità parte dalle 10:42:15, il messaggio dell'altra sessione lo riporta letto alle 12:58, la lettura salvata è delle 13:18:17. \n(4) L'errore è ammesso in prima persona e non è attribuito ad altri; «TEMPONET TEST» è citata solo come chi l'ha segnalato. Da rendere più netta la distinzione fra falso, vero e ancora valido (vedi rilievi). Osservazione, non rilievo: «Perché oggi» nel LEGGIMI non dice che la lettura è partita dopo il messaggio delle 12:59:03, che la proponeva. \n(5) Le tre versioni sono coerenti su validità del certificato e condizioni mancanti (due, non tre); la differenza è nella portata dell'impegno rimasto valido. \nIl conteggio riguarda le affermazioni della correzione e quelle collegate (28/12, nove cartelle in sezione 2, scadenza delle 22:42:15), non il resto dei tre testi."
+    },
+    {
+     "compito": "conti rifatti: date piu' 40 giorni, somme, conversioni, calendario",
+     "chiave": "aritmetica-calendario",
+     "affermazioni_controllate": 100,
+     "file_letti": 17,
+     "rilievi": [],
+     "note": "Nessun conto sbagliato: tutti quelli chiesti tornano, ricalcolati a mano. Il conteggio di 100 riguarda i conti e le date del compito, non ogni frase dei tre testi.\n\n(1) Date. Le nove date + 40 giorni sono giuste; anche 17/12->26/01. Dal 12/11 al 29/12 sono 47 giorni.\n\n(2) Somme.\n- Per split: 28.219+5.929=34.148; 1+123=124; 3.900+6.362+5.972=16.234; totale 50.506.\n- EMG 17.074+62+8.117=25.253; pose uguale.\n- GiB: 69,36+0,11+32,57=102,04.\n- Transizioni: 1.916+408=2.324; 291+47=338; 5.732+1.081=6.813; 11.947+2.535=14.482; 6; 8.327+1.858=10.185. Le colonne danno 28.219 e 5.929.\n- Non array per data: 26/12 8.755+18.642=27.397; 27/12 0+3.713=3.713; 28/12 14.095+22.251=36.346; 29/12 2.979+5.901=8.880. Totale 76.336 = 25.829+50.507.\n- find, emg2pose: 1.951; 283+8.755=9.038; 5.945; 14.095+14.095=28.190; 2.979+2.979=5.958; totale 51.082.\n- find, emg2pose_pose: 1.950; 6.079+18.642=24.721; 150+3.713=3.863; 14.124+22.251=36.375; 2.950+5.901=8.851; totale 75.760. Insieme 126.842.\n- I tre conteggi (manifest, awk, find) coincidono. Anche 81.805 file con data cambiata si ricompone; 7.667 e 1.977 tornano per data.\n\n(3) Conversioni.\n- 66.968.888 kB / 1.048.576 = 63,867 GiB, cioe' 63,87; ed e' uguale a quota meno usati.\n- 37.332.226.285 byte = 34,768 GiB, cioe' 34,77; la somma dei byte delle nove voci torna.\n- Grezzi: 1.084,83 GiB e 59.919 file (la riga troncata di hyser e' esclusa, come dichiarato).\n- Nove voci: 275+129+76+19+110+201+37+23+41=911; al 14/12 908, al 29/12 3.\n\n(4) Array oltre i 40 giorni: 3.900+1=3.901 (7,84+0,00 GiB) entro il 25/01; 3.901+6.362=10.263 (7,84+3,53=11,37 GiB) entro il 04/02; 0 entro il 07/01 e il 14/01; tutti i 50.506 entro il 07/02.\n\n(5) Calendario del 27/12, sezione 5: i sei numeri 2.324, 338, 6.813, 14.482, 6 e 10.185 sono esatti e sommano a 34.148. Per il pretraining (con peso positivo) nessuna delle sei date e' rimasta: ora solo 28/12 e 29/12.\n\nSuggerimento facoltativo, non un rilievo: in LEGGIMI.md, righe 104-106, «Oggi quelle sei date non ci sono piu'» e' vero solo per il pretraining, che e' il soggetto della frase precedente. 16/12, 26/12 e 27/12 restano per gli array di test, e 16/12 e 27/12 per il pretraining con peso 0. Scrivere «Oggi, nel pretraining, quelle sei date non ci sono piu'» toglie il dubbio.\n\nFuori dal compito ho controllato anche: 08/01/2027 alle 03:47:19 nel documento di GPT (riga 37) corrisponde a registro_sez2.md; i «18 minuti dopo» di find (13:05:02->13:23:10) e i 384+688 s = 17 min 52 s (13:05:02->13:22:54) tornano. Non ho verificato le citazioni del registro, gli orari del certificato e della sessione, ne' la prova dello strumento."
+    },
+    {
+     "compito": "riservatezza dei file da pubblicare",
+     "chiave": "riservatezza",
+     "affermazioni_controllate": 252,
+     "file_letti": 31,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "results/infra/scratch_plan_20261210/rilettura_20261229/strumenti/salva_prove_rilettura_20261229.sh, riga 18 (e, come modello di ricerca, righe 76 e 78)",
+       "affermazione": "Riga 18, testo esatto: PRE=$(printf 'CNHP%s' 'C') ; nelle righe 76 e 78 lo stesso prefisso compare come modello di grep con l'ultima lettera fra parentesi quadre.",
+       "fonte": "salva_prove_rilettura_20261229.sh, righe 18, 76 e 78. Precedente: results/infra/scratch_plan_20261210/c1c2_20261227/strumenti/salva_prove_c12_20261227.sh, righe 22, 76 e 78 (stesso testo)",
+       "problema": "E' il prefisso di un account diverso da IscrB_WearUsFM. Non compare mai per intero, ma spezzato in due si ricostruisce a vista. Il controllo automatico dello script non lo segnala, perche' cerca solo la forma intera. La stessa costruzione e' gia' nello script della cartella c1c2_20261227: questo commit non rivela nulla che quella cartella non contenga gia'. Per questo il rilievo e' minore.",
+       "correzione_proposta": "Leggere il prefisso da un file locale fuori dal repo, come lo script fa gia' alla riga 14 per il nome utente del cluster, e usare quella variabile alle righe 18, 76 e 78. Poi ricopiare lo script e rigenerare sha256_strumenti_20261229.txt. In alternativa, accettare la forma spezzata come nelle cartelle precedenti e dichiararlo.",
+       "trattamento": "Lasciato com'è e dichiarato nelle «Pulizie»: lo script di salvataggio contiene quel prefisso spezzato in due, come gli script delle cartelle precedenti. Non rivela nulla di nuovo."
+      }
+     ],
+     "note": "ESITO: nessuna occorrenza bloccante, un rilievo minore.\n\nFILE LETTI: 28 file da controllare, tutti per intero: 26 nella cartella delle prove (LEGGIMI.md, 17 .txt, 8 strumenti) e 2 bozze di registro. Altri 3 letti solo come riferimento: INDICE.md, piu' LEGGIMI.md e lo script di salvataggio della cartella c1c2_20261227. In tutto 31.\n\nCONTEGGIO: 252 = 28 file per 9 categorie vietate. Sono controlli di riservatezza, non cifre: non ho verificato numeri, date e citazioni dei tre testi.\n\nESITO PER CATEGORIA\n1) Nome utente del cluster: non trovato. «(segmento dei percorsi personali)/» compare solo negli strumenti, seguito da una variabile (letture_stato_20261229.sh riga 16; salva_prove_rilettura_20261229.sh riga 17), e nel modello di grep della riga 76 dello stesso script.\n2) Indirizzi email: non trovati.\n3) Certificati e chiavi: solo la riga «Valid: from ... to ...» (certificato_validita_20261229.txt riga 3). Gli orari di validita' sono ripetuti nei testi, senza seriale, principali o impronte.\n4) Job o dati di altri: l'unico job della coda e' DELTA-train-resume-20261217 (prefisso ammesso); la sezione chiocciolachiocciolaALTRI e' vuota.\n5) Nomi di persone: solo «Simone» nei .txt e nei .md.\n6) Soggetti, sessioni, elenchi di percorsi per file: non trovati. Ci sono solo totali, date e nomi generici di file (data_int16.npy, pose_meta.json ecc.).\n7) Avvisi del gestore: solo la frase di due righe sulla pulizia (letture_stato_20261229_1304.txt righe 69-70).\n8) Token e password: non trovati.\n9) Prefisso di un altro account: il solo rilievo riportato.\n\nPERCORSI DEL MAC: nei .txt e nei .md la cartella di casa non compare mai (e' scritta «~»). Per esteso compare solo in salva_prove_rilettura_20261229.sh (righe 10, 12, 14, 19, 66, 71 e, come modello di grep, «home del Mac » alla riga 76): caso ammesso dal compito.\n\nDA GUARDARE PRIMA DEL COMMIT\n- Le righe 44-50 di salva_prove_rilettura_20261229.sh copiano rilettura_testi_20261229*.json con cp -p, senza la funzione «pulisci». Il JSON non era presente con il nome rilettura_testi_20261229.json quando l'ho cercato, quindi non l'ho controllato. Se conterra' i risultati di questi verificatori, avra' percorsi con la cartella di casa del Mac (anche in questa risposta) e il prefisso spezzato citato nel rilievo: va ripulito prima. Il grep della riga 76 segnala «home del Mac », ma stampa soltanto e non ferma lo script.\n- Lo stesso vale per scrivi_rilettura_testi_20261229.py, previsto alla riga 54 e non presente.\n\nLIMITE: con il solo strumento Read non posso elencare una cartella. L'elenco dei file viene da LEGGIMI.md e INDICE.md, che coincidono (6 .py e 2 .sh). Un file in piu', non citato in quei due, non l'avrei visto: conviene confrontare con git status."
+    },
+    {
+     "compito": "voce per chi opera la tranche della linea 3, contro il documento di GPT",
+     "chiave": "per-chi-opera",
+     "affermazioni_controllate": 56,
+     "file_letti": 20,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 26-27; LEGGIMI.md, riga 50 (e riga 97, «Il training non li legge»)",
+       "affermazione": "«Li ha riletti tutti il training di recupero C0»; «Il training di recupero C0 ha riletto tutti i 34.148 array di pretraining»",
+       "fonte": "rilettura_metadati_20261229.txt, righe 33-39 e 50-52; linea3_esito_c0_b2ffbd70_stato_finale.txt, riga 5; linea3_esito_c0_b2ffbd70_LEGGIMI.md, righe 33 e 85-87; gpt_contrastive_finish_storage, riga 37",
+       "problema": "E' una deduzione presentata come fatto. Il fatto misurato e' che tutti i 34.148 array hanno l'ultimo accesso al 28/12 o al 29/12, con il solo giorno e non l'ora. Il job 474339 ha corso dalle 19:16:36 del 28/12 alle 00:58:28 del 29/12. Le date sono compatibili con il job, che dichiara 17.074 sessioni con posa, ma non dimostrano chi ha letto ogni file. L'operatore attribuisce la riapertura alla «scansione iniziale», non al training in genere, e solo per 800 file: «Il resto degli ingressi non è stato ricontrollato». La sezione 2 non contiene l'attribuzione ed e' corretta su questo punto.",
+       "correzione_proposta": "«Tutti hanno l'ultimo accesso al 28/12 o al 29/12. Deduzione mia, dalle date e dagli orari del job 474339 (28/12 19:16:36 - 29/12 00:58:28): li ha riletti il recupero C0, fra scansione iniziale e training. La lettura tiene il giorno, non l'ora.» Stessa forma in LEGGIMI.md.",
+       "trattamento": "Accolto: vedi 1/regola-fissata#7."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 20-21 (e titolo, riga 2)",
+       "affermazione": "«Resta condizionata alla regola di pulizia: ci sono ancora file con le date al 12/11, quindi oggi non si può dire quale data conti.»",
+       "fonte": "salvaguardia_ingressi.md, sezione 3, righe 71-74; letture_stato_20261229_1304.txt, righe 69-70",
+       "problema": "La condizione c'e', ma manca la conseguenza per l'operatore. Se conta la data di modifica, le date piu' vecchie di data/processed sono del 12/11 e gli ingressi non copiati sono esposti gia' dal 22/12, non dal 25/01 o dal 06/02. Inoltre il messaggio del giorno dice che la pulizia e' attiva ogni giorno. Leggendo solo le quattro date future l'operatore puo' credere che gli ingressi della tranche siano al sicuro fino a fine gennaio.",
+       "correzione_proposta": "Aggiungere: «Se invece conta la data di modifica, gli ingressi su $SCRATCH sono esposti già dal 22/12 (date di modifica più vecchie al 12/11, censimento del 16/12). Queste date non garantiscono che i file restino: il controllo di presenza prima di ogni invio serve ancora.»",
+       "trattamento": "Accolto: vedi 1/regola-fissata#8."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 9-12",
+       "affermazione": "«le nove voci su $WORK sono link verso i bersagli attesi»; «La verifica di impronte e audit.json prima di ogni invio resta a chi opera.»",
+       "fonte": "gpt_contrastive_finish_storage, righe 3, 28-31 e 37; voci_registro_6e8d8a24.txt, righe 25-26",
+       "problema": "La verifica copre davvero «le nove cartelle puntano alle sorgenti attese», ma e' una fotografia delle 13:04:22. La voce che viene corretta lasciava a chi opera la verifica dei percorsi veri. La nuova elenca a suo carico solo impronte e audit.json, e puo' far credere che percorsi e presenza degli ingressi non vadano piu' ricontrollati. Il documento di GPT chiede invece di ricontrollare le condizioni correnti prima di ogni invio, checkout compreso, e di verificare presenza e conservazione di EMG e posa.",
+       "correzione_proposta": "«Vale per le 13:04:22 del 29/12. Restano a chi opera, prima del checkout e di ogni invio, i controlli del documento: percorsi effettivi, impronte e audit.json, presenza e conservazione di EMG e posa.»",
+       "trattamento": "Accolto. La sezione 2 ora dice che la lettura vale per le 13:04:22 e che a chi opera restano i controlli del documento: percorsi effettivi, impronte e audit.json, presenza e conservazione di EMG e posa."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 13-19",
+       "affermazione": "Sotto «Prima scadenza a 40 giorni» la data piu' vicina riportata e' il 25/01/2027",
+       "fonte": "controllo_nove_voci_20261229.txt, righe 2 e 12-13; gpt_contrastive_finish_storage, riga 28 (uno scambio coinvolge il percorso di audit.json)",
+       "problema": "I file dei bersagli delle nove cartelle hanno 908 ultimi accessi al 14/12, quindi i 40 giorni passano dal 23/01/2027, prima del 25/01. Fra le nove c'e' contrastive_targets_20261118, della linea 3. La data compare nella sezione 1 e nel LEGGIMI, ma manca nella voce rivolta proprio a chi opera.",
+       "correzione_proposta": "Aggiungere una riga: «i file delle nove cartelle su $SCRATCH: il più vecchio ultimo accesso è il 14/12, dal 23/01/2027; hanno la copia verificata su $WORK».",
+       "trattamento": "Accolto: vedi 1/cifre-registro#1."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 13-14 e 19",
+       "affermazione": "«La lettura completa di oggi (13:05:02-13:22:54, per giorno e non per ora) dice: [...] negli altri dieci dataset di data/processed, senza kaifosh, il più vecchio è il 26/12»",
+       "fonte": "testate_lettura_e_20261229.txt, righe 4-9; letture_processed_atime_20261229.txt, righe 2 e 79",
+       "problema": "La lettura 13:05:02-13:22:54 copre solo emg2pose ed emg2pose_pose. Il dato sugli altri dieci dataset viene da un'altra lettura, delle 13:23:10-13:26:13.",
+       "correzione_proposta": "Nella riga 19 aggiungere «(altra lettura, 13:23:10-13:26:13)», e nella riga 14 «la lettura completa delle due cartelle di emg2pose».",
+       "trattamento": "Accolto. La sezione 2 ora indica per ogni dato la sua lettura: 13:05:02-13:22:54 per le due cartelle di emg2pose, 13:23:10-13:26:13 per gli altri dataset."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, titolo (riga 2) e riga 19",
+       "affermazione": "«la prima scadenza degli array passa al 25/01/2027, se conta l'ultimo accesso»",
+       "fonte": "confronto_altri_dataset_20261229.txt, righe 15-16; salvaguardia_ingressi.md, righe 38 e 53",
+       "problema": "Il titolo parla di «array» senza limitarsi a emg2pose. Gli array di kaifosh (100 file, 13,72 GiB) hanno l'ultimo accesso al 12/11 e hanno superato i 40 giorni dal 22/12. Il testo dice «senza kaifosh» ma non dice perche' e' escluso.",
+       "correzione_proposta": "Titolo: «la prima scadenza degli array di emg2pose». Riga 19: «senza kaifosh, che è fermo al 12/11 (oltre i 40 giorni dal 22/12) e che secondo GPT non serve alle linee».",
+       "trattamento": "Accolto. Il titolo ora dice «array di emg2pose» e la sezione 2 dice perché kaifosh è a parte: fermo al 12/11, non copiato, e per il piano del 16/12 non serve alle linee."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, riga 22",
+       "affermazione": "«Alle 13:04:22 $WORK aveva 66.968.888 kB liberi (63,87 GiB).»",
+       "fonte": "letture_stato_20261229_1304.txt, riga 11; gpt_contrastive_finish_storage, righe 39-40",
+       "problema": "La cifra e' giusta e la bozza non ne trae conclusioni, ma tace un margine stretto. Il documento di GPT chiede 63,587 GiB nel suo scenario e stima «circa 0,31 GiB» di resto partendo dal valore arrotondato 63,9. Con il valore preciso (63,8665 GiB) restano circa 0,28 GiB. Chi opera deve saperlo e fare lui il conto delle riserve.",
+       "correzione_proposta": "Aggiungere: «È il valore preciso che il documento chiede di rileggere. Rispetto ai 63,587 GiB del suo scenario il margine è circa 0,28 GiB, non 0,31. Vale per quell'ora: quota da rileggere e conto delle riserve restano a chi opera.»",
+       "trattamento": "Accolto. La sezione 2 ora riporta il margine di circa 0,28 GiB rispetto ai 63,587 GiB del documento e lascia a chi opera la quota e il conto delle riserve."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 7-8; LEGGIMI.md, righe 34-35",
+       "affermazione": "«L'impegno di quella voce non cambia: scambi sospesi finché la coda dell'utente non è vuota.»",
+       "fonte": "voci_registro_6e8d8a24.txt, righe 12-15; gpt_contrastive_finish_storage, riga 30",
+       "problema": "Riassunto incompleto dell'impegno. La voce delle 12:55 aggiungeva: per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA, e nessuno scambio senza una nuova voce di registro e l'accordo di chi opera. Ridotto alla sola coda vuota, sembrerebbe permettere uno scambio in un momento di coda vuota fra un segmento e l'altro, in contrasto con la condizione 1 e con la riga 8 della sezione 2.",
+       "correzione_proposta": "«L'impegno non cambia: scambi sospesi per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA 513183; nessuno scambio senza una nuova voce qui e l'accordo di chi opera.»",
+       "trattamento": "Accolto: vedi 1/correzione-certificato#6."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 5-6",
+       "affermazione": "«Per la condizione 2 mancano due cose, non tre: la coda vuota e l'accordo scritto qui.»",
+       "fonte": "gpt_contrastive_finish_storage, riga 31; voci_registro_6e8d8a24.txt, righe 27-28",
+       "problema": "La condizione 2 del documento e' un'altra: entrambi gli scambi chiusi e verifica delle nove cartelle positiva, con percorsi e impronte ricontrollati. Coda vuota e accordo sono solo i presupposti per poter fare gli scambi. Scritto cosi' sembra che la condizione 2 consista in quelle due cose.",
+       "correzione_proposta": "«Per poter fare gli scambi, e arrivare così alla condizione 2 (scambi chiusi e verifica positiva), mancano due presupposti, non tre: la coda vuota e l'accordo scritto qui.»",
+       "trattamento": "Accolto. Ora: «Per poter fare gli scambi, e arrivare così alla condizione 2 (scambi chiusi e verifica positiva), mancano due presupposti, non tre»."
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Il conteggio delle affermazioni riguarda tutta la sezione 2 e, di sezione 1 e LEGGIMI, solo i punti toccati dal compito (C0, calendario, nove cartelle, spazio, impegno sugli scambi); il resto di quei due testi l'ho letto ma non verificato.\n\n(1) Le due condizioni sono riferite correttamente nella sostanza. La verifica dei nove link copre la seconda meta' della condizione 1, con stato delle 13:04:22, e la bozza dichiara di non aver riletto le impronte. (2) Le quattro date tornano con le fonti: 25/01, 06/02, 04/02, e 08/01/2027 alle 03:47:19 nel documento di GPT. Il confronto e' corretto ma va completato come nei rilievi. (3) 66.968.888 kB = 63,87 GiB e' esatto. (4) Nessun ordine ne' autorizzazione: la bozza lascia i controlli a chi opera e impegna solo lo storage. (5) Fine di C0 alle 00:58:28 (LEGGIMI riga 17) sostenuta da relazione e sacct. 800 file campionati fra i 2.324 piu' vecchi: sostenuto; la frase del LEGGIMI (riga 96) e' coerente, perche' il conteggio di oggi da' quei 2.324 array tutti al 28/12 (1.916) o al 29/12 (408).\n\nLe citazioni della voce delle 12:55 nella sezione 2 sono letterali. Le date di modifica di data/processed le ho lette solo in salvaguardia_ingressi.md, che rimanda a un censimento del 16/12: non ho aperto il censimento, e la lettura di oggi non le riporta."
+    },
+    {
+     "compito": "completezza: affermazioni senza fonte, risultati non riportati, limiti",
+     "chiave": "critico-completezza",
+     "affermazioni_controllate": 165,
+     "file_letti": 40,
+     "rilievi": [
+      {
+       "gravita": "bloccante",
+       "testo": "LEGGIMI.md righe 14-16; registro_sez1.md righe 10-11",
+       "affermazione": "«Non so se il 28/12 nell'agente ci fosse un certificato valido: non l'ho letto.» Nel registro la sola spiegazione è che la sessione non ha avuto turni.",
+       "fonte": "fonti/linea3_esito_c0_b2ffbd70_LEGGIMI.md riga 39: «`first-update` dal login non è stato eseguito durante la corsa, perché il certificato è scaduto alle 22:35 del 28/12»",
+       "problema": "La relazione dell'operatore della linea 3, da cui il LEGGIMI prende la fine del job, dice che un certificato è scaduto alle 22:35 del 28/12. Quindi quel giorno, almeno secondo quell'operatore, ce n'era uno valido. Il testo lascia credere che non ci siano elementi, e forse che la rilettura saltata rientri nella regola del piano sui giorni senza certificato. Il fatto che la sessione non abbia avuto turni il 28/12 è invece sostenuto da orari_sessione_20261229.txt.",
+       "correzione_proposta": "LEGGIMI: «Quel giorno io non ho letto l'agente. Secondo la relazione della linea 3 (`b2ffbd70`) un certificato è scaduto alle 22:35 del 28/12: la rilettura quindi si poteva probabilmente fare. È saltata perché questa sessione non era attiva, non per il certificato.» Una frase equivalente in registro_sez1.",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#1. Il resoconto dice anche che la regola del piano sui giorni senza certificato qui non vale: è una rilettura mancata, fatta con un giorno di ritardo."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md riga 33; registro_sez1.md riga 7",
+       "affermazione": "«Ho letto l'agente alle 12:59:42»",
+       "fonte": "orari_sessione_20261229.txt riga 4: prima lettura dell'agente «2026-12-29 12:59:36»",
+       "problema": "Nessun file della cartella riporta le 12:59:42. L'unico orario documentato è 12:59:36, che il LEGGIMI stesso usa alla riga 31. I due orari si contraddicono senza spiegazione.",
+       "correzione_proposta": "Scrivere 12:59:36 in tutti e due i testi, oppure spiegare che cosa sono le 12:59:42 (per esempio l'ora della risposta) e aggiungere la prova.",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#2."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 15 e 31; registro_sez1.md righe 6-7",
+       "affermazione": "La validità del certificato letta il 27/12 finiva alle 04:28:12 del 28/12.",
+       "fonte": "certificato_validita_20261229.txt (solo il certificato del 29/12); orari_sessione_20261229.txt; c1c2_20261227/LEGGIMI.md; fonti salvate",
+       "problema": "L'orario non compare in nessun file della cartella né nelle altre fonti lette. È il dato che spiega l'errore, ma resta senza prova.",
+       "correzione_proposta": "Aggiungere il rimando al file o alla voce dove è stato letto il 27/12, oppure una riga in orari_sessione_20261229.txt. In mancanza, scrivere «dal registro della sessione, non in questa cartella».",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#3."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, titolo e righe 13-21",
+       "affermazione": "«la prima scadenza degli array passa al 25/01/2027» e, per la prima scadenza, le date 06/02, 25/01 e 04/02.",
+       "fonte": "controllo_nove_voci_20261229.txt riga 13: «il piu' vecchio: 2026-12-14; 40 giorni dal 2027-01-23»; piano, sezione 2: `contrastive_targets_20261118` è un ingresso della linea 3",
+       "problema": "Chi opera la tranche usa anche i bersagli delle nove cartelle su $SCRATCH, che superano i 40 giorni prima, dal 23/01/2027. La sezione 2 non lo dice, mentre LEGGIMI e sezione 1 sì. La data cade comunque dopo la fine del conto.",
+       "correzione_proposta": "Aggiungere: «i file dei bersagli delle nove cartelle hanno l'ultimo accesso al 14/12 (908) o al 29/12 (3): dal 23/01/2027. È la data più vicina fra gli ingressi elencati qui, e viene dopo la fine del conto (07/01/2027).»",
+       "trattamento": "Accolto: vedi 1/cifre-registro#1."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 44-53 e 108-123; registro_sez1.md righe 19-32",
+       "affermazione": "I file di `kaifosh` e i grezzi fermi al 12/11 sono presentati solo come prova che la pulizia non ha tolto nulla.",
+       "fonte": "confronto_altri_dataset_20261229.txt righe 15 e 81 («40 giorni dal 2026-12-22»); piano, sezione 2 (array di Kaifosh non copiati), sezione 4 («esposti dal 22/12 con l'una e con l'altra regola») e sezione 8, punto 4 (decisione 6 sui grezzi)",
+       "problema": "Manca la conseguenza per chi decide. Quei file hanno già superato i 40 giorni e la pulizia può toglierli in qualunque momento: 13,72 GiB di array di Kaifosh e almeno 1.084,83 GiB di grezzi. Le frasi «entro il 07/01 non supera i 40 giorni nessun file delle due cartelle» e «dal 25/01» possono far pensare che non ci sia nulla di esposto prima.",
+       "correzione_proposta": "Aggiungere all'esito in breve e alla sezione 1: «Restano esposti da subito, con l'una e con l'altra data, i grezzi (almeno 1.084,83 GiB) e, se conta l'ultimo accesso, i 100 file di `kaifosh` (13,72 GiB, non copiati). Sui grezzi la decisione 6 di Simone è ancora aperta; secondo GPT gli array di Kaifosh non servono alle linee.»",
+       "trattamento": "Accolto. «Esito in breve» e sezione 1 ora dicono che grezzi e kaifosh restano esposti dal 22/12, con la decisione 6 aperta e la nota del piano sugli array di kaifosh."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md riga 131; registro_sez1.md righe 37-38; registro_sez2.md riga 22",
+       "affermazione": "$WORK ha 66.968.888 kB liberi (63,87 GiB).",
+       "fonte": "letture_stato_20261229_1304.txt riga 11; c1c2_20261227/LEGGIMI.md riga 31 (71.797.712 kB alle 17:10:40 del 27/12); fonti/gpt_contrastive_finish_storage_20261229_79077c9f.md riga 40",
+       "problema": "Il numero è giusto, ma i testi non dicono che dal 27/12 lo spazio è sceso di 4.828.824 kB (circa 4,61 GiB), né perché. Il documento di GPT chiede 63,587 GiB liberi: restano circa 0,28 GiB di margine, un dato che serve a chi opera la tranche.",
+       "correzione_proposta": "Aggiungere: «Il 27/12 alle 17:10:40 erano 71.797.712 kB: 4,61 GiB in meno. Non ho ricostruito chi li ha scritti; GPT documenta 1,413 GiB dell'archivio di C0.» In sezione 2: «Rispetto ai 63,587 GiB chiesti dal vostro documento restano circa 0,28 GiB.»",
+       "trattamento": "Accolto. Il resoconto riporta il calo dal 27/12 (4.828.824 kB, 4,61 GiB) e il margine di circa 0,28 GiB; la sezione 1 il calo; la sezione 2 il margine. Non ho ricostruito chi ha scritto, e lo dico."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 64-65; registro_sez1.md, titolo e righe 14 e 19",
+       "affermazione": "«Non manca nessun file» e, nel titolo del registro, «nessun file sparito».",
+       "fonte": "confronto_altri_dataset_20261229.txt righe 45, 60 e 63: totali non confrontabili per `camargo2021_emg_only`, `grabmyo` e `hyser`",
+       "problema": "Per tre voci dei grezzi il confronto non c'è, e per `hyser` nemmeno la lettura di oggi è completa. La riserva «dove il confronto è possibile» sparisce proprio dove si sceglie l'esito fissato il 16/12. Inoltre la sezione 1 non dice quali sono le tre voci né che `hyser` è parziale.",
+       "correzione_proposta": "LEGGIMI riga 64: «Non manca nessun file fra quelli confrontabili.» Titolo del registro: «nessun file sparito dove il confronto è possibile». In sezione 1 aggiungere: «Per `camargo2021_emg_only`, `grabmyo` e `hyser` il confronto manca; `hyser` anche oggi è contato solo in parte (120 secondi).»",
+       "trattamento": "Accolto: vedi 1/regola-fissata#1 e #4. Il titolo della voce ora dice «nessun file risulta sparito dove il confronto è possibile»."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 73-74; registro_sez1.md riga 24",
+       "affermazione": "«Deduzione mia. In sette giorni, dal 22/12 al 29/12, la pulizia non è passata su questi file.»",
+       "fonte": "salvaguardia_ingressi.md riga 98: «la pulizia non è passata, o usa un'altra regola. Nessuna conclusione»",
+       "problema": "La regola fissata prima di guardare lascia aperte due possibilità e vieta conclusioni. La deduzione ne sceglie una e lascia cadere «o usa un'altra regola».",
+       "correzione_proposta": "«Che cosa si vede: il 29/12 questi file ci sono ancora, sette giorni dopo il 22/12. O la pulizia non è passata, o usa una regola diversa da queste due date. Non so quale delle due.»",
+       "trattamento": "Accolto: vedi 1/regola-fissata#2."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 69-70",
+       "affermazione": "«Il 29/12 fra le 13:23 e le 13:30 ci sono file con ultimo accesso e modifica al 12/11.»",
+       "fonte": "letture_processed_atime_20261229.txt (13:23:10-13:26:13, solo ultimo accesso); letture_raw_atime_20261229.txt (13:26:14-13:30:02, accesso e modifica)",
+       "problema": "La data di modifica è stata letta solo per i grezzi, dalle 13:26:14. Per `kaifosh` la lettura di oggi non la contiene.",
+       "correzione_proposta": "«Fra le 13:26 e le 13:30 i grezzi contati hanno ultimo accesso e modifica al 12/11. Per i 100 file di `kaifosh` oggi ho letto solo l'ultimo accesso.»",
+       "trattamento": "Accolto: vedi 1/regola-fissata#6."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 3-4; registro_sez1.md riga 11",
+       "affermazione": "Tutte le letture sono «solo sui metadati».",
+       "fonte": "strumenti/letture_stato_20261229.sh righe 78 e 83: `wc -l` e `grep -c` sui registri CLEAN_* della HOME, `grep` su /etc/motd",
+       "problema": "Lo strumento non scrive nulla e non apre file di $SCRATCH o $WORK, ma legge il contenuto di quattro registri CLEAN_* nella cartella di casa e del messaggio del giorno. L'intestazione dello script lo dichiara per i registri, i testi no.",
+       "correzione_proposta": "«Su $SCRATCH e $WORK ho letto solo i metadati. Ho aperto soltanto i quattro registri `CLEAN_*` della cartella di casa, per contarne le righe, e il messaggio del giorno.»",
+       "trattamento": "Accolto: vedi 1/cifre-leggimi#6. Lo dice anche la sezione 1."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md riga 112",
+       "affermazione": "«`kaifosh`: 200 file come il 16/12. 100 hanno l'ultimo accesso al 12/11 (13,72 GiB), 100 al 26/12 (0,00 GiB).»",
+       "fonte": "letture_processed_atime_20261216.txt righe 48-49 (tutti e 200 al 12/11); PROPOSTA_C1C2.md riga 99 (il 26/12 ancora 200 file al 12/11) e riga 32 (A rilegge i file di contorno, detto per le due cartelle di emg2pose)",
+       "problema": "Non dice che il 16/12 tutti e 200 i file erano al 12/11, né perché 100 sono passati al 26/12. Lo stesso vale per i file degli altri dieci dataset ora al 26/12: il cambio resta senza spiegazione.",
+       "correzione_proposta": "Aggiungere: «Il 16/12 erano tutti e 200 al 12/11. I 100 passati al 26/12 sono i file piccoli di contorno; lettura mia: li ha riletti il job A, che quel giorno li ha copiati. Gli array sono fermi al 12/11.»",
+       "trattamento": "Accolto. Il resoconto ora dice che il 16/12 i 200 file di kaifosh erano tutti al 12/11 e, come lettura mia, che i 100 passati al 26/12 sono i file di contorno riletti dal job A (426432)."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 137-138; registro_sez1.md righe 34-35",
+       "affermazione": "Ultimo accesso «il 29/12 per 3 (in `contrastive_targets_20261118`)».",
+       "fonte": "letture_stato_20261229_1304.txt riga 14 («2026-12-29:3 2026-12-14:272»)",
+       "problema": "Il dato c'è, ma non si dice quali file sono né chi li ha letti. Lo strumento conta soltanto, quindi la risposta non è nelle prove.",
+       "correzione_proposta": "Aggiungere: «Non so quali siano né chi li abbia letti: lo strumento conta i file, non ne stampa i nomi.»",
+       "trattamento": "Accolto. Resoconto e sezione 1 ora dicono che non so quali siano i 3 file né chi li abbia letti."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 95-98 e 149-150",
+       "affermazione": "I cambi di data dopo il 27/12 sono raccontati solo per gli array e ricondotti al training C0.",
+       "fonte": "confronto_due_letture_20261227_20261229.txt riga 11 (2.431 `pose_meta.json` con data nuova 27/12) e riga 14 (`pose_stats.json` al 29/12); linea3_esito_c0_b2ffbd70_LEGGIMI.md riga 24 (il job parte il 28/12 alle 19:16:36)",
+       "problema": "2.431 file sono stati riletti la sera del 27/12, dopo la lettura delle 17:21:58 e prima che C0 partisse: li ha letti qualcos'altro. Non è riportato. Non è riportato nemmeno che `pose_stats.json`, ingresso delle linee 2 e 3, è passato dal 27/12 al 29/12.",
+       "correzione_proposta": "Aggiungere: «Fra i file non array, 2.431 `pose_meta.json` sono passati al 27/12, prima dell'avvio di C0: non so chi li abbia letti. `pose_stats.json` è al 29/12 (dal 07/02/2027).»",
+       "trattamento": "Accolto. Lo strumento ha una parte nuova (altri file per nome, split e data). Il resoconto riporta i pose_meta.json di pretraining per data, i 2.431 passati al 27/12 dopo le 17:21:58 («Non so chi li abbia letti») e pose_stats.json al 29/12."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 94 e 98; registro_sez2.md riga 15",
+       "affermazione": "«50.506 array» e «Gli altri file delle due cartelle (76.336, non array)».",
+       "fonte": "strumenti/rilettura_20261229.py riga 27 (array = `data_int16.npy` e `pose_200hz_f16.npy`); confronto_due_letture_20261227_20261229.txt righe 15-16 (`pose_valid.npy`); documento di GPT riga 38 (53.120 array)",
+       "problema": "Fra gli «altri file, non array» ci sono i `pose_valid.npy`, che sono array. Il documento di GPT ne conta 53.120 per il training: chi opera la tranche può non capire perché qui siano 34.148.",
+       "correzione_proposta": "Precisare: «Per array qui intendo EMG e posa. I `pose_valid.npy` sono contati fra gli altri file; quelli di pretraining sono tutti al 28/12 o al 29/12.» La stessa precisazione, breve, in sezione 2.",
+       "trattamento": "Accolto. «Parole usate» definisce gli array; il resoconto spiega la differenza con i 53.120 del riscontro di 474339; la sezione 2 dice «EMG e posa» e riporta i pose_valid.npy di pretraining."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 17, 50 e 96; registro_sez1.md righe 26-27",
+       "affermazione": "«Il training di recupero C0 ha riletto tutti i 34.148 array di pretraining», con la fine del job e il campione di 800 file attribuiti all'operatore della linea 3.",
+       "fonte": "rilettura_metadati_20261229.txt righe 33-39 (solo date); linea3_esito_c0_b2ffbd70_LEGGIMI.md righe 25, 33 e 85-87",
+       "problema": "Le uscite della cartella mostrano le date, non chi ha letto i file. L'attribuzione è una deduzione, ben sostenuta dalla relazione della linea 3, ma è scritta come fatto e senza il commit della relazione.",
+       "correzione_proposta": "«Lettura mia: li ha riletti il training di recupero C0. Le date sono quelle dei due giorni in cui è girato, e la sua scansione iniziale apre tutti gli ingressi (relazione della linea 3, commit `b2ffbd70`).»",
+       "trattamento": "Accolto: vedi 1/regola-fissata#7. Aggiunto il commit della relazione."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md righe 190-196 (Limiti)",
+       "affermazione": "L'elenco dei limiti.",
+       "fonte": "strumenti/letture_stato_20261229.sh righe 35 e 70; archivio_20261216/strumenti/letture_raw_atime_20261216.sh riga 18; confronto_altri_dataset_20261229.txt righe 11, 19 e 25; letture_stato_20261229_1304.txt righe 58-67",
+       "problema": "Mancano almeno quattro limiti. (a) Gli errori di `find` sono scartati, quindi un file non leggibile non lascerebbe traccia; in letture_stato nemmeno il limite di tempo è segnalato. (b) Per gli altri dataset è uguale il numero di file, non i byte: i GiB differiscono di 0,01 in tre voci (`emg2qwerty`, `ninapro_db2`, `ninapro_db6`), forse per arrotondamento. (c) Per le copie di C1/C2 è stato contato solo il numero di file, non byte né impronte. (d) L'assenza di nuovi registri `CLEAN_*` non prova che la pulizia non sia passata: non è documentato quando vengono scritti.",
+       "correzione_proposta": "Aggiungere i quattro punti alla sezione Limiti, più: «Il calendario cambia ogni volta che un job rilegge i file.»",
+       "trattamento": "Accolto. I «Limiti» ora hanno: errori di find scartati e tempo massimo non segnalato nella lettura dello stato; confronto sul numero di file e non sui byte; copie di C1/C2 contate solo per numero; registri CLEAN_*; calendario che cambia quando un job rilegge i file. La nota sullo 0,01 GiB è nella sezione degli altri dataset."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, tutto il testo (per esempio righe 14, 88, 114, 125, 142-153); registro_sez1.md righe 29, 33 e 42-44; registro_sez2.md riga 7",
+       "affermazione": "Termini usati senza spiegazione: «lettura `_e`», «peso 0», «bersaglio», «ricevuta», «impronte», «interblocco», «C0», «turno», «il confronto sa fallire».",
+       "fonte": "testate_lettura_e_20261229.txt righe 1-3; salvaguardia_ingressi.md, sezione 2; strumenti/letture_stato_20261229.sh, intestazione",
+       "problema": "Simone può non sapere che cosa sono. «Il confronto sa fallire» si può leggere come un difetto.",
+       "correzione_proposta": "Aggiungere in testa al LEGGIMI un glossario breve: «Lettura `_e`: l'elenco di tutti i file delle due cartelle di `emg2pose`, con byte e giorno dell'ultimo accesso. Peso 0: sessioni di pretraining che il training non usa. Bersaglio: la cartella su $SCRATCH a cui punta il collegamento su $WORK. Ricevuta: il file scritto dal job di copia, con numero di file, byte e impronte (sha256). C0: uno dei tre training della linea 3.» Sostituire «il confronto sa fallire» con «ho controllato che il confronto si accorga degli errori: su quattro copie alterate li ha segnalati tutti e quattro».",
+       "trattamento": "Accolto. Aggiunta la sezione «Parole usate»; «il confronto sa fallire» è diventato «ho controllato che il confronto si accorga degli errori»."
+      }
+     ],
+     "note": "Risposte alle sei domande.\n(1) Senza un file della cartella che li sostenga: le 12:59:42, le 04:28:12 e l'attribuzione a C0 (sostenuta solo dalla relazione esterna della linea 3).\n(2) Risultati non riportati o non spiegati: il calo di spazio su $WORK dal 27/12, i 2.431 `pose_meta.json` riletti il 27/12 sera, `pose_stats.json` al 29/12, chi ha letto i 3 file di `contrastive_targets_20261118`, il passaggio dei 100 file di `kaifosh` al 26/12, e il fatto che `kaifosh` e grezzi sono già oltre i 40 giorni. La riga anomala di `hyser` è invece riportata bene.\n(3) Nessuna copia, nessun `touch`, nessun job e nessuna apertura di file su $SCRATCH o $WORK risultano dalle prove. La prossima rilettura al 31/12 rispetta «due giorni dopo». L'unico attrito con le regole è la deduzione sulla pulizia contro «Nessuna conclusione». Ho letto letture_stato_20261229.sh riga per riga: usa date, hostname, squeue, lfs project, lfs quota, readlink, test, find -printf, ls, stat, wc, grep, awk, sort, uniq, cut, tr e basename; nessuna scrittura; legge il contenuto solo dei registri CLEAN_* della HOME e di /etc/motd.\n(4) Limiti incompleti: vedi il rilievo dedicato.\n(5) «Il 28/12 non l'ho fatta» e l'assenza di attività sono sostenute da orari_sessione_20261229.txt (nessuna riga per il 28/12). Quel file non dice nulla sul certificato del 28/12.\n(6) Vedi il rilievo sul gergo.\nLe citazioni fra virgolette dal piano, dalla proposta e dalle voci di `6e8d8a24` corrispondono alle fonti, a parte il grassetto. Tornano anche le somme rifatte a mano: 59.919 file, 1.084,83 GiB, 76.336 altri file, 63,87 GiB e le date più 40 giorni.\nLimiti di questa lettura: il numero di affermazioni è un conteggio fatto a mano, non da uno script, quindi va preso come approssimato. Non ho riaperto le ricevute del 14/12 in esito_copia_67016708_20261214_2002.txt: per quelle mi baso su controllo_nove_voci_20261229.txt. Non ho letto il codice di quattro dei sei script .py (confronta_altri_dataset, controllo_nove_voci, prova_strumento, confronta_e_find). Non ho potuto vedere le uscite per file, che restano sul Mac fuori dalle fonti indicate. Nella voce file_letti, i percorsi abbreviati sono relativi a results/infra/scratch_plan_20261210/ e, per quelli che iniziano con fonti/, a ~/wearusfm_local/scratch_plan_20261210/rilettura_20261229/."
+    }
+   ]
+  },
+  {
+   "giro": "2",
+   "lettori": 8,
+   "verificatori": [
+    {
+     "compito": "trattamento dichiarato dei rilievi del giro precedente, prima meta'",
+     "chiave": "trattamento-a",
+     "affermazioni_controllate": 125,
+     "file_letti": 29,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 26-27 (con le righe 33-34, terzo esito). Riguarda il rilievo 1/regola-fissata#5",
+       "affermazione": "«`emg2pose` ed `emg2pose_pose`: 126.842 file, gli stessi del 27/12 alle 17:21:58, con gli stessi byte. Confronto file per file.»",
+       "fonte": "PROPOSTA_C1C2.md, righe 94-95 («Nessun file sparito: 51.082 file in `emg2pose` e 75.760 in `emg2pose_pose`, come il 16/12 alle 18:12»); date_accesso_c12_20261227.txt, righe 35-36 (spariti 0 rispetto al 26/12); LEGGIMI.md, righe 114-116 e 186-187",
+       "problema": "Il rilievo del primo giro indicava sia il resoconto sia la sezione 1 del registro. Il trattamento è stato fatto, ed è esatto, solo nel resoconto. Nella sezione 1 il confronto per queste due cartelle parte ancora dal 27/12. Chi legge solo il registro non vede che cosa copre i giorni dal 16/12 al 27/12, su cui si regge il terzo esito della lettura fissata il 16/12. La cifra è giusta: manca solo la catena dei confronti.",
+       "correzione_proposta": "Aggiungere in fondo al punto: «La catena parte dal 16/12 alle 18:12: 0 file spariti fino al 26/12, 0 dal 26 al 27/12, 0 dal 27 al 29/12.»",
+       "trattamento": "Accolto. La sezione 1 ora dice: «La catena parte dal 16/12 alle 18:12: 0 file spariti fino al 26/12, 0 dal 26 al 27/12, 0 dal 27 al 29/12»."
+      }
+     ],
+     "note": "Rilievi assegnati: 27. Risolti 26, in parte 1, non risolti 0. Nessuna correzione controllata introduce un'affermazione falsa. I due rilievi che il primo giro dava bloccanti (1/regola-fissata#1 e #2) sono risolti.\n\nRISOLTI (26), con la frase nuova ritrovata e confrontata con la fonte:\n- 1/cifre-leggimi#1 e 1/cifre-registro#4: LEGGIMI righe 32-35, «Non è saltata per il certificato [...] «il certificato è scaduto alle 22:35 del 28/12»»; sezione 1 righe 19-20. La citazione è letterale (relazione della linea 3, riga 39).\n- 1/cifre-leggimi#2, 1/cifre-registro#2, 1/correzione-certificato#1: LEGGIMI righe 62-63, «Il comando che legge l'agente è partito alle 12:59:36 e ha stampato le 12:59:42»; orari_sessione righe 6-7.\n- 1/cifre-leggimi#3, 1/cifre-registro#3, 1/correzione-certificato#3: le 04:28:12 sono in orari_sessione riga 5 e in attesa_list_emg.txt riga 2.\n- 1/cifre-leggimi#4 e 1/regola-fissata#1: LEGGIMI riga 108, «no, dove il confronto è possibile. Lì non risulta mancare nessun file», e righe 114-119. I numeri di camargo2021_emg_only (3.147) e grabmyo (30.716) tornano con decisioni.md, riga 1610.\n- 1/cifre-leggimi#5: LEGGIMI righe 178-179, «Oggi fra gli array di pretraining quelle sei date non ci sono più. Tre restano fra quelli di test e con peso 0».\n- 1/cifre-leggimi#6: LEGGIMI righe 3-5; sezione 1 righe 21-22.\n- 1/cifre-registro#1: sezione 2 righe 26-27, «908 al 14/12 e 3 al 29/12, quindi dal 23/01/2027».\n- 1/regola-fissata#2: LEGGIMI righe 128-129 e sezione 1 riga 37: tolta la deduzione, restano le due spiegazioni e «Nessuna conclusione».\n- 1/regola-fissata#3: LEGGIMI riga 81, titolo nuovo; 93.551 file e 1.119,60 GiB tornano con confronto_grezzi_precedenti riga 18.\n- 1/regola-fissata#4: sezione 1 righe 29-32.\n- 1/regola-fissata#6: LEGGIMI righe 123-125; sezione 1 righe 35-36.\n- 1/regola-fissata#7: LEGGIMI righe 91-92 e 152-155; sezione 1 righe 42-44: fatto e «Deduzione mia» separati.\n- 1/regola-fissata#8: LEGGIMI righe 130-131; sezione 1 riga 50; sezione 2 righe 30-32.\n- 1/regola-fissata#9: LEGGIMI riga 305; hyser ora è letto per intero (57.501 file).\n- 1/correzione-certificato#2: LEGGIMI righe 41-42; commit_voce_1255 riga 2.\n- 1/correzione-certificato#4: LEGGIMI righe 57-58; sezione 2 righe 7-8 e 15-17.\n- 1/correzione-certificato#5: LEGGIMI righe 55-56; sezione 1 righe 11-12.\n- 1/correzione-certificato#6: LEGGIMI righe 64-70; sezione 1 righe 13-16.\n- 1/correzione-certificato#7: LEGGIMI righe 47-53; sezione 1 righe 6-8.\n- 1/correzione-certificato#8: LEGGIMI righe 60-61, «199 comandi Bash».\n\nIN PARTE (1): 1/regola-fissata#5, trattato nel resoconto (righe 114-116 e 186-187) ma non nella sezione 1 del registro: vedi il rilievo.\n\nNON RISOLTI: nessuno.\n\nLimite: l'ora del commit e gli orari della sessione li ho controllati sui file di prova salvati, non su git né sul registro originale della sessione. Il totale di 125 è dato dai 27 rilievi più 98 cifre, orari e citazioni riletti nelle fonti."
+    },
+    {
+     "compito": "trattamento dichiarato dei rilievi del giro precedente, seconda meta'",
+     "chiave": "trattamento-b",
+     "affermazioni_controllate": 122,
+     "file_letti": 44,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Gli altri dataset e i grezzi», riga 191 (rilievo 1/critico-completezza#11, risolto in parte)",
+       "affermazione": "«Negli altri dieci dataset l'ultimo accesso più vecchio è il 26/12: i 40 giorni passano dal 04/02/2027.»",
+       "fonte": "letture_processed_atime_20261216.txt, righe 40-85 (2.484 file di emg2qwerty, 181 di hyser, 662 di zhang2026 e altri fermi al 12/11); letture_processed_atime_20261229.txt, righe 32-78 (gli stessi numeri ora al 26/12); esito_A_20261226/LEGGIMI.md, righe 20 e 100 (A finito il 26/12, B inviato alle 23:45:30); esito_B_20261227/LEGGIMI.md, righe 18 e 50-52 (B legge gli array fermi al 12/11, tranne kaifosh)",
+       "problema": "Il rilievo del primo giro chiedeva la spiegazione del passaggio dal 12/11 al 26/12 per kaifosh e anche per gli altri dieci dataset («Lo stesso vale per i file degli altri dieci dataset ora al 26/12: il cambio resta senza spiegazione»). Il trattamento copre solo kaifosh (righe 188-190, esatte rispetto alle fonti). Per gli altri dieci manca ancora ogni spiegazione.",
+       "correzione_proposta": "Aggiungere alla riga 191: «Il 16/12 una parte dei loro file era ancora al 12/11. Lettura mia: li hanno riletti i job A (426432, file di contorno) e B (429667, array fermi al 12/11), la sera del 26/12.»",
+       "trattamento": "Accolto. Il resoconto ora dice che il 16/12 una parte dei file degli altri dieci dataset era ancora al 12/11 e, come deduzione, che li hanno riletti la sera del 26/12 i job A (426432) e B (429667); gli altri loro file sono al 28/12 o al 29/12."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, tabella «File» (righe 259-291) e «Controlli» (righe 243-246)",
+       "affermazione": "La tabella elenca le prove della cartella; per le prove su copie alterate cita solo prova_strumento_alterazioni.txt e prove_confronto_grezzi_20261229.txt.",
+       "fonte": "prove_controlli_20261229.txt, righe 1-10 (sei prove del controllo delle nove voci e due del confronto _e/find); INDICE.md, riga 32; strumenti/salva_prove_rilettura_20261229.sh, riga 45 (il file viene copiato nel repo)",
+       "problema": "Il file prove_controlli_20261229.txt è nella cartella del repo, ma il resoconto non lo nomina né nella tabella né nei «Controlli». Chi legge non sa che anche il controllo delle nove voci e il confronto _e/find sono stati provati su copie alterate.",
+       "correzione_proposta": "Aggiungere alla tabella: «`prove_controlli_20261229.txt` | Il controllo delle nove voci (cinque copie alterate e quella intatta) e il confronto `_e`/`find` (una alterata e quella intatta)». Nei «Controlli» aggiungere una riga con il rimando.",
+       "trattamento": "Accolto. prove_controlli_20261229.txt ora e' nella tabella «File» e nei «Controlli» del resoconto."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, riga 62 («Controlli»)",
+       "affermazione": "«I confronti nuovi, provati su copie alterate, segnalano gli errori.»",
+       "fonte": "prove_controlli_20261229.txt, righe 1-10; prove_confronto_grezzi_20261229.txt, righe 1-6; prova_strumento_alterazioni.txt, righe 1-5; LEGGIMI.md, riga 284 (strumenti/confronta_altri_dataset_20261229.py)",
+       "problema": "Le prove su copie alterate coprono il confronto dei grezzi con le fonti precedenti, il controllo delle nove voci, il confronto _e/find e il confronto con i conteggi del 27/12. Per confronta_altri_dataset_20261229.py, anch'esso nuovo, nei file letti non c'è nessuna prova su copie alterate. Su quello strumento si basa «stesso numero di file del 16/12». La frase lo comprende e dice più di quanto le prove mostrano.",
+       "correzione_proposta": "Scrivere: «Quattro dei confronti nuovi (grezzi con le fonti precedenti, nove voci, `_e`/`find`, conteggi del 27/12), provati su copie alterate, segnalano gli errori; quello con le letture del 16/12 non l'ho provato così». In alternativa fare la prova anche per confronta_altri_dataset_20261229.py e aggiungerla alle prove.",
+       "trattamento": "Accolto, con una prova in piu'. Ho provato anche il confronto con le letture del 16/12 su quattro copie alterate, tutte segnalate (prove_confronto_altri_dataset_20261229.txt). La sezione 1 ora elenca i cinque confronti provati."
+      }
+     ],
+     "note": "Percorsi: i nomi che iniziano con rilettura_20261229/, archivio_20261216/, decisione3_20261216/, c1c2_*, esito_*, stato_20261214/ ed elenco_scratch.md stanno sotto results/infra/scratch_plan_20261210/ ; docs/ sotto la radice dello stesso worktree; fonti/ sotto ~/wearusfm_local/scratch_plan_20261210/rilettura_20261229/ .\n\nESITO SUI 27 RILIEVI: 26 risolti, 1 risolto in parte, 0 non risolti. Nessun rilievo bloccante; nessuna correzione controllata introduce un'affermazione falsa.\n\nRISOLTI (26):\n- riservatezza#1: lasciato com'è e dichiarato (LEGGIMI, righe 319-320: «Lo script di salvataggio contiene, spezzato in due, il prefisso degli account di altri progetti»). La stessa forma è in c1c2_20261227/strumenti/salva_prove_c12_20261227.sh, righe 22, 76 e 78.\n- per-chi-opera#1 (rimando a regola-fissata#7): «Deduzione mia: li ha riletti il recupero C0» in LEGGIMI righe 91-92 e 154-155 e in sezione 1 righe 43-44.\n- per-chi-opera#2 (regola-fissata#8): sezione 2, righe 30-32, «Queste date non garantiscono che i file restino»; LEGGIMI righe 130-131; sezione 1 riga 50.\n- per-chi-opera#3: sezione 2, righe 15-17, «Vale per quell'ora. Restano a chi opera, prima del checkout e di ogni invio, i controlli del documento».\n- per-chi-opera#4 (cifre-registro#1): sezione 2, righe 26-27, 908 al 14/12 e 3 al 29/12, dal 23/01/2027.\n- per-chi-opera#5: sezione 2, righe 20 e 24, con gli orari delle due letture.\n- per-chi-opera#6: titolo «array di emg2pose» e sezione 2, righe 28-29, su kaifosh.\n- per-chi-opera#7: sezione 2, righe 33-35; conto rifatto: 66.968.888 kB = 63,8665 GiB, meno 63,587 = 0,28.\n- per-chi-opera#8 (correzione-certificato#6): impegno intero in sezione 1, righe 13-16, e LEGGIMI, righe 64-70.\n- per-chi-opera#9: sezione 2, righe 9-10, «mancano due presupposti, non tre».\n- critico-completezza#1 (era bloccante, risolto): LEGGIMI righe 29-35 e sezione 1 righe 19-20; la citazione delle 22:35 è letterale nella relazione della linea 3, riga 39.\n- critico-completezza#2 e #3: 12:59:42 e 04:28:12 hanno ora la prova in orari_sessione_20261229.txt (righe 5-7) e in attesa_list_emg.txt (riga 2).\n- critico-completezza#4, #5, #6, #7, #8, #9, #10, #12, #13, #14, #15, #16, #17: frasi nuove ritrovate ed esatte rispetto alle fonti. Conti rifatti: 76.336 altri file (somma per nome); 53.120 = 18.972 + 17.074 + 17.074; 93.551 grezzi = 59.919 - 23.869 + 57.501; 4.828.824 kB = 4,61 GiB. Per il #17 il glossario è solo nel LEGGIMI, come chiedeva la correzione proposta; la sezione 1 vi rimanda.\n\nIN PARTE (1): critico-completezza#11. Kaifosh è spiegato; il passaggio al 26/12 degli altri dieci dataset no (primo rilievo).\n\nGli altri due rilievi sono nuovi, minori, trovati seguendo i controlli dichiarati nei testi.\n\nOsservazione che non conto come rilievo: orari_sessione_20261229.txt (riga 5) e la tabella «File» chiamano quella delle 16:31:19 l'«ultima» validità letta il 27/12, ma attesa_list_emg.txt (riga 2) mostra che lo strumento di attesa l'ha riletta alle 16:41:30, con la stessa scadenza. La conclusione non cambia.\n\nIl conteggio (122) comprende i 27 rilievi e 95 fra cifre, orari, date e citazioni rilette nelle fonti."
+    },
+    {
+     "compito": "cifre, date, ore e citazioni della prima parte del resoconto",
+     "chiave": "cifre-leggimi-a",
+     "affermazioni_controllate": 188,
+     "file_letti": 29,
+     "rilievi": [],
+     "note": "Nessun rilievo sulla prima parte di LEGGIMI.md (righe 1-179). Il numero delle affermazioni è un conteggio fatto a mano, non da uno strumento: può variare di poco secondo come si dividono le frasi.\n\nChe cosa torna con le fonti:\n- Citazioni: quelle delle voci delle 12:55, della relazione della linea 3, del piano e della proposta sono letterali, a parte gli a capo e il grassetto.\n- Orari della sessione, del certificato, del commit 6e8d8a24 e del job 474339.\n- Catena «0 spariti»: 16/12 alle 18:12 -> 26/12 -> 27/12 -> 29/12.\n- Tabella del calendario: tutte e sette le righe. I GiB sommano a 102,04.\n- Date «40 giorni dal» ricalcolate a mano: 12/11 -> 22/12; 29/11 -> 08/01; 05/12 -> 14/01; 16/12 -> 25/01; 26/12 -> 04/02; 27/12 -> 05/02; 28/12 -> 06/02; 29/12 -> 07/02.\n- Somme: 28.219 + 5.929 = 34.148; 25.253 + 25.253 = 50.506; 3.900 + 1 = 3.901; 3.901 + 6.362 = 10.263; 1.916 + 408 = 2.324; 126.842 - 50.506 = 76.336; 473 + 103 = 576; 2.284 + 3.713 + 8.127 + 2.950 = 17.074; 18.972 + 17.074 + 17.074 = 53.120.\n\nOsservazione che non è un rilievo, perché il testo del resoconto resta vero: orari_sessione_20261229.txt (riga 5) chiama «ultima» la validità del certificato letta il 27/12 alle 16:31:19, ma c1c2_20261227/attesa_list_emg.txt (riga 2) mostra che lo script di attesa l'ha riletta alle 16:41:30, con la stessa scadenza (04:28:12 del 28/12). Il resoconto non usa la parola «ultima».\n\nLimiti:\n- Non ho controllato le sezioni dopo il «Calendario» né le due bozze di registro: non erano in questo compito.\n- La lettura per file resta sul Mac e non era fra le fonti: ho verificato i conteggi sulle uscite degli strumenti, non sui dati per file.\n- Lo SHA b2ffbd70 l'ho riscontrato nel nome dei file salvati e nel documento di GPT, non in git."
+    },
+    {
+     "compito": "cifre, file e limiti della seconda parte del resoconto",
+     "chiave": "cifre-leggimi-b",
+     "affermazioni_controllate": 255,
+     "file_letti": 55,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, tabella «File» (righe 259-291) e sezione «Controlli» (righe 233-248)",
+       "affermazione": "La tabella «File» elenca le prove della cartella.",
+       "fonte": "rilettura_20261229/prove_controlli_20261229.txt (esiste, 10 righe); fonti/INDICE.md riga 32; strumenti/salva_prove_rilettura_20261229.sh riga 45, che lo copia nel repo",
+       "problema": "Il file prove_controlli_20261229.txt è nella cartella, ma il resoconto non lo nomina mai, né nella tabella né in «Controlli». Contiene le prove su copie alterate di controllo_nove_voci_20261229.py (cinque alterazioni, tutte con codice 1, e la copia intatta con codice 0) e di confronta_e_find_20261229.py (un'alterazione con codice 1 e la copia intatta con codice 0). È l'unico file dell'elenco delle uscite che manca dalla tabella.",
+       "correzione_proposta": "Aggiungere alla tabella: «`prove_controlli_20261229.txt` | Il controllo delle nove voci su cinque copie alterate e il confronto fra la lettura `_e` e `find` su una; più le due prove senza alterazioni». In «Controlli» aggiungere: «Anche il controllo delle nove voci e il confronto con `find` si accorgono degli errori: sei copie alterate, sei esiti con codice 1 (`prove_controlli_20261229.txt`)».",
+       "trattamento": "Accolto: vedi 2/trattamento-b#2."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Pulizie», righe 319-320",
+       "affermazione": "«Lo script di salvataggio contiene, spezzato in due, il prefisso degli account di altri progetti: gli serve per togliere quelle righe.»",
+       "fonte": "strumenti/scrivi_rilettura_testi_20261229.py riga 33 (PREFISSO costruito da due stringhe unite con +), usato alle righe 56 e 114; strumenti/salva_prove_rilettura_20261229.sh riga 18",
+       "problema": "La frase è vera per lo script di salvataggio, ma la dichiarazione è incompleta. Lo stesso prefisso, anche qui spezzato in due, è pure in scrivi_rilettura_testi_20261229.py, dove serve a sostituirlo nei testi dei verificatori e a controllare che non resti.",
+       "correzione_proposta": "«Lo script di salvataggio e `scrivi_rilettura_testi_20261229.py` contengono, spezzato in due, il prefisso degli account di altri progetti: serve al primo per togliere quelle righe, al secondo per sostituirlo nei testi dei verificatori e per il controllo finale.»",
+       "trattamento": "Accolto. Le «Pulizie» ora nominano tutti e due gli script che contengono il prefisso spezzato in due."
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Il numero di affermazioni controllate (255) è un conteggio fatto a mano, voce per voce.\n\nCONTI RIFATTI, tutti coerenti col testo:\n- 66.968.888 kB = 63,867 GiB.\n- 71.797.712 - 66.968.888 = 4.828.824 kB = 4,605 GiB.\n- Margine su 63,587 GiB: 0,280 GiB. Partendo da 63,9 viene 0,313.\n- 37.332.226.285 byte = 34,768 GiB.\n- 153.288.112.758 byte = 142,761 GiB.\n- Dodici voci dei grezzi: 93.551 file e 1.119,60 GiB.\n- Nove voci: 275+129+76+19+110+201+37+23+41 = 911 file. Anche i byte sommano a 37.332.226.285.\n- 908 + 3 = 911. 14/12 + 40 giorni = 23/01/2027.\n\nCONFRONTI: file e byte delle nove voci sono stati riscontrati anche direttamente sulle ricevute del 14/12 (righe 463-598). Il conteggio di awk e quello di find tornano con rilettura_metadati per ogni data.\n\nFILE: tutti quelli nominati nella tabella esistono, salvo rilettura_testi_20261229.json (eccezione prevista), e le descrizioni corrispondono. I sette strumenti «già nel repo» esistono ai percorsi indicati. Non posso elencare la cartella: i file non nominati li ho cercati con l'indice, con l'elenco dello script di salvataggio e con il file degli sha256.\n\nNON VERIFICABILE con la sola lettura:\n- gli sha256, quindi anche «usati senza modifiche»;\n- «Non ho letto gli avvisi di CINECA di oggi»;\n- l'assenza di un numero di file precedente per hyser: non risulta nelle fonti lette (decisioni.md righe 1604-1618, elenco_scratch.md), ma non ho cercato altrove.\n\nOSSERVAZIONI, non contate come rilievi:\n1. In letture_stato_20261229.sh (riga 70) anche il tempo massimo di 120 secondi per la destinazione di C1/C2 non è segnalato, non solo quello di 60 secondi per voce. I numeri ottenuti (7.669 e 1.979) sono però quelli attesi.\n2. La lettura di hyser usa «lo stesso comando» salvo il nome del file, aggiunto al formato di find per contare le estensioni. L'uscita non stampa nomi.\n3. «Verificatori senza comandi, che possono solo leggere i file» (riga 252): non ho strumenti per eseguire comandi. Ho però a disposizione due strumenti di rete (ricerca e lettura di pagine web), vietati dal compito e non usati. Più preciso: «senza comandi, con l'istruzione di usare solo la lettura dei file»."
+    },
+    {
+     "compito": "cifre e citazioni delle due voci di registro, e coerenza fra i tre testi",
+     "chiave": "cifre-registro",
+     "affermazioni_controllate": 219,
+     "file_letti": 37,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, punto «Controlli», riga 62",
+       "affermazione": "«I confronti nuovi, provati su copie alterate, segnalano gli errori.»",
+       "fonte": "prove_controlli_20261229.txt (righe 3-10: nove voci e _e contro find); prove_confronto_grezzi_20261229.txt (righe 2-6); prova_strumento_alterazioni.txt (righe 2-5); LEGGIMI.md righe 240-244 e 284",
+       "problema": "La frase vale per tutti i confronti nuovi, ma le prove su copie alterate coprono solo le nove voci, _e contro find, i grezzi contro 04/10 e 10/12, e il confronto con i conteggi del 27/12. Nessuna prova nella cartella riguarda strumenti/confronta_altri_dataset_20261229.py, anch'esso nuovo, che sostiene «stesso numero di file del 16/12» per undici dataset di data/processed e nove voci dei grezzi. Il LEGGIMI non lo dichiara provato: qui la sezione 1 dice più del resoconto.",
+       "correzione_proposta": "«Quattro confronti nuovi (nove voci, _e contro find, grezzi contro le fonti precedenti, strumento nuovo contro i conteggi del 27/12), provati su copie alterate, segnalano gli errori; quello con le letture del 16/12 non l'ho provato così.» In alternativa, provare anche quello e aggiungere la prova.",
+       "trattamento": "Accolto: vedi 2/trattamento-b#3."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, sezioni «Controlli» (righe 231-248) e «File» (righe 257-291), a confronto con registro_sez1.md riga 62",
+       "affermazione": "L'elenco dei controlli e la tabella dei file della cartella",
+       "fonte": "prove_controlli_20261229.txt, righe 1-10, presente nella cartella; INDICE.md riga 32",
+       "problema": "Il file prove_controlli_20261229.txt non compare nella tabella «File» né nei «Controlli». Il resoconto riporta le copie alterate solo per lo strumento nuovo e per i grezzi, non per le nove voci e per _e contro find. La sezione 1 si appoggia anche a queste prove, ma chi la verifica dal resoconto non le trova.",
+       "correzione_proposta": "Aggiungere alla tabella: «prove_controlli_20261229.txt | Il controllo delle nove voci (cinque alterazioni) e il confronto _e contro find (una alterazione) su copie alterate, più le due prove senza alterazioni». Nei «Controlli» aggiungere che le sei alterazioni hanno dato tutte codice 1.",
+       "trattamento": "Accolto: vedi 2/trattamento-b#2."
+      }
+     ],
+     "note": "Il conteggio di 219 è per voci (ogni cifra, data, ora, SHA o citazione, raggruppando quelle della stessa riga di fonte): circa 122 nella sezione 1, 57 nella sezione 2, 40 nel confronto con il LEGGIMI.\n\nEsito: nessun rilievo bloccante, nessuna cifra, data od ora diversa fra i tre testi.\n\n- Citazioni: tutte quelle fra «...» delle due bozze sono letterali rispetto alle voci delle 12:55, al piano (sezione 4), alla proposta C1/C2, alla scelta di Simone del 14/12. Nella frase del piano cambia solo il grassetto, che nella fonte c'è.\n- Documento di GPT: condizioni 1 e 2, 08/01/2027 alle 03:47:19, 63,587 GiB e circa 0,31 GiB coincidono. Ricalcolo: 63,866 - 63,587 = circa 0,28 GiB.\n- Somme ricalcolate e giuste: 34.148, 2.324, 16.234, 124, 911, 126.842, 12 voci dei grezzi, 93.551 file, 1.119,60 GiB, 4.828.824 kB (4,61 GiB).\n- Date «40 giorni dal» ricalcolate e giuste: 12/11 -> 22/12; 29/11 -> 08/01; 14/12 -> 23/01; 16/12 -> 25/01; 26/12 -> 04/02; 27/12 -> 05/02; 28/12 -> 06/02; 29/12 -> 07/02.\n- Orari: 13:04:22, 13:05:02-13:22:54, 13:23:10-13:26:13, 13:45:56, 17:10:40, 17:21:58, 19:16:36, 00:58:28, 22:35 e 22:42:15 trovati nelle rispettive fonti. Le cinque letture del 29/12 sono tutte su login07.\n- SHA abbreviati: 6e8d8a24 ha la prova nel file del commit; b2ffbd70, 79077c9f e 54b933a6 sono coerenti con i file e i rimandi letti, ma non li ho controllati in git (solo lettura dei file).\n\nOsservazione, non un rilievo: il LEGGIMI (riga 49) segna come deduzione che il certificato nuovo fosse già nell'agente alle 12:55; la sezione 2 (riga 6) dice «nell'agente c'era un certificato valido» senza ora e senza quella riserva. La deduzione è solida (validità dalle 10:42:15), ma le due formulazioni non sono identiche. Si allinea aggiungendo «alle 12:59:42», come nella sezione 1.\n\nNon ho letto prova_strumento_2612_2712.txt, sha256_strumenti_20261229.txt, gli script in strumenti/, le letture originali del 16/12, l'elenco del 10/12 e la ricevuta del 14/12: per questi ho usato i valori riportati nelle uscite di confronto. L'assenza di una prova per confronta_altri_dataset_20261229.py è quindi accertata sui file di prova letti e sull'elenco dell'INDICE."
+    },
+    {
+     "compito": "criterio fissato il 16/12 e correzione sul certificato (prova a confutare)",
+     "chiave": "regola-e-correzione",
+     "affermazioni_controllate": 109,
+     "file_letti": 32,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «La lettura fissata il 16/12», riga 107 (primo esito)",
+       "affermazione": "«Se mancano solo file con ultimo accesso fino al 12/11»: **no**. Quei file ci sono ancora (`kaifosh`, grezzi).",
+       "fonte": "salvaguardia_ingressi.md, righe 86-88 e 93-95; confronto_grezzi_precedenti_20261229.txt, riga 11 (hyser: «file del 04/10: nessun numero», tutti i 57.501 file al 12/11); LEGGIMI.md, righe 118-119",
+       "problema": "Il «no» è senza riserva, mentre il secondo esito ha «dove il confronto è possibile». Però l'unica voce senza confronto sul numero di file, i grezzi di `hyser`, ha solo file fermi al 12/11. Un suo file mancante ricadrebbe quindi proprio nel primo esito, non nel secondo. La riserva sta sull'esito che quel limite tocca di meno e manca su quello che tocca. Le righe 118-119 dicono che un file piccolo mancante non si vedrebbe, ma non lo collegano a questo esito.",
+       "correzione_proposta": "«**no, dove il confronto è possibile**. Quei file ci sono ancora (`kaifosh`, grezzi) e il loro numero torna. Per i grezzi di `hyser` torna solo la dimensione: un file piccolo mancante, che ricadrebbe in questo esito, non si vedrebbe.»",
+       "trattamento": "Accolto. Il primo esito ora ha la stessa riserva del secondo, e dice che un file piccolo mancante nei grezzi di hyser ricadrebbe in quell'esito e non si vedrebbe."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 87-89; registro_sez1.md, righe 38-39; registro_sez2.md, righe 28-29",
+       "affermazione": "Sui grezzi la decisione 6 di Simone è aperta; gli array di `kaifosh` non sono copiati e «per il piano del 16/12 non servono alle linee».",
+       "fonte": "PROPOSTA_C1C2.md, sezione 6, righe 209-211: «Decisioni che restano aperte e di Simone: gli array di Kaifosh (13,72 GiB; secondo GPT non servono); i grezzi (decisione 6)»; salvaguardia_ingressi.md, riga 38 («nessuna, secondo GPT») e riga 53 («no (GPT)»)",
+       "problema": "Due omissioni utili a chi decide. (1) I testi danno per aperta solo la decisione sui grezzi. La proposta del 26/12, che il resoconto cita, elenca come aperta anche quella sugli array di `kaifosh`: qui sembra una questione chiusa. (2) Le due voci di registro attribuiscono al piano il giudizio «non servono alle linee», che il piano riporta come parere di GPT. Il resoconto conserva «(GPT)», il registro no.",
+       "correzione_proposta": "Nei tre testi: «gli array di `kaifosh` non sono copiati: secondo GPT non servono alle linee (piano del 16/12)». Nel resoconto e nella sezione 1 aggiungere: «anche la decisione su questi array resta aperta e di Simone (proposta C1/C2, sezione 6)», se da allora non è stata presa.",
+       "trattamento": "Accolto. Nei tre testi il giudizio sugli array di kaifosh ora e' attribuito a GPT («secondo GPT non servono alle linee»). Resoconto e sezione 1 dicono che anche questa decisione resta aperta e di Simone (proposta C1/C2, sezione 6)."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, riga 80 e riga 305 (Limiti); registro_sez1.md, riga 31",
+       "affermazione": "Per i grezzi di `hyser` «un numero precedente non c'è».",
+       "fonte": "LEGGIMI.md, riga 204 («non ho trovato un numero di file precedente»); confronto_grezzi_precedenti_20261229.txt, riga 11 («file del 04/10: nessun numero»); letture_raw_atime_20261216.txt, righe 46-50 (2.287 file, conteggio PARZIALE)",
+       "problema": "Le fonti mostrano solo che il numero manca nella verifica del 04/10 e che quello del 16/12 è parziale. Non dimostrano che non esista altrove. Io non l'ho trovato nemmeno in dataset_access.md e in elenco_scratch.md. Lo stesso resoconto alla riga 204 usa la forma giusta, «non ho trovato»: nei tre punti citati la mancata ricerca è diventata un'assenza.",
+       "correzione_proposta": "Usare ovunque: «per i grezzi di `hyser` non ho trovato un numero di file precedente completo (il 16/12 il conteggio era parziale): torna solo la dimensione, a un decimale».",
+       "trattamento": "Accolto. Nei tre punti ora: «non ho trovato un numero di file precedente completo». Il resoconto aggiunge che il 16/12 il conteggio era parziale (2.287 file)."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 5-6; confronto con LEGGIMI.md, righe 48-49, e registro_sez1.md, righe 6-7",
+       "affermazione": "«Era falso: nell'agente c'era un certificato valido dalle 10:42:15 alle 22:42:15.»",
+       "fonte": "orari_sessione_20261229.txt, righe 6-7 (prima lettura dell'agente alle 12:59:36, uscita alle 12:59:42); messaggio_temponet_test_20261229.txt, riga 3 («letto adesso dall'agente ssh sul Mac, alle 12:58»); LEGGIMI.md, riga 49 («Deduzione mia: c'era già alle 12:55»)",
+       "problema": "Il resoconto separa il fatto (certificato presente alle 12:59:42) dalla deduzione (c'era già alle 12:55). La sezione 2 dà per fatto la presenza al momento della voce e non riporta l'ora della lettura. La deduzione è molto plausibile, ma i testi non la dicono allo stesso modo.",
+       "correzione_proposta": "Sezione 2: «Era falso: alle 12:59:42 nell'agente ho letto un certificato valido dalle 10:42:15 alle 22:42:15 del 29/12; deduzione mia: c'era già alle 12:55.»",
+       "trattamento": "Accolto. Sezione 2 e sezione 1 ora riportano l'ora della lettura dell'agente (12:59:42) e la deduzione («c'era gia' alle 12:55»), come il resoconto."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Perché oggi» (righe 24-37) e «Chi l'ha visto» (righe 62-63); registro_sez1.md, righe 9-10 e 17-18",
+       "affermazione": "La rilettura di oggi è presentata solo come quella del 29/12 fissata dal piano; il messaggio di «TEMPONET TEST» è citato solo per aver visto l'errore sul certificato.",
+       "fonte": "messaggio_temponet_test_20261229.txt, righe 5-7: «Se la lettura dei soli metadati prevista per il 28/12 [...] è ancora da fare, puoi farla entro quell'ora, con le regole già scritte lì. Correggi anche la nota sul certificato [...]» e «Non è un via per altro: nessun job, nessuno scambio, nessuna copia nuova.»; voci_registro_6e8d8a24.txt, righe 16-17",
+       "problema": "Alle 12:55 la voce rimandava il calendario a dopo il rinnovo. La lettura è partita alle 13:04:22, dopo un messaggio che diceva di poterla fare e di correggere la nota. I testi non dicono che il messaggio chiedeva questo, né che ne fissava il limite. Dichiarano correttamente nessun job, nessuno scambio e nessuna copia, ma il lettore non può sapere che quel limite era stato posto.",
+       "correzione_proposta": "Aggiungere in «Chi l'ha visto», e in breve nella sezione 1: «Il messaggio diceva anche che potevo fare la rilettura mancata del 28/12 entro la scadenza del certificato, e chiedeva di correggere la nota. Precisava: “Non è un via per altro: nessun job, nessuno scambio, nessuna copia nuova.” Ho fatto solo letture.»",
+       "trattamento": "Accolto. Resoconto e sezione 1 ora dicono che cosa chiedeva il messaggio e il limite che poneva, con la citazione letterale. Il testo intero del messaggio e' fra le prove (messaggio_altra_sessione_20261229.txt)."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Correzione», righe 41-46 e 71; registro_sez1.md, righe 3-16",
+       "affermazione": "L'errore è elencato solo per le due voci del registro condiviso contenute nel commit `6e8d8a24`.",
+       "fonte": "Messaggio del commit 6e8d8a24, come compare nello stato git fornito all'avvio di questa sessione (non è fra le fonti dell'indice; commit_voce_1255_20261229.txt riporta solo SHA, ora e file toccati): «Le nove cartelle non rilette oggi (certificato scaduto, rinnovo di Simone): la verifica sui percorsi veri resta a chi opera.»",
+       "problema": "La stessa affermazione falsa sta anche nel messaggio del commit, che non si può modificare. Chi legge la storia git la trova senza correzione, e i testi non la nominano. Da ricontrollare con `git log -1 6e8d8a24`, che qui non ho potuto eseguire.",
+       "correzione_proposta": "Aggiungere nel resoconto: «Lo stesso errore è nel messaggio del commit `6e8d8a24` (“certificato scaduto, rinnovo di Simone”): vale la stessa correzione.» Ripeterlo in breve nel messaggio del commit nuovo.",
+       "trattamento": "Accolto. Riletto con git: il messaggio del commit 6e8d8a24 ha una frase con la parola «certificato», ora salvata in commit_voce_1255_20261229.txt. Resoconto e sezione 1 la nominano; il messaggio del commit nuovo ripete la correzione."
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Non sono riuscito a confutare il terzo esito.\n\nPARTE 1\n(a) Dove il confronto c'è, non risulta mancare nulla. Le due cartelle di emg2pose hanno 0 file spariti e byte uguali. Undici dataset di data/processed su undici hanno lo stesso numero di file del 16/12. Fra i grezzi, nove voci tornano con il 16/12 e due con il 04/10. Le somme 93.551 file e 1.119,60 GiB tornano.\n(b) Il resoconto e la sezione 1 dichiarano dove il confronto non è file per file. La sezione 2 non parla dei tre esiti né afferma che non manca nulla, quindi non le serve la stessa riserva.\n(c) Nessuna frase sceglie più fra «la pulizia non è passata» e «usa un'altra regola». Le attribuzioni al recupero C0 e al job A sono marcate come deduzione o lettura. Restano la riserva mancante sul primo esito e il certificato nella sezione 2.\n(d) Le frasi su ciò che resta esposto sono sostenute dal piano (sezioni 2, 3 e 4), salvo il rilievo su kaifosh.\n(e) 31/12, poi 02/01 e 05/01, è coerente con il piano.\n\nPARTE 2\n(1) Ho riletto le due voci delle 12:55 riga per riga: tutte le frasi false o superate sono nominate nella correzione. Resta fuori solo il messaggio del commit.\n(2) Falso, vero, superato e invariato sono separati bene. L'errore non è attenuato né attribuito ad altri.\n(3) L'impegno sugli scambi corrisponde nei contenuti a quello pubblicato, in tutti e quattro gli elementi, nel resoconto e nella sezione 1. La sezione 2 lo riporta in breve, come faceva la voce originale.\n(4) La spiegazione del 28/12 è sostenuta: nessuna riga nel registro della sessione, e secondo la relazione della linea 3 un certificato è scaduto alle 22:35. Resoconto e sezione 1 dicono la stessa cosa. Nessuna fonte dice che quel certificato fosse nello stesso agente, e i testi non lo affermano.\n(5) I testi dichiarano nessun job, nessuno scambio e nessuna copia. Le uscite che ho letto non mostrano nulla di diverso, ma non bastano da sole a dimostrarlo.\n\nOsservazione che non ho contato come rilievo: attesa_list_emg.txt, riga 2, mostra una lettura della stessa validità alle 16:41:30 del 27/12, dopo le 16:31:19. L'etichetta «ultima validità letta il 27/12» (LEGGIMI, riga 262, e orari_sessione) vale quindi solo per il registro della sessione."
+    },
+    {
+     "compito": "riservatezza dei file da pubblicare",
+     "chiave": "riservatezza",
+     "affermazioni_controllate": 23,
+     "file_letti": 37,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, sezione «Pulizie», righe 319-320",
+       "affermazione": "«Lo script di salvataggio contiene, spezzato in due, il prefisso degli account di altri progetti: gli serve per togliere quelle righe.»",
+       "fonte": "strumenti/scrivi_rilettura_testi_20261229.py, riga 33 (costante PREFISSO, costruita unendo due pezzi) e righe 56 e 114; strumenti/salva_prove_rilettura_20261229.sh, riga 18 (costante PRE) e righe 81 e 83",
+       "problema": "La dichiarazione nomina un solo script, ma quelli che contengono il prefisso spezzato sono due: anche scrivi_rilettura_testi_20261229.py lo costruisce, per sostituirlo nei testi dei verificatori e per il controllo finale. In nessun file il prefisso compare per intero: non è una fuga di dati, è incompleta la dichiarazione.",
+       "correzione_proposta": "«Lo script di salvataggio e quello che scrive il riassunto della rilettura contengono, spezzato in due, il prefisso degli account di altri progetti: serve per togliere o sostituire quelle occorrenze e per il controllo finale.»",
+       "trattamento": "Accolto: vedi 2/cifre-leggimi-b#2."
+      }
+     ],
+     "note": "Esito: nessuna occorrenza vietata nei file letti; un solo rilievo minore, sul testo di LEGGIMI.md.\n\nFile letti: 37. Sono 36 file da controllare (LEGGIMI.md, 22 file .txt, 11 strumenti, 2 bozze di registro) più l'indice delle fonti. Con il solo strumento Read non posso elencare la cartella: ho seguito l'indice e la tabella dei file di LEGGIMI.md. Gli undici strumenti coincidono con quelli di sha256_strumenti_20261229.txt. Un file presente ma non nominato lì non l'avrei visto.\n\nConteggio delle 23 affermazioni: 12 categorie di riservatezza cercate in tutti i file e 11 affermazioni di LEGGIMI.md sulle pulizie e sul contenuto delle prove. Di queste, «È la stessa forma degli script delle cartelle precedenti» (riga 320) non è verificata: quegli script non erano fra i file da leggere.\n\nEsito per categoria:\n- Nome utente del cluster: assente. Nelle uscite c'è $SCRATCH; negli strumenti, dopo «(segmento dei percorsi personali)/», ci sono solo $USER (letture_stato riga 16, letture_raw_hyser riga 8) e $U (salva_prove riga 17), letto da un file locale fuori dal repo.\n- Indirizzi email: nessuno.\n- Certificati e chiavi: solo intervalli di validità (certificato_validita riga 3; orari_sessione.txt righe 5 e 7). Nessun seriale, principale o impronta.\n- Job: per nome solo DELTA-train-resume-20261217; la sezione chiocciolachiocciolaALTRI è vuota. Gli altri numeri di job citati sono presentati nei testi come job del progetto.\n- Persone: nei .txt e .md solo «Simone». commit_voce_1255 non contiene l'autore.\n- Sessioni di lavoro: solo «TEMPONET TEST» e «2- new TCN head».\n- Soggetti, sessioni dei dataset, elenchi di percorsi per file: nessuno. letture_raw_hyser riporta solo estensioni e conteggi; la sezione 5 di rilettura_metadati solo quattro nomi di file generici e «(altro nome)».\n- Avvisi del gestore: solo la frase di due righe sulla pulizia (letture_stato righe 69-70).\n- Token e password: nessuno.\n- Prefisso di altri account: mai per intero.\n- Percorsi della cartella di casa del Mac: nessuno nei .txt e .md (scritti con ~). Sono solo in salva_prove_rilettura_20261229.sh (righe 10, 12, 14, 19, 71, 76) e in scrivi_rilettura_testi_20261229.py (riga 27, spezzato): caso ammesso, dichiarato in LEGGIMI.md riga 318.\n- Nome del file del registro della sessione: assente; orari_sessione_20261229.py lo riceve come argomento.\n\nFuori dalle categorie vietate, da sapere: letture_stato_20261229_1304.txt, righe 10-11, contiene il numero di progetto della quota («progetto 20147512») e i kB usati, disponibili e liberi. Non è un dato personale e non lo conto come rilievo.\n\nIl file rilettura_testi_20261229.json verrà scritto dopo questo giro, quindi il suo contenuto non è coperto da questo controllo. salva_prove (riga 50) lo copia senza passarlo dalla funzione di pulizia; il controllo sta nello script che lo scrive e nel grep finale di salva_prove (riga 81), che stampa le occorrenze ma non ferma lo script: la sua uscita va letta prima del commit."
+    },
+    {
+     "compito": "lettura finale per chi opera la tranche e per Simone",
+     "chiave": "critico-finale",
+     "affermazioni_controllate": 205,
+     "file_letti": 39,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 33-35 («Spazio»)",
+       "affermazione": "«Rispetto ai 63,587 GiB dello scenario del documento il margine è circa 0,28 GiB, non 0,31.»",
+       "fonte": "gpt_contrastive_finish_storage_20261229_79077c9f.md, righe 39-40: «circa 63,9 GiB liberi, valore arrotondato», quota letta alle 10:44, «Restano circa 0,31 GiB oltre alle riserve, prima di altre scritture. Rileggere la quota precisa». LEGGIMI.md, righe 217-219",
+       "problema": "Il conto è giusto (66.968.888 kB = 63,867 GiB; meno 63,587 = 0,28). Ma «non 0,31» suona come la correzione di un errore di GPT. Il documento dichiarava già il valore arrotondato, lo riferiva alle 10:44 e chiedeva di rileggere la quota precisa. Il resoconto lo spiega, la sezione 2 no.",
+       "correzione_proposta": "«Rispetto ai 63,587 GiB dello scenario del documento il margine è circa 0,28 GiB. Il documento scriveva circa 0,31 partendo dalla quota delle 10:44 arrotondata a 63,9, e chiedeva di rileggere il valore preciso: è questo.»",
+       "trattamento": "Accolto. La sezione 2 non dice piu' «non 0,31»: spiega che il documento partiva dalla quota delle 10:44 arrotondata a 63,9 e chiedeva di rileggere il valore preciso."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 33-35 («Spazio»)",
+       "affermazione": "La sezione dà lo spazio libero e il margine di 0,28 GiB, senza dire che lo spazio è appena sceso.",
+       "fonte": "letture_stato_20261229_1304.txt, riga 11 (66.968.888 kB); c1c2_20261227/LEGGIMI.md, riga 31 (71.797.712 kB il 27/12 alle 17:10:40); LEGGIMI.md, riga 216 («4,61 GiB. Non ho ricostruito chi li ha scritti»)",
+       "problema": "In meno di due giorni `$WORK` ha perso 4,61 GiB, oltre quindici volte il margine rimasto, e non è stato ricostruito chi li ha scritti. Lo dice il resoconto; la sezione 1 riporta il calo ma non che l'origine è ignota; la sezione 2, rivolta a chi deve decidere se inviare, tace tutto. È il dato che dice quanto è fragile il margine.",
+       "correzione_proposta": "Aggiungere in sezione 2: «Il 27/12 alle 17:10:40 erano 71.797.712 kB: in meno di due giorni sono scesi di 4,61 GiB, molto più del margine. Non ho ricostruito chi li ha scritti; l'archivio di C0 ne spiega 1,413 secondo il vostro documento.» In sezione 1, riga 56, aggiungere: «Non ho ricostruito chi li ha scritti.»",
+       "trattamento": "Accolto. La sezione 2 ora riporta il calo di 4,61 GiB in meno di due giorni, che non ho ricostruito chi li ha scritti, e il dato del documento sull'archivio del recupero C0 (1,413 GiB). La sezione 1 aggiunge «Non ho ricostruito chi li ha scritti»."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez2.md, righe 30-32 («Queste date non garantiscono che i file restino»)",
+       "affermazione": "«Ci sono ancora file con le date al 12/11, quindi oggi non si può dire quale data conti.»",
+       "fonte": "confronto_grezzi_precedenti_20261229.txt, righe 18-19 (93.551 file, ultimo accesso e modifica al 12/11); letture_processed_atime_20261229.txt, righe 42-44 (`kaifosh`: solo ultimo accesso); letture_stato_20261229_1304.txt, righe 69-70 (pulizia attiva ogni giorno)",
+       "problema": "La sezione 2 nomina solo `kaifosh`, per cui oggi è stato letto il solo ultimo accesso. I grezzi, gli unici con tutte e due le date al 12/11, non compaiono mai. Chi legge non può capire perché non si sappia quale data conti. «Le date» per `kaifosh` è la stessa imprecisione già corretta negli altri due testi. Manca anche che CINECA dichiara la pulizia attiva ogni giorno, cioè il motivo per cui i controlli prima dell'invio servono.",
+       "correzione_proposta": "«Ci sono ancora i 100 file di `kaifosh` con l'ultimo accesso al 12/11 e tutti i 93.551 file dei grezzi con ultimo accesso e modifica al 12/11, anche se il messaggio del nodo di login dice che la pulizia è attiva e toglie ogni giorno i file più vecchi di 40 giorni. Non so se la pulizia non è passata o se usa un'altra regola: oggi non si può dire quale data conti.»",
+       "trattamento": "Accolto. La sezione 2 ora nomina i 100 file di kaifosh (ultimo accesso al 12/11) e i 93.551 dei grezzi (accesso e modifica al 12/11), il messaggio del nodo di login sulla pulizia, e «Non so se la pulizia non e' passata o se usa un'altra regola»."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 87-89; registro_sez1.md, righe 38-39",
+       "affermazione": "«Sui grezzi la decisione 6 di Simone è aperta.»",
+       "fonte": "scratch_plan_20261210/LEGGIMI.md, sezione 6, punto 6 («Rischi dal 22/12 (sezione 5): li accetti per grezzi, cache, `diag` e SEEDS?») e sezione 5 (grezzi: «si riscaricano in alcuni giorni; servono per rigenerare D»; «rischio da accettare»); elenco_scratch.md, sezione E («Unica copia su `$SCRATCH` per dieci voci su dodici»); salvaguardia_ingressi.md, sezione 6",
+       "problema": "Nessuno dei tre testi dice che cosa chiede la decisione 6, né che cosa succede se i grezzi spariscono. Simone legge che c'è una sua decisione aperta, ma non trova la domanda, le conseguenze o un rimando al file che le contiene.",
+       "correzione_proposta": "In tutti e due i testi: «Sui grezzi è aperta la decisione 6 di Simone (`scratch_plan_20261210/LEGGIMI.md`, sezione 6): accettare il rischio che spariscano? Sono pubblici: per il piano si riscaricano in alcuni giorni. Servono per rigenerare i dati processati. Per dieci voci su dodici la copia su `$SCRATCH` è l'unica.»",
+       "trattamento": "Accolto. Resoconto e sezione 1 ora dicono che cosa chiede la decisione 6, che i grezzi sono pubblici e per quel piano si riscaricano in alcuni giorni, a che cosa servono, e che per dieci cartelle su dodici la copia su $SCRATCH e' l'unica; il resoconto ha i rimandi ai file."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Esito in breve» (righe 73-100); registro_sez1.md, righe 38-39 e 57-59",
+       "affermazione": "Che cosa dipende da Simone: rinnovo del certificato, decisione 6, array di `kaifosh`.",
+       "fonte": "LEGGIMI.md, righe 87-89 e 132-133; registro_sez1.md, righe 38-39 e 57-59; salvaguardia_ingressi.md, sezione 4 (riga 99: «conseguenza della scelta di non copiarli») e sezione 8",
+       "problema": "Le cose che dipendono da Simone sono sparse in punti lontani. «Esito in breve» non parla del rinnovo. Per `kaifosh` non è chiaro se gli si chiede qualcosa: il testo dice «esposti» e «non copiati», ma non che il piano ha già scelto di non copiarli.",
+       "correzione_proposta": "Aggiungere come punto 6 di «Esito in breve», e in breve nella sezione 1: «**Che cosa dipende da Simone.** (a) Il rinnovo del certificato il 31/12, il 02/01 e il 05/01, per le riletture. (b) La decisione 6: accettare o no il rischio sui grezzi. (c) Su `kaifosh` non c'è una domanda aperta: il piano del 16/12 ha scelto di non copiare gli array, perché non servono alle linee. Se vuole tenerli, lo dica: possono sparire in qualunque momento.»",
+       "trattamento": "Accolto in parte. Aggiunto «Che cosa dipende da Simone» in «Esito in breve» e nella sezione 1. Non ho scritto che su kaifosh non c'e' una domanda aperta: la proposta C1/C2 (sezione 6) elenca gli array di Kaifosh fra le decisioni aperte e di Simone, come segnala il rilievo 2/regola-e-correzione#2."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 132-133; registro_sez1.md, righe 58-59",
+       "affermazione": "«Prossima rilettura il 31/12, poi il 02/01 e il 05/01 del piano, se c'è un certificato valido: quello di oggi scade alle 22:42:15 e il rinnovo è di Simone.»",
+       "fonte": "certificato_validita_20261229.txt, riga 3 (dalle 10:42:15 alle 22:42:15, cioè 12 ore); orari_sessione_20261229.txt, riga 5 (anche quello del 27/12 durava 12 ore)",
+       "problema": "Il testo non dice che un certificato dura 12 ore. Simone può pensare che basti un solo rinnovo, mentre ne serve uno in ciascuno dei tre giorni.",
+       "correzione_proposta": "«Un certificato dura 12 ore: per queste riletture serve un rinnovo di Simone in ciascuno dei tre giorni (31/12, 02/01, 05/01). Senza, quella rilettura salta, e lo scrivo.»",
+       "trattamento": "Accolto. I testi ora dicono che un certificato dura 12 ore e che serve un rinnovo in ciascuno dei tre giorni."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Parole usate», righe 15-16, contro le righe 88, 172-174 e 190",
+       "affermazione": "«**Array:** qui i file EMG (`data_int16.npy`) e posa (`pose_200hz_f16.npy`) di quelle due cartelle.»",
+       "fonte": "LEGGIMI.md, riga 88 («Gli array di `kaifosh` non sono copiati») e riga 190 («Gli array sono fermi al 12/11»); registro_sez1.md, righe 38-39",
+       "problema": "La definizione limita «array» alle due cartelle di `emg2pose`, ma il testo usa la stessa parola per `kaifosh` e, alla riga 172, per i 53.120 file di tutti i dataset. È una parola in due sensi, proprio su un punto che riguarda Simone.",
+       "correzione_proposta": "«**Array:** i file grandi con i segnali. Per `emg2pose` conto come array i file EMG (`data_int16.npy`) e posa (`pose_200hz_f16.npy`); i `pose_valid.npy` li conto fra gli altri file. Per `kaifosh` sono i 100 file che pesano 13,72 GiB; gli altri 100 sono file piccoli di descrizione.»",
+       "trattamento": "Accolto. «Parole usate» ora definisce gli array anche per kaifosh."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, righe 71, 78-79, 102, 154, 173, 189 e 220; registro_sez1.md, righe 3, 28-33",
+       "affermazione": "Uso di «lettura» e di «voce».",
+       "fonte": "LEGGIMI.md: «Lettura mia» (righe 173 e 189, cioè interpretazione), «La lettura fissata il 16/12» (riga 102, cioè il criterio scritto prima), «lettura delle 13:04:22» (operazione); «voce» = testo del registro (riga 71), cartella di dataset (righe 78-79), una delle nove cartelle (riga 220)",
+       "problema": "«Lettura» ha tre sensi e «voce» altri tre, anche a poche righe di distanza. «La lettura fissata il 16/12 dà il terzo esito» può sembrare una lettura dei file fatta il 16/12. «Lettura mia» accanto a «Deduzione mia» sembra una cosa diversa.",
+       "correzione_proposta": "«La lettura fissata il 16/12» diventa «Il criterio fissato il 16/12» (titolo nel resoconto e riga 33 della sezione 1). «Lettura mia» diventa «Deduzione mia» alle righe 173 e 189. «Voce» resta solo per il registro: «le nove voci» diventa «le nove cartelle», «voce per voce» diventa «cartella per cartella», «12 voci» diventa «12 cartelle».",
+       "trattamento": "Accolto. Il titolo e' «Il criterio fissato il 16/12», con il nome che ha nel piano; «Lettura mia» e' diventato «Deduzione mia»; «voce» resta solo per il registro, e per dataset e cartelle dei risultati uso «cartella». Nei nomi dei file e nelle uscite degli strumenti resta «voci»: «Parole usate» lo dice."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, righe 41-54",
+       "affermazione": "Termini usati senza spiegazione: «array», «peso 0», «recupero C0», «bersagli», «ricevuta», «impronte».",
+       "fonte": "LEGGIMI.md, righe 11-22 («Parole usate»): la spiegazione è solo nel resoconto",
+       "problema": "La sezione 1 è il testo che Simone legge per primo, ma usa le parole del resoconto senza spiegarle né rimandare al punto dove sono spiegate.",
+       "correzione_proposta": "Dopo la riga 24 aggiungere: «Parole: array = i file EMG e posa; peso 0 = sessioni che il training non usa; recupero C0 = il job 474339 della linea 3; bersaglio = la cartella su `$SCRATCH` a cui punta il link; ricevuta = il file del job di copia con numeri, byte e impronte sha256. Il resto è in «Parole usate» del `LEGGIMI.md`.»",
+       "trattamento": "Accolto. La sezione 1 ora ha una riga «Parole» e rimanda a «Parole usate» del resoconto."
+      },
+      {
+       "gravita": "minore",
+       "testo": "registro_sez1.md, riga 62; LEGGIMI.md, righe 231-248 e tabella «File»",
+       "affermazione": "«I confronti nuovi, provati su copie alterate, segnalano gli errori.»",
+       "fonte": "prove_controlli_20261229.txt (nove cartelle; lettura `_e` contro `find`); prove_confronto_grezzi_20261229.txt (grezzi); prova_strumento_alterazioni.txt (confronto con i conteggi del 27/12). Cercato in queste prove e nella tabella «File» del LEGGIMI: nessuna prova su copie alterate per `confronta_altri_dataset_20261229.py`",
+       "problema": "La frase vale per quattro confronti, non per tutti. Manca il confronto con le letture del 16/12, che sostiene «stesso numero di file» per undici dataset processati e nove cartelle dei grezzi. Inoltre `prove_controlli_20261229.txt`, che è la prova per due dei quattro, non è nominato nel resoconto né elencato nella tabella «File».",
+       "correzione_proposta": "Sezione 1: «Quattro confronti nuovi (nove cartelle, `_e` contro `find`, grezzi, conteggi del 27/12), provati su copie alterate, segnalano gli errori. Il confronto con le letture del 16/12 non l'ho provato così.» Oppure fare la prova e salvarla. Nel resoconto aggiungere la riga di tabella: «`prove_controlli_20261229.txt` | Il controllo delle nove cartelle e il confronto `_e`/`find` su copie alterate», e nominarla in «Controlli».",
+       "trattamento": "Accolto: vedi 2/trattamento-b#2 e 2/trattamento-b#3."
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Il numero delle affermazioni controllate è un conteggio fatto a mano durante la lettura, quindi approssimato.\n\nLETTORE 1\n(1) La sezione 2 risponde alla condizione 1 e chiarisce la 2. Dice che la lettura vale per le 13:04:22, che le impronte non sono state rilette, che le date non garantiscono la permanenza dei file e che i controlli del documento servono ancora. Resta poco spiegato perché non si sappia quale data conti (rilievo 3).\n(2) Non ho trovato ordini, autorizzazioni o impegni presi per altri: rimanda ai controlli già scritti nel documento di GPT.\n(3) Tace il calo di 4,61 GiB su $WORK (rilievo 2) e lo stato dei grezzi (rilievo 3).\n(4) Le cifre citate dal documento di GPT sono esatte: 08/01/2027 alle 03:47:19; 63,587 GiB; circa 0,31. Tornano anche 25/01/2027 (16/12 più 40 giorni) e 0,28 GiB. Solo la forma «non 0,31» è da ammorbidire (rilievo 1).\n\nLETTORE 2\n(5) Che cosa è successo e che cosa era sbagliato si capisce. Che cosa dipende da Simone è sparso e in parte non spiegato (rilievi 4, 5 e 6).\n(6) Vedi rilievi 7, 8 e 9.\n(7) Le cifre principali che ho confrontato con le uscite tornano. L'unica affermazione più larga delle prove è quella sui confronti provati su copie alterate (rilievo 10).\n(8) Non ho trovato contraddizioni di sostanza fra i tre testi, né con il piano: il terzo esito è citato correttamente e la rilettura del 31/12 rispetta «rileggo due giorni dopo».\n\nLimiti: non ho riletto il codice degli strumenti, l'esito della copia del 14/12 (ricevute) né le letture originali del 16/12; per queste mi sono basato sulle uscite di confronto di oggi. Il file PIANO.md, che ho provato ad aprire, non esiste: il piano del 10/12, con la decisione 6, è in scratch_plan_20261210/LEGGIMI.md. Le righe dei rilievi si riferiscono alle versioni lette in questo giro."
+    }
+   ]
+  },
+  {
+   "giro": "3",
+   "lettori": 5,
+   "verificatori": [
+    {
+     "compito": "trattamento dichiarato dei rilievi del secondo giro",
+     "chiave": "trattamento-2",
+     "affermazioni_controllate": 123,
+     "file_letti": 42,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Gli altri dataset e i grezzi», righe 214-217 (correzione di 2/trattamento-b#1)",
+       "affermazione": "«Il 16/12 una parte dei loro file era ancora al 12/11. Deduzione mia: li hanno riletti la sera del 26/12 i job A (426432, file di contorno) e B (429667, array fermi al 12/11). Gli altri loro file sono al 28/12 o al 29/12.»",
+       "fonte": "letture_processed_atime_20261216.txt, righe 55-59 (ninapro_db2: 24 file al 12/11, 32 al 02/12), 60-64 (ninapro_db3: 10 e 8), 69-73 (ninapro_db6: 60 e 80); letture_processed_atime_20261229.txt, righe 50-52 (ninapro_db2: 56 al 26/12), 54-56 (ninapro_db3: 18), 62-65 (ninapro_db6: 140)",
+       "problema": "«Gli altri loro file» si legge come «quelli che il 16/12 non erano al 12/11», e per questi la frase non è esatta. In ninapro_db2, db3 e db6 ci sono 120 file (32, 8 e 80, in tutto circa 0,01 GiB) che il 16/12 erano al 02/12 e oggi risultano al 26/12, non al 28/12 o al 29/12. I conti tornano solo così: 24+32=56, 10+8=18, 60+80=140. La data del 26/12 comprende quindi anche file che non erano fermi al 12/11. Il calendario non cambia.",
+       "correzione_proposta": "«Il 16/12 una parte dei loro file era ancora al 12/11, e 120 file piccoli (in ninapro_db2, db3 e db6) erano al 02/12. Oggi sono tutti al 26/12. Deduzione mia: li hanno riletti quella sera i job A (426432, file di contorno) e B (429667, array fermi al 12/11). I file che il 16/12 erano al 15/12 oggi sono al 28/12 o al 29/12.»",
+       "trattamento": "Accolto. Riscontrato sulle due letture con uno strumento nuovo (date_altri_dataset_20261229.py, provato su tre copie alterate): oggi 3.662 file dei dieci dataset sono al 26/12; il 16/12 erano 3.542 al 12/11 e 120 al 02/12 (ninapro_db2, db3 e db6). I 3.050 che erano al 15/12 oggi sono al 28/12 o al 29/12. Il resoconto ora lo dice con questi numeri e precisa che sono conteggi per data."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Esito in breve», punto 6, righe 117-120; registro_sez1.md, righe 73-77 (correzione di 2/critico-finale#5)",
+       "affermazione": "«Che cosa dipende da Simone»: il rinnovo del certificato, la decisione 6 sui grezzi e quella sugli array di kaifosh.",
+       "fonte": "PROPOSTA_C1C2.md, sezione 6, righe 209-213: «Decisioni che restano aperte e di Simone: gli array di Kaifosh (13,72 GiB; secondo GPT non servono); i grezzi (decisione 6); la richiesta a CINECA (decisione 4); il data mover (decisione 7)»; salvaguardia_ingressi.md, sezione 7, righe 139-140, e sezione 8, riga 147 (richiesta a CINECA «con la domanda sulla data»)",
+       "problema": "La ragione dell'«Accolto in parte» è sostenuta dalla fonte: gli array di Kaifosh sono fra le decisioni aperte. Però lo stesso elenco ne riporta quattro e il punto nuovo ne riprende due, senza dirlo. Manca soprattutto la decisione 4, la richiesta a CINECA, che contiene la domanda su quale data conti per la pulizia: è proprio ciò che i testi dichiarano di non sapere («Non si può dire quale data conti»). Con quel titolo l'elenco sembra completo. Nei file letti non ho trovato se dal 26/12 la decisione 4 sia stata presa.",
+       "correzione_proposta": "Aggiungere nei due testi: «La richiesta a CINECA (decisione 4), con la domanda su quale data conti per la pulizia, e il data mover (decisione 7): erano aperte nella proposta C1/C2, sezione 6», se da allora non sono state prese. In alternativa limitare il titolo: «Che cosa dipende da Simone, per questa rilettura».",
+       "trattamento": "Accolto. «Che cosa dipende da Simone» ora elenca tutte e quattro le decisioni della proposta C1/C2, sezione 6: grezzi (6), array di kaifosh, richiesta a CINECA (4) con la domanda sulla data, data mover (7). Ho cercato nel registro e in docs/decisioni.md una voce dal 27/12 in poi che ne chiuda una e non l'ho trovata (ricerca_decisioni_aperte_20261229.txt)."
+      }
+     ],
+     "note": "Esito sui 25 rilievi: 23 risolti, 2 risolti in parte, 0 non risolti. Nessun rilievo bloccante.\n\nRISOLTI (23): 2/trattamento-a#1; 2/trattamento-b#2, #3; 2/cifre-leggimi-b#1, #2; 2/cifre-registro#1, #2; 2/regola-e-correzione#1, #2, #3, #4, #5, #6; 2/riservatezza#1; 2/critico-finale#1, #2, #3, #4, #6, #7, #8, #9, #10.\nIN PARTE (2): 2/trattamento-b#1 (il trattamento è stato fatto, ma la frase nuova «Gli altri loro file sono al 28/12 o al 29/12» non vale per 120 file); 2/critico-finale#5 (il trattamento è stato fatto e la ragione è sostenuta, ma l'elenco riprende due delle quattro decisioni aperte della fonte).\n\nFrasi nuove ritrovate nei testi e confrontate con la fonte:\n- trattamento-a#1: registro_sez1 riga 36, «La catena parte dal 16/12 alle 18:12: 0 file spariti fino al 26/12, 0 dal 26 al 27/12, 0 dal 27 al 29/12». Esatta (PROPOSTA_C1C2 righe 94-95; date_accesso_c12 righe 35-36; rilettura_metadati righe 13-14).\n- trattamento-b#2 (e i rimandi cifre-leggimi-b#1, cifre-registro#2, critico-finale#10): LEGGIMI righe 273-274 e 313. Esatte: cinque alterazioni sulle nove cartelle e una su _e/find, sei codici 1, due prove senza alterazioni.\n- trattamento-b#3 (e i rimandi cifre-registro#1, critico-finale#10): registro_sez1 righe 80-81, «Cinque confronti nuovi (...)»; LEGGIMI righe 275-277. La prova aggiunta c'è: quattro copie alterate, tutte segnalate. Che lo strumento non dia un codice d'errore è confermato dal codice.\n- cifre-leggimi-b#2 e riservatezza#1: LEGGIMI righe 359-361, nominati i due script. Nello strumento aggiunto dopo (inserisci_voci_registro_20261229.py) il prefisso non c'è.\n- regola-e-correzione#1: LEGGIMI righe 127-129, «no, dove il confronto è possibile», con la riserva su hyser.\n- regola-e-correzione#2: LEGGIMI righe 104-105, registro_sez1 righe 52-53, registro_sez2 righe 29-30: «secondo GPT non servono alle linee». Che la decisione resti aperta è detto nel resoconto e nella sezione 1, come dichiarato.\n- regola-e-correzione#3: LEGGIMI righe 91 e 344, registro_sez1 riga 40: «non ho trovato un numero di file precedente completo». I 2.287 file del 16/12 sono confermati.\n- regola-e-correzione#4: registro_sez2 righe 6-7 e registro_sez1 righe 7-9, con l'ora 12:59:42 e la deduzione dichiarata.\n- regola-e-correzione#5: LEGGIMI righe 71-73 e registro_sez1 righe 12-14. La citazione «Non è un via per altro: nessun job, nessuno scambio, nessuna copia nuova.» è letterale.\n- regola-e-correzione#6: LEGGIMI righe 52-53, registro_sez1 righe 5-6, bozza del commit. La citazione è uguale a commit_voce_1255_20261229.txt riga 8.\n- critico-finale#1, #2, #3: registro_sez2 righe 31-44 e registro_sez1 righe 70-71. Conti rifatti: 66.968.888 kB = 63,87 GiB; margine 0,28; calo di 4.828.824 kB = 4,61 GiB; 1,413 GiB nel documento di GPT.\n- critico-finale#4: LEGGIMI righe 100-103 e registro_sez1 righe 49-51. La citazione dalla sezione 5 del piano è letterale; «dieci su dodici» è confermato da elenco_scratch.md, sezione E.\n- critico-finale#6: LEGGIMI righe 118-119 e 155-156, registro_sez1 righe 74-76. Le 12 ore sono confermate dai due intervalli letti (27/12 e 29/12).\n- critico-finale#7: LEGGIMI righe 15-17. critico-finale#8: titolo a riga 122 e righe 24-27; nei testi non resta «Lettura mia», e «voce» indica solo il registro, salvo dove si citano le uscite degli strumenti. critico-finale#9: registro_sez1 righe 30-33.\n\nLimite: ho usato solo la lettura dei file. La frase del messaggio del commit 6e8d8a24 l'ho confrontata con il file delle prove, non con git."
+    },
+    {
+     "compito": "cifre e citazioni delle parti riscritte dopo il secondo giro",
+     "chiave": "parti-nuove",
+     "affermazioni_controllate": 246,
+     "file_letti": 33,
+     "rilievi": [],
+     "note": "Nessun rilievo sulle righe aggiunte. Il numero delle affermazioni è un conteggio mio a mano, per blocchi del diff: vale come ordine di grandezza preciso, non come conteggio automatico.\n\nEsito dei dodici punti:\n(1) La citazione «Non è un via per altro: nessun job, nessuno scambio, nessuna copia nuova.» è letterale. Il messaggio diceva davvero che la rilettura del 28/12 si poteva fare entro la scadenza del certificato, e chiedeva di correggere la nota.\n(2) La frase del messaggio del commit 6e8d8a24 è letterale, sia intera (resoconto) sia abbreviata (sezione 1).\n(3) «si riscaricano in alcuni giorni; servono per rigenerare D» è letterale (piano, sezione 5, riga dei grezzi). D è il corpus processato (piano, sezione 4; elenco_scratch.md, sezione D). La decisione 6 chiede se accettare i rischi per grezzi, cache, diag e SEEDS: il testo la riferisce ai soli grezzi, correttamente nel suo contesto. «Dieci voci su dodici» torna.\n(4) «no (GPT)» è nella sezione 3 e «nessuna, secondo GPT» nella sezione 2. La proposta C1/C2, sezione 6, elenca gli array di Kaifosh fra le decisioni aperte e di Simone.\n(5) A è finito entro le 23:40:43 del 26/12. B è stato inviato alle 23:45:30 e risultava concluso alle 00:05:45 del 27/12. Per tutti e dieci i dataset il 16/12 c'erano file al 12/11 (da 10 a 2.484); oggi il più vecchio è al 26/12 e tutti gli altri file sono al 28/12 o al 29/12. L'attribuzione ad A e B è marcata come deduzione ed è compatibile con le date.\n(6) 2.287 file, conteggio parziale: torna.\n(7) 1,413 GiB, 63,9 arrotondato alle 10:44, circa 0,31 e «Rileggere la quota precisa»: tornano. Il margine rifatto è 63,867 - 63,587 = 0,280 GiB.\n(8) 12 ore: tornano sia per il certificato del 29/12 sia per quello del 27/12.\n(9) Copie alterate: 4 per i grezzi, 5 + 1 per nove cartelle e find (sei codici 1), 4 per le letture del 16/12, 4 per i conteggi del 27/12, tutte segnalate. confronta_altri_dataset_20261229.py non restituisce un codice d'errore.\n(10) 60 e 120 secondi: tornano, e il superamento non è segnalato.\n(11) I due strumenti sono nominati nella sezione 4, «Per i conti».\n(12) I file delle righe nuove della tabella esistono e le descrizioni corrispondono.\n\nLimiti: non ho aperto confronto_e_find_20261229.txt, letture_raw_hyser_20261229.txt, letture_raw_atime_20261229.txt, date_accesso_c12_20261227.txt, le letture originali del 16/12 e docs/decisioni.md. I loro numeri li ho controllati attraverso le uscite che li riportano (confronto_altri_dataset, confronto_grezzi_precedenti, prove_controlli) o attraverso i rilievi del secondo giro; in particolare gli «0 spariti dal 26 al 27/12» e il valore di 71.797.712 kB del 27/12 li ho ritrovati solo citati nei rilievi del secondo giro, non nella fonte prima. Il testo del messaggio del commit l'ho confrontato con commit_voce_1255_20261229.txt, non con git."
+    },
+    {
+     "compito": "coerenza fra i tre testi e con il messaggio del commit",
+     "chiave": "coerenza-finale",
+     "affermazioni_controllate": 190,
+     "file_letti": 43,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "bozza_messaggio_commit.txt, riga 1 («il certificato ssh NON era scaduto»); stessa formula nel titolo della sezione «Correzione» di LEGGIMI.md, riga 44 («il certificato ssh non era scaduto»)",
+       "affermazione": "Il certificato ssh NON era scaduto.",
+       "fonte": "orari_sessione_20261229.txt, righe 5-7 (certificato letto il 27/12 valido fino alle 04:28:12 del 28/12; quello nuovo dalle 10:42:15 alle 22:42:15 del 29/12, letto alle 12:59:42); linea3_esito_c0_b2ffbd70_LEGGIMI.md, riga 39 («il certificato è scaduto alle 22:35 del 28/12»); LEGGIMI.md, righe 54-60; registro_sez1.md, righe 7-10",
+       "problema": "Presa alla lettera, la frase contrasta con il resoconto e con la sezione 1. Lì il certificato del 27/12 era davvero scaduto alle 04:28:12 del 28/12, e un altro alle 22:35 dello stesso giorno. Falso era solo che ne mancasse uno valido. La frase seguente della bozza («ce n'era uno valido») chiarisce in parte. Però il messaggio di un commit non si corregge dopo, e la bozza non dice che la presenza del certificato già alle 12:55 è una deduzione, come fanno gli altri tre testi.",
+       "correzione_proposta": "Messaggio: «un certificato ssh valido c'era: quello letto il 27/12 era scaduto il 28/12, ma alle 12:59:42 nell'agente ce n'era uno nuovo, valido dalle 10:42:15 alle 22:42:15 del 29/12 (deduzione: c'era gia' alle 12:55)». Titolo del resoconto: «Correzione: un certificato ssh valido c'era».",
+       "trattamento": "Accolto. Il titolo del resoconto ora e' «Correzione: un certificato ssh valido c'era». Il messaggio del commit dice che il certificato letto il 27/12 era scaduto, che alle 12:59:42 ne ho letto uno valido e che la presenza alle 12:55 e' una deduzione; riporta la frase che corregge."
+      }
+     ],
+     "note": "Un solo rilievo, minore; nessuno bloccante. Il conteggio di 190 affermazioni è una stima, non un conto tenuto riga per riga: non va riportato come numero esatto.\n\n(1) Bozza del commit: tutte le cifre, date e ore dell'elenco si ritrovano nel resoconto e nelle uscite. Conti rifatti a mano: 66.968.888 kB = 63,87 GiB; differenza dal 27/12 4.828.824 kB = 4,61 GiB; margine 0,28 GiB su 63,587; 47 giorni dal 12/11 al 29/12; undici cartelle dei grezzi con un conteggio precedente = nove del 16/12 più due del 04/10.\n\n(2) Resoconto, sezione 1 e sezione 2 non si contraddicono su impegno sugli scambi, criterio del 16/12, file esposti, decisioni aperte, calendario, nove cartelle, spazio e prossime riletture. L'unica formula che stona è quella del rilievo sul certificato.\n\n(3) Le citazioni fra virgolette controllate nelle cinque fonti indicate sono letterali. Differiscono solo grassetti, a capo e tagli a fine frase. I primi due esiti del criterio sono citati solo nella parte iniziale della condizione, senza cambiarne il senso.\n\n(4) «Voce» e «cartella»: nessun punto in cui l'uso possa far fraintendere.\n\n(5) Le sezioni 1 e 2 non affermano nulla che il resoconto o le fonti non sostengano.\n\nLimiti: rilievi_giro1_con_trattamenti.md letto fino alla riga 351 di 455, quindi non posso escludere che il rilievo sul titolo sia già comparso nelle ultime cento righe. Non ho aperto: le ricevute del 14/12 (stato_20261214), le due letture originali del 16/12, prova_strumento_2612_2712.txt, sha256_strumenti_20261229.txt, gli script. Per i dati del 14/12 e del 16/12 mi sono basato sulle uscite di confronto di oggi. La presenza e il contenuto degli strumenti elencati nella tabella «File» non li ho verificati."
+    },
+    {
+     "compito": "riservatezza dei file aggiunti dopo il secondo giro",
+     "chiave": "riservatezza-finale",
+     "affermazioni_controllate": 25,
+     "file_letti": 44,
+     "rilievi": [],
+     "note": "Nessuna occorrenza vietata trovata. File letti: 44, cioe' 40 da pubblicare (LEGGIMI.md, 24 file .txt, 12 strumenti, le due voci di registro, la bozza del commit) e 4 di supporto (indice, differenze dopo il giro 2, fonte del messaggio dell'altra sessione, sshl.sh).\n\nLe 25 affermazioni contate sono: le 11 categorie di contenuti vietati, ciascuna cercata a lettura in tutti i 40 file, e 14 affermazioni delle «Pulizie» e della tabella dei file.\n\nEsiti principali:\n- Nome utente del cluster: assente. I percorsi personali sono scritti con $SCRATCH nelle prove e con $USER o $U negli strumenti.\n- Indirizzi email: solo la riga finale Co-Authored-By della bozza del commit.\n- Certificato: solo intervalli di validita', nessun seriale, principale, chiave o impronta. Le impronte in sha256_strumenti_20261229.txt e testate_lettura_e_20261229.txt sono di file.\n- Job: per nome compare solo DELTA-train-resume-20261217; gli altri sono solo numeri di job del progetto. La sezione chiocciolachiocciolaALTRI della lettura dello stato e' vuota.\n- Persone e sessioni: solo «Simone», «TEMPONET TEST» e «2- new TCN head».\n- Dataset: nessun identificativo di soggetto o di sessione e nessun elenco di percorsi per file; solo nomi generici come metadata.json.\n- Messaggio del giorno: solo la frase di due righe ammessa.\n- Percorsi del Mac: nessuno per esteso nei .txt e .md da pubblicare (la cartella di casa e' «~»); restano negli strumenti salva_prove e scrivi_rilettura, come dichiarato.\n- Prefisso di altri account: solo spezzato, in salva_prove (righe 18, 85, 87) e in scrivi_rilettura (riga 33), come dichiarato.\n- «Pulizie»: il messaggio dell'altra sessione e' uguale alla fonte locale, riga per riga; come persona nomina solo Simone e del certificato riporta solo la validita'.\n\nNon verificato:\n- Con il solo strumento Read non posso elencare la cartella: non escludo file non nominati nell'indice o nella tabella dei file.\n- Due affermazioni delle «Pulizie» non hanno riscontro nei file letti: che il job DELTA sia dello stesso account del progetto, e che la forma spezzata del prefisso sia quella degli script delle cartelle precedenti.\n- rilettura_testi_20261229.json non esiste ancora. Conterra' i testi dei verificatori, quindi va controllato dopo averlo scritto, prima del commit; lo stesso vale per le righe che sostituiranno i segnaposto.\n\nPer conoscenza, non e' un rilievo: letture_stato_20261229_1304.txt, riga 10, riporta il numero del progetto per la quota di $WORK («progetto 20147512»). Non rientra fra le categorie vietate."
+    },
+    {
+     "compito": "lettura critica finale dei quattro testi (resoconto, due voci, messaggio del commit)",
+     "chiave": "critico-ultimo",
+     "affermazioni_controllate": 212,
+     "file_letti": 36,
+     "rilievi": [
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Esito in breve», punti 1 e 2 (righe 86-105), punto 6 (riga 120) e «Limiti» (righe 337-350); registro_sez1.md, righe 34-53 e 77; bozza_messaggio_commit.txt, riga 1",
+       "affermazione": "«Nessun file risulta sparito, dove il confronto è possibile» e «Restano esposti», seguito solo da grezzi e array di `kaifosh`. La decisione 6 è descritta solo per i grezzi («cioè se accettare questo rischio»; «La decisione 6 sui grezzi»).",
+       "fonte": "scratch_plan_20261210/LEGGIMI.md, sezione 6, punto 6 (riga 293): «Rischi dal 22/12 (sezione 5): li accetti per grezzi, cache, `diag` e SEEDS?»; sezione 5, righe 259-264 (cache e feature 171,1 GiB, «niente» come protezione; `diag` 30,2; SEEDS 55,6). Letture di oggi: letture_stato_20261229_1304.txt, letture_processed_atime_20261229.txt e letture_raw_atime_20261229.txt coprono solo `data/processed`, `data/raw` e le nove cartelle.",
+       "problema": "Oggi non sono stati riletti gli altri dati su `$SCRATCH`: `wearusfm_runs/runs`, cache e feature, `diag`, SEEDS. Nessuno dei quattro testi lo dice, nemmeno i «Limiti». La riserva «dove il confronto è possibile» fa pensare a un confronto impossibile, non a cartelle non guardate. Simone può credere che l'elenco di ciò che è esposto sia completo e che la decisione 6 riguardi solo i grezzi, mentre la stessa domanda comprende cache, `diag` e SEEDS.",
+       "correzione_proposta": "Nei «Limiti», in «Esito in breve» e in breve nella sezione 1: «Oggi ho riletto solo `data/processed`, `data/raw` e le nove cartelle. Il resto di `$SCRATCH` (checkpoint in `runs/`, cache e feature, `diag`, SEEDS) non l'ho riletto: non so se manchi qualcosa né quali date abbia.» Per la decisione 6: «accettare il rischio per grezzi, cache, `diag` e SEEDS; qui ho i numeri nuovi solo per i grezzi». Nel messaggio del commit: «in data/processed e data/raw nessun file risulta sparito dove il confronto e' possibile».",
+       "trattamento": "Accolto. Il perimetro ora e' dichiarato in «Esito in breve» (punto 1), nei «Limiti», nella sezione 1, nella sezione 2 e nel messaggio del commit: rilette data/processed, data/raw e le nove cartelle, il resto di $SCRATCH no. La decisione 6 e' citata per intero (grezzi, cache, diag e SEEDS), con la precisazione che oggi ci sono numeri nuovi solo per i grezzi."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Esito in breve», punto 6 (righe 117-120) e riga 151; registro_sez1.md, «Che cosa dipende da Simone» (righe 73-77)",
+       "affermazione": "«Che cosa dipende da Simone»: il rinnovo del certificato, la decisione 6 e quella sugli array di `kaifosh`.",
+       "fonte": "PROPOSTA_C1C2.md, sezione 6, righe 209-213: fra le «Decisioni che restano aperte e di Simone» anche «la richiesta a CINECA (decisione 4)» e «il data mover (decisione 7)»; salvaguardia_ingressi.md, sezione 7, riga 139 («La domanda sulla data che conta va fatta prima del 22/12») e sezione 8, punto 2.",
+       "problema": "L'elenco sembra completo ma omette la richiesta a CINECA, che contiene la domanda su quale data conti. È proprio ciò che i testi dichiarano di non sapere («Non so se la pulizia non è passata o se usa un'altra regola»), e da cui dipendono tutto il calendario e la frase «ciò che non è copiato è esposto già dal 22/12». Simone legge l'incertezza ma non che una domanda già pronta, il cui invio spetta a lui, può chiarirla.",
+       "correzione_proposta": "Aggiungere in tutti e due i testi: «L'invio della richiesta a CINECA (decisione 4), con la domanda su quale data guardi la pulizia: è il modo per togliere questa incertezza. Nella proposta C1/C2 del 26/12 risultava ancora aperta.» Se nel frattempo è stata inviata, dirlo. Se l'elenco vuole essere parziale, scrivere «per questa rilettura» e rimandare alla proposta C1/C2, sezione 6, per le altre.",
+       "trattamento": "Accolto: vedi 3/trattamento-2#2. Non ho scritto che la richiesta a CINECA «e' il modo per togliere l'incertezza»: e' una decisione di Simone, e la riporto come tale. Dico che contiene la domanda su cio' che oggi non so e che la bozza la manda Simone."
+      },
+      {
+       "gravita": "minore",
+       "testo": "LEGGIMI.md, «Gli altri dataset e i grezzi», righe 214-217",
+       "affermazione": "«Il 16/12 una parte dei loro file era ancora al 12/11. Deduzione mia: li hanno riletti la sera del 26/12 i job A (…) e B (…).» e «Gli altri loro file sono al 28/12 o al 29/12.»",
+       "fonte": "decisione3_20261216/letture_processed_atime_20261216.txt, righe 55-58, 60-63, 69-72: `ninapro_db2` 24 file al 12/11 e 32 al 02/12; `ninapro_db3` 10 e 8; `ninapro_db6` 60 e 80. letture_processed_atime_20261229.txt, righe 50-52, 54-56, 62-65: al 26/12 sono rispettivamente 56, 18 e 140.",
+       "problema": "«Gli altri loro file», dopo «una parte dei loro file era ancora al 12/11», indica quelli che non erano al 12/11. Per tre dataset la frase allora è falsa: 120 file (32 + 8 + 80) il 16/12 erano al 02/12 e oggi sono al 26/12, non al 28/12 o al 29/12.",
+       "correzione_proposta": "«Il 16/12 i file che oggi sono al 26/12 erano al 12/11, tranne 120 file piccoli di `ninapro_db2`, `db3` e `db6`, che erano al 02/12 (conteggi per data, non file per file). Deduzione mia: li hanno riletti la sera del 26/12 i job A e B. I file che non sono al 26/12 sono al 28/12 o al 29/12.»",
+       "trattamento": "Accolto: vedi 3/trattamento-2#1."
+      },
+      {
+       "gravita": "minore",
+       "testo": "bozza_messaggio_commit.txt, riga 1 («scambi fermi («Aspetta coda vuota»)»)",
+       "affermazione": "Il messaggio riassume l'impegno sugli scambi con la sola coda vuota, nello stesso testo che corregge la voce e il messaggio di `6e8d8a24`.",
+       "fonte": "voci_registro_6e8d8a24.txt, righe 12-15 (scambi sospesi «per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA 513183»; nessuno scambio né verifica finale senza una nuova voce e l'accordo di chi opera); registro_sez1.md, righe 17-20 («L'impegno resta tutto»); LEGGIMI.md, righe 75-81.",
+       "problema": "Chi legge solo la storia git trova la correzione di `6e8d8a24` e subito dopo un impegno più debole di quello pubblicato: sembra bastare una coda vuota, anche fra un segmento e l'altro. I testi dicono invece che l'impegno resta intero. La stessa riduzione era già stata corretta nella sezione 1 e nel resoconto, ma non qui.",
+       "correzione_proposta": "«L'impegno di 6e8d8a24 non cambia: scambi sospesi finche' la coda non e' vuota («Aspetta coda vuota»), quindi per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA 513183; nessuno scambio ne' verifica finale senza una nuova voce di registro e l'accordo di chi opera.»",
+       "trattamento": "Accolto. Il messaggio del commit ora riporta l'impegno intero: scambi sospesi per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA 513183; nessuno scambio ne' verifica finale senza una nuova voce di registro e l'accordo di chi opera la tranche."
+      },
+      {
+       "gravita": "minore",
+       "testo": "bozza_messaggio_commit.txt, riga 1; LEGGIMI.md, titolo della sezione alla riga 44",
+       "affermazione": "«il certificato ssh NON era scaduto»",
+       "fonte": "orari_sessione_20261229.txt, righe 5 e 7 (certificato del 27/12 valido fino alle 04:28:12 del 28/12; quello nuovo letto alle 12:59:42); LEGGIMI.md, righe 54-60, e registro_sez1.md, righe 7-10; commit_voce_1255_20261229.txt, riga 8 (frase falsa del messaggio di `6e8d8a24`).",
+       "problema": "Presa alla lettera, la frase contraddice i testi: il certificato letto il 27/12 era davvero scaduto; falso era che non ce ne fosse uno valido. Il messaggio del commit inoltre non riporta la frase che corregge e non dice che la presenza alle 12:55 è una deduzione, segnalata come tale negli altri tre testi.",
+       "correzione_proposta": "Nel messaggio: «correzione della voce delle 12:55 (6e8d8a24) e del messaggio di quel commit («certificato scaduto, rinnovo di Simone»): quello letto il 27/12 era scaduto, ma ce n'era un altro valido. Alle 12:59:42 nell'agente ne ho letto uno valido dalle 10:42:15 alle 22:42:15 del 29/12 (deduzione: c'era gia' alle 12:55); potevo quindi leggere Leonardo». Titolo del resoconto: «Correzione: un certificato ssh valido c'era».",
+       "trattamento": "Accolto: vedi 3/coerenza-finale#1."
+      }
+     ],
+     "note": "Nessun rilievo bloccante. Il conteggio delle affermazioni è tenuto a mano durante la lettura.\n\nEsito per domanda.\n(1) Tornano con le uscite: i conteggi (126.842; 93.551; 34.148; 911), il calendario, i tre esiti del criterio del 16/12 con le loro riserve, e la correzione del certificato nelle parti falso, vero, superato e invariato. Restano il perimetro non dichiarato, la frase inesatta sugli altri dieci dataset e il titolo sul certificato.\n(2) I testi rispettano il limite del messaggio dell'altra sessione e le regole del piano: solo letture, nessun `touch`, nessuna conclusione, prossima rilettura il 31/12. Non danno ordini ad altri e non danno per prese decisioni di Simone.\n(3) La sezione 2 non promette più di quanto è dimostrato: dice che le date non garantiscono i file, che i controlli restano a chi opera e che i valori valgono per quell'ora. Sullo spazio non suona come una correzione indebita del documento di GPT.\n(4) La sezione 1 e «Esito in breve» si capiscono. Per chi decide mancano il perimetro di ciò che è stato riletto, il contenuto intero della decisione 6 e la richiesta a CINECA.\n(5) La bozza del commit nomina il commit `6e8d8a24` e il suo messaggio, ma riduce l'impegno sugli scambi e semplifica troppo la frase sul certificato.\n\nNon ho potuto verificare se dopo il 26/12 la richiesta a CINECA sia stata inviata o la decisione 6 presa: nei file letti non risulta. Non ho riletto `docs/decisioni.md` né gli script; per i numeri del 04/10 ho usato confronto_grezzi_precedenti_20261229.txt."
+    }
+   ]
+  }
+ ],
+ "totali": {
+  "affermazioni": 3113,
+  "rilievi": 87,
+  "bloccanti": 3,
+  "minori": 84
+ },
+ "esito": "Tre giri in sola lettura: 87 rilievi, di cui 3 bloccanti (tutti nel primo giro), tutti trattati. Dopo il terzo giro le otto correzioni sono state riscontrate da Claude sulle fonti, senza un quarto giro. I numeri delle affermazioni sono quelli dichiarati dai lettori, contati a mano; un lettore del terzo giro avverte che il suo (190) e' una stima. Due note del lettore di riservatezza del terzo giro, che non sono rilievi, sono state trattate: la riga delle «Pulizie» sulla coda ora dice solo cio' che l'uscita mostra; la forma spezzata del prefisso e' la stessa di otto script di salvataggio gia' nel repo (controllato con git grep)."
+}

@@ -1,0 +1,105 @@
+# rilettura_20261229.py, sul Mac: solo conteggi, byte e date
+
+== 0. testate e completezza
+lettura precedente: # Letture su Leonardo (sola lettura), 2026-12-26 21:54:56 CET, nodo login07 | ## emg2pose: tutti i file (byte, data di accesso, percorso) | ## emg2pose: fine in 26 s | ## emg2pose_pose: tutti i file (byte, data di accesso, percorso) | ## emg2pose_pose: fine in 28 s | # fine letture, 2026-12-26 21:55:50 CET
+lettura nuova: # Letture su Leonardo (sola lettura), 2026-12-27 17:21:58 CET, nodo login02 | ## emg2pose: tutti i file (byte, data di accesso, percorso) | ## emg2pose: fine in 29 s | ## emg2pose_pose: tutti i file (byte, data di accesso, percorso) | ## emg2pose_pose: fine in 41 s | # fine letture, 2026-12-27 17:23:08 CET
+lettura precedente, emg2pose: COMPLETA
+lettura precedente, emg2pose_pose: COMPLETA
+lettura nuova, emg2pose: COMPLETA
+lettura nuova, emg2pose_pose: COMPLETA
+giorno della lettura nuova: 2026-12-27
+
+== 1. file per cartella nelle due letture
+emg2pose: prima 51082 file (25253 array, 25829 altri), ora 51082 (25253 array, 25829 altri); spariti 0, nuovi 0, con byte diversi 0
+emg2pose_pose: prima 75760 file (25253 array, 50507 altri), ora 75760 (25253 array, 50507 altri); spariti 0, nuovi 0, con byte diversi 0
+byte totali: prima 110483913966, ora 110483913966
+
+== 2. date di ultimo accesso, tutte, per cartella, tipo e split (lettura nuova)
+emg2pose       EMG        pretraining            file  17074; date: 2026-11-29: 1194, 2026-12-05: 62, 2026-12-16: 3223, 2026-12-17: 7060, 2026-12-26: 4, 2026-12-27: 5531; la piu' vecchia supera i 40 giorni dal 2027-01-08
+emg2pose       EMG        pretraining (peso 0)   file     62; date: 2026-12-16: 1, 2026-12-27: 61; la piu' vecchia supera i 40 giorni dal 2027-01-25
+emg2pose       EMG        test                   file   8117; date: 2026-12-16: 1950, 2026-12-26: 283, 2026-12-27: 5884; la piu' vecchia supera i 40 giorni dal 2027-01-25
+emg2pose       altri file pretraining            file  17547; date: 2026-12-26: 13473, 2026-12-27: 4074; la piu' vecchia supera i 40 giorni dal 2027-02-04
+emg2pose       altri file pretraining (peso 0)   file     62; date: 2026-12-26: 62; la piu' vecchia supera i 40 giorni dal 2027-02-04
+emg2pose       altri file test                   file   8220; date: 2026-12-26: 8220; la piu' vecchia supera i 40 giorni dal 2027-02-04
+emg2pose_pose  altri file (1 componenti)         file      1; date: 2026-12-27: 1; la piu' vecchia supera i 40 giorni dal 2027-02-05
+emg2pose_pose  altri file pretraining            file  34148; date: 2026-12-26: 26018, 2026-12-27: 8130; la piu' vecchia supera i 40 giorni dal 2027-02-04
+emg2pose_pose  altri file pretraining (peso 0)   file    124; date: 2026-12-26: 124; la piu' vecchia supera i 40 giorni dal 2027-02-04
+emg2pose_pose  altri file test                   file  16234; date: 2026-12-26: 16234; la piu' vecchia supera i 40 giorni dal 2027-02-04
+emg2pose_pose  posa       pretraining            file  17074; date: 2026-11-29: 1130, 2026-12-05: 276, 2026-12-16: 3590, 2026-12-17: 7422, 2026-12-26: 2, 2026-12-27: 4654; la piu' vecchia supera i 40 giorni dal 2027-01-08
+emg2pose_pose  posa       pretraining (peso 0)   file     62; date: 2026-12-27: 62; la piu' vecchia supera i 40 giorni dal 2027-02-05
+emg2pose_pose  posa       test                   file   8117; date: 2026-12-16: 1950, 2026-12-26: 6079, 2026-12-27: 88; la piu' vecchia supera i 40 giorni dal 2027-01-25
+
+== 3. array: passaggi dalla data della lettura precedente alla data della lettura nuova, per split
+pretraining: array nelle due letture 34148; data invariata 23963; data cambiata 10185
+  prima 2026-11-19 (2762) -> ora 2026-12-27: 2762
+  prima 2026-11-21 (2) -> ora 2026-12-27: 2
+  prima 2026-11-22 (785) -> ora 2026-12-27: 785
+  prima 2026-11-29 (2324) -> ora 2026-11-29: 2324
+  prima 2026-12-05 (1377) -> ora 2026-12-05: 338, 2026-12-27: 1039
+  prima 2026-12-16 (8104) -> ora 2026-12-16: 6813, 2026-12-27: 1291
+  prima 2026-12-17 (17455) -> ora 2026-12-17: 14482, 2026-12-27: 2973
+  prima 2026-12-26 (1339) -> ora 2026-12-26: 6, 2026-12-27: 1333
+pretraining (peso 0): array nelle due letture 124; data invariata 1; data cambiata 123
+  prima 2026-11-19 (123) -> ora 2026-12-27: 123
+  prima 2026-12-16 (1) -> ora 2026-12-16: 1
+test: array nelle due letture 16234; data invariata 3900; data cambiata 12334
+  prima 2026-11-12 (6362) -> ora 2026-12-26: 6362
+  prima 2026-11-16 (88) -> ora 2026-12-27: 88
+  prima 2026-11-19 (5884) -> ora 2026-12-27: 5884
+  prima 2026-12-16 (3900) -> ora 2026-12-16: 3900
+array con data nuova PRECEDENTE alla vecchia (non atteso): 0
+
+== 4. calendario degli array (EMG e posa, le due cartelle insieme), per split (lettura nuova)
+pretraining: array 34148, 69.36 GiB
+  ultimo accesso 2026-11-29: 2324 array, 4.18 GiB; 40 giorni dal 2027-01-08
+  ultimo accesso 2026-12-05: 338 array, 0.31 GiB; 40 giorni dal 2027-01-14
+  ultimo accesso 2026-12-16: 6813 array, 11.80 GiB; 40 giorni dal 2027-01-25
+  ultimo accesso 2026-12-17: 14482 array, 28.78 GiB; 40 giorni dal 2027-01-26
+  ultimo accesso 2026-12-26: 6 array, 0.01 GiB; 40 giorni dal 2027-02-04
+  ultimo accesso 2026-12-27: 10185 array, 24.28 GiB; 40 giorni dal 2027-02-05
+pretraining (peso 0): array 124, 0.11 GiB
+  ultimo accesso 2026-12-16: 1 array, 0.00 GiB; 40 giorni dal 2027-01-25
+  ultimo accesso 2026-12-27: 123 array, 0.11 GiB; 40 giorni dal 2027-02-05
+test: array 16234, 32.57 GiB
+  ultimo accesso 2026-12-16: 3900 array, 7.84 GiB; 40 giorni dal 2027-01-25
+  ultimo accesso 2026-12-26: 6362 array, 3.53 GiB; 40 giorni dal 2027-02-04
+  ultimo accesso 2026-12-27: 5972 array, 21.20 GiB; 40 giorni dal 2027-02-05
+tutti gli split: array 50506, 102.04 GiB; ultimo accesso piu' vecchio 2026-11-29 (40 giorni dal 2027-01-08)
+array che superano i 40 giorni entro la data (data di ultimo accesso + 40 giorni <= data), tutti gli split: numero e GiB
+  entro il 2027-01-07: 0 array, 0.00 GiB (pretraining 0, pretraining (peso 0) 0, test 0)
+  entro il 2027-01-08: 2324 array, 4.18 GiB (pretraining 2324, pretraining (peso 0) 0, test 0)
+  entro il 2027-01-14: 2662 array, 4.49 GiB (pretraining 2662, pretraining (peso 0) 0, test 0)
+  entro il 2027-01-25: 13376 array, 24.13 GiB (pretraining 9475, pretraining (peso 0) 1, test 3900)
+  entro il 2027-01-26: 27858 array, 52.91 GiB (pretraining 23957, pretraining (peso 0) 1, test 3900)
+  entro il 2027-02-04: 34226 array, 56.45 GiB (pretraining 23963, pretraining (peso 0) 1, test 10262)
+  entro il 2027-02-05: 50506 array, 102.04 GiB (pretraining 34148, pretraining (peso 0) 124, test 16234)
+  entro il 2027-02-06: 50506 array, 102.04 GiB (pretraining 34148, pretraining (peso 0) 124, test 16234)
+  entro il 2027-02-07: 50506 array, 102.04 GiB (pretraining 34148, pretraining (peso 0) 124, test 16234)
+
+== 5. altri file (non array) delle due cartelle: date di ultimo accesso, tutte (lettura nuova)
+emg2pose       2026-12-26: 21755 file, 0.360 GiB; 40 giorni dal 2027-02-04
+emg2pose       2026-12-27: 4074 file, 0.067 GiB; 40 giorni dal 2027-02-05
+emg2pose_pose  2026-12-26: 42376 file, 0.349 GiB; 40 giorni dal 2027-02-04
+emg2pose_pose  2026-12-27: 8131 file, 0.079 GiB; 40 giorni dal 2027-02-05
+la piu' vecchia: 2026-12-26 (40 giorni dal 2027-02-04)
+per nome del file, split e data di ultimo accesso (i nomi non noti insieme):
+  emg2pose       (altro nome)     pretraining            file    473; date: 2026-12-26: 473
+  emg2pose       (altro nome)     test                   file    103; date: 2026-12-26: 103
+  emg2pose       metadata.json    pretraining            file  17074; date: 2026-12-26: 13000, 2026-12-27: 4074
+  emg2pose       metadata.json    pretraining (peso 0)   file     62; date: 2026-12-26: 62
+  emg2pose       metadata.json    test                   file   8117; date: 2026-12-26: 8117
+  emg2pose_pose  pose_meta.json   pretraining            file  17074; date: 2026-12-26: 13010, 2026-12-27: 4064
+  emg2pose_pose  pose_meta.json   pretraining (peso 0)   file     62; date: 2026-12-26: 62
+  emg2pose_pose  pose_meta.json   test                   file   8117; date: 2026-12-26: 8117
+  emg2pose_pose  pose_stats.json  (1 componenti)         file      1; date: 2026-12-27: 1
+  emg2pose_pose  pose_valid.npy   pretraining            file  17074; date: 2026-12-26: 13008, 2026-12-27: 4066
+  emg2pose_pose  pose_valid.npy   pretraining (peso 0)   file     62; date: 2026-12-26: 62
+  emg2pose_pose  pose_valid.npy   test                   file   8117; date: 2026-12-26: 8117
+
+== 6. file dei due elenchi congelati di C1/C2 nella lettura nuova
+emg2pose: righe dell'elenco 7667, nella lettura 7667, assenti 0; date: 2026-12-27: 7667
+emg2pose_pose: righe dell'elenco 1977, nella lettura 1977, assenti 0; date: 2026-12-27: 1977
+
+== 7. file con ultimo accesso piu' vecchio di 40 giorni alla data della lettura nuova (tutti i tipi)
+data della lettura meno 40 giorni: 2026-11-17; file con ultimo accesso prima di quel giorno: nessuno
+ultimo accesso piu' vecchio fra tutti i file delle due cartelle: 2026-11-29 (40 giorni dal 2027-01-08)

@@ -1,0 +1,25 @@
+# Prove di confronta_altri_dataset_20261229.py su copie alterate della lettura del 29/12 (sul Mac). Lo strumento non da' un codice
+# d'errore: segnala la differenza nella riga della cartella e nella riga finale dei conteggi. Per ogni prova: la riga della
+# cartella alterata (solo la parte finale) e le due righe di riepilogo.
+1. data/processed, un file in meno in hyser (181 -> 180 al 26/12):
+      FILE IN MENO: 1
+      voci: prima 13, ora 13; solo prima: nessuna; solo ora: nessuna
+      voci complete in tutte e due le letture: 11; con totale uguale 10, con file in meno 1, con file in piu' 0
+2. data/processed, un file in piu' in ninapro_db3 (16 -> 17 al 29/12):
+      file in piu': 1
+      voci: prima 13, ora 13; solo prima: nessuna; solo ora: nessuna
+      voci complete in tutte e due le letture: 11; con totale uguale 10, con file in meno 0, con file in piu' 1
+3. data/processed, la cartella zhang2026 tolta dalla lettura nuova:
+      zhang2026: presente solo in una lettura
+      voci: prima 13, ora 12; solo prima: ['zhang2026']; solo ora: nessuna
+      voci complete in tutte e due le letture: 10; con totale uguale 10, con file in meno 0, con file in piu' 0
+4. data/raw, un file in meno in capgmyo (1.458 -> 1.457):
+      FILE IN MENO: 1
+      voci: prima 12, ora 12; solo prima: nessuna; solo ora: nessuna
+      voci complete in tutte e due le letture: 9; con totale uguale 8, con file in meno 1, con file in piu' 0
+5. data/processed, senza alterazioni:
+      voci: prima 13, ora 13; solo prima: nessuna; solo ora: nessuna
+      voci complete in tutte e due le letture: 11; con totale uguale 11, con file in meno 0, con file in piu' 0
+6. data/raw, senza alterazioni:
+      voci: prima 12, ora 12; solo prima: nessuna; solo ora: nessuna
+      voci complete in tutte e due le letture: 9; con totale uguale 9, con file in meno 0, con file in piu' 0

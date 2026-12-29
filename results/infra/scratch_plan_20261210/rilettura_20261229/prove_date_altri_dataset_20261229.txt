@@ -1,0 +1,22 @@
+# Prove del conteggio per data degli altri dataset (date_altri_dataset_20261229.py) su copie alterate della lettura del 29/12.
+# Sul Mac, il 29/12/2026 alle 16:01:57. Atteso: codice 1 e «PROBLEMI» diverso da 0 per ogni copia alterata; codice 0 e «PROBLEMI: 0» senza alterazioni.
+
+## alterazione 1: ninapro_db2: i file al 26/12 da 56 a 55 (uno in meno)
+18:-- ninapro_db2: DIVERSO
+48:PROBLEMI: 1
+codice: 1
+
+## alterazione 2: zhang2026: la data dei 662 file dal 26/12 al 27/12
+42:-- zhang2026: DIVERSO
+48:PROBLEMI: 1
+codice: 1
+
+## alterazione 3: hyser: i file al 28/12 da 48 a 47 (uno in meno fra quelli riletti dopo)
+6:-- hyser: DIVERSO
+48:PROBLEMI: 1
+codice: 1
+
+## senza alterazioni
+righe con UGUALE: 10
+48:PROBLEMI: 0
+codice: 0

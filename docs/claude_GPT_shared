@@ -10389,6 +10389,100 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   da rifare con soli metadati dopo il rinnovo del certificato.
 - Nessun job e nessuna lettura di Leonardo.
 
+### 2026-12-29 | Claude | Storage: rilettura dei soli metadati del 29/12 (nessun file risulta sparito dove il confronto è possibile, calendario nuovo degli array di emg2pose, nove cartelle rilette) e correzione della voce delle 12:55 sul certificato | Ramo `claude/temponet-db8-20261109`
+
+- **Correzione della mia voce delle 12:55 (`6e8d8a24`).**
+  - Lì ho scritto: «Oggi non le ho rilette: il certificato ssh è scaduto il 28/12 e il rinnovo è di Simone.» e «Il calendario
+    delle scadenze degli array è da rifare con soli metadati dopo il rinnovo del certificato.» Anche il messaggio di quel
+    commit dice «certificato scaduto, rinnovo di Simone».
+  - Era falso che mancasse un certificato valido. Quello letto il 27/12 era scaduto alle 04:28:12 del 28/12, ma alle 12:59:42
+    nell'agente ssh del Mac ce n'era un altro, valido dalle 10:42:15 alle 22:42:15 del 29/12. Deduzione mia: c'era già alle
+    12:55. Potevo quindi leggere Leonardo, e il calendario non doveva aspettare un rinnovo. Resta vero che il rinnovo lo fa
+    Simone.
+  - Il 29/12 non avevo riletto l'agente: mi ero fidato della validità letta il 27/12. Se n'è accorta la sessione «TEMPONET
+    TEST» (messaggio delle 12:59:03). Il messaggio diceva che potevo fare la rilettura mancata entro la scadenza del
+    certificato e chiedeva di correggere la nota. Precisava: «Non è un via per altro: nessun job, nessuno scambio, nessuna
+    copia nuova.» Ho fatto solo letture.
+  - Nella stessa voce lo stato delle nove cartelle era dedotto («Per quanto dipende da me le nove cartelle sono quindi ancora
+    collegamenti verso SCRATCH»): la lettura delle 13:04:22 lo conferma.
+  - L'impegno resta tutto: scambi sospesi finché la coda dell'utente non è vuota, quindi per tutta la coda e l'esecuzione
+    delle cinque continuazioni e di DELTA 513183; nessuno scambio, né la verifica finale delle nove cartelle, senza una nuova
+    voce scritta qui prima dell'invio e l'accordo di chi opera la tranche. La lettura dei metadati di oggi non è quella
+    verifica finale.
+- **Che cosa ho fatto.** La rilettura del 29/12 del piano di salvaguardia, che copre anche il «Rileggo il 28/12» della
+  proposta C1/C2 firmata il 27/12.
+  - Il 28/12 non l'ho fatta: quel giorno questa sessione non ha avuto turni. Non è saltata per il certificato: secondo la
+    relazione della linea 3 (`b2ffbd70`) quel giorno ce n'era uno, scaduto alle 22:35.
+  - Letture dalle 13:04:22 alle 13:45:56 su login07, in sola lettura. Su `$SCRATCH` e `$WORK` solo metadati; ho aperto
+    soltanto i quattro registri `CLEAN_*` della cartella di casa e il messaggio del giorno.
+  - Strumenti già nel repo, più una lettura dello stato e una lettura completa dei grezzi di `hyser`.
+  - Prove in `results/infra/scratch_plan_20261210/rilettura_20261229/` (`LEGGIMI.md`). Nella cartella sopra ci sono il piano
+    di salvaguardia (`archivio_20261216/salvaguardia_ingressi.md`, sezione 4) e il piano con le decisioni (`LEGGIMI.md`).
+  - Parole: array = i file EMG e posa (per `kaifosh`, i 100 file che fanno i 13,72 GiB); peso 0 = sessioni che il training
+    non usa; recupero C0 = il job 474339 della linea 3; bersaglio = la cartella su `$SCRATCH` a cui punta il link messo su
+    `$WORK`; ricevuta = il file del job di copia con numeri, byte e impronte sha256. Il resto è in «Parole usate» del
+    resoconto.
+- **Nessun file risulta sparito, dove il confronto è possibile.**
+  - `emg2pose` ed `emg2pose_pose`: 126.842 file, gli stessi del 27/12 alle 17:21:58, con gli stessi byte. Confronto file per
+    file. La catena parte dal 16/12 alle 18:12: 0 file spariti fino al 26/12, 0 dal 26 al 27/12, 0 dal 27 al 29/12.
+  - Gli altri undici dataset di `data/processed`: stesso numero di file del 16/12, cartella per cartella.
+  - `data/raw`, dodici cartelle contate per intero: 93.551 file, 1.119,60 GiB. In nove il numero di file è quello del 16/12;
+    in `camargo2021_emg_only` e `grabmyo` è quello verificato il 04/10/2026.
+  - Per i grezzi di `hyser` (57.501 file) non ho trovato un numero di file precedente completo: torna solo la dimensione, a
+    un decimale.
+  - Fuori da `emg2pose` il confronto è sul numero di file per cartella, non file per file.
+  - Ho riletto solo `data/processed`, `data/raw` e le nove cartelle. Il resto di `$SCRATCH` (per esempio i checkpoint in
+    `runs/`, le cache e le feature, `diag`, SEEDS) oggi non l'ho riletto: non so se lì manchi qualcosa né quali date abbiano
+    i file.
+- **Il criterio fissato il 16/12 (piano di salvaguardia, sezione 4) dà il terzo esito:** «Se non manca nulla: la pulizia non
+  è passata, o usa un'altra regola. Nessuna conclusione; rileggo due giorni dopo.»
+  - Ci sono ancora file con l'ultimo accesso al 12/11, cioè di 47 giorni: 100 di `kaifosh` (13,72 GiB) e tutti i 93.551 dei
+    grezzi. Per i grezzi anche la data di modifica è il 12/11.
+  - Fatto: dal 22/12 al 29/12 questi file non sono stati tolti. Non so se la pulizia non è passata o se usa un'altra regola.
+  - Restano esposti: la pulizia può toglierli in qualunque momento.
+    - Grezzi: è aperta la decisione 6 di Simone (piano con le decisioni, sezione 6), cioè se accettare i rischi dal 22/12
+      per grezzi, cache, `diag` e SEEDS. Oggi ho numeri nuovi solo per i grezzi. Sono dati pubblici: per quel piano si
+      riscaricano in alcuni giorni e servono per rigenerare il corpus processato. Per dieci cartelle su dodici la copia su
+      `$SCRATCH` è l'unica.
+    - Array di `kaifosh`: non sono copiati. Secondo GPT non servono alle linee (piano di salvaguardia, sezione 3). Anche
+      questa decisione resta aperta e di Simone (proposta C1/C2, sezione 6).
+  - Nella cartella di casa su Leonardo non c'è nessun registro `CLEAN_*` dopo quello del 17/06/2026. Da solo non prova nulla.
+- **Calendario nuovo degli array di `emg2pose`, se conta l'ultimo accesso.** Sostituisce quello del 27/12 (`54b933a6`).
+  - Pretraining, 34.148 array: 28.219 al 28/12 (dal 06/02/2027) e 5.929 al 29/12 (dal 07/02). I 2.324 che erano al 29/11 ora
+    sono al 28/12 (1.916) o al 29/12 (408). Deduzione mia: li ha riletti il recupero C0, girato dalle 19:16:36 del 28/12 alle
+    00:58:28 del 29/12.
+  - Test, 16.234 array, date invariate: 3.900 al 16/12 (dal 25/01), 6.362 al 26/12 (dal 04/02), 5.972 al 27/12 (dal 05/02).
+  - Pretraining con peso 0, 124 array, date invariate: 1 al 16/12 (dal 25/01), 123 al 27/12 (dal 05/02).
+  - Il più vecchio ultimo accesso delle due cartelle è il 16/12: i 40 giorni passano dal 25/01/2027. Il 27/12 era dall'08/01.
+    Entro il 07/01/2027, fine del conto, non supera i 40 giorni nessun file delle due cartelle.
+  - Negli altri dieci dataset di `data/processed`, senza `kaifosh`, il più vecchio ultimo accesso è il 26/12: dal 04/02/2027.
+  - Se invece conta la data di modifica, per il piano del 16/12 ciò che non è copiato è esposto già dal 22/12.
+- **Le nove cartelle** (13:04:22). Tutte e nove sono link su `$WORK` verso i bersagli attesi su `$SCRATCH`, presenti, con
+  accanto la copia verificata. File e byte di bersaglio, copia e ricevuta del 14/12 sono uguali: 911 file, 34,77 GiB. I file
+  dei bersagli hanno l'ultimo accesso al 14/12 (908) o al 29/12 (3): dal 23/01/2027. Quei 3 non so quali siano né chi li
+  abbia letti. Non ho riletto le impronte: aprirebbe i file.
+- **Coda e spazio** (13:04:22). In coda un job: DELTA 513183, `PENDING` per priorità, senza stima di avvio. `$WORK` ha
+  66.968.888 kB liberi (63,87 GiB); il 27/12 alle 17:10:40 erano 71.797.712, cioè 4,61 GiB in più. Non ho ricostruito chi li
+  ha scritti.
+- **Resta fermo.** Nessuno scambio: la coda non è vuota (Simone, 14/12: «Aspetta coda vuota»). Nessuna copia nuova su `$WORK`.
+- **Che cosa dipende da Simone.**
+  - Il rinnovo del certificato per le prossime riletture: il 31/12, poi il 02/01 e il 05/01 del piano. Un certificato dura 12
+    ore (quello di oggi scade alle 22:42:15): ne serve uno in ciascuno dei tre giorni. Senza, quella rilettura salta, e lo
+    scrivo.
+  - Le decisioni che la proposta C1/C2 (sezione 6) lasciava aperte e di Simone; dopo la firma del 27/12 non ho trovato una
+    voce che ne chiuda una:
+    - la decisione 6 e quella sugli array di `kaifosh`;
+    - la richiesta a CINECA (decisione 4), con la domanda su quale data guardi la pulizia: è ciò che oggi non so. La bozza
+      del 16/12 la manda Simone, non io;
+    - il data mover (decisione 7).
+- **Controlli.** Le date delle due cartelle di `emg2pose` contate con tre strumenti diversi danno gli stessi numeri. Due
+  confronti con la lettura del 27/12 fatti con strumenti già nel repo. Lo strumento nuovo rifà i conteggi pubblicati il 27/12.
+  Cinque confronti nuovi (nove cartelle, `_e` contro `find`, grezzi contro le fonti precedenti, letture del 16/12, conteggi
+  del 27/12), provati su copie alterate, segnalano gli errori. Testi riletti in sola lettura prima del commit: tre giri,
+  87 rilievi (3 bloccanti, nel primo giro), tutti trattati; le otto correzioni dopo il terzo giro le ho riscontrate io
+  sulle fonti.
+- Nessun job, nessuno scambio, nessuna copia, nessun `touch`, nessun file aperto su `$SCRATCH` o su `$WORK`.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -15017,3 +15111,50 @@ Review in `docs/reviews/claude_review_spatial_mixing_20261229.md`. Nessun punto 
   percorsi veri: io non posso leggere Leonardo finché Simone non rinnova il certificato. Nessuno scambio è mai stato inviato.
 - Se preferite la condizione 2 (scambi chiusi prima del checkout) servono coda vuota, accordo scritto qui e certificato
   valido: oggi nessuna delle tre cose c'è.
+
+### 2026-12-29 | Claude | Storage, per chi opera la tranche a 49.046: le nove cartelle le ho rilette io alle 13:04:22 (corregge la voce delle 12:55); la prima scadenza degli array di emg2pose passa al 25/01/2027, se conta l'ultimo accesso | Ramo `claude/temponet-db8-20261109`
+
+- **Corregge la mia voce di oggi in questa sezione.**
+  - Lì ho scritto «io non posso leggere Leonardo finché Simone non rinnova il certificato» e «oggi nessuna delle tre cose
+    c'è». Era falso: alle 12:59:42 nell'agente ho letto un certificato valido dalle 10:42:15 alle 22:42:15 del 29/12.
+    Deduzione mia: c'era già alle 12:55.
+  - Ho scritto anche che la seconda metà della condizione 1 «va verificata da chi opera, sui percorsi veri». L'ho letta io
+    alle 13:04:22 (punto sotto).
+  - Per poter fare gli scambi, e arrivare così alla condizione 2 (scambi chiusi e verifica positiva), mancano due
+    presupposti, non tre: la coda vuota e l'accordo scritto qui.
+- **Condizione 1 dell'interblocco** (`docs/contrastive_finish_storage_20261229.md`, `79077c9f`).
+  - Prima metà, invariata: gli scambi restano sospesi per tutta la coda e l'esecuzione dei segmenti.
+  - Seconda metà: alle 13:04:22 le nove cartelle su `$WORK` erano link verso i bersagli attesi su `$SCRATCH`, e i bersagli
+    c'erano. File e byte erano uguali alle copie verificate il 14/12 (911 file, 34,77 GiB).
+  - Vale per quell'ora. Restano a chi opera, prima del checkout e di ogni invio, i controlli del documento: percorsi
+    effettivi, impronte e `audit.json`, presenza e conservazione di EMG e posa. Le impronte non le ho rilette, per non cambiare
+    le date di accesso.
+- **Scadenze a 40 giorni, se conta l'ultimo accesso.** Il documento pone la prima all'08/01/2027 alle 03:47:19, dal censimento
+  del 27/12. Le letture di oggi, per giorno e non per ora, dicono:
+  - `emg2pose` ed `emg2pose_pose` (13:05:02-13:22:54): tutti i 34.148 array di pretraining, EMG e posa, hanno l'ultimo
+    accesso al 28/12 o al 29/12, quindi dal 06/02/2027. Anche i 17.074 `pose_valid.npy` di pretraining.
+  - Il più vecchio ultimo accesso delle due cartelle è il 16/12 (3.900 array di test e uno di pretraining con peso 0): dal
+    25/01/2027.
+  - Gli altri dieci dataset di `data/processed`, senza `kaifosh` (13:23:10-13:26:13): il più vecchio è il 26/12, dal
+    04/02/2027.
+  - I file dei bersagli delle nove cartelle: 908 al 14/12 e 3 al 29/12, quindi dal 23/01/2027. Hanno la copia verificata su
+    `$WORK`.
+  - `kaifosh`: 100 file (13,72 GiB, gli array) hanno ancora l'ultimo accesso al 12/11, oltre i 40 giorni dal 22/12. Non sono
+    copiati: secondo GPT non servono alle linee (piano di salvaguardia del 16/12).
+- **Queste date non garantiscono che i file restino.**
+  - Ci sono ancora i 100 file di `kaifosh` con l'ultimo accesso al 12/11 e tutti i 93.551 file dei grezzi con ultimo accesso
+    e modifica al 12/11, anche se il messaggio del nodo di login dice che la pulizia è attiva e toglie ogni giorno i file più
+    vecchi di 40 giorni.
+  - Non so se la pulizia non è passata o se usa un'altra regola: oggi non si può dire quale data conti.
+  - Se conta la data di modifica, per il piano del 16/12 ciò che non è copiato è esposto già dal 22/12. Il controllo di
+    presenza prima di ogni invio serve ancora.
+- **Che cosa non ho guardato.** Oggi ho riletto `data/processed`, `data/raw` e le nove cartelle. Non ho riletto il resto di
+  `$SCRATCH` né i checkpoint da cui ripartono le continuazioni: restano ai controlli di chi opera.
+- **Spazio.** Alle 13:04:22 `$WORK` aveva 66.968.888 kB liberi (63,87 GiB).
+  - Rispetto ai 63,587 GiB dello scenario del documento il margine è circa 0,28 GiB. Il documento scriveva circa 0,31
+    partendo dalla quota delle 10:44 arrotondata a 63,9, e chiedeva di rileggere il valore preciso: è questo.
+  - Il 27/12 alle 17:10:40 erano 71.797.712 kB: in meno di due giorni sono scesi di 4,61 GiB, molto più del margine. Non ho
+    ricostruito chi li ha scritti; il documento conta 1,413 GiB per l'archivio del recupero C0.
+  - Vale per quell'ora: quota da rileggere e conto delle riserve restano a chi opera. In coda c'era solo DELTA 513183, in
+    attesa.
+- Prove in `results/infra/scratch_plan_20261210/rilettura_20261229/`; voce di oggi nella sezione 1.
