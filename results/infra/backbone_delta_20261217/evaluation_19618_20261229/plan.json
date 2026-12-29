@@ -1,0 +1,143 @@
+{
+  "campaign": "delta19-20261229",
+  "deadline_cet": "2027-01-06T23:30:00",
+  "jobs": {
+    "checkout": {
+      "id": "DELTA19-checkout-20261229",
+      "cpu": 4,
+      "gpu": 0,
+      "mem_gib": 2,
+      "wall_s": 240,
+      "partition": "lrd_all_serial",
+      "parent": null
+    },
+    "verify": {
+      "id": "DELTA19-verify-20261229",
+      "cpu": 2,
+      "gpu": 0,
+      "mem_gib": 30,
+      "wall_s": 900,
+      "partition": "lrd_all_serial",
+      "parent": "checkout"
+    },
+    "extract": {
+      "id": "DELTA19-extract-20261229",
+      "cpu": 8,
+      "gpu": 1,
+      "mem_gib": 100,
+      "wall_s": 7200,
+      "partition": "boost_usr_prod",
+      "parent": "verify"
+    },
+    "paired": {
+      "id": "DELTA19-paired-20261229",
+      "cpu": 2,
+      "gpu": 0,
+      "mem_gib": 30,
+      "wall_s": 2700,
+      "partition": "lrd_all_serial",
+      "parent": "extract"
+    },
+    "ridge": {
+      "id": "DELTA19-ridge-20261229",
+      "cpu": 8,
+      "gpu": 0,
+      "mem_gib": 30,
+      "wall_s": 2700,
+      "partition": "lrd_all_serial",
+      "parent": "extract"
+    }
+  },
+  "gpu_hours": 2,
+  "cpu_hours": 24.266666666666666,
+  "date": "2026-12-29",
+  "branch": "codex/delta19-paired-20261229",
+  "review": {
+    "branch": "claude/scaling-49046-ops-20261123",
+    "path": "docs/reviews/claude_review_delta19_paired_20261229.md",
+    "operator": "gpt",
+    "required_before": "checkout",
+    "candidate": "full reviewed commit containing this plan"
+  },
+  "base": "a2262141b22a86af12b3d2ab870c659992b1bac4",
+  "step": 19618,
+  "primary_step": 49046,
+  "descriptive_only": true,
+  "train_backbone": false,
+  "teacher": "EMA",
+  "sources": {
+    "C0": {
+      "train_job": "67014911",
+      "phase_sha256": "e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168",
+      "checkpoint_sha256": "19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58",
+      "pose_job": "110271",
+      "val_sha256": "5bd067e1f03dea3a4975cdf1d49f90a8e2fa5c213bd57b4023d35a640d8c4ad4",
+      "ridge_job": "110549",
+      "ridge_report_sha256": "83c77ddbf5bcaa3158898bf354c4b0cd52343bb40763d734add4e40e11a46c63"
+    },
+    "DELTA": {
+      "train_job": "421898",
+      "phase_sha256": "e452cab7d99792a15e29e76676bc02d94476d36c117fc0659f6beba214da27b5",
+      "checkpoint_sha256": "3f85ff17e8a5c5444da24391a3e50c8ab59935f91dca9f389366e5335548830e"
+    }
+  },
+  "support": {
+    "validation_users": 15,
+    "recordings": 1950,
+    "windows": 18548,
+    "valid_windows": 16647,
+    "centered_windows": 8327,
+    "centered_elements": 20119920,
+    "crop": [
+      6,
+      154
+    ],
+    "pose_var_min": 0.2574231028556824,
+    "bootstrap_users": 2000,
+    "seed": 20261102,
+    "ridge_train_users": 40,
+    "ridge_train_recordings": 200,
+    "ridge_train_windows": 1907,
+    "replay_train_windows": 32
+  },
+  "estimates": {
+    "basis_seconds": {
+      "C0": 3640,
+      "CR": 3567,
+      "CN_timeout": 3807
+    },
+    "estimated_minutes": {
+      "checkout": 2,
+      "verify": 8,
+      "extract": 75,
+      "paired": 10,
+      "ridge": 3
+    },
+    "parallel_minutes": 95,
+    "parallel_limit_minutes": 184,
+    "serial_limit_minutes": 229,
+    "expected_gpu_hours": 1.25,
+    "expected_cpu_hours": 11.133333333333333,
+    "queue_included": false,
+    "automatic_retries": 0
+  },
+  "storage": {
+    "asof": "2026-12-29T17:56:49+01:00",
+    "work_project": 20147512,
+    "quota_kib": 1073741824,
+    "used_kib": 1006836304,
+    "already_in_use_kib": {
+      "delta_bench": 919052,
+      "delta_train": 1665940,
+      "c0_recovery": 1481576
+    },
+    "reservation_gib": {
+      "delta_training": 10,
+      "contrastive": 15,
+      "delta19": 0.75
+    },
+    "remaining_gib": 41.93425750732422,
+    "minimum_work_remaining_gib": 40,
+    "scratch_required_free_gib": 12
+  }
+}

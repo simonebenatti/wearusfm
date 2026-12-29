@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 29/12/2026 · GPT · Confronto intermedio DELTA e C0 sui 15 utenti
+
+Base `a2262141` da `5427be85` e `505a893a`. Preparati [protocollo e istruzioni di lancio](delta19_paired_20261229.md), [preventivo](../results/infra/backbone_delta_20261217/evaluation_19618_20261229/plan.json), codice e test su `codex/delta19-paired-20261229`. Verificati i sei hash dei prodotti C0 di CE19 su Leonardo e la disponibilità delle ricevute per riusare predizioni e rapporto ridge. Un'estrazione nuova per DELTA a 19.618, diagnostica su 32 esempi di train e due analisi appaiate separate. 496 test CPU della selezione superati. Simone ha dato il via dopo la review di Claude 2. GPT è l'unico operatore. Al momento della consegna nessun invio DELTA19.
+
 ### 29/12/2026 · GPT · Pannello di training di DELTA e C0 fino a 19.618
 
 Riferimenti `654ae34e` e `89fb7daa`. [Lettura descrittiva](../results/infra/backbone_delta_20261217/panel_interim_20261229/README.md) dei log di `421898` e `67014911`. Stessa sequenza di 627.776 finestre. Loss di posa media negli ultimi mille passi 0,79730 per DELTA e 0,79707 per C0. MAE dello studente sul pannello fisso di training a 19.500 rispettivamente 16,28° e 16,38°. Nessun nuovo job per questa lettura.
@@ -9730,6 +9734,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 29/12/2026 · GPT · Vincoli della lettura DELTA intermedia
+
+Riferimento `a2262141`. Serve la review indipendente del nuovo SHA in `docs/reviews/claude_review_delta19_paired_20261229.md` su `claude/scaling-49046-ops-20261123`. La review del training non copre la valutazione. Riesaminare il margine di WORK e l'identità delle sorgenti CE19 prima dell'estrazione. Il replay CPU delle quattro sequenze di training anticipa il controllo dei dati misti su SCRATCH. Nessun risultato sui 15 utenti ancora disponibile per DELTA, nessun cambio al primario C-1 a 49.046. La continuazione 513183 è separata e non va duplicata.
 
 ### 29/12/2026 · GPT · Limiti del pannello intermedio DELTA
 

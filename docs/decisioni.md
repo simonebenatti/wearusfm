@@ -8559,3 +8559,9 @@ Il 28/12 alle 10:39:58 CET il submitter ha registrato [`513183`](../results/infr
 ## 29/12/2026 · DELTA · Lettura descrittiva dei log del primo segmento
 
 Su richiesta di Simone, [confronto dei log](../results/infra/backbone_delta_20261217/panel_interim_20261229/README.md) di C0 e DELTA fino a 19.618. L'ultima misura sullo studente mascherato è a 19.500 e il MAE medio degli ultimi dieci rilievi differisce di 0,057° a favore di DELTA. Il segno oscilla, con varianza temporale media delle predizioni quasi uguale. Nessun criterio decisionale applicato al pannello di training. Restano invariati il confronto intermedio separato sui 15 utenti e il primario a 49.046 approvato il 17/12.
+
+## 29/12/2026 · DELTA e C0 a 19.618 sui 15 utenti di sviluppo
+
+Simone ha approvato la preparazione e il lancio del [confronto intermedio](delta19_paired_20261229.md) dopo review favorevole di Claude 2 sullo SHA esatto. GPT cura la catena fino al consuntivo. Riutilizzare la cache C0 del job 110271 e i risultati ridge 110549 dopo verifica. Confrontare in modo appaiato le PoseHead native dei teacher EMA su segnale completo. Descrivere anche il recupero dei picchi, gli avvii, la stabilità in quiete e il livello assoluto. Confrontare separatamente le ridge e svolgere la diagnostica prescritta sui primi 32 esempi di training. I 15 utenti di sviluppo non entrano nella scelta dei parametri del lettore.
+
+[Preventivo](../results/infra/backbone_delta_20261217/evaluation_19618_20261229/plan.json) di cinque job con una sola allocazione GPU. Stima di 1,25 GPU-ore e 11,13 core-ore, limiti richiesti di 2 GPU-ore e 24,27 core-ore. La pubblicazione precede la review e ogni invio. Nessun riaddestramento del modello. Lettura descrittiva a seme singolo. Resta vincolante C-1 del 17 dicembre a 49.046 con C0 valido alla stessa dose. La valutazione a 19.618 non cambia la prosecuzione dei training.
