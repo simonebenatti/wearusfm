@@ -7479,3 +7479,6 @@ parrire subito ? metti pure l'8 gennaio come termine ma fallo partire».
 - **Contro i doppi invii.** Stessi ID, stesso ledger, ref di deploy creato una volta sola. Se GPT risulta già partito con uno dei due,
   Claude si ferma e lascia finire GPT.
 - **Campo `agente` del ledger.** Dirà `gpt`, perché il comando approvato lo fissa. L'invio lo esegue Claude.
+- **Consuntivo del 29/12/2026.** Job 474339 `COMPLETED 0:0`, ricevuta `PASSED`: 22,7911 GPU-ore e 182,33 ore locali, più 0,02 ore locali
+  di checkout, su 76,67 GPU-ore approvate. Con le 36,86 del tentativo fallito 110748, la fase 19.618 → 39.237 di C0 è costata 59,65
+  GPU-ore. Gli ID sono usati e il residuo non autorizza altri invii.

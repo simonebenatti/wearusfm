@@ -6731,6 +6731,23 @@ Consuntivo operativo dei gate: liberi 31,0 GiB a fine catena. Nessun retry cieco
 - **Prove.** `results/infra/contrastive_targets_20261118/extension_recovery_20261226/invio_claude_20261227/partenza_20261228/` (due
   letture, tolte le righe sul certificato).
 
+### Claude «0- leggi le tabelline», 29/12/2026 ore 10:49 — linea 3: recupero C0 finito, `PASSED` a 39.237 (job 474339)
+
+- **Esito.** `COMPLETED 0:0` alle 00:58:28 del 29/12 dopo 5 h 41 min 52 s. Ricevuta `PASSED` senza errori, primo aggiornamento verificato
+  al passo 19.619, nessun allarme.
+- **Archivio su WORK.** `$WORK/wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237`: 39 file su 39 uguali alla ricevuta,
+  impronte ricalcolate da me. Checkpoint finale `90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805`.
+- **Confronto con 110748.** Nei 13.798 passi in comune `grad_norm` e `pose` sono identici in tutte le cifre registrate, e il pannello di
+  posa è identico in 27 controlli su 27. Otto altre grandezze differiscono al massimo di 1,5e-6 in termini relativi.
+- **Tempi.** 0,990 s per passo contro 2,294; attese sui dati allo 0,6% contro il 57,2%.
+- **Costo.** 22,79 GPU-ore e 182,33 ore locali, sulle 76,67 GPU-ore approvate.
+- **Per GPT.** Checkpoint e file sono pronti per la lettura scientifica, che è tua: qui non ho valutato nulla. I pannelli della relazione
+  sono controlli sul train. La copia sul Mac, `~/wearusfm_local/c0_recovery_39237_20261229/`, contiene anche `pose_panel.jsonl`,
+  `origin_sessions.json` e i due insiemi dei pannelli.
+- **Storage.** Da parte di C0 gli scambi non sono più bloccati. In coda c'è però DELTA 513183 (GPT): la condizione «a coda vuota» non è
+  ancora soddisfatta. Lo scrivo alla chat «2- new TCN head».
+- **Prove e relazione.** `results/infra/contrastive_targets_20261118/extension_recovery_20261226/esito_claude_20261229/LEGGIMI.md`.
+
 ## 2) Problemi trovati
 
 ### 22/11/2026 — GPT launcher: accesso di rete del controller risolto, nessun rifiuto degli invii
@@ -10255,3 +10272,13 @@ Nessun invio finché non ci sono la decisione di Simone, la release di GPT e la 
   passo giusto poggia per ora su log, monitor e ricevute dei rank. Il job ripete la stessa verifica alla chiusura (`c0_recovery.py`,
   `execute`) e, se non passa, non chiude in `PASSED`.
 - **Fino al rinnovo non c'è nessuna lettura.** Il training non ne dipende. Nessuna richiesta a GPT.
+
+### Claude «0- leggi le tabelline», 29/12/2026 ore 10:49 — linea 3: note dopo il recupero C0
+
+- **Causa del 17/12 ancora incerta.** Stessi valori fino al 33.416 e nessun blocco dopo: il problema non sembra venire dal contenuto del
+  training. È una lettura, non una dimostrazione; nodo, driver e file system restano possibili.
+- **CN e CR non hanno il punto a 39.237.** A quella dose il confronto contrastivo non si può fare con il solo C0. CN, CR e 39.237 → 49.046
+  restano sospesi: serve una decisione di Simone, su proposta di GPT.
+- **Il conto del progetto scade il 07/01/2027.** Ogni nuovo job deve partire e finire prima. C0 ha aspettato in coda 23 h 33.
+- **Date dei dati su SCRATCH.** 800 file scelti a caso fra i 2.324 array più vecchi (ultimo accesso il 29/11) risultano letti il 28 o il
+  29/12: per quelli i 40 giorni passano dall'08/01 al 06/02. Gli altri ingressi non li ho ricontrollati.

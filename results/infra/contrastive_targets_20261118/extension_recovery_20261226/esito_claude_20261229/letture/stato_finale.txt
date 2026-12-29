@@ -1,0 +1,141 @@
+29/12 10:43:29
+== coda
+513183|DELTA-train-resume-20261217|PENDING|Priority|corre da 0:00|limite 13:45:00|
+== sacct
+474339|COMPLETED|0:0|2026-12-27T19:43:38|2026-12-28T19:16:36|2026-12-29T00:58:28|05:41:52|lrdn0704
+513183|PENDING|0:0|2026-12-28T10:39:58|Unknown|Unknown|00:00:00|None assigned
+== controllo
+total 124
+drwxr-xr-x. 2 sbenatti interactive  4096 29/12_00:58:26 .
+drwxr-xr-x. 3 sbenatti interactive  4096 28/12_19:17:03 ..
+-rw-r--r--. 1 sbenatti interactive   103 28/12_19:17:03 allocation.json
+-rw-r--r--. 1 sbenatti interactive  5316 28/12_19:21:27 C0.39237.config.json
+-rw-r--r--. 1 sbenatti interactive  1540 29/12_00:58:21 first_update.json
+-rw-r--r--. 1 sbenatti interactive 54993 28/12_19:21:26 input_check.json
+-rw-r--r--. 1 sbenatti interactive  8759 29/12_00:58:26 phase_receipt.json
+-rw-r--r--. 1 sbenatti interactive   368 29/12_00:58:10 progress.json
+-rw-r--r--. 1 sbenatti interactive 20326 29/12_00:58:10 progress.jsonl
+-rw-r--r--. 1 sbenatti interactive  1978 28/12_19:21:27 release.json
+== ultime righe del progresso
+{"event": "heartbeat", "phase": "train", "elapsed_s": 20102.297, "last_observed_step": 39130, "updates": 19512, "silence_s": 10.0, "remaining_s": 48331.703, "seconds_per_update": 1.030253045875004, "eta_s": 110.23707590862544, "read_error": null, "alarm_count": 0, "advisory_only": true}
+{"event": "phase", "phase": "validation_save", "elapsed_s": 20202.311, "last_observed_step": 39237, "updates": 19619, "silence_s": 0.0, "remaining_s": 48231.689, "seconds_per_update": 1.0297319317172149, "eta_s": 0.0, "read_error": null, "alarm_count": 0, "advisory_only": true}
+{"event": "exit", "phase": "close", "elapsed_s": 20203.486, "last_observed_step": 39237, "updates": 19619, "silence_s": 1.175, "remaining_s": 48230.514, "seconds_per_update": 1.0297918175688878, "eta_s": 0.0, "read_error": null, "alarm_count": 0, "advisory_only": true, "previous_phase": "validation_save", "returncode": 0, "exception": null, "reader_pending": false}
+allarmi: 71 righe senza su 71
+== .out fine
+passo 38600: totale 1.2696, jepa 0.0904, 2.01 s/passo (dati 0.01 s), memoria GPU max 20.7 GiB
+passo 38650: totale 1.2538, jepa 0.0845, 1.10 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 38700: totale 1.2940, jepa 0.0716, 1.75 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 38750: totale 1.4027, jepa 0.0919, 0.95 s/passo (dati 0.01 s), memoria GPU max 20.7 GiB
+passo 38800: totale 1.7833, jepa 0.0914, 2.10 s/passo (dati 0.01 s), memoria GPU max 20.7 GiB
+passo 38850: totale 1.4175, jepa 0.0875, 0.94 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 38900: totale 1.4455, jepa 0.0873, 2.00 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 38950: totale 1.8056, jepa 0.0854, 0.94 s/passo (dati 0.01 s), memoria GPU max 20.7 GiB
+passo 39000: totale 2.0070, jepa 0.1001, 2.36 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 39050: totale 2.0438, jepa 0.0838, 1.06 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 39100: totale 1.6647, jepa 0.0926, 2.09 s/passo (dati 0.01 s), memoria GPU max 20.7 GiB
+passo 39150: totale 1.4230, jepa 0.0857, 0.86 s/passo (dati 0.00 s), memoria GPU max 20.7 GiB
+passo 39200: totale 1.3633, jepa 0.0852, 2.12 s/passo (dati 0.01 s), memoria GPU max 20.7 GiB
+fine: max_steps, passo 39237
+== .err fine
+    libbsd/0.11.7-cgxjopl expat/2.5.0-bptl3xw ncurses/6.4-asx3jea
+    readline/8.2-nyw6mp6 gdbm/1.23-fs6otck libiconv/1.17-d7yvx2s
+    xz/5.4.1-hubmwr5 zlib-ng/2.1.4-6htiapk libxml2/2.10.3-5eeeokp
+    pigz/2.7-bopr5vp zstd/1.5.5-gawytfl tar/1.34-amqus5s gettext/0.22.3-2g7elif
+    libffi/3.4.4-6r7brdq libxcrypt/4.4.35-ss2rzin sqlite/3.43.2
+    util-linux-uuid/2.38.1-jkdi7kv python/3.11.6--gcc--8.5.0 cmake/3.27.7
+    openjdk/11.0.20.1_1
+/leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/lib/python3.11/site-packages/transformers/utils/generic.py:462: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/lib/python3.11/site-packages/transformers/utils/generic.py:462: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/lib/python3.11/site-packages/transformers/utils/generic.py:462: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/leonardo/prod/opt/libraries/cineca-ai/4.3.0/none/cineca-ai-env/lib/python3.11/site-packages/transformers/utils/generic.py:462: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+== cartella del run
+total 1497176
+drwxr-xr-x. 2 sbenatti interactive      4096 29/12_00:58:06 .
+drwxr-xr-x. 3 sbenatti interactive      4096 28/12_19:21:20 ..
+-rw-r--r--. 1 sbenatti interactive 463295278 29/12_00:58:05 checkpoint_predecay.pt
+-rw-r--r--. 1 sbenatti interactive 463295278 29/12_00:58:06 checkpoint.pt
+-rw-r--r--. 1 sbenatti interactive      4796 28/12_19:21:38 config.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:21:21 ddp_layout.step0005000.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:21:21 ddp_layout.step0005000.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:21:21 ddp_layout.step0005000.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:21:21 ddp_layout.step0005000.rank3.json
+-rw-r--r--. 1 sbenatti interactive     40276 28/12_19:21:21 ddp_layout.step0005001.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40276 28/12_19:21:21 ddp_layout.step0005001.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40276 28/12_19:21:21 ddp_layout.step0005001.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40276 28/12_19:21:21 ddp_layout.step0005001.rank3.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:22:47 ddp_layout.step0019619.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:22:47 ddp_layout.step0019619.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:22:47 ddp_layout.step0019619.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40277 28/12_19:22:47 ddp_layout.step0019619.rank3.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:03 ddp_layout.step0039237.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:03 ddp_layout.step0039237.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:03 ddp_layout.step0039237.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:03 ddp_layout.step0039237.rank3.json
+-rw-r--r--. 1 sbenatti interactive      2610 28/12_19:21:21 ddp_resume_warmup.step0005001.rank0.json
+-rw-r--r--. 1 sbenatti interactive      2610 28/12_19:21:21 ddp_resume_warmup.step0005001.rank1.json
+-rw-r--r--. 1 sbenatti interactive      2610 28/12_19:21:21 ddp_resume_warmup.step0005001.rank2.json
+-rw-r--r--. 1 sbenatti interactive      2610 28/12_19:21:21 ddp_resume_warmup.step0005001.rank3.json
+-rw-r--r--. 1 sbenatti interactive      2611 28/12_19:22:46 ddp_resume_warmup.step0019619.rank0.json
+-rw-r--r--. 1 sbenatti interactive      2611 28/12_19:22:46 ddp_resume_warmup.step0019619.rank1.json
+-rw-r--r--. 1 sbenatti interactive      2611 28/12_19:22:46 ddp_resume_warmup.step0019619.rank2.json
+-rw-r--r--. 1 sbenatti interactive      2611 28/12_19:22:46 ddp_resume_warmup.step0019619.rank3.json
+-rw-r--r--. 1 sbenatti interactive     63282 29/12_00:54:06 fixed_eval.jsonl
+-rw-r--r--. 1 sbenatti interactive     22232 28/12_19:22:10 fixed_eval_set.json
+-rw-r--r--. 1 sbenatti interactive 589579734 29/12_00:58:04 metrics.jsonl
+-rw-r--r--. 1 sbenatti interactive      1028 28/12_19:21:33 numeric_profile.resume39237.rank0.json
+-rw-r--r--. 1 sbenatti interactive      1028 28/12_19:21:33 numeric_profile.resume39237.rank1.json
+-rw-r--r--. 1 sbenatti interactive      1028 28/12_19:21:33 numeric_profile.resume39237.rank2.json
+-rw-r--r--. 1 sbenatti interactive      1028 28/12_19:21:33 numeric_profile.resume39237.rank3.json
+-rw-r--r--. 1 sbenatti interactive   1757497 28/12_19:22:28 origin_sessions.json
+-rw-r--r--. 1 sbenatti interactive  14117068 29/12_00:54:11 pose_panel.jsonl
+-rw-r--r--. 1 sbenatti interactive     83267 28/12_19:22:28 pose_panel_set.json
+-rw-r--r--. 1 sbenatti interactive       210 28/12_19:21:38 pose_provenance.json
+-rw-r--r--. 1 sbenatti interactive    129692 29/12_00:58:06 summary.json
+== archivio su WORK
+total 1481580
+drwxr-xr-x. 2 sbenatti interactive      4096 29/12_00:58:26 .
+drwxr-xr-x. 3 sbenatti interactive      4096 29/12_00:58:21 ..
+-rw-r--r--. 1 sbenatti interactive       103 29/12_00:58:26 allocation.json
+-rw-r--r--. 1 sbenatti interactive      5316 29/12_00:58:26 C0.39237.config.json
+-rw-r--r--. 1 sbenatti interactive 463295278 29/12_00:58:24 checkpoint_predecay.pt
+-rw-r--r--. 1 sbenatti interactive 463295278 29/12_00:58:22 checkpoint.pt
+-rw-r--r--. 1 sbenatti interactive      4796 29/12_00:58:22 config.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0005000.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0005000.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0005000.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0005000.rank3.json
+-rw-r--r--. 1 sbenatti interactive     40276 29/12_00:58:25 ddp_layout.step0005001.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40276 29/12_00:58:25 ddp_layout.step0005001.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40276 29/12_00:58:25 ddp_layout.step0005001.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40276 29/12_00:58:25 ddp_layout.step0005001.rank3.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0019619.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0019619.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0019619.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0019619.rank3.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0039237.rank0.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0039237.rank1.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0039237.rank2.json
+-rw-r--r--. 1 sbenatti interactive     40277 29/12_00:58:25 ddp_layout.step0039237.rank3.json
+-rw-r--r--. 1 sbenatti interactive      2610 29/12_00:58:25 ddp_resume_warmup.step0005001.rank0.json
+-rw-r--r--. 1 sbenatti interactive      2610 29/12_00:58:25 ddp_resume_warmup.step0005001.rank1.json
+-rw-r--r--. 1 sbenatti interactive      2610 29/12_00:58:25 ddp_resume_warmup.step0005001.rank2.json
+-rw-r--r--. 1 sbenatti interactive      2610 29/12_00:58:25 ddp_resume_warmup.step0005001.rank3.json
+-rw-r--r--. 1 sbenatti interactive      2611 29/12_00:58:25 ddp_resume_warmup.step0019619.rank0.json
+-rw-r--r--. 1 sbenatti interactive      2611 29/12_00:58:25 ddp_resume_warmup.step0019619.rank1.json
+-rw-r--r--. 1 sbenatti interactive      2611 29/12_00:58:25 ddp_resume_warmup.step0019619.rank2.json
+-rw-r--r--. 1 sbenatti interactive      2611 29/12_00:58:25 ddp_resume_warmup.step0019619.rank3.json
+-rw-r--r--. 1 sbenatti interactive      1540 29/12_00:58:25 first_update.json
+-rw-r--r--. 1 sbenatti interactive     54993 29/12_00:58:26 input_check.json
+-rw-r--r--. 1 sbenatti interactive 589579734 29/12_00:58:23 metrics.jsonl
+-rw-r--r--. 1 sbenatti interactive      1028 29/12_00:58:25 numeric_profile.resume39237.rank0.json
+-rw-r--r--. 1 sbenatti interactive      1028 29/12_00:58:25 numeric_profile.resume39237.rank1.json
+-rw-r--r--. 1 sbenatti interactive      1028 29/12_00:58:25 numeric_profile.resume39237.rank2.json
+-rw-r--r--. 1 sbenatti interactive      1028 29/12_00:58:25 numeric_profile.resume39237.rank3.json
+-rw-r--r--. 1 sbenatti interactive      8759 29/12_00:58:26 phase_receipt.json
+-rw-r--r--. 1 sbenatti interactive       368 29/12_00:58:26 progress.json
+-rw-r--r--. 1 sbenatti interactive      1978 29/12_00:58:26 release.json
+-rw-r--r--. 1 sbenatti interactive    129692 29/12_00:58:22 summary.json
