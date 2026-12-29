@@ -1,0 +1,26 @@
+ora: 29/12/2026 17:50:35 CET
+pin dei genitori letti dal vincolo originale: bracci ['C0', 'CN', 'CR'] | ricevute: {'C0': 'e35c56eb7a41b1d6', 'CN': '8bfa5bf9dffb8fde', 'CR': '75fc86f17bb7f046'}
+== A. verified_parent(arm, 39237, signed): la funzione vera
+  CN: SUPERATO | restituisce la ricevuta di CN-19618, job 21714 (str), stato PASSED, 26 file | checkpoint 1a0223923920c49b
+     tempo reale 12.8 s, CPU 4.1 s
+  CR: SUPERATO | restituisce la ricevuta di CR-19618, job 21716 (str), stato PASSED, 26 file | checkpoint 742d049e574d7342
+     tempo reale 5.1 s, CPU 1.6 s
+  C0: SUPERATO | restituisce la ricevuta di C0-19618, job 67014911 (str), stato PASSED, 26 file | checkpoint 19d8ed21cd147fb2
+     tempo reale 4.7 s, CPU 1.6 s
+== B. archivio del recupero: campi che verify_completed del candidato confronta
+  archivio: wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237 | checkout del recupero: wearusfm_campaigns/contrastive-c0-recovery-20261226
+  release.deployment_commit = 'a18fe524e3d2d3c41497c6055db9ae61dbd884b5' (str)
+  release.parent_slurm_job_id = '67014911' (str)
+  release.review_pin = 'e0b93111ddb23f11191ba0d61e37b3a937cdebf9' (str)
+  release.arm = 'C0' (str)
+  release.endpoint = 39237 (int)
+  release.preparation_s = 266 (int)
+  release.time_limit_s = 68434 (int)
+  release.campaign = 'contrastive-extension-20261216' (str)
+  release.recovery_campaign = 'contrastive-c0-recovery-20261226' (str)
+  allocation.json = {'slurm_job_id': '474339', 'cell': 'C0-39237', 'campaign': 'contrastive-c0-recovery-20261226'} | tipi: {'slurm_job_id': 'str', 'cell': 'str', 'campaign': 'str'}
+  check_totals sull'input_check archiviato: SUPERATO | impronta 3786138ba483e1c5 | preparation_s 266
+  file richiesti da verify_completed presenti nella ricevuta: True | mancanti: []
+  nomi che stage copiera' in C0-49046: 27 file | ['ddp_layout.step0005000', 'ddp_layout.step0005001', 'ddp_layout.step0019619', 'ddp_layout.step0039237', 'ddp_resume_warmup.step0005001', 'ddp_resume_warmup.step0019619']
+CPU totale del processo: 7.4 s
+fine: 29/12/2026 17:51:01 CET

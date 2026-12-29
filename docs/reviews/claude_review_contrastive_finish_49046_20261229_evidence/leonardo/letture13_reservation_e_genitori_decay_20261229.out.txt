@@ -1,0 +1,42 @@
+ora: 29/12/2026 17:10:02 CET
+== A reservation
+ReservationName=s_res_cmcc
+StartTime=2027-01-01T00:00:00
+EndTime=2027-01-07T00:00:00
+NodeCnt=165
+CoreCnt=18480
+PartitionName=dcgp_usr_prod
+Flags=
+TRES=cpu=18480
+Accounts=cmcc_2026
+State=INACTIVE
+ReservationName=s_int_SNC	StartTime=2026-07-22T18:17:48	EndTime=2027-07-22T18:17:48	NodeCnt=8	PartitionName=(null)
+ReservationName=s_int_check_dcgp	StartTime=2026-12-14T14:38:37	EndTime=2027-01-13T14:38:37	NodeCnt=1	PartitionName=dcgp_usr_prod
+ReservationName=s_cnaf_tp	StartTime=2026-12-23T10:48:52	EndTime=2027-04-02T11:48:52	NodeCnt=204	PartitionName=dcgp_usr_prod
+ReservationName=s_res_cmcc	StartTime=2027-01-01T00:00:00	EndTime=2027-01-07T00:00:00	NodeCnt=165	PartitionName=dcgp_usr_prod
+== B validate_parent sui genitori veri
+torch 2.2.0a0+git6c8c5ad | moduli da /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226/scripts/release/contrastive_extension_recipe.py
+release del recupero, chiavi: ['arm', 'audit_sacct', 'audit_sha256', 'calibration_sha256', 'campaign', 'cohort_sha256', 'config_sha256', 'ddp_resume_policy', 'deployment_commit', 'endpoint', 'failed_receipt_sha256', 'inputs', 'measured_budget_sha256', 'parent_slurm_job_id', 'phase', 'preparation_s', 'recovery_campaign', 'resume_checkpoint_sha256', 'resume_summary_sha256', 'review_pin', 'source_sha256', 'stage', 'status', 'supersedes_failed_job', 'time_limit_s', 'workers_per_rank', 'world_size']
+campaign: contrastive-extension-20261216 | recovery_campaign: contrastive-c0-recovery-20261226 | endpoint: 39237 | source: 3227df877ac9028b
+-- C0-49046 sul genitore vero (recupero a 39.237)
+   summary: steps 39237 | stopped max_steps | warmup {'policy': 'neutral_backward_v1', 'checkpoint_step': 19618, 'applied_before_update': 19619} | code {'dir': '/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226', 'sha': 'a18fe524e3d2d3c41497c6055db9ae61dbd884b5'}
+   checkpoint: step 39237 | world_size 4 | policy neutral_backward_v1 | max_steps 39237 | braccio C0 | queue.last_step 39236 | rank_rng 4
+   provenance.source del checkpoint: 3227df877ac9028b | attesa da parent_source: 3227df877ac9028b
+   validate_parent: SUPERATO
+-- CN-39237 sul genitore vero a 19.618
+   summary: steps 19618 | stopped max_steps | warmup {'policy': 'neutral_backward_v1', 'checkpoint_step': 5000, 'applied_before_update': 5001} | code {'dir': '/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203', 'sha': '08f9281177517a81c6564e59b2cdb7667507ebe6'}
+   checkpoint: step 19618 | world_size 4 | policy neutral_backward_v1 | max_steps 19618 | braccio CN | queue.last_step 19617 | rank_rng 4
+   provenance.source del checkpoint: ff722178f13e83a3 | attesa da parent_source: ff722178f13e83a3
+   validate_parent: SUPERATO
+-- CR-39237 sul genitore vero a 19.618
+   summary: steps 19618 | stopped max_steps | warmup {'policy': 'neutral_backward_v1', 'checkpoint_step': 5000, 'applied_before_update': 5001} | code {'dir': '/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203', 'sha': '08f9281177517a81c6564e59b2cdb7667507ebe6'}
+   checkpoint: step 19618 | world_size 4 | policy neutral_backward_v1 | max_steps 19618 | braccio CR | queue.last_step 19617 | rank_rng 4
+   provenance.source del checkpoint: ff722178f13e83a3 | attesa da parent_source: ff722178f13e83a3
+   validate_parent: SUPERATO
+-- riscontro: C0-39237 sul genitore a 19.618 (gia' superato in produzione dal recupero)
+   summary: steps 19618 | stopped max_steps | warmup {'policy': 'neutral_backward_v1', 'checkpoint_step': 5000, 'applied_before_update': 5001} | code {'dir': '/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203', 'sha': '08f9281177517a81c6564e59b2cdb7667507ebe6'}
+   checkpoint: step 19618 | world_size 4 | policy neutral_backward_v1 | max_steps 19618 | braccio C0 | queue.last_step 19617 | rank_rng 4
+   provenance.source del checkpoint: ff722178f13e83a3 | attesa da parent_source: ff722178f13e83a3
+   validate_parent: SUPERATO
+secondi: 22.8
+fine: 29/12/2026 17:10:29 CET

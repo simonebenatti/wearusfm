@@ -1,0 +1,103 @@
+ora: 29/12/2026 18:04:51
+== 1. candidato
+HEAD del clone: 79077c9f1a49cde5be995b886c30a81e4c5b17fb | stato (vuoto = pulito): []
+genitori del candidato: 79077c9f1a49cde5be995b886c30a81e4c5b17fb 4ef65e40bed8e9edf4e8c453d82892a9fae5e28a
+data del commit: 2026-12-29T12:06:30+01:00
+file cambiati rispetto a 4ef65e40bed8e9edf4e8c453d82892a9fae5e28a: 24 | sotto src/: 0
+== 2. identita' del trainer con il deploy del recupero (a18fe524e3d2d3c41497c6055db9ae61dbd884b5): righe di differenza per percorso (atteso 0)
+  0  src
+  0  scripts/contrastive_run.py
+  0  scripts/contrastive_prepare.py
+  0  scripts/contrastive_release.py
+  0  scripts/release/contrastive_extension_recipe.py
+  0  scripts/release/contrastive_long_evidence.py
+  0  scripts/release/contrastive_extension_readout.py
+  0  scripts/release/contrastive_long_readout.py
+  0  scripts/release/contrastive_long_jobs.py
+  0  scripts/release/contrastive_long_sources.py
+  0  scripts/release/contrastive_extension_binding.py
+  0  scripts/release/contrastive_long_binding.py
+  0  scripts/release/c0_recovery.py
+  0  scripts/release/c0_review.py
+  0  scripts/submit_job.py
+  (assente nel candidato)  scripts/mac_launcher_command.py
+  0  scripts/slurm/campaign_checkout.sbatch
+  0  scripts/slurm/lib_code_dir.sh
+file diversi fra il deploy del recupero e il candidato: 24
+  M	docs/claude_GPT_shared
+  A	docs/contrastive_finish_49046_20261229.md
+  A	docs/contrastive_finish_storage_20261229.md
+  M	docs/decisioni.md
+  A	results/infra/contrastive_targets_20261118/finish_49046_20261229/estimate.json
+  A	results/infra/contrastive_targets_20261118/finish_49046_20261229/estimate.py
+  A	results/infra/contrastive_targets_20261118/finish_49046_20261229/inventory.json
+  A	results/infra/contrastive_targets_20261118/finish_49046_20261229/parents/C0-19619.json
+  A	results/infra/contrastive_targets_20261118/finish_49046_20261229/parents/C0-39237.json
+  R100	results/infra/contrastive_targets_20261118/c0_recovery_20261226/release_binding.json	results/infra/contrastive_targets_20261118/finish_49046_20261229/parents/recovery_binding.json
+  A	results/infra/contrastive_targets_20261118/finish_49046_20261229/preflight_coordinamento.json
+  M	scripts/release/contrastive_c0_inputs.py
+  M	scripts/release/contrastive_c0_monitor.py
+  M	scripts/release/contrastive_extension_jobs.py
+  A	scripts/release/finish_49046.py
+  A	scripts/release/finish_review.py
+  A	scripts/release/finish_submit.py
+  A	scripts/slurm/finish_49046.sbatch
+  M	tests/cpu/test_contrastive_c0_recovery.py
+  A	tests/cpu/test_contrastive_finish_budget.py
+  A	tests/cpu/test_contrastive_finish_jobs.py
+  A	tests/cpu/test_contrastive_finish_probes.py
+  A	tests/cpu/test_contrastive_finish_review.py
+  A	tests/cpu/test_contrastive_finish_submit.py
+== 3. impronta del controllo del coordinamento citata nel piano (attesa b17eef52...)
+b17eef52fe9f596b4f4c84fc9f29d8e39cc511bed6f041e6db730e62336c264e
+== 4. tracce DDP storiche di CN e CR e costanti del trainer
+  CN rank 0: 8fcb1cf5badf8024c28118ae03a09739bc1210a1230b32e7491b2b531006efb2
+  CN rank 1: 2380ab94287f7ccac6400809afa4873c8ba012de76efc1aff6a5b7f8ecc22b48
+  CN rank 2: e196d023e21049fe64e4bcf8285d4fc3ae30e44f045d12330cba67d011be7172
+  CN rank 3: 4ad9aeb7b2b917f4d5c347748015c1347929f90dc790c626d31ccd317cfdad50
+  CR rank 0: 8fcb1cf5badf8024c28118ae03a09739bc1210a1230b32e7491b2b531006efb2
+  CR rank 1: 2380ab94287f7ccac6400809afa4873c8ba012de76efc1aff6a5b7f8ecc22b48
+  CR rank 2: e196d023e21049fe64e4bcf8285d4fc3ae30e44f045d12330cba67d011be7172
+  CR rank 3: 4ad9aeb7b2b917f4d5c347748015c1347929f90dc790c626d31ccd317cfdad50
+  costanti in src/wearusfm/training/ddp_layout.py:
+    "8fcb1cf5badf8024c28118ae03a09739bc1210a1230b32e7491b2b531006efb2"
+    "2380ab94287f7ccac6400809afa4873c8ba012de76efc1aff6a5b7f8ecc22b48"
+    "e196d023e21049fe64e4bcf8285d4fc3ae30e44f045d12330cba67d011be7172"
+    "4ad9aeb7b2b917f4d5c347748015c1347929f90dc790c626d31ccd317cfdad50"
+== 5. ricevute a 5.000 copiate nel candidato (lette da receipt_for)
+  fe55dc9e2502a856cfc2830e40e2a041da3bb79989c16ee6523c902ac3635e6a  results/infra/contrastive_targets_20261118/extension_49046_20261216/parents/C0-5000.json
+  364a496a0eadeb609e350b50c6f712ead712dcb5f69c0651f669fa384c4b685c  results/infra/contrastive_targets_20261118/extension_49046_20261216/parents/CN-5000.json
+  65801cd04f8da42d67cc057b7312d1c9b4278b3ddf3fb47048f05928169b939e  results/infra/contrastive_targets_20261118/extension_49046_20261216/parents/CR-5000.json
+== 6. ricevuta del recupero copiata nel candidato e pin dei genitori
+  chiavi: ['archive_copy_verify_s', 'arm', 'binding', 'cell', 'endpoint', 'errors', 'files', 'observations', 'slurm_job_id', 'slurm_walltime_notice', 'status']
+  cell = 'C0-39237' (str)
+  arm = 'C0' (str)
+  endpoint = 39237 (int)
+  status = 'PASSED' (str)
+  errors = [] (list)
+  slurm_job_id = '474339' (str)
+  observations.status = PASSED | file elencati: 39
+  binding: {'deployment_commit': 'a18fe524e3d2d3c41497c6055db9ae61dbd884b5', 'reviewed_commit': '4ef65e40bed8e9edf4e8c453d82892a9fae5e28a', 'review_commit': 'e0b93111ddb23f11191ba0d61e37b3a937cdebf9', 'parent_pins': ['C0']}
+  pin dei genitori nel vincolo originale: bracci ['C0', 'CN', 'CR'] | chiavi per braccio: ['checkpoint.pt', 'config.json', 'metrics.jsonl', 'receipt', 'release.json', 'summary.json']
+== 7. preparatore e submitter usati dal Mac
+  preparatore sul disco (percorso scritto in finish_submit.py): a806cc738e071a29ec6a4677791ceb0b0de27b0712dadbf7c0d939253f122c17
+  preparatore su origin/main:                                   a806cc738e071a29ec6a4677791ceb0b0de27b0712dadbf7c0d939253f122c17
+  ultima modifica del file sul disco: 21/11/2026 15:08:02 | ultimo commit che lo tocca su origin/main: daf9b8b2 2026-11-21T15:07:59+01:00
+  nel commit 79077c9f: assente (il preparatore sta fuori dal candidato e dal suo inventario)
+  nel commit a18fe524: assente (il preparatore sta fuori dal candidato e dal suo inventario)
+  submitter nel candidato:   814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82
+  submitter condiviso:       814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82
+== 8. opzioni di sbatch scritte dal preparatore dei comandi
+  164:    args += ["--", "--no-requeue", "--deadline=" + a["deadline"], "--time=" + duration(a["wall_s"])]
+  170:    return args + ["--signal=B:USR1@180", "--cpus-per-task=32", "--gres=gpu:4", "--mem=240G",
+  occorrenze di --time-min: 0
+== 9. vecchia via del 16/12
+  worktree sul Mac fermi al deploy a63d9e27:
+    ~/dev/wearusfm/.claude/worktrees/claude-review-contrastive-ext-d4972eeb
+  ID storici delle cinque celle nel ledger comune (atteso 0): 0
+  ID nuovi nel ledger comune (atteso 0): 0
+== 10. copie nel candidato della ricevuta e della prova del recupero (attese 8cf9618f... e 8ea90faf..., come su WORK)
+  8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6  parents/C0-39237.json
+  8ea90fafafd6ea0bbae91cfea3e1beb2bf0df6a01ae08a552f163f223b95b2d7  parents/C0-19619.json
+  01f725250bf1e9758fb82aa1a91d5a43e5a3283f33f02a139fc3e669d210c9f3  parents/recovery_binding.json
+fine: 29/12/2026 18:04:52

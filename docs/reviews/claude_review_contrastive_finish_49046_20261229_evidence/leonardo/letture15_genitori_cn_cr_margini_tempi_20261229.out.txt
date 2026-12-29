@@ -1,0 +1,164 @@
+ora: 29/12/2026 17:20:51 CET
+== A. contabilita' dei genitori a 5.000 con il comando di check_accounting
+66101775|CONTRAST-LONG-C0-5000-20261203|COMPLETED|0:0
+66101777|CONTRAST-LONG-CN-5000-20261203|COMPLETED|0:0
+66101801|CONTRAST-LONG-CR-5000-20261203|COMPLETED|0:0
+== B. inizio e fine dei job storici (per vedere le sovrapposizioni)
+66101775|CONTRAST-LONG-C0-5000-20261203|COMPLETED|2026-12-05T03:56:10|2026-12-05T05:25:19|01:29:09|2026-12-03T20:15:51
+66101777|CONTRAST-LONG-CN-5000-20261203|COMPLETED|2026-12-05T17:10:46|2026-12-05T18:38:43|01:27:57|2026-12-03T20:15:53
+66101801|CONTRAST-LONG-CR-5000-20261203|COMPLETED|2026-12-05T17:11:27|2026-12-05T18:39:36|01:28:09|2026-12-03T20:15:56
+67014911|CONTRAST-LONG-C0-19618-20261203|COMPLETED|2026-12-15T05:43:01|2026-12-15T09:55:30|04:12:29|2026-12-14T17:18:28
+21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|2026-12-16T12:54:19|2026-12-16T17:28:14|04:33:55|2026-12-15T10:21:28
+21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|2026-12-16T12:54:19|2026-12-16T17:39:37|04:45:18|2026-12-15T10:21:29
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|2026-12-17T00:59:06|2026-12-17T10:12:00|09:12:54|2026-12-16T18:20:25
+474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|2026-12-28T19:16:36|2026-12-29T00:58:28|05:41:52|2026-12-27T19:43:38
+== C. altri job dell'utente nei giorni delle tre campagne (senza MONALISA)
+-- finestra 2026-12-03T00:00 .. 2026-12-06T00:00
+65971853|SCALING-49046-probe-fit-04-20261118|COMPLETED|2026-12-02T22:52:49|2026-12-03T00:16:55|01:24:06|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+65986684|SCALING-49046-probe-fit-05-20261118|COMPLETED|2026-12-03T00:19:43|2026-12-03T01:32:38|01:12:55|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+65986686|SCALING-49046-probe-fit-06-20261118|COMPLETED|2026-12-03T01:32:40|2026-12-03T02:43:47|01:11:07|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+65986687|SCALING-49046-probe-fit-07-20261118|COMPLETED|2026-12-03T02:43:52|2026-12-03T03:52:50|01:08:58|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+65986688|SCALING-49046-probe-fit-08-20261118|COMPLETED|2026-12-03T03:52:56|2026-12-03T05:11:25|01:18:29|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+66040484|SCALING-49046-probe-aggregate-01-20261118|COMPLETED|2026-12-03T10:04:24|2026-12-03T10:04:56|00:00:32|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+66040485|SCALING-49046-probe-aggregate-02-20261118|COMPLETED|2026-12-03T10:05:24|2026-12-03T10:05:42|00:00:18|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+66040486|SCALING-49046-probe-aggregate-03-20261118|COMPLETED|2026-12-03T10:05:57|2026-12-03T10:06:30|00:00:33|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+66040488|SCALING-49046-probe-aggregate-04-20261118|COMPLETED|2026-12-03T10:07:16|2026-12-03T10:07:40|00:00:24|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+66041173|SCALING-49046-probe-aggregate-05-20261118|COMPLETED|2026-12-03T10:09:58|2026-12-03T10:10:28|00:00:30|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+66041174|SCALING-49046-probe-aggregate-06-20261118|COMPLETED|2026-12-03T10:10:38|2026-12-03T10:10:58|00:00:20|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+66041493|SCALING-49046-inputs-checkout-20261118|COMPLETED|2026-12-03T10:12:25|2026-12-03T10:12:43|00:00:18|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+66041621|SCALING-49046-compare-20261118|COMPLETED|2026-12-03T10:14:15|2026-12-03T10:17:20|00:03:05|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+66101553|CONTRAST-LONG-checkout-20261203|COMPLETED|2026-12-03T20:13:21|2026-12-03T20:13:42|00:00:21|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+66101775|CONTRAST-LONG-C0-5000-20261203|COMPLETED|2026-12-05T03:56:10|2026-12-05T05:25:19|01:29:09|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+66101777|CONTRAST-LONG-CN-5000-20261203|COMPLETED|2026-12-05T17:10:46|2026-12-05T18:38:43|01:27:57|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+66101801|CONTRAST-LONG-CR-5000-20261203|COMPLETED|2026-12-05T17:11:27|2026-12-05T18:39:36|01:28:09|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+66191620|SONDA-SACCT-NODO-20261203|COMPLETED|2026-12-04T15:53:36|2026-12-04T15:53:41|00:00:05|billing=1,cpu=1,mem=2G,node=1
+-- finestra 2026-12-16T00:00 .. 2026-12-18T12:00
+21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|2026-12-16T12:54:19|2026-12-16T17:28:14|04:33:55|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|2026-12-16T12:54:19|2026-12-16T17:39:37|04:45:18|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+88460|REALPOSE-checkout-20261216|COMPLETED|2026-12-16T11:34:57|2026-12-16T11:35:14|00:00:17|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+88662|REALPOSE-preflight-20261216|COMPLETED|2026-12-16T11:35:53|2026-12-16T11:58:35|00:22:42|billing=4,cpu=4,gres/tmpfs=10737418240,mem=20G,node=1
+88680|REALPOSE-benchmark-20261216|COMPLETED|2026-12-16T12:01:21|2026-12-16T12:02:29|00:01:08|billing=8,cpu=8,gres/gpu=1,mem=32G,node=1
+90956|REALPOSE-infer-20261216|COMPLETED|2026-12-16T12:09:10|2026-12-16T12:30:42|00:21:32|billing=8,cpu=8,gres/gpu=1,mem=32G,node=1
+90965|REALPOSE-analysis-20261216|COMPLETED|2026-12-16T12:32:25|2026-12-16T12:32:43|00:00:18|billing=4,cpu=4,gres/tmpfs=10737418240,mem=20G,node=1
+91886|SCRATCH-ACCESS-CENSUS-20261216|COMPLETED|2026-12-16T12:26:43|2026-12-16T13:10:54|00:44:11|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+106486|SCRATCH-PRESERVE-LIST-20261216|COMPLETED|2026-12-16T17:00:35|2026-12-16T17:28:18|00:27:43|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+109455|STREAM49-checkout-20261216|COMPLETED|2026-12-16T17:45:37|2026-12-16T17:46:07|00:00:30|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+109473|STREAM49-replay-20261216|COMPLETED|2026-12-16T17:47:19|2026-12-16T17:54:16|00:06:57|billing=8,cpu=8,gres/gpu=1,mem=32G,node=1
+109844|CE19-checkout-20261216|COMPLETED|2026-12-16T17:57:35|2026-12-16T17:58:19|00:00:44|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+110028|CE19-g1-20261216|COMPLETED|2026-12-16T18:03:07|2026-12-16T18:04:28|00:01:21|billing=2,cpu=2,gres/tmpfs=10737418240,mem=30G,node=1
+110247|CE19-CN-pose-20261216|TIMEOUT|2026-12-16T18:08:56|2026-12-16T19:12:23|01:03:27|billing=8,cpu=8,gres/gpu=1,mem=100G,node=1
+110257|CE19-CR-pose-20261216|COMPLETED|2026-12-16T18:08:56|2026-12-16T19:08:23|00:59:27|billing=8,cpu=8,gres/gpu=1,mem=100G,node=1
+110271|CE19-C0-pose-20261216|COMPLETED|2026-12-16T18:08:56|2026-12-16T19:09:36|01:00:40|billing=8,cpu=8,gres/gpu=1,mem=100G,node=1
+110319|CE19-CR-ridge-20261216|COMPLETED|2026-12-16T19:08:26|2026-12-16T19:09:46|00:01:20|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+110549|CE19-C0-ridge-20261216|COMPLETED|2026-12-16T19:09:47|2026-12-16T19:11:01|00:01:14|billing=8,cpu=8,gres/tmpfs=10737418240,mem=30G,node=1
+110551|CONTRAST-49K-checkout-20261216|COMPLETED|2026-12-16T18:18:17|2026-12-16T18:19:03|00:00:46|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|2026-12-17T00:59:06|2026-12-17T10:12:00|09:12:54|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+-- finestra 2026-12-27T00:00 .. 2026-12-30T00:00
+421898|DELTA-train-start-20261217|COMPLETED|2026-12-27T15:57:37|2026-12-27T21:39:15|05:41:38|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+429667|STORAGE-ARCHIVE-FAST-20261216-a1|COMPLETED|2026-12-26T23:47:50|2026-12-27T00:01:08|00:13:18|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+464992|STORAGE-C12-LIST-EMG-20261226-a1|COMPLETED|2026-12-27T16:41:25|2026-12-27T16:43:44|00:02:19|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+465234|STORAGE-C12-COPY-EMG-20261226-a1|COMPLETED|2026-12-27T16:45:26|2026-12-27T17:01:38|00:16:12|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+465623|POSEMAE-checkout-20261221|COMPLETED|2026-12-27T16:50:58|2026-12-27T16:51:18|00:00:20|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+465627|POSEMAE-analysis-20261221|COMPLETED|2026-12-27T16:51:28|2026-12-27T16:52:10|00:00:42|billing=2,cpu=2,gres/tmpfs=10737418240,mem=12G,node=1
+466571|STORAGE-C12-LIST-POSE-20261226-a1|COMPLETED|2026-12-27T17:04:31|2026-12-27T17:07:30|00:02:59|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+466739|STORAGE-C12-COPY-POSE-20261226-a1|COMPLETED|2026-12-27T17:08:28|2026-12-27T17:09:48|00:01:20|billing=2,cpu=2,gres/tmpfs=10737418240,mem=4G,node=1
+473961|POSEMEM-checkout-20261227|COMPLETED|2026-12-27T19:36:42|2026-12-27T19:37:02|00:00:20|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+473964|POSEMEM-analysis-20261227|COMPLETED|2026-12-27T19:37:16|2026-12-27T19:38:35|00:01:19|billing=2,cpu=2,gres/tmpfs=10737418240,mem=16G,node=1
+474182|CONTRAST-REC-checkout-20261226|COMPLETED|2026-12-27T19:41:51|2026-12-27T19:42:10|00:00:19|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1
+474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|2026-12-28T19:16:36|2026-12-29T00:58:28|05:41:52|billing=32,cpu=32,gres/gpu=4,mem=240G,node=1
+513183|DELTA-train-resume-20261217|PENDING|Unknown|Unknown|00:00:00|
+== D. collegamenti simbolici negli archivi dei genitori (atteso 0)
+0 collegamenti in wearusfm_runs/archive/contrastive-c0-recovery-20261226/C0/39237
+0 collegamenti in wearusfm_runs/archive/contrastive_targets_long_20261203
+== E. dimensioni degli archivi (byte)
+C0/5000 538637556 15 file
+C0/19618 758433585 27 file
+CN/5000 538812020 15 file
+CN/19618 759165175 27 file
+CR/5000 538713058 15 file
+CR/19618 758736984 27 file
+C0/39237 (recupero) 1517047259 40 file
+== F. orari dei file del recupero su SCRATCH (solo metadati)
+2026-12-28 19:17:03.000000000 +0100 103 wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/allocation.json
+2026-12-28 19:21:26.000000000 +0100 54993 wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/input_check.json
+2026-12-28 19:21:27.000000000 +0100 1978 wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/release.json
+2026-12-28 19:21:33.000000000 +0100 1028 wearusfm_runs/contrastive-c0-recovery-20261226/runs/C0-39237/numeric_profile.resume39237.rank0.json
+2026-12-28 19:22:46.000000000 +0100 2611 wearusfm_runs/contrastive-c0-recovery-20261226/runs/C0-39237/ddp_resume_warmup.step0019619.rank0.json
+2026-12-29 00:58:05.000000000 +0100 463295278 wearusfm_runs/contrastive-c0-recovery-20261226/runs/C0-39237/checkpoint_predecay.pt
+2026-12-29 00:58:06.000000000 +0100 129692 wearusfm_runs/contrastive-c0-recovery-20261226/runs/C0-39237/summary.json
+2026-12-29 00:58:21.000000000 +0100 1540 wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/first_update.json
+2026-12-29 00:58:10.000000000 +0100 368 wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/progress.json
+2026-12-29 00:58:26.000000000 +0100 8759 wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/phase_receipt.json
+-- file nella cartella di lavoro del recupero (nome e byte)
+463295278 checkpoint_predecay.pt
+463295278 checkpoint.pt
+4796 config.json
+63282 fixed_eval.jsonl
+22232 fixed_eval_set.json
+589579734 metrics.jsonl
+1757497 origin_sessions.json
+14117068 pose_panel.jsonl
+83267 pose_panel_set.json
+210 pose_provenance.json
+129692 summary.json
+-- cartella di controllo
+103 allocation.json
+5316 C0.39237.config.json
+1540 first_update.json
+54993 input_check.json
+8759 phase_receipt.json
+368 progress.json
+20326 progress.jsonl
+1978 release.json
+-- log del job
+23182 CONTRAST-REC-C0-39237-20261226_474339.err
+37278 CONTRAST-REC-C0-39237-20261226_474339.out
+== G. versione di SLURM
+slurm 25.05.9-BullSequana.2.3
+== H. timeout predefinito dei gruppi di processi in torch
+torch 2.2.0a0+git6c8c5ad | default_pg_timeout 0:30:00 | default_pg_nccl_timeout 0:10:00
+== I. genitori di CN a 5.000 e 19.618: verifica che fara' la validazione, margini di copertura, righe delle metriche
+  CN-5000: job 66101777 | 14 file della ricevuta, diversi 0 | osservazioni riprodotte uguali alla ricevuta: True
+  CN-19618: job 21714 | 26 file della ricevuta, diversi 0 | osservazioni riprodotte uguali alla ricevuta: True
+  soglie di copertura: {'coverage_min_queries': 32, 'coverage_dataset_fraction': 0.8, 'coverage_nce_fraction': 0.9, 'coverage_rnc_fraction': 0.9} | esenti: ['capgmyo']
+  copertura fino a 19.618: {'blocchi': 18, 'tutti_passati': True, 'min_queries': (344, 'ninapro_db3', 1279), 'min_fraction': (0.9884, 'ninapro_db3', 1279), 'min_nce_fraction': 0.9964, 'min_rnc_active_fraction': 0.9961} | blocco parziale: 930 | fallito: None
+  alarm_counts nel checkpoint: (0, 0) | regola: {'collapse_ratio_min': 0.05, 'erank_fraction_min': 0.1, 'patience': 3, 'erank_min': 38.4}
+  righe lette: 19618 | con chiave alarm: 0
+  _check_update con la ricetta CN-39237, righe 1-5000: superate 5000, fallite 0
+  _check_update con la ricetta CN-39237, righe 5001-19618: superate 14618, fallite 0
+  tempi 5.001-19.618 (14618 righe): t_step_s media 1.0582 p50 0.9675 p95 1.2596 p99 3.0643 max 31.25 somma 15469 | t_data_s media 0.0735 p95 0.0083 p99 2.0845 max 27.66 | righe con t_data_s > 5 s: 68, > 30 s: 0
+  tempo reale 9.2 s, CPU 8.3 s
+== I. genitori di CR a 5.000 e 19.618: verifica che fara' la validazione, margini di copertura, righe delle metriche
+  CR-5000: job 66101801 | 14 file della ricevuta, diversi 0 | osservazioni riprodotte uguali alla ricevuta: True
+  CR-19618: job 21716 | 26 file della ricevuta, diversi 0 | osservazioni riprodotte uguali alla ricevuta: True
+  soglie di copertura: {'coverage_min_queries': 32, 'coverage_dataset_fraction': 0.8, 'coverage_nce_fraction': 0.9, 'coverage_rnc_fraction': 0.9} | esenti: ['capgmyo']
+  copertura fino a 19.618: {'blocchi': 18, 'tutti_passati': True, 'min_queries': (344, 'ninapro_db3', 1279), 'min_fraction': (0.9884, 'ninapro_db3', 1279), 'min_nce_fraction': 0.9964, 'min_rnc_active_fraction': 0.9961} | blocco parziale: 930 | fallito: None
+  alarm_counts nel checkpoint: (0, 0) | regola: {'collapse_ratio_min': 0.05, 'erank_fraction_min': 0.1, 'patience': 3, 'erank_min': 38.4}
+  righe lette: 19618 | con chiave alarm: 0
+  _check_update con la ricetta CR-39237, righe 1-5000: superate 5000, fallite 0
+  _check_update con la ricetta CR-39237, righe 5001-19618: superate 14618, fallite 0
+  tempi 5.001-19.618 (14618 righe): t_step_s media 1.1083 p50 0.9718 p95 1.2737 p99 4.8395 max 68.06 somma 16202 | t_data_s media 0.1248 p95 0.0085 p99 3.9065 max 66.91 | righe con t_data_s > 5 s: 118, > 30 s: 4
+  tempo reale 9.7 s, CPU 8.6 s
+== I. genitori di C0 a 5.000 e 19.618: verifica che fara' la validazione, margini di copertura, righe delle metriche
+  C0-5000: job 66101775 | 14 file della ricevuta, diversi 0 | osservazioni riprodotte uguali alla ricevuta: True
+  C0-19618: job 67014911 | 26 file della ricevuta, diversi 0 | osservazioni riprodotte uguali alla ricevuta: True
+  soglie di copertura: {'coverage_min_queries': 32, 'coverage_dataset_fraction': 0.8, 'coverage_nce_fraction': 0.9, 'coverage_rnc_fraction': 0.9} | esenti: ['capgmyo']
+  copertura fino a 19.618: {'blocchi': 18, 'tutti_passati': True, 'min_queries': (344, 'ninapro_db3', 1279), 'min_fraction': (0.9884, 'ninapro_db3', 1279), 'min_nce_fraction': 0.9964, 'min_rnc_active_fraction': 0.9961} | blocco parziale: 930 | fallito: None
+  alarm_counts nel checkpoint: (0, 0) | regola: {'collapse_ratio_min': 0.05, 'erank_fraction_min': 0.1, 'patience': 3, 'erank_min': 38.4}
+  righe lette: 19618 | con chiave alarm: 0
+  _check_update con la ricetta C0-39237, righe 1-5000: superate 5000, fallite 0
+  _check_update con la ricetta C0-39237, righe 5001-19618: superate 14618, fallite 0
+  tempi 5.001-19.618 (14618 righe): t_step_s media 0.9895 p50 0.9637 p95 1.2284 p99 1.7297 max 16.92 somma 14465 | t_data_s media 0.0064 p95 0.0078 p99 0.0095 max 11.12 | righe con t_data_s > 5 s: 2, > 30 s: 0
+  tempo reale 9.4 s, CPU 8.4 s
+== L. recupero C0 a 39.237: margini di copertura, allarmi, tempi, preparazione
+  copertura fino a 39.237: blocchi 38 | tutti passati True | min queries (310, 'ninapro_db3', 35071) | min fraction (0.9884, 'ninapro_db3', 1279) | min nce_fraction 0.9951 | min rnc_active_fraction 0.9961
+  solo i 19 blocchi del recupero: min queries (310, 'ninapro_db3', 35071) | min fraction (0.9913, 'ninapro_db3', 26879)
+  dataset attesi: ['camargo2021', 'capgmyo', 'csl_hdemg', 'emg2pose', 'emg2qwerty', 'grabmyo', 'hyser', 'ninapro_db10', 'ninapro_db2', 'ninapro_db3', 'ninapro_db4', 'ninapro_db5', 'ninapro_db6', 'ninapro_db7', 'ninapro_db8', 'putemg', 'zhang2026']
+  ultimo blocco, per dataset: {'camargo2021': (1230, 1.0, False), 'csl_hdemg': (709, 1.0, False), 'emg2pose': (7405, 1.0, False), 'emg2qwerty': (8143, 1.0, False), 'grabmyo': (1693, 1.0, False), 'hyser': (1571, 1.0, False), 'ninapro_db2': (1313, 1.0, False), 'ninapro_db3': (477, 1.0, False), 'ninapro_db6': (1160, 1.0, False), 'ninapro_db7': (1211, 1.0, False), 'ninapro_db8': (591, 1.0, False), 'putemg': (1219, 1.0, False), 'zhang2026': (1358, 1.0, False), 'ninapro_db10': (3279, 1.0, False), 'ninapro_db4': (596, 1.0, False), 'ninapro_db5': (700, 1.0, False), 'capgmyo': (113, 0.0, True)}
+  alarm_counts nel checkpoint: (0, 0) | regola: {'collapse_ratio_min': 0.05, 'erank_fraction_min': 0.1, 'patience': 3, 'erank_min': 38.4}
+  preparation_s: release 266 | input_check 266 | time_limit_s 68434 | config uguale alla release: True
+  ricevuta: archive_copy_verify_s 4.41881436901167 | slurm_walltime_notice False
+  progress.json: {"event": "exit", "phase": "close", "elapsed_s": 20203.486, "last_observed_step": 39237, "updates": 19619, "silence_s": 1.175, "remaining_s": 48230.514, "seconds_per_update": 1.0297918175688878, "eta_s": 0.0, "read_error": null, "alarm_count": 0, "advisory_only": true, "previous_phase": "validation_save", "returncode": 0, "exception": null, "reader_pending": false}
+  tempi 19.619-39.237 (19619 righe, chiave alarm in 0): t_step_s media 0.9899 p50 0.9609 p95 1.2288 p99 1.7247 max 18.85 somma 19421 | t_data_s media 0.0062 p95 0.0078 p99 0.0094 max 13.33 | righe con t_data_s > 5 s: 2, > 30 s: 0
+  CPU 6.7 s
+fine: 29/12/2026 17:21:45 CET

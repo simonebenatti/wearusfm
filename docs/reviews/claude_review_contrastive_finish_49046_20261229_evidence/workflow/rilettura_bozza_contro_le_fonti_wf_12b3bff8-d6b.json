@@ -1,0 +1,193 @@
+[
+ {
+  "parte": "testa-e-sezione-1",
+  "esito": {
+   "affermazioni_controllate": 62,
+   "discrepanze": [
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 1, riga 22: «Nessuna delle tre blocca vincolo, deploy e checkout.» (e righe 37 e 39: «il primo invio», «prima del primo invio»)",
+     "fonte": "clone/docs/contrastive_finish_storage_20261229.md riga 3; clone/docs/decisioni.md riga 8499",
+     "cosa_dice_la_fonte": "«Ricontrollare le condizioni correnti prima di ogni invio, incluso il checkout.» e «Prima del checkout e di ogni invio ricontrollare storage, conservazione, margine netto di 40 GiB su WORK anche con DELTA, contabilità e scadenze CET.» Per GPT il checkout è un invio: la regola sullo spazio vale anche per il checkout. Se il margine finisce prima, si ferma anche quello.",
+     "correzione_proposta": "Scrivere che nessuna delle tre blocca vincolo e deploy, mentre il checkout è già un invio soggetto alla regola di GPT sullo spazio: la cifra va decisa prima del checkout, oppure il checkout va fatto finché il margine c'è. Chiarire che «primo invio» comprende il checkout, o dire «primo invio GPU» se si intende quello."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 1.1, riga 35: «13,9 MB all'ora»",
+     "fonte": "evidence/conti/conti_tempi_spazio_20261229.txt riga 41; quote in letture12 riga 144 e letture18 riga 7",
+     "cosa_dice_la_fonte": "12.984 kB in 3.281 s sono 14.246 kB all'ora. Diviso 1.024 fa 13,9 MiB. In MB decimali sarebbero 14,2 (dividendo i kB per 1.000) o 14,6 (contando i kB da 1.024 byte). Anche il file dei conti scrive «MB». Il valore di 0,326 GiB al giorno è giusto.",
+     "correzione_proposta": "Scrivere «13,9 MiB all'ora», coerente con i GiB usati nel resto della sezione."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 1.1, righe 38-39: «Quanto serve davvero: i cinque archivi nuovi sono stimati da GPT in 7,48 GiB» e «40 + 10 + 7,48 = 57,48 GiB»",
+     "fonte": "clone/docs/contrastive_finish_storage_20261229.md riga 41",
+     "cosa_dice_la_fonte": "«si prevedono **7,48 GiB** più checkout e variazioni tra bracci, entro il residuo». La stima di 7,48 copre solo i cinque archivi. Checkout e variazioni tra bracci si aggiungono e nel conto proposto non compaiono.",
+     "correzione_proposta": "Aggiungere «più checkout e variazioni tra bracci, che GPT tiene fuori dai 7,48» e dire che i 57,48 GiB e il margine di 6,33 GiB non li comprendono."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 1.2, riga 45: «La catena più lunga è quella di CN: 39.237 e poi 49.046»",
+     "fonte": "clone/docs/contrastive_finish_49046_20261229.md riga 27; conti_tempi_spazio_20261229.txt righe 9-12",
+     "cosa_dice_la_fonte": "Il piano dice: «Con risorse simultanee e senza coda la catena più lunga è CR, circa 9 h 34 prima di scansioni e controlli fra le fasi.» CN è la più lunga solo con i tempi massimi (10 h 50 + 5 h 30 = 16 h 20, contro 10 h 35 + 5 h 20 = 15 h 55 di CR). Con le durate proiettate lo è CR (circa 9 h 34 contro circa 9 h 11).",
+     "correzione_proposta": "«Con i tempi massimi la catena più lunga è quella di CN (16 h 20, contro 15 h 55 di CR); con le durate stimate è CR.»"
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Verdetto, riga 17: «I buchi li ho chiusi io con le letture su Leonardo (sezione 2) o li ho trasformati in regole operative (sezioni 3 e 4).»",
+     "fonte": "risultato_wf_c55b7581-49b.json, critico.buchi, terzo buco (righe 673-678), confrontato con la bozza alle righe 110 e 134",
+     "cosa_dice_la_fonte": "Il terzo buco riguarda la contesa sui dati con tre celle insieme più DELTA. Il critico propone di fissare prima una soglia oltre la quale sospendere gli invii. La bozza legge il timeout NCCL e i tempi della coppia CN/CR, ma mette il punto fra le note «senza azione obbligata» («non sono mai state misurate») e fra i limiti («Tre celle in parallelo: nessuna misura»). Quindi non è chiuso e non è diventato una regola.",
+     "correzione_proposta": "Aggiungere un'eccezione: «tranne la contesa fra tre celle in parallelo più DELTA, che resta un rischio non misurato (sezioni 3 e 5)», oppure scrivere una regola operativa con una soglia."
+    }
+   ],
+   "non_controllabili": [
+    "Intestazione: che 79077c9f sia «un solo commit sopra» 4ef65e40 e stia sul ramo origin/codex/contrastive-target-windows-20261118. Il piano di GPT conferma solo 4ef65e40 come base del diff; il legame fra i commit richiede Git.",
+    "Intestazione: che la review di 4ef65e40 sia in e0b93111. Il piano di GPT cita e0b93111 come review del recupero; il contenuto del commit non è fra le fonti date.",
+    "Intestazione, «Incarico»: la domanda e la risposta «Sì, alla chat 3» riferite dalla chat «TEMPONET TEST». Nessuna fonte data le riporta.",
+    "Intestazione, «Perimetro»: nessun invio, deploy, checkout o vincolo eseguito dal revisore. Le letture 16 e 18 mostrano solo che cartelle della campagna nuova e job CONTRAST-FIN non esistevano.",
+    "1.1: «la quota è condivisa da 11 utenti». Non è nelle fonti della mia parte; lo riporta il CLAUDE.md del progetto.",
+    "1.1: «in coda noi abbiamo solo DELTA». Le letture 12, 16 e 18 escludono i job di un altro progetto dello stesso utente (MONALISA). Mostrano solo DELTA 513183 dopo il filtro e non dicono se ci fossero altri job capaci di scrivere su WORK.",
+    "1.3: che la frase di Simone sia stata detta prima di vedere le cifre. È dichiarata come lettura del revisore e la voce di decisioni.md non riporta l'ordine degli eventi."
+   ]
+  }
+ },
+ {
+  "parte": "sezione-2-righe-1a-4",
+  "esito": {
+   "affermazioni_controllate": 36,
+   "discrepanze": [
+    {
+     "tipo": "non_sostenuto",
+     "dove_nella_bozza": "Sezione 2, capoverso iniziale: «le funzioni usate sono identiche nel candidato (0 righe di differenza, `comandi/uscite/06_controlli_aggiuntivi.txt`, sezione 2)»",
+     "fonte": "comandi/uscite/06_controlli_aggiuntivi.txt, sezione 2 (righe 8-25 e riga 40); leonardo/letture17_verified_parent_cn_cr_20261229.sh righe 19 e 30; leonardo/letture14_verifica_archivio_recupero_20261229.sh righe 18 e 43",
+     "cosa_dice_la_fonte": "`verified_parent` (letture17) e `check_final` (letture14) sono state chiamate dal modulo `scripts/release/contrastive_extension_jobs.py`. Quel file non è fra i percorsi con 0 righe di differenza: la stessa sezione 2 lo elenca come modificato («M scripts/release/contrastive_extension_jobs.py»). Lo «0 righe» copre invece `contrastive_extension_readout.py` (verify_first_update, verify_phase), `contrastive_extension_recipe.py` e `c0_recovery.py`. Che `verified_parent` sia identica lo afferma solo un commento dello script di letture17, senza un confronto.",
+     "correzione_proposta": "Limitare lo «0 righe» ai moduli elencati e dire a parte che `contrastive_extension_jobs.py` è cambiato. Per `verified_parent`, `check_final` e le funzioni che chiamano, aggiungere alle evidenze il diff del file fra a18fe524 e 79077c9f e citarlo; se il diff le tocca, correggere l'affermazione."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, riga 1a: «`verified_parent(braccio, 39237, signed)`, la funzione che ogni cella chiama per prima»",
+     "fonte": "scripts/release/finish_49046.py righe 262-267 e 291 (execute), righe 200-207 (verified_parent)",
+     "cosa_dice_la_fonte": "`execute` controlla prima che le cartelle non esistano, poi chiama `submit.check_window` (264) e `recovery_gate` (265), e solo dopo `verified_parent(cell, signed)`. `base.verified_parent(arm, 39237, signed)` è la prima chiamata dentro quest'ultima, non la prima della cella.",
+     "correzione_proposta": "Scrivere «la prima verifica che ogni cella fa sul proprio genitore, dopo la finestra oraria e `recovery_gate`»."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, riga 1b: «Primo aggiornamento, osservazioni della fase e stato finale ricalcolati sull'archivio: uguali ai file archiviati (`letture14`)»",
+     "fonte": "leonardo/letture14_verifica_archivio_recupero_20261229.out.txt righe 2, 4 e 6; script .sh righe 41-46",
+     "cosa_dice_la_fonte": "L'uguaglianza è stata controllata per due cose: il primo aggiornamento con `first_update.json` e le osservazioni con la ricevuta. Per lo stato finale l'uscita dice solo «stato finale (check_final) sull'archivio: SUPERATO»: è un controllo passato, lo script non confronta un risultato con un file archiviato.",
+     "correzione_proposta": "«Primo aggiornamento uguale a `first_update.json` e osservazioni della fase uguali alla ricevuta, ricalcolati sull'archivio; controllo dello stato finale (`check_final`) superato (`letture14`).»"
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, riga 4: «L'inventario ammette modifiche solo ai tre script di controllo (`finish_review.py` 92-105)»",
+     "fonte": "scripts/release/finish_review.py righe 98-105",
+     "cosa_dice_la_fonte": "Fra i `controls` sono ammessi solo i tre script (contrastive_extension_jobs.py, contrastive_c0_inputs.py, contrastive_c0_monitor.py), ma la riga 103 ammette anche il cambio di `docs/decisioni.md` nella sezione `replacement`, e la riga 105 aggiunge le impronte dei file nuovi della tranche (`EXTRA`).",
+     "correzione_proposta": "«Rispetto all'inventario del recupero, l'inventario ammette modifiche solo ai tre script di controllo e a `docs/decisioni.md`, e aggiunge i file nuovi della tranche (`finish_review.py` 92-105).»"
+    }
+   ],
+   "non_controllabili": [
+    "Se `verified_parent` e `check_final` siano davvero invariate fra a18fe524 e 79077c9f: nei file indicati non c'è il diff di `scripts/release/contrastive_extension_jobs.py`, che risulta modificato.",
+    "Uguaglianza diretta di `parents/C0-39237.json` e `parents/C0-19619.json` del candidato con i file su WORK: nessuna uscita stampa le impronte delle copie nel candidato. È sostenuta indirettamente: `evidence()` in finish_review.py (righe 60-73) la impone e `describe` è uscito con il blocco.",
+    "Riga 3, «qui valgono i test (sezione 5)»: i file dei test non sono fra le fonti assegnate."
+   ]
+  }
+ },
+ {
+  "parte": "sezione-2-righe-5-9-e-riscontri",
+  "esito": {
+   "affermazioni_controllate": 61,
+   "discrepanze": [
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, «Margini di copertura»: «almeno 32 query per dataset ... minimo 310 query (`ninapro_db3`); minimi delle tre frazioni 0,9884, 0,9951 e 0,9961»",
+     "fonte": "/Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-training-engine/docs/reviews/claude_review_contrastive_finish_49046_20261229_evidence/leonardo/letture15_genitori_cn_cr_margini_tempi_20261229.out.txt, sezione I (righe 123, 134, 145) e sezione L (riga 157)",
+     "cosa_dice_la_fonte": "I numeri sono giusti, ma le soglie hanno un dataset esente: «esenti: ['capgmyo']». Nell'ultimo blocco del recupero capgmyo ha (113, 0.0, True), cioè 113 query e frazione 0,0. Quindi 310 e 0,9884 non sono i minimi su tutti i dataset: escludono capgmyo.",
+     "correzione_proposta": "Aggiungere: «minimi calcolati senza `capgmyo`, esente dal controllo (nell'ultimo blocco del recupero: 113 query, frazione 0,0)»."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, «Tempi per aggiornamento»: «I limiti delle cinque celle ammettono fino a 1,93-1,99 s per aggiornamento.»",
+     "fonte": "conti/conti_tempi_spazio_20261229.txt, sezione 1 (righe 8-12); /private/tmp/claude-501/-Users-simonebenatti-dev-wearusfm/af7c0377-8fec-4211-a7d6-d075a9892443/scratchpad/rev_finish/clone/scripts/release/finish_49046.py, funzione limit (righe 89-96)",
+     "cosa_dice_la_fonte": "I valori 1,927-1,988 sono il limite pieno del trainer diviso per gli aggiornamenti, senza preparazione. Il codice però sottrae la preparazione: seconds = a[\"trainer_limit_s\"] - preparation_s. Con i 266 s di preparazione del recupero (letture15, sezione L) il mio conto dà circa 1,90-1,96 s.",
+     "correzione_proposta": "«Il limite del trainer ammette fino a 1,93-1,99 s per aggiornamento prima di togliere la preparazione; con i 266 s del recupero circa 1,90-1,96 s.»"
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, «Chiusura del job»: «dal checkpoint finale alla ricevuta sono passati 21 s (00:58:05 - 00:58:26)»",
+     "fonte": "leonardo/letture15_genitori_cn_cr_margini_tempi_20261229.out.txt, sezione F (righe 87 e 91)",
+     "cosa_dice_la_fonte": "L'ora 00:58:05 è quella di `checkpoint_predecay.pt`. L'ora di `checkpoint.pt` non è riportata: il file compare solo nell'elenco nomi e byte. I due file hanno la stessa impronta (letture12, sezione 5, righe 76-77), ma l'orario letto è di `checkpoint_predecay.pt`. La ricevuta è delle 00:58:26: i 21 s tornano.",
+     "correzione_proposta": "«da `checkpoint_predecay.pt` (stesso contenuto del checkpoint finale) alla ricevuta sono passati 21 s»."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 2, «Tempi per aggiornamento»: «CN e CR lanciati insieme il 16/12»",
+     "fonte": "leonardo/letture15_genitori_cn_cr_margini_tempi_20261229.out.txt, sezione B (righe 11-12)",
+     "cosa_dice_la_fonte": "21714 e 21716 sono partiti insieme il 16/12 alle 12:54:19, ma l'ultima colonna, che per 474339 e DELTA coincide con l'ingresso in coda, dà il 15/12 alle 10:21:28 e 10:21:29. Il 16/12 è l'avvio, non l'invio.",
+     "correzione_proposta": "«CN e CR partiti insieme il 16/12»."
+    }
+   ],
+   "non_controllabili": [
+    "Riga 5: «Ore limite uguali alla tabella di GPT». La sezione 2 dei conti riporta le ore ricalcolate, ma la tabella di GPT (docs/contrastive_finish_49046_20261229.md) non è fra le fonti date.",
+    "Riga 7: «limiti diversi da quelli del piano del 16/12». finish_review.py 84 confronta con base.allocation(k) di contrastive_extension_jobs.py; quel file non è fra le fonti, quindi non ho controllato che i valori siano quelli del piano del 16/12.",
+    "Riga 9: «La via vecchia non conosce gli ID nuovi». Il codice del deploy a63d9e27 non è fra le fonti; ho controllato solo che la via nuova rifiuta gli ID storici.",
+    "«C0 da solo» il 15/12: i conti lo dichiarano e nessun altro job della campagna contrastiva si sovrappone (letture15, sezione B), ma le finestre della sezione C non coprono il 15/12, quindi altri job di quel giorno non si vedono.",
+    "«CPU sul login»: 7,4 s e 11,7 s sono confermati. Non posso confermare che coprano tutte le verifiche della validazione: verify_completed ricalcola anche l'impronta di ogni file dell'archivio e letture14 elenca solo tre punti; lo script della lettura non è fra le fonti.",
+    "«Scheduler»: la citazione «da riconfermare» attribuita a GPT, perché il documento di GPT non è fra le fonti. I valori KillWait 180 s e OverTimeLimit 3 minuti sono confermati.",
+    "«Interblocco con lo storage»: condizione 1 di GPT, contenuto dei commit 6e8d8a24 e 9d4fad34, rilettura delle nove cartelle alle 13:04:22, esposizione di emg2pose al 25/01/2027."
+   ]
+  }
+ },
+ {
+  "parte": "sezioni-3-6",
+  "esito": {
+   "affermazioni_controllate": 74,
+   "discrepanze": [
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 3, rilievo 7: «con C0 partito ma fermo prima di 39.238 dà «wrong first decay update»»",
+     "fonte": "scripts/release/finish_49046.py righe 129-139, 275, 300-307, 213-217; risultato_wf_c55b7581-49b.json, verdetto lead-3",
+     "cosa_dice_la_fonte": "allocation.json nasce subito dopo control.mkdir (riga 275), ma release.json solo a riga 307, dopo la verifica del genitore, la scansione e la prova a secco. first_update legge release.json a riga 134. Quindi, con C0 già partito ma ancora in preparazione (266 s nel recupero), l'errore è ancora FileNotFoundError, su release.json. «wrong first decay update» compare solo da quando release.json esiste e finché manca la riga 39.238. Il verificatore di lead-3 lo dice: «Lo dà anche durante la preparazione, finché manca release.json (riga 134)».",
+     "correzione_proposta": "«Con C0 a 49.046 ancora in coda la validazione di CN o CR dà `FileNotFoundError` su `allocation.json`; durante la preparazione di C0 lo dà su `release.json`; a training avviato ma prima di 39.238 dà «wrong first decay update». In nessuno di questi casi si consuma un ID.»"
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 3, note: «Preparatore e submitter stanno fuori dall'inventario.»",
+     "fonte": "scripts/release/contrastive_extension_jobs.py righe 41-44; risultato_wf_c55b7581-49b.json, controlli superati di «trainer» (D5) e rilievo trainer-5",
+     "cosa_dice_la_fonte": "scripts/submit_job.py del candidato è nell'inventario: contrastive_extension_jobs.inventory lo aggiunge ai «controls». Fuori dall'inventario stanno mac_launcher_command.py e la copia condivisa del submitter (nel worktree di GPT), cioè quella che viene eseguita. Trainer-5: «Il preparatore sul Mac e la copia condivisa del submitter stanno fuori dall'inventario».",
+     "correzione_proposta": "«Il preparatore sul Mac e la copia condivisa del submitter stanno fuori dall'inventario» (il submitter del candidato invece c'è)."
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 3, rilievo 4: «non spostare né pulire quelle cartelle finché tutte e cinque le `verify-archive` non sono fatte»",
+     "fonte": "scripts/release/finish_49046.py righe 49-63 (completed_receipt), 142-146 (verify_completed), 351-353 (verify-archive); risultato_wf_c55b7581-49b.json, rilievo genitori-3",
+     "cosa_dice_la_fonte": "Ogni verify-archive confronta anche la ricevuta WORK della cella stessa con la copia in control/<cella> su SCRATCH. Servono quindi anche control/CN-49046 e control/CR-49046, che l'elenco della bozza non nomina e che «quelle cartelle» non copre. Il rimedio di genitori-3 parla delle cartelle control e runs intere di contrastive-c0-recovery-20261226 e di contrastive-finish-20261229.",
+     "correzione_proposta": "Aggiungere: «Ogni `verify-archive` rilegge anche la ricevuta della propria cella in `control/<cella>`. Regola: non spostare né pulire `control/` e `runs/` del recupero e della campagna nuova finché tutte e cinque le `verify-archive` non sono fatte.»"
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 4: «In questi casi il controller non scrive né ricevuta né archivio, e il piano non dice cosa fare.»",
+     "fonte": "scripts/release/contrastive_long_jobs.py righe 258-281; docs/contrastive_finish_49046_20261229.md righe 113, 119, 121; docs/contrastive_finish_storage_20261229.md riga 24; risultato_wf_c55b7581-49b.json, critico, quarto buco",
+     "cosa_dice_la_fonte": "Il piano non ha una procedura per TIMEOUT, NODE_FAIL e CANCELLED con archivio del tutto assente, ma alcune regole ci sono: «Se manca la cartella di controllo leggere anche stderr e contabilità», «Un archivio incompleto o una difformità bloccano quel braccio secondo G-1. Possibili guasti comuni bloccano ulteriori invii fino a diagnosi», «Non riaprire un ID». Il critico scrive: «Il documento tratta la cartella di controllo mancante e l'archivio incompleto, non l'archivio del tutto assente». Inoltre archive_phase crea la cartella e copia i file prima della ricevuta: un'interruzione durante la copia lascia un archivio parziale senza ricevuta.",
+     "correzione_proposta": "«In questi casi il controller non scrive la ricevuta; l'archivio manca del tutto, o resta parziale se l'interruzione cade durante la copia. Il piano blocca il braccio con archivio incompleto e vieta di riaprire l'ID, ma non dà una procedura per questi stati.»"
+    },
+    {
+     "tipo": "imprecisione",
+     "dove_nella_bozza": "Sezione 5: «`--deadline`: letto dalle opzioni che il preparatore scrive, non provato con un invio.»",
+     "fonte": "scripts/release/c0_recovery.py righe 33, 59, 63; risultato_wf_c55b7581-49b.json, dimensione «invio», controlli superati su check_resources e non verificabili",
+     "cosa_dice_la_fonte": "Il codice d'invio del recupero passava già --deadline sia al checkout sia alla cella GPU, e il lettore scrive: «Il recupero ha superato lo stesso controllo, anche con --deadline». Non provato è il comportamento vicino alla scadenza: «Il recupero e' partito lontano dalla scadenza e non lo prova».",
+     "correzione_proposta": "«`--deadline`: la stessa opzione era già negli invii del recupero, partiti lontano dalla scadenza. Non è provato il comportamento di SLURM vicino all'ora limite, né con i comandi di questa tranche.»"
+    }
+   ],
+   "non_controllabili": [
+    "Sezione 3, rilievo 6: che un timeout del socket di SLURM dia davvero un'uscita diversa da 0 e 255 con «sbatch: error» in stderr. classify (submit_job.py 181-187) lo segnerebbe «rifiutato» solo in quella forma; testo e codice d'uscita reali di sbatch non sono nei file letti (lo dice anche il verificatore di invio-3).",
+    "Sezione 3, nota sul primo aggiornamento: «Costa pochi secondi sul login». Nei file letti non c'è una misura del solo comando first-update.",
+    "Sezione 3, ultima nota: che fixed_eval_set.json, pose_panel_set.json e origin_sessions.json esistano anche per i genitori CN e CR a 19.618. Non stanno negli archivi copiati da archive_phase; letture15 sezione F li mostra solo nella cartella SCRATCH del recupero C0. Il critico proponeva di confrontare tutte le celle con i file del recupero.",
+    "Sezione 5: «il genitore a 39.237 supera validate_parent» (letture13, sezione B). Il file non era fra le fonti con nome completo.",
+    "Sezione 5: punta del ramo di GPT «79077c9f alle 17:25:56 e di nuovo subito prima di pubblicare». Nessuna delle fonti lette riporta questo controllo.",
+    "Sezione 5: che le funzioni nuove siano state lette dal revisore, e che il mandato di Simone sia noto solo dalla voce di GPT. Sono dichiarazioni del revisore.",
+    "Sezione 6: contenuto e orari delle letture 13, 14, 16, 17 e 18, e sostituzione del nome utente in tutti i file. Ho controllato letture12 (17:02:34-17:02:52, utente sostituito) e letture15 (17:20:51-17:21:45, nessun nome utente). L'orario finale 17:57:33 risulta solo da conti_tempi_spazio_20261229.txt.",
+    "Sezione 6: presenza dei file nella cartella. Non potendo elencare le cartelle, ho confrontato i nomi con l'elenco dato nell'incarico: la bozza non cita file fuori da quell'elenco."
+   ]
+  }
+ }
+]

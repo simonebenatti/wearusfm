@@ -1,0 +1,166 @@
+ora: 29/12/2026 17:02:34 CET
+== 1 accounting dei genitori (formato del documento)
+67014911|CONTRAST-LONG-C0-19618-20261203|COMPLETED|0:0
+21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|0:0
+21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|0:0
+474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0
+== 1b con tempi
+67014911|CONTRAST-LONG-C0-19618-20261203|COMPLETED|0:0|15149|2026-12-15T05:43:01|2026-12-15T09:55:30
+21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|0:0|16435|2026-12-16T12:54:19|2026-12-16T17:28:14
+21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|0:0|17118|2026-12-16T12:54:19|2026-12-16T17:39:37
+110748|CONTRAST-49K-C0-39237-20261216|FAILED|1:0|33174|2026-12-17T00:59:06|2026-12-17T10:12:00
+474182|CONTRAST-REC-checkout-20261226|COMPLETED|0:0|19|2026-12-27T19:41:51|2026-12-27T19:42:10
+474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0|20512|2026-12-28T19:16:36|2026-12-29T00:58:28
+== 2 coda dell'utente (senza i job di un altro progetto)
+513183|DELTA-train-resume-20261217|PENDING|Priority|N/A|13:45:00|gres/gpu:4|2026-12-28T10:39:58|144971
+righe in coda: 1
+== 3 percorsi che devono essere liberi
+libero /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-finish-20261229
+libero /leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/contrastive-finish-20261229
+libero /leonardo_work/IscrB_WearUsFM/wearusfm_runs/archive/contrastive-finish-20261229
+== 3b riferimenti di deploy sul repo di Leonardo
+refs/heads/deploy/contrastive-c0-recovery-20261226 a18fe524e3d2d3c41497c6055db9ae61dbd884b5
+refs/heads/deploy/contrastive-extension-20261216 a63d9e275a8ae9eea401e062717b4d06e14d7896
+refs/heads/deploy/scaling_p1_recovery_20261116_v1 e4ebdbfa709c3f83cb5b1b11bdd261d132ccae3a
+== 3c log con il nome nuovo gia' presenti
+0
+== 3d checkout di campagna esistenti (contrastive)
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-c0-recovery-20261226
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-common-20261118
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-eval19618-20261216
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-extension-20261216
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-long-20261203
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-targets-audit-20261119
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-targets-calibration-20261120
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-targets-cuda-20261121
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-targets-full-20261121
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-targets-readout-20261121
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-targets-reloads-20261121
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261117-audit
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261117-audit-mem30
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261117-benchmarks
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261117-calibration
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261118-bf16
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261118-mmap
+/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-v2-20261118-readout
+== 4 genitori a 5.000 e 19.618: impronte su WORK
+-- C0 5000 (15 file)
+fe55dc9e2502a856cfc2830e40e2a041da3bb79989c16ee6523c902ac3635e6a  phase_receipt.json
+-- C0 19618 (27 file)
+e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168  phase_receipt.json
+19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58  checkpoint.pt
+59e7f58b95db3df3d2c4b0fd6d42b3eb404ea7a1976708cea3e16ebad4dba627  summary.json
+8753617a2c85f0fcb96cf796b97bec7ad0baad090832ea3d0e0db75ad2056688  release.json
+70b6b4a1fb9eb609e538de800ebabc2be8158595683129bf7dfdb873e85b47ba  metrics.jsonl
+be8a2320dbd153f6308d408b99626440c8db202e6fef0d31d753fee322e83a13  config.json
+-- CN 5000 (15 file)
+364a496a0eadeb609e350b50c6f712ead712dcb5f69c0651f669fa384c4b685c  phase_receipt.json
+-- CN 19618 (27 file)
+8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c  phase_receipt.json
+1a0223923920c49bf4f6bbd868ec432a18cb6eb73c7d35b652ff55b379ce05ba  checkpoint.pt
+4332bfccd45f54551826f2a735c3a52c87595cbc08295504e42f18d9e31aff69  summary.json
+96962852f6d8b3e313acd13c9d23f04d5d22d667764f1ba5158be07526525991  release.json
+da67bc718a54e6354bc4de9db18f1b79f633bd4c3c8665d0931e67a3a2c95900  metrics.jsonl
+451ac11a8fc607712e89eea14199e8d4ddf6787b3d6dfe605b0c36500eb98d2a  config.json
+-- CR 5000 (15 file)
+65801cd04f8da42d67cc057b7312d1c9b4278b3ddf3fb47048f05928169b939e  phase_receipt.json
+-- CR 19618 (27 file)
+75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20  phase_receipt.json
+742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90  checkpoint.pt
+6b5a96f81518dd2d3c43cc8c09285dc0debff4079d4db8fc692da7ecee342a7e  summary.json
+58e1cdb9cb06afd12c353a8efa8470922ceb3c29e43e950665b35f1be4d36450  release.json
+28c795ac7466d0d98e98e02aa0e1d17612354897df5d8e02e7f472fbc6bedbdd  metrics.jsonl
+e0f9b894c8d92d3be71c1ae4d78285b176d51f237b76bad4e03c341d5076a3bd  config.json
+== 5 recupero a 39.237: impronte su WORK
+8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6  phase_receipt.json
+90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805  checkpoint.pt
+90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805  checkpoint_predecay.pt
+8ea90fafafd6ea0bbae91cfea3e1beb2bf0df6a01ae08a552f163f223b95b2d7  first_update.json
+5e6a803c7c5e931866431d7bbc6388a6817ae0d64342432bf338767fa3c595ca  input_check.json
+4df15fd38d0d7aad2e3b5320ae596314a48f703f6f4e40d5ba3c5780b19117e5  metrics.jsonl
+0af599ab40742bbebfc44e09dfc57a8d3a7e0627026f94aa5e91c0166354f2bd  summary.json
+df486b60cb6b89dd617964b00b1bd50bbfb9e0a59b3ab7ffee6db271345db3d9  release.json
+ab8ecf90b2ed3d0e28c4691cfbbb8f0852792e597f55d0e5a9dba6b3f768a01f  allocation.json
+-- elenco (40 file)
+allocation.json
+C0.39237.config.json
+checkpoint_predecay.pt
+checkpoint.pt
+config.json
+ddp_layout.step0005000.rank0.json
+ddp_layout.step0005000.rank1.json
+ddp_layout.step0005000.rank2.json
+ddp_layout.step0005000.rank3.json
+ddp_layout.step0005001.rank0.json
+ddp_layout.step0005001.rank1.json
+ddp_layout.step0005001.rank2.json
+ddp_layout.step0005001.rank3.json
+ddp_layout.step0019619.rank0.json
+ddp_layout.step0019619.rank1.json
+ddp_layout.step0019619.rank2.json
+ddp_layout.step0019619.rank3.json
+ddp_layout.step0039237.rank0.json
+ddp_layout.step0039237.rank1.json
+ddp_layout.step0039237.rank2.json
+ddp_layout.step0039237.rank3.json
+ddp_resume_warmup.step0005001.rank0.json
+ddp_resume_warmup.step0005001.rank1.json
+ddp_resume_warmup.step0005001.rank2.json
+ddp_resume_warmup.step0005001.rank3.json
+ddp_resume_warmup.step0019619.rank0.json
+ddp_resume_warmup.step0019619.rank1.json
+ddp_resume_warmup.step0019619.rank2.json
+ddp_resume_warmup.step0019619.rank3.json
+first_update.json
+input_check.json
+metrics.jsonl
+numeric_profile.resume39237.rank0.json
+numeric_profile.resume39237.rank1.json
+numeric_profile.resume39237.rank2.json
+numeric_profile.resume39237.rank3.json
+phase_receipt.json
+progress.json
+release.json
+summary.json
+== 5b ricevuta del recupero: SCRATCH uguale a WORK
+uguali
+== 5c contenuti che il controller nuovo confronta
+input_check: {'sessions': 18972, 'pose_sessions': 17074, 'arrays': 53120, 'sessions_by_dataset': 'dict:17', 'inputs_sha256': 'dict:4', 'metadata_and_header_inventory_sha256': '3786138ba483e1c52a36f213aeff7f69b454c61a6b50e434d69d41d4520f561f', 'sampling': 'dict:4', 'workers': 8, 'scan_s': 249.4028085739119, 'elapsed_s': 249.86823820497375, 'preparation_s': 266}
+chiavi observations: ['O-A', 'O-C', 'arm', 'coverage', 'endpoint', 'metrics', 'profiles', 'status']
+O-A della fase: {"buckets": 7, "historical_layout": "not_recorded", "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca", "parameters": 270, "ranks": 4, "status": "PASSED", "updates": [5000, 5001, 19619, 39237]}
+first_update chiavi: ['O-A', 'O-C', 'arm', 'cell', 'deployment_commit', 'endpoint', 'prefix_sha256', 'profiles', 'slurm_job_id', 'status', 'update']
+first_update O-A: {"buckets": 7, "historical_layout": "not_recorded", "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca", "parameters": 270, "ranks": 4, "status": "PASSED", "updates": [5000, 5001, 19619]}
+first_update O-C: ['ddp_resume_warmup.step0019619.rank0.json', 'ddp_resume_warmup.step0019619.rank1.json', 'ddp_resume_warmup.step0019619.rank2.json', 'ddp_resume_warmup.step0019619.rank3.json']
+first_update profiles: ['numeric_profile.resume39237.rank0.json', 'numeric_profile.resume39237.rank1.json', 'numeric_profile.resume39237.rank2.json', 'numeric_profile.resume39237.rank3.json']
+first_update altri campi: {'arm': 'C0', 'endpoint': 39237, 'update': 19619, 'status': 'FIRST_UPDATE_VERIFIED', 'prefix_sha256': '70b6b4a1fb9eb609e538de800ebabc2be8158595683129bf7dfdb873e85b47ba', 'cell': 'C0-39237', 'deployment_commit': 'a18fe524e3d2d3c41497c6055db9ae61dbd884b5', 'slurm_job_id': '474339'}
+C0 19618 O-A: {"buckets": 7, "historical_layout": "not_recorded", "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca", "parameters": 270, "ranks": 4, "status": "PASSED", "updates": [5000, 5001]} | job 67014911 | file 26
+CN 19618 O-A: {"buckets": 7, "historical_layout": "matched", "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca", "parameters": 270, "ranks": 4, "status": "PASSED", "updates": [5000, 5001]} | job 21714 | file 26
+CR 19618 O-A: {"buckets": 7, "historical_layout": "matched", "layout_sha256": "2fa998ef6bb2a2093b740a7c3d2d903085ef686f3a6c3dc8237018fb328e3cca", "parameters": 270, "ranks": 4, "status": "PASSED", "updates": [5000, 5001]} | job 21716 | file 26
+== 6 quota e saldo
+     Filesystem    used   quota   limit   grace   files   quota   limit   grace
+/leonardo_work/IscrB_WearUsFM
+                 960.2G      1T      0k       - 1203462       0       0       -
+/leonardo_work/IscrB_WearUsFM
+                1006823448  1073741824       0       - 1203462       0       0       -
+account                start         end         total        localCluster   totConsumed     totConsumed     monthTotal     monthConsumed
+IscrB_WearUsFM      20260107    20270107       2000000             1366421       1363276            68.2        164383               9887
+== 7 parametri dello scheduler
+KillWait                = 180 sec
+OverTimeLimit           = 3 min
+PrivateData             = events,usage
+== 8 reservation
+ReservationName=s_int_SNC StartTime=2026-07-22T18:17:48 EndTime=2027-07-22T18:17:48
+ReservationName=s_int_check_dcgp StartTime=2026-12-14T14:38:37 EndTime=2027-01-13T14:38:37
+ReservationName=s_cnaf_tp StartTime=2026-12-23T10:48:52 EndTime=2027-04-02T11:48:52
+ReservationName=s_res_cmcc StartTime=2027-01-01T00:00:00 EndTime=2027-01-07T00:00:00
+== 9 limiti di QoS e associazione
+normal||||||
+iscrb_wearusfm||boost_qos_bprod,boost_qos_dbg,boost_qos_lprod,normal|||
+== 10 partizione
+boost_usr_prod|up|1-00:00:00|8|completing
+boost_usr_prod|up|1-00:00:00|31|mixed-
+boost_usr_prod|up|1-00:00:00|15|planned
+boost_usr_prod|up|1-00:00:00|4|maint
+boost_usr_prod|up|1-00:00:00|179|mixed
+boost_usr_prod|up|1-00:00:00|2946|allocated
+fine: 29/12/2026 17:02:52 CET

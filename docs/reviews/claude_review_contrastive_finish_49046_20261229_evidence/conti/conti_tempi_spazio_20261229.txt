@@ -1,0 +1,67 @@
+# Conti del revisore (dati: comandi/uscite/04_matrix.json e letture su Leonardo del 29/12/2026)
+
+## 1. Richieste e tetto
+somma dei limiti delle cinque celle: 135900 s = 37 h 45 min 00 s
+GPU-ore richieste: 135900 x 4 / 3600 = 151
+ore locali richieste: (135900 x 32 + 240 x 4) / 3600 = 1208.266667
+inviluppo con 360 s in piu' per ciascuno dei cinque job GPU: 153.0000 GPU-ore
+  C0-49046: limite 5 h 30 min 00 s (22.0000 GPU-ore), proiezione 2 h 50 min 55 s (11.395 GPU-ore), limite del trainer 19500 s, minimo per il trainer 12978 s, tempo che la preparazione puo' consumare 6522 s, secondi per aggiornamento ammessi dal limite del trainer 1.988
+  CN-39237: limite 10 h 50 min 00 s (43.3333 GPU-ore), proiezione 6 h 07 min 38 s (24.508 GPU-ore), limite del trainer 38700 s, minimo per il trainer 25649 s, tempo che la preparazione puo' consumare 13051 s, secondi per aggiornamento ammessi dal limite del trainer 1.973
+  CR-39237: limite 10 h 35 min 00 s (42.3333 GPU-ore), proiezione 6 h 22 min 54 s (25.527 GPU-ore), limite del trainer 37800 s, minimo per il trainer 25133 s, tempo che la preparazione puo' consumare 12667 s, secondi per aggiornamento ammessi dal limite del trainer 1.927
+  CN-49046: limite 5 h 30 min 00 s (22.0000 GPU-ore), proiezione 3 h 03 min 48 s (12.254 GPU-ore), limite del trainer 19500 s, minimo per il trainer 12824 s, tempo che la preparazione puo' consumare 6676 s, secondi per aggiornamento ammessi dal limite del trainer 1.988
+  CR-49046: limite 5 h 20 min 00 s (21.3333 GPU-ore), proiezione 3 h 11 min 27 s (12.763 GPU-ore), limite del trainer 18900 s, minimo per il trainer 12566 s, tempo che la preparazione puo' consumare 6334 s, secondi per aggiornamento ammessi dal limite del trainer 1.927
+proiezione totale: 77802.178 s = 86.446864 GPU-ore
+secondi per aggiornamento ammessi dopo aver tolto i 266 s di preparazione misurati nel recupero:
+  C0-49046: 1.961
+  CN-39237: 1.959
+  CR-39237: 1.913
+  CN-49046: 1.961
+  CR-49046: 1.900
+catene 39.237 + 49.046 senza coda:
+  CN: tempi massimi 16 h 20 min 00 s, durate proiettate 9 h 11 min 26 s
+  CR: tempi massimi 15 h 55 min 00 s, durate proiettate 9 h 34 min 21 s
+stima con i benchmark: 99.052799 GPU-ore
+
+## 2. Ora limite di avvio per cella (scadenza meno limite)
+  checkout: scadenza 03/01 23:30, limite 0 h 04 min 00 s, avvio entro 03/01 23:26:00
+  C0-49046: scadenza 05/01 23:30, limite 5 h 30 min 00 s, avvio entro 05/01 18:00:00
+  CN-39237: scadenza 04/01 23:30, limite 10 h 50 min 00 s, avvio entro 04/01 12:40:00
+  CR-39237: scadenza 04/01 23:30, limite 10 h 35 min 00 s, avvio entro 04/01 12:55:00
+  CN-49046: scadenza 05/01 23:30, limite 5 h 30 min 00 s, avvio entro 05/01 18:00:00
+  CR-49046: scadenza 05/01 23:30, limite 5 h 20 min 00 s, avvio entro 05/01 18:10:00
+
+## 3. Ultimo momento utile per l'ingresso in coda di CN-39237, perche' CN-49046 parta entro il 05/01 alle 18:00
+  attesa 23 h 32 min 58 s, l'attesa del recupero 474339 (27/12 19:43:38 - 28/12 19:16:36); CN-39237 con limite massimo 10 h 50 min 00 s: in coda entro 03/01 08:04
+  attesa 23 h 32 min 58 s, l'attesa del recupero 474339 (27/12 19:43:38 - 28/12 19:16:36); CN-39237 con durata proiettata 6 h 07 min 38 s: in coda entro 03/01 12:46
+  attesa 30 h 46 min, l'attesa di DELTA 513183 alle 17:26 del 29/12, ancora in coda dal 28/12 10:39:58; CN-39237 con limite massimo 10 h 50 min 00 s: in coda entro 02/01 17:38
+  attesa 30 h 46 min, l'attesa di DELTA 513183 alle 17:26 del 29/12, ancora in coda dal 28/12 10:39:58; CN-39237 con durata proiettata 6 h 07 min 38 s: in coda entro 02/01 22:20
+  attesa 48 h; CN-39237 con limite massimo 10 h 50 min 00 s: in coda entro 01/01 07:10
+  attesa 48 h; CN-39237 con durata proiettata 6 h 07 min 38 s: in coda entro 01/01 11:52
+  esclusi: checkout, validazioni sul login, tempo dell'operatore fra una fase e l'altra
+  catena CN con due attese da 23 h 32 min 58 s e i due limiti massimi: 63 h 25 min 56 s
+
+## 4. Spazio su WORK (quota del progetto 20147512, 1.073.741.824 kB)
+archivio del recupero senza la ricevuta: 1517038500 byte = 1.413 GiB; residuo dell'accantonamento di 15 GiB: 13.587 GiB
+scenario del documento di GPT: 40 + 10 + 13.587 = 63.587 GiB da avere liberi
+  alle 17:02:52 (letture12): usati 1006823448 kB, liberi 66918376 kB = 63.818 GiB, margine sullo scenario 0.231 GiB
+  alle 17:26:01 (letture16): usati 1006828916 kB, liberi 66912908 kB = 63.813 GiB, margine sullo scenario 0.226 GiB
+  alle 17:57:33 (letture18): usati 1006836432 kB, liberi 66905392 kB = 63.806 GiB, margine sullo scenario 0.219 GiB
+  alle 18:07:52 (letture19): usati 1006838740 kB, liberi 66903084 kB = 63.804 GiB, margine sullo scenario 0.217 GiB
+  alle 16:11 (lettura riferita dalla chat che ha passato l'incarico, non mia): liberi 66.929.104 kB = 63.829 GiB
+  crescita fra la prima e l'ultima mia lettura: 15292 kB in 3900 s = 13.8 MiB all'ora = 0.323 GiB al giorno
+  se continua cosi', il margine di 0.217 GiB finisce in 16.1 ore dall'ultima lettura (estrapolazione lineare fra la prima e l'ultima di quattro letture)
+  con l'impegno della linea 3 contato come i 7,48 GiB stimati per i cinque archivi invece del residuo di 13,587: 40 + 10 + 7,48 = 57,48 GiB, margine 6.324 GiB
+  un checkout di campagna occupa 216876 kB = 0.207 GiB (letture19); contando anche quello: 40 + 10 + 7,48 + 0.207 = 57.687 GiB, margine 6.117 GiB
+  archivi a 19.618 dei tre bracci (letture15, sezione E): CN/C0 = 1.00096, CR/C0 = 1.00040
+
+## 5. Dimensione attesa dei cinque archivi nuovi
+archivio a 39.237: 1517047259 byte; archivio a 49.046 stimato scalando le sole metriche: 1664438436 byte
+due archivi a 39.237 e tre a 49.046: 7.476 GiB
+
+## 6. Secondi per aggiornamento misurati sulle righe delle metriche (letture15, sezioni I e L)
+  colonne: media di t_step_s, mediana di t_step_s, media di t_data_s (attesa dei dati), rapporto fra la media e quella di C0 da solo
+  C0 da solo, 5.001-19.618 (67014911, 15/12): 0.9895 s | 0.9637 s | 0.0064 s | 1.000
+  C0 da solo, 19.619-39.237 (474339, 28-29/12): 0.9899 s | 0.9609 s | 0.0062 s | 1.000
+  CN con CR accanto, 5.001-19.618 (21714, 16/12): 1.0582 s | 0.9675 s | 0.0735 s | 1.069
+  CR con CN accanto, 5.001-19.618 (21716, 16/12): 1.1083 s | 0.9718 s | 0.1248 s | 1.120
+  la mediana e' quasi uguale nei quattro casi: la differenza fra le medie sta nelle attese dei dati

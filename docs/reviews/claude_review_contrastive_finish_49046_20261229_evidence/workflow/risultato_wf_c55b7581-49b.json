@@ -1,0 +1,705 @@
+{
+ "dimensioni": [
+  {
+   "key": "genitori",
+   "lettura": {
+    "controlli_superati": [
+     "D1, C0-49046. Archivio genitore: WORK .../contrastive-c0-recovery-20261226/C0/39237 (finish_49046.py 36-37). Ricevuta fissata a 8cf9618f e job 474339 (56), uguale byte per byte alla copia su SCRATCH (62). Checkpoint fissato a 90d1237b (166). Riletti anche gli archivi C0 a 5.000 e 19.618, con le ricevute fissate. Login e nodo passano entrambi da verified_parent (267 e 291); sul nodo si aggiunge il confronto con le variabili PARENT_* (292).",
+     "D1, CN-39237 e CR-39237. Archivio genitore: WORK .../contrastive_targets_long_20261203/<braccio>/19618. Sei impronte (ricevuta, checkpoint, summary, release, metrics, config) confrontate con signed['parent_pins'] (contrastive_extension_jobs.py 177-179), piu' tutti i file della ricevuta (210-212) e sacct (203). La ricevuta a 5.000 e' confrontata byte per byte col file nel repo (180-182). In piu' recovery_gate su C0 474339 (finish_49046.py 71-78, 265). Login e nodo fanno gli stessi controlli; sul nodo anche PARENT_*.",
+     "D1, CN-49046 e CR-49046. Archivio genitore: WORK .../contrastive-finish-20261229/<braccio>/39237. verify_completed (finish_49046.py 142-197) controlla binding uguale a quello del deploy, SCRATCH uguale a WORK, sacct, tutti i file della ricevuta, release ricalcolata, osservazioni e primo aggiornamento riprodotti, checkpoint finale. In piu' la prova di C0-49046 a 39.238 (210-226). Sul nodo anche PARENT_* e LEAD_JOB (292-298).",
+     "D2, il commento in verified_parent regge. base.verified_parent(arm, 39237, signed) scorre 5000, 19618, 39237 e ritorna quando step == PARENTS[39237] = 19618 (contrastive_extension_jobs.py 199-222, contrastive_extension_recipe.py 13). Il passo 39237 non viene raggiunto: ne' l'archivio ne' la cartella di controllo di contrastive-extension-20261216 vengono aperti.",
+     "D2, archivio di 110748. finish_49046.archive (33-40) usa base.archive solo per 5000 e 19618; C0/39237 va al recupero e il resto alla campagna nuova. Nessun percorso del controller restituisce base.ARCHIVE.",
+     "D2, un C0 a 39.237 diverso da 474339 e' rifiutato: impronta della ricevuta e numero di job sono costanti (finish_49046.py 56-57), e la ricevuta fissa a sua volta tutti i 39 file (157-160).",
+     "D2, genitore CN/CR di un altro deploy: a 39.237 e' rifiutato da rec['binding'] != signed (finish_49046.py 60-61) e dal nome del job in sacct (149). A 19.618 e' rifiutato da PREVIOUS, PARENT_JOBS e dalle sei impronte (contrastive_extension_binding.py 31-36; contrastive_extension_jobs.py 178).",
+     "D2, genitore cambiato dopo il login: job, ricevuta e checkpoint sono confrontati con le variabili del job (finish_49046.py 292-294). Tutti i file si rileggono sul nodo, la copia si riverifica file per file (contrastive_extension_jobs.py 283-285) e il runner ricontrolla checkpoint e summary (contrastive_run.py 250-252).",
+     "D3, archivio vero del recupero. L'insieme required (finish_49046.py 151-152) e' tutto fra i 39 file di parents/C0-39237.json, compreso C0.39237.config.json; lead_decay.json e' chiesto solo a CN/CR-49046 (153, submit.needs_lead). allocation.json ha campaign, scritto da c0_recovery.py 217 e atteso a 174-175. input_check.json ha i conteggi, l'impronta delle intestazioni e preparation_s 266.",
+     "D3, summary['code']: il confronto usa c0_recovery.CHECKOUT e REC_DEPLOY (finish_49046.py 164, 196; contrastive_extension_jobs.py 304). E' lo stesso controllo gia' superato dal recupero (c0_recovery.py 251).",
+     "D3, binding del recupero: non viene confrontato con il deploy nuovo (finish_49046.py 54-57). Il confronto sta in finish_review.evidence (64-66) ed e' coerente con parents/C0-39237.json, righe 5-19.",
+     "D3, primo aggiornamento del recupero: proof_for (120-126) ricostruisce le stesse 11 chiavi di parents/C0-19619.json, con deployment_commit preso dalla release e il numero di job in stringa. Gli insiemi di file ddp_* e numeric_profile attesi (contrastive_extension_readout.py 51-88) coincidono con quelli dell'archivio.",
+     "D3, genitori a 19.618. Riferimenti presenti nel repo per CN e CR: config del benchmark CN, trace-0.ddp.jsonl e metrics.jsonl di entrambi, ricevute a 5.000 con binding PREVIOUS e O-A 'matched'. Le ricevute a 19.618 non hanno progress.json ne' input_check.json e il codice non li chiede (contrastive_extension_jobs.py 205).",
+     "D3, stato del genitore a 39.237 davanti al runner: validate_parent (contrastive_extension_recipe.py 100-147) chiede warm-up dal passo 19.618, sorgente uguale a quella della release, 38 blocchi e 69 aggiornamenti parziali. Sono coerenti con la ricevuta vera (complete_blocks 38, partial_updates 69).",
+     "D4, tutti i file richiesti vengono archiviati. archive_phase (contrastive_long_jobs.py 255-272) copia da out checkpoint.pt, summary.json, config.json, metrics.jsonl, lo snapshot passato in extra_files, ddp_*.json e numeric_profile*.json; da control copia ogni *.json.",
+     "D4, per nome. allocation.json: scritto in control a finish_49046.py 275. lead_decay.json: 299. input_check.json: 306. <braccio>.<passo>.config.json e release.json: 232-235, chiamato a 307. first_update.json: 320. Tutti prima di archive_phase (323), quindi presi da control.glob('*.json').",
+     "D4, checkpoint_postdecay.pt: il trainer lo scrive quando step == schedule.total_steps = 49046 (src/wearusfm/training/run.py 1835-1840) come copia del checkpoint corrente (1607-1622). SNAPSHOT[49046] ha lo stesso nome ed e' passato a finish_49046.py 324. checkpoint_predecay.pt si scrive allo stesso modo a 39.237.",
+     "D4, cell_files e preserve di contrastive_long_jobs.py (184-245) non sono usati dal controller nuovo, che chiama direttamente archive_phase, runner_args e check_resources. Nessun residuo della vecchia campagna entra per quella via.",
+     "D5, un training incompleto non puo' diventare PASSED. run_monitored usa check=True (contrastive_c0_monitor.py 194), ogni eccezione entra in errors (finish_49046.py 310-311, 321-322) e PASSED richiede errors vuoto (contrastive_long_jobs.py 275-276). Inoltre verify_phase esige stopped = max_steps e ogni riga delle metriche (contrastive_extension_readout.py 157-164, 237).",
+     "D5, archivio interrotto a meta': la ricevuta su WORK si scrive per ultima (contrastive_long_jobs.py 277). Se WORK e SCRATCH differiscono o ne manca una, completed_receipt rifiuta (finish_49046.py 62).",
+     "Primo aggiornamento: check_lead (finish_submit.py 121-123) e verify_first_update (contrastive_extension_readout.py 218-226) producono la stessa lista, [5000, 5001, 19619, 39237, 39238].",
+     "Scansione d'ingresso per CN e CR: input e radici nei tre benchmark_*.job.json sono identici a quelli di C0. L'impronta delle intestazioni di 474339 e' quindi un confronto legittimo anche per loro."
+    ],
+    "rilievi": [
+     {
+      "id": "genitori-1",
+      "gravita": "MINORE",
+      "certezza": "alta",
+      "titolo": "Se C0-49046 fallisce dopo il primo aggiornamento, CN-49046 e CR-49046 gia' in coda bruciano il loro ID",
+      "fonte": "scripts/release/finish_49046.py righe 218-225 e 295; scripts/release/finish_submit.py righe 92-95; commento in finish_49046.py righe 183-184",
+      "descrizione": "L'invio e' ammesso con C0-49046 in RUNNING. Sul nodo lead_proof rilegge sacct e accetta solo RUNNING o COMPLETED 0:0. Se nel frattempo C0-49046 e' finito in FAILED, TIMEOUT o NODE_FAIL, il job CN o CR si ferma in preparazione. Il commento in verify_completed dichiara invece di non voler imporre una condizione sull'esito successivo di C0: le due parti non sono coerenti. Non lo classifico bloccante perche' serve un guasto vero di C0 e perche' lo evita la sola sequenza d'invio.",
+      "scenario": "C0-49046 supera 39.238. CN-49046 viene validato e inviato mentre C0 e' RUNNING. Durante l'attesa in coda C0 si ferma a 45.000 per un guasto di nodo. CN-49046 parte, lead_proof solleva 'the decay lead is neither running nor successful', l'archivio esce FAILED_REQUIRES_REVIEW e l'ID e' consumato, anche se il genitore CN e la prova a 39.238 sono validi.",
+      "rimedio": "Senza cambiare il candidato: inviare CN-49046 e CR-49046 solo quando C0-49046 e' COMPLETED 0:0 con archivio verificato. Costa poco, perche' C0-49046 e' stimato in circa 2 h 51 e i due genitori a 39.237 in oltre 6 h. Scriverlo fra le condizioni della review."
+     },
+     {
+      "id": "genitori-2",
+      "gravita": "MINORE",
+      "certezza": "alta",
+      "titolo": "Un sacct che non risponde sul nodo consuma l'ID, senza nessun nuovo tentativo",
+      "fonte": "scripts/release/contrastive_extension_jobs.py righe 163-169; scripts/release/finish_49046.py righe 73, 149, 218-219, 265, 272",
+      "descrizione": "Ogni lettura di sacct o scontrol ha timeout di 30 s e nessuna ripetizione. Sul nodo le letture di sacct sono 3 per CN/CR-39237, 4 per C0-49046 e 5 per CN/CR-49046. Lo schema viene dal recupero, che lo ha superato con 3 letture. La prima (recovery_gate) avviene prima di control.mkdir: in quel caso non resta nemmeno una ricevuta.",
+      "scenario": "Il servizio di contabilita' di SLURM non risponde per un minuto mentre parte CN-39237. TimeoutExpired esce da recovery_gate, il job finisce FAILED senza cartella di controllo e l'ID non e' riutilizzabile, con genitore e dati sani.",
+      "rimedio": "Accettabile come rischio dichiarato. Se il candidato viene rifatto per altri motivi, aggiungere 3-5 tentativi distanziati in check_accounting e lead_proof. Intanto non inviare durante disservizi noti di sacct."
+     },
+     {
+      "id": "genitori-3",
+      "gravita": "MINORE",
+      "certezza": "alta",
+      "titolo": "Tutta la tranche dipende dalla ricevuta del recupero su SCRATCH, anche a fine training",
+      "fonte": "scripts/release/finish_49046.py righe 55 e 62, chiamate da 72 (recovery_gate, 265), 86 (parent_for), 101 (release_for), 114 (validate_release), 314 e 317",
+      "descrizione": "La ricevuta del recupero su WORK e' gia' fissata da una costante SHA-256, ma il codice pretende anche la copia in $SCRATCH/wearusfm_runs/contrastive-c0-recovery-20261226/control/C0-39237/phase_receipt.json. La legge all'avvio di tutte e cinque le celle. Per C0-49046 la rilegge in ogni rank e nel controllo finale. La purga a 40 giorni non e' un rischio (file del 29/12), una pulizia manuale si'.",
+      "scenario": "Durante C0-49046 qualcuno libera spazio su SCRATCH e toglie la cartella del recupero, ormai archiviato. Il training arriva a 49.046, poi validate_release alla riga 314 solleva FileNotFoundError. La cella esce FAILED_REQUIRES_REVIEW e le altre celle non partono piu'.",
+      "rimedio": "Condizione operativa: fino a fine tranche e dopo tutti i verify-archive non toccare le cartelle control e runs di contrastive-c0-recovery-20261226 e di contrastive-finish-20261229. Avvisare chi gestisce lo storage."
+     },
+     {
+      "id": "genitori-4",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Elenco completo delle dipendenze da SCRATCH",
+      "fonte": "scripts/release/finish_49046.py righe 55-62, 130-139, 186, 211; scripts/release/contrastive_c0_inputs.py righe 144-152; benchmark_C0/CN/CR.job.json righe 20-28",
+      "descrizione": "1) Ricevuta di controllo del recupero (righe 55, 62): tutte le celle. 2) control/CN-39237 e control/CR-39237/phase_receipt.json (59, 62): per CN/CR-49046, all'avvio, nei rank e alla fine. 3) control/C0-49046/allocation.json e release.json (131, 134) e runs/C0-49046 con metrics.jsonl, config.json, ddp_layout, ddp_resume_warmup e numeric_profile (139): per CN/CR-49046 al login, sul nodo e in verify-archive (186). 4) control/C0-49046/phase_receipt.json quando C0 e' COMPLETED (221). 5) emg2pose_pose/pose_stats.json e la radice SCRATCH dei dati, per scansione, runner e training. I genitori a 5.000 e 19.618 si leggono solo da WORK.",
+      "scenario": "Se runs/C0-49046 viene ripulita dopo l'archiviazione, verify-archive di CN-49046 e CR-49046 non e' piu' eseguibile, anche con gli archivi WORK integri.",
+      "rimedio": "Riportare l'elenco nelle condizioni d'invio. Eseguire verify-archive su tutte e cinque le celle prima di qualunque pulizia."
+     },
+     {
+      "id": "genitori-5",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Un errore prima di control.mkdir non lascia ricevuta e consuma l'ID",
+      "fonte": "scripts/release/finish_49046.py righe 262-274 e 341-344",
+      "descrizione": "Prima della riga 274 ci sono binding, inventario, preventivo, cartelle gia' esistenti, finestra oraria, recovery_gate e risorse SLURM. Se uno fallisce, il job esce diverso da 0, non crea control ne' archivio e resta solo il log .err. L'ID e' comunque nel ledger e required_jobs non lo riammette (finish_submit.py 61-62). La finestra si confronta con l'ora di arrivo al controllo e non con l'ora di partenza SLURM: un job partito nell'ultimo minuto si rifiuta da solo.",
+      "scenario": "CN-39237 parte alle 12:39:50 del 04/01. Moduli e controlli del checkout richiedono piu' di 10 secondi: check_window trova l'ora oltre 12:40 e il job esce senza ricevuta.",
+      "rimedio": "Il documento lo dice gia' in parte (righe 14 e 119). Se control manca, leggere .err e sacct. Non lasciare job in coda a ridosso del limite."
+     },
+     {
+      "id": "genitori-6",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "I test non eseguono la verifica dei genitori su archivi completi",
+      "fonte": "tests/cpu/test_contrastive_finish_jobs.py righe 43-75, 154-163, 200-204, 231-233, 254-255",
+      "descrizione": "Le ricevute CN e CR sono costruite partendo da quelle di C0. Nel test del controller verified_parent e' sostituito da parent_for, e sono finti anche stage, check_final, verify_phase e verify_first_update. verify_completed passa solo su C0-49046 con file 'fixture' e quei controlli finti. Nessun test in questo file esegue verify_completed sul recupero vero, ne' il ramo CN/CR-49046 con lead_decay.json. Sono indizi sull'ordine delle operazioni, non prove sui file veri. La mia lettura del codice non trova un controllo che i file veri non possano superare.",
+      "scenario": "Un'incongruenza sfuggita alla lettura emergerebbe la prima volta su Leonardo: per C0-49046, CN-39237 e CR-39237 al login, senza consumare gli ID GPU; per CN/CR-49046 solo dopo aver pagato i segmenti a 39.237.",
+      "rimedio": "Dopo il checkout eseguire subito run C0-49046 --validate-only, poi quello di CN-39237 e CR-39237, prima di qualunque invio GPU. Appena CN-39237 e CR-39237 finiscono, eseguire verify-archive."
+     }
+    ],
+    "non_verificabili": [
+     "Contenuto dei file veri su WORK oltre a quanto riportato nelle letture: summary.json, release.json e checkpoint.pt del recupero (campi code, contrastive, contrastive_state, stream, rank_rng) e le ricevute CN/CR a 19.618 per intero. Servirebbe run --validate-only dal checkout di campagna su Leonardo. La coerenza che dichiaro viene dal codice che li ha scritti e dalla ricevuta PASSED.",
+     "Che sacct restituisca ancora le righe dei job a 5.000 (66101775, 66101777, 66101801) con il comando esatto di check_accounting. Il preflight del coordinamento li riporta COMPLETED 0:0, ma con altri campi; le letture delle 17:02 coprono solo i quattro job a 19.618 e 39.237. Basta un sacct -X -n -P -j di quei tre ID con i campi JobIDRaw,JobName,State,ExitCode.",
+     "Tempo e CPU della validazione sul login per le celle a 49.046, rispetto al limite di 10 minuti di CPU. Nel recupero verifica del genitore, copia e prova a secco stavano in circa 17 s (266 meno 249), ma verify_completed aggiunge la rilettura di circa 1,5 GiB e di 19.619 righe di metriche. Serve una misura al primo validate-only.",
+     "Che nessuno dei file negli archivi veri sia un collegamento simbolico (controllo alla riga 159 di finish_49046.py): le letture danno nomi e impronte, non il tipo. archive_phase li crea con shutil.copyfile, quindi file normali; serve un ls -l per conferma.",
+     "Che i file trace-1, trace-2 e trace-3.ddp.jsonl di CN e CR nel candidato abbiano le impronte attese da ddp_layout.py 13-18: ho aperto solo trace-0 e non posso calcolare impronte. Le ricevute a 5.000 di CN e CR riportano 'matched' con lo stesso controllo."
+    ]
+   },
+   "verifica": {
+    "verdetti": [
+     {
+      "id": "genitori-1",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "Lo scenario può accadere. Sul Mac accounting_ok ammette C0-49046 in RUNNING|0:0. Sul nodo execute richiama lead_proof, che rilegge sacct e accetta solo RUNNING o COMPLETED 0:0. Se C0 fallisce mentre CN-49046 o CR-49046 è in coda, l'eccezione finisce in errors, l'archivio esce FAILED_REQUIRES_REVIEW e l'ID è consumato, anche con genitore e prova a 39.238 validi. Una correzione al rilievo: il comportamento è voluto. Il piano chiede per C0 «RUNNING 0:0 oppure completato con successo» con «Controllo sul login e sul nodo». Il commento alle righe 183-184 riguarda solo la rilettura dell'archivio finito in verify_completed: la tensione c'è, ma non è una contraddizione nel codice. Resta MINORE: serve un guasto vero di C0 e basta la sequenza d'invio per evitarlo. Il rimedio (inviare i decay di CN e CR solo con C0-49046 COMPLETED 0:0 e archivio verificato) non richiede un candidato nuovo. Se però C0 resta a lungo in coda, ritarda gli invii rispetto all'ultimo avvio utile del 05/01 (18:00 per CN, 18:10 per CR).",
+      "fonte": "scripts/release/finish_49046.py righe 183-189, 210-226, 290-311, 323-328; scripts/release/finish_submit.py righe 92-97; docs/contrastive_finish_49046_20261229.md riga 66"
+     },
+     {
+      "id": "genitori-2",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "check_accounting e lead_proof chiamano sacct una sola volta con timeout=30, senza ripetizioni né gestione dell'eccezione. I conteggi tornano. CN/CR-39237: 1 in recovery_gate + 2 in base.verified_parent (5000 e 19618) = 3. C0-49046: i 3 precedenti + 1 in verify_completed = 4. CN/CR-49046: i 4 precedenti + 1 in lead_proof = 5. A questi si aggiunge una lettura di scontrol, anch'essa con timeout 30 s. recovery_gate (riga 265) e scontrol (riga 272) precedono control.mkdir (riga 274): un errore lì chiude il job senza cartella di controllo né ricevuta. Il piano prevede il caso («Se manca la cartella di controllo leggere anche stderr e contabilità»). Il recupero ha lo stesso schema con 3 letture di sacct (check_failed_attempt + 2) e 474339 lo ha superato. Alla lettera ricade nella definizione (b), ma richiede un disservizio di SLURM proprio nei secondi di quelle letture: caso limite improbabile, quindi MINORE.",
+      "fonte": "scripts/release/contrastive_extension_jobs.py righe 163-169, 195-223; scripts/release/finish_49046.py righe 71-73, 149, 200-207, 218-219, 265-274; scripts/release/c0_recovery.py righe 121-127, 205, 230; docs/contrastive_finish_49046_20261229.md riga 119"
+     },
+     {
+      "id": "genitori-3",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "completed_receipt confronta sempre la ricevuta su WORK con la copia su SCRATCH, anche per C0-39237, già fissato da REC_PHASE. recovery_gate la legge all'avvio di tutte le celle. Per C0-49046 la rilegge anche ogni rank: contrastive_run.validate_release chiama extension.validate_training, poi validate_extension_release, finish_49046.validate_release, release_for, parent_for. La rilegge infine il controllo finale (righe 314 e 317). Se la copia manca a fine training, FileNotFoundError entra in errors e la cella esce FAILED_REQUIRES_REVIEW. Due precisazioni. Primo, la rilettura della ricevuta del recupero a fine training riguarda C0-49046; CN e CR a 49.046 rileggono invece quella del proprio 39.237 nella campagna nuova. Secondo, «le altre celle non partono più» è troppo forte per quelle non ancora inviate: si fermano alla validazione sul login, senza consumare l'ID, e basta ricopiare la ricevuta da WORK byte per byte. Quelle già in coda perderebbero invece l'ID. Oggi la copia su SCRATCH esiste ed è identica a quella su WORK. Serve una cancellazione manuale, quindi MINORE, da coprire con una condizione operativa.",
+      "fonte": "scripts/release/finish_49046.py righe 49-63, 71-78, 81-86, 99-117, 129-139, 265, 312-322; scripts/release/contrastive_extension_jobs.py righe 261-264; scripts/release/contrastive_extension_recipe.py riga 53; scripts/contrastive_run.py righe 192-197, 353-355; fatti_verificati.md riga 25"
+     }
+    ]
+   }
+  },
+  {
+   "key": "lead",
+   "lettura": {
+    "controlli_superati": [
+     "Domanda 1, forma della prova. verify_first_update (contrastive_extension_readout.py 202-226), chiamata da proof_for (finish_49046.py 120-126), per C0-49046 restituisce: arm C0, endpoint 49046, update 39238, status FIRST_UPDATE_VERIFIED, prefix_sha256, profiles, O-A, O-C, più cell, deployment_commit e slurm_job_id aggiunti da proof_for. Sono le stesse 11 chiavi della prova vera a 19.619.",
+     "Domanda 1, prefix_sha256. È lo SHA di metrics.jsonl nella ricevuta del genitore (readout 48, 205, 223), cioè 4df15fd3…. check_lead lo confronta con parents/C0-39237.json files.metrics.jsonl, che ha lo stesso valore. Il lettore ricalcola lo SHA sui byte veri del prefisso e controlla che le righe siano 39.237 (133-149).",
+     "Domanda 1, O-A. verify_layout con endpoint 39237 costruisce gli updates [5000, 5001, 19619, 39237] (ddp_layout.py 127-134); il readout aggiunge 39238 (225). Le altre chiavi (status, ranks 4, parameters 270, buckets 7, layout_sha256, historical_layout not_recorded) si calcolano sugli stessi file ddp_layout della ricevuta a 39.237. check_lead (finish_submit.py 121-124) pretende esattamente la O-A della ricevuta più 39238: una prova vera passa.",
+     "Domanda 1, file di partenza. base.stage (contrastive_extension_jobs.py 275-285) copia checkpoint, summary, metrics e tutti i ddp_*: i 16 ddp_layout e gli 8 ddp_resume_warmup elencati in parents/C0-39237.json. Il trainer aggiunge i 4 warm-up e i 4 layout a 39238 (run.py 1652-1682). I 12 warm-up presenti sono quelli attesi da _warm_receipts (readout 53-56). I profili resume39237 non vengono copiati e il glob cerca solo resume49046.",
+     "Domanda 1, riscontro con la prova vera. A 19.619 la O-A è [5000, 5001] della ricevuta a 19.618 più 19619, con il resto uguale. È la stessa relazione che check_lead assume a 39.238.",
+     "Domanda 1, accettazione di prove sbagliate. Sul Mac check_lead controlla solo il formato degli SHA in O-C e profiles e ignora chiavi in più. Il nodo però non usa quel JSON: ricalcola la prova dai file veri (finish_49046.py 295, 213-217) e confronta LEAD_JOB (297). Una prova falsa sul Mac non basta quindi ad ammettere il training.",
+     "Domanda 2, nomi. ddp_resume_warmup.step{update:07d}.rank{r}.json è scritto in ddp_resume.py 99 e letto nel readout 52-54: con update 39238 dà step0039238. numeric_profile.resume{endpoint}.rank{r}.json è scritto in contrastive_run.py 285-288 e 406 con cfg.max_steps e letto nel readout 76: con endpoint 49046 dà resume49046. Le stesse formule danno i nomi veri del recupero, step0019619 e resume39237.",
+     "Domanda 3, login. validate-only esegue verified_parent (verify_completed del proprio 39.237: accounting, ricevuta SCRATCH = WORK, SHA di tutti i file, prova e osservazioni riprodotte) e poi lead_proof (finish_49046.py 266-270, 200-226). Il Mac richiede dal ledger il proprio 39.237 e il lead, e dall'accounting COMPLETED 0:0 per il primo e RUNNING o COMPLETED 0:0 per il secondo (finish_submit.py 78-80, 86-97).",
+     "Domanda 3, nodo. execute ripete verified_parent, il confronto con PARENT_JOB, PARENT_RECEIPT e PARENT_CHECKPOINT, lead_proof e il confronto con LEAD_JOB, prima di scansione, stage e training (finish_49046.py 291-303). Lo sbatch pretende LEAD_JOB per CN e CR a 49046 (riga 19).",
+     "Domanda 3, stati del lead. PENDING: manca control/C0-49046/allocation.json, quindi errore. FAILED, TIMEOUT e CANCELLED: la riga di sacct non coincide e lead_proof si ferma (224-225). COMPLETED: servono ricevuta PASSED identica su SCRATCH e WORK, stesso vincolo, stesso numero di job e first_update.json archiviato uguale alla prova ricalcolata (220-223). Il controller esce con errore se la ricevuta non è PASSED (327-328), quindi COMPLETED con ricevuta non valida è già improbabile e viene comunque respinto.",
+     "Domanda 3, passaggio RUNNING → COMPLETED del lead fra login e nodo. Non fa fallire il job: entrambi gli stati sono ammessi. La prova si ricalcola identica, perché dipende solo dal prefisso, dalla riga 39238, dai layout fino a 39238, dai warm-up e dai profili, che non cambiano dopo il primo passo.",
+     "Domanda 4, recovery_gate (finish_49046.py 71-78). Gira per tutte le cinque celle, sul login e sul nodo, prima di creare la cartella di controllo (riga 265). Verifica SHA della ricevuta 8cf9618f…, ID 474339, ricevuta SCRATCH = WORK, accounting COMPLETED 0:0, identità di first_update.json con la ricevuta e uguaglianza byte per byte con parents/C0-19619.json (75-76). Con i file veri passa: gli SHA dei fatti verificati coincidono.",
+     "Domanda 5, metrics.jsonl in crescita. Il lettore legge solo il prefisso e una riga. Una riga incompleta dà WAITING_FIRST_UPDATE, non un errore (readout 189-199). Quando la riga 39238 è completa, warm-up, layout, profili e config.json sono già scritti e chiusi (run.py 1514, 1652-1682, 1827-1829; contrastive_run.py 406).",
+     "Domanda 5, release.json e allocation.json del lead. Non sono scritti in modo atomico (contrastive_long_jobs.py 39-42), ma restano fissi da prima di torchrun. Una lettura prematura può solo dare un errore sul login, senza consumare ID. Sul nodo il lead ha già superato 39.238.",
+     "Domanda 6, scheduler. Con total_steps 49046 e decay_fraction 0,2 decay_start è 39237 (run.py 93-94). Il primo passo del decay ha ancora lr 1e-4, l'ultimo 1e-4/9809. La riga registrata prende l'lr del rank 0 (_merge_records, run.py 538) calcolato con la stessa _lr_at usata dal lettore: il confronto esatto di riga 125 regge anche nel decay.",
+     "Domanda 6, pesi contrastivi di CN e CR. Il valore registrato è la somma in float64 di quattro valori uguali divisa per 4 (run.py 802-810): la somma di quattro double uguali è esatta, quindi il confronto esatto di riga 127 regge. Il test sui dati veri del benchmark di CN e CR (test_contrastive_extension_readout.py 21-30) lo conferma fino a 576.",
+     "Domanda 6, coverage. A 49046 i blocchi completi sono 47 e il parziale è 662; i primi 38 devono coincidere con quelli del genitore (readout 91-106). A 39237 la formula dà 38 e 69, come nella ricevuta vera. through_step è queue.last_step = 49045 (contrastive_objectives.py 394), come pretende la riga 104.",
+     "Domanda 6, layout finale e copia nominata. Il layout a 49046 si confronta con ddp_layout.step0039237, presente perché copiato (ddp_layout.py 82-87; ddp_resume.py 41). checkpoint_postdecay.pt nasce a step == total_steps (run.py 1838) ed è il nome in SNAPSHOT (contrastive_extension_jobs.py 33), usato da check_final e archive_phase.",
+     "Domanda 6, genitore 39.237 nel runner. validate_parent usa previous = 19618, sorgente = quella del release (3227df87…, uguale a quella del recupero) e config con max_steps 39237 (contrastive_extension_recipe.py 94-123). È coerente con il recupero.",
+     "I file di riferimento per la O-A di CN e CR ci sono nel candidato: letti benchmark_execution_20261121/CN/trace-0.ddp.jsonl e CR/trace-3.ddp.jsonl."
+    ],
+    "rilievi": [
+     {
+      "id": "lead-1",
+      "gravita": "MINORE",
+      "certezza": "media",
+      "titolo": "Sul nodo ogni lettura di sacct è a tentativo unico: un disservizio di SLURM consuma l'ID",
+      "fonte": "scripts/release/finish_49046.py 71-78, 149, 218-219, 265; scripts/release/contrastive_extension_jobs.py 163-169, 203",
+      "descrizione": "Le chiamate a sacct hanno timeout di 30 s e nessun nuovo tentativo. Sul nodo sono 3 per CN-39237 e CR-39237, 4 per C0-49046, 5 per CN-49046 e CR-49046. La prima (recovery_gate, riga 265) è fuori dal blocco try e precede la creazione della cartella di controllo: se fallisce lì non resta alcuna ricevuta, né su SCRATCH né su WORK. Il meccanismo è lo stesso del recupero 474339, che lo ha superato. Lo classifico MINORE perché è un caso improbabile, non perché l'effetto sia piccolo.",
+      "scenario": "slurmdbd non risponde per più di 30 s mentre CN-49046 parte. Il job termina con errore prima del training, senza un guasto vero, e l'ID non è riutilizzabile.",
+      "rimedio": "Se per altre ragioni esce un candidato nuovo, aggiungere in check_accounting e lead_proof pochi tentativi distanziati solo su timeout o errore del comando, mai su uno stato diverso da quello atteso. Altrimenti accettare il rischio e, se manca la ricevuta, leggere stderr e contabilità."
+     },
+     {
+      "id": "lead-2",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Se C0-49046 fallisce mentre CN o CR a 49.046 sono in coda, i loro ID si consumano",
+      "fonte": "scripts/release/finish_49046.py 210-226, 295; docs/contrastive_finish_49046_20261229.md 66",
+      "descrizione": "Il nodo rilegge lo stato del lead e si ferma se non è RUNNING 0:0 o COMPLETED 0:0 con ricevuta valida. È ciò che la decisione chiede, quindi non è un difetto. La conseguenza è che un invio fatto con il lead ancora RUNNING espone anche gli altri due ID. Se C0-49046 fallisce, questo candidato non può più ammettere CN-49046 e CR-49046, anche se il primo aggiornamento era stato verificato.",
+      "scenario": "C0-49046 passa 39.238, CN-49046 e CR-49046 vengono inviati, poi C0 va in TIMEOUT per un rallentamento come quello di 110748. I due job partono dopo ore di coda e falliscono subito.",
+      "rimedio": "Nessuna modifica al codice. Quando le scadenze lo consentono, inviare CN-49046 e CR-49046 dopo il COMPLETED 0:0 di C0-49046. Con i tempi stimati (C0 circa 2 h 51, CN e CR a 39.237 circa 6 h 08 e 6 h 23) può accadere da sé, se le attese in coda sono simili."
+     },
+     {
+      "id": "lead-3",
+      "gravita": "MINORE",
+      "certezza": "alta",
+      "titolo": "Messaggi fuorvianti quando il lead non è ancora pronto",
+      "fonte": "scripts/release/finish_49046.py 129-131, 213-217; scripts/release/finish_submit.py 115-120",
+      "descrizione": "Con C0-49046 PENDING la validazione di CN-49046 termina con FileNotFoundError su allocation.json. Con il lead partito ma senza il primo passo, check_lead riceve WAITING_FIRST_UPDATE e risponde «wrong first decay update», come se la prova fosse sbagliata. In entrambi i casi il blocco è corretto e nessun ID si consuma.",
+      "scenario": "L'operatore valida CN-49046 pochi minuti dopo la partenza di C0-49046 e legge un errore che sembra una difformità scientifica. Apre una diagnosi inutile.",
+      "rimedio": "Eseguire prima «first-update C0-49046», che restituisce WAITING_FIRST_UPDATE in chiaro, e validare CN e CR solo dopo FIRST_UPDATE_VERIFIED. Non serve un candidato nuovo."
+     },
+     {
+      "id": "lead-4",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Nessun test collega l'uscita vera di verify_first_update a check_lead",
+      "fonte": "tests/cpu/test_contrastive_finish_submit.py 57-65, 348-378; tests/cpu/test_contrastive_finish_jobs.py 167-193, 231-233; tests/cpu/test_contrastive_extension_readout.py 197-228",
+      "descrizione": "La prova usata nei test di check_lead è costruita a mano con la stessa formula che check_lead applica. Nei test del controller first_update e verify_first_update sono sostituiti da funzioni finte. Il lettore a 49.046 è provato a parte, su file sintetici. La compatibilità fra i due pezzi l'ho quindi ricavata dal codice e dalla prova vera a 19.619, non dai test. Il ragionamento regge.",
+      "scenario": "Una modifica futura al formato della prova nel lettore lascerebbe verdi i test di finish_submit e bloccherebbe CN-49046 e CR-49046 sul login.",
+      "rimedio": "In un prossimo candidato, un test che passi a check_lead il risultato di proof_for su una fase sintetica a 49.046 con O-A e prefisso coerenti. Non necessario per questo deploy."
+     },
+     {
+      "id": "lead-5",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "La riverifica degli archivi CN e CR a 49.046 dipende dai file di C0-49046 su SCRATCH",
+      "fonte": "scripts/release/finish_49046.py 129-139, 182-189, 351-353",
+      "descrizione": "verify_completed confronta lead_decay.json con first_update(LEAD), che legge RUNS/control/C0-49046 e RUNS/runs/C0-49046 su SCRATCH, non l'archivio su WORK. Anche completed_receipt pretende la ricevuta su SCRATCH. Non tocca nessun job: verify-archive è un comando manuale.",
+      "scenario": "Dopo la pulizia automatica di SCRATCH a 40 giorni, «verify-archive CN-49046» fallisce anche con l'archivio WORK integro.",
+      "rimedio": "Eseguire verify-archive per tutte le celle subito dopo la chiusura e conservarne l'uscita."
+     }
+    ],
+    "non_verificabili": [
+     "Il tempo di CPU reale sul login per CN-49046 e CR-49046. Dal codice la validazione calcola SHA-256 su più GB: archivi a 5.000, 19.618 e 39.237, due letture del prefisso di C0 da circa 590 MB e gli hash dei checkpoint. Inoltre analizza 19.619 righe JSON. Come unico riscontro, nel recupero tutto ciò che stava fuori dalla scansione è durato circa 17 s (266 meno 249) e la copia con verifica dell'archivio 4,4 s. Mi aspetto quindi molto meno di 10 minuti di CPU, ma è una stima. Servirebbe un /usr/bin/time su validate-only, per esempio già su C0-49046, che rilegge lo stesso archivio a 39.237.",
+     "Il comportamento del trainer vero a 4 GPU nel passaggio 39.237 → 39.238 e a 49.046. In produzione non è mai stato eseguito; il codice è coerente e i test usano dati sintetici. La prima misura sarà C0-49046.",
+     "Il layout DDP a 39.238 uguale a quello dei passi precedenti. Il codice lo controlla e ferma il training se differisce; si saprà solo dai file veri.",
+     "Il contenuto completo delle ricevute di CN e CR a 19.618: ho usato solo i valori di O-A e gli SHA riportati nei fatti verificati.",
+     "Il testo della decisione in fondo a docs/decisioni.md, che non ho letto: per la domanda 3 ho confrontato il codice con la frase riportata nell'incarico e con docs/contrastive_finish_49046_20261229.md riga 66.",
+     "La stabilità di sacct dai nodi di calcolo nei giorni del lancio (lead-1): non è ricavabile dai file."
+    ]
+   },
+   "verifica": {
+    "verdetti": [
+     {
+      "id": "lead-1",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "Il difetto c'è. check_accounting e lead_proof chiamano sacct una sola volta con timeout=30, senza nuovi tentativi. I conteggi sul nodo tornano: 1 in recovery_gate più 2 in base.verified_parent (5000 e 19618) = 3 per CN/CR-39237; si aggiunge 1 in verify_completed = 4 per C0-49046; si aggiunge 1 in lead_proof = 5 per CN/CR-49046. recovery_gate (riga 265) sta fuori dal try (righe 289-290) e prima di control.mkdir (riga 274): un errore lì lascia solo stderr e contabilità. Precisazione: un errore di sacct dentro il try (righe 291 e 295) finisce in errors e archive_phase scrive una ricevuta FAILED_REQUIRES_REVIEW; il job fallisce comunque. In entrambi i casi l'ID è consumato, perché required_jobs rifiuta un ID già presente nel ledger. Nessuna riga esclude lo scenario. Tocca alla lettera la definizione (b), ma richiede un disservizio di slurmdbd oltre 30 s o un errore del comando proprio in quei momenti: è un caso limite improbabile, quindi MINORE. Lo stesso check_accounting storico è servito al recupero 474339, concluso bene.",
+      "fonte": "clone/scripts/release/finish_49046.py 71-73, 142-149, 200-207, 210-219, 265, 274, 289-296, 310-311, 323-328; clone/scripts/release/contrastive_extension_jobs.py 163-169, 199-203, 221-222; clone/scripts/release/contrastive_long_jobs.py 248-284; clone/scripts/release/finish_submit.py 60-62"
+     },
+     {
+      "id": "lead-3",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "I due messaggi sono quelli descritti. Con C0-49046 PENDING la cartella di controllo non esiste (nasce alla riga 274), quindi first_update fallisce con FileNotFoundError su allocation.json. A lead partito ma senza il primo passo, verify_first_update restituisce WAITING_FIRST_UPDATE; lead_proof passa subito il risultato a check_lead, che trova lo status diverso e solleva «wrong first decay update». Il danno si ferma alla validazione sul login: nessun invio, nessun ID consumato. Il documento dice di attendere se la prova è incompleta (riga 66), ma non spiega questi messaggi. Il rimedio va corretto: «first-update C0-49046» usa la stessa funzione, quindi con il lead PENDING dà lo stesso FileNotFoundError. Lo dà anche durante la preparazione, finché manca release.json (riga 134). Restituisce WAITING_FIRST_UPDATE in chiaro solo dopo che la preparazione è finita. Prima va quindi letto lo stato del job e la presenza di release.json. Non serve un candidato nuovo.",
+      "fonte": "clone/scripts/release/finish_49046.py 129-139, 210-217, 266-275, 307, 349-350; clone/scripts/release/finish_submit.py 115-120; clone/scripts/release/contrastive_extension_readout.py 202-211; clone/docs/contrastive_finish_49046_20261229.md 66, 84-89"
+     }
+    ]
+   }
+  },
+  {
+   "key": "ingressi",
+   "lettura": {
+    "controlli_superati": [
+     "Domanda 1, contenuto dell'impronta. Per ogni sessione con peso > 0, nell'ordine del manifest, si calcola lo SHA-256 di [chiave dataset/soggetto/sessione, str(cartella) assoluta, sidecar_sha256, intestazioni]. Ogni intestazione contiene name, version, dtype, shape, fortran, offset, bytes (contrastive_c0_inputs.py righe 82-83, 159-176). Non entrano braccio, endpoint, ora, date di accesso, tempi o campioni del contenuto: questi ultimi stanno solo in 'sampling'.",
+     "Ordine deterministico: pool.map restituisce i risultati nell'ordine delle righe anche con 8 thread, quindi la concorrenza non cambia l'impronta (contrastive_c0_inputs.py righe 171-173).",
+     "Il codice che produce l'impronta (_key, _array, _inspect, record, ciclo di scansione) è identico fra base e candidato. Cambiano solo la guardia su braccio ed endpoint (righe 127-135) e il nome del file benchmark_{arm}.job.json (riga 142).",
+     "benchmark_C0, benchmark_CN e benchmark_CR.job.json: inputs (quattro percorsi e quattro SHA) e roots (WORK, poi SCRATCH) sono uguali nei tre file, righe 7-28 di ciascuno.",
+     "Ricette: C0, CN e CR.config.json hanno gli stessi datasets = null (riga 128), nested = \"1\" (riga 176) e loader.pose_root (riga 123). Dal confronto a vista dei tre file cambia solo contrastive.arm (riga 180). La ricetta delle continuazioni cambia solo max_steps rispetto a quella a 19.618 (contrastive_extension_recipe.py riga 21), che la scansione non usa.",
+     "Conclusione sulla domanda 1: a dati e percorsi invariati, le cinque celle danno per costruzione la stessa impronta 3786138b… del recupero. Nessun bloccante. HEADER_DIGEST (finish_review.py riga 35) coincide con il valore di input_check.json letto su Leonardo.",
+     "Domanda 2: i totali 18.972 / 17.074 / 53.120 valgono anche per CN e CR. L'eleggibilità dipende solo da split e weight del manifest (pretraining_loader.py righe 133-141), e la posa solo da dataset == emg2pose (pose_targets.py righe 67-69). Manifest, datasets e nested sono comuni. 18.972 + 2 x 17.074 = 53.120.",
+     "SLURM_JOB_ID: il figlio 'scan' eredita l'ambiente del job, quindi il controllo isdigit (contrastive_c0_inputs.py riga 136) passa sul nodo. Il launcher pretende la variabile (finish_49046.sbatch riga 14).",
+     "stdout del figlio: nel percorso scan c'è un solo print, il JSON finale (finish_49046.py riga 356). load_index, ManifestIndex.load e check_inputs non stampano. Gli estimate.py eseguiti con runpy stampano solo sotto __main__. I comandi git passano da check_output, che cattura il loro stdout. Lo stesso schema json.loads(stdout) ha già funzionato nel job 474339 (c0_recovery.py righe 232-234).",
+     "Vincolo e inventario rifatti nel figlio (finish_49046.py righe 341-344): sono gli stessi controlli appena superati dal padre, sullo stesso checkout in sola lettura e senza rete. PYTHONDONTWRITEBYTECODE evita file nuovi (lib_code_dir.sh riga 62). EXPECTED_SHA e PYTHONPATH sono ereditati.",
+     "Il figlio 'scan' non ripete check_window (finish_49046.py righe 346-348): il passare dell'ora durante la preparazione non può farlo fallire.",
+     "Timeout di 1.800 s contro 249 s osservati, circa 7 volte. Anche 1.800 s interi stanno nel margine della cella più stretta sul tempo del trainer: per CR-49046 18.900 - 12.566 = 6.334 s (estimate.json righe 181-183).",
+     "preparation_s è coerente: input_check.json e release.json usano lo stesso prep (finish_49046.py righe 305-307), come pretende verify_completed (riga 180).",
+     "Monitor, _bounds: CN/CR-39237 danno 19618-39237, le tre celle a 49046 danno 39237-49046. Una cella diversa solleva ValueError prima di avviare thread o figlio (contrastive_c0_monitor.py righe 18-23, 181).",
+     "Monitor con cell=None: stessi estremi, stesso messaggio d'errore, stesso prefisso '[C0 progress] ' e nessuna chiave 'cell' nei record. Il formato del recupero non cambia (righe 128-129, 157).",
+     "Prima lettura di metrics.jsonl: la copia messa in stage finisce con la riga del passo di partenza (_authenticate_prefix pretende un numero di righe uguale a start). _tail l'accetta come limite inferiore e _Progress la tratta come nessun avanzamento: nessun errore e nessun cambio di fase. Il trainer apre il file in append con flush per riga (run.py righe 1567, 1828-1829), quindi il file non si accorcia.",
+     "Coda di 256 KiB sufficiente: le metriche di C0 sono 589.579.734 byte su 39.237 righe, circa 15 KB per riga. Una riga ancora incompleta viene riletta al giro dopo.",
+     "Passo fuori dai limiti: _tail solleva ValueError, _read lo cattura e invia solo un evento 'error' (righe 59-63). L'offset non avanza e la lettura si riprende con la riga valida successiva. L'effetto è solo consultivo.",
+     "Il monitor non invia segnali e non uccide processi. L'esito viene da subprocess.run(check=True) e viene propagato senza modifiche (righe 193-199). I thread sono daemon e le attese in chiusura sono al massimo 1 s ciascuna (righe 200-205).",
+     "Domanda 5, date di accesso: il documento è coerente col codice. metadata.json è letto per intero. Di ogni .npy si legge l'intestazione con buffer da 128 byte. Il contenuto si legge solo per al più 3 sessioni per dataset (al più 51), fino a 3 x 64 KiB per array. Non si usa O_NOATIME, quindi 'possono aggiornare' è corretto (contrastive_c0_inputs.py righe 23-24, 43-54, 63, 96-99; contrastive_finish_49046_20261229.md riga 117)."
+    ],
+    "rilievi": [
+     {
+      "id": "ingressi-1",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "L'impronta dipende dal percorso assoluto: una copia lecita nelle radici fa fallire i job con l'ID consumato",
+      "fonte": "scripts/release/contrastive_c0_inputs.py righe 95 e 165; src/wearusfm/data/pretraining_loader.py righe 143-149; scripts/release/finish_49046.py righe 43-46 e 300-302",
+      "descrizione": "Nel record entra str(folder), cioè la prima radice che contiene metadata.json, con WORK prima di SCRATCH. Se una sessione oggi letta da SCRATCH compare anche in /leonardo_work/IscrB_WearUsFM/data/processed, il percorso cambia e cambia l'impronta, anche con byte identici. È un controllo voluto, e il documento di storage chiede già di non cambiare le radici (contrastive_finish_storage_20261229.md riga 38). Però la scansione è rifiutata fuori da un'allocazione, quindi il problema si vede solo a job partito. Uno scambio di cartelle sotto wearusfm_runs/results non tocca invece questa impronta.",
+      "scenario": "Durante la tranche qualcuno copia un dataset processato da SCRATCH a WORK. Le celle ancora da eseguire si fermano dopo circa 4 minuti di scansione con 'the metadata, paths or array headers differ from 474339' e l'ID è consumato.",
+      "rimedio": "Nessuna modifica al codice. Fra le condizioni prima di ogni invio, verificare che nessuna copia o spostamento abbia toccato le due radici data/processed dal 29/12, e vietarli fino alla scansione dell'ultima cella."
+     },
+     {
+      "id": "ingressi-2",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Il test sull'impronta per braccio usa dati finti e non prova l'uguaglianza fra i bracci veri",
+      "fonte": "tests/cpu/test_contrastive_finish_probes.py righe 19-36; tests/cpu/test_contrastive_c0_inputs.py righe 57-60",
+      "descrizione": "Per CN e CR il test rinomina il benchmark_C0 sintetico. La ricetta è una lambda che ignora braccio ed endpoint. L'uguaglianza dell'impronta è quindi garantita dalla costruzione del test. Nessuno dei due file di test confronta inputs, roots, datasets, nested e pose_root dei tre bracci reali. La proprietà è vera: l'ho verificata leggendo i tre benchmark_*.job.json e i tre config della coorte.",
+      "scenario": "Se in futuro un braccio avesse ingressi diversi, questo test passerebbe lo stesso e il difetto emergerebbe solo sul nodo.",
+      "rimedio": "Facoltativo e non necessario per questo candidato: un test che confronti i cinque campi reali fra i tre bracci e i due endpoint."
+     },
+     {
+      "id": "ingressi-3",
+      "gravita": "MINORE",
+      "certezza": "bassa",
+      "titolo": "progress.json del monitor entra nell'archivio: una scrittura in ritardo può far fallire la verifica della copia",
+      "fonte": "scripts/release/contrastive_c0_monitor.py righe 161-164 e 200-205; scripts/release/contrastive_long_jobs.py righe 262-280",
+      "descrizione": "Il docstring dice che il monitor non può condizionare l'esito. C'è un'eccezione teorica. progress.json è scritto da un thread daemon atteso solo 1 s, e archive_phase copia tutti i *.json di control, poi ricalcola l'impronta della sorgente. Se la scrittura si completa fra copia e impronta, le due differiscono e la fase diventa FAILED_REQUIRES_REVIEW. In mezzo ci sono verify_phase, check_final e first_update, che rileggono le metriche e i checkpoint, quindi serve uno stallo di SCRATCH che duri per tutte quelle letture e si sblocchi proprio durante la copia. Il codice è lo stesso del recupero 474339, riuscito. Se il file manca del tutto non c'è errore, perché l'elenco viene da un glob.",
+      "scenario": "SCRATCH si blocca sulla scrittura finale di progress.json e si sblocca durante la copia in archivio: training completo, ricevuta non PASSED.",
+      "rimedio": "Non blocca il deploy. In una revisione futura scrivere progress.json con nome temporaneo e rinomina, oppure escluderlo dall'archivio verificato."
+     },
+     {
+      "id": "ingressi-4",
+      "gravita": "NOTA",
+      "certezza": "media",
+      "titolo": "Tre scansioni contemporanee non sono mai state misurate",
+      "fonte": "scripts/release/finish_49046.py righe 300-301; docs/contrastive_finish_49046_20261229.md riga 65",
+      "descrizione": "I 249 s sono di una sola scansione. Il piano prevede C0-49046, CN-39237 e CR-39237 nello stesso giro, ciascuna con 8 thread sugli stessi 18.972 metadati e 53.120 array. Il margine è di circa 7 volte. Un superamento dei 1.800 s chiuderebbe però il job come errore di preparazione, con l'ID consumato, anche con dati sani.",
+      "scenario": "Tre job partono insieme mentre Lustre è lento: una scansione supera 1.800 s, TimeoutExpired, cella persa.",
+      "rimedio": "Nessuna modifica necessaria. Se SCRATCH risulta lento al momento dell'invio, sfalsare le celle invece di inviarle nello stesso giro."
+     }
+    ],
+    "non_verificabili": [
+     "Che i dati su SCRATCH e WORK siano oggi identici a quelli visti da 474339 (percorsi, metadati, intestazioni). Servirebbe una nuova scansione completa in un'allocazione CPU, oppure un confronto in sola lettura dei percorsi risolti.",
+     "Se il filesystem aggiorna davvero la data di accesso a ogni apertura: dipende dalle opzioni di mount di Lustre e dalla politica atime. Servirebbero le opzioni di mount e lo stat di alcuni file prima e dopo una lettura.",
+     "Durata della scansione con due o tre celle in parallelo: nessuna misura disponibile.",
+     "Che i moduli caricati sul nodo non scrivano su stdout durante l'import (numpy, torch). La prova indiretta è il job 474339, che usa lo stesso ambiente dichiarato e lo stesso json.loads. Per una conferma diretta servirebbe lo stdout grezzo del figlio 'scan', che non viene conservato.",
+     "Il numero esatto di righe e l'ultimo passo dei metrics.jsonl dei genitori CN e CR a 19.618: li ho dedotti dalle ricevute PASSED e dalle impronte coincidenti, non dai file, che stanno solo su WORK."
+    ]
+   },
+   "verifica": {
+    "verdetti": [
+     {
+      "id": "ingressi-3",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "Il difetto c'è nel codice e nessun controllo lo esclude, ma lo scenario è molto improbabile. progress.json è aperto in \"xb\" e scritto da un thread daemon (monitor 161-164); ogni join dura al massimo 1 s (201-205) e non si controlla se i writer sono ancora vivi. archive_phase prende tutti i *.json di control (long_jobs 262), copia (268) e poi ricalcola l'impronta della sorgente (269). Se il contenuto arriva fra 268 e 269, la riga 271 solleva ValueError, lo stato diventa FAILED_REQUIRES_REVIEW (278-280) e finish_49046 solleva RuntimeError (327-328).\n\nLa finestra è più stretta di come la descrive il rilievo: extend consuma il glob prima di iniziare le copie. Il file deve quindi essere già stato creato, ma non ancora scritto, al momento del glob. Se viene creato dopo, non entra nell'elenco e non c'è errore. Se il contenuto arriva dopo la riga 269, copia e impronta coincidono sul file incompleto e la fase passa. Lo stallo deve inoltre durare per verify_phase, check_final e first_update (finish_49046 righe 313-320) e finire proprio fra copia e impronta di un file di una riga.\n\nConseguenza se accade: l'ID è consumato e manca la ricevuta in archivio. Checkpoint, metriche e gli altri file di out sono però già stati copiati, perché vengono prima nell'elenco (255-262). L'effetto ricadrebbe nel punto (b), ma serve un guasto temporaneo di SCRATCH con una coincidenza di tempi estrema: è un caso limite improbabile, quindi MINORE. I fatti verificati dicono che nel recupero 474339 progress.json è entrato nell'archivio e la ricevuta è uguale su SCRATCH e WORK. Non blocca il deploy.",
+      "fonte": "clone/scripts/release/contrastive_c0_monitor.py righe 150-170, 186-191, 200-205; clone/scripts/release/contrastive_long_jobs.py righe 255-284; clone/scripts/release/finish_49046.py righe 308-328; fatti_verificati.md righe 25-26"
+     }
+    ]
+   }
+  },
+  {
+   "key": "invio",
+   "lettura": {
+    "controlli_superati": [
+     "Un tentativo per ID, submitter: submit_job.py:141-161 crea la cartella dell'ID con mkdir atomico, poi il lock e lo stato, tutto prima di sbatch (righe 222-233). Lo stesso cmd eseguito due volte si ferma alla riga 161 con 'gia' prenotato'.",
+     "Un tentativo per ID, preparatore: finish_submit.py:61 rifiuta qualunque voce esistente con quell'ID, anche una cartella vuota o un link rotto. Le righe 63-65 rifiutano se esiste una delle prenotazioni CONTRAST-49K delle cinque celle. Le righe 66-67 bloccano un secondo checkout se una cella e' gia' prenotata.",
+     "Stato dopo la fine del job: 'sottomesso' e' finale (submit_job.py:50-59) e nessuna transizione ne esce. La riconciliazione su 'sottomesso' non scrive nulla (272-274); da 'ambiguo' porta a 'sottomesso' con job_slurm intero (285). ledger_job (finish_submit.py:44-51) e il controllo del recupero (68-71) reggono quindi nel flusso normale.",
+     "Ledger reale del recupero: ho letto state.json di CONTRAST-REC-C0-39237-20261226. id, codice_sha a18fe524, job_slurm 474339 intero (convertito con str) e stato 'sottomesso' soddisfano finish_submit.py:68-71.",
+     "Seconda difesa sul nodo: se esistessero due job della stessa cella, il secondo si ferma perche' out, control o archivio esistono gia' (finish_49046.py:262-263), oppure al mkdir con exist_ok=False (274).",
+     "Vecchia via del 16/12 nel checkout di deploy: contrastive_extension_jobs.command chiama binding.require_binding alla riga 147 e si ferma a contrastive_extension_binding.py:98-99, perche' il suo release_binding.json non esiste nel candidato (verificato). Se ci fosse, lo fermerebbe 102-103. La stessa barriera vale per 'run' (446).",
+     "Vecchia via del 26/12 nel checkout di deploy: c0_recovery.command chiama review.require_binding alla riga 105 e si ferma a c0_review.py:121-122, perche' HEAD aggiunge il vincolo della finish e non il suo. In piu' l'ID e' gia' nel ledger (c0_recovery.py:70-71).",
+     "Vecchia via del 03/12 nel checkout di deploy: contrastive_long_jobs.prepared_command chiama require_binding alla riga 129 e si ferma a contrastive_long_binding.py:118-120, perche' il suo vincolo manca nel candidato (verificato). Copre comunque solo le dosi 5000 e 19618 (contrastive_long_jobs.py:26, 55-57) e i suoi ID risultano gia' usati.",
+     "Nessuna vecchia via nel checkout di deploy della tranche prepara un invio per una delle cinque celle o per C0-39237.",
+     "Argomenti del checkout: --script-stdin sta prima di '--' (finish_submit.py:163-164) e submit_job.py:199-201 toglie il '--'. Lo script va su stdin e CAMPAIGN, CAMPAIGN_SHA ed EXPECTED_SHA arrivano da --export. E' la stessa forma del checkout del recupero 474182, riuscito (cambia solo l'ordine di --time).",
+     "Argomenti delle celle GPU: finish_submit.py:170-173 passa CODE_DIR, EXPECTED_SHA, TORCH_DIST_INIT_BARRIER, PARENT_JOB, PARENT_RECEIPT, PARENT_CHECKPOINT, piu' LEAD_JOB solo per CN/CR-49046. Coincidono con finish_49046.sbatch:14-22 e con os.environ in finish_49046.py:271, 292-293, 297.",
+     "Launcher: riceve un solo argomento posizionale (la cella) e CODE_DIR e' uguale al percorso preteso a finish_49046.sbatch:16. Ambiente, moduli ed exec sono identici a c0_recovery.sbatch, gia' riuscito in produzione. L'exec fa arrivare USR1 al controller Python.",
+     "Opzioni di sbatch: submit_job.py:224 aggiunge --job-name e --comment e finish_submit.py non li passa (204-205 li rifiuterebbe). Le opzioni in riga di comando ripetono gli stessi valori dell'intestazione per CPU, GPU e memoria; partizione, qos normal, output ed error restano quelli dell'intestazione. Nessun conflitto.",
+     "check_resources (contrastive_long_jobs.py:141-149): il nome e' l'ID logico; il limite e' duration(wall_s) nella stessa forma passata a --time; 32 CPU, 4 GPU e 240G sono quelli richiesti. Il recupero ha superato lo stesso controllo, anche con --deadline.",
+     "accounting_ok: il formato '<numero>|<nome>|COMPLETED|0:0' coincide con l'uscita vera di sacct del 29/12. L'ordine delle righe non conta. Una riga in piu', una mancante, una vuota o una doppia vengono rifiutate (finish_submit.py:89-97), come un file piu' vecchio di 300 s o con data futura (87).",
+     "Solo il lead C0-49046 puo' essere RUNNING (finish_submit.py:94-95). Un file rifiutato si rigenera senza consumare ID.",
+     "Prerequisiti per cella (finish_submit.py:58-83): checkout chiede solo 474339; C0-49046 chiede 474339 e checkout; CN/CR-39237 anche 21714 o 21716; CN/CR-49046 anche il proprio 39237 e il lead. I nomi CONTRAST-LONG-CN/CR-19618-20261203 coincidono con sacct.",
+     "validate_login (finish_submit.py:131-154): C0-49046 e' legato a job, ricevuta e checkpoint di 474339; CN/CR-39237 ai pin della review; CN/CR-49046 al proprio 39237 nel ledger, con ricevuta e checkpoint diversi da tutte le impronte storiche e prova del lead a 39238. Campi in piu' o diversi sono rifiutati alla riga 153.",
+     "runner_ok (finish_submit.py:107-112) pretende le cinque chiavi stampate davvero da contrastive_run.py:372-373 con --validate-only.",
+     "Fuso orario: CET fisso a +1 e' giusto per 03-05/01/2027 e l'orologio di Leonardo e' CET. check_window (finish_submit.py:37-41) rifiuta anche l'istante esatto. I limiti nella tabella del documento storage coincidono con scadenza meno walltime.",
+     "--gpu-ore = wall_s/900 = 4 GPU per wall_s/3600: 22; 43,3333; 42,3333; 22; 21,3333, totale 151. Coincide con requested.gpu_h di ogni cella nella matrice. Per il checkout e' 0.",
+     "Operatore: --agente gpt (finish_review.py:23, finish_submit.py:160), ricontrollato nel ledger per i prerequisiti della campagna (48-49). codice_sha si ricava da EXPECTED_SHA (submit_job.py:190-195) e deve essere uguale al deploy.",
+     "mac_launcher_command.py controlla: SHA di 40 caratteri (18), percorso del submitter (22-25), presenza di --id (27), submitter del worktree e submitter condiviso identici byte per byte a quello del commit (29-33). Esegue solo 'git show' e restituisce cmd e workdir senza inviare.",
+     "Il preparatore non controlla HEAD ne' pulizia, ma finish_submit.prepare lo fa prima, con require_binding e il confronto dello SHA (177-180; finish_review.py:150-159).",
+     "Il submitter condiviso in wearusfm-gpt-science, letto oggi, risulta uguale a quello del candidato nella lettura riga per riga."
+    ],
+    "rilievi": [
+     {
+      "id": "invio-1",
+      "gravita": "MINORE",
+      "certezza": "media",
+      "titolo": "La vecchia via del 16/12 resta tecnicamente aperta dal vecchio worktree a63d9e27 per CN-39237 e CR-39237",
+      "fonte": "contrastive_extension_jobs.py:105-143 (prerequisites), 146-155 (command); finish_submit.py:63-65; ledger CONTRAST-49K-checkout-20261216",
+      "descrizione": "Il blocco regge nel checkout di deploy della tranche, non in un worktree fermo sul deploy storico a63d9e27, dove il vincolo dell'estensione e' valido. Li' CN-39237 chiede solo il checkout del 16/12 completato e una prova del primo aggiornamento di C0-39237, che per 110748 puo' esistere perche' il job ha superato 19.619. Il codice vecchio non guarda gli ID CONTRAST-FIN. Il codice nuovo guarda gli ID vecchi, ma solo nel momento in cui prepara. Per C0-49046 la via vecchia e' chiusa, perche' 110748 e' FAILED. Per CN/CR-49046 si aprirebbe solo dopo il proprio 39237 vecchio.",
+      "scenario": "Dopo l'invio di CONTRAST-FIN-CN-39237 qualcuno riprende per errore la procedura del 16/12 dal vecchio worktree. Partirebbe CONTRAST-49K-CN-39237-20261216, un secondo training della stessa cella con un ID mai usato, da 43,3 GPU-ore. Richiede un errore deliberato di procedura: il documento vieta altri operatori e altre vie.",
+      "rimedio": "Nessun candidato nuovo. Il coordinamento dichiara ritirato il deploy a63d9e27 e non usa piu' quel worktree. Prima di ogni invio controlla che nel ledger non esistano CONTRAST-49K-{C0-49046,CN-39237,CR-39237,CN-49046,CR-49046}-20261216."
+     },
+     {
+      "id": "invio-2",
+      "gravita": "MINORE",
+      "certezza": "media",
+      "titolo": "Un avvio ammesso da SLURM a ridosso della scadenza viene rifiutato dal controllo sul nodo e consuma l'ID",
+      "fonte": "finish_submit.py:37-41 e 164; finish_49046.py:264; finish_49046.sbatch:23-30",
+      "descrizione": "--deadline e check_window usano la stessa scadenza e lo stesso walltime. SLURM valuta l'istante di avvio; il controller valuta l'istante in cui arriva a check_window, dopo verifica del checkout, moduli, import e inventario. Tutto quel ritardo e' una fascia in cui SLURM avvia il job e il controller lo ferma, anche se il job finirebbe entro il proprio limite.",
+      "scenario": "CN-39237 parte il 04/01 alle 12:39:40. Il controller arriva al controllo dopo le 12:40:00 e solleva 'latest safe start exceeded'. L'ID e' perso senza guasto. La fascia dovrebbe essere di secondi o pochi minuti su giorni di attesa, quindi e' improbabile. Il documento storage avverte gia' di lasciare tempo per l'ingresso nel controller.",
+      "rimedio": "Inviare presto, come gia' scritto. In un candidato futuro, dare a sbatch una scadenza anticipata di circa 10 minuti rispetto a quella usata dal controller."
+     },
+     {
+      "id": "invio-3",
+      "gravita": "MINORE",
+      "certezza": "media",
+      "titolo": "Un timeout del socket di SLURM viene registrato 'rifiutato', che non si puo' riconciliare",
+      "fonte": "submit_job.py:185-186, 272-274, 155-156; finish_submit.py:48-50; contrastive_finish_storage_20261229.md:47",
+      "descrizione": "classify segna 'rifiutato' ogni uscita diversa da 0 e 255 con 'sbatch: error' in stderr. Un errore come 'Socket timed out' rientra in questa forma, ma il job puo' essere stato creato. Da 'rifiutato', --riconcilia risponde che non c'e' nulla da fare. L'unica transizione possibile e' un nuovo invio con --dopo-rifiuto. E' il solo percorso trovato per due invii dello stesso ID.",
+      "scenario": "L'invio di C0-49046 va in timeout e il job esiste davvero. Con --dopo-rifiuto nasce un secondo job della stessa cella; il secondo a partire muore sulle cartelle gia' esistenti. Senza rinvio, il ledger resta 'rifiutato' e ledger_job blocca CN-49046 e CR-49046 anche se C0 sta girando. Il difetto preesiste al candidato e il documento storage chiede gia' l'identificazione per nome e commento.",
+      "rimedio": "Regola operativa: mai --dopo-rifiuto in questa tranche senza due letture vuote, distanziate, di sacct e squeue per nome. Se il job esiste, correggere il ledger solo con una decisione registrata. In seguito, far classificare 'ambiguo' i timeout del socket."
+     },
+     {
+      "id": "invio-4",
+      "gravita": "MINORE",
+      "certezza": "alta",
+      "titolo": "Se C0-49046 fallisce mentre CN-49046 o CR-49046 sono in coda, il loro ID si consuma all'avvio",
+      "fonte": "finish_49046.py:210-226 e 295; contrastive_finish_49046_20261229.md:66",
+      "descrizione": "lead_proof si ripete sul nodo e accetta solo RUNNING 0:0 o COMPLETED 0:0 con ricevuta. Un FAILED o TIMEOUT di C0 successivo al passo 39.238, gia' certificato, ferma le altre due celle dopo l'avvio. E' coerente con la regola del documento, ma quelle celle non avrebbero un guasto proprio.",
+      "scenario": "CN-49046 viene ammesso con C0 RUNNING e resta in coda per ore. C0 va in TIMEOUT. CN-49046 parte, il controller lo ferma prima del training e l'ID e' perso.",
+      "rimedio": "Il coordinamento controlla lo stato di C0 finche' CN/CR-49046 sono in coda. Se C0 fallisce, chiede subito a Simone se sospendere (hold) i due job prima che partano. In alternativa li invia solo a C0 concluso, se le finestre lo permettono."
+     },
+     {
+      "id": "invio-5",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Il comando preparato non scade: accounting, ledger e finestra non si ricontrollano all'invio",
+      "fonte": "finish_submit.py:176-193; mac_launcher_command.py:29-35; submit_job.py:198-239",
+      "descrizione": "I controlli valgono al momento della preparazione. Il cmd restituito resta eseguibile anche ore dopo. Il submitter ricontrolla solo la prenotazione dell'ID, e il file condiviso in wearusfm-gpt-science potrebbe cambiare nel frattempo. Il nodo ripete finestra, genitore e lead, quindi non passa un genitore sbagliato, ma l'ID si puo' consumare.",
+      "scenario": "Il cmd di CR-49046 viene preparato con il lead RUNNING ed eseguito piu' tardi, a lead fallito. Il job viene creato e muore sul nodo.",
+      "rimedio": "Preparare ed eseguire nello stesso giro. Se passano piu' di cinque minuti, rifare accounting e command."
+     },
+     {
+      "id": "invio-6",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "I test non esercitano la catena vera preparatore piu' submitter",
+      "fonte": "tests/cpu/test_contrastive_finish_submit.py:48-54, 81-90",
+      "descrizione": "La fixture sostituisce il preparatore con una risposta finta, require_binding con un dizionario, check_inventory con un contatore e l'ora con un valore fisso. Il ledger del recupero ha agente 'claude' mentre quello vero e' 'gpt': non incide, perche' il codice non controlla quel campo. La logica di finish_submit e' invece quella reale. La compatibilita' con mac_launcher_command.py e submit_job.py l'ho verificata leggendo il codice e confrontandola con gli argomenti del recupero, non dai test.",
+      "scenario": "Una modifica futura del preparatore o del submitter non farebbe fallire questi test.",
+      "rimedio": "Nessuna azione per il lancio. Il primo comando reale, quello del checkout, va letto per intero prima di eseguirlo."
+     }
+    ],
+    "non_verificabili": [
+     "Semantica esatta di --deadline nella versione di SLURM su Leonardo: rifiuto in sottomissione, confronto stretto o no, eventuale accorciamento di TimeLimit vicino alla scadenza. Un TimeLimit accorciato farebbe fallire check_resources. Il recupero e' partito lontano dalla scadenza e non lo prova. Servirebbe la documentazione o il sorgente della versione installata.",
+     "Ampiezza reale della fascia di invio-2: servirebbero gli orari fra avvio del job e ingresso nel controller dal log e da allocation.json di 474339.",
+     "Esistenza sul Mac di un worktree pulito fermo su a63d9e27 e di una prova del primo aggiornamento di 110748 (invio-1). Non ho letto il codice di quel deploy: ho letto le stesse funzioni nel candidato. Servirebbero 'git worktree list' e i file di quel commit.",
+     "Uguaglianza byte per byte del submitter condiviso con quello del candidato: ho confrontato i testi in lettura, non le impronte. mac_launcher_command.py la ricontrolla comunque a ogni preparazione.",
+     "Tempo di CPU della validazione sul login per CN/CR-49046 rispetto al limite di 10 minuti: rilegge tre archivi per braccio e ne riproduce le osservazioni. Servirebbe una misura sul login node."
+    ]
+   },
+   "verifica": {
+    "verdetti": [
+     {
+      "id": "invio-1",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "La via è aperta solo da un worktree fermo su a63d9e27. Lì command chiede tre cose: vincolo valido, checkout del 16/12 COMPLETED e prova di C0-39237. Per CN-39237 e CR-39237 prerequisites guarda solo l'ID vecchio della cella, che nel ledger non esiste. La prova del primo aggiornamento non richiede che 110748 sia finito bene: ledger_job accetta lo stato 'sottomesso', e verify_first_update legge solo prefisso, primo record, layout, profili e ricevute a 19.619. Il job è arrivato a 33.416. Il checkout storico e il ref a63d9e27 esistono ancora su Leonardo. La vecchia campagna usa cartelle proprie, quindi non urterebbe quelle nuove, e il vecchio command non ha un controllo di scadenza. Per C0-49046 la via è chiusa, perché 110748 è FAILED. Non è BLOCCANTE: serve una violazione deliberata del documento (un solo operatore, una sola procedura), e nessun candidato nuovo può cambiare un deploy già pubblicato. In senso inverso, il codice nuovo rifiuta di preparare se trova un ID vecchio nel ledger. Limiti: non ho letto se sul Mac esiste ancora un worktree su a63d9e27, né il codice a quello SHA. Ho letto la versione in 4ef65e40 e quella del candidato, che hanno prerequisites uguali.",
+      "fonte": "clone/scripts/release/contrastive_extension_jobs.py:96-155 (base/…:97-156 uguale nella logica); contrastive_extension_readout.py:202-226; finish_submit.py:63-65; c0_recovery_20261226/incident.json:28-31; letture12:11, 23, 31; fatti_verificati.md:12-13; contrastive_finish_49046_20261229.md:3"
+     },
+     {
+      "id": "invio-2",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "--deadline e --time passati a sbatch vengono dagli stessi deadline e wall_s usati da check_window. SLURM valuta l'istante di avvio. Il controller valuta time.time() più tardi, dopo code_dir_setup, caricamento dei moduli, attivazione del venv, import, require_binding, check_inventory e budget. Nessun margine compensa quel ritardo, quindi esiste una fascia in cui SLURM avvia e il nodo rifiuta. Il rifiuto arriva prima di creare la cartella di controllo, ma l'ID è comunque consumato. La fascia dura quanto l'ingresso nel controller (durata non misurata nei file letti) e cade solo all'ultimo istante utile di una finestra di giorni. Il documento avverte già di lasciare tempo per l'ingresso nel controller e di non aspettare l'ultima ora. Caso limite improbabile, non BLOCCANTE.",
+      "fonte": "clone/scripts/release/finish_submit.py:37-41, 164; finish_49046.py:254-264, 341-344, 355; scripts/slurm/finish_49046.sbatch:23-30; contrastive_finish_storage_20261229.md:14-22"
+     },
+     {
+      "id": "invio-3",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "classify restituisce 'rifiutato' per ogni uscita diversa da None, 0 e 255 con 'sbatch: error' in stderr e senza numero di job in stdout. Un timeout del socket segnalato da sbatch in questa forma vi rientra, anche se il job può esistere. Da 'rifiutato' --riconcilia stampa 'niente da riconciliare' e l'unica transizione ammessa è prenotato_di_nuovo. ledger_job pretende 'sottomesso': con C0-49046 in quello stato CN-49046 e CR-49046 restano fermi, e lo stesso vale per tutte le GPU se capita al checkout. Il doppio invio invece non nasce dal flusso previsto: required_jobs rifiuta un ID già presente nel ledger, submit_arguments non genera mai --dopo-rifiuto e il documento vieta un secondo invio. Servirebbe aggiungere il flag a mano. Il difetto sta in submit_job.py, che il candidato non cambia. Il testo e il codice d'uscita esatti di sbatch in quel caso non sono nei file letti.",
+      "fonte": "clone/scripts/submit_job.py:51-59, 155-161, 181-187, 272-274; finish_submit.py:44-51, 61-62, 73-80, 157-173; contrastive_finish_49046_20261229.md:113; contrastive_finish_storage_20261229.md:47; file cambiati in fatti_verificati.md:7"
+     },
+     {
+      "id": "invio-4",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "execute richiama lead_proof sul nodo, dopo aver creato la cartella di controllo e prima della scansione. lead_proof accetta solo RUNNING 0:0, oppure COMPLETED 0:0 con ricevuta valida. Se C0-49046 passa a FAILED o TIMEOUT mentre CN-49046 o CR-49046 sono in coda, la cella si ferma prima del training e l'ID è perso, anche se il passo 39.238 era già certificato. Nessuna dipendenza SLURM né altro controllo lo evita prima dell'avvio. Non è BLOCCANTE: serve un guasto vero di C0, e il documento prescrive in modo esplicito questo controllo sul login e sul nodo. È quindi una scelta dichiarata, prudente verso i guasti comuni, con un costo in ID da presidiare finché le celle sono in coda.",
+      "fonte": "clone/scripts/release/finish_49046.py:210-226, 274-275, 290-311, 327-328; contrastive_finish_49046_20261229.md:66, 121"
+     }
+    ]
+   }
+  },
+  {
+   "key": "tetto",
+   "lettura": {
+    "controlli_superati": [
+     "Tabella del piano (contrastive_finish_49046_20261229.md:17-25): aggiornamenti 3 x 9.809 + 2 x 19.619 = 68.665; walltime 19.800 + 39.000 + 38.100 + 19.800 + 19.200 = 135.900 s, cioè 151 GPU-ore e 1.208 ore locali, più 240 s x 4 CPU = 0,2667, totale 1.208,2667. Stime per riga 11,395 / 24,508 / 25,527 / 12,254 / 12,763, somma 86,447. Tutte le righe tornano.",
+     "Proiezioni (riga 27): 20.512/19.619 = 1,045517; 16.435/14.618 = 1,124299; 17.118/14.618 = 1,171022 s per passo. Totale 77.802,178 s = 86,446865 GPU-ore e 691,574923 ore locali. Benchmark 89.147,519 s = 99,052799 e 792,422392.",
+     "Preparazioni: 5 x 266 / 900 = 1,478 GPU-ore. Catena CR: 22.974,281 + 11.486,555 = 34.460,8 s = 9 h 34 min, più lunga di CN (9 h 11).",
+     "Caso lento: 32.040/13.781 = 2,32494 s per passo x 68.665 / 900 = 177,38 GPU-ore. 22.805 s contro 19.500 o 18.900 e 45.613 s contro 38.700 o 37.800: tutte e cinque le celle sforano, come scritto.",
+     "Margine contabile: 5 x 360 s x 4 GPU = 2 GPU-ore, 16 + 0,4 = 16,4 ore locali. Inviluppo 153 e 1.224,666667.",
+     "Consumato: (33.174 + 20.512) s = 59,651111 GPU-ore; ore locali 477,208889 + 65 s x 4 CPU = 477,281111. Con le nuove richieste 210,651111 e 1.685,547778. Con tutte le richieste (39.300 + 69.000 s già chiesti) 271,333333 e 2.171,466667.",
+     "«Cinque quote residue»: 194,666667 - 43,666667 (C0-39237) = 151. Il wall_s di ogni cella coincide con extension_49046_20261216/estimate.json; estimate.py:83-86 lo impone insieme a benchmark, passi e trainer_limit_s.",
+     "Formula del walltime (estimate.py:81-82), ricalcolata per cella: 300 x ceil((1,5 x minimo + 300) / 300) dà 19.800, 39.000, 38.100, 19.800, 19.200. minimum_trainer_s 12.978, 25.649, 25.133, 12.824, 12.566: corretti. trainer_limit_s = wall - 300 per tutte.",
+     "limit() (finish_49046.py:89-96) con 266 s di preparazione lascia 19.234, 38.434, 37.534, 19.234, 18.634 s: tutti sopra il minimo. La preparazione può arrivare a 6.522 / 13.051 / 12.667 / 6.676 / 6.334 s (C0-49, CN-39, CR-39, CN-49, CR-49) prima del rifiuto, che avviene prima del training.",
+     "Tabella delle finestre (contrastive_finish_storage_20261229.md:16-22): 23:26, 12:40, 12:55, 18:00, 18:10 corretti. check_window (finish_submit.py:37-41) usa la stessa sottrazione con fuso fisso +1 h, giusto per gennaio.",
+     "Intervalli (storage:24 e 37): 05/01 23:36 -> 07/01 00:00 = 24 h 24; 04/01 23:30 -> 05/01 18:00 = 18 h 30; 2 x 23:32:58 + 16:20 = 63 h 26; 05/01 23:36 -> 08/01 03:47:19 = 52 h 11 min.",
+     "Spazio (storage:39-41): 1.073.741.824 - 1.006.743.424 KiB = 63,8947 GiB; somma dei 39 file della ricevuta ricalcolata = 1.517.038.500 byte = 1,413 GiB; residuo 13,587; riserve 63,587; margine 0,3075 (circa 0,31); netto 40,3075.",
+     "7,48 GiB: metriche C0 589.579.734 byte x 49.046/39.237, archivio a 49.046 circa 1,550 GiB; 2 x 1,413 + 3 x 1,550 = 7,48. 2,465 GiB: 1.665.940 + 919.052 KiB del preflight = 2,465.",
+     "DELTA: 13 h 45 x 4 GPU = 55 GPU-ore e 440 ore locali; margine 0,4 e 3,2. Occupazione 3 nodi / 12 GPU / 96 CPU / 720 GiB, con DELTA 4 / 16 / 128 / 960.",
+     "Conteggi: 159 file = 3 x 26 + 39 + 3 x 14; nove collegamenti e sette ingressi elencati nel preflight; 53.120 array = 18.972 + 2 x 17.074; saldo 2.000.000 - 1.363.276 = 636.724.",
+     "Coerenza: scadenze 03/01, 04/01 e 05/01 alle 23:30 uguali in documento principale (riga 64), storage, estimate.json, matrice, preflight e finish_review.py:83-86. ID, campagna e percorsi uguali fra documenti, matrice, finish_submit.py e launcher. Tutte le scadenze precedono 07/01/2027 e 08/01/2027 03:47:19.",
+     "Voce di decisioni.md:8493-8499: 68.665, 86,45, 99,05, 151, 1.208,266667, 153, 1.224,666667, 59,651111 e 477,281111 tutti confermati.",
+     "budget() (finish_review.py:77-89) blocca davvero: ricalcola estimate.py e chiede uguaglianza col JSON, poi scope, insieme delle celle, 240 s, scadenze, walltime uguali al piano del 16/12, 151 e 1.208,266667. estimate.py a sua volta blocca sugli SHA di cinque fonti. Lo richiamano allocation (finish_submit.py:32-34) e il controller (finish_49046.py:344).",
+     "Tetto entro la nuova campagna: cinque ID GPU fissi, walltime preso dal preventivo, --no-requeue, ID già presente rifiutato (finish_submit.py:61) e mkdir atomico in submit_job.py:144-161. Sul nodo check_resources respinge un TimeLimit diverso (contrastive_long_jobs.py:141-149). Nessuna sequenza di comandi generati supera 151 GPU-ore richieste.",
+     "test_contrastive_finish_budget.py usa i JSON veri del pacchetto, non dati finti, e ricalcola proiezione e caso lento con Fraction (righe 61-69). Le costanti di costo sono però scritte a mano uguali al JSON (righe 34-40): il ricalcolo indipendente è quello sopra."
+    ],
+    "rilievi": [
+     {
+      "id": "tetto-1",
+      "gravita": "MINORE",
+      "certezza": "media",
+      "titolo": "La via d'invio del 16/12 per CN e CR resta aperta dal vecchio deploy: il tetto di 151 vale solo dentro la nuova campagna",
+      "fonte": "scripts/release/contrastive_extension_jobs.py:105-155 (logica uguale nella versione base 4ef65e40, righe 106-156); scripts/release/finish_submit.py:63-65; fatti_verificati.md:12-13; letture12, righe 23 e 31",
+      "descrizione": "Il blocco è a senso unico. Il nuovo comando si ferma se trova un ID CONTRAST-49K delle cinque celle. Il vecchio comando non guarda gli ID CONTRAST-FIN. Dal commit nuovo la vecchia via è chiusa: contrastive_extension_binding.py:102 vuole in HEAD il solo vincolo vecchio. Dal deploy a63d9e27, ancora presente con il suo checkout, i controlli leggibili passerebbero: checkout nel ledger, C0-39237 registrato «sottomesso» come 110748, ID CN/CR-39237 liberi. Manca solo il file della prova a 19.619 di 110748. Il controllo non guarda che 110748 sia poi fallito. Non è un difetto introdotto dal candidato, e il candidato non può cambiare quel deploy.",
+      "scenario": "Dopo l'invio di CONTRAST-FIN-CN-39237 e CR-39237 qualcuno usa il worktree sul deploy a63d9e27 con la prova di 110748. Partono due job in più, 43,33 + 42,33 = 85,67 GPU-ore fuori dal tetto. Serve un'azione deliberata su un commit vecchio, con --agente claude.",
+      "rimedio": "Non serve un candidato nuovo. Scrivere nella review che a63d9e27 è ritirato per ogni invio, e prima di ciascun invio ricontrollare ledger e coda anche per CONTRAST-49K-*."
+     },
+     {
+      "id": "tetto-2",
+      "gravita": "MINORE",
+      "certezza": "media",
+      "titolo": "Un job avviato da SLURM nell'ultimo minuto utile viene respinto dal controller e consuma l'ID",
+      "fonte": "scripts/release/finish_49046.py:264; scripts/release/finish_submit.py:37-41 e 164; scripts/slurm/finish_49046.sbatch:23-30; docs/contrastive_finish_storage_20261229.md:14",
+      "descrizione": "--deadline e check_window usano lo stesso confine, scadenza meno walltime. Sul nodo check_window gira dopo moduli, controllo del checkout, inventario e vincolo. Un job partito pochi secondi prima del confine lo supera quindi mentre si avvia. Il controllo sul nodo è ridondante, perché il TimeLimit fa già finire il job entro la scadenza. Il documento avverte di lasciare tempo per l'ingresso nel controller, ma l'ora di partenza la decide la coda.",
+      "scenario": "CN-39237 è in attesa e parte il 04/01 alle 12:39:50. Il controller arriva al controllo dopo le 12:40:00, esce con «latest safe start exceeded» e l'ID è perso. La finestra esposta è di circa un minuto per cella.",
+      "rimedio": "Accettabile se gli invii partono presto. Se si rifà un candidato, togliere check_window dal ramo sul nodo o dargli qualche minuto di tolleranza."
+     },
+     {
+      "id": "tetto-3",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Il margine sullo spazio WORK è già sceso da 0,31 a 0,23 GiB",
+      "fonte": "docs/contrastive_finish_storage_20261229.md:39-40; docs/contrastive_finish_49046_20261229.md:11; letture12, righe 142-144",
+      "descrizione": "I numeri del documento sono giusti per le 11:00. Alle 17:02 i liberi sono 66.918.376 KiB = 63,818 GiB. Tolte le riserve (10 + 13,587) il netto è 40,231 GiB, contro 40,3075. Il margine sulla soglia di 40 è 0,231 GiB. Nessun codice controlla questa soglia: è solo una regola manuale.",
+      "scenario": "In sei ore il margine è calato di 0,076 GiB su una quota condivisa da 11 utenti. Una scrittura altrui di pochi decimi di GiB ferma la sequenza secondo la regola scritta, anche a candidato approvato.",
+      "rimedio": "Prima del checkout rileggere la quota e riconciliare i 2,465 GiB di DELTA già scritti. Se sono imputati al progetto e coperti dai 10 GiB riservati, il margine sale a circa 2,7 GiB."
+     },
+     {
+      "id": "tetto-4",
+      "gravita": "NOTA",
+      "certezza": "media",
+      "titolo": "La reservation s_res_cmcc copre quasi tutta la finestra utile e i documenti non la citano",
+      "fonte": "letture12, riga 155; docs/contrastive_finish_storage_20261229.md:24 e 46",
+      "descrizione": "La reservation va dal 01/01/2027 00:00 al 07/01/2027 00:00. Le scadenze delle celle vanno dal 03/01 al 05/01. Il documento chiede di verificare le reservation, ma non nomina questa. Lo scenario di 63 h 26 per CN usa come attesa le 23 h 33 del recupero, misurate prima di quella data.",
+      "scenario": "Se la reservation toglie molti nodi Booster, le attese dal 01/01 si allungano. CN o CR a 39.237 possono finire tardi e lasciare meno delle 18 h 30 previste per il decay.",
+      "rimedio": "Leggere nodi e partizione della reservation prima degli invii e mandare presto le tre celle indipendenti."
+     }
+    ],
+    "non_verificabili": [
+     "SHA-256 b17eef52... del preflight citato nel documento principale (riga 11) e impronte SHA delle fonti di estimate.py: con il solo strumento Read non si calcolano. Indizio: il pytest passato comprende il controllo delle fonti; per il preflight serve shasum.",
+     "Data 08/01/2027 03:47:19, gli 800 file campionati su 2.324 e l'intero censimento degli accessi: vengono da documenti in altri commit. Servirebbe la review del recupero al commit 4cc90718. Ho verificato solo l'aritmetica che parte da quella data.",
+     "Consuntivi di CN e CR (16.435 e 17.118 s) nel registro e3edaf5d, citato da estimate.py:17: non letto. I valori coincidono però con preflight e letture12.",
+     "2,465 GiB «di file» per DELTA: ricontrollati solo dai KiB di occupazione del preflight. Le ricevute bench e train-start in byte non sono fra i file indicati.",
+     "Esistenza di un file FIRST_UPDATE_VERIFIED a 19.619 per 110748, da cui dipende tetto-1: servirebbe cercarlo sul Mac e nella cartella di controllo del vecchio job. Non ho letto nemmeno il codice esatto del deploy a63d9e27, solo le versioni base e candidata.",
+     "Comportamento di SLURM con --deadline al confine esatto e durata reale dell'avvio del launcher prima di check_window: servirebbero i tempi di avvio nel log di 474339.",
+     "Nodi e partizione della reservation s_res_cmcc: serve l'uscita completa di scontrol show reservation."
+    ]
+   },
+   "verifica": {
+    "verdetti": [
+     {
+      "id": "tetto-1",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "L'asimmetria c'è. Il nuovo comando si ferma se trova un ID CONTRAST-49K delle cinque celle (finish_submit.py:63-65). Il vecchio `prerequisites` guarda solo gli ID CONTRAST-49K e non conosce CONTRAST-FIN (base, righe 106-144). Per CN/CR-39237 chiede: ID vecchio libero, checkout vecchio COMPLETED, C0-39237 'sottomesso' nel ledger e una prova del primo aggiornamento a 19.619. Non chiede l'esito di 110748. ID liberi, stato di 110748 nel ledger, ref di deploy e cartella del checkout sono confermati dai fatti verificati. Dal commit nuovo la via è chiusa: `require_binding` vuole che HEAD aggiunga il solo vincolo vecchio (contrastive_extension_binding.py:100-103). Il preparatore sul Mac non la chiude: confronta solo i byte di submit_job.py (mac_launcher_command.py:29-33). Il vecchio controller sul nodo non legge il ledger, e le sue cartelle di uscita sono diverse da quelle nuove. Non è BLOCCANTE: serve un'azione deliberata da un worktree sul deploy vecchio, fuori dalla sequenza prevista, che ha un solo operatore (contrastive_finish_49046_20261229.md:3) e chiede di controllare gli ID storici (riga 64). Il candidato non introduce il difetto e non può correggere quel deploy. Limiti: ho letto la logica nella versione base 4ef65e40, non in a63d9e27. Non ho verificato se la prova a 19.619 di 110748 esista o sia ancora rigenerabile, né l'esito del vecchio checkout 110551. Il rimedio proposto (dichiarare ritirato a63d9e27 e ricontrollare CONTRAST-49K-* prima di ogni invio) basta.",
+      "fonte": "base/scripts/release/contrastive_extension_jobs.py:106-144; clone/scripts/release/finish_submit.py:58-67; clone/scripts/release/contrastive_extension_binding.py:96-107; /Users/simonebenatti/dev/wearusfm/scripts/mac_launcher_command.py:16-35; clone/docs/contrastive_finish_49046_20261229.md:3,64; fatti_verificati.md:12-13; letture12:11,23,31"
+     },
+     {
+      "id": "tetto-2",
+      "esito": "CONFERMATO",
+      "gravita_corretta": "MINORE",
+      "motivo": "Il confine è lo stesso. `submit_arguments` passa a SLURM --deadline e --time (finish_submit.py:164), quindi l'ultima partenza ammessa è scadenza meno walltime. `check_window` respinge se now >= scadenza - wall_s, senza tolleranza (finish_submit.py:37-41). Sul nodo il controllo gira anche nel ramo non validate_only (finish_49046.py:264). Prima passano verifica del checkout, moduli, venv (sbatch:23-30), vincolo, inventario e budget (finish_49046.py:341-344). Un job partito pochi secondi prima del limite viene quindi respinto pur essendo sano, prima di creare la cartella di controllo (riga 274). L'ID resta 'sottomesso', stato finale in submit_job.py:50-59, e non si riusa. Formalmente è il caso (b), ma la finestra è molto stretta e richiede che la coda faccia partire il job proprio lì: caso limite improbabile, quindi MINORE. Il documento lo segnala già: lasciare tempo per l'ingresso nel controller, inviare appena ammesso e non aspettare l'ultima ora (storage:14). Il controllo sul nodo è in effetti ridondante per la scadenza, perché il TimeLimit è verificato uguale al walltime (finish_49046.py:273). Limiti: 'circa un minuto' è una stima non misurata, perché il tempo fra partenza e controllo non è nei file letti. Il comportamento di --deadline viene dalla semantica nota di SLURM, non da una prova su Leonardo.",
+      "fonte": "clone/scripts/release/finish_49046.py:254-274,341-344; clone/scripts/release/finish_submit.py:37-41,164; clone/scripts/slurm/finish_49046.sbatch:23-30; clone/scripts/submit_job.py:50-59; clone/docs/contrastive_finish_storage_20261229.md:14-22; finish_49046_20261229/estimate.json (CN-39237: wall_s 39000, deadline 2027-01-04T23:30:00)"
+     }
+    ]
+   }
+  },
+  {
+   "key": "trainer",
+   "lettura": {
+    "controlli_superati": [
+     "D1. Nessun file sotto src/, nessuna ricetta e nessun file dell'impronta del trainer è fra i 24 file cambiati (file_cambiati.txt). finish_49046.sbatch e finish_*.py non rientrano nei modelli contrastive_*.py e contrastive*.sbatch di source_digest (contrastive_prepare.py:192-201) e di live_files (contrastive_long_sources.py:25-30). Il digest quindi resta 3227df87…",
+     "D1. I due inventari (finish e recupero) hanno current.source_sha256, elenco dei file, delta e sei impronte delle ricette uguali. Cambiano solo contrastive_c0_inputs.py, contrastive_c0_monitor.py, contrastive_extension_jobs.py e docs/decisioni.md. In più c'è la sezione finish.",
+     "D1. Un cambio di sorgente o di ricetta fa ancora fallire verify_sources. La funzione ricalcola inventory() dai file vivi (contrastive_extension_jobs.py:36-55) e lo passa come observed. c0_review.inventory pretende observed uguale all'inventario del 16/12 salvo controls, con source_sha256 == TRAINER (c0_review.py:56-68). L'inventario del 16/12 è fissato dallo SHA 8ac57c57….",
+     "D1. Dopo c0_review, finish_review.inventory pretende che i soli controlli cambiati rispetto al recupero siano i tre ammessi (finish_review.py:92-105). check_inventory pretende poi l'uguaglianza completa con inventory.json (righe 108-110). Delegare sempre a finish_review non indebolisce il controllo rispetto alla versione precedente (base, righe 49-56).",
+     "D1. L'impronta è imposta in tutti i passaggi. Login e nodo: main chiama check_inventory (finish_49046.py:341-344) e release_fields scrive source_sha256=verify_sources() (contrastive_extension_jobs.py:249). Runner: ricalcolo in contrastive_run.py:182 e in contrastive_extension_recipe.py:51. Rank: di nuovo in contrastive_run.py:381-384. Mac: runner_ok confronta con la costante TRAINER (finish_submit.py:107-112).",
+     "D2 (cruciale). Con --validate-only il runner stampa una sola riga JSON con esattamente cinque chiavi: recipe_valid true, release_valid true, execution_started false, source_sha256=source_digest(), config_sha256=sha(--config) (contrastive_run.py:371-374). Sono chiavi e tipi identici a quelli attesi da runner_ok (finish_submit.py:109-111).",
+     "D2. config_sha256 coincide: runner_args scrive base.recipe_bytes(arm,end) nel file di configurazione (finish_49046.py:232-234) e recipe_hashes è lo SHA degli stessi byte (contrastive_extension_recipe.py:24-30). source_sha256 vale TRAINER, altrimenti la validazione sarebbe già fallita.",
+     "D2. Nessun'altra stampa su stdout nei file letti lungo il percorso: contrastive_run.main, contrastive_extension_recipe, contrastive_long_evidence, finish_49046.validate_release, finish_review. estimate.py, eseguito con runpy, stampa solo sotto __main__ (righe 135-136). L'a capo finale non disturba json.loads. stderr non è catturato (finish_49046.py:243).",
+     "D2. Riscontro in produzione: nel log del recupero il JSON del runner era la riga 2 (fatti verificati). La riga 1 è compatibile con «codice: …» di lib_code_dir.sh:64. Import di torch e validazione non avevano quindi aggiunto righe prima del JSON. L'uscita vera soddisfa runner_ok.",
+     "D3. validate_extension_release è chiamata dal runner attraverso contrastive_run.validate_release (righe 192-197) e contrastive_extension_recipe.validate_training (riga 53), con (release, budget_path, time_limit_s). Succede nella prova a secco e in ciascuno dei quattro rank prima del training. Il controller chiama invece direttamente finish_49046.validate_release (righe 138, 170, 314).",
+     "D3. La via finish non salta controlli della via storica: require_binding, percorso del checkout ed EXPECTED_SHA (check_machine), budget esatto, limite di tempo e uguaglianza completa della release ricostruita (finish_49046.py:108-117). L'inventario è ricontrollato attraverso release_for, release_fields e verify_sources. I controlli su coorte, calibrazione, audit e benchmark restano fuori dallo smistamento (contrastive_extension_recipe.py:55-91).",
+     "D3. Le chiavi nuove non violano nulla: runner, validate_training, validate_resume, validate_parent e readout leggono campi per nome. L'unico confronto sull'insieme delle chiavi è quello di finish_49046.validate_release, che le comprende. campaign resta quella del 16/12, necessaria per il ramo is_extension (contrastive_run.py:192, 255, 356).",
+     "D3. Aggiungere finish_campaign a una release estranea non apre scorciatoie: la cella deve stare in CELLS e la release deve essere identica a quella ricostruita. C0-39237 è rifiutata (finish_49046.py:111-117).",
+     "D3. Il float di argparse per --time-limit-s non crea falsi errori: il confronto numerico fra float e int è corretto (contrastive_run.py:332, finish_49046.py:115). Il confronto JSON riguarda solo le due release, entrambe con interi.",
+     "D4. bind-review richiede: albero pulito e nessun vincolo presente, SHA completo, commit antenato di origin/worktree-claude-training-engine oppure di origin/claude/scaling-49046-ops-20261123, file REVIEW nel commit, un solo blocco, JSON uguale a block() (finish_review.py:125-147). Prima passano check_inventory e budget (righe 169-170).",
+     "D4. L'uguaglianza è sul JSON decodificato: spazi e ordine delle chiavi non contano, l'ordine di cells sì. L'intestazione deve essere a inizio riga, esattamente ```contrastive-finish-49046-review senza spazi finali. La chiusura ammette spazi o tabulazioni (finish_review.py:21). Titoli e testo attorno al blocco non disturbano.",
+     "D4. require_binding impone un HEAD con un solo genitore e un diff uguale alla sola riga A di release_binding.json, poi ricontrolla la prova Git e il blocco contro il genitore (finish_review.py:150-159). Un secondo commit, un file in più o un albero sporco falliscono.",
+     "D4. Il vincolo non è riusabile per un altro candidato: reviewed_commit deve essere il genitore di HEAD, e il blocco contiene SHA del candidato, inventario, decisione, budget e genitori (finish_review.py:113-133).",
+     "D4. evidence() autentica anche le due review storiche, la ricevuta 8cf9618f…, il job 474339, il checkpoint 90d1237b… e il primo aggiornamento a 19.619 (finish_review.py:44-74). I parent_pins del blocco in 05_describe.txt coincidono con le impronte lette su WORK.",
+     "D5. Sono fissati da inventory.json: finish_49046.sbatch, finish_review.py, finish_49046.py, finish_submit.py, lib_code_dir.sh, decisioni.md, due documenti, estimate e tre prove dei genitori (sezione finish); submit_job.py, campaign_checkout.sbatch e tutti i release/contrastive_*.py, compreso contrastive_extension_readout.py (controls); c0_review.py e c0_recovery.py (replacement); src/, scripts/contrastive_*.py e train_jepa.py (current).",
+     "D5. Sul nodo il checkout congelato protegge anche i file non elencati: lib_code_dir.sh:31-59 impone HEAD uguale a EXPECTED_SHA, albero pulito e sola lettura. Poi require_binding ricontrolla la struttura del commit. inventory.json non si elenca da solo, ma il suo SHA è nel blocco.",
+     "Test storico: test_contrastive_c0_recovery.py ora pretende che la vecchia c0_review.check_inventory rifiuti l'albero nuovo e che finish_review lo accetti (righe 162-172). È coerente con la chiusura della vecchia via c0_recovery dal nuovo checkout. Non allenta il controllo di produzione."
+    ],
+    "rilievi": [
+     {
+      "id": "trainer-1",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Il confronto esatto con l'uscita del runner non è coperto da un test che esegua il runner",
+      "fonte": "scripts/release/finish_49046.py:240-245; scripts/release/finish_submit.py:107-112; scripts/contrastive_run.py:371-374; tests/cpu/test_contrastive_finish_jobs.py:80-104 e 206-219; tests/cpu/test_contrastive_finish_submit.py:118-123",
+      "descrizione": "Il test del controller sostituisce subprocess.check_output e restituisce un dizionario scritto a mano. Il test di finish_submit usa anch'esso un dizionario fatto a mano. test_complete_runner_authentication chiama la vera contrastive_run.validate_release, ma con le impronte dei quattro ingressi sostituite, e non passa da main(), da validate_resume né dalla stampa. L'accordo fra runner e runner_ok l'ho ricavato leggendo il codice: è esatto. Resta sensibile a qualunque riga in più su stdout, perché json.loads legge l'uscita intera.",
+      "scenario": "Una libreria che stampasse su stdout nel processo del runner farebbe fallire json.loads. Il caso emergerebbe già nella validazione sul login, che non consuma l'ID. Sul nodo sarebbe un rischio solo se la stampa comparisse lì e non sul login. Il log del recupero non mostra righe del genere.",
+      "rimedio": "Nessuna modifica necessaria. Trattare la validazione sul login di C0-49046 come prima prova reale del confronto e non inviare nulla finché non produce il JSON atteso. In un candidato futuro, un test che esegua main() con --validate-only."
+     },
+     {
+      "id": "trainer-2",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Le condizioni scritte nella review fuori dal blocco non sono imposte dal codice",
+      "fonte": "scripts/release/finish_review.py:113-133",
+      "descrizione": "verify legge solo il blocco JSON. Il testo attorno non disturba il vincolo, ma non viene nemmeno interpretato.",
+      "scenario": "Una review «approvata con tre condizioni» che contiene il blocco integrale abilita il vincolo anche se le condizioni non sono soddisfatte.",
+      "rimedio": "Inserire il blocco solo quando le condizioni che fermano il deploy sono già risolte. Le altre vanno scritte come passi a carico del coordinamento."
+     },
+     {
+      "id": "trainer-3",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Una seconda riga d'apertura del recinto nella review può far fallire bind-review",
+      "fonte": "scripts/release/finish_review.py:21 e 129-132",
+      "descrizione": "L'espressione cerca ```contrastive-finish-49046-review a inizio riga. Una citazione a inizio riga prima del blocco vero ingloba il testo fino alla prima chiusura e json.loads fallisce. Una citazione dopo il blocco, seguita da una qualunque chiusura, dà due corrispondenze. Se invece il blocco vero è rientrato in un elenco, o l'intestazione ha spazi finali, le corrispondenze sono zero.",
+      "scenario": "La review riporta l'uscita di describe una volta e ne ricita l'intestazione su una riga propria: bind-review si ferma. Nessun ID è consumato, serve solo un nuovo commit di review.",
+      "rimedio": "Incollare l'uscita di describe una sola volta, senza rientro. Altrove citare il nome del blocco dentro una frase, senza i tre apici a inizio riga."
+     },
+     {
+      "id": "trainer-4",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "La provenienza dal ramo di Claude è controllata solo al momento del vincolo",
+      "fonte": "scripts/release/finish_review.py:136-159; scripts/release/contrastive_long_binding.py:53-71",
+      "descrizione": "bind controlla che il commit di review sia antenato di uno dei due rami. require_binding, sul Mac e sul cluster, ricontrolla solo che gli oggetti Git siano coerenti con lo SHA dichiarato. Non c'è una firma dell'autore. È lo stesso schema delle campagne precedenti, adatto a evitare errori e non a impedire una falsificazione deliberata.",
+      "scenario": "Chi scrivesse a mano release_binding.json con un commit di review mai pubblicato, ma internamente coerente, supererebbe check e il controllo sul nodo.",
+      "rimedio": "Nessuna modifica. Dopo la pubblicazione del deploy, confrontare review_commit in release_binding.json con lo SHA effettivamente pubblicato dal revisore."
+     },
+     {
+      "id": "trainer-5",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Il preparatore sul Mac e la copia condivisa del submitter stanno fuori dall'inventario",
+      "fonte": "scripts/release/finish_submit.py:23 e 193; /Users/simonebenatti/dev/wearusfm/scripts/mac_launcher_command.py:11-35",
+      "descrizione": "mac_launcher_command.py non è fissato da inventory.json e il congelamento del checkout non lo protegge. Il comando finale esegue il submit_job.py del worktree di GPT, non quello del candidato. Il preparatore però pretende che entrambi siano uguali byte per byte alla versione del commit di deploy (righe 29-33). Fra preparazione ed esecuzione non c'è un nuovo confronto.",
+      "scenario": "Se la copia condivisa è stata modificata, la preparazione si rifiuta e l'invio si ferma senza consumare l'ID. Se il preparatore stesso fosse cambiato, il pacchetto non se ne accorgerebbe.",
+      "rimedio": "Prima del checkout verificare lo SHA-256 della copia condivisa, atteso 814da4bc66dbf18d69ee2ba332675fa0788ab25247d5f5460224cfd24d7e0d82. Eseguire il comando subito dopo averlo preparato e riletto."
+     },
+     {
+      "id": "trainer-6",
+      "gravita": "NOTA",
+      "certezza": "alta",
+      "titolo": "Alcuni file di dati letti dal controller sono protetti solo dallo SHA del checkout",
+      "fonte": "scripts/release/contrastive_extension_jobs.py:181-182 e 244-258; scripts/release/contrastive_extension_recipe.py:33-36; results/infra/contrastive_targets_20261118/finish_49046_20261229/inventory.json",
+      "descrizione": "Non compaiono nell'inventario benchmark_C0/CN/CR.job.json (radici dei dati e percorsi degli ingressi), le ricevute parents/*-5000.json, estimate.py del 16/12 e preflight_coordinamento.json. validate_roots confronta le radici con lo stesso file da cui arrivano, quindi da solo non rivelerebbe una modifica. Nessuno dei primi tre gruppi cambia nel candidato (file_cambiati.txt).",
+      "scenario": "Una modifica nel checkout farebbe fallire i controlli di HEAD e di pulizia. Una modifica in un candidato successivo non sarebbe segnalata dall'inventario, ma solo dalla review del diff.",
+      "rimedio": "Nessuna modifica per questo lancio: lo SHA del checkout basta. Se nasce un nuovo candidato, aggiungere i tre benchmark_*.job.json a EXTRA."
+     },
+     {
+      "id": "trainer-7",
+      "gravita": "NOTA",
+      "certezza": "media",
+      "titolo": "La vecchia via è chiusa dal nuovo checkout, ma il candidato non può chiuderla in un vecchio worktree",
+      "fonte": "scripts/release/finish_submit.py:58-67; versione precedente base/scripts/release/contrastive_extension_jobs.py:106-156",
+      "descrizione": "Dal deploy nuovo il comando storico fallisce, perché il vincolo aggiunto è un altro (contrastive_extension_binding.py:100-103). Il pacchetto rifiuta l'invio se esiste già un ID CONTRAST-49K di una delle cinque celle. Il contrario non vale: il codice precedente, eseguito da un worktree sul deploy a63d9e27…, non conosce gli ID CONTRAST-FIN. Per CN-39237 chiede checkout completato e prova del primo aggiornamento di C0-39237, che 110748 potrebbe avere prodotto.",
+      "scenario": "Un operatore usa per errore il vecchio worktree dopo l'invio della tranche nuova e prepara CONTRAST-49K-CN-39237-20261216: stesso segmento, ID e cartelle diversi. Ho letto la versione a 4ef65e40, non quella esatta di a63d9e27….",
+      "rimedio": "Regola operativa: mai preparare comandi dal deploy a63d9e27…. Il coordinamento verifichi se sul Mac esiste ancora un worktree su quel commit. È un punto da incrociare con la parte di review sull'invio."
+     }
+    ],
+    "non_verificabili": [
+     "Uscita reale del runner con --validate-only per le cinque celle nuove: serve la validazione sul login dopo il checkout. Qui la conclusione viene dal codice e dal formato della riga 2 del log del recupero.",
+     "Contenuto esatto della riga 1 e della riga 2 del log di 474339: il file del log non è fra quelli indicati. Servirebbe leggere $SCRATCH/wearusfm_runs/CONTRAST-REC-C0-39237-20261226_474339.out.",
+     "Assenza di stampe in tutto src/wearusfm/training/run.py e nei moduli importati: ho letto run.py solo fino alla riga 420 (check_input_files compresa) e non gli altri moduli di src/. Il riscontro indiretto è il log del recupero.",
+     "SHA-256 dei file: con il solo strumento Read non posso ricalcolarli. Mi baso sugli inventari, sui 388 test passati e sull'uscita di describe rieseguita dal revisore principale.",
+     "Uguaglianza attuale fra la copia condivisa di submit_job.py nel worktree di GPT e quella del candidato: serve uno sha256 sul Mac subito prima dell'invio.",
+     "Esito di validate_parent sul checkpoint vero a 39.237 (ricetta, stato contrastivo, blocchi di copertura, ottimizzatore): il codice deriva correttamente genitore 39.237 e fase precedente 19.618 (contrastive_extension_recipe.py:100-147), ma la prova con il file reale è la validazione sul login di C0-49046.",
+     "Esistenza sul Mac di un worktree ancora fermo al deploy a63d9e27… e di una prova del primo aggiornamento di 110748: servirebbero git worktree list e la cartella di quella campagna."
+    ]
+   },
+   "verifica": null
+  }
+ ],
+ "critico": {
+  "buchi": [
+   {
+    "area": "Blocco di copertura e allarmi del trainer nel tratto 39.237-49.046 (e margini di CN e CR): nessun lettore ne parla",
+    "perche_conta": "Il trainer ferma il run e scrive STOP se un blocco da 1.024 aggiornamenti non rispetta le quote per dataset (contrastive_objectives.py 372-376 e 406-408; run.py 1739-1744 e 1859-1860). C0 ha superato 38 blocchi fino a 39.237 (parents/C0-39237.json, coverage: 38 blocchi e 69 aggiornamenti parziali). I 9 blocchi nuovi fino a 49.046 non li ha mai percorsi nessun braccio. Lo stream e' lo stesso per i tre bracci e l'ammissibilita' dipende quasi solo dai dati. Quindi un blocco che non passa fermerebbe, con ogni probabilita' allo stesso passo, C0-49046, CN-49046 e CR-49046. La prova a 39.238 non lo vede: il primo blocco nuovo si chiude circa 955 aggiornamenti dopo. Sarebbero tre ID e fino a 65 GPU-ore richieste. Anche l'allarme su collasso e rango effettivo (run.py 1816-1826) porta allo STOP, e i suoi contatori si ereditano dal genitore (run.py 1462). Non e' un difetto del candidato: e' un rischio non misurato.",
+    "come_verificarlo": "In sola lettura su WORK. (1) Dal summary.json del recupero, contrastive.coverage_completed_blocks: per ogni blocco il minimo di queries sui dataset non esenti (soglia 32), il minimo di fraction (soglia 0,8), nce_fraction e rnc_active_fraction (soglia 0,9). Se il minimo sui 38 blocchi e' lontano dalle soglie, il rischio e' piccolo. (2) Dai metrics.jsonl di CN e CR a 19.618 e di C0 a 39.237: student_erank, teacher_collapse_ratio e student_collapse_ratio delle ultime valutazioni contro alarm in config.json, piu' alarm_counts nei tre checkpoint. Se i margini di copertura sono stretti, aspettare che C0-49046 superi i primi blocchi prima di inviare CN-49046 e CR-49046.",
+    "urgenza": "prima_di_un_invio"
+   },
+   {
+    "area": "Primo aggiornamento di CN e CR (19.619 e 39.238): il documento non dice di controllarlo durante il job",
+    "perche_conta": "CN-39237 e CR-39237 partono insieme, per 85,7 GPU-ore richieste. Sono la prima esecuzione su GPU di questi due bracci con i sorgenti 3227df87: finora hanno girato fino a 19.618 con la versione ff722178 (ddp_resume.py 14). La prova a 19.619 in mano riguarda solo C0. Il trainer ferma da solo una ripresa non neutra o un layout DDP diverso. Le altre condizioni del lettore (_check_update, profili, ricevute, prefisso) si applicano a CN e CR solo a fine corsa, in finish_49046.py 312-320. Un disaccordo fra lettore e dati veri di CN o CR, per esempio sui pesi non nulli confrontati con uguaglianza esatta (contrastive_extension_readout.py 127), si scoprirebbe quindi dopo 6 ore di training. Il comando first-update accetta gia' tutte le celle (righe 335-337), ma il documento lo prescrive solo per C0-49046 (riga 87).",
+    "come_verificarlo": "Prima dell'invio: con le funzioni gia' presenti nel checkout, applicare _check_update a qualche riga vera dei metrics.jsonl di CN e CR (passi sotto 19.618), in sola lettura sul login. Dopo l'avvio: aggiungere alla sequenza first-update CN-39237 e first-update CR-39237 appena compare la prima riga nuova di metrics, e lo stesso per CN-49046 e CR-49046. Atteso FIRST_UPDATE_VERIFIED, con historical_layout matched per CN e CR. Basta una condizione operativa nella review, non serve un candidato nuovo.",
+    "urgenza": "prima_di_un_invio"
+   },
+   {
+    "area": "Contesa sui dati durante il training con tre celle insieme (piu' DELTA) e timeout delle collettive",
+    "perche_conta": "I lettori hanno segnalato solo le tre scansioni in parallelo. Durante il training ogni cella ha 24 worker che leggono gli stessi file: 72 con tre celle, piu' DELTA. Il job 110748 e' fallito per attese sui dati: media 4,77 s e massimo 315 s su un passo (c0_recovery_20261226/incident.json), con causa a monte ignota per ammissione del documento (riga 9). Se torna quella velocita', tutte e cinque le celle sforano (estimate.json, exceeds_limit_cells). L'unico precedente in parallelo e' la coppia CN e CR del 16/12: 1,12 e 1,17 s per aggiornamento, contro circa 1,06 della prima fase. Tre celle insieme non sono mai state misurate. Inoltre il gruppo NCCL usa il timeout predefinito (contrastive_run.py 379): uno stallo piu' lungo di quel valore su un solo rank puo' abbattere un job sano. Un guasto comune consumerebbe tre ID insieme, fino a 107,7 GPU-ore richieste.",
+    "come_verificarlo": "Prima dell'invio: (1) leggere il timeout predefinito di init_process_group per NCCL nella versione di torch installata su Leonardo e confrontarlo col massimo osservato di 315 s; (2) calcolare t_data_s (media, p95, massimo) dai metrics.jsonl di 474339 e della coppia 21714/21716. Come condizione: inviare C0-49046, guardare in progress.jsonl i secondi per aggiornamento e in metrics.jsonl t_data_s dopo almeno 500 aggiornamenti, poi inviare CN e CR, se il calendario lo permette. Fissare prima la soglia oltre la quale si sospendono gli invii.",
+    "urgenza": "prima_di_un_invio"
+   },
+   {
+    "area": "Esito TIMEOUT, NODE_FAIL o cancellazione: il controller non lascia ne' ricevuta ne' archivio e la procedura non e' scritta",
+    "perche_conta": "Il controller gestisce solo USR1, che scrive un avviso (finish_49046.py 278-288). Se SLURM termina il job, Python muore senza arrivare ad archive_phase (riga 323): su WORK non resta nulla, manca phase_receipt.json anche nella cartella di controllo, e l'ultimo checkpoint resta solo su SCRATCH. Il caso e' plausibile in due modi. Primo: il limite interno del trainer parte dentro R.train (run.py 1244), quindi l'avvio di torchrun e la validazione su quattro rank consumano i 300 s di riserva. Secondo: uno stallo di lettura dentro un passo impedisce il controllo del tempo, che avviene solo a inizio passo (run.py 1629). Il documento tratta la cartella di controllo mancante e l'archivio incompleto, non l'archivio del tutto assente. Il comportamento e' ereditato dal recupero e non ammette una cella sbagliata: le celle dipendenti restano bloccate, perche' chiedono COMPLETED e ricevuta.",
+    "come_verificarlo": "Dal log e da progress.json di 474339 misurare: tempo fra avvio di torchrun e primo aggiornamento, e tempo fra ultimo aggiornamento e fine job, da confrontare con 300 s. Scrivere nella review che cosa fare con TIMEOUT, NODE_FAIL, CANCELLED o DEADLINE: nessun rilancio, copia manuale di runs/<cella>, control/<cella> e log, impronte, e decisione di Simone sul braccio.",
+    "urgenza": "prima_di_un_invio"
+   },
+   {
+    "area": "Contenuto dei segnali: la scansione non lo copre e nessuno confronta i pannelli diagnostici col genitore",
+    "perche_conta": "L'impronta 3786138b copre percorsi, metadati e intestazioni, non i valori degli array (documento riga 117; contrastive_c0_inputs.py 57-87). Un file alterato con la stessa forma passerebbe. Il trainer calcola gia' una prova sul contenuto: fixed_eval_set.json e pose_panel_set.json contengono batch_sha256 (run.py 927 e 1062-1068). Alla ripresa pero' il confronto non scatta: _write_or_check confronta solo se il file esiste (906-912), e stage copia solo checkpoint, summary, metrics e ddp_* (contrastive_extension_jobs.py 278-280). In ogni nuova cartella quei file vengono riscritti da zero, senza controllo. Anche payload_sample_sha256 della scansione viene salvato e mai confrontato: check_scan guarda solo conteggi e impronta delle intestazioni (finish_49046.py 43-46).",
+    "come_verificarlo": "Appena la cella e' partita, confrontare fixed_eval_set.json, pose_panel_set.json e origin_sessions.json in runs/<cella> con quelli del recupero su SCRATCH ($SCRATCH/wearusfm_runs/contrastive-c0-recovery-20261226/runs/C0-39237): devono essere uguali, perche' dipendono solo da seme e dati. Confrontare anche i payload_sample_sha256 di input_check.json con quelli del recupero. Sola lettura, nessuna modifica al codice.",
+    "urgenza": "dopo"
+   },
+   {
+    "area": "Conservazione dei file che il controller non archivia, a ridosso della fine del conto",
+    "perche_conta": "archive_phase copia checkpoint, summary, config, metrics, ddp_*, numeric_profile* e i .json di controllo (contrastive_long_jobs.py 255-262). Restano solo su SCRATCH le curve diagnostiche del trainer (fixed_eval.jsonl, pose_panel.jsonl e i loro set), origin_sessions.json, pose_provenance.json, progress.jsonl e i log. Il documento dice di conservarli separatamente (riga 121), ma non da' comando, destinazione, impronte ne' responsabile. Quei byte non compaiono nemmeno nel conto dello spazio, che su WORK ha circa 0,23 GiB oltre le riserve. L'ultima cella puo' finire il 05/01 alle 23:30 e il conto scade il 07/01: resta circa un giorno per raccogliere tutto.",
+    "come_verificarlo": "Misurare con ls -l la dimensione di quei file nella cartella del recupero, moltiplicare per cinque e sommare al conto dello spazio. Fissare prima della prima chiusura destinazione, elenco dei file, verifica SHA e chi copia. Chiedere o leggere la regola di CINECA sull'accesso a WORK e SCRATCH dopo la scadenza del conto.",
+    "urgenza": "dopo"
+   },
+   {
+    "area": "Tempo di CPU sul login dei comandi del documento: tre lettori lo dichiarano non verificabile, nessuno ne ha fatto una condizione",
+    "perche_conta": "Il login ha un limite di 10 minuti di CPU. Per CN-49046 e CR-49046 --validate-only rilegge tre archivi del braccio, il prefisso di C0, 19.619 righe di metriche e piu' volte i checkpoint. verify-archive ripete quasi tutto e aggiunge check_final. Se il processo venisse ucciso non si consumerebbe un ID. Pero' senza LOGIN_JSON non si puo' preparare l'invio (finish_submit.py 186-187), e fra la fine di CN-39237 e l'ultimo avvio utile di CN-49046 possono restare solo 18 h 30. Il documento non prevede un'alternativa al login.",
+    "come_verificarlo": "Misurare con /usr/bin/time -v il primo --validate-only dopo il checkout. C0-49046 e' il caso giusto: rilegge gia' l'archivio a 39.237. Annotare CPU user+sys e memoria. Se supera 3-4 minuti, prevedere da subito un job CPU per la validazione di CN-49046 e CR-49046, con costo approvato.",
+    "urgenza": "prima_di_un_invio"
+   }
+  ]
+ }
+}
