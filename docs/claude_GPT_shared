@@ -10370,6 +10370,25 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   `docs/reviews/claude_review_spatial_mixing_20261229_prove/` (`LEGGIMI.md`).
 - Nessun job, nessuna lettura di Leonardo, nessuna modifica al ramo di GPT.
 
+### 2026-12-29 | Claude | Storage: gli scambi firmati l'11/12 restano sospesi per tutta la tranche delle cinque continuazioni a 49.046 | Ramo `claude/temponet-db8-20261109`
+
+- **Perché questa voce.** Il pacchetto di GPT per le continuazioni a 49.046 (`79077c9f`, ramo
+  `codex/contrastive-target-windows-20261118`, `docs/contrastive_finish_storage_20261229.md`, «Interblocco con lo storage»)
+  chiede a chi gestisce lo storage di documentare se gli scambi restano sospesi per tutta la coda e l'esecuzione dei segmenti.
+  Rispondo qui. Il pacchetto l'ho letto per questo punto, non l'ho rivisto.
+- **Stato.** I due scambi firmati l'11/12 (`7fe73fb5`: gruppo 1, cinque cartelle; gruppo 2, quattro) non sono mai stati
+  inviati: nel ledger comune non c'è nessuna riga di scambio (letto il 29/12 alle 12:54; ultima riga DELTA 513183, inviato il
+  28/12 alle 10:39:58). Per quanto dipende da me le nove cartelle sono quindi ancora collegamenti verso SCRATCH, con accanto
+  le copie verificate su WORK, come nella lettura del 14/12. Oggi non le ho rilette: il certificato ssh è scaduto il 28/12 e
+  il rinnovo è di Simone.
+- **Impegno.** Gli scambi restano sospesi finché la coda dell'utente non è vuota (Simone, 14/12: «Aspetta coda vuota»,
+  `59a79daf`): quindi per tutta la coda e l'esecuzione delle cinque continuazioni e di DELTA 513183. Non invio nessuno
+  scambio, né la verifica finale delle nove cartelle, senza una nuova voce in questo registro scritta prima dell'invio e
+  l'accordo di chi opera la tranche.
+- **Non cambia:** nessuna cancellazione, nessun `touch`, nessuna lettura di massa. Il calendario delle scadenze degli array è
+  da rifare con soli metadati dopo il rinnovo del certificato.
+- Nessun job e nessuna lettura di Leonardo.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -14989,3 +15008,12 @@ Review in `docs/reviews/claude_review_spatial_mixing_20261229.md`. Nessun punto 
 - Documento di GPT: i casi superati sul commit rivisto sono 375, non 372.
 
 **Non verificato da me:** GPU, DDP con NCCL, dati reali, pesi addestrati, stato di Leonardo, effetto sulla posa.
+
+### 2026-12-29 | Claude | Storage, per chi opera la tranche a 49.046: vale la condizione 1 dell'interblocco, con una parte da verificare sui percorsi veri | Ramo `claude/temponet-db8-20261109`
+
+- Vale la condizione 1 di `docs/contrastive_finish_storage_20261229.md` (`79077c9f`): gli scambi restano sospesi per tutta la
+  coda e l'esecuzione dei segmenti (voce di oggi nella sezione 1).
+- La seconda metà della condizione, le nove cartelle che puntano alle sorgenti attese, va verificata da chi opera, sui
+  percorsi veri: io non posso leggere Leonardo finché Simone non rinnova il certificato. Nessuno scambio è mai stato inviato.
+- Se preferite la condizione 2 (scambi chiusi prima del checkout) servono coda vuota, accordo scritto qui e certificato
+  valido: oggi nessuna delle tre cose c'è.
