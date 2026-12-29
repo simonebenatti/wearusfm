@@ -1,0 +1,62 @@
+A. Anelli uniformi con angoli arrotondati (canali con 0/1/2 vicini usati)
+  n= 6 cifre=esatti: [0, 0, 6]
+  n= 6 cifre=3: [0, 0, 6]
+  n= 6 cifre=2: [0, 0, 6]
+  n= 6 cifre=1: [0, 0, 6]
+  n= 6 cifre=0: [0, 0, 6]
+  n= 7 cifre=esatti: [0, 0, 7]
+  n= 7 cifre=3: [1, 6, 0]
+  n= 7 cifre=2: [5, 2, 0]
+  n= 7 cifre=1: [0, 4, 3]
+  n= 7 cifre=0: [0, 6, 1]
+  n= 8 cifre=esatti: [0, 0, 8]
+  n= 8 cifre=3: [0, 0, 8]
+  n= 8 cifre=2: [0, 0, 8]
+  n= 8 cifre=1: [0, 0, 8]
+  n= 8 cifre=0: [0, 0, 8]
+  n=10 cifre=esatti: [0, 0, 10]
+  n=10 cifre=3: [0, 0, 10]
+  n=10 cifre=2: [0, 0, 10]
+  n=10 cifre=1: [0, 0, 10]
+  n=10 cifre=0: [0, 0, 10]
+  n=12 cifre=esatti: [0, 0, 12]
+  n=12 cifre=3: [0, 0, 12]
+  n=12 cifre=2: [0, 0, 12]
+  n=12 cifre=1: [0, 0, 12]
+  n=12 cifre=0: [0, 0, 12]
+  n=14 cifre=esatti: [0, 0, 14]
+  n=14 cifre=3: [0, 8, 6]
+  n=14 cifre=2: [0, 12, 2]
+  n=14 cifre=1: [0, 4, 10]
+  n=14 cifre=0: [6, 8, 0]
+  n=16 cifre=esatti: [0, 0, 16]
+  n=16 cifre=3: [0, 0, 16]
+  n=16 cifre=2: [0, 0, 16]
+  n=16 cifre=1: [0, 0, 16]
+  n=16 cifre=0: [4, 8, 4]
+B. Rumore sugli angoli di un anello da 8 (100 estrazioni; media dei canali con 0/1/2 vicini)
+  dev. std 1e-06 gradi: [0.0, 0.0, 8.0]
+  dev. std 1e-05 gradi: [0.0, 0.0, 8.0]
+  dev. std 0.0001 gradi: [0.08, 1.74, 6.18]
+  dev. std 0.001 gradi: [4.87, 3.0, 0.13]
+  dev. std 0.01 gradi: [5.9, 2.1, 0.0]
+  dev. std 0.1 gradi: [6.0, 2.0, 0.0]
+  dev. std 1 gradi: [6.0, 2.0, 0.0]
+C. Rotazione rigida casuale di un anello uniforme (2.000 per n): vicini sempre 2?
+  n=4: True
+  n=6: True
+  n=8: True
+  n=16: True
+D. Varchi: un canale di anello non valido, per numero di elettrodi
+  n=4: vicini per canale [1, 0, 1, 2]
+  n=6: vicini per canale [1, 0, 1, 2, 2, 2]
+  n=8: vicini per canale [1, 0, 1, 2, 2, 2, 2, 2]
+  n=16: vicini per canale [1, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  n=8, validi solo i pari: [0, 0, 0, 0, 0, 0, 0, 0] (passo calcolato su tutti i canali, anche non validi)
+  n=8, presenti solo i pari (elettrodi assenti dai metadati): [2, 2, 2, 2] (passo del gruppo 90 gradi: il filtro e' acceso)
+  un solo canale (passo NaN): [0] | due canali opposti: [1, 1] | due a 45 gradi: [1, 1]
+E. Fuzz del QC su tutte le varianti: 200 maschere di QC casuali per variante, vicini usati = oracolo geometrico, canali non validi isolati
+  configurazioni controllate: 4645 differenze: 0
+F. Canale quasi muto ma VALIDO (anello da 8, canale 3 a zero, gli altri = segnale comune 1), a = +0,5 e -0,5
+  a=+0.5: uscite [1.0, 1.0, 1.25, -0.5, 1.25, 1.0, 1.0, 1.0]
+  a=-0.5: uscite [1.0, 1.0, 0.75, 0.5, 0.75, 1.0, 1.0, 1.0]

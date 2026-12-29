@@ -1,0 +1,982 @@
+==============================================================================================================
+GRUPPO segnale  (aree: ordine, maschere)
+--------------------------------------------------------------------------------------------------------------
+REVIEW · area ordine
+SINTESI
+Nessun bloccante in questo perimetro.
+
+ORDINE (codice e tracce): montaggio virtuale, passa-banda e notch, un solo scalare di sessione, target delle ancore, maschera a campioni (solo studente), mixing float32, frontend float64, fe_gain, GELU, proiezione, identità. Il teacher fa lo stesso senza maschera. La scala per canale di Hyser è annullata in lettura. GRABMyo fa eccezione: l'ingest scarta gain e baseline dell'header, quindi se i gain reali differiscono fra canali la differenza x_i - x_j non è fisica. Da controllare sui file .hea prima del lancio.
+
+ATTENUAZIONI: nessun passaggio annulla il filtro. Senza maschera, mixing prima o dopo il frontend coincide (circa 3e-8); con maschera i token visibili differiscono del 2-13%. GELU conserva l'effetto. Il clip è un fattore comune e il gradiente del gain resta molto sopra eps. Il weight decay contrae il gain di 0,81 in 49.046 passi. tanh non limita. Il mixer resta float32 sotto autocast bf16 (CPU). Nessuna finestra su 104.916 simulate col codice del loader ha campioni dopo end. Costo: tempo entro il rumore su CPU, +43 MiB di tensori salvati su 3 finestre.
+
+FAMIGLIA: ragionamento confermato, r in (-1/2, +inf), laplaciana pura irraggiungibile. Il modo comune ha sempre guadagno 1, il contrasto al più 3. A t=0,5 con due vicini il contrasto è il 16% della varianza a rho 0 e il 3% a rho 0,9; la correlazione con la laplaciana è 0,93 e 0,42.
+
+DINAMICA: con gradienti indipendenti fra passi, il 99% dei cammini nulli resta sotto |tanh a| circa 0,035 a 19.618 passi e 0,047 a 49.046. Con rumore autocorrelato 0,9 il limite sale a 0,15-0,20. Un gain sopra soglia indica una spinta coerente, non un beneficio sulla posa. Il gain della griglia non riceve gradiente dalla posa.
+
+[O-1] (consigliato, confidenza media) GRABMyo: gain e baseline per canale scartati, la differenza fra vicini può non essere fisica
+  AFFERMAZIONE: FATTO: l'ingest di GRABMyo salva i codici int16 grezzi senza applicare gain/baseline dell'header WFDB e senza conservarli nel sidecar; il loader divide poi per un solo scalare di sessione. IPOTESI: i gain reali variano fra canali e fra file, come documentato nel repository per Hyser (stesso formato, circa 1,5x fra canali). In quel caso il contrasto sugli anelli di GRABMyo (quota 5,4%) conterrebbe segnale comune spurio. Il difetto precede SPATIAL e vale anche per C0, ma il filtro ne dipende direttamente. Il gain dell'anello è condiviso con emg2pose.
+  PROVA: src/wearusfm/ingest/grabmyo.py:126-136; scripts/ingest_grabmyo.py:62-71,117-121; src/wearusfm/ingest/hyser.py:15-18; docs/formato_processato.md:22. s9_grabmyo_guadagni.out.txt: segnale fisico identico, gain 40000/20000, ampiezze lette in rapporto 2,0; con deviazione del log-guadagno 0,3 e rho 0,9 l'errore vale 0,79 della varianza del contrasto vero.
+  CORREZIONE: Prima del lancio leggere in sola lettura un campione di header .hea e tabulare il rapporto fra gain dei canali vicini e fra prove. Se varia: correggere le unità in un passaggio separato e uguale per i due bracci, oppure escludere GRABMyo dal mixing, dichiarandolo.
+
+[O-2] (consigliato, confidenza alta) Il gain finale va letto contro il rumore dell'ottimizzatore, e il training non lo registra
+  AFFERMAZIONE: Con gradiente nullo e indipendente fra passi, |tanh(a)| ha 95% e 99% a circa 0,025 e 0,034 a 19.618 passi, 0,035 e 0,047 a 49.046. Con autocorrelazione 0,9 il 99% sale a 0,15 e 0,20. Il candidato non aggiunge in run.py la registrazione del gain o del suo gradiente, quindi l'autocorrelazione reale non sarebbe misurabile e la traiettoria si leggerebbe solo dai checkpoint conservati.
+  PROVA: s7_dinamica.py e s7_dinamica.out.txt (2.000 cammini per caso, schedule da run._lr_at, equazioni uguali a torch AdamW entro 1,5e-18); diff di training/run.py fra base e candidato: solo due righe in config_to_dict (312-313).
+  CORREZIONE: Registrare a ogni passo i due gain e i loro gradienti prima del clip. Fissare prima dei risultati la soglia di lettura (almeno 0,05 a 49.046 passi, da alzare con l'autocorrelazione osservata) e non usare il gain come prova di efficacia.
+
+[O-3] (consigliato, confidenza alta) La derivazione laplaciana pura non è raggiungibile: un esito nullo non la esclude
+  AFFERMAZIONE: y=(1+t)x-t m con t in (-1,1) dà r=-t/(1+t) in (-1/2,+inf); r=-1 è impossibile. Il modo comune passa sempre con guadagno 1 e il modo più contrastato arriva al più a 3. Con rho 0,6 e due vicini, a t=0,5 il contrasto è il 9,7% della varianza e la correlazione con x-m è 0,73 (0,52 senza filtro); a rho 0,9 sono 3,3% e 0,42. Per t<-0,5 il modo alternato cambia segno. Il filtro cambia anche l'ampiezza: varianza x1,55 a rho 0,6, t 0,5.
+  PROVA: src/wearusfm/model/spatial_mixing.py:36-40; s6_famiglia.out.txt (simulazione e formula concordi)
+  CORREZIONE: Dichiarare nel protocollo che si prova un'accentuazione limitata del contrasto e non la derivazione differenziale: un risultato nullo non chiude la seconda. Non serve cambiare il filtro per questo confronto.
+
+[O-4] (consigliato, confidenza alta) Il gain della griglia non riceve gradiente dalla posa
+  AFFERMAZIONE: I target di posa esistono solo per emg2pose, che è un anello. Il gain della griglia si allena quindi solo con le ancore (peso 0,2). Un beneficio sulla posa può passare direttamente solo dal gain dell'anello; quello della griglia agisce al più in modo indiretto, attraverso i pesi condivisi.
+  PROVA: src/wearusfm/data/pretraining_loader.py:435-437,649-650; s5_costo_gradientetesta.out.txt: gradiente del termine di posa [0,0345; 0,0], delle ancore [0,0048; 0,0075]
+  CORREZIONE: Dichiararlo nel protocollo e leggere i due gain separatamente. Il gain della griglia non va interpretato come preferenza utile alla posa.
+
+[O-5] (ipotesi_futura, confidenza media) Filtro spaziale distinto per kernel temporale
+  AFFERMAZIONE: Poiché il frontend è lineare, il mixing attuale equivale a un mixing sulle 64 uscite del banco prima di GELU con lo stesso coefficiente per tutte. Coefficienti distinti per kernel darebbero un filtro spaziale dipendente dalla frequenza, e un ramo x-m separato renderebbe raggiungibile la laplaciana. Con maschere la disponibilità andrebbe ridefinita per token.
+  PROVA: s2_linearita.out.txt: scarto 2,5e-8 - 3,6e-8 senza maschera; 2-13% sui token visibili con maschera
+  CORREZIONE: Solo come esperimento successivo, dopo la lettura di questo confronto.
+
+[O-6] (nota_positiva, confidenza alta) Ordine delle operazioni corretto e uguale per studente e teacher
+  AFFERMAZIONE: Lo studente azzera i campioni nascosti prima del mixing e del frontend; il teacher usa lo stesso percorso senza maschera. I target delle ancore sono calcolati a monte, sul segnale originale.
+  PROVA: src/wearusfm/model/fm.py:215-239; src/wearusfm/training/jepa.py:428,438; src/wearusfm/model/patch_tokens.py:73-82; src/wearusfm/data/pretraining_loader.py:616-641; s1_ordine.out.txt
+
+[O-7] (nota_positiva, confidenza alta) Normalizzazione con un solo scalare per sessione
+  AFFERMAZIONE: La scala è un unico float per sessione (o per derivazione bipolare). int16_scale per canale (Hyser) è invertita in lettura e quindi non altera le differenze fra canali. Resta l'eccezione di GRABMyo (O-1).
+  PROVA: src/wearusfm/data/pretraining_loader.py:202-207,244-275,499-508,618; src/wearusfm/data/processed.py:43-49; src/wearusfm/ingest/hyser.py:180-189
+
+[O-8] (nota_positiva, confidenza alta) Frontend, fe_gain, GELU e proiezione non attenuano il contributo
+  AFFERMAZIONE: Con rho 0,6 e t 0,3 la variazione relativa è 0,234 sul segnale, 0,235 dopo il frontend, 0,241 dopo GELU e 0,238 dopo la proiezione. Scende a 0,133 sommando l'identità di canale e a 0,053 sui latenti. Misura all'inizializzazione. Scambiare mixing e GELU cambia il risultato del 21-23% a t 0,5, quindi la posizione prima di GELU conta.
+  PROVA: s3_attenuazione.out.txt; s2_linearita.out.txt
+
+[O-9] (nota_positiva, confidenza alta) Clip, eps, weight decay, tanh e autocast non bloccano il gain
+  AFFERMAZIONE: Nel C0 storico il clip agisce in 576 passi su 576 (norma mediana 6,48), ma è un fattore comune che Adam riassorbe quasi del tutto; il gradiente del gain dopo il clip è circa 2e-4 contro eps 1e-8. Contrazione cumulata del weight decay: 0,911 a 19.618 passi e 0,806 a 49.046. Con gradiente concorde t=0,5 si raggiunge al passo 6.551. Sotto autocast bf16 su CPU il mixer resta float32 e identico bit per bit.
+  PROVA: s8_gradnorm_c0.out.txt; s5_costo_gradienteSPATIAL.out.txt; s7_dinamica.out.txt; s1_ordine.out.txt; src/wearusfm/training/run.py:883-892,1451,1750
+
+[O-10] (nota_positiva, confidenza alta) Il resto finale non mescolato non si presenta nel training
+  AFFERMAZIONE: Il loader taglia ogni finestra a un numero intero di patch con la stessa formula di encode. Su 104.916 finestre simulate a 200, 1000, 1111, 1926, 2000, 2048 e 5120 Hz nessuna ha campioni dopo end. Una finestra arbitraria fuori dal loader può averne (20 ms per 11.790 campioni a 2 kHz).
+  PROVA: src/wearusfm/data/pretraining_loader.py:340-356; src/wearusfm/model/fm.py:215-231; s4_resto.out.txt
+
+[O-11] (nota_positiva, confidenza media) Sovraccosto contenuto
+  AFFERMAZIONE: Sul 30M con tre finestre sintetiche la differenza di tempo fra C0 e SPATIAL è sotto il rumore della macchina. I tensori salvati nel tokenizer passano da 244,8 a 288,1 MiB. DEDUZIONE: quasi tutto l'aumento sono i pesi del kernel in float64, circa 49 MB per una finestra di 4 s a 2 kHz, quindi circa 1,6 GB per 32 finestre sullo stesso processo.
+  PROVA: s5_costo_gradienteC0.out.txt; s5_costo_gradienteSPATIAL.out.txt
+  CORREZIONE: Misurare picco di memoria e secondi per passo nel collaudo GPU già previsto.
+
+VERIFICHE ESEGUITE
+  - Ordine delle chiamate e dtype in encode, studente e teacher, con e senza autocast bf16 | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s1_ordine.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s1_ordine.out.txt | esito: Ordine confermato; mixer float32 identico bit per bit sotto autocast CPU; frontend float64
+  - Mixing prima o dopo il frontend, con e senza maschera, e scambio con GELU | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s2_linearita.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s2_linearita.out.txt | esito: Uguali entro 3,6e-8 senza maschera; 2-13% di differenza sui token visibili con maschera
+  - Propagazione della modifica dal segnale ai latenti sul 30M inizializzato | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s3_attenuazione.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s3_attenuazione.out.txt | esito: Nessun annullamento fino alla proiezione; diluizione con identità e a valle
+  - Resto finale con le finestre costruite da window_at a sette frequenze | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s4_resto.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s4_resto.out.txt | esito: 0 casi su 104.916
+  - Costo di C0 (argomento C0), 30M, jepa_losses completa | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s5_costo_gradiente.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s5_costo_gradienteC0.out.txt | esito: Forward 11,4-13,2 s, backward 11,5-13,8 s, 244,8 MiB salvati nel tokenizer
+  - Costo di SPATIAL a gain 0 (argomento SPATIAL) | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s5_costo_gradiente.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s5_costo_gradienteSPATIAL.out.txt | esito: Stessa loss di C0; forward 9,4-11,8 s, backward 11,5-13,2 s, 288,1 MiB; gradiente del gain [0,0048; 0,0075]
+  - Gradiente del gain per termine con testa di posa non nulla (argomento testa) | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s5_costo_gradiente.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s5_costo_gradientetesta.out.txt | esito: Posa [0,0345; 0]; ancore [0,0048; 0,0075]
+  - Famiglia raggiungibile, quote di varianza e correlazione con la laplaciana | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s6_famiglia.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s6_famiglia.out.txt | esito: Ragionamento confermato; formula e simulazione concordi
+  - Weight decay cumulato e cammino nullo del gain con schedule vera | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s7_dinamica.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s7_dinamica.out.txt | esito: Contrazione 0,806; 99% nullo circa 0,047 a 49.046 passi, fino a 0,20 con autocorrelazione 0,9
+  - Norma del gradiente nelle metriche versionate del benchmark C0 del 21/11 (calcolo in riga, senza script salvato) | script:  | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s8_gradnorm_c0.out.txt | esito: 576 passi, mediana 6,48, tutti sopra la soglia di clip 1
+  - Guadagni per canale ignorati nell'ingest di GRABMyo ed effetto sul contrasto, su file WFDB sintetico | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s9_grabmyo_guadagni.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/s9_grabmyo_guadagni.out.txt | esito: Codici letti in rapporto 2,0 per un segnale fisico identico
+NON VERIFICATO
+  - Se i gain negli header reali di GRABMyo differiscono fra canali o fra prove: i file .hea non sono sul Mac.
+  - Se i file sorgente degli altri dataset contengono già una normalizzazione per canale fatta dal fornitore.
+  - Autocast bf16, memoria, secondi per passo e DDP su GPU: le prove sono solo su CPU.
+  - Autocorrelazione reale del gradiente del gain fra passi, da cui dipende la soglia (0,05 oppure 0,15-0,20).
+  - Attenuazione e gradiente del gain su pesi allenati: le misure sono all'inizializzazione.
+  - Correlazione reale fra elettrodi vicini nei dataset: i valori di rho sono ipotetici.
+  - Se gli strumenti di valutazione usano finestre con un resto finale: verificato solo il loader del training.
+  - Le norme del gradiente di C0 oltre i primi 576 passi.
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/ordine/RAPPORTO.md
+
+--------------------------------------------------------------------------------------------------------------
+REVIEW · area maschere
+SINTESI
+Nessun rilievo bloccante su maschere e fughe.
+
+Fuga: con gain 0,7 il gradiente sui campioni nascosti è zero esatto. Le uscite restano uguali bit per bit con rumore x1000 o NaN sui nascosti (40/40 batch anello + griglia, cinque frequenze, con e senza resto finale e canali QC non validi). Il controllo positivo, col filtro prima della maschera, fallisce come deve.
+
+Differenza training/valutazione: in training il 46% dei token visibili di emg2pose è filtrato con meno vicini che in valutazione (6% nessuno, 40% uno, 54% due). Sull'anello da 8 è il 69%, sulle griglie il 59-62%. Su sintetici lo scarto RMS dei campioni visibili è 0,02-0,05 a tanh(a)=0,1, 0,07-0,12 a 0,3 e 0,14-0,22 a 0,7. C0 ha già 0,19-0,215 alle uscite del banco, per gli zeri della maschera: il filtro allarga uno scarto esistente. Gli strumenti di posa leggono ingressi completi (teacher/EMA nelle valutazioni a 19.618 e lunga, studente in pose_slot_extract). Il pannello di run.py legge lo studente mascherato.
+
+Incentivi: la posa dà gradiente zero al gain delle griglie, mosso solo dalle ancore. In un modello giocattolo le ancore da sole portano il gain dell'anello a 0,30-0,34, e una pura scala d'ampiezza cresce a 0,13-0,25. Un gain diverso da zero non prova quindi che il contrasto serva alla posa.
+
+Bordi: il filtro introduce gradini nei canali sempre visibili, assenti in C0 e più piccoli dei suoi bordi propri.
+
+Alternative: il denominatore fisso (vicini validi della geometria) lascia identica la valutazione e riduce lo scarto del 9-20% sull'anello e dello 0-11% sulla griglia. «Solo con tutti i vicini» lo aumenta. Se si vuole il denominatore fisso, va deciso prima di congelare il braccio. Effetto sul MAE reale: non verificato.
+
+[M-1] (nota_positiva, confidenza alta) Nessuna fuga dai campioni nascosti con il filtro attivo
+  AFFERMAZIONE: FATTO: z e local dello studente non dipendono dai campioni nascosti, né z dai canali QC non validi, anche con un vicino nascosto, a 200/1000/2000/2048/1111 Hz e con resto finale incompleto.
+  PROVA: src/wearusfm/model/fm.py:223-229 e spatial_mixing.py:33; b_fuga.out.txt: 40 batch, 1.017.940 campioni nascosti, 495.247 visibili con vicino nascosto, gradiente massimo 0, uscite identiche 40/40 con rumore x1000 e 40/40 con NaN; b2_controlli.out.txt: gain -0,7 12/12; controllo positivo gradiente 2,19 e 0/8 identiche
+
+[M-2] (nota_positiva, confidenza alta) Contesto temporale invariato; di nuovo c'è solo il vicino visibile
+  AFFERMAZIONE: FATTO: C0 guarda già fino a 137,5 ms oltre la patch. Col filtro il token dipende anche dai due canali adiacenti sullo stesso intervallo, solo dai loro campioni visibili. Il resto finale di un canale nascosto ha gradiente zero, e il loader non produce resto.
+  PROVA: b2_controlli.out.txt: gain 0 dipende dal canale [1], gain 0,7 da [0, 1, 2], entrambi da -137 a 125 ms, gradiente sui nascosti 0; pretraining_loader.py:347
+
+[M-3] (consigliato, confidenza alta) Operatore diverso fra training e valutazione su circa metà dei token visibili
+  AFFERMAZIONE: FATTO: tutti i vicini sono disponibili sul 54,0% dei token visibili di emg2pose, 55,5% di emg2qwerty, 31,0% dell'anello da 8, 40,7% di hyser, 38,1% di csl_hdemg, 37,8% della 4x4 a passo 1; in valutazione sempre 100%. Su sintetici a tanh(a)=0,3 lo scarto RMS dei campioni visibili è 0,069-0,118. DEDUZIONE: l'operatore di valutazione è comunque ben rappresentato nel training e C0 ha già uno scarto mascherato/completo, quindi il punto non ferma il lancio ma va misurato.
+  PROVA: a_vicini.out.txt (2.000-3.000 maschere per layout); c_scarto.out.txt: campioni diversi 0,448 anello e 0,613 griglia; uscite del banco, anello corr 0,7: C0 0,215, candidato 0,234 a 0,3 e 0,285 a 0,7
+  CORREZIONE: Mettere nel protocollo una lettura diagnostica sullo stesso checkpoint, a costo di sola inferenza: errore di posa a ingresso completo e mascherato, per C0 e SPATIAL, e SPATIAL con gain forzato a zero. Le tabelle di a_vicini coprono per sintesi il conteggio dei vicini chiesto dal punto 1 del documento di GPT; manca quello sui dati veri.
+
+[M-4] (consigliato, confidenza media) Denominatore fisso: stessa valutazione, scarto minore
+  AFFERMAZIONE: FATTO su sintetici: dividendo per i vicini validi della geometria invece che per quelli disponibili sotto maschera, il filtro a ingresso completo resta identico e lo scarto scende sull'anello da 0,094 a 0,076 (corr 0,7) e da 0,118 a 0,107 (corr 0,3); sulla griglia da 0,069 a 0,062 e da 0,087 a 0,087 (nessun guadagno), tutto a tanh(a)=0,3. Contro: contrasto attenuato quando manca un vicino.
+  PROVA: c_scarto.py, varianti 'cand' e 'fisso'; c_scarto.out.txt; riga interessata: src/wearusfm/model/spatial_mixing.py:36
+  CORREZIONE: Scelta da fare prima di congelare il braccio: usare come denominatore il numero di vicini validi (geometria e QC), oppure dichiarare che si tiene la media sui disponibili. Il guadagno è modesto: non è una condizione per il lancio. Se si cambia, rifare test di fuga e impronta.
+
+[M-5] (consigliato, confidenza alta) Il gain delle griglie non riceve gradiente dalla posa
+  AFFERMAZIONE: FATTO: la posa esiste solo per emg2pose (anello) e i campioni impacchettati non si mescolano, quindi il coefficiente delle griglie è mosso solo dalle ancore (peso 0,2). DEDUZIONE: può toccare il MAE della posa solo in modo indiretto, tramite i pesi condivisi.
+  PROVA: d_griglia_posa.out.txt: gradiente della posa [-0,0690, 0,0], delle ancore [-0,0028, -0,0046]; src/wearusfm/data/pose_targets.py:127-132; src/wearusfm/training/jepa.py:556
+  CORREZIONE: Dichiararlo nel protocollo e leggere i due coefficienti separatamente: un gain delle griglie diverso da zero non è un'evidenza sulla posa.
+
+[M-6] (consigliato, confidenza media) Un gain diverso da zero non prova l'utilità del contrasto per la posa
+  AFFERMAZIONE: GIOCATTOLO (dim 32, 650 passi, 3 semi, lr del gain aumentato): le ancore da sole portano tanh(gain) dell'anello a 0,30-0,34, la posa sola a 0,23-0,35, la ricetta a 0,38-0,62. Una pura scala d'ampiezza al posto del contrasto cresce a 0,13-0,25. L'errore di posa a ingresso completo non distingue SPATIAL (1,349-1,369) da C0 (1,332-1,417).
+  PROVA: d_ancore.out.txt, d_posa.out.txt, d_ricetta.out.txt, d_scala.out.txt, d_c0.out.txt
+  CORREZIONE: Non usare il valore del gain come criterio di successo. Registrare nel log i due gain e il rapporto RMS uscita/ingresso: nel trainer del candidato non risulta una registrazione dedicata (grep di 'spatial_mix' in src e scripts).
+
+[M-7] (consigliato, confidenza alta) Il pannello della posa e la valutazione misurano operatori diversi
+  AFFERMAZIONE: FATTO: il pannello durante il training usa lo studente su ingresso mascherato. Le valutazioni a 19.618 e lunga usano il teacher (EMA) a ingresso completo, pose_slot_extract lo studente a ingresso completo. Con SPATIAL il pannello vede quindi il filtro con vicini mancanti, la valutazione mai.
+  PROVA: src/wearusfm/training/run.py:1103; scripts/release/eval19618_extract.py:130,221; src/wearusfm/harness/pose_eval.py:170; scripts/consolidation_long_pose.py:34; scripts/pose_slot_extract.py:311; src/wearusfm/harness/fm_features.py:208
+  CORREZIONE: Fissare nel protocollo che la metrica primaria è il teacher a ingresso completo e che il pannello è solo descrittivo.
+
+[M-8] (ipotesi_futura, confidenza alta) Gradini nuovi ai bordi delle maschere dei vicini
+  AFFERMAZIONE: FATTO su sintetici: quando un vicino entra o esce, il segnale filtrato del canale visibile ha un gradino RMS di 0,154 (uno/due vicini) o 0,236 (zero/uno) a tanh(a)=0,3 e corr 0,7; a 0,7 è 0,358 e 0,550. In C0 i canali sempre visibili non hanno gradini, ma i bordi propri valgono 1,0. Il 27,6% dei token visibili di emg2pose ha un cambio d'operatore entro 2 patch; il 20,4% ha solo quello. In valutazione i gradini non esistono.
+  PROVA: e_bordi.out.txt: energia sopra 600 Hz da 2,4e-9 a 1,7e-5 (0,3) e 7,3e-5 (0,7), contro 5,9e-4 dei bordi propri di C0; a_vicini.out.txt
+  CORREZIONE: Nessuna azione prima del lancio. Il filtro sulle 64 uscite lineari prima di GELU eliminerebbe i cambi dentro il token ed è uguale a ingresso completo (3e-15), ma nel prototipo non riduce lo scarto complessivo (0,247 contro 0,234).
+
+[M-9] (nota_positiva, confidenza alta) Sconsigliata la variante «solo con tutti i vicini»
+  AFFERMAZIONE: FATTO su sintetici: la variante aumenta lo scarto rispetto al candidato, da 0,094 a 0,107 sull'anello e da 0,069 a 0,116 sulla griglia (tanh(a)=0,3, corr 0,7). Sulla 4x4 a passo 1 agirebbe solo sul 38% dei token visibili. La scelta di GPT di usare i vicini disponibili è migliore.
+  PROVA: c_scarto.out.txt, variante 'tutti'; a_vicini.out.txt
+
+VERIFICHE ESEGUITE
+  - Distribuzione dei vicini disponibili sui token visibili, 8 layout, generatore vero, 2.000-3.000 maschere ciascuno, 40-160 patch | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/a_vicini.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/a_vicini.out.txt | esito: Tutti i vicini sul 31-56% dei token visibili; passo 2 = identità
+  - Fuga con gain 0,7: gradiente, rumore x1000, NaN | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/b_fuga.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/b_fuga.out.txt | esito: Superata 40/40, gradiente zero esatto. Processo fermato dal limite di 290 s dopo questo blocco
+  - Fuga con gain -0,7, controllo positivo, supporto temporale, resto finale | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/b2_controlli.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/b2_controlli.out.txt | esito: 12/12 superati; il controllo positivo fallisce come atteso (0/8)
+  - Scarto mascherato/completo su campioni e uscite del banco, con le varianti alternative | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/c_scarto.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/c_scarto.out.txt | esito: Scarto 0,024-0,216 secondo guadagno, correlazione e topologia; denominatore fisso uguale o migliore, «tutti i vicini» peggiore
+  - Gradiente della posa e delle ancore sui due gain in un batch misto | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_griglia_posa.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_griglia_posa.out.txt | esito: Posa zero esatto sulle griglie; ancore non nulle su entrambi
+  - Training giocattolo con ancore sole (modulo comune d_incentivi.py) | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_ancore.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_ancore.out.txt | esito: tanh(gain) finale 0,30-0,34 su 3 semi
+  - Training giocattolo con posa sola | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_posa.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_posa.out.txt | esito: tanh(gain) finale 0,23-0,35 su 3 semi
+  - Training giocattolo con i pesi della ricetta | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_ricetta.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_ricetta.out.txt | esito: tanh(gain) finale 0,38-0,62; posa a ingresso completo 1,349-1,369
+  - Training giocattolo senza filtro (C0) | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_c0.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_c0.out.txt | esito: Posa a ingresso completo 1,332-1,417: non distinguibile da SPATIAL
+  - Controllo giocattolo: pura scala d'ampiezza al posto del contrasto | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_scala.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/d_scala.out.txt | esito: Il parametro cresce comunque a 0,13-0,25
+  - Gradini ai bordi di maschera ed energia fuori banda | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/e_bordi.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/e_bordi.out.txt | esito: Gradini nuovi nei canali sempre visibili, più piccoli dei bordi propri di C0
+NON VERIFICATO
+  - Correlazione vera fra elettrodi vicini nei dataset: 0,3 e 0,7 sono valori sintetici assegnati dal compito.
+  - Valore finale dei due gain con la ricetta vera a 49.046 passi, ed effetto del filtro o delle varianti sul MAE della posa: servono dati e training reali.
+  - Il modello giocattolo usa dim 32, 400 Hz, 650 passi, banco temporale fisso e lr del gain 5e-3 senza weight decay: indica possibili spinte, non prevede il risultato del 30M. Il giocattolo è stato fatto solo sull'anello.
+  - Tabelle dei vicini calcolate con tutti i canali QC validi e lunghezze di finestra uniformi fra 40 e 160 patch, non con la distribuzione vera del loader; fra le fasce di lunghezza la quota cambia al più di 1,2 punti.
+  - Assenza di fuga nelle varianti alternative: dedotta dalla costruzione, il test è stato fatto solo sul candidato.
+  - Fuga su GPU, con autocast bf16, con gradient checkpointing o DDP: provata solo su CPU in FP32, con modello piccolo.
+  - Con gain -0,7 le frequenze 2000 e 2048 Hz non sono state provate (coperte solo con gain 0,7).
+  - L'assenza di una registrazione dedicata del gain nel log è dedotta da una ricerca testuale, non da un'esecuzione del trainer.
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/maschere/RAPPORTO.md
+
+--------------------------------------------------------------------------------------------------------------
+VERIFICA AVVERSARIA · gruppo segnale
+[O-1] area ordine → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Il codice dice quello che è citato: load_dat restituisce i codici int16 grezzi e il sidecar non conserva i guadagni. Due punti vanno corretti. La baseline non conta, perché il passa-banda 20-450 Hz toglie la costante. L'errore 0,79 vale per una deviazione del log-guadagno di 0,3, cioè un max/min mediano di 2,3 su 8 canali: è più del fattore 1,5 documentato per Hyser. Che i guadagni reali di GRABMyo varino resta un'IPOTESI.
+  PROVA: src/wearusfm/ingest/grabmyo.py:126-136; scripts/ingest_grabmyo.py:117-121; rifatto_s9_grabmyo_guadagni.out.txt identico; v1_indip.out.txt [D]: scarto 0,0 con baseline +5000; v3_guadagni.out.txt: fattore 1,5 uniforme in log 0,027 (rho 0,6) e 0,125 (rho 0,9), due valori estremi 0,094 e 0,428, sd 0,3 0,216 e 0,901
+  RISCRITTURA: L'ingest di GRABMyo scarta il guadagno per canale; la baseline è irrilevante dopo il passa-banda. Se i guadagni reali variassero quanto in Hyser (circa 1,5x), l'errore sul contrasto sarebbe circa 0,03-0,13 della varianza vera, fino a 0,43 nel caso di due soli valori estremi. Il valore 0,79 richiede differenze di circa 2,3x. Conviene leggere un campione di header .hea prima del lancio.
+
+[O-2] area ordine → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Ho rifatto il cammino nullo con torch.optim.AdamW vero e semi diversi: i percentili coincidono. In run.py l'unica modifica è in config_to_dict e il gain non viene registrato. Esiste solo la norma aggregata shared_grad_* ogni 500 passi, che include il tokenizer ma non isola il gain. La soglia va fissata sull'autocorrelazione osservata.
+  PROVA: v2_nullo.out.txt: 99% = 0,0346 (19.618) e 0,0462 (49.046) senza autocorrelazione, 0,0589 e 0,0797 con 0,5, 0,1449 e 0,1982 con 0,9; rifatto_s7_dinamica.out.txt identico; src/wearusfm/training/run.py:312-313, 714-732
+
+[O-3] area ordine → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: L'algebra è corretta: r=-1 è impossibile e H(k)=1+t(1-cos), con 3 come estremo superiore non raggiunto. Tutti i numeri corrispondono all'uscita. È una precisazione per il protocollo e riguarda il filtro, non ciò che gli strati successivi possono combinare.
+  PROVA: src/wearusfm/model/spatial_mixing.py:36-40; rifatto_s6_famiglia.out.txt identico: rho 0,6 t 0,5 quota 0,0970, corr 0,726, varianza 1,551; rho 0,9 quota 0,0330, corr 0,424
+
+[O-4] area ordine → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: PoseStore si applica solo a emg2pose, che è un anello, e JEPA e contrastiva hanno peso effettivo zero nel braccio C0. Il valore 0,0345 dipende dalla testa di posa inizializzata a caso nello script: conta lo zero sulla griglia, non il rapporto fra posa e ancore. È lo stesso rilievo di M-5 e va riportato una volta sola.
+  PROVA: src/wearusfm/data/pose_targets.py:68-69; rifatto_s5_testa.out.txt: posa [0,03448; 0,0], ancore [0,00475; 0,00746]
+
+[O-5] area ordine → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: L'equivalenza a ingresso completo e la differenza con maschera si riproducono. L'utilità dei coefficienti per kernel resta un'ipotesi non provata.
+  PROVA: rifatto_s2_linearita.out.txt identico: da 2,5e-8 a 3,6e-8 senza maschera; da 0,019 a 0,133 sui token visibili
+
+[O-6] area ordine → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Le righe citate contengono le chiamate descritte e la traccia rieseguita è identica.
+  PROVA: src/wearusfm/model/fm.py:215-239; src/wearusfm/training/jepa.py:428,438; src/wearusfm/data/pretraining_loader.py:618,641; rifatto_s1_ordine.out.txt
+
+[O-7] area ordine → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: La scala è un solo float per chiave di sessione o derivazione. Hyser è l'unico ingest che scrive int16_scale come lista, e la lettura la divide canale per canale.
+  PROVA: src/wearusfm/data/pretraining_loader.py:202-207,244-275,499-508,618; src/wearusfm/ingest/hyser.py:180,203
+
+[O-8] area ordine → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: I numeri si riproducono. Il 21-23% vale per t=+0,5; a t=-0,5 lo scambio con GELU cambia il risultato del 17-18%. Le misure sono all'inizializzazione.
+  PROVA: rifatto_s3_attenuazione.out.txt identico: 0,2339 / 0,2348 / 0,2411 / 0,2384 / 0,1326 / 0,0529; rifatto_s2_linearita.out.txt
+
+[O-9] area ordine → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Ho riletto le metriche del benchmark C0 e rieseguito la dinamica e il gradiente. L'assorbimento del clip da parte di Adam è una DEDUZIONE, e il gradiente di 2e-4 viene da tre finestre sintetiche all'inizializzazione.
+  PROVA: metrics.jsonl del benchmark C0 del 21/11: 576 passi, min 3,07, mediana 6,48, max 32,46, tutti sopra 1; rifatto_s5_SPATIAL.out.txt: clip 0,0332 per gradiente 0,00475 e 0,00746; rifatto_s7_dinamica.out.txt; src/wearusfm/training/run.py:883-892,1451,1750
+
+[O-10] area ordine → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: L'uscita si riproduce. Una prova indipendente, con altri semi e due frequenze in più, non trova casi con resto.
+  PROVA: rifatto_s4_resto.out.txt identico: 0 su 104.916; v1_indip.out.txt [E]: 0 su 33.706 finestre
+
+[O-11] area ordine → PARZIALE (gravità proposta: nota_positiva)
+  MOTIVO: I tensori salvati (244,8 e 288,1 MiB) e i circa 50 MB per finestra di 4 s sono giusti. La stima di 1,6 GB vale per 32 finestre su un solo processo, ma il batch 32 è globale. Con 4 processi sono 8 finestre per GPU, circa 0,4 GB.
+  PROVA: rifatto_s5_C0.out.txt e rifatto_s5_SPATIAL.out.txt: forward medio 6,40 e 6,43 s, backward 7,06 e 7,21 s; v1_indip.out.txt [F]: +50,8 MB a 2000 Hz e +52,1 MB a 2048 Hz per finestra; src/wearusfm/training/run.py:1246,1305
+  RISCRITTURA: Su CPU, a macchina meno carica, SPATIAL costa circa +0,5% di forward e +2% di backward. DEDUZIONE: con batch globale 32 su 4 processi, la memoria aggiuntiva è circa 0,4 GB per GPU se le finestre durano tutte 4 s. Va misurata nel collaudo GPU.
+
+[M-1] area maschere → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Una prova indipendente su emg2pose e GRABMyo, con valori nascosti intorno a 1e4 e gain +0,7 e -0,7, dà posa, z e local identici bit per bit. Copre anche 2000 e 2048 Hz con gain negativo, che il revisore non aveva provato. Non ho rieseguito b_fuga.py; b2_controlli.py è identico.
+  PROVA: v1_indip.out.txt [A]: 12/12 identiche, controllo di sensibilità 12/12; rifatto_b2_controlli.out.txt; src/wearusfm/model/fm.py:223-229; src/wearusfm/model/spatial_mixing.py:33
+
+[M-2] area maschere → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Il supporto di 137,5 ms per lato segue dal codice: 100 ms di contesto più 37,5 ms di mezza finestra. La prova sul supporto si riproduce. I due canali adiacenti valgono per l'anello; sulla griglia sono fino a quattro.
+  PROVA: src/wearusfm/model/frontend.py (reach = context_s + lead_s); rifatto_b2_controlli.out.txt identico; src/wearusfm/data/pretraining_loader.py:347
+
+[M-3] area maschere → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Le quote si riproducono contando i vicini direttamente dal mixer, e gli scarti riportati sono quelli dell'uscita. Due correzioni: in valutazione il 100% vale solo se i vicini sono QC validi, e l'intervallo 0,069-0,118 riguarda solo il guadagno positivo. A -0,3 lo scarto è 0,082-0,177.
+  PROVA: v1_indip.out.txt [B]: emg2pose 0,542, emg2qwerty 0,553, csl 0,384, GRABMyo 0,321; rifatto_c_scarto.out.txt identico; src/wearusfm/harness/pose_eval.py:160-170 passa layout.qc_valid
+  RISCRITTURA: Con tutti i canali QC validi, l'operatore completo si applica al 54% dei token visibili di emg2pose in training e al 100% in valutazione. Lo scarto RMS sui campioni visibili è 0,069-0,118 a tanh(a)=+0,3 e 0,082-0,177 a -0,3. Il punto non ferma il lancio, ma va misurato sullo stesso checkpoint.
+
+[M-4] area maschere → PARZIALE (gravità proposta: ipotesi_futura)
+  MOTIVO: I numeri sui campioni sono corretti, ma il vantaggio quasi scompare dove il modello legge. Sulle uscite del banco e sui token dopo GELU dominano gli zeri della maschera, già presenti in C0. La gravità consigliato è gonfiata.
+  PROVA: rifatto_c_scarto.out.txt: uscite del banco, anello corr 0,7, t 0,3: 0,234 contro 0,227; griglia 0,201 contro 0,198; v1_indip.out.txt [C]: riduzione sui token dopo GELU 0,1%-7,1%, a |t|=0,3 1,4%-4,0%
+  RISCRITTURA: Il denominatore fisso (vicini validi per geometria e QC) lascia identica la valutazione e riduce lo scarto fino al 21% sui campioni, ma solo dello 0,1-7,1% sui token dopo GELU dell'anello. Non giustifica una modifica del candidato prima del lancio: basta dichiarare che si usa la media sui disponibili.
+
+[M-5] area maschere → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Lo script rieseguito è identico e lo zero segue dal codice: la posa esiste solo per emg2pose e i campioni non si mescolano. È lo stesso rilievo di O-4.
+  PROVA: rifatto_d_griglia_posa.out.txt: posa [-0,0690; 0,0], ancore [-0,0028; -0,0046]; src/wearusfm/data/pose_targets.py:127-132; src/wearusfm/training/jepa.py:556
+
+[M-6] area maschere → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: La conclusione regge e i numeri corrispondono. Manca però un fatto delle stesse uscite: con la ricetta il contrasto cresce più della sola scala, quindi l'effetto d'ampiezza non spiega tutto. Resta un giocattolo con 3 semi e lr del gain 2,5 volte quello degli altri pesi.
+  PROVA: rifatto_d_scala.out.txt e rifatto_d_c0.out.txt identici; rifatto_d_ricetta.out.txt diverso solo nei secondi: contrasto 0,615 / 0,531 / 0,375, scala 0,237 / 0,239 / 0,222; posa a ingresso completo SPATIAL 1,349-1,369, C0 1,332-1,417. d_ancore e d_posa solo riletti
+  RISCRITTURA: Nel giocattolo il gain cresce anche con le sole ancore (0,30-0,34) e anche una pura scala cresce (0,13-0,25). Con la ricetta il contrasto cresce più della scala (0,38-0,62 contro 0,22-0,24), senza un vantaggio distinguibile sulla posa. Un gain non nullo non basta quindi come prova di utilità.
+
+[M-7] area maschere → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Tutte le righe citate dicono quello che è riportato: il pannello usa lo studente mascherato, le valutazioni passano None come maschera. È troppo forte il «mai»: un canale scartato dal QC manca come vicino anche in valutazione.
+  PROVA: src/wearusfm/training/run.py:1103; src/wearusfm/harness/pose_eval.py:170; scripts/release/eval19618_extract.py:130,221; scripts/consolidation_long_pose.py:34; scripts/pose_slot_extract.py:311; src/wearusfm/model/fm.py:223
+  RISCRITTURA: Il pannello applica il filtro con vicini nascosti dalla maschera. Nelle valutazioni a ingresso completo un vicino manca solo se è scartato dal QC. Il pannello va trattato come descrittivo e la metrica primaria va fissata sul teacher a ingresso completo.
+
+[M-8] area maschere → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: Lo script rieseguito è identico e i valori corrispondono. Le quote 27,6% e 20,4% le ho controllate solo contro l'uscita salvata.
+  PROVA: rifatto_e_bordi.out.txt: 0,154 e 0,236 a t 0,3, 0,358 e 0,550 a t 0,7, energia 1,7e-5 e 7,3e-5 contro 5,9e-4; a_vicini.out.txt; rifatto_c_scarto.out.txt: 0,247 contro 0,234
+
+[M-9] area maschere → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: La variante con tutti i vicini è peggiore del candidato in tutte le combinazioni di guadagno, correlazione e topologia dell'uscita. «Migliore» vale per lo scarto mascherato/completo su sintetici, non per il MAE.
+  PROVA: rifatto_c_scarto.out.txt: anello 0,107 contro 0,094, griglia 0,116 contro 0,069; a_vicini.out.txt: 0,3777 sulla 4x4 a passo 1
+
+NUOVI RILIEVI DEL VERIFICATORE
+[VS-1] (consigliato, confidenza alta) Lo scarto training/valutazione è maggiore se il gain diventa negativo
+  AFFERMAZIONE: FATTO su sintetici: a parità di |tanh(a)|=0,3 il guadagno negativo (smussamento) dà uno scarto mascherato/completo più grande del positivo in tutti e quattro i casi provati. Il segno finale del gain non è noto, quindi la diagnosi mascherato contro completo va prevista per entrambi i segni.
+  PROVA: rifatto_c_scarto.out.txt, variante cand: anello corr 0,3 0,177 contro 0,118, corr 0,7 0,113 contro 0,094; griglia 0,132 contro 0,087 e 0,082 contro 0,069. v1_indip.out.txt [C], token dopo GELU: 0,278 contro 0,239 e 0,239 contro 0,228
+  CORREZIONE: Nel protocollo riportare il segno del gain accanto alla lettura diagnostica di M-3. Nessuna modifica al codice.
+
+[VS-2] (consigliato, confidenza alta) La norma del gradiente registrata ogni 500 passi non isola il gain
+  AFFERMAZIONE: FATTO: con pose_grad_every=500 il trainer registra le norme di posa e ancore sui parametri condivisi, tokenizer compreso, ma come un solo numero aggregato. Non può sostituire la registrazione dei due gain chiesta in O-2 e M-6.
+  PROVA: src/wearusfm/training/run.py:714-732,800; results/infra/spatial_mixing_20261227/config_49046.json: pose_grad_every 500
+  CORREZIONE: Se si aggiunge la registrazione, salvare i due valori di tanh(gain) e i due gradienti prima del clip come campi separati.
+
+RAPPORTO: Nessun bloccante. Su 20 rilievi, 14 sono confermati, 6 parziali (O-1, O-11, M-3, M-4, M-6, M-7) e nessuno confutato.
+
+**Cosa ho rieseguito**
+- Quasi tutti gli script dei due revisori. Le uscite sono identiche, salvo i tempi in d_ricetta e s5.
+- Non ho rieseguito a_vicini, b_fuga, d_ancore e d_posa: li ho riletti contro le uscite salvate. I primi due sono coperti anche da una mia prova indipendente.
+
+**Correzioni principali**
+- **O-1 (GRABMyo):** la baseline non conta, perché il passa-banda la toglie. L'errore 0,79 richiede guadagni diversi di circa 2,3 volte. Col fattore 1,5 di Hyser è circa 0,03-0,13, fino a 0,43 nel caso estremo. Resta utile leggere gli header .hea prima del lancio.
+- **M-4 (denominatore fisso):** sui token dopo GELU il guadagno è solo dello 0,1-7,1%. Propongo di abbassarlo a ipotesi futura.
+- **O-11 (memoria):** il batch 32 è globale. Con 4 processi l'aumento dedotto è circa 0,4 GB per GPU, non 1,6.
+- **M-3 e M-7:** «100%» e «mai» valgono solo se i vicini sono QC validi. Con guadagno negativo lo scarto è maggiore (VS-1).
+- **M-6:** nel giocattolo con la ricetta il contrasto cresce più della sola scala (0,38-0,62 contro 0,22-0,24). La cautela sul gain resta.
+
+O-4 e M-5 sono lo stesso rilievo e vanno riportati una volta sola.
+
+**Non verificato**
+- Header reali di GRABMyo.
+- GPU, bf16 su CUDA e DDP.
+- Comportamento su pesi allenati.
+- Correlazione reale fra elettrodi e autocorrelazione reale del gradiente del gain.
+- Effetto sul MAE della posa.
+
+Script, uscite e rapporto: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/verifica_segnale/ (RAPPORTO.md).
+
+==============================================================================================================
+GRUPPO struttura  (aree: geometria, test)
+--------------------------------------------------------------------------------------------------------------
+REVIEW · area geometria
+SINTESI
+Nessun rilievo bloccante sulla geometria.
+
+a) Su 25 varianti di montaggio dei 17 dataset, i vicini usati dal mixer coincidono con un oracolo geometrico indipendente. Ogni canale di anello ha 2 vicini, salvo la variante di DB10 con un elettrodo mancante; le griglie ne hanno 2, 3 o 4, i canali sparsi 0.
+
+b) Nei 17 dataset il filtro non si spegne per tolleranza o per colonna. La tolleranza 1e-5 è però fragile con angoli misurati o arrotondati. Un canale quasi muto ma valido entra nella media.
+
+c) Passi e quote delle finestre: 22,5° 48,3%; solo 45° 7,6%; 45° con canali sparsi 13,3%; 45° e 60° 5,4%; 45° e 90° 6,2%; griglie 7,7%; senza geometria 11,4%. Lo stesso coefficiente agisce fino a 13 volte di più sull'armonica 1 a 90° che a 22,5°.
+
+d) Confermato: a passo 2 il filtro è sempre spento (68 posizioni enumerate, nessuna eccezione). Riguarda il 6,25% delle finestre di Hyser e il 25% di CSL-hdemg, cioè lo 0,88% del totale. Le coordinate restano quelle d'origine e l'encoder locale vede quei canali come vicini a distanza 2.
+
+e) Le righe della matrice sommano a 1 e il segnale comune resta identico bit per bit. I pesi 1/2, 1/3 e 1/4 rendono asimmetriche solo le griglie complete e i casi con vicini mancanti.
+
+f) Il fuzz su 400 batch impacchettati e su 60 batch nel percorso del modello non ha trovato contaminazioni.
+
+g) Terrei la convenzione di GPT, registrandola come limite: è coerente con una scelta già firmata e con l'encoder locale. L'incoerenza con gli anelli, normalizzati dal passo del gruppo, è reale. Normalizzare anche le sottogriglie riaccenderebbe il filtro, ma su differenze a distanza doppia con lo stesso coefficiente.
+
+Un fatto del contesto non segue dal codice: con rvq_codes nullo gli slab possono esserci, perché la maschera legge la riga del manifest.
+
+[GEO-1] (nota_positiva, confidenza alta) Vicini del mixer corretti su tutti i 17 dataset
+  AFFERMAZIONE: FATTO: su 25 varianti di montaggio i vicini usati (regola riscritta e matrice misurata con impulsi) coincidono con un oracolo geometrico indipendente. Nessuna coppia ha 1e-5 < |dist-1| < 0,1 e nessun vicino a un passo cade oltre la colonna 4.
+  PROVA: 01_copertura.py, 01_copertura.out.txt (entrambi i conteggi a 0); 02_spento_in_silenzio.out.txt sezione E: 4.645 configurazioni con QC casuale, 0 differenze; spatial_mixing.py:30
+
+[GEO-2] (consigliato, confidenza alta) A passo 2 il filtro è sempre spento, ma pesa poco
+  AFFERMAZIONE: FATTO: nelle sottogriglie a passo 2 nessun canale ha vicini usati. Sono il 6,25% delle finestre di Hyser (solo monopolari: la bipolare a passo 2 non ci sta) e il 25% di CSL-hdemg, cioè lo 0,88% di tutte le finestre. Il coefficiente di griglia lavora sul 6,82% delle finestre.
+  PROVA: 03_virtuali.py, 03_virtuali.out.txt: 20.000 estrazioni per dataset, quote esatte 1/16 e 1/4, enumerazione completa di 68 posizioni con 0 eccezioni; coordinate d'origine in virtual_montage.py:142
+  CORREZIONE: Nessuna modifica al codice. Registrare il limite con queste quote nel protocollo e contare separatamente le finestre di griglia attive e spente.
+
+[GEO-3] (consigliato, confidenza alta) Convenzione delle griglie diversa da quella degli anelli: tenerla e dichiararla
+  AFFERMAZIONE: FATTO: gli anelli sono normalizzati dal passo minimo del gruppo, le griglie dal passo registrato. Sulle griglie native le due convenzioni coincidono; differiscono solo a passo 2, dove dividere per la distanza minima del gruppo darebbe la stessa matrice del passo 1. DEDUZIONE: riaccenderebbe il filtro mescolando due scale spaziali sotto lo stesso coefficiente (onda lunga 8 passi: contrasto 0,500 invece di 0,146). La scelta attuale rispetta il punto 7 firmato del foglio D6a e le distanze dell'encoder locale.
+  PROVA: channel_codes.py:259-260, 275, 311 e 314; docs/foglio_d6a_montaggi_virtuali.md:20; 06_risposta_spaziale.out.txt sezione B; 03_virtuali.out.txt (encoder locale: distanza 2)
+  CORREZIONE: Non modificare prima del training. Scrivere nel documento che la convenzione differisce fra anelli e griglie.
+
+[GEO-4] (consigliato, confidenza alta) Un solo coefficiente per anelli con passo da 22,5 a 90 gradi
+  AFFERMAZIONE: FATTO: sull'armonica angolare m il guadagno è 1 + tanh(a)(1 - cos(m*passo)). A m=1 il contrasto è 0,076 a 22,5 gradi, 0,293 a 45, 0,5 a 60 e 1 a 90, cioè fino a 13 volte. Gli anelli da 16 sono il 59,8% delle finestre con almeno un anello. DEDUZIONE: il coefficiente sarà determinato soprattutto dagli anelli da 16 e poi applicato anche a quelli da 8, 6 e 4 elettrodi.
+  PROVA: 06_risposta_spaziale.py, 06_risposta_spaziale.out.txt sezioni A e C; 01_copertura.out.txt (quote per passo; DB8 e DB10 ripartiti per numero di soggetti)
+  CORREZIONE: Dichiararlo come limite del confronto e misurare in collaudo il rapporto RMS della modifica separatamente per passo dell'anello.
+
+[GEO-5] (ipotesi_futura, confidenza bassa) Un coefficiente per passo angolare, o funzione del passo
+  AFFERMAZIONE: IPOTESI: se SPATIAL dà un effetto, provare coefficienti distinti per passo angolare, o dipendenti dal passo, per separare l'effetto sugli anelli da 16 da quello sugli altri. Non ci sono misure a favore o contro.
+  PROVA: Motivazione in 06_risposta_spaziale.out.txt sezione A; il beneficio non è stato misurato
+
+[GEO-6] (ipotesi_futura, confidenza alta) Tolleranza 1e-5 fragile con angoli misurati o arrotondati
+  AFFERMAZIONE: FATTO: fuori dai costruttori attuali il filtro può spegnersi senza avviso. Con rumore di 0,001 gradi su un anello da 8 restano senza vicini in media 4,87 canali su 8; un anello da 7 arrotondato a 2 decimali ne lascia 5 su 7. Non riguarda i 17 dataset né il montaggio Myo da 8 usato nella valutazione.
+  PROVA: 02_spento_in_silenzio.out.txt sezioni A e B; spatial_mixing.py:30; harness/fm_features.py:37 (45 gradi esatti)
+  CORREZIONE: Prima di usare dataset con angoli misurati, allargare la tolleranza o segnalare i gruppi metrici con zero vicini.
+
+[GEO-7] (consigliato, confidenza media) Canali quasi muti ma validi entrano nella media dei vicini
+  AFFERMAZIONE: FATTO: se un canale valido è a zero, i due adiacenti sull'anello non cancellano più il segnale comune e ne ricevono a/2 in più o in meno (1,25 o 0,75 con a = +0,5 o -0,5); il canale muto riceve il segnale dei vicini. Il registro riporta per DB10 un canale sotto il 5% della mediana in 18 soggetti con 0 canali scartati; DB10 vale il 9,3% delle finestre. L'effetto sul training non è misurato.
+  PROVA: 02_spento_in_silenzio.out.txt sezione F; docs/dataset_access.md:145
+  CORREZIONE: In collaudo misurare il rapporto RMS della modifica per dataset, con attenzione a DB10. Non cambiare il QC solo per SPATIAL, perché cambierebbe anche il confronto con C0.
+
+[GEO-8] (nota_positiva, confidenza alta) Segnale comune conservato esattamente; asimmetria solo in presenza di bordi o vicini mancanti
+  AFFERMAZIONE: FATTO: le righe della matrice sommano a 1 (scarto massimo 3,3e-16) e un segnale identico su tutti i canali esce bit per bit uguale in float32 anche con disponibilità casuale. I pesi sono 1/2 all'angolo, 1/3 sul bordo e 1/4 all'interno. Su un gradiente lineare il contrasto è 0 all'interno, 1/3 di passo sul bordo e 1/2 all'angolo. L'anello completo da 16 è simmetrico.
+  PROVA: 04_pesi_e_fuzz.py, 04_pesi_e_fuzz.out.txt sezioni A e B
+
+[GEO-9] (nota_positiva, confidenza alta) Impacchettamento robusto al fuzz
+  AFFERMAZIONE: FATTO: 400 batch misti superano isolamento, permutazione, punti non disponibili e 5.588 confronti con un oracolo; 399 batch superano anche indici fuori montaggio, padding, se stesso e tipo sparso. Altri 60 batch sul percorso _spatial_inputs, con frequenze diverse, danno isolamento, canali QC non validi senza effetto sui validi e batch uguale al campione singolo, bit per bit.
+  PROVA: 04_pesi_e_fuzz.py, 04_pesi_e_fuzz.out.txt sezioni C e D; fm.py:215-231
+
+[GEO-10] (nota_positiva, confidenza alta) Con la maschera del training la maggior parte dei canali conserva un vicino
+  AFFERMAZIONE: FATTO: con il generatore vero e la specifica della ricetta, i token visibili con geometria ma senza vicini visibili sono il 4-5% sugli anelli da 16, l'11-14% negli altri montaggi con anelli completi, il 25% nella variante con varco e meno dell'1% sulle griglie intere.
+  PROVA: 05_maschera.py, 05_maschera.out.txt
+
+[GEO-11] (consigliato, confidenza alta) Gli slab non sono esclusi da rvq_codes nullo
+  AFFERMAZIONE: FATTO: il loader accende gli slab con row['rvq'] == 'on', senza guardare rvq_codes. Con rvq acceso e la specifica della ricetta sono il 15-20% dei token nascosti. DEDUZIONE: il fatto 3 del contesto («niente slab») vale solo se il manifest del training ha rvq spento, cosa non controllata. Vale anche per C0, quindi non altera l'appaiamento.
+  PROVA: pretraining_loader.py:624; 05_maschera.out.txt, colonna slab; stato RVQ per dataset in pretraining_manifest.py (RVQ_ON)
+  CORREZIONE: Correggere la frase nella review oppure verificare il campo rvq nel manifest effettivo.
+
+VERIFICHE ESEGUITE
+  - Copertura dei vicini e quote per passo su 25 varianti di montaggio | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/01_copertura.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/01_copertura.out.txt | esito: Regola, mixer e oracolo coincidono; nessun vicino perso
+  - Angoli arrotondati o rumorosi, varchi, passo NaN, QC casuale, canale muto ma valido | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/02_spento_in_silenzio.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/02_spento_in_silenzio.out.txt | esito: 4.645 configurazioni QC senza differenze; tolleranza fragile solo con angoli non esatti
+  - Monte Carlo dei montaggi virtuali ed enumerazione delle posizioni a passo 2 | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/03_virtuali.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/03_virtuali.out.txt | esito: Passo 2 sempre spento; 0,88% di tutte le finestre
+  - Segnale comune, pesi ai bordi e fuzz su batch impacchettati | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/04_pesi_e_fuzz.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/04_pesi_e_fuzz.out.txt | esito: Tutte le prove superate
+  - Vicini visibili con il generatore di maschere vero | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/05_maschera.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/05_maschera.out.txt | esito: Token senza vicini visibili: 4-5% sugli anelli da 16, 11-14% negli altri montaggi con anelli completi, sotto 1% sulle griglie
+  - Risposta spaziale per passo dell'anello e convenzione alternativa per le griglie | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/06_risposta_spaziale.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/06_risposta_spaziale.out.txt | esito: Contrasto a m=1 fino a 13 volte diverso; convenzioni uguali sulle griglie native, diverse solo a passo 2
+NON VERIFICATO
+  - Sidecar reali: angoli e qc_valid effettivi delle sessioni su Leonardo. Ho usato i costruttori del codice, non i file.
+  - Campo rvq nel manifest effettivo del training, quindi la presenza reale degli slab in C0 e SPATIAL.
+  - Ripartizione esatta delle finestre di DB8 e DB10 fra montaggi ad anello e sparsi: stimata dal numero di soggetti, non dalle ore.
+  - Corrispondenza fra ordine dei canali e posizione fisica degli elettrodi, e distanze reali in mm. Per CapgMyo le fonti riportano 7,5 e 10,05 mm sui due assi, quindi un passo di indice può non essere la stessa distanza.
+  - Effetto sul training o sull'errore di posa di canali quasi muti, coefficiente unico per gli anelli e asimmetria ai bordi: nessuna misura su dati reali.
+  - Comportamento numerico su GPU con bf16 e DDP: prove solo su CPU.
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/geometria/RAPPORTO.md
+
+--------------------------------------------------------------------------------------------------------------
+REVIEW · area test
+SINTESI
+Nessun rilievo bloccante: nei casi provati il codice è corretto, i limiti sono nei test.
+
+a) 42 mutanti contro i due file nuovi: 30 uccisi, 12 sopravvissuti. Fra quelli richiesti (20 con le varianti di 6 e 9) ne sopravvivono tre: 05 (tipo di coppia), 06a (offset sempre 0), 07 (coda mescolata). La lacuna più seria è 06a: ogni campione del batch userebbe la geometria del primo e la suite resterebbe verde. Contano sul codice reale anche 07, 23 (coda scartata) e 32 (tolleranza sul numero di patch). Gli altri otto non cambiano nulla con gli insiemi costruiti da attention_sets (320 montaggi, 0 eccezioni). Ho scritto 13 casi di test: passano sul candidato e uccidono 10 sopravvissuti su 12; i due restanti sono equivalenti.
+
+b) channel_readout: 132 impronte identiche fra base e candidato su 6 configurazioni senza mixer, compresi ricetta 30M, storico identity e bf16 su CPU.
+
+c) zero_hidden_samples: 72 casi identici al byte, anche con NaN, inf e -0,0. Con dati finiti, x*keep e masked_fill differiscono solo nel segno degli zeri; local e z restano identici bit per bit. Con NaN la parità a gain zero cade.
+
+d) Con gain attivo, encode() è provato solo su un anello da 8 canali, un campione, senza coda e con QC sempre valido. Fuga e ripresa non toccano le griglie; DDP non è coperto, come dichiara GPT. Il test «no_cross_montage» non esercita il limite superiore dell'indice.
+
+e) Casi raccolti: 4.338 nella base, 4.353 nel candidato; +15 (11 funzioni, non 12), nessuno tolto o rinominato.
+
+test_channel_readout non è stato rieseguito per ogni mutante: una spia mostra che non tocca mai il mixer, quindi non può uccidere i sopravvissuti.
+
+[T-1] (consigliato, confidenza alta) Nessun test verifica l'offset dei campioni dentro encode()
+  AFFERMAZIONE: FATTO: passando al mixer sempre offset 0 (tutti i campioni del batch usano la geometria del primo) i 15 casi SPATIAL passano. L'impacchettamento è provato solo chiamando SpatialMixer direttamente; in encode() il batch anello + griglia è confrontato con C0 a gain zero e con un gradiente soltanto diverso da zero. Il codice attuale è corretto: coincide con un calcolo a cicli indipendente su anello e griglia, con e senza maschera.
+  PROVA: wt/src/wearusfm/model/fm.py:228; test/mutanti/06a_offset_sempre_zero.out.txt (15 passed); test/campagna_lacune.out.txt (2 failed con i test proposti); test/lacune_su_candidato.out.txt (13 passed)
+  CORREZIONE: Aggiungere test_encode_equals_a_triple_loop_on_ring_and_grid da test/test_lacune_spatial.py.
+
+[T-2] (consigliato, confidenza alta) Coda finale e numero di patch non coperti
+  AFFERMAZIONE: FATTO: sopravvivono i mutanti che mescolano la coda (07), che la scartano (23) e che tolgono +1e-9 dal numero di patch (32). Gli ingressi dei test SPATIAL a livello di encode() non hanno mai una patch finale incompleta. Il documento dichiara che la coda mantiene il percorso originale: è vero nel codice, ma non è provato dai test.
+  PROVA: wt/src/wearusfm/model/fm.py:220-229; test/mutanti/07_*.out.txt, 23_*.out.txt, 32_*.out.txt (15 passed ciascuno); uccisi in test/campagna_lacune.out.txt
+  CORREZIONE: Aggiungere test_final_incomplete_patch_is_untouched_and_kept e test_last_full_patch_is_mixed_when_the_division_is_not_exact.
+
+[T-3] (consigliato, confidenza alta) Con gain attivo encode() è provato solo su un anello di 8 canali
+  AFFERMAZIONE: FATTO: test della fuga e del readout usano un solo campione su un anello da 8 canali. Griglie, batch misti e canali scartati dal QC non passano mai da encode() con gain diverso da zero e verifica dei valori. Verificato qui con i gradienti: nessuna fuga dai campioni nascosti su anello + griglia a 1000 e 2048 Hz.
+  PROVA: wt/tests/cpu/test_spatial_mixing_integration.py:66-89 e 113-122, con inputs() in wt/tests/cpu/test_tokenizer_activation.py:23-29; test/test_lacune_spatial.py (test_no_gradient_reaches_a_hidden_sample_ring_and_grid); test/lacune_su_candidato.out.txt
+  CORREZIONE: Aggiungere il test dei gradienti su anello + griglia.
+
+[T-4] (consigliato, confidenza alta) Il test «no_cross_montage» non esercita il limite superiore dell'indice
+  AFFERMAZIONE: FATTO: gli indici corrotti 16 (se stesso) e 144 (altro campione) sono messi in colonne a distanza diversa da 1, quindi li scarta il controllo della distanza. Togliendo il controllo idx < n o quello di se stesso i test restano verdi. Sugli insiemi di attention_sets questi casi non si presentano, quindi è una difesa non provata e non un errore.
+  PROVA: wt/tests/cpu/test_spatial_mixing.py:63-64; test/mutanti/28_*.out.txt e 29_*.out.txt (15 passed); test/invarianti_sets.out.txt (320 casi, contatori 0)
+  CORREZIONE: Mettere gli indici corrotti in una colonna a distanza 1, come in test_foreign_and_self_indices_are_rejected_even_at_unit_distance.
+
+[T-5] (consigliato, confidenza alta) QC e tipo di coppia: controlli ridondanti e non provati
+  AFFERMAZIONE: FATTO: ignorare qc_valid in _spatial_inputs (20, 21), togliere il controllo del tipo di coppia (05) o usare all al posto di any per la griglia (33) non fa fallire alcun test. Con gli insiemi costruiti da attention_sets non cambia nulla: i canali scartati non compaiono fra i vicini e non ne hanno. Conterebbe solo se qc_valid cambiasse senza ricostruire gli insiemi.
+  PROVA: wt/src/wearusfm/model/fm.py:223; wt/src/wearusfm/model/spatial_mixing.py:28-29 e 38; test/mutanti/05_, 20_, 21_, 33_*.out.txt (15 passed); test/invarianti_sets.out.txt
+  CORREZIONE: Priorità bassa: aggiungere i tre test corrispondenti di test/test_lacune_spatial.py.
+
+[T-6] (consigliato, confidenza alta) La ripresa copre un solo processo, solo emg2pose e solo il gain dell'anello
+  AFFERMAZIONE: FATTO: test_training_restarts_exactly_and_updates_ema gira su CPU con il solo emg2pose e controlla gain[0]; il gain della griglia non è mai aggiornato. Nessun file di test DDP nomina spatial_mixing: con find_unused_parameters=False un gain fuori dal grafo fermerebbe il training. Il documento di GPT dichiara il distribuito come non coperto. Verificato qui solo un processo gloo con soli canali sparsi: tre giri, gradiente zero, nessun errore.
+  PROVA: wt/tests/cpu/test_spatial_mixing.py:134-147; wt/docs/spatial_mixing_20261227.md, sezione «Test prima della review»; wt/src/wearusfm/training/run.py:435-443; test/mutanti/10_gain_scambiati.out.txt (l'asserzione su gain[0] fallisce a gain scambiati); test/lacune_su_candidato.out.txt
+  CORREZIONE: Nel collaudo prima del training provare due processi, uno con soli canali sparsi e uno con griglie, e una ripresa con entrambi i gain diversi da zero.
+
+[T-7] (consigliato, confidenza alta) La parità a gain zero vale solo per ingressi finiti
+  AFFERMAZIONE: FATTO: con un NaN nascosto C0 dà z non finito, SPATIAL lo azzera e dà z finito. Con un NaN o inf visibile SPATIAL, già a gain zero, lo passa ai vicini (0*NaN): nel teacher da 1 a 3 canali con NaN; z è non finito in entrambi. Con dati finiti l'ingresso al frontend differisce solo nel segno di 6.421 zeri, e local e z sono uguali bit per bit. Non so se i dati reali contengano valori non finiti.
+  PROVA: test/hash_nan_gainzero.out.txt; wt/src/wearusfm/model/fm.py:168 (x * keep) e 226 (masked_fill)
+  CORREZIONE: Scrivere nel documento che la parità presuppone ingressi finiti; nessuna modifica al codice necessaria per questo confronto.
+
+[P-1] (nota_positiva, confidenza alta) I test proteggono le proprietà principali del filtro
+  AFFERMAZIONE: FATTO: 30 mutanti su 42 uccisi, fra cui maschera del vicino e della destinazione, media, distanza e sua tolleranza, denominatore, segno, scambio dei gain, tanh, quattro vicini, maschera dopo il mixing, confini in float32, teacher senza mixing, vecchio readout, serializzazione, gain fuori dal grafo e consumo del generatore casuale.
+  PROVA: test/campagna_mutanti.out.txt; test/mutanti/*.out.txt; copia non mutata 28 passed in test/mut_00_baseline.out.txt
+
+[P-2] (nota_positiva, confidenza alta) channel_readout: nessuna regressione sui modelli senza mixer
+  AFFERMAZIONE: FATTO: 132 impronte identiche fra base e candidato in processi separati, su 6 configurazioni (T100-G piccola, ricetta T100-G 30M, identity a 25 e a 100 ms, log-quadrato, DELTA), con anello + griglia, canali scartati e bf16 su CPU: forward_layers, decoder, encode mascherato, stato e generatore.
+  PROVA: test/hash_modelli.py; test/hash_modelli_wt.out.txt e test/hash_modelli_wt_base.out.txt (cmp identici)
+
+[P-3] (nota_positiva, confidenza alta) zero_hidden_samples invariata al byte
+  AFFERMAZIONE: FATTO: 72 casi identici fra base e candidato a 200, 1000, 1111, 2000, 2048 e 5120 Hz, in float32 e float64, con negativi, -0,0, NaN e infiniti.
+  PROVA: test/hash_zero_hidden.py; test/hash_zero_hidden_wt.out.txt e test/hash_zero_hidden_wt_base.out.txt (cmp identici)
+
+[P-4] (nota_positiva, confidenza alta) Nessun test tolto o rinominato
+  AFFERMAZIONE: FATTO: 4.338 casi raccolti nella base e 4.353 nel candidato. I 15 aggiunti sono nei due file test_spatial_mixing*.py (11 funzioni).
+  PROVA: test/collect_wt_base.out.txt, test/collect_wt.out.txt, test/collect_diff.out.txt
+
+VERIFICHE ESEGUITE
+  - Copia non mutata contro i tre file di test richiesti | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/run_mut.sh | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/mut_00_baseline.out.txt | esito: 28 passed; importa la copia in test/mut/src
+  - 42 mutanti contro i due file SPATIAL | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/mutate.py e campaign.sh | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/campagna_mutanti.out.txt | esito: 30 uccisi, 12 sopravvissuti (05, 06a, 07, 20, 21, 23, 24, 28, 29, 32, 33, 40)
+  - test_channel_readout.py con spia sul mixer | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/spia.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/spia_channel_readout.out.txt | esito: 13 passed, SpatialMixer creato 0 volte e _spatial_inputs chiamata 0 volte: non può uccidere i sopravvissuti
+  - Test proposti sul candidato non modificato | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/test_lacune_spatial.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/lacune_su_candidato.out.txt | esito: 13 passed
+  - Test proposti sui 12 sopravvissuti | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/giro2.sh | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/campagna_lacune.out.txt | esito: 10 uccisi; restano 24 e 40, equivalenti
+  - Invarianti degli insiemi di attention_sets su 320 montaggi (QC casuale e viste virtuali) | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/invarianti_sets.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/invarianti_sets.out.txt | esito: 14.060 righe, tutti i contatori di eccezioni a 0
+  - forward_layers ed encode, base contro candidato, senza mixer | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/hash_modelli.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/hash_modelli_wt.out.txt | esito: 132 impronte identiche su 6 configurazioni
+  - zero_hidden_samples, base contro candidato | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/hash_zero_hidden.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/hash_zero_hidden_wt.out.txt | esito: 72 casi identici al byte
+  - x*keep contro masked_fill a gain zero | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/hash_nan_gainzero.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/hash_nan_gainzero.out.txt | esito: Uscite identiche con dati finiti, diverse con NaN o inf
+  - Raccolta dei test, base contro candidato | script:  | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/collect_diff.out.txt | esito: 4.338 contro 4.353: +15, 0 tolti, 0 rinominati
+NON VERIFICATO
+  - DDP con due o più processi e batch diversi (per esempio un processo con soli canali sparsi): provato solo un processo gloo sul modulo SpatialMixer, non sul trainer.
+  - Comportamento su GPU e bf16 su CUDA; provato solo bf16 su CPU, su modelli senza mixer.
+  - Presenza di NaN o infiniti nei dati reali del pretraining.
+  - test_channel_readout.py non è stato eseguito contro ciascun mutante: l'impossibilità di uccidere i sopravvissuti è dedotta dalla spia.
+  - Nella campagna dei 42 mutanti il PYTHONPATH aveva un errore di zsh che toglieva scripts e tests/cpu. Le uscite riportano comunque la copia mutata come pacchetto importato e la copia non mutata passava 28 su 28; corretto prima del giro sui test proposti, senza ripetere la campagna.
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/RAPPORTO.md
+
+--------------------------------------------------------------------------------------------------------------
+VERIFICA AVVERSARIA · gruppo struttura
+[GEO-1] area geometria → PARZIALE (gravità proposta: nota_positiva)
+  MOTIVO: La sostanza regge: un mio oracolo, che legge angoli, righe e colonne dal dizionario del montaggio senza ChannelLayout né attention_sets, dà la stessa matrice W su tutte le varianti. È sbagliato il conteggio: le varianti sono 26, non 25.
+  PROVA: verifica_struttura/v1_geometria.out.txt («varianti: 26 dataset: 17 ... OK»); 23 varianti x 200 + 3 griglie x 15 = 4.645, il numero citato, torna solo con 26; 01_copertura.out.txt riprodotto identico
+  RISCRITTURA: Su 26 varianti di montaggio dei 17 dataset, costruite dal codice di ingest e non dai sidecar reali, i vicini usati coincidono con due oracoli indipendenti. Nessuna coppia ha 1e-5 < |dist-1| < 0,1 e nessun vicino a un passo cade oltre la colonna 4.
+
+[GEO-2] area geometria → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: A passo 2 nessun vicino, anche con canali scartati a caso. I numeri tornano: 0,324% + 0,557% = 0,88%; griglia attiva 6,82%. La gravità è alta: è un comportamento voluto, il documento di GPT lo descrive già e chiede già di contare separatamente passo, derivazione e casi senza contributo. Restano da aggiungere solo le quote.
+  PROVA: v1_geometria.out.txt: hyser mono passo 2 [370, 0], csl_hdemg mono passo 2 [1487, 0]; 03_virtuali.out.txt riprodotto; wt/docs/spatial_mixing_20261227.md:38 e 44
+
+[GEO-3] area geometria → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Le righe citate dicono quanto affermato. Il documento descrive già in parte la convenzione (righe 20 e 38), ma non dice che anelli e griglie seguono regole diverse: basta una frase. Va lasciato come deduzione che normalizzare mescolerebbe due scale.
+  PROVA: wt/src/wearusfm/model/channel_codes.py:259-260, 275, 311, 314; wt/docs/foglio_d6a_montaggi_virtuali.md:20; 06_risposta_spaziale.out.txt sezione B riprodotta identica
+
+[GEO-4] area geometria → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Formula, contrasti (0,076 / 0,293 / 0,5 / 1) e quota 59,8% sono giusti. La deduzione non segue: la derivata dell'uscita rispetto al coefficiente è il contrasto stesso, quindi la quota di finestre non è la quota di influenza. Pesando quota x contrasto, sulle armoniche 1, 2 e 3 pesano di più i montaggi con anelli da 8. Gli anelli da 16 prevalgono (59,8%) solo se i canali sono indipendenti. Non ho pesato la loss: il termine di posa esiste solo su emg2pose e può spostare il risultato.
+  PROVA: v1_geometria.out.txt: quota x contrasto, armonica 1: 0,0368 (16) contro 0,0953 (8); armonica 2: 0,1416 contro 0,3254; armonica 3: 0,2985 contro 0,5554
+  RISCRITTURA: FATTO: a parità di coefficiente il contrasto sull'armonica 1 cambia fino a 13 volte fra 22,5 e 90 gradi. Gli anelli da 16 sono il 59,8% delle finestre con anello. Quale passo determini il coefficiente NON si ricava dalla quota di finestre: dipende dalla correlazione spaziale del segnale e dalla loss, e va misurato in collaudo per passo dell'anello.
+
+[GEO-5] area geometria → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: È dichiarata come ipotesi senza misure; la motivazione (contrasto diverso per passo) è verificata. Come beneficio resta non provata.
+  PROVA: 06_risposta_spaziale.out.txt sezione A, riprodotto; v1_geometria.out.txt
+
+[GEO-6] area geometria → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: I numeri tornano (4,87 canali su 8 con 0,001 gradi; 5 su 7 con 2 decimali). L'esclusione dei 17 dataset vale per i costruttori del codice; gli angoli scritti nei sidecar reali non sono stati letti da nessuno.
+  PROVA: 02_spento_in_silenzio.out.txt sezioni A e B, riprodotto; wt/src/wearusfm/model/spatial_mixing.py:30; wt/src/wearusfm/harness/fm_features.py:37 (45.0 * i)
+
+[GEO-7] area geometria → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Il meccanismo è vero, con tre precisazioni: «a» nei numeri è tanh(a), non il parametro; il 9,3% è tutto DB10, ma solo circa il 6,2% delle finestre ha geometria di anello; non è noto quanti dei 18 soggetti siano nel pretraining con montaggio ad anello.
+  PROVA: verifica_struttura/v2_any_all.out.txt (ultime due righe); 02_spento_in_silenzio.out.txt sezione F; 01_copertura.out.txt (6,21%, 12 soggetti su 36 senza geometria); wt/docs/dataset_access.md:145
+  RISCRITTURA: FATTO: con tanh(a) = +/-0,5 e un canale valido al 5% degli altri, i due adiacenti ricevono il segnale comune moltiplicato per 1,2375 o 0,7625 (1,25 o 0,75 se è a zero) e il canale debole esce a -0,425 o +0,525. Il registro riporta un canale sospetto in 18 dei 45 soggetti di DB10, con 0 canali scartati. DB10 con anelli vale circa il 6,2% delle finestre, non il 9,3%; la sovrapposizione fra i 18 soggetti e quelli ad anello del pretraining non è verificata.
+
+[GEO-8] area geometria → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Uscita riprodotta identica. Il mio oracolo (diagonale 1+g, g/numero di vicini fuori diagonale) coincide con W entro 1e-12 su tutte le varianti e su sottogriglie con QC casuale. I valori 1/3 e 1/2 del gradiente sono in modulo (segno negativo nell'uscita).
+  PROVA: 04_pesi_e_fuzz.out.txt sezioni A e B; v1_geometria.out.txt
+
+[GEO-9] area geometria → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Ho riletto gli assert: controllano davvero ciò che è dichiarato, e il batch mancante su 400 è saltato perché la tabella ha meno di 5 colonne. La permutazione è verificata entro 1e-9, non bit per bit. I 60 batch provano le invarianze; i valori sul percorso encode() li prova il calcolo a cicli dell'altro revisore.
+  PROVA: 04_pesi_e_fuzz.py sezioni C e D; 04_pesi_e_fuzz.out.txt riprodotto: batch 400, sporchi 399, oracolo 5588, batch misti 60
+
+[GEO-10] area geometria → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: I numeri tornano: 4,1-4,8% sugli anelli da 16, 10,6-14,1% negli altri anelli completi, 24,6% con varco, 0,6-0,9% sulle griglie. Vale per montaggi interi: le sottogriglie virtuali non sono nella tabella, e lo stato degli slab viene da RVQ_ON, non dal manifest.
+  PROVA: 05_maschera.out.txt riprodotto identico; 05_maschera.py
+
+[GEO-11] area geometria → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: La riga 624 passa row['rvq'] == 'on' senza guardare rvq_codes. Ci sono indizi in più che gli slab siano presenti: build_manifest scrive il campo con rvq_status, che dà on per 14 dei 17 dataset, e un commento del codice cita gli slab sul 12,5% delle patch di emg2pose. Il manifest del training resta non letto. È una correzione al contesto della review, non un difetto del candidato, e vale uguale per C0: «consigliato» è troppo.
+  PROVA: wt/src/wearusfm/data/pretraining_loader.py:614 e 624; wt/scripts/build_manifest.py:59; wt/src/wearusfm/data/pretraining_manifest.py:27-41; wt/src/wearusfm/training/jepa.py:174-177; 05_maschera.out.txt (15,2-20,4%)
+
+[T-1] area test → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Il mutante sopravvive davvero (rieseguito con PYTHONPATH corretto: 15 passed) e i test proposti lo uccidono. È imprecisa la descrizione: con offset 0 il mixer legge le prime n righe della tabella impacchettata. Per un campione più grande del primo sono righe di più campioni, non «la geometria del primo».
+  PROVA: verifica_struttura/ripeti.out.txt (06a: 15 passed); wt/src/wearusfm/model/fm.py:228 e spatial_mixing.py:25; ri_lacune.out.txt (13 passed); test/campagna_lacune.out.txt
+  RISCRITTURA: FATTO: passando al mixer sempre offset 0, ogni campione legge le prime n righe della tabella del batch invece delle proprie, e i 15 casi SPATIAL passano comunque. Il codice attuale è corretto: coincide con un calcolo a cicli su anello e griglia, con e senza maschera.
+
+[T-2] area test → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: I tre mutanti sopravvivono e nessun test ha una coda. Ma «contano sul codice reale» va diviso: nel training il loader taglia finestre di sole patch intere, con la stessa formula di `end`, quindi la coda non esiste e i mutanti 07 e 23 lì non cambiano nulla. Il mutante 32 conta invece più di quanto scritto.
+  PROVA: wt/src/wearusfm/data/pretraining_loader.py:346-350; verifica_struttura/v3_coda.out.txt; ripeti.out.txt (07, 23, 32: 15 passed); spia_resume.out.txt (tutte le chiamate «senza coda»)
+  RISCRITTURA: FATTO: coda finale e +1e-9 non sono coperti dai test. Le finestre di training non hanno mai una coda, quindi 07 e 23 riguardano solo ingressi di altra provenienza. Il +1e-9 invece serve: senza, a 200, 1000, 2000 e 5120 Hz l'ultima patch resterebbe fuori dal filtro in 39 durate su 121 fra 40 e 160 patch. Il codice attuale è corretto in tutte. Il test da aggiungere per primo è quello sull'ultima patch.
+
+[T-3] area test → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Il titolo è troppo forte. Una spia su _spatial_inputs mostra che anche il test di ripresa chiama encode() con guadagno d'anello non nullo, su batch di 4 campioni ad anello da 16: 20 chiamate, 14 complete e 6 mascherate. Quel test confronta però solo run continuo e ripreso, non i valori del filtro.
+  PROVA: verifica_struttura/spia_resume.out.txt; wt/tests/cpu/test_spatial_mixing_integration.py:66-89 e 113-122; wt/tests/cpu/test_spatial_mixing.py:134-147
+  RISCRITTURA: FATTO: con guadagno attivo i test di encode() che verificano maschera o readout usano un solo campione su un anello da 8. Il test di ripresa usa batch di 4 anelli da 16, senza verificare i valori. Griglie, batch di montaggi diversi e canali scartati dal QC non passano mai da encode() con guadagno non nullo.
+
+[T-4] area test → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Nell'angolo della griglia solo le colonne 1 e 2 sono a distanza 1 e ricevono 0 e -1; 16 e 144 finiscono nelle colonne 3 e 4, scartate dalla distanza. I mutanti 28 e 29 sopravvivono anche nella mia riesecuzione. Priorità bassa: è una difesa che gli insiemi reali non attivano.
+  PROVA: wt/tests/cpu/test_spatial_mixing.py:63-64; verifica_struttura/ripeti.out.txt (28 e 29: 15 passed); ri_inv.out.txt (320 casi, contatori 0)
+
+[T-5] area test → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Vero per 05, 20 e 21. Falso per il mutante 33: gli invarianti erano controllati solo su insiemi non impacchettati. In un batch impacchettato il riempimento a -1 rende `all` diverso da `any`, quindi con pochi canali validi la griglia prenderebbe il coefficiente degli anelli.
+  PROVA: verifica_struttura/v2_any_all.out.txt: griglia 4x4 impacchettata con un anello da 16, casi diversi su 200: 39, 94 e 154 con 2, 3 e 4 canali validi, 0 da 5 in su; 0 sempre se non impacchettata; invarianti_sets.py (nessuna chiamata a pack_attention_sets)
+  RISCRITTURA: FATTO: 05, 20 e 21 non cambiano nulla con gli insiemi di attention_sets. Il 33 (all al posto di any) cambia il risultato in un batch impacchettato quando una griglia ha 4 o meno canali validi, caso raro. Il codice attuale usa any ed è corretto; il test sulla griglia piccola con riempimento copre un caso vero.
+
+[T-6] area test → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Il guadagno di griglia resta 0 in tutte le chiamate del test di ripresa e nessun file di test DDP nomina spatial_mixing. Il confronto finale copre però tutto lo stato di studente, teacher, ottimizzatore e contrastive, non solo gain[0]. Due processi non sono stati provati nemmeno da me: è il punto più utile da chiudere in collaudo, e GPT lo elenca già fra le cose da fare.
+  PROVA: verifica_struttura/spia_resume.out.txt (g_griglia=0 ovunque nel test di ripresa); wt/tests/cpu/test_spatial_mixing.py:143-147; wt/src/wearusfm/training/run.py:435-443; wt/docs/spatial_mixing_20261227.md:44 e 50
+
+[T-7] area test → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Uscita riprodotta identica. L'effetto pratico è quasi nullo: con un NaN in un canale C0 dà già z non finito, e run.py ferma il training alla prima perdita non finita. Un C0 arrivato in fondo sullo stesso stream sarebbe quindi un forte indizio di ingressi finiti (deduzione). Basta una riga nel documento.
+  PROVA: verifica_struttura/ri_nan.out.txt; wt/src/wearusfm/model/fm.py:168 e 226; wt/src/wearusfm/training/run.py:1708-1711
+
+[P-1] area test → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: 30 uccisi su 42 secondo i file salvati; i motivi di fallimento che ho letto sono pertinenti. Ho rieseguito 15 mutanti (i 12 sopravvissuti e 13, 16, 22) con PYTHONPATH corretto e una mia copia del codice: stessi esiti, quindi l'errore di zsh non ha alterato quei risultati. Gli altri 27 uccisi non li ho rieseguiti.
+  PROVA: verifica_struttura/ripeti.out.txt; test/campagna_mutanti.out.txt; test/mutanti/*.out.txt
+
+[P-2] area test → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rieseguito in processi separati: 132 impronte uguali fra base e candidato, e uguali a quelle salvate dal revisore. Solo CPU.
+  PROVA: verifica_struttura/ri_hm_wt.out.txt e ri_hm_wt_base.out.txt (cmp identici), con i percorsi importati nei relativi .err.txt
+
+[P-3] area test → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rieseguito: 72 casi identici fra base e candidato.
+  PROVA: verifica_struttura/ri_zh_wt.out.txt e ri_zh_wt_base.out.txt (cmp identici)
+
+[P-4] area test → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: I conteggi nei file salvati tornano e la differenza contiene solo aggiunte. Le funzioni sono 7 + 4 = 11, i casi 9 + 6 = 15. La raccolta non è stata rilanciata.
+  PROVA: test/collect_wt.out.txt (4353), test/collect_wt_base.out.txt (4338), test/collect_diff.out.txt; wt/tests/cpu/test_spatial_mixing.py e test_spatial_mixing_integration.py
+
+NUOVI RILIEVI DEL VERIFICATORE
+[VS-1] (nota_positiva, confidenza alta) Nel training la coda senza patch non esiste; il +1e-9 invece è necessario
+  AFFERMAZIONE: FATTO: window_at taglia finestre lunghe ceil(n_patch*patch*fs - 1e-9), la stessa formula di `end` in _spatial_inputs. Su 9 frequenze e 121 durate (40-160 patch) il codice attuale non lascia mai una coda e conta sempre le patch giuste. Senza il +1e-9 l'ultima patch resterebbe fuori dal filtro in 39 durate su 121 a 200, 1000, 2000 e 5120 Hz, e nessun test di GPT se ne accorgerebbe.
+  PROVA: wt/src/wearusfm/data/pretraining_loader.py:346-350; wt/src/wearusfm/model/fm.py:221-222; verifica_struttura/v3_coda.py e v3_coda.out.txt; ripeti.out.txt (mutante 32: 15 passed)
+  CORREZIONE: Nessuna modifica al codice. Fra i test proposti dare priorità a quello sull'ultima patch intera.
+
+[VS-2] (consigliato, confidenza media) La quota di finestre non dice quale anello determina il coefficiente
+  AFFERMAZIONE: FATTO: la derivata dell'uscita rispetto al coefficiente, a guadagno zero, è il contrasto locale. Pesando le quote con il contrasto, sulle armoniche angolari da 1 a 3 i montaggi con anelli da 45 gradi pesano più di quelli da 22,5 (armonica 1: 0,0953 contro 0,0368). DEDUZIONE: un coefficiente vicino a zero o di segno inatteso a fine training può riflettere un compromesso fra passi e dataset, non l'inutilità del contrasto su emg2pose. Il calcolo non include la loss, quindi non prevede il risultato.
+  PROVA: verifica_struttura/v1_geometria.py e v1_geometria.out.txt; wt/src/wearusfm/model/spatial_mixing.py:35-40
+  CORREZIONE: In collaudo registrare per passo dell'anello e dataset il rapporto RMS del contrasto e, se possibile, il gradiente del coefficiente. Dichiarare prima del training che il valore finale del coefficiente non si legge come prova a favore o contro su emg2pose.
+
+RAPPORTO: Nessun rilievo bloccante, né dai due revisori né da me. Su 22 rilievi: 15 confermati, 7 parziali, 0 confutati.
+
+**Che cosa ho rifatto**
+- I sei script di geometria, la prova sui NaN, gli invarianti e le impronte base contro candidato danno uscite identiche a quelle salvate.
+- I 12 mutanti sopravvissuti e 3 uccisi, rieseguiti con il PYTHONPATH corretto, danno gli stessi esiti.
+- Un mio oracolo geometrico, che legge direttamente i metadati, coincide con il filtro su tutte le varianti di montaggio.
+
+**Da riscrivere nella review**
+- **GEO-1:** le varianti sono 26, non 25.
+- **GEO-4:** non si può dire che il coefficiente sarà determinato soprattutto dagli anelli da 16. Pesando le quote con il contrasto, sulle armoniche basse contano di più gli anelli da 8.
+- **GEO-7:** DB10 con anelli vale circa il 6,2% delle finestre, non il 9,3%; i valori citati si riferiscono a tanh(a).
+- **T-1:** con offset 0 si leggono le prime righe della tabella del batch, non sempre la geometria del primo campione.
+- **T-2:** nel training la coda non esiste. Conta invece il +1e-9 sul numero di patch, non coperto dai test: il codice attuale è corretto.
+- **T-3:** anche il test di ripresa usa encode() con guadagno attivo, su anelli da 16, ma non verifica i valori.
+- **T-5:** il controllo `any` sulla griglia non è ridondante nei batch impacchettati con 4 o meno canali validi.
+
+**Gravità da abbassare a nota:** GEO-2 (già descritto da GPT nel documento), GEO-11 (riguarda il contesto della review, non il candidato) e T-7 (un NaN fermerebbe già C0).
+
+**Non verificato:** DDP con due processi, CUDA e bf16 su GPU, sidecar reali, campo rvq nel manifest del training, effetto sulla posa. Il DDP con un processo di soli canali sparsi resta il controllo più utile da fare in collaudo prima del training.
+
+Rapporto e uscite: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/verifica_struttura/ (RAPPORTO.md). Ho rimosso la copia del codice usata per i mutanti: per rilanciare ripeti.sh va ricreata in mut/src e mut/orig.
+
+==============================================================================================================
+GRUPPO esperimento  (aree: parita, scienza)
+--------------------------------------------------------------------------------------------------------------
+REVIEW · area parita
+SINTESI
+Sulla parità con C0 e sulla meccanica del training non ho trovato difetti di codice. Resta una decisione prima della spesa: il controllo C0 a 49.046 non risulta ancora esistere. Tutto è provato su CPU con segnali sintetici.
+
+a) I due JSON di GPT si riproducono byte per byte. La ricetta cambia solo per model.spatial_mixing; 101 ricette del repo si serializzano uguali su base e candidato.
+b) I tensori allenabili passano da 270 a 271. Il gain è il numero 0 e sposta di uno tutti gli altri indici: i verificatori con numeri fissi si fermano con un errore.
+c) Al passo 0 (modello 30M) perdita e 270 gradienti condivisi su 270 sono uguali bit per bit. Dopo AdamW 7 tensori differiscono, al massimo di 5,6e-17. Il gradiente iniziale del gain viene solo dalle ancore, perché la testa della posa è a zero.
+d) Il gain è nell'unico gruppo, con weight decay 0,05: effetto piccolo. A 544 passi può arrivare a circa 0,0076, quindi un collaudo breve non mostra il filtro in azione.
+e) Con soli sparsi o soli canali QC non validi il gradiente è zero ma presente. Il DDP gloo a 2 processi, uno con soli sparsi, riesce.
+f) Tutti gli incroci C0/SPATIAL (ripresa, ramo, init_from, encoder congelato) danno errore esplicito.
+g) Tutti i lettori elencati nel compito passano da encode(). eval19618_extract, pose_slot_extract e consolidation_long_pose hanno bracci o ricette fisse e vanno estesi. Saltano il filtro in silenzio solo diagnostiche del tokenizer e rami spettrali, estranei a questo confronto.
+h) Restano appaiati batch, maschere, target e dropout, se SPATIAL usa 4 processi, 6 worker e segmento 1200. Non restano appaiati la traiettoria dopo il primo aggiornamento e i punti di riavvio.
+
+[P-1] (bloccante, confidenza media) C0 a 49.046 non risulta ancora esistere
+  AFFERMAZIONE: FATTO: il registro del 29/12 dice che il recupero di C0 è finito a 39.237 e che il tratto 39.237 -> 49.046 resta sospeso, in attesa di una decisione di Simone. DEDUZIONE: senza quel checkpoint il confronto primario SPATIAL contro C0 a 49.046 non si può leggere. È una decisione da prendere, non un difetto del candidato; anche il documento di GPT richiede un C0 verificato a dose uguale.
+  PROVA: commit b2ffbd70, docs/claude_GPT_shared, voce del 29/12/2026 ore 10:49, sezioni 1 e 2; docs/spatial_mixing_20261227.md, «Prima di decidere il lancio», punto 2
+  CORREZIONE: Prima del training di SPATIAL decidere e pianificare C0 39.237 -> 49.046, oppure fissare prima un'altra dose primaria alla quale C0 esista.
+
+[P-2] (consigliato, confidenza alta) Verificatori con 270 o 272 tensori e bracci fissi: SPATIAL ne ha 271
+  AFFERMAZIONE: FATTO: il gain è il parametro 0, quindi tutti gli indici dell'ottimizzatore e di DDP salgono di 1 e il proiettore passa da 266-269 a 267-270. _check_production_layout rifiuta SPATIAL. Il gate di DELTA pretende 272 tensori. Non esistono launcher, gate o lettura di fase per SPATIAL. Gli errori sono espliciti, non silenziosi. La registrazione del layout durante il training (record_layout) non ha numeri fissi.
+  PROVA: parita/f_h.out.txt (C0 accettato, SPATIAL «Incomplete production DDP inventory»); parita/b_c_d.out.txt; src/wearusfm/training/ddp_layout.py:116,124,157; scripts/backbone_delta_gate.py:32; scripts/backbone_delta_train.py:149; scripts/release/contrastive_extension_jobs.py:134
+  CORREZIONE: Nel pacchetto operativo scrivere un gate SPATIAL con 271 tensori e confronto per nome. Non riusare gli indici numerici di C0 per leggere i momenti di AdamW.
+
+[P-3] (consigliato, confidenza alta) Un collaudo da 544-576 passi non può mostrare il filtro in azione
+  AFFERMAZIONE: CALCOLO: la somma dei learning rate dà la scala dell'escursione possibile del gain con AdamW: 0,0076 a 544 passi, 0,098 a 1.962, 0,40 a 5.000, 1,86 a 19.618, 4,32 a 49.046. DEDUZIONE: in un collaudo come quello di DELTA il rapporto RMS della modifica, chiesto dal documento di GPT, sarà quasi zero per costruzione. Non è un segno che il filtro sia inutile.
+  PROVA: parita/b_c_d.out.txt, sezione (d); scripts/backbone_delta_train.py:23 (fasi 544 e 576); docs/spatial_mixing_20261227.md, «Prima di decidere il lancio», punto 1
+  CORREZIONE: Usare il collaudo solo per tempi, memoria, DDP e ripresa. Registrare i due gain nelle metriche lungo il training e leggerli almeno a 5.000 e 19.618.
+
+[P-4] (consigliato, confidenza alta) Valutazione: i percorsi con bracci e ricette fisse vanno estesi
+  AFFERMAZIONE: FATTO: FF.load_model e finetuning.build_classifier ricostruiscono il mixer e caricano in modo strict, ma rifiutano i checkpoint con il proiettore contrastivo, sia C0 sia SPATIAL. DALLA LETTURA DEL CODICE: eval19618_extract toglie il proiettore ma accetta solo C0/CN/CR a 19.618; pose_slot_extract accetta solo B/R3c e legge lo studente; consolidation_long_common accetta solo la ricetta T100-G. Nessuno di questi ignora il filtro in silenzio.
+  PROVA: parita/f_h.out.txt, sezione (g); scripts/release/eval19618_extract.py:40-130; scripts/release/eval19618_plan.py:11; scripts/pose_slot_extract.py:158,311; scripts/consolidation_long_common.py (load_teacher)
+  CORREZIONE: Preparare un caricatore per C0 e SPATIAL a 49.046 sul modello di _load_ema, che tolga il proiettore e verifichi bandiera, gain e impronta. Usare lo stesso percorso per i due bracci.
+
+[P-5] (consigliato, confidenza alta) Appaiamento dei dati valido solo con la stessa disposizione di C0
+  AFFERMAZIONE: FATTO: il generatore dei dati dipende da seme, rank, segmento e classe del worker. In piccolo, con un processo, i batch (segnali, maschere, target) e lo stato del generatore del dropout sono identici fra C0, C0 a tratti 2+2+2 e SPATIAL. DEDUZIONE: per avere gli stessi batch di C0 servono 4 processi, 6 worker, segmento 1200 e batch 32. Il gate di DELTA controlla l'ordine degli esempi con impronte fisse solo a 544 e 576.
+  PROVA: src/wearusfm/data/pretraining_loader.py:712-714; parita/f_h.out.txt, sezione (h); scripts/backbone_delta_gate.py:25-26; scripts/release/contrastive_extension_recipe.py (stream num_workers 6, world_size 4)
+  CORREZIONE: Fissare questi valori nel launcher e confrontare la sequenza origin di C0 e SPATIAL a 5.000, 19.618, 39.237 e 49.046.
+
+[P-6] (consigliato, confidenza alta) Che cosa non resta appaiato
+  AFFERMAZIONE: FATTO: dal secondo passo le metriche divergono, come atteso. I punti di riavvio di C0 (5.000, 19.618, 39.237) possono differire da quelli di SPATIAL, e il layout dei parametri DDP cambia. DEDUZIONE: la differenza finale contiene l'effetto del filtro più la variabilità numerica di un solo seme. Il bootstrap sugli utenti non misura questa seconda parte.
+  PROVA: parita/f_h.out.txt (passo 1 uguale; al passo 2 total e log_rms diversi); parita/b_c_d.out.txt; src/wearusfm/training/ddp_resume.py:15 (TRAINING_STEPS)
+  CORREZIONE: Dichiarare il limite nel protocollo e non attribuire al filtro differenze piccole. Se possibile usare gli stessi punti di riavvio di C0.
+
+[P-7] (ipotesi_futura, confidenza alta) Alcune diagnostiche saltano il filtro in silenzio, ma non toccano questo confronto
+  AFFERMAZIONE: DALLA LETTURA DEL CODICE: tokenizer_preflight.collect_features e check_tokenizer_window_review chiamano direttamente il frontend. I rami spettrali leggono i segnali originali. Sono irrilevanti qui: sono diagnostiche del tokenizer e la ricetta ha spectral_branches vuoto.
+  PROVA: scripts/tokenizer_preflight.py:188-193; scripts/check_tokenizer_window_review.py:82; src/wearusfm/model/spectral_branches.py:268-281; results/infra/spatial_mixing_20261227/config_49046.json
+  CORREZIONE: Se si riusano con SPATIAL, passare prima da _spatial_inputs o rifiutare spatial_mixing. Decidere esplicitamente che cosa vedono i rami in una futura combinazione.
+
+[P-8] (nota_positiva, confidenza alta) Weight decay sul gain: effetto piccolo verso C0
+  AFFERMAZIONE: FATTO: i 271 tensori sono in un solo gruppo con weight decay 0,05, compreso il gain. CALCOLO: il solo decay, senza gradiente, moltiplica il gain per 0,806 sull'intero run. DEDUZIONE: spinge debolmente verso zero, cioè verso C0, e non richiede un gruppo separato. Nella prova sintetica il gain pesa 4e-10 sulla norma al quadrato usata dal clip.
+  PROVA: src/wearusfm/training/run.py:1451; parita/b_c_d.out.txt, sezioni (c) e (d)
+
+[P-9] (nota_positiva, confidenza alta) Inizializzazione, generatore e ricetta riprodotti
+  AFFERMAZIONE: FATTO: initial_cpu.json e config_49046.json si riproducono byte per byte. La ricetta differisce da C0 solo per model.spatial_mixing. 101 ricette JSON del repo danno la stessa serializzazione su base e candidato. L'uguaglianza con l'inizializzazione di Leonardo resta false sul Mac e va ripetuta là con --require-cohort.
+  PROVA: parita/a_confronto.out.txt; parita/a_ricette_confronto.out.txt; scripts/spatial_mixing_check.py:17-27
+
+[P-10] (nota_positiva, confidenza alta) Primo passo identico a C0 sui parametri condivisi
+  AFFERMAZIONE: FATTO: con il 30M, quattro montaggi sintetici e _accumulate_terms, le metriche confrontate (escluse le norme diagnostiche contrast_global_*), lo stato del generatore e 270 gradienti condivisi su 270 sono uguali bit per bit. Dopo clip, AdamW ed EMA differiscono 7 tensori su 273, al massimo di 5,6e-17 con lr del passo 5,1e-8. Al passo 0 il gradiente del gain è zero dalla posa e non zero dalle ancore (0,0056 anello, 0,0092 griglia, valori sintetici).
+  PROVA: parita/b_c_d.py; parita/b_c_d.out.txt, sezione (c) e prova sull'origine del gradiente
+
+[P-11] (nota_positiva, confidenza alta) Il gain resta sempre nel grafo, anche in DDP con soli sparsi
+  AFFERMAZIONE: FATTO: autograd.grad con allow_unused=False dà un gradiente zero con soli montaggi sparsi e con tutti i canali QC non validi. Con due processi gloo, il _ddp_wrap del trainer e find_unused_parameters False, due passi con il processo 0 di soli camargo riescono: processi uguali bit per bit, scarto dal processo singolo 1,2e-16. Un mixer modificato per saltare quei montaggi fa invece interrompere i processi.
+  PROVA: parita/e_ddp.py; parita/e_ddp.out.txt; src/wearusfm/model/spatial_mixing.py:37-40; src/wearusfm/training/run.py:435-443
+
+[P-12] (nota_positiva, confidenza alta) Incroci di checkpoint C0/SPATIAL rifiutati con errori espliciti
+  AFFERMAZIONE: FATTO: ripresa, branch_from, init_from e caricamento dell'encoder congelato falliscono in entrambe le direzioni. La ricetta contrastiva vieta comunque init_from e branch_from. FF.load_model rifiuta una bandiera o un gain mancanti; accetta solo se vengono tolti tutti e due, cioè con un checkpoint manomesso. La ripresa SPATIAL da SPATIAL funziona e il test di ripresa esatta passa.
+  PROVA: parita/f_h.out.txt, sezioni (f) e (g); parita/f_test_ripresa.out.txt (1 passed); src/wearusfm/training/run.py:845-850,1213-1234
+
+[P-13] (nota_positiva, confidenza alta) I lettori comuni applicano il filtro
+  AFFERMAZIONE: FATTO: portando il gain da 0 a 0,7 cambiano le uscite di fm_features, channel_readout e del classificatore di finetuning (scarti relativi 0,21-0,28); la lettura aggregata di channel_readout coincide con fm_features. random_encoder ricostruisce il mixer a zero. DALLA LETTURA DEL CODICE: il pannello della posa e pose_eval usano encode().
+  PROVA: parita/f_h.out.txt, sezione (g); src/wearusfm/training/run.py:1085-1112; src/wearusfm/harness/pose_eval.py:170
+
+[P-14] (nota_positiva, confidenza alta) Codice di dati e perdita invariato rispetto a C0
+  AFFERMAZIONE: FATTO: fra il checkout deploy/contrastive-long-20261203 e il candidato non c'è alcuna differenza in data/, jepa.py, masking.py, ancore, moduli contrastivi e frontend. In run.py cambiano solo serializzazione, estensione delle riprese e registrazione del layout. DEDUZIONE: C0 e SPATIAL usano la stessa definizione di dati e perdita.
+  PROVA: parita/h_codice_c0.out.txt
+
+VERIFICHE ESEGUITE
+  - Riesecuzione di spatial_mixing_check.py, senza argomenti e con --config, e confronto con i JSON di GPT | script: scripts/spatial_mixing_check.py (checkout del candidato) | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/a_confronto.out.txt | esito: Uguali byte per byte
+  - Serializzazione delle ricette storiche su base e candidato | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/a_ricette.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/a_ricette_confronto.out.txt | esito: 101 ricette lette, uscite identiche fra i due checkout; 83 differiscono dal proprio file anche sulla base
+  - Ordine dei parametri, primo passo del 30M, origine del gradiente del gain, AdamW e somma dei learning rate | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/b_c_d.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/b_c_d.out.txt | esito: 270 gradienti condivisi su 270 uguali bit per bit; gain al posto 0; un solo gruppo con weight decay 0,05
+  - Gain nel grafo con soli sparsi o QC non validi; DDP gloo a 2 processi; controllo negativo | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/e_ddp.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/e_ddp.out.txt | esito: Gradiente zero ma presente; DDP riuscito; il controllo negativo si interrompe con un abort di gloo, senza il messaggio di DDP
+  - Test di ripresa esatta ed EMA di GPT | script: tests/cpu/test_spatial_mixing.py::test_training_restarts_exactly_and_updates_ema | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/f_test_ripresa.out.txt | esito: 1 passed in 20,34 s
+  - Incroci di checkpoint, caricatori di valutazione, appaiamento dei batch, controllo del layout a 270 tensori | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/f_h.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/f_h.out.txt | esito: Incroci rifiutati con errore; batch e generatore uguali; layout SPATIAL rifiutato dal controllo a 270
+  - Tipi numerici del mixer sotto autocast bf16 su CPU | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/g_amp.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/g_amp.out.txt | esito: Ingresso, uscita e gradiente in float32; z identico a C0 con gain zero
+  - Differenze di src fra i checkout di C0 su Leonardo (riferimenti locali) e il candidato | script: git diff --stat | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/h_codice_c0.out.txt | esito: Nessuna differenza nel codice di dati e perdita
+NON VERIFICATO
+  - Comportamento su CUDA e NCCL con torch 2.2: bf16 reale, riproducibilità bit per bit, layout DDP a 4 processi.
+  - Costo su GPU del gradiente che ora attraversa il frontend fino al segnale (in C0 non serve): memoria e secondi per passo. Sul Mac c'è una sola misura per braccio (12,4 s contro 12,9 s), non informativa.
+  - Uguaglianza dell'inizializzazione con quella storica di Leonardo: sul Mac matches_leonardo_initial è false.
+  - Appaiamento dei batch con 4 processi e 6 worker veri: provato solo con un processo senza worker; il resto è dedotto dal codice.
+  - Valori realistici di gain, gradiente e clip: i segnali e gli angoli sono sintetici e la perdita di posa sintetica è molto alta.
+  - zhang2026 non provato direttamente: per i montaggi sparsi ho usato camargo.
+  - eval19618_extract, pose_slot_extract, consolidation_long_pose e il pannello della posa: letti nel codice, non eseguiti con un checkpoint SPATIAL.
+  - Lo stato di C0 oltre 39.237 viene dal registro del 29/12 ore 10:49, non da una lettura del cluster.
+  - Nel controllo negativo DDP l'abort di gloo ha coperto il messaggio d'errore di DDP: è provata l'interruzione, non il testo dell'errore.
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/RAPPORTO.md
+
+--------------------------------------------------------------------------------------------------------------
+REVIEW · area scienza
+SINTESI
+L'intervento è pulito e un esito positivo sarebbe leggibile; un nullo sarebbe poco informativo.
+
+1) Espressività. Il filtro lascia intatto il modo comune e può amplificare al massimo di 3 volte il modo alternato: non può diventare una differenza pura. I canali di emg2pose sono già differenziali e il gain di griglia non riceve gradiente diretto dalla posa. Su segnali sintetici, all'inizializzazione, il contrasto con segno resta leggibile linearmente dopo GELU (R² 0,62-0,89): il filtro è soprattutto un aiuto induttivo. TEMPONet mescola tutti i canali nel primo strato e fa 15,78° contro 14,16° del FM: evidenza debole e confusa da altri fattori. Variante minima per un nullo informativo: seconda vista con proiezione a zero del contrasto (24.576 parametri, parità a zero, costo di training simile).
+
+2) Criteri. Fra bracci quasi uguali a 19.618 il MAE macro differisce di 0,02-0,07°; includendo tokenizer e 300M, fino a 0,16°. I semi-IC sugli utenti sono 0,04-0,10°. Il rumore fra semi del FM è ignoto. Propongo le regole di b684ed12: migliore se Δ ≤ -0,30° (2,1%), IC sotto zero e limite inferiore di G > -2%; peggiore nel caso speculare o con danno su E_dyn; altrimenti non distinguibile. A 19.618 nessun giudizio di efficacia, al più una regola di futilità scritta prima. Il gain qualifica l'attribuzione, non l'esito. Un seme non stabilisce un effetto dell'architettura, e un nullo non è equivalenza.
+
+3) Diagnostiche. Senza GPU: copertura, correlazioni, RMS del contrasto, sensibilità alle maschere. In collaudo: gradiente del gain per perdita e dataset, costo. Nei 576 passi del benchmark |a| resta entro circa 0,01 per costruzione: va letto il gradiente, non il valore.
+
+Bloccanti: criteri da congelare e C0 a 49.046, che nelle fonti lette è fermo a 39.237.
+
+[S-1] (bloccante, confidenza alta) Criteri di decisione non ancora fissati
+  AFFERMAZIONE: Il documento propone MAE macro e non inferiorità su E_dyn senza soglie, testa di lettura, bootstrap, regola degli esiti né uso del gain. Esistono già regole prospettiche per la stessa posa in regime A (b684ed12): ±0,30° con IC da un solo lato di zero e limite inferiore di G > -2%. DELTA usa invece E_dyn come primario, 2.000 repliche e un altro seme di bootstrap, contro lo stesso C0.
+  PROVA: wt/docs/spatial_mixing_20261227.md:45; git show origin/codex/pose-mae-20261221:docs/decisioni.md righe 7103-7109; wt/docs/backbone_delta_20261217.md, sezione «Come leggere il risultato»
+  CORREZIONE: Congelare in decisioni.md prima del training: testa nativa, teacher EMA, 49.046, pannello P1. Migliore se Δ<=-0,30°, limite superiore IC95<0 e limite inferiore G>-2%. Peggiore se Δ>=+0,30° con limite inferiore>0, oppure limite superiore G<-2%. Altrimenti non distinguibile. Scrivere anche che un nullo riguarda solo questo filtro e che i confronti DELTA e SPATIAL condividono C0.
+
+[S-2] (bloccante, confidenza alta) Manca il riferimento C0 a 49.046 passi
+  AFFERMAZIONE: Nelle fonti lette, al 29/12 C0 è arrivato a 39.237 passi. Senza C0 alla stessa dose il confronto primario non è eseguibile. Il documento di GPT lo riconosce come condizione.
+  PROVA: commit b2ffbd70, LEGGIMI.md della cartella esito_claude_20261229 (job 474339, fase 19.618-39.237 PASSED); wt/docs/spatial_mixing_20261227.md:45
+  CORREZIONE: Subordinare il lancio di SPATIAL al completamento e alla verifica di C0 a 49.046, o a un impegno già approvato a produrlo.
+
+[S-3] (consigliato, confidenza alta) Un esito nullo direbbe poco sull'ipotesi generale
+  AFFERMAZIONE: FATTO: H(k)=1+t(1-cos(2πk/n)); il modo comune resta sempre 1 e il modo alternato arriva al massimo a 3. Lo stesso gain cambia il modo k=1 del 3,8% su 16 elettrodi, del 14,6% su 8 e del 50% su 4 (t=0,5). DEDUZIONE: con un profilo isotropo comune ai 64 filtri, un nullo limita solo questo filtro e non l'ipotesi «servono differenze con segno prima di GELU».
+  PROVA: scienza/s2_gain_espressivita.py, uscita s2_gain_espressivita.out.txt sezione (b); wt/src/wearusfm/model/spatial_mixing.py:19-40
+  CORREZIONE: Poiché il costo del training è circa uguale, preferire una seconda vista: token + W·GELU(contrasto), W a zero, 64x384=24.576 parametri, con lo schema di logsquare_weight. In alternativa un gain per filtro (128 parametri). Se si tiene la versione a 2 parametri, scrivere prima la portata del nullo.
+
+[S-4] (consigliato, confidenza media) La differenza con segno resta in gran parte leggibile dopo GELU
+  AFFERMAZIONE: Su segnali sintetici e tokenizer all'inizializzazione, una ridge ricostruisce il contrasto h_i - media(h_j) dalle feature dopo GELU del canale e dei due vicini con R² fra 0,62 e 0,89 nello stesso istante. DEDUZIONE: l'encoder locale riceve già quei vicini, quindi il filtro facilita più che aggiungere informazione. Non è misurato sul modello addestrato né su EMG reale.
+  PROVA: scienza/s2_gain_espressivita.out.txt sezione (e): R² 0,623-0,888; wt/src/wearusfm/model/local_encoder.py:84-105
+  CORREZIONE: Prima del training, sonda sul C0 congelato: verificare su utenti di train tenuti fuori se il contrasto prima di GELU riduce il residuo della posa oltre ai token esistenti.
+
+[S-5] (consigliato, confidenza alta) I canali di emg2pose sono già differenziali
+  AFFERMAZIONE: I bracciali di emg2pose ed emg2qwerty registrano 16 canali differenziali: sul dataset della posa il filtro è una seconda differenza lungo la circonferenza, non il passaggio da monopolare a differenziale. Ordine dei canali e orientamento sul polso risultano non trovati, il che pesa sulle varianti orientate.
+  PROVA: wt/src/wearusfm/ingest/emg2pose.py:119 e :127; wt/src/wearusfm/ingest/emg2qwerty.py:109; docs/fatti_da_verificare.md riga 20 («16 differential electrode pairs»; «Non trovato: ordine/numerazione dei 16 canali, orientamento sul polso»)
+  CORREZIONE: Dichiararlo nella domanda scientifica e misurare sul train correlazione fra vicini e RMS(contrasto)/RMS(ingresso) per emg2pose.
+
+[S-6] (consigliato, confidenza alta) Il gain di griglia non riceve gradiente diretto dalla posa
+  AFFERMAZIONE: I bersagli di posa esistono solo per emg2pose, che è un anello. Il gain di griglia si muove solo per le ancore (peso 0,2) su hyser, csl_hdemg e capgmyo, il 7,7% delle quote. Il primario non può valutarlo se non tramite i pesi condivisi.
+  PROVA: wt/src/wearusfm/ingest/emg2pose.py:127; wt/results/infra/spatial_mixing_20261227/config_49046.json (quote 0,05187+0,02227+0,00285; pose_weight 1, anchor_weight 0,2); spatial_mixing.py:38-40
+  CORREZIONE: Dichiarare che la parte griglia è descrittiva, oppure limitare il primo esperimento all'anello.
+
+[S-7] (consigliato, confidenza alta) Il valore del gain nel collaudo è vicino a zero per costruzione
+  AFFERMAZIONE: Con warmup di 1.962 passi la somma dei learning rate nei primi 576 passi è 0,0085, quindi |a| resta entro circa 0,01 anche con gradiente di segno costante. A dose piena la somma è 4,3 e non limita. Con gradiente di puro rumore indipendente, AdamW dà una deviazione di a pari a 0,013 a 19.618 e 0,018 a 49.046.
+  PROVA: scienza/s2_gain_espressivita.out.txt sezione (a), con _lr_at e la config vera (wt/src/wearusfm/training/run.py:883-892)
+  CORREZIONE: In collaudo misurare media/deviazione del gradiente del gain su almeno 200 batch, non il valore. A fine training considerare |a|<0,05 compatibile con il rumore: soglia proposta, circa 3 deviazioni nel caso indipendente.
+
+[S-8] (consigliato, confidenza alta) I due gain e i loro gradienti non sono registrati
+  AFFERMAZIONE: Nel trainer non c'è alcuna metrica sul gain; le diagnostiche del gradiente concatenano tutti i parametri condivisi in una sola norma. Dopo il training resterebbero solo i valori nei pochi checkpoint conservati.
+  PROVA: grep di spatial_mix e .gain in wt/src e wt/scripts: in training/run.py solo le righe 312-313 (serializzazione); run.py:717-731 (_shared_params e _shared_grad_stats)
+  CORREZIONE: Scrivere nelle metriche i due gain a ogni passo e il loro gradiente per posa e ancore ogni pose_grad_every passi.
+
+[S-9] (consigliato, confidenza media) Rumore di fondo: 0,02-0,16° sul MAE, ma quello fra semi è ignoto
+  AFFERMAZIONE: A 19.618 (ridge, 15 utenti): CN-C0 +0,074° [-0,008; +0,145], CR-C0 +0,020° [-0,022; +0,066], CN-CR +0,054°, C0-storico +0,054° (RMS 0,054°). Con i contrasti di tokenizer e 300M il massimo è 0,157°. Semi-IC95 0,04-0,10°. G fra bracci simili arriva a circa 1,1% in valore assoluto. La soglia di 0,30° (2,1%) supera questi scarti; un effetto sotto circa 0,15° non è attribuibile con un seme. Gli IC sugli utenti sono condizionati ai checkpoint.
+  PROVA: scienza/s1_rumore_posa.py, uscita s1_rumore_posa.out.txt; fonti: cn_cpu_recovery_20261217/{C0,CN,CR}.json, tokenizer_evaluation_20261103/cpu_19618/final/report.json, pose-ridge/report.json su origin/claude/scaling-49046-ops-20261123
+  CORREZIONE: Mantenere 0,30° e -2%. Chiamare «piccolo con direzione» gli effetti minori. Prima di adottare, secondo seme per entrambi i bracci (circa 54 GPU-ore ciascuno, da 0,990 s per passo su 4 GPU).
+
+[S-10] (consigliato, confidenza alta) Studente e teacher vedono un filtro diverso sotto maschera
+  AFFERMAZIONE: Sull'anello da 16 con la maschera della ricetta i token visibili hanno 0/1/2 vicini nel 6,1/40,0/53,9% dei casi, e nel 10,8% delle coppie di patch visibili contigue il numero cambia. Senza maschera, come in valutazione, è sempre 2. Con canali indipendenti l'RMS del contrasto passa da 1,22 a 1,41 volte l'ingresso con un solo vicino. L'effetto sulla posa non è misurato.
+  PROVA: scienza/s2_gain_espressivita.out.txt sezioni (d) e (b)
+  CORREZIONE: Misurare sul train la differenza delle feature fra ingresso mascherato e completo a t=±0,5, separando bordi e interno, prima del lancio.
+
+[S-11] (consigliato, confidenza media) Uso del controllo a 19.618
+  AFFERMAZIONE: Il controllo a 19.618 non deve decidere sull'efficacia. Può servire a un arresto per futilità solo se scritto prima, con risparmio di circa 32 GPU-ore.
+  PROVA: 29.428 passi x 0,990 s x 4 GPU / 3600 = 32,4 GPU-ore; tempo per passo dal LEGGIMI di b2ffbd70; checkpoint a 5000 e 19618 in config_49046.json
+  CORREZIONE: Decidere prima se adottare la regola: arresto se entrambi |a|<0,05 e ablazione t=0 con |ΔMAE|<0,05°. Altrimenti lettura solo descrittiva.
+
+[S-12] (nota_positiva, confidenza media) TEMPONet: il mescolamento precoce non basta
+  AFFERMAZIONE: Il primo strato di TEMPONet combina i 16 canali con pesi liberi con segno. Sullo stesso pannello fa 15,78° (EMA 15,54°) contro 14,16° del FM, con E_dyn 0,948 contro 0,779; sul test ufficiale 14,55/17,67/17,60°. Non confuta SPATIAL: 71.412 parametri, 128 ms di contesto, nessun pretraining. Ridimensiona l'attesa di un effetto grande.
+  PROVA: src/wearusfm/model/temponet.py:45-53 e :132 nel repository; origin/codex/pose-p4-20261227:docs/reviews/real_pose_paired_results_20261216.md; docs/decisioni.md del ramo claude/temponet righe 8004-8017; scienza/s1_rumore_posa.out.txt
+
+[S-13] (nota_positiva, confidenza alta) Precedente interno: ramo aggiunto a zero senza effetto sulla posa
+  AFFERMAZIONE: Il ramo log-quadratico del tokenizer, anch'esso una proiezione 64->384 inizializzata a zero, non ha migliorato la posa: ΔE_dyn +0,0007 [-0,0012; +0,0027] a 19.618. La seconda vista proposta in S-3 parte quindi da attese prudenti, ma il suo nullo sarebbe più informativo.
+  PROVA: wt/docs/decisioni.md:7755-7758; wt/src/wearusfm/model/patch_tokens.py:43-47
+
+[S-14] (nota_positiva, confidenza alta) Il filtro commuta con il frontend lineare
+  AFFERMAZIONE: Senza maschera frontend(mix(x)) coincide con h + t(h - media dei vicini), errore relativo 3,7e-8. Le varianti per filtro si possono quindi applicare sulle 64 feature prima di GELU. Con la maschera l'uguaglianza non vale dove cambia la disponibilità dentro la finestra di 100 ms.
+  PROVA: scienza/s2_gain_espressivita.out.txt sezione (c)
+
+[S-15] (nota_positiva, confidenza alta) A pari seme il confronto ha rumore di calcolo quasi nullo
+  AFFERMAZIONE: Il recupero di C0 ripercorre la corsa fallita per 13.798 passi con 429 grandezze su 437 identiche, comprese perdita di posa e norma del gradiente, e scarti relativi fino a 1,5e-6 sulle altre. L'identità dei pesi non è dimostrata. Il rumore da temere è quello fra traiettorie e semi.
+  PROVA: commit b2ffbd70, LEGGIMI.md e analisi/confronto_110748.json
+
+[S-16] (consigliato, confidenza alta) Un utente con lo 0,29% degli angoli pesa 1/15 nel MAE macro
+  AFFERMAZIONE: Un utente ha 120.840 angoli su circa 41,2 milioni ma vale il 6,67% del macro. In C0 contro T100-G storico escluderlo porta la differenza da +0,054° a +0,019°.
+  PROVA: scienza/s1_rumore_posa.out.txt, righe «senza quell'utente»
+  CORREZIONE: Riportare l'esclusione di un utente alla volta come sensibilità prefissata, senza cambiare il primario.
+
+[S-17] (ipotesi_futura, confidenza media) Varianti orientate, per passo e parametrizzazione libera
+  AFFERMAZIONE: Coefficienti orientati (6 parametri, o 384 per filtro) conservano la parità ma richiedono una convenzione destra/sinistra. Gain per passo dell'anello utile; gain per dataset sconsigliato perché codifica l'identità. Alfa e beta liberi cambiano anche la scala che entra in GELU, e un alfa nudo con weight decay 0,05 si ridurrebbe di circa il 19% senza gradiente: usare 1+delta. Bipolari fissi come canali virtuali rompono la parità e possono raddoppiare i token locali.
+  PROVA: scienza/RAPPORTO.md sezione 1; fattore 0,806 in s2_gain_espressivita.out.txt sezione (a); wt/src/wearusfm/training/run.py:1451
+
+VERIFICHE ESEGUITE
+  - Differenze appaiate di MAE macro in gradi e di E_dyn fra bracci già misurati, con bootstrap di b684ed12 (10.000 repliche, PCG64, seme 20261221) | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s1_rumore_posa.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s1_rumore_posa.out.txt | esito: Riprodotti i G pubblicati (CN-C0 0,27%, CR-C0 0,22%, FM-TEMPONet 17,90% e 11,17%) e i MAE 14,159°; scarti fra bracci simili 0,02-0,16°, semi-IC 0,04-0,10°
+  - Budget di spostamento del gain con lo schedule vero e AdamW simulato su gradiente scalare sintetico | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s2_gain_espressivita.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s2_gain_espressivita.out.txt | esito: Somma LR 0,0085 a 576 passi, 1,86 a 19.618, 4,32 a 49.046; deviazione da puro rumore 0,013 a 19.618 e 0,018 a 49.046
+  - Risposta spaziale, commutazione col frontend, vicini visibili sotto maschera (anello 16, 400 maschere), leggibilità lineare del contrasto dopo GELU | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s2_gain_espressivita.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s2_gain_espressivita.out.txt | esito: Modo alternato al massimo 3 volte il modo comune; commutazione a 3,7e-8; 0/1/2 vicini 6,1/40,0/53,9%; R² 0,62-0,89 nello stesso istante
+  - Percorso del pacchetto importato | script: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s2_gain_espressivita.py | uscita: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/s2_gain_espressivita.out.txt | esito: wearusfm.__file__ punta a review_spatial_20261229/wt/src, con controllo nello script s2
+  - Lettura delle fonti: P1-P2, regole regime A, piano 10°, GRU fra finestre, TEMPONet, DELTA, recupero di C0 | script:  | uscita:  | esito: Oracolo del livello 6,44°, movimento perfetto 11,62°. Memoria GRU peggiore del reset di 0,397° [0,235; 0,557]: sonda su FM congelato, non dice nulla sul mixing spaziale
+NON VERIFICATO
+  - Rumore fra semi del FM sulla posa: non ho trovato coppie di semi; gli scarti fra bracci sono solo un ordine di grandezza.
+  - T25-L contro B19618 sulla posa: i rapporti di posa di B trovati hanno un altro supporto; ho visto solo il confronto pubblicato sulla classificazione.
+  - Differenze C0/CN/CR con la testa nativa: disponibili solo con la ridge; il rumore della testa nativa può essere diverso.
+  - Correlazione fra canali vicini, RMS del contrasto e leggibilità dopo GELU su EMG reale e su un modello addestrato: usati solo segnali sintetici e il tokenizer all'inizializzazione.
+  - Gradiente reale del gain per componente della perdita e per dataset: richiede il collaudo o dati di training.
+  - Copertura dei vicini su griglie, sottogriglie virtuali e anelli da 8 e 4: misurata solo sull'anello da 16.
+  - Costo per passo e memoria di SPATIAL e delle varianti: non misurati; le GPU-ore vengono dal tempo di C0 (0,990 s per passo).
+  - Stato di C0 dopo il 29/12 mattina: letto solo dal commit b2ffbd70, nessun accesso al cluster.
+  - Le soglie delle diagnostiche (copertura 20%, rapporto RMS 0,1, |a| 0,05, +5% di tempo) sono proposte mie, non convenzioni firmate.
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/scienza/RAPPORTO.md
+
+--------------------------------------------------------------------------------------------------------------
+VERIFICA AVVERSARIA · gruppo esperimento
+[P-1] area parita → CONFERMATO (gravità proposta: bloccante)
+  MOTIVO: Il registro dice C0 PASSED a 39.237 e il tratto 39.237->49.046 sospeso in attesa di Simone; nessun ramo locale più recente lo smentisce. È bloccante come decisione da prendere prima della spesa, non come difetto del candidato. Coincide con S-2: va contato una volta sola. Mancano 9.809 passi, circa 10,8 GPU-ore a 0,990 s x 4 GPU. Lo stesso punto serve anche al confronto DELTA. Il cluster non è stato letto.
+  PROVA: commit b2ffbd70, docs/claude_GPT_shared:6734 e :10276 e seguenti («CN, CR e 39.237 → 49.046 restano sospesi: serve una decisione di Simone»); verifica_esperimento/v1_indipendente.out.txt sezione (3)
+
+[P-2] area parita → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Righe rilette: 270 fisso in ddp_layout.py:116 e :157 (riga 124 fissa i bracci), 272 in backbone_delta_gate.py:32, [270,272] in backbone_delta_train.py:149, 270 in contrastive_extension_jobs.py:134. bucket_layout e record_layout non hanno numeri fissi. Script rieseguito: C0 accettato, SPATIAL rifiutato con errore esplicito. Nel pacchetto operativo serve anche la nuova impronta iniziale, controllata in run.py:1419.
+  PROVA: verifica_esperimento/r_f_h.out.txt e r_b_c_d.out.txt; wt/src/wearusfm/training/ddp_layout.py:29-48,116,124,157
+
+[P-3] area parita → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Le somme dei learning rate sono esatte e la conclusione regge. La somma però non è un tetto: con gradiente coerente ma crescente AdamW la supera. La crescita è plausibile, perché la testa di posa parte da zero e quindi anche il suo gradiente sul gain.
+  PROVA: verifica_esperimento/v1_indipendente.out.txt sezione (3); wt/src/wearusfm/training/run.py:883-892; wt/scripts/backbone_delta_train.py:23
+  RISCRITTURA: La somma dei lr (0,0076 a 544 passi, 0,0085 a 576) dà l'ordine di grandezza dell'escursione, non un massimo. Nelle prove con gradiente crescente |a| arriva a 0,012-0,015 a 544 passi e 0,014-0,017 a 576. In un collaudo così breve il rapporto RMS della modifica resterà molto piccolo per costruzione e non dice se il filtro sia utile.
+
+[P-4] area parita → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Rieseguiti i caricatori comuni: rifiutano il proiettore contrastivo sia per C0 sia per SPATIAL. Riletti gli altri: eval19618 accetta solo C0/CN/CR a 19.618; pose_slot solo B/R3c e legge lo studente; consolidation_long usa la ricetta T100-G. Sono rifiuti espliciti. Gli ultimi tre sono verificati solo in lettura. Anche C0 a 49.046 richiede l'estensione, quindi il lavoro non riguarda solo SPATIAL.
+  PROVA: verifica_esperimento/r_f_h.out.txt sezione (g); wt/scripts/release/eval19618_extract.py:71-130; wt/scripts/release/eval19618_plan.py:11; wt/scripts/pose_slot_plan.py:20; wt/scripts/pose_slot_extract.py:158,311; wt/scripts/consolidation_long_common.py:155-167
+
+[P-5] area parita → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Il generatore riparte da [seme, processo, segmento, classe]. Il segmento 1200 è nella ricetta; 6 worker e 4 processi sono richiesti dal codice di rilascio. Impronte fisse dell'ordine solo a 544 e 576. Prova in piccolo rieseguita con gli stessi risultati. Con 4 processi e 6 worker veri resta una deduzione.
+  PROVA: wt/src/wearusfm/data/pretraining_loader.py:712-714; wt/scripts/release/contrastive_extension_recipe.py:112,118; wt/scripts/backbone_delta_gate.py:25-26; verifica_esperimento/r_f_h.out.txt sezione (h)
+
+[P-6] area parita → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Al passo 1 total, pose e log_rms sono uguali; al passo 2 total e log_rms divergono, mentre pose è ancora uguale. Punti di riavvio 5.000/19.618/39.237/49.046 confermati. Il limite di un solo seme va dichiarato nel protocollo.
+  PROVA: verifica_esperimento/r_f_h.out.txt (passo 2: [False, True, False]); wt/src/wearusfm/training/ddp_resume.py:15
+
+[P-7] area parita → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: Ricerca di tutte le chiamate dirette al frontend in src e scripts: fuori da encode() restano solo tokenizer_preflight, check_tokenizer_window_review e i rami spettrali. La ricetta ha spectral_branches vuoto. Solo lettura del codice.
+  PROVA: wt/scripts/tokenizer_preflight.py:193; wt/scripts/check_tokenizer_window_review.py:82; wt/src/wearusfm/model/spectral_branches.py:281; config_49046.json
+
+[P-8] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Un solo gruppo di 271 tensori con decay 0,05; fattore 0,806 riprodotto da due script. La quota 4,3e-10 nella norma al quadrato viene da dati sintetici con perdita di posa enorme e non si trasferisce al training reale: il testo lo dice correttamente («nella prova sintetica»).
+  PROVA: wt/src/wearusfm/training/run.py:1451; verifica_esperimento/r_b_c_d.out.txt; verifica_esperimento/r_s2.out.txt sezione (a)
+
+[P-9] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rieseguiti i due comandi: uscite uguali byte per byte. Rieseguita la serializzazione delle 101 ricette su base e candidato: uscite identiche. matches_leonardo_initial resta false sul Mac.
+  PROVA: verifica_esperimento/r_initial.json, r_config.json, r_ricette_wt.out.txt, r_ricette_wt_base.out.txt; wt/scripts/spatial_mixing_check.py:17-27
+
+[P-10] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rieseguito: 270 gradienti su 270 uguali, 7 tensori su 273 diversi dopo l'aggiornamento, massimo 5,551e-17, gradiente del gain solo dalle ancore finché la testa è a zero. Il controllo confrontava C0 e SPATIAL nello stesso checkout; l'uguaglianza con il codice usato davvero da C0 è coperta da V-3.
+  PROVA: verifica_esperimento/r_b_c_d.out.txt; verifica_esperimento/v2_c0_fra_checkout.out.txt
+
+[P-11] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rieseguito con lo stesso esito: gradiente zero ma presente con soli sparsi o soli canali non validi, DDP gloo riuscito, controllo negativo interrotto. Non copre NCCL a 4 processi.
+  PROVA: verifica_esperimento/r_e_ddp.out.txt; wt/src/wearusfm/model/spatial_mixing.py:37-40
+
+[P-12] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Tutti gli incroci rieseguiti e rifiutati con gli stessi errori; i controlli SPATIAL da SPATIAL sono accettati. Il test di ripresa esatta non è stato rieseguito da me: ho letto l'uscita salvata (1 passed).
+  PROVA: verifica_esperimento/r_f_h.out.txt sezioni (f) e (g); parita/f_test_ripresa.out.txt; wt/src/wearusfm/training/run.py:845-850,1213-1234
+
+[P-13] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rieseguito: scarti relativi 0,236, 0,236, 0,281 e 0,213. pose_eval e il pannello chiamano encode(). Mostra che il filtro è applicato, non che migliori le letture.
+  PROVA: verifica_esperimento/r_f_h.out.txt sezione (g); wt/src/wearusfm/harness/pose_eval.py:170; wt/src/wearusfm/training/run.py:1103
+
+[P-14] area parita → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Rifatto git diff dai deploy contrastive-long e c0-recovery al candidato: nessuna differenza in data/, jepa.py, masking.py, contrastive*, frontend.py e local_encoder.py. L'elenco non comprende fm.py, patch_tokens.py e backbone.py, che cambiano: per quelli l'invarianza è provata da V-3.
+  PROVA: git diff --stat 08f92811 e a18fe524 contro 46f85e29 sui percorsi citati (vuoto); parita/h_codice_c0.out.txt; verifica_esperimento/v2_c0_fra_checkout.out.txt
+
+[S-1] area scienza → CONFERMATO (gravità proposta: bloccante)
+  MOTIVO: Il punto 2 del documento propone solo MAE macro e non inferiorità su E_dyn, senza soglie né regola degli esiti. È una decisione da congelare prima del training, che lo stesso documento riconosce. Precisazioni: b684ed12 si definisce specifica «da sottoporre a review e firma», riferita a P4 e al teacher storico, quindi non è una regola già firmata per SPATIAL. Contiene inoltre la categoria «piccolo con direzione risolta», che la correzione proposta fonde in «non distinguibile».
+  PROVA: wt/docs/spatial_mixing_20261227.md, «Prima di decidere il lancio», punto 2; origin/codex/pose-mae-20261221:docs/decisioni.md, voce del 21/12, P0 e P4 punti 1-3; wt/docs/backbone_delta_20261217.md:30
+  RISCRITTURA: Mancano soglie, testa di lettura, bootstrap e regola degli esiti. Un modello utilizzabile, non ancora firmato, è la sezione P4 di b684ed12 (±0,30° con IC da un lato di zero, limite inferiore di G > -2%, più la categoria «piccolo con direzione»). DELTA usa E_dyn, 2.000 repliche e seme 20261102 contro lo stesso C0.
+
+[S-2] area scienza → CONFERMATO (gravità proposta: bloccante)
+  MOTIVO: Stesso fatto di P-1: duplicato, da riportare come un solo rilievo. Basta un impegno approvato a produrre C0 a 49.046; non è necessario che esista già prima dell'invio di SPATIAL.
+  PROVA: commit b2ffbd70, LEGGIMI.md della cartella esito_claude_20261229 (job 474339, PASSED a 39.237) e docs/claude_GPT_shared:10276 e seguenti
+
+[S-3] area scienza → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Risposta misurata sul modulo vero con impulsi: H(1)=1,0381, H(8)=2 a t=0,5, massimo 3, modo comune esatto. Conti su 8 e 4 elettrodi giusti. Da ridimensionare la correzione: scrivere la portata del nullo è consigliato; la seconda vista da 24.576 parametri è un altro esperimento, con costo non misurato, e va trattata come ipotesi futura.
+  PROVA: verifica_esperimento/v1_indipendente.out.txt sezione (1); verifica_esperimento/r_s2.out.txt sezione (b)
+
+[S-4] area scienza → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: Regge con 12.000 patch, tre canali diversi e altro seme: R² 0,68-0,90. Con il solo canale proprio scende a 0,04-0,60, quindi l'informazione viene davvero dai vicini. Una parte non lineare resta fuori, soprattutto con canali correlati a 0,9. Vale solo per rumore sintetico e tokenizer all'inizializzazione: non è motivo per fermare o cambiare il candidato, e la sonda proposta è facoltativa.
+  PROVA: verifica_esperimento/v1_indipendente.out.txt sezione (6); wt/src/wearusfm/model/local_encoder.py:84-105
+
+[S-5] area scienza → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: I canali sono differenziali e la numerazione è «Non trovato»: confermato (fatto n. 20, riga 55 del file, non riga 20). La conseguenza è sottostimata: l'ordine ignoto non pesa solo sulle varianti orientate, ma anche sul filtro isotropo, che sceglie i vicini dall'indice di colonna. Vedi V-1.
+  PROVA: wt/docs/fatti_da_verificare.md:55; wt/src/wearusfm/ingest/emg2pose.py:118-119,127; wt/src/wearusfm/ingest/emg2qwerty.py:108-109
+  RISCRITTURA: I bracciali di emg2pose ed emg2qwerty hanno 16 canali già differenziali: per la posa il filtro è una seconda differenza fra canali di indice contiguo. L'ordine dei 16 canali non è stato trovato nelle fonti; che indici contigui siano elettrodi contigui è un'assunzione da controllare anche per il filtro attuale.
+
+[S-6] area scienza → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Quote riprodotte: griglie 0,0770. Con testa di posa non nulla il gradiente di posa è -0,893 sull'anello e 0 sulla griglia. Aggiunta utile: anche il gain dell'anello è condiviso con anelli da 16, 8, 6 e 4 elettrodi di molti dataset, quindi non è determinato dalla sola posa.
+  PROVA: verifica_esperimento/r_b_c_d.out.txt («testa non zero»); verifica_esperimento/v1_indipendente.out.txt sezione (2)
+
+[S-7] area scienza → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Somme dei lr e deviazioni da rumore (0,013 e 0,018) riprodotte. Il limite «entro circa 0,01» vale per gradiente costante; con gradiente crescente si arriva a 0,017. Conclusione pratica invariata. Va unito a P-3.
+  PROVA: verifica_esperimento/v1_indipendente.out.txt sezione (3); verifica_esperimento/r_s2.out.txt sezione (a)
+  RISCRITTURA: Nei primi 576 passi |a| resta dell'ordine di 0,01 (0,0085 con gradiente costante, fino a circa 0,017 nelle prove con gradiente crescente): in collaudo va letto il gradiente, non il valore. La soglia |a|<0,05 a fine training vale circa 3 deviazioni solo se il rumore è indipendente fra i passi.
+
+[S-8] area scienza → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: Ricerca ripetuta: nel trainer spatial_mixing compare solo alle righe 312-313 e nessuna metrica legge il gain. _shared_grad_stats concatena tutti i parametri condivisi. L'aggiunta va in una modifica separata e verificata bit per bit, perché tocca run.py.
+  PROVA: wt/src/wearusfm/training/run.py:312-313,717-731
+
+[S-9] area scienza → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Tutti i numeri riprodotti. Il titolo però chiama «rumore di fondo» differenze fra trattamenti diversi: T25-L contro T100-L (+0,157°, IC [+0,090; +0,227]) è un effetto risolto della finestra, non rumore. Anche CN e CR sono trattamenti. Il testo dichiara che il rumore fra semi è ignoto, quindi non può affermare che 0,30° lo superi: lo stesso script mostra che con 0,15° per braccio due deviazioni valgono 0,42°.
+  PROVA: verifica_esperimento/r_s1.out.txt (uguale a scienza/s1_rumore_posa.out.txt), ultime righe comprese; verifica_esperimento/v1_indipendente.out.txt sezione (3)
+  RISCRITTURA: Fra C0, CN, CR e T100-G storico a 19.618 il MAE differisce di 0,02-0,07°, con semi-IC sugli utenti 0,04-0,09°. Sono differenze fra bracci, quindi solo un ordine di grandezza; la finestra del tokenizer dà +0,157° ed è un effetto risolto. Il rumore fra semi del FM non è noto. 0,30° è una soglia di rilevanza pratica, non un limite dimostrato sopra il rumore. Un secondo seme per i due bracci costa circa 54 GPU-ore ciascuno.
+
+[S-10] area scienza → PARZIALE (gravità proposta: consigliato)
+  MOTIVO: Conteggi riprodotti con altri 400 semi: 5,9/40,1/53,9% e 11,0%. L'inquadramento studente/teacher è fuorviante: con jepa_weight 0 il teacher gira nel passo ma non entra nel gradiente. Il punto è lo studente allenato mascherato e valutato, via EMA, su ingresso completo. Il divario esiste già in C0 per l'azzeramento dentro la finestra di 100 ms.
+  PROVA: verifica_esperimento/v1_indipendente.out.txt sezioni (4) e (5); wt/src/wearusfm/training/jepa.py:437-440; config_49046.json (jepa_weight 0)
+  RISCRITTURA: In training il filtro vede 0/1/2 vicini nel 6/40/54% dei token visibili, in valutazione sempre 2. Il divario fra ingresso mascherato e completo c'è già in C0; in una prova sintetica lo scarto relativo dei token visibili passa da 0,190 (t=0) a 0,232 (t=-0,5) e 0,215 (t=+0,5). L'effetto sulla posa non è misurato.
+
+[S-11] area scienza → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: Il conto di 32,4 GPU-ore è giusto. Il documento di GPT prevede già la lettura solo descrittiva a 19.618, quindi non c'è un difetto da correggere: la regola di futilità è un'opzione facoltativa e le sue soglie sono proposte del revisore.
+  PROVA: verifica_esperimento/v1_indipendente.out.txt sezione (3); wt/docs/spatial_mixing_20261227.md, «Prima di decidere il lancio», punto 2
+
+[S-12] area scienza → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Numeri controllati alla fonte: 15,78/15,54/14,16°, E_dyn 0,9484/0,7786, test 14,55/17,67/17,60°. Primo strato Conv1d(16,16) senza bias. I 71.412 parametri tornano: 70.917 a 5 uscite più 15x33. Il confronto è fra sistemi completi e non isola il mescolamento: è contesto, non prova contro SPATIAL.
+  PROVA: src/wearusfm/model/temponet.py:45-53,132 e docstring; origin/codex/pose-p4-20261227:docs/reviews/real_pose_paired_results_20261216.md, tabella; docs/decisioni.md:8004-8017; verifica_esperimento/r_s1.out.txt
+
+[S-13] area scienza → PARZIALE (gravità proposta: nota_positiva)
+  MOTIVO: Il numero è giusto, ma il confronto era fra log-quadratico e tokenizer lineare (T100-L), non con la GELU usata da C0 e SPATIAL. «Senza effetto» è più forte della prova: la voce dice che il primario «non migliora».
+  PROVA: wt/docs/decisioni.md, voce «07/11/2026 — T100-LQ» (LQ 0,844088, L 0,843363); wt/src/wearusfm/model/patch_tokens.py:43-47
+  RISCRITTURA: Il ramo log-quadratico 64->384 inizializzato a zero, confrontato con il tokenizer lineare T100-L, non ha mostrato un miglioramento della posa a 19.618: ΔE_dyn +0,0007 [-0,0012; +0,0027]. È un precedente debole, perché la base era diversa da T100-G.
+
+[S-14] area scienza → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: Script rieseguito: errore relativo 3,66e-8. Coerente con un frontend lineare e un filtro istantaneo. La precisazione sul caso mascherato è corretta.
+  PROVA: verifica_esperimento/r_s2.out.txt sezione (c)
+
+[S-15] area scienza → CONFERMATO (gravità proposta: nota_positiva)
+  MOTIVO: 13.798 record, 437 chiavi, 429 mai diverse, scarto massimo 1,5e-6. Nessun record è identico per intero, perché le perdite di ricostruzione cambiano nell'arrotondamento. Vale per due riprese dallo stesso checkpoint, non per run rifatti da zero.
+  PROVA: commit b2ffbd70, analisi/confronto_110748.json e LEGGIMI.md, «Confronto con il tentativo fallito»
+
+[S-16] area scienza → CONFERMATO (gravità proposta: consigliato)
+  MOTIVO: 120.840 angoli, 0,29%, peso 6,67%; +0,054° diventa +0,019° senza quell'utente. È il caso più marcato: nelle altre coppie della tabella lo spostamento è al massimo di circa 0,05°. Come sensibilità prefissata è economica e utile.
+  PROVA: verifica_esperimento/r_s1.out.txt, righe «senza quell'utente»
+
+[S-17] area scienza → CONFERMATO (gravità proposta: ipotesi_futura)
+  MOTIVO: Conti dei parametri (6 e 6x64=384) e fattore 0,806 giusti. Le altre frasi sono valutazioni di progetto, non provate e dichiarate come ipotesi. Le varianti orientate ereditano anche il problema dell'ordine dei canali (V-1).
+  PROVA: verifica_esperimento/r_s2.out.txt sezione (a); wt/src/wearusfm/training/run.py:1451; scienza/RAPPORTO.md sezione 1
+
+NUOVI RILIEVI DEL VERIFICATORE
+[V-1] (consigliato, confidenza alta) Contiguità dei canali del bracciale Meta assunta, non verificata
+  AFFERMAZIONE: FATTO: per emg2pose ed emg2qwerty l'angolo di ogni canale è costruito come 360*i/16 dall'indice di colonna, mentre la tabella dei fatti segna «Non trovato: ordine/numerazione dei 16 canali, orientamento sul polso». Questi due dataset sono il 48,4% delle quote ed emg2pose è l'unico con la posa. DEDUZIONE: il contrasto fra vicini ha il significato fisico dichiarato solo se indici contigui sono elettrodi contigui; se non lo fossero, un esito nullo non direbbe nulla sull'ipotesi spaziale. Anche C0 usa la stessa geometria nell'attenzione locale, ma là il peso è appreso e può ignorarla. Non ho prove che l'assunzione sia sbagliata.
+  PROVA: wt/docs/fatti_da_verificare.md:55; wt/src/wearusfm/ingest/emg2pose.py:118; wt/src/wearusfm/ingest/emg2qwerty.py:108; verifica_esperimento/v1_indipendente.out.txt sezione (2)
+  CORREZIONE: Prima della spesa, un controllo CPU sui soli dati di train: matrice di correlazione 16x16 per sessione, verificando che la correlazione (in valore assoluto) cali con la distanza sull'anello e che la coppia 15-0 si comporti come le altre coppie contigue. Dichiarare l'assunzione nel protocollo.
+
+[V-2] (consigliato, confidenza media) Il conto scade il 07/01/2027: finestra stretta per C0 e SPATIAL
+  AFFERMAZIONE: FATTO: il registro dice che il conto scade il 07/01/2027 e che ogni job deve partire e finire prima; C0 ha aspettato in coda 23 h 33. CALCOLO a 0,990 s per passo: SPATIAL a 49.046 richiede 13,5 ore di solo calcolo e 53,95 GPU-ore; C0 39.237->49.046 altre 2,7 ore e 10,8 GPU-ore. DEDUZIONE: con pacchetto operativo, controllo su Leonardo, collaudo e code ancora da fare dal 29/12, il margine è stretto. Eventuali proroghe del conto non sono verificate.
+  PROVA: commit b2ffbd70, docs/claude_GPT_shared:10276-10284; verifica_esperimento/v1_indipendente.out.txt sezione (3)
+  CORREZIONE: Nella decisione di lancio mettere un calendario con l'ultima data utile e dare la precedenza a C0 a 49.046, che serve anche al confronto DELTA. Se il tempo non basta, non avviare SPATIAL a metà.
+
+[V-3] (nota_positiva, confidenza alta) C0 identico sul codice di deploy, sulla base e sul candidato
+  AFFERMAZIONE: FATTO: con la ricetta 30M di C0, tre montaggi sintetici (anello, griglia, sparso) e un canale QC non valido per montaggio, inizializzazione, uscite di encode complete e mascherate e 218 gradienti hanno la stessa impronta sul codice a18fe524 (recupero di C0), sulla base e sul candidato. Le modifiche a fm.py e patch_tokens.py non cambiano quindi il percorso di C0. Limiti: CPU, torch 2.14, perdita di prova sui latenti, decoder e teste esclusi.
+  PROVA: verifica_esperimento/v2_c0_fra_checkout.py; verifica_esperimento/v2_c0_fra_checkout.out.txt
+
+RAPPORTO: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/verifica_esperimento/RAPPORTO.md
+
+Verificati 31 rilievi su 31: 25 confermati, 6 parziali (P-3, S-5, S-7, S-9, S-10, S-13), nessuno confutato.
+
+**Bloccanti: due decisioni, nessun difetto di codice.**
+- C0 a 49.046 non esiste ancora. P-1 e S-2 sono lo stesso punto e vanno contati una volta; il tratto mancante costa circa 10,8 GPU-ore.
+- I criteri di decisione vanno congelati prima del training (S-1). La regola b684ed12 è un buon modello, ma si definisce «da sottoporre a review e firma».
+
+**Affermazioni da correggere.**
+- P-3 e S-7: la somma dei learning rate non è un tetto. Con gradiente crescente il gain arriva a circa 0,017 a 576 passi, non 0,01. La conclusione non cambia.
+- S-9: +0,157° è l'effetto risolto della finestra del tokenizer, non rumore. Il rumore fra semi resta ignoto.
+- S-10: il teacher non entra nel gradiente. Il punto è training mascherato contro valutazione completa, un divario già presente in C0.
+- S-13: il precedente log-quadratico era confrontato con il tokenizer lineare, non con GELU.
+- S-5: l'ordine ignoto dei canali riguarda anche il filtro attuale, non solo le varianti orientate.
+
+**Gravità da abbassare a ipotesi futura:** S-4 e S-11.
+
+**Nuovi rilievi.**
+- V-1 (consigliato): sull'unico dataset con la posa, che indici contigui siano elettrodi contigui è un'assunzione. Si controlla su CPU con i dati di train.
+- V-2 (consigliato): il conto scade il 07/01/2027 e il calendario è stretto.
+- V-3 (positivo): C0 è identico bit per bit sul codice di deploy, sulla base e sul candidato, su CPU con segnali sintetici.
+
+**Che cosa ho rieseguito.** Gli script dei due revisori, tranne g_amp.py e il test di ripresa esatta, di cui ho solo letto l'uscita. I risultati coincidono, salvo orari, tempi e percorsi.
+
+**Non verificato:** CUDA/NCCL, dati EMG reali, stato attuale del cluster, eventuali proroghe del conto. I due checkout sono rimasti puliti.
+

@@ -1,0 +1,18 @@
+A. Contrasto relativo d/x per l'armonica angolare m, misurato sul mixer (= 1 - cos(m * passo)); fra parentesi uscita/ingresso a tanh(a)=0,5
+   passo  22.5 gradi  m=1: 0.076 (x1.038)  m=2: 0.293 (x1.146)  m=3: 0.617 (x1.309)  m=4: 1.000 (x1.500)
+   passo  45.0 gradi  m=1: 0.293 (x1.146)  m=2: 1.000 (x1.500)  m=3: 1.707 (x1.854)  m=4: 2.000 (x2.000)
+   passo  60.0 gradi  m=1: 0.500 (x1.250)  m=2: 1.500 (x1.750)  m=3: 2.000 (x2.000)
+   passo  90.0 gradi  m=1: 1.000 (x1.500)  m=2: 2.000 (x2.000)
+   rapporto a m=1 rispetto all'anello da 16: {8: 3.85, 6: 6.57, 4: 13.14}
+B. Griglia: convenzione attuale contro passo della sottogriglia (Hyser 4x4 mono)
+   passo 1: le due convenzioni coincidono: True
+   passo 2: attuale = identita': True | normalizzata = matrice del passo 1: True
+   griglia nativa capgmyo: distanza minima 1 (1 = convenzioni uguali)
+   griglia nativa csl_hdemg: distanza minima 1 (1 = convenzioni uguali)
+   griglia nativa hyser: distanza minima 1 (1 = convenzioni uguali)
+   contrasto interno per un'onda di lunghezza L passi lungo un asse, vicini a 1 passo / a 2 passi:
+     L= 4: 0.500 / 1.000
+     L= 8: 0.146 / 0.500
+     L=16: 0.038 / 0.146
+     L=32: 0.010 / 0.038
+C. finestre con almeno un anello 80.89%, di cui anelli da 16 59.8%

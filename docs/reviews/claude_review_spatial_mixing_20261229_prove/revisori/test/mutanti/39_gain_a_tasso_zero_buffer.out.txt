@@ -1,0 +1,12 @@
+/Users/simonebenatti/wearusfm_local/review_spatial_20261229/test/mut/src/wearusfm/__init__.py
+.....F..FF.....                                                          [100%]
+=================================== FAILURES ===================================
+/Users/simonebenatti/.venvs/wearusfm-tok/lib/python3.11/site-packages/torch/autograd/graph.py:1072: RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn
+/Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/tests/cpu/test_spatial_mixing.py:147: assert tensor(0.) > 0
+/Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/tests/cpu/test_spatial_mixing_integration.py:48: assert (False)
+=========================== short test summary info ============================
+FAILED tests/cpu/test_spatial_mixing.py::test_no_geometry_and_constant_signals
+FAILED tests/cpu/test_spatial_mixing.py::test_training_restarts_exactly_and_updates_ema
+FAILED tests/cpu/test_spatial_mixing_integration.py::test_zero_gain_preserves_c0_and_both_topologies_receive_pose_gradients
+3 failed, 12 passed in 15.61s
+exit 1

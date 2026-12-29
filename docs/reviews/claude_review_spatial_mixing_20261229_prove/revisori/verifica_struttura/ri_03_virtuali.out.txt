@@ -1,0 +1,34 @@
+spec: VirtualSpec(p=0.5, p_bipolar=0.5, shapes=((4, 8), (8, 4), (4, 4)), strides=(1, 2), classes=('C',), exclude_datasets=('capgmyo',), no_bipolar_datasets=('csl_hdemg',))
+classe C: ['capgmyo', 'csl_hdemg', 'hyser']
+
+== capgmyo: escluso dai virtuali, sempre griglia intera (100% dei canali con vicini)
+
+== csl_hdemg: 20000 estrazioni
+  intera             49.56%  canali con vicini 100%
+  mono  passo 1      25.02%  canali con almeno un vicino usato 100.0% (min 100, max 100); vicini medi 3.13; distanza minima fra canali 1
+  mono  passo 2      25.41%  canali con almeno un vicino usato   0.0% (min 0, max 0); vicini medi 0.00; distanza minima fra canali 2
+  etichette: {'full': '49.56%', 'mono 4x4 s1': '12.32%', 'mono 4x4 s2': '12.68%', 'mono 4x8 s1': '12.71%', 'mono 4x8 s2': '12.73%'}
+  quote esatte per conteggio delle opzioni: {'mono s1': '1/4 = 25.000%', 'mono s2': '1/4 = 25.000%'}
+  quota di finestre a passo 2: 25.000% del dataset, 0.557% di tutte le finestre
+
+== hyser: 20000 estrazioni
+  intera             49.55%  canali con vicini 100%
+  bip   passo 1      25.30%  canali con almeno un vicino usato 100.0% (min 100, max 100); vicini medi 3.13; distanza minima fra canali 1
+  mono  passo 1      18.69%  canali con almeno un vicino usato 100.0% (min 100, max 100); vicini medi 3.17; distanza minima fra canali 1
+  mono  passo 2       6.46%  canali con almeno un vicino usato   0.0% (min 0, max 0); vicini medi 0.00; distanza minima fra canali 2
+  etichette: {'bip 4x4 s1 col': '6.26%', 'bip 4x4 s1 row': '6.21%', 'bip 4x8 s1 row': '6.36%', 'bip 8x4 s1 col': '6.47%', 'full': '49.55%', 'mono 4x4 s1': '6.08%', 'mono 4x4 s2': '6.46%', 'mono 4x8 s1': '6.24%', 'mono 8x4 s1': '6.38%'}
+  quote esatte per conteggio delle opzioni: {'mono s1': '3/16 = 18.750%', 'mono s2': '1/16 = 6.250%', 'bip s1': '1/4 = 25.000%'}
+  quota di finestre a passo 2: 6.250% del dataset, 0.324% di tutte le finestre
+
+Quota di tutte le finestre in cui il coefficiente di griglia lavora: 6.818% (griglie in tutto 7.699%)
+finestre di griglia attese in un batch da 32: 2.182 | P(nessuna nel batch) = 0.1044
+
+== Enumerazione COMPLETA delle posizioni a passo 2 (tutte le forme, tipi, assi, griglie)
+  posizioni a passo 2: 68, con almeno un vicino usato: 0
+
+== Geometria presentata a passo 2 (Hyser, mono 4x4): coordinate e distanze viste dall'encoder locale
+  righe [np.float64(0.0), np.float64(2.0), np.float64(4.0), np.float64(6.0)] colonne [np.float64(0.0), np.float64(2.0), np.float64(4.0), np.float64(6.0)] grid_extent [7, 7]
+  canale interno 5: dist [0.0, 2.0, 2.0, 2.0, 2.0, 2.828, 2.828, 2.828, 2.828] d_row [nan, -2.0, 0.0, 0.0, 2.0, -2.0, -2.0, 2.0, 2.0] d_col [nan, 0.0, -2.0, 2.0, 0.0, -2.0, 2.0, -2.0, 2.0]
+  a passo 1, canale 5: dist [0.0, 1.0, 1.0, 1.0, 1.0, 1.414, 1.414, 1.414, 1.414]
+  passo 1: peso iniziale dell'attenzione dal solo bias, canale 5: se' 0.290, somma dei 4 vicini assiali 0.427, altri 0.282
+  passo 2: peso iniziale dell'attenzione dal solo bias, canale 5: se' 0.563, somma dei 4 vicini assiali 0.305, altri 0.133

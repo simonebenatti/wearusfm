@@ -1,0 +1,25 @@
+A. Somma delle righe della matrice W su tutte le varianti, senza e con vicini mancanti a caso (a = +0,9 e -0,9)
+  scarto massimo da 1: 3.3e-16 (float64)
+  segnale identico su tutti i canali, float32, disponibilita' casuale: uscita bit per bit uguale: True
+B. Asimmetria (griglia Hyser 8x8, a = +0,5 e -0,5): righe = destinazione
+  angolo<-bordo      peso normalizzato 0.5000
+  bordo<-angolo      peso normalizzato 0.3333
+  bordo<-interno     peso normalizzato 0.3333
+  interno<-bordo     peso normalizzato 0.2500
+  interno<-interno   peso normalizzato 0.2500
+  bordo<-bordo       peso normalizzato 0.3333
+  |W - W^T| max / a: 0.1667 | somma delle colonne di W: min 0.9167 max 1.1667
+  guadagno su rumore bianco indipendente (norma di riga di W), per posizione e per a:
+    a=-0.9: angolo 0.644, bordo 0.529, interno 0.461
+    a=-0.5: angolo 0.612, bordo 0.577, interno 0.559
+    a=-0.1: angolo 0.903, bordo 0.902, interno 0.901
+    a=+0.1: angolo 1.102, bordo 1.102, interno 1.101
+    a=+0.5: angolo 1.541, bordo 1.528, interno 1.521
+    a=+0.9: angolo 2.004, bordo 1.970, interno 1.953
+  anello da 16: W simmetrica: True | autovalori (a=0,5) min/max [1.0, 2.0]
+  confronto: gradiente lineare sulla griglia x = colonna -> contrasto ai bordi e all'interno:
+    interno +0.000, bordo col 0 -0.333, bordo riga 0 +0.000, angolo -0.500
+C. Fuzz del mixer su batch impacchettati
+  prove superate: {'batch': 400, 'isolamento': 400, 'permutazione': 400, 'nascosti': 400, 'sporchi': 399, 'oracolo': 5588}
+D. Percorso del modello (_spatial_inputs) con fs diverse, maschere a patch e canali non validi
+  batch misti superati: 60 (isolamento, canali QC non validi, batch = campione singolo, tutti bit per bit)

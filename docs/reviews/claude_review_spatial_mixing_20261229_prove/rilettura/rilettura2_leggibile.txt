@@ -1,0 +1,281 @@
+TOTALE: affermazioni controllate 772, rilievi 20, di cui bloccanti 1; rilievi del giro precedente esaminati 45, di cui risolti 41
+
+====================================================================================================
+rilettura2:registro-messaggio: affermazioni controllate 215, rilievi 3
+
+[1] registro_sez2.md, righe 22-24 (condizione 3) (minore)
+  TESTO: Il rapporto fra media e deviazione prevede la dose: con 0,05 `tanh(a)` arriva a circa 0,19 a 49.046; con 0,01 a circa 0,04, dentro la banda del solo rumore (0,046 se il rumore è indipendente fra i passi).
+  PROBLEMA: Più forte della review, che parla di «previsione dell'ordine di grandezza» perché la tabella tiene fisso il gradiente lungo il training. Inoltre il testo oppone 0,05 a 0,01 come se 0,05 uscisse sempre dalla banda: con autocorrelazione 0,9 la review dice che anche 0,05 resta dentro (0,189 contro 0,197), e per questo chiede di misurare l'autocorrelazione. La voce non elenca questa misura, che il messaggio a GPT (righe 30-31) invece chiede: i due testi non sono coerenti su ciò che GPT deve misurare.
+  FONTE: Review righe 454, 469-471 e 473-476; prove/claude/deriva_gain.out.txt, blocco «autocorrelazione del rumore fra passi 0.9» (media/dev 0.05 a 49046: +0.189; |tanh| 99%: 0.197); messaggio_gpt.md righe 29-31
+  CORREZIONE: «Si riportano media, deviazione e autocorrelazione fra batch. Il rapporto fra media e deviazione dà l'ordine di grandezza della dose: con 0,05 `tanh(a)` arriva a circa 0,19 a 49.046; con 0,01 a circa 0,04, dentro la banda del solo rumore (0,046 se il rumore è indipendente fra i passi; fino a 0,197 con autocorrelazione 0,9, e allora ci resta dentro anche 0,05).»
+
+[2] registro_sez2.md, righe 32-33; messaggio_gpt.md, righe 38-39 (minore)
+  TESTO: correlazione fra canali con la coppia 15-0 a parte / correlazione fra i 16 canali con la coppia 15-0 a parte
+  PROBLEMA: Manca la decisione che la review lega a questa misura: se la coppia 15-0 si comporta in modo diverso dalle altre coppie contigue, bisogna decidere prima del training se aprire l'anello per il filtro. È un'azione per GPT ed è l'unico punto che potrebbe portare a cambiare il filtro o la sua geometria. Nei due testi resta una misura senza conseguenza.
+  FONTE: Review righe 531-533 (sezione 10, punto 3) e riga 525 («i punti 2 e 3 possono cambiare la decisione»)
+  CORREZIONE: Aggiungere in entrambi: «se la coppia 15-0 si comporta in modo diverso dalle altre coppie contigue, decidere prima del training se aprire l'anello per il filtro».
+
+[3] messaggio_gpt.md, righe 26-27 (condizione 2) (minore)
+  TESTO: Serve la tua proposta e la decisione di Simone, con un calendario: il conto scade il 07/01/2027.
+  PROBLEMA: Manca il contenuto del calendario chiesto dalla review e già presente in registro_sez2.md: ultima data utile e precedenza a C0. Senza questa indicazione GPT potrebbe proporre SPATIAL prima di C0 o in concorrenza con esso.
+  FONTE: Review righe 505-508 («serve l'ultima data utile, con la precedenza a C0. Se il tempo non basta, meglio non avviare SPATIAL che lasciarlo a metà»); registro_sez2.md righe 18-19
+  CORREZIONE: «Serve la tua proposta e la decisione di Simone, con un calendario che indichi l'ultima data utile e dia la precedenza a C0: il conto scade il 07/01/2027.»
+
+NON CONTROLLABILI: I segnaposto ORA_PUNTA, SECONDO_GIRO e SHA_REVIEW non sono stati controllati. Che b684ed12 ed e3fec1c1 non siano su main è verificato sul riferimento locale origin/main, senza fetch. Le affermazioni sul metodo («nessun job», «nessuna lettura di Leonardo», «nessuna modifica al ramo di GPT») non si possono dimostrare dai file; nelle fonti lette non ho trovato nulla che le contraddica. Citazioni di Simone nelle righe 9-13 della review e nel registro: letterali. «In otto punti»: corretto. Il totale di 215 affermazioni è un conteggio fatto a mano: 52 in registro_sez1.md, 78 in registro_sez2.md, 80 nel messaggio, 5 nell'intestazione della review.
+====================================================================================================
+rilettura2:trattamento-A: affermazioni controllate 104, rilievi 3, rilievi del giro precedente esaminati 19
+
+  TRATTAMENTO [non_applicabile] verdetto-validita-posizione [1] riga 7, ORA_PUNTA
+    NOTA: Segnaposto noto, da sostituire prima della pubblicazione (riga 7 attuale).
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [2] riga 14, natura delle prove
+    NOTA: Righe 14-15: aggiunte metriche e risultati già pubblicati nel repository.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [3] riga 25, «soltanto accentuare o smussare»
+    NOTA: Righe 26-28. s6_famiglia: a t=-0,5 il modo alternato vale 0,00, a t=-0,9 i modi da 5 a 8 sono negativi.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [4] riga 42, annulla o attenua (bloccante)
+    NOTA: Riga 45: 0,133 e 0,053 corrispondono a s3_attenuazione. La contraddizione con la sezione 2 è tolta; resta un rilievo minore sulla condizione della misura non dichiarata (rho 0,6, t 0,3).
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [5] riga 80, rumore dell'ottimizzatore
+    NOTA: Righe 83-85. deriva_gain a 49.046: 99° percentile 0,046 senza autocorrelazione, 0,197 con autocorrelazione 0,9.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [6] riga 85, «una sola causa candidata»
+    NOTA: Righe 89-90, coerente con le sezioni 5 e 7.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [7] riga 93, livello per finestra e giunto
+    NOTA: Righe 98-99, come nella lettura scientifica 0c2c6e58.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [8] riga 104, precedente log-quadratico
+    NOTA: Riga 109; coerente con decisioni.md:7758 e con le righe 96-97.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [9] riga 110, ordine misurato
+    NOTA: Righe 115-116: distinti misurato e letto. Resta un'imprecisione minore: il guadagno del frontend, nel punto 5, non è fra gli agganci.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [10] riga 113, bersagli sul segnale «non filtrato»
+    NOTA: Righe 118-120; pretraining_loader.py:641 è la chiamata ad anchor_targets su x già pre-elaborato e diviso per lo scalare.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [11] riga 131, AdamW assorbe il clip
+    NOTA: Righe 137-139; 3,07 e 32,46 sono in s8_gradnorm_c0.out.txt.
+
+  TRATTAMENTO [risolto] verdetto-validita-posizione [12] riga 144, GRABMyo 0,03-0,13
+    NOTA: Righe 152-154; v3_guadagni: 0,027-0,125 uniforme in log, 0,094-0,428 con due valori estremi.
+
+  TRATTAMENTO [risolto] geometria-maschere [1] riga 180, denominatore fisso 0,1-7,1%
+    NOTA: Righe 189-191; parte [C] di v1_indip.out.txt, solo anello di emg2pose.
+
+  TRATTAMENTO [risolto] geometria-maschere [2] riga 186, adiacenti sempre a distanza 1
+    NOTA: Righe 196-198; 01_copertura: variante DB10 «elettrodo 8 mancante 7+4», 2 canali con un solo vicino e 5 con due.
+
+  TRATTAMENTO [risolto] geometria-maschere [3] riga 194, indici contigui del bracciale Meta
+    NOTA: Righe 205-208, coerente con la tabella e con il punto 1 delle deduzioni del fact-check.
+
+  TRATTAMENTO [risolto] geometria-maschere [4] riga 222, contesto nel tempo
+    NOTA: Righe 233-236; reach è a frontend.py:186; -137 e +125 ms uguali per gain 0 e 0,7 in b2_controlli.out.txt.
+
+  TRATTAMENTO [risolto] geometria-maschere [5] riga 229, quote dei vicini senza maschere a blocchi
+    NOTA: Righe 242-245; a_vicini.py:13 passa False a rvq_on; 6,3/39,7/54,0% e 31,0% corrispondono.
+
+  TRATTAMENTO [risolto] geometria-maschere [6] riga 232, maschere a blocchi attive per emg2pose
+    NOTA: Righe 246-249; 4,1-4,8% e 1,56/1,55 in 05_maschera.out.txt; RVQ_ON a pretraining_manifest.py:27; dichiarato che il manifest non è stato letto.
+
+  TRATTAMENTO [risolto] geometria-maschere [7] riga 242, valutazioni sul teacher
+    NOTA: Righe 257-259; run.py:1103, eval19618_extract.py:130, consolidation_long_common.py:174 (teacher), pose_slot_extract.py:311 (studente).
+
+[1] riga 45 (Risposte brevi) (minore)
+  TESTO: all'inizializzazione la variazione relativa scende poi sommando l'identità del canale (0,133) e nei latenti (0,053)
+  PROBLEMA: Le due cifre valgono solo per un caso della prova (canali correlati a 0,6 e t = +0,3) e la riga non lo dice; manca anche il valore di partenza (0,238 dopo la proiezione), senza il quale 'scende' non è leggibile. Con altri valori di t e correlazione le stesse grandezze vanno da 0,0045 a 0,534 (token con identità) e da 0,001 a 0,26 (latenti). La sezione 2 (righe 129-130) riporta la condizione, la risposta breve no.
+  FONTE: prove/revisori/ordine/s3_attenuazione.out.txt, riga 'rho=0.6 t=+0.30' (proj=0.2384, token+id=0.1326, latenti z=0.0529) e le altre 14 righe
+  CORREZIONE: «... all'inizializzazione, con canali correlati a 0,6 e t = 0,3, la variazione relativa scende poi da 0,238 a 0,133 sommando l'identità del canale e a 0,053 nei latenti»
+
+[2] righe 115-116 (con riga 124) (minore)
+  TESTO: I punti da 2 a 5 e l'encoder locale sono misurati con agganci sul modello vero (`prove/revisori/ordine/s1_ordine.out.txt`)
+  PROBLEMA: Il punto 5 comincia con «guadagno del frontend», che non compare nella traccia: lo script aggancia _sample_mask, SpatialMixer, frontend, gelu, proj, identity e local. La posizione del guadagno (dopo il banco e prima della GELU) è corretta, ma viene dalla lettura del codice.
+  FONTE: prove/revisori/ordine/s1_ordine.py (elenco degli agganci) e s1_ordine.out.txt; src/wearusfm/model/patch_tokens.py:79-82
+  CORREZIONE: «I punti da 2 a 5 (salvo il guadagno del frontend, letto in `patch_tokens.py:79`) e l'encoder locale sono misurati con agganci sul modello vero»
+
+[3] righe 32-33 (Verdetto) (minore)
+  TESTO: Le prime due il documento di GPT le prevede già, senza averle ancora scritte; la terza è nuova
+  PROBLEMA: «Senza averle ancora scritte» vale per la condizione 1 (criteri e soglie), non per la 2: C0 a 49.046 è un punto di training da produrre, non un testo. Il documento di GPT dice solo che il successo dipende da un C0 verificato a dose uguale.
+  FONTE: docs/spatial_mixing_20261227.md:45; review attuale, riga 35 («C0 a 49.046 passi, che oggi non esiste») e B-2 della sezione 9
+  CORREZIONE: «Le prime due il documento di GPT le prevede già, ma non sono ancora chiuse: le soglie non sono scritte e C0 a 49.046 non esiste; la terza è nuova»
+
+NON CONTROLLABILI: Le citazioni della richiesta di Simone (righe 9-12), il valore reale del campo rvq nel manifest del training, il testo letterale delle fonti web sul bracciale Meta (confrontato solo con il file di fact-check) e le dichiarazioni di non aver letto Leonardo né lanciato nulla. Il conteggio delle affermazioni è fatto a mano sui passi modificati delle sezioni Verdetto, 1, 2, 3 e 4 e sulle fonti relative.
+====================================================================================================
+rilettura2:trattamento-B: affermazioni controllate 104, rilievi 1, rilievi del giro precedente esaminati 22
+
+  TRATTAMENTO [risolto] parita-test [1] riga 253 (tutto provato su CPU)
+    NOTA: Righe 269-270, 284, 285 e 286: la lettura e il confronto del codice sono dichiarati; coincide con P-13, RAPPORTO sezione g e f_h.out.txt (g).
+
+  TRATTAMENTO [risolto] parita-test [2] riga 261 (passi successivi)
+    NOTA: Riga 278: conforme a f_h.out.txt, metriche al passo 2 [False, True, False] per total, pose, log_rms.
+
+  TRATTAMENTO [risolto] parita-test [3] riga 264 (DDP, bloccante)
+    NOTA: Riga 281: caso misto, caso con soli sparsi su entrambi i processi e controllo negativo sono distinti e coincidono con e_ddp.out.txt.
+
+  TRATTAMENTO [risolto] parita-test [4] riga 273 (batch appaiati)
+    NOTA: Righe 290-291: marcato DEDUZIONE, provato solo in piccolo con un processo.
+
+  TRATTAMENTO [risolto] parita-test [5] riga 280 (paragrafo DDP)
+    NOTA: Righe 296-299: contributo locale zero ma presente, gradiente ridotto uguale fra i processi; spatial_mixing.py:37-40 è il riferimento giusto.
+
+  TRATTAMENTO [risolto] parita-test [6] riga 292 (causa del test fallito)
+    NOTA: Righe 310-311: marcato DEDUZIONE, con la precisazione che nessuna uscita misura il carico.
+
+  TRATTAMENTO [risolto] criteri-diagnostica [1] riga 325 (firmata di nuovo)
+    NOTA: Riga 344. Anche la collocazione di b684ed12 è giusta: non è antenato di origin/main né di origin/codex/spatial-mixing-20261227, lo è di pose-mae-20261221 e pose-p4-20261227 (e anche di pose-memory-20261227, non citato).
+
+  TRATTAMENTO [risolto] criteri-diagnostica [2] riga 337 (danno fuso con G)
+    NOTA: Righe 357-368: giudizi separati, come nei punti 1 e 2 di P4.
+
+  TRATTAMENTO [risolto_con_nuovo_problema] criteri-diagnostica [3] riga 339 (non distinguibile, bloccante)
+    NOTA: Le due tabelle dei giudizi e i tre punti alle righe 370-373 riprendono P4 punti 1-3 senza aggiunte o omissioni. Il nuovo problema, minore, è nella tabella di lettura alle righe 395-400: «Altro giudizio» comprende anche il danno, letto come «nullo informativo».
+
+  TRATTAMENTO [risolto] criteri-diagnostica [4] riga 373 (definizioni di avvii, bloccante)
+    NOTA: Righe 407-413 e 592: ±10 patch, blocchi di 36 e di 10 patch, escursione vera fino a 2°, commit del 16/12, assenza da main e dal candidato e backbone_delta_20261217.md:31 verificati.
+
+  TRATTAMENTO [risolto] criteri-diagnostica [5] riga 429 (soglia dalla tabella, bloccante)
+    NOTA: Righe 462 e 472-476: tutte le cifre coincidono con i tre blocchi di deriva_gain.out.txt.
+
+  TRATTAMENTO [non_applicabile] condizioni-coerenza-citazioni [1] riga 7 (ORA_PUNTA)
+    NOTA: Segnaposto da sostituire subito prima della pubblicazione; lo stesso vale per SECONDO_GIRO alla riga 606.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [2] riga 16 (identificativo di sessione negli script)
+    NOTA: run_spia.sh:7, run_mut.sh:7 e ripeti.sh:4 usano <cartella-temporanea>; nessun UUID né percorso private/tmp trovato con grep nelle prove.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [3] riga 229 (vicini con e senza blocchi)
+    NOTA: Righe 242-249 e 443: 4,1-4,8% e 1,55-1,56 coincidono con 05_maschera.out.txt.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [4] riga 429 (rapporto 0,02-0,03)
+    NOTA: Stesso passo di criteri-diagnostica [5]; aggiunta anche la riga 0,02 (0,035 e 0,077).
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [5] riga 467 (esiti della misura B)
+    NOTA: Righe 514-516: formulazioni attenuate.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [6] riga 478 (dopo non si recuperano)
+    NOTA: Riga 525.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [7] riga 500 (elenco dei numeri fissi)
+    NOTA: Righe 547-549: tutti i file e le righe citati verificati con grep; l'elenco è dichiarato non completo («fra gli altri»).
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [8] riga 503 (strumenti attuali)
+    NOTA: Righe 550-552: ARMS C0/CN/CR con dose fissa 19.618, MODELS B e R3c (pose_temporal_readout.py:30), ricetta T100-G (consolidation_long_common.py:137,161-166).
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [9] riga 520 (nullo che chiude la domanda)
+    NOTA: Righe 109 e 569-570.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [10] riga 524 (0,1-7,1%)
+    NOTA: Righe 189-191 e 573-574: limitazione all'anello di emg2pose presente; cifre uguali a v1_indip.out.txt, parte C.
+
+  TRATTAMENTO [risolto] condizioni-coerenza-citazioni [11] riga 525 (voci nuove nella sezione 11)
+    NOTA: Righe 562-563: provenienza dichiarata; corrisponde ai rilievi GEO-6, S-4 e S-17.
+
+[1] riga 399 (terza riga della tabella della lettura, sezione 7; con le righe 390-391 e 398) (minore)
+  TESTO: | Altro giudizio | il MAE peggiora togliendo il filtro | il modello usa il filtro ma non ne ricava vantaggio: nullo informativo, per questa famiglia |
+  PROBLEMA: Dopo la correzione «Altro giudizio» comprende per definizione anche «Danno pratico stimato» e «Piccolo, con direzione risolta» della tabella alle righe 357-362. Un danno di almeno +0,30° con intervallo sopra zero verrebbe quindi letto come «nullo informativo», che non è un nullo. Inoltre la riga 398 («Beneficio pratico stimato | nessun effetto | beneficio non attribuibile al filtro in uso») si sovrappone senza precedenza alle righe 390-391: con |tanh(a)| < 0,05 e |Δ_abl| < 0,05° lì il confronto va riportato come «non valutabile», qualunque sia il giudizio su Δ.
+  FONTE: /Users/simonebenatti/dev/wearusfm/.claude/worktrees/claude-temponet/docs/reviews/claude_review_spatial_mixing_20261229.md, righe 357-362, 390-393 e 395-400; git show b684ed12:docs/decisioni.md, voce del 21/12, P4 punto 1 (danno e piccolo con direzione sono giudizi distinti da inconclusivo)
+  CORREZIONE: Riga 399: «il modello usa il filtro ma non ne ricava un beneficio pratico: nullo informativo per questa famiglia se il giudizio è inconclusivo o piccolo; se è danno pratico stimato si riporta come danno». Riga 398: «nessun effetto (con coefficiente non vicino a zero; altrimenti vale la regola del non erogato)».
+
+NON CONTROLLABILI: Stato remoto dei rami: usati solo i riferimenti locali, senza fetch. L'ora della rilettura della punta (ORA_PUNTA) e l'esito del secondo giro (SECONDO_GIRO) sono segnaposti. La stima «meno di una GPU-ora» (riga 512) è dichiarata senza calcolo. Che le tre parti della suite girassero insieme ai revisori non è registrato in modo diretto: è compatibile con la finestra 10:57:18-11:19:17 e con l'ora 11:07 stampata in e_ddp.out.txt. Le citazioni nuove del documento di GPT («Fissare prima del training una metrica primaria e i vincoli sul movimento», «Il successo dipende da un C0 verificato a dose uguale», «osservare i due guadagni») e quella del registro b2ffbd70 sono letterali. Il conteggio di 104 è fatto a mano sulle singole cifre, citazioni e riferimenti; le parti non modificate delle sezioni 5-13 non sono state ricontrollate per intero.
+====================================================================================================
+rilettura2:riservatezza-prove: affermazioni controllate 141, rilievi 3, rilievi del giro precedente esaminati 4
+
+  TRATTAMENTO [risolto] Primo giro, condizioni-coerenza-citazioni [2], riga 16: identificativo della sessione di lavoro (UUID) nei percorsi temporanei di run_spia.sh, run_mut.sh e ripeti.sh
+    NOTA: I tre script ora usano <cartella-temporanea>. Nella cartella non resta nessun UUID né percorso /private/tmp. LEGGIMI spiega il segnaposto.
+
+  TRATTAMENTO [non_risolto] Primo giro, condizioni-coerenza-citazioni [1], riga 7: ORA_PUNTA non riempito
+    NOTA: Il segnaposto è ancora nella review e nel registro.
+
+  TRATTAMENTO [risolto] Primo giro, condizioni-coerenza-citazioni [7], riga 500: elenco dei numeri fissi di tensori
+    NOTA: I nove riferimenti file:riga della review (547-549) esistono e contengono i numeri 270 o 272, o gli indici 266-269.
+
+  TRATTAMENTO [risolto] Primo giro: definizioni di avvii, ampiezza e quiete citate senza file e commit
+    NOTA: docs/trajectory_pose_protocol_20261216.md esiste in e3fec1c1 (16/12) e manca su origin/main e in 46f85e29, come scrive la review.
+
+[1] prove/LEGGIMI.md:13; review righe 309-310; registro_sez1.md, voce «Suite mirata di GPT» dei Controlli; messaggio_gpt.md, «Che cosa ho verificato» (minore)
+  TESTO: LEGGIMI: «rilancio del caso fallito, da solo, sul candidato e sulla base». Review: «Rilanciato da solo passa sul candidato e sulla base».
+  PROBLEMA: Il rilancio non ha eseguito il solo caso fallito. Ha eseguito 3 casi su ciascun codice: la funzione ha tre varianti ('worker', 'launcher', 'launcher and worker') e quella fallita era [launcher]. La conclusione non cambia, perché tutte e tre passano.
+  FONTE: prove/suite/rilancio_test_fallito.out.txt («3 passed» per wt e per wt_base); wt/tests/cpu/test_logsquare_initialization_diagnostic.py:979-980 (parametrize con tre valori); prove/suite/suite_completa_parte2.out.txt (FAILED ...[launcher]). Che i 3 casi siano le tre varianti è una deduzione: l'uscita non stampa i nomi.
+  CORREZIONE: «Rilanciata da sola, la funzione di test (3 varianti, compresa quella fallita) passa sul candidato e sulla base»; stessa precisazione in LEGGIMI, registro e messaggio.
+
+[2] prove/LEGGIMI.md:22 (minore)
+  TESTO: (`rilettura1_leggibile.txt`, `rilettura2_leggibile.txt`)
+  PROBLEMA: Il file `rilettura2_leggibile.txt` non esiste ancora: nella cartella rilettura/ ci sono solo leggi_rilettura.py e rilettura1_leggibile.txt. È l'unico file nominato in LEGGIMI che manca.
+  FONTE: find della cartella prove: rilettura/leggi_rilettura.py e rilettura/rilettura1_leggibile.txt
+  CORREZIONE: Aggiungere rilettura2_leggibile.txt prima del commit, dopo un nuovo controllo di riservatezza su quel file, oppure togliere il nome da LEGGIMI.
+
+[3] review righe 7 e 606; registro_sez1.md righe 7 e 27; messaggio_gpt.md riga 4 (minore)
+  TESTO: ORA_PUNTA; SECONDO_GIRO; SHA_REVIEW
+  PROBLEMA: Segnaposto ancora da riempire. Finché ORA_PUNTA resta nel testo, la rilettura della punta del ramo non è attestata.
+  FONTE: grep dei tre segnaposto nei quattro testi
+  CORREZIONE: Sostituirli con l'ora effettiva, l'esito del secondo giro e lo SHA del commit, poi ricontrollare con grep che non ne resti nessuno in review, registro e messaggio (l'occorrenza in rilettura1_leggibile.txt è una citazione del primo giro e può restare).
+
+NON CONTROLLABILI: Riservatezza: nessuna occorrenza bloccante trovata nei 246 file, nella review e nei tre testi. Tipi di file: 165 txt, 58 py, 11 md, 10 sh, 2 json; nessun file di dati, nessun link simbolico, nessun file nascosto. Non ho trovato email, nomi di altre persone, nome utente del cluster, percorsi completi /leonardo_, chiavi, token, identificativi di soggetti o sessioni, segnali, job di altri utenti, nomi di altri conti di calcolo o citazioni lunghe da articoli. L'unica occorrenza di «/leonardo_» è in rilettura1_leggibile.txt:218, che descrive il controllo stesso. L'unico job citato è 474339, il recupero di C0 del progetto.
+
+Percorsi: i 41 percorsi `prove/...` citati nella review esistono tutti. I percorsi src/, docs/, scripts/ e results/ esistono nel candidato, tranne docs/trajectory_pose_protocol_20261216.md, che la review dichiara su un altro ramo e che è verificato con git cat-file. Le cartelle descritte in LEGGIMI esistono tutte, e ogni cartella dei revisori ha il suo RAPPORTO.md.
+
+Limiti: ricerca con grep su tutti i file e lettura a campione, non integrale. I nomi di persona sono stati cercati come coppie di parole con iniziale maiuscola e con parole chiave: un nome isolato in un punto non letto potrebbe sfuggire. Non ho verificato le fonti esterne sul bracciale Meta, né lo stato remoto dei rami (nessun fetch). Il file rilettura2_leggibile.txt non esiste ancora e quindi non è stato controllato. Il conteggio delle affermazioni è manuale e comprende le 14 categorie di riservatezza cercate.
+====================================================================================================
+rilettura2:coerenza-completezza: affermazioni controllate 208, rilievi 10
+
+[1] righe 390-391 e tabella 395-400 (sezione 7, controllo dell'intervento) (bloccante)
+  TESTO: «l'intervento **non è stato erogato**: il confronto con C0 misura solo la variabilità fra due traiettorie e va riportato come «non valutabile»» / «| Beneficio pratico stimato | nessun effetto | beneficio non attribuibile al filtro in uso |»
+  PROBLEMA: La regola e la tabella si contraddicono e non coprono tutti i casi. (a) Beneficio pratico sul MAE con |tanh(a)| < 0,05 e |Δ_abl| < 0,05°: la regola dice «non valutabile», la tabella dice «beneficio non attribuibile al filtro in uso». (b) Altro giudizio, nessun effetto dell'ablazione e coefficiente NON vicino a zero (|tanh(a)| ≥ 0,05): nessuna riga. (c) «il MAE peggiora togliendo il filtro» non ha una soglia nella tabella; l'unica dichiarata (0,05°) serve solo alla regola del non erogato. È la regola da firmare prima del training (B-1): così com'è, lo stesso risultato ha due letture.
+  FONTE: Confronto interno: righe 390-393 contro righe 395-400 del documento attuale; righe 492-496 (B-1)
+  CORREZIONE: Dichiarare la precedenza: il controllo «non erogato» si applica prima della tabella, qualunque sia il giudizio sul MAE. Aggiungere la riga «Altro giudizio | nessun effetto e coefficiente non vicino a zero | il filtro è attivo ma non cambia la posa in modo misurabile». Dire che «peggiora» significa Δ_abl ≥ 0,05° e «nessun effetto» |Δ_abl| < 0,05° (o altra soglia dichiarata).
+
+[2] riga 399 (sezione 7) (minore)
+  TESTO: «| Altro giudizio | il MAE peggiora togliendo il filtro | il modello usa il filtro ma non ne ricava vantaggio: nullo informativo, per questa famiglia |»
+  PROBLEMA: «Altro giudizio» comprende anche «Danno pratico stimato» (Δ ≥ +0,30° con limite inferiore > 0) e «Piccolo, con direzione risolta», definiti nella tabella alle righe 357-362. Un danno verrebbe letto come «nullo informativo».
+  FONTE: Righe 357-362 del documento attuale; regola P4, punto 1, che tiene distinto il danno (git show b684ed12:docs/decisioni.md, righe 7093-7109)
+  CORREZIONE: Limitare la riga a «Inconclusivo o piccolo» e aggiungere una riga per «Danno pratico stimato», per esempio: «danno con il filtro in uso, per un seme».
+
+[3] righe 32-35 (Verdetto), 22 e 488, contro riga 504 (B-2) (minore)
+  TESTO: «APPROVATO, con tre condizioni da chiudere prima del training» / «2. C0 a 49.046 passi, che oggi non esiste» / «Non occorre che esista prima dell'invio di SPATIAL: basta un impegno approvato a produrlo.»
+  PROBLEMA: Verdetto e titolo della sezione 9 fanno capire che il checkpoint di C0 a 49.046 deve esistere prima del training. B-2 dice invece che basta un impegno approvato a produrlo. Chi legge solo il Verdetto conclude che SPATIAL deve aspettare la fine di C0.
+  FONTE: Confronto interno: righe 22, 32-35 e 488 contro righe 498-507
+  CORREZIONE: Nel Verdetto: «2. un impegno approvato a portare C0 a 49.046 passi: oggi nelle fonti lette è arrivato a 39.237. Il punto deve esistere prima della lettura, non prima dell'invio».
+
+[4] righe 531-533 (sezione 10, punto 3), contro righe 523 e 24-25 (minore)
+  TESTO: «Se la coppia 15-0 si comporta in modo diverso dalle altre coppie contigue, decidere prima del training se aprire l'anello per il filtro.»
+  PROBLEMA: Aprire l'anello solo per il filtro cambia la geometria usata dal modulo, cioè il codice del modello (`spatial_mixing.py` prende i vicini dalle stesse `attention_sets` dell'encoder locale). La stessa sezione apre con «Non richiedono un nuovo giro di review del codice del modello» e il Verdetto dice che non serve un secondo giro. In questo caso il candidato non sarebbe più quello approvato.
+  FONTE: wt/src/wearusfm/model/spatial_mixing.py:25-33; righe 24-25 e 523 del documento attuale
+  CORREZIONE: Aggiungere: «aprire l'anello cambierebbe il codice del filtro: sarebbe un candidato diverso, con una nuova verifica di quella modifica».
+
+[5] righe 262-265 (sezione 4) (minore)
+  TESTO: «In un modello giocattolo con 3 semi le sole ancore portano `tanh(a)` dell'anello a 0,30-0,34 [...] Con i pesi della ricetta il contrasto cresce più della scala (0,38-0,62 contro 0,22-0,24)»
+  PROBLEMA: Manca che nel giocattolo il learning rate del coefficiente è 5e-3 senza weight decay, per 650 passi. La ricetta vera usa 1e-4 con weight decay 0,05. «Con i pesi della ricetta» indica solo i pesi delle perdite. Un lettore può prendere 0,38-0,62 come previsione del coefficiente nel training vero, in contrasto con la tabella della sezione 8 e con la condizione 3.
+  FONTE: prove/revisori/maschere/d_ricetta.out.txt e d_ancore.out.txt, riga 2 («lr gain 5e-3 senza weight decay; pesi delle perdite della ricetta»); prove/claude/verifica_claude.out.txt, punto 5 («lr 0.0001 [...] weight_decay 0.05»)
+  CORREZIONE: Aggiungere «(650 passi, learning rate del coefficiente 5e-3 senza weight decay: i valori non prevedono quelli del training vero)» e scrivere «con i pesi delle perdite della ricetta».
+
+[6] righe 470-471 (sezione 8) e 515-516 (B-3) (minore)
+  TESTO: «Un gradiente medio nullo su un C0 già addestrato dice che, al primo ordine, il filtro non offre niente che C0 non faccia già.» / «gradiente indistinguibile dal rumore: è probabile che questa versione del filtro resti spenta»
+  PROBLEMA: Sono deduzioni non marcate, e la prima è troppo forte. La misura usa pesi di C0 già addestrati (dal passo 5.000 in poi) e congelati, mentre SPATIAL parte dal passo zero e i pesi si adattano insieme al filtro. Un gradiente medio nullo può anche nascere da contributi opposti di posa e ancore, o di dataset e passi diversi, che la misura stessa chiede di separare. Il documento usa altrove «DEDUZIONE» per frasi di questo tipo.
+  FONTE: wt/docs/spatial_mixing_20261227.md:23 («Mai inizializzare dal C0 già addestrato»); righe 452-454 e 469-470 del documento attuale; nessuna prova misura il gradiente su pesi addestrati (riga 588)
+  CORREZIONE: «DEDUZIONE: un gradiente medio nullo, anche separato per termine e per dataset, dice che al primo ordine e a pesi fissi il filtro non riduce la perdita di quel C0; non esclude un effetto in un training da zero.» In B-3 marcare «è probabile» come deduzione.
+
+[7] righe 390-391 (sezione 7) (minore)
+  TESTO: «l'intervento **non è stato erogato**: il confronto con C0 misura solo la variabilità fra due traiettorie»
+  PROBLEMA: Il criterio guarda solo il coefficiente a 49.046. Un coefficiente diverso da zero durante il training e poi rientrato vicino a zero darebbe lo stesso esito, ma il filtro avrebbe agito sulla traiettoria. «Non erogato» e «solo» sono più forti di ciò che il valore finale dimostra.
+  FONTE: Righe 387-391 contro righe 483-486 del documento attuale (la traiettoria del coefficiente non si ricava dopo, se non è registrata)
+  CORREZIONE: Applicare la soglia alla traiettoria registrata (|tanh(a)| sempre sotto 0,05), oppure scrivere «non risulta in uso a fine training».
+
+[8] sezione 3, righe 213-220 (minore)
+  TESTO: «**Il resto regge:**» (canali scartati, gruppi muscolari, montaggi diversi nello stesso batch, canali sparsi)
+  PROBLEMA: La richiesta di Simone, punto 3, chiede di controllare anche il padding. La parola non compare nel documento e non c'è una risposta esplicita, benché le prove la contengano.
+  FONTE: prove/revisori/esiti_workflow_leggibili.txt:353 («399 batch superano anche indici fuori montaggio, padding, se stesso e tipo sparso»); prove/revisori/geometria/04_pesi_e_fuzz.out.txt, sezione C ('sporchi': 399)
+  CORREZIONE: Aggiungere: «**Padding:** le posizioni vuote e gli indici fuori montaggio non entrano mai fra i vicini (399 batch casuali, stessa uscita)».
+
+[9] riga 563 (sezione 11) (minore)
+  TESTO: «In ordine di costo crescente:»
+  PROBLEMA: L'elenco non è in ordine di costo. Il punto 3 (24.576 parametri, costo non misurato) e il punto 4 precedono il punto 5 (denominatore fisso, nessun parametro), il 6 (cambio di tolleranza) e il 7 (sonda su C0 congelato).
+  FONTE: Righe 565-579 e tabella alle righe 103-111 del documento attuale
+  CORREZIONE: Togliere «In ordine di costo crescente» o riordinare.
+
+[10] righe 344-345 (sezione 7) (minore)
+  TESTO: «Il commit `b684ed12` sta sui rami della posa (`codex/pose-mae-20261221`, `codex/pose-p4-20261227`), non su `main` né nel ramo del candidato»
+  PROBLEMA: L'elenco dei rami è incompleto: il commit è contenuto anche in `codex/pose-memory-20261227`. La parte su `main` e sul ramo del candidato è corretta.
+  FONTE: git branch -a --contains b684ed12: origin/codex/pose-mae-20261221, origin/codex/pose-memory-20261227, origin/codex/pose-p4-20261227
+  CORREZIONE: «sta sui rami della posa (`codex/pose-mae-20261221`, `codex/pose-memory-20261227`, `codex/pose-p4-20261227`)».
+
+NON CONTROLLABILI: Il conteggio di 208 è una somma per sezione delle cifre, citazioni e righe confrontate con le fonti, non un elenco numerato voce per voce. Non controllabili o non ricontrollati: (1) la disponibilità attuale dei checkpoint di C0 a 5.000 e 19.618 su Leonardo, usati nella misura B: le fonti lette confermano solo l'archivio a 39.237; (2) il costo della misura B («meno di una GPU-ora»), dichiarato come stima senza calcolo; (3) le dichiarazioni di processo della sezione 13; (4) il testo letterale delle fonti web sul bracciale Meta, confrontato solo con il file di raccolta; (5) la descrizione del primo strato di TEMPONet, che non ho riletto nel codice. Le otto richieste di Simone hanno risposta esplicita, tranne il padding del punto 3. Fra le affermazioni che pesano di più risultano conformi alle fonti: nessuna fuga (gradienti zero, 1.017.940 e 186.039 campioni nascosti, controllo positivo 2,188), parità con C0 (270 gradienti su 270, 101 ricette), geometria (68 posizioni a passo 2 spente, 0,88%), soglie riprese da P4, stato di C0 (`PASSED` a 39.237, seguito sospeso, conto in scadenza il 07/01/2027), costi (0,990 s per passo; 10,8, 32 e 54 GPU-ore) e tutte le celle della tabella della deriva del coefficiente.

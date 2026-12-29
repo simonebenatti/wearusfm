@@ -1,0 +1,21 @@
+== un processo: autograd.grad(perdita totale, gain, allow_unused=False)
+  solo sparsi (camargo x2): perdita finita True, gradiente [0.0, 0.0]
+  anello con tutti i canali QC non validi + sparso: perdita finita True, gradiente [0.0, 0.0]
+  solo anello, tutti QC non validi: perdita finita True, gradiente [0.0, 0.0]
+  solo anello (controllo): perdita finita True, gradiente [-0.5175267859784598, 0.0]
+== DDP gloo, 2 processi, _ddp_wrap del trainer; processo 0 = soli sparsi, 2 passi
+  processo 0: find_unused=False parametri senza gradiente=[] grad gain per passo=[[0.004361607179025518, -0.009956054120696554], [0.005796093354681377, -0.009847046364012598]]
+  processo 1: find_unused=False parametri senza gradiente=[] grad gain per passo=[[0.004361607179025518, -0.009956054120696554], [0.005796093354681377, -0.009847046364012598]]
+  un processo, stesso batch globale: [[0.004361607179025518, -0.009956054120696554], [0.005796093354681375, -0.009847046364012594]]
+  processi uguali bit per bit: True | scarto massimo dei pesi dal processo singolo 1.25e-16
+== controllo negativo: mixer che salta i montaggi senza geometria (il gain esce dal grafo sul processo 0)
+libc++abi: terminating due to uncaught exception of type gloo::EnforceNotMet: [enforce fail at /Users/runner/work/pytorch/pytorch/third_party/gloo/gloo/transport/uv/pair.cc:253] op.nread == op.preamble.nbytes. 
+W1229 11:07:29.976000 97731 torch/multiprocessing/spawn.py:165] Terminating process 97873 via signal SIGTERM
+  spawn: ProcessExitedException process 0 terminated with signal SIGABRT
+  processo 0: processo interrotto senza esito
+  processo 1: processo interrotto senza esito
+== DDP, tutti e due i processi con soli sparsi
+  processo 0: grad gain [[0.0, 0.0], [0.0, 0.0]] gain dopo 2 passi [0.0, 0.0]
+  processo 1: grad gain [[0.0, 0.0], [0.0, 0.0]] gain dopo 2 passi [0.0, 0.0]
+secondi 27
+codice 0

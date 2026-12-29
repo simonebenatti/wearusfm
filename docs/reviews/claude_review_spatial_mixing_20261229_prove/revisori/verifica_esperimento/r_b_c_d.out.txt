@@ -1,0 +1,40 @@
+[11:13:50] camargo2021: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[11:13:50] capgmyo: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[11:13:50] emg2pose: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+[11:13:50] ninapro_db2: 1 sessioni, scoperta 0 s, lettura 0 s (totale 0 s)
+batch: canali [16, 12, 128, 11] patch [40, 40, 40, 40] posa presente [True, False, False, False]
+
+== (b) ordine e numero dei parametri
+C0 tensori 270 parametri 28559133 primi ['tokenizer.frontend.fourier_coef', 'tokenizer.frontend.spline_coef', 'tokenizer.frontend.mlp.l1.weight'] ultimi 4 (da 266 ) ['contrastive_head.layers.0.weight', 'contrastive_head.layers.0.bias', 'contrastive_head.layers.2.weight', 'contrastive_head.layers.2.bias']
+  dtype gain: - | buffer nello state_dict: ['tokenizer.fe_gain', 'local.layers.0.bias.centers', 'local.layers.1.bias.centers']
+SPATIAL tensori 271 parametri 28559135 primi ['tokenizer.spatial_mixer.gain', 'tokenizer.frontend.fourier_coef', 'tokenizer.frontend.spline_coef'] ultimi 4 (da 267 ) ['contrastive_head.layers.0.weight', 'contrastive_head.layers.0.bias', 'contrastive_head.layers.2.weight', 'contrastive_head.layers.2.bias']
+  dtype gain: torch.float32 | buffer nello state_dict: ['tokenizer.fe_gain', 'local.layers.0.bias.centers', 'local.layers.1.bias.centers']
+indice del gain: 0 | tolto il gain l'ordine e' uguale: True
+
+== (c) primo passo, percorso vero _accumulate_terms (posa + ancore + bracci contrastivi a peso 0), 30M, float32, dropout attivo
+metriche uguali (tutte): True totale 3677.4372600317 3677.4372600317
+generatore uguale dopo il passo: True
+insieme dei gradienti: C0 270 SPATIAL 271 solo SPATIAL: {'tokenizer.spatial_mixer.gain'}
+gradienti condivisi uguali bit per bit: 270 su 270
+norma globale C0 520.143256 SPATIAL 520.143256; gradiente del gain [0.0056418776512146, 0.009158972650766373]; quota del gain nella norma^2 4.277e-10
+dopo clip+AdamW+EMA: tensori condivisi diversi 7 su 273 | scarto assoluto massimo 5.551e-17 contro lr del passo 5.097e-08
+clip attivo al passo 0: C0 True SPATIAL True
+
+== da dove arriva il gradiente del gain al passo 0
+  testa zero (vera) | termine posa peso {1.0} grad gain [0.0, 0.0]
+  testa zero (vera) | termine ancore peso {0.2} grad gain [0.0056418776512146, 0.009158972650766373]
+  testa non zero (0.01) | termine posa peso {1.0} grad gain [-0.8934333920478821, 0.0]
+  testa non zero (0.01) | termine ancore peso {0.2} grad gain [0.006410964764654636, 0.009158972650766373]
+
+== (d) gruppi dell'ottimizzatore
+[(271, 0.05, 5.096839959225281e-08)] stato 0 forma (2,) stato 1 forma (24, 208)
+somma dei learning rate su 49046 passi: 4.3162; fattore di solo decay sul gain: 0.8059
+  passo 544 escursione massima indicativa |a| (somma dei lr) 0.0076 -> tanh 0.0076
+  passo 1962 escursione massima indicativa |a| (somma dei lr) 0.0982 -> tanh 0.0978
+  passo 5000 escursione massima indicativa |a| (somma dei lr) 0.4019 -> tanh 0.3816
+  passo 19618 escursione massima indicativa |a| (somma dei lr) 1.8637 -> tanh 0.9530
+  passo 39237 escursione massima indicativa |a| (somma dei lr) 3.8257 -> tanh 0.9990
+  passo 49046 escursione massima indicativa |a| (somma dei lr) 4.3162 -> tanh 0.9996
+secondi per forward+backward: C0 11.41 SPATIAL 12.03 (una misura, CPU)
+tempo totale 56 s
+codice 0

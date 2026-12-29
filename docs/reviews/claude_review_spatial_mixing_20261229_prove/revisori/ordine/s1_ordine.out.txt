@@ -1,0 +1,54 @@
+wearusfm: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/src/wearusfm/__init__.py
+studente fp32
+   _sample_mask  
+   SpatialMixer torch.float32 torch.float32
+   _sample_mask  
+   SpatialMixer torch.float32 torch.float32
+   frontend torch.float32 torch.float64
+   frontend torch.float32 torch.float64
+   gelu torch.float32 
+   proj torch.float32 torch.float32
+   gelu torch.float32 
+   proj torch.float32 torch.float32
+   identity dict torch.float32
+   gelu torch.float32 
+   local torch.float32 torch.float32
+studente autocast bf16
+   _sample_mask  
+   SpatialMixer torch.float32 torch.float32
+   _sample_mask  
+   SpatialMixer torch.float32 torch.float32
+   frontend torch.float32 torch.float64
+   frontend torch.float32 torch.float64
+   gelu torch.float32 
+   proj torch.float32 torch.bfloat16
+   gelu torch.float32 
+   proj torch.float32 torch.bfloat16
+   identity dict torch.bfloat16
+   gelu torch.bfloat16 
+   local torch.bfloat16 torch.bfloat16
+teacher fp32
+   SpatialMixer torch.float32 torch.float32
+   SpatialMixer torch.float32 torch.float32
+   frontend torch.float32 torch.float64
+   frontend torch.float32 torch.float64
+   gelu torch.float32 
+   proj torch.float32 torch.float32
+   gelu torch.float32 
+   proj torch.float32 torch.float32
+   identity dict torch.float32
+   gelu torch.float32 
+   local torch.float32 torch.float32
+teacher autocast bf16
+   SpatialMixer torch.float32 torch.float32
+   SpatialMixer torch.float32 torch.float32
+   frontend torch.float32 torch.float64
+   frontend torch.float32 torch.float64
+   gelu torch.float32 
+   proj torch.float32 torch.bfloat16
+   gelu torch.float32 
+   proj torch.float32 torch.bfloat16
+   identity dict torch.bfloat16
+   gelu torch.bfloat16 
+   local torch.bfloat16 torch.bfloat16
+mixer: dtype torch.float32 torch.float32 identici True

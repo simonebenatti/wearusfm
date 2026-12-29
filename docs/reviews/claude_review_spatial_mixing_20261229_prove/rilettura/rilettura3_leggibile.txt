@@ -1,0 +1,133 @@
+TOTALE: affermazioni controllate 394, rilievi 6, di cui bloccanti 0; rilievi del giro precedente esaminati 25, di cui risolti 24
+
+====================================================================================================
+rilettura3:trattamento-giro2: affermazioni controllate 96, rilievi 0, rilievi del giro precedente esaminati 15
+
+  TRATTAMENTO [risolto] registro-messaggio [1] (condizione 3 in registro_sez2.md)
+    NOTA: registro_sez2.md righe 21-27: media, deviazione e autocorrelazione; ordine di grandezza; 0,19, 0,04, 0,046, 0,197 coincidono con deriva_gain.out.txt (0,191 / 0,038 / 0,046 / 0,197; 0,189 con autocorrelazione 0,9). Coerente con messaggio_gpt.md righe 30-34.
+
+  TRATTAMENTO [risolto] registro-messaggio [2] (coppia 15-0, decisione legata alla misura)
+    NOTA: registro_sez2.md righe 35-37 e messaggio_gpt.md righe 41-43, coerenti con la sezione 10, punto 3.
+
+  TRATTAMENTO [risolto] registro-messaggio [3] (calendario nel messaggio)
+    NOTA: messaggio_gpt.md righe 27-29: ultima data utile, precedenza a C0, scadenza 07/01/2027; coerente con B-2 e con registro_sez2.md righe 18-20.
+
+  TRATTAMENTO [risolto] trattamento-A [1] (Risposte brevi, attenuazione)
+    NOTA: Riga 45: 0,238 / 0,133 / 0,053 coincidono con la riga rho=0.6 t=+0.30 (0,2384 / 0,1326 / 0,0529) e con la sezione 2.
+
+  TRATTAMENTO [risolto] trattamento-A [2] (ordine misurato e guadagno del frontend)
+    NOTA: Righe 115-117: gli agganci di s1_ordine.py coprono _sample_mask, SpatialMixer, frontend, gelu, proj, identity e local; il guadagno e' a patch_tokens.py:79.
+
+  TRATTAMENTO [risolto] trattamento-A [3] (Verdetto, «senza averle ancora scritte»)
+    NOTA: Righe 31-37: «non sono ancora chiuse», con soglie e C0 distinti.
+
+  TRATTAMENTO [risolto] riservatezza-prove [1] (rilancio del caso fallito)
+    NOTA: Review righe 314-315, LEGGIMI (riga suite/), registro_sez1.md righe 16-17: tre varianti, 3 superati su ciascun codice, come l'uscita e il parametrize alle righe 979-980. Il messaggio dice «rilanciato a parte»: corretto.
+
+  TRATTAMENTO [risolto] riservatezza-prove [2] (rilettura2_leggibile.txt mancante)
+    NOTA: Il file esiste in prove/rilettura/; grep su quel file: nessun UUID, nessun percorso temporaneo di sessione, nessuna email.
+
+  TRATTAMENTO [risolto] coerenza-completezza [3] (C0 a 49.046 nel Verdetto)
+    NOTA: Righe 34-35 coerenti con B-2 (riga 524), registro_sez2.md riga 19 e messaggio riga 29; 39.237 confermato in b2ffbd70, righe 6734 e 10280.
+
+  TRATTAMENTO [risolto] coerenza-completezza [4] (apertura dell'anello e nuova verifica)
+    NOTA: Riga 543 (eccezione) e righe 551-554; stessa indicazione nel registro e nel messaggio.
+
+  TRATTAMENTO [risolto] coerenza-completezza [5] (condizioni del giocattolo)
+    NOTA: Righe 267-270: 650 passi, lr 5e-3 senza weight decay e pesi delle perdite della ricetta coincidono con la riga 2 di d_ancore e d_ricetta; intervalli 0,30-0,34, 0,13-0,25, 0,38-0,62 e 0,22-0,24 ricontrollati.
+
+  TRATTAMENTO [risolto] coerenza-completezza [6] (gradiente medio nullo)
+    NOTA: Righe 487-491 e 535-536: DEDUZIONE marcata e portata limitata; la citazione «Mai inizializzare dal C0 già addestrato» e' letterale.
+
+  TRATTAMENTO [risolto] coerenza-completezza [8] (padding)
+    NOTA: Righe 222-224: parte C (indici -1 e fuori montaggio, 399 batch) e parte D (fs e durate diverse, batch uguale al campione singolo, 60 batch) descritte fedelmente rispetto allo script.
+
+  TRATTAMENTO [risolto] coerenza-completezza [9] (ordine di costo nella sezione 11)
+    NOTA: Frase tolta, l'apertura della sezione 11 e' completa.
+
+  TRATTAMENTO [risolto] coerenza-completezza [10] (rami che contengono b684ed12)
+    NOTA: Righe 349-351: i tre rami origin/ coincidono con git branch -r --contains; non e' antenato di origin/main ne' del ramo del candidato. Anche «fra gli altri» per e3fec1c1 e' corretto.
+
+NON CONTROLLABILI: Stato dei rami letto solo dai riferimenti locali, senza fetch. Che i 3 casi del rilancio siano le tre varianti si deduce dal parametrize: l'uscita non stampa i nomi. Le cifre del primo giro (566, 41, 6) non sono state ricontrollate, perche' non cambiate. Sezione 13: 772, 20, 1, 45, 41, 1 e 3 tornano con rilettura2_leggibile.txt (215+104+104+141+208; esiti: 41 risolto, 1 risolto con nuovo problema, 1 non risolto e 2 non applicabile, questi tre tutti su ORA_PUNTA). Nelle sezioni Verdetto, 7, 8, 9, 10 e 13 non ci sono frasi spezzate o duplicate. Il conteggio delle affermazioni e' fatto a mano, senza un elenco numerato voce per voce.
+====================================================================================================
+rilettura3:regola-ablazione: affermazioni controllate 62, rilievi 4, rilievi del giro precedente esaminati 4
+
+  TRATTAMENTO [risolto] coerenza-completezza [1] (bloccante): regola e tabella in contraddizione e casi scoperti
+    NOTA: La precedenza è dichiarata (righe 397-403), le soglie di Δ_abl sono esplicite e coprono tutti i valori. Le 24 combinazioni hanno ciascuna una sola lettura sull'ipotesi. Coefficiente < 0,05 e |Δ_abl| < 0,05°: 4 casi, tutti «non valutabile per l'ipotesi». Negli altri 20 vale la tabella: Danno 5 casi, riga 407; Δ_abl ≤ −0,05° con gli altri tre giudizi 6 casi, riga 408; Beneficio con Δ_abl ≥ +0,05° 2 casi, riga 409; Beneficio con |Δ_abl| < 0,05° e coefficiente ≥ 0,05 1 caso, riga 410; Inconclusivo o Piccolo con Δ_abl ≥ +0,05° 4 casi, riga 411; Inconclusivo o Piccolo con |Δ_abl| < 0,05° e coefficiente ≥ 0,05 2 casi, riga 412. Resta solo da precisare il rapporto con l'«esito favorevole» (rilievo minore).
+
+  TRATTAMENTO [risolto] coerenza-completezza [2]: «Altro giudizio» comprendeva il danno
+    NOTA: Il danno ha una riga propria, la prima (407); le righe 411-412 sono limitate a «Inconclusivo o piccolo». La formula «nullo informativo» resta troppo forte per una parte degli inconclusivi (rilievo minore).
+
+  TRATTAMENTO [risolto] coerenza-completezza [7]: «non erogato» e «solo» dedotti dal valore finale
+    NOTA: Ora «a fine training il filtro non risulta in uso»; «non erogato» è legato alla traiettoria registrata. Da precisare che la traiettoria riguarda tutti e due i coefficienti (rilievo minore).
+
+  TRATTAMENTO [risolto] trattamento-B [1]: danno letto come nullo e sovrapposizione senza precedenza
+    NOTA: Riga separata per il danno (407), riga 414 per «Piccolo» con il suo segno, e controllo «filtro non in uso» applicato prima della tabella.
+
+[1] review, righe 375-376, 397-399, 408, 410 e 415 (sezione 7) (minore)
+  TESTO: «**Esito favorevole** solo con beneficio pratico stimato **e** non inferiorità: in P4 è la condizione per promuovere il candidato.» / «Per l'esito favorevole resta necessario anche il giudizio «Non inferiore» sul movimento.»
+  PROBLEMA: La lettura sull'ipotesi è unica in tutte le 24 combinazioni. Non è detto però se il controllo dell'intervento limita anche l'«esito favorevole» (la promozione). Con beneficio pratico stimato e non inferiorità restano tre situazioni: filtro non in uso (riga 398, «non valutabile per l'ipotesi»), Δ_abl ≤ −0,05° (riga 408, «senza lettura a favore»), |Δ_abl| < 0,05° con coefficiente ≥ 0,05 (riga 410, «non attribuibile»). Le due condizioni di P4 punto 3 sono soddisfatte, quindi un lettore può dichiarare l'esito favorevole e un altro no. Non è una contraddizione, perché «solo con» indica condizioni necessarie. Per questo lo segno minore.
+  FONTE: Righe 375-376 contro 397-399, 408, 410 e 415 della review; P4 punto 3 (git show b684ed12:docs/decisioni.md, riga 7109: «Promuovere allo sviluppo successivo soltanto con beneficio pratico e non inferiorità»)
+  CORREZIONE: Alla riga 415 aggiungere una frase che lo dica, per esempio: «L'esito favorevole richiede inoltre la lettura "beneficio sul MAE con il filtro in uso"; negli altri casi di beneficio i due giudizi si riportano, ma l'esito non è favorevole all'ipotesi.»
+
+[2] review, righe 411-412 (tabella della lettura, sezione 7) (minore)
+  TESTO: «| Inconclusivo o piccolo | Δ_abl ≥ +0,05° | il modello usa il filtro ma non ne ricava un beneficio pratico: nullo informativo, per questa famiglia |» (e la riga 412, stesso «nullo informativo»)
+  PROBLEMA: Formulazione troppo forte per «Inconclusivo». Quel giudizio comprende anche stime oltre il margine con intervallo che attraversa lo zero, per esempio Δ = −0,35° con limite superiore +0,05°, oppure Δ = +0,40° con limite inferiore sotto zero. In questi casi il beneficio (o il danno) non è dimostrato, ma non è nemmeno escluso: «non ne ricava un beneficio pratico» e «nullo informativo» dicono più del giudizio.
+  FONTE: Righe 364-367 della review (Inconclusivo = «tutti gli altri casi») e righe 438-439 («un esito «non distinguibile» non dimostra l'equivalenza»); P4 punto 1, riga 7107 di b684ed12:docs/decisioni.md («Altrimenti inconclusivo»)
+  CORREZIONE: Riga 411: «il modello usa il filtro ma un beneficio pratico rispetto a C0 non è dimostrato». Nelle righe 411-412 riservare «nullo informativo» al giudizio «Piccolo» o ai casi in cui l'intervallo di Δ esclude −0,30°; altrimenti «inconclusivo, con il filtro in uso».
+
+[3] review, righe 399-401 (sezione 7) (minore)
+  TESTO: «Se anche la traiettoria registrata resta sempre sotto 0,05, l'intervento non è stato erogato in misura distinguibile dal rumore dell'ottimizzatore, e la differenza da C0 si legge come variabilità fra due traiettorie.»
+  PROBLEMA: Non è detto di quale coefficiente sia la traiettoria. La riga 393 registra quelle di tutti e due, mentre la soglia della riga 397 riguarda solo l'anello. Se vale solo per l'anello, la conclusione è troppo forte: il coefficiente delle griglie può essersi mosso oltre 0,05 e aver agito sui pesi condivisi attraverso gli altri dataset. In quel caso la differenza da C0 non sarebbe solo variabilità fra traiettorie.
+  FONTE: Righe 393 e 397 della review; righe 53-55 e 80-82 (due coefficienti; quello delle griglie riceve gradiente solo dalle ancore)
+  CORREZIONE: «Se anche le traiettorie registrate di tutti e due i coefficienti restano sempre sotto 0,05 in valore assoluto, ...»
+
+[4] review, righe 538-539 (sezione 9, B-3) (minore)
+  TESTO: «In quel caso diventano indispensabili la registrazione dei coefficienti e l'ablazione.»
+  PROBLEMA: La frase fa dipendere l'ablazione dalla rinuncia alla misura B. Nella sezione 7 invece l'ablazione serve sempre: senza Δ_abl non si può stabilire se il filtro è in uso né leggere la tabella. Anche registro e messaggio la mettono nella condizione 1, senza riserve. Solo la registrazione della traiettoria è facoltativa (riga 393, «se è registrata»; sezione 10, punto 1).
+  FONTE: Righe 394-412 e 512-516 della review; registro_sez2.md righe 14-15; messaggio_gpt.md righe 22-24
+  CORREZIONE: «In quel caso diventa indispensabile anche la registrazione dei coefficienti; l'ablazione serve comunque (sezione 7).»
+
+NON CONTROLLABILI: Conteggio manuale: 24 combinazioni, 12 confronti con P4 punti 1-3 e con le due tabelle dei giudizi, 12 cifre o riferimenti, 14 confronti di coerenza fra i testi. Nessun rilievo bloccante. Cifre conformi alle fonti: 0,046 (deriva_gain.out.txt, autocorrelazione 0,0, e tabella della sezione 8), 0,05 poco sopra quel valore, bande 0,079 e 0,197, 0,30° e −2% come in P4, sezione 8 punto D esistente e pertinente. Registro_sez2 e messaggio_gpt concordano con la review sul controllo dell'intervento: riportano «non valutabile» in forma abbreviata, senza «per l'ipotesi». Non controllabile: l'adeguatezza della soglia di 0,05° per l'ablazione, dichiarata come proposta e senza fonte. Le parti non cambiate fuori dal perimetro non sono state riverificate.
+====================================================================================================
+rilettura3:testi-esterni-riservatezza: affermazioni controllate 236, rilievi 2, rilievi del giro precedente esaminati 6
+
+  TRATTAMENTO [risolto] registro-messaggio [1]: registro_sez2, condizione 3, rapporto fra media e deviazione
+    NOTA: 0,19 / 0,04 / 0,046 / 0,197 coincidono con la review (righe 475-496) e con prove/claude/deriva_gain.out.txt. Autocorrelazione e «ordine di grandezza» sono presenti.
+
+  TRATTAMENTO [risolto] registro-messaggio [2]: conseguenza della misura sulla coppia 15-0
+    NOTA: Aggiunta in registro_sez2 e nel messaggio. Resta il titolo dei consigliati nel messaggio, segnalato sopra.
+
+  TRATTAMENTO [risolto] registro-messaggio [3]: contenuto del calendario nel messaggio
+    NOTA: Ultima data utile e precedenza a C0 ora presenti.
+
+  TRATTAMENTO [risolto] riservatezza-prove [1]: rilancio della funzione di test con tre varianti
+    NOTA: Precisato in review, LEGGIMI e registro_sez1; il messaggio dice «rilanciato a parte», compatibile con la prova (3 passed su candidato e base).
+
+  TRATTAMENTO [risolto] riservatezza-prove [2]: rilettura2_leggibile.txt nominato ma assente
+    NOTA: Il file esiste. Tutti i file e le cartelle nominati in LEGGIMI come contenuto delle prove esistono.
+
+  TRATTAMENTO [non_applicabile] riservatezza-prove [3]: segnaposto
+    NOTA: ORA_PUNTA, CONTROLLO_FINALE e SHA_REVIEW sono noti; SECONDO_GIRO è stato sostituito nella review e nel registro.
+
+[1] registro_sez2.md, righe 18-20 (condizione 2, sotto «Condizioni prima del training») (minore)
+  TESTO: Decide Simone, su proposta di GPT. Il punto serve prima della lettura del confronto, non prima dell'invio di SPATIAL.
+  PROBLEMA: La voce non dice che cosa va chiuso prima del training. Per la review è la decisione, approvata, di portare C0 a 49.046; il checkpoint può arrivare dopo. Qui si legge solo che il punto non serve prima dell'invio, quindi la condizione può sembrare rinviabile a dopo il lancio. Il messaggio a GPT è più chiaro («Serve la tua proposta e la decisione di Simone»).
+  FONTE: Review, righe 34-35 («la decisione, approvata, di portare C0 a 49.046 passi») e riga 524 («basta un impegno approvato a produrlo»)
+  CORREZIONE: «Prima del training serve la decisione approvata di produrlo (decide Simone, su proposta di GPT); il punto stesso serve prima della lettura del confronto, non prima dell'invio di SPATIAL.»
+
+[2] messaggio_gpt.md, riga 36 (titolo dei consigliati), con le righe 41-43 (minore)
+  TESTO: CONSIGLIATI (senza un nuovo giro di review del codice del modello)
+  PROBLEMA: Il titolo esclude senza eccezioni un nuovo giro di review, ma il terzo punto dell'elenco dice che aprire l'anello «sarebbe un candidato diverso, da verificare di nuovo». Nella review l'eccezione è già stata aggiunta; nel messaggio no.
+  FONTE: Review, riga 543 («Non richiedono un nuovo giro di review del codice del modello, salvo il caso descritto al punto 3») e righe 551-554
+  CORREZIONE: «CONSIGLIATI (senza un nuovo giro di review del codice del modello, salvo l'eventuale apertura dell'anello)»
+
+NON CONTROLLABILI: Nessun rilievo bloccante. Il conteggio di 236 è fatto a mano: circa 200 affermazioni nei tre testi, il resto fra citazioni di Simone, categorie di riservatezza, voci di LEGGIMI e percorsi.
+
+Citazioni di Simone: letterali, nella review (righe 9-12) e in registro_sez1; il messaggio non ne contiene.
+
+Riservatezza: ricerca con grep sui file indicati, senza occorrenze da segnalare. L'espressione «/leonardo_» e «private/tmp» compaiono in rilettura2_leggibile.txt solo in frasi che descrivono il controllo; il job 474339 è ammesso. I nomi di persona sono cercati come coppie di parole con iniziale maiuscola: un nome isolato potrebbe sfuggire.
+
+Percorsi: tutti i percorsi «prove/...» citati nella review esistono, non solo quelli delle parti cambiate.
+
+Limiti: presenza dei commit sui rami e assenza di docs/trajectory_pose_protocol_20261216.md da main verificate sui riferimenti locali, senza fetch. Le dichiarazioni di processo (nessun job, nessuna lettura di Leonardo, nessuna modifica al ramo di GPT) non si possono dimostrare dai file. I totali dei revisori (73 rilievi, 54 confermati, 19 in parte) tornano con esiti_workflow_leggibili.txt; i 7 rilievi nuovi coincidono con review e LEGGIMI ma non li ho ricontati uno per uno.

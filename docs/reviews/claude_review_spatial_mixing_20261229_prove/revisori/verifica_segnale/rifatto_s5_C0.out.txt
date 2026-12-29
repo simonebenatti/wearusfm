@@ -1,0 +1,7 @@
+/Users/simonebenatti/wearusfm_local/review_spatial_20261229/verifica_segnale/../ordine/s5_costo_gradiente.py:22: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  print(arg,'forward s',[round(r[0],2) for r in R],'backward s',[round(r[1],2) for r in R],'loss',float(R[-1][2]['total']),'picco RSS GiB',round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/2**30,2))
+wearusfm: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/src/wearusfm/__init__.py
+C0 forward s [6.38, 6.38, 6.43] backward s [7.05, 7.08, 7.06] loss 5.394979953765869 picco RSS GiB 2.9
+norma totale 30.09059975677612 fattore di clip 0.03323297003326793
+tokenizer da solo: ingressi 0.001 s, frontend+proj 0.201 s, backward 0.071 s, salvati 244.8 MiB; segnale 0.85 MiB

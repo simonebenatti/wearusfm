@@ -1,0 +1,26 @@
+wearusfm: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/src/wearusfm/__init__.py
+AdamW default {'lr': 0.0001, 'betas': (0.9, 0.999), 'eps': 1e-08, 'weight_decay': 0.05} decay_start 39237
+19618 somma lr 1.8638 contrazione wd 0.911
+49046 somma lr 4.3162 contrazione wd 0.8059
+scarto dalla AdamW di torch dopo 3000 passi 1.5178830414797062e-18
+segno casuale                passo 19618: |tanh a| 50%=0.0086 90%=0.0208 95%=0.0243 99%=0.0323 max=0.0471
+segno casuale                passo 39237: |tanh a| 50%=0.0115 90%=0.0286 95%=0.0342 99%=0.0473 max=0.0610
+segno casuale                passo 49046: |tanh a| 50%=0.0122 90%=0.0294 95%=0.0354 99%=0.0466 max=0.0659
+gaussiano                    passo 19618: |tanh a| 50%=0.0091 90%=0.0217 95%=0.0260 99%=0.0341 max=0.0454
+gaussiano                    passo 39237: |tanh a| 50%=0.0119 90%=0.0288 95%=0.0339 99%=0.0452 max=0.0687
+gaussiano                    passo 49046: |tanh a| 50%=0.0123 90%=0.0300 95%=0.0355 99%=0.0474 max=0.0684
+t di Student 2,5             passo 19618: |tanh a| 50%=0.0088 90%=0.0205 95%=0.0242 99%=0.0336 max=0.0421
+t di Student 2,5             passo 39237: |tanh a| 50%=0.0116 90%=0.0284 95%=0.0338 99%=0.0439 max=0.0720
+t di Student 2,5             passo 49046: |tanh a| 50%=0.0121 90%=0.0289 95%=0.0340 99%=0.0449 max=0.0641
+presente nel 30% dei passi   passo 19618: |tanh a| 50%=0.0084 90%=0.0210 95%=0.0254 99%=0.0332 max=0.0396
+presente nel 30% dei passi   passo 39237: |tanh a| 50%=0.0122 90%=0.0294 95%=0.0348 99%=0.0450 max=0.0609
+presente nel 30% dei passi   passo 49046: |tanh a| 50%=0.0130 90%=0.0302 95%=0.0357 99%=0.0465 max=0.0685
+autocorrelato 0,9            passo 19618: |tanh a| 50%=0.0389 90%=0.0916 95%=0.1096 99%=0.1493 max=0.2278
+autocorrelato 0,9            passo 39237: |tanh a| 50%=0.0506 90%=0.1247 95%=0.1508 99%=0.1900 max=0.2499
+autocorrelato 0,9            passo 49046: |tanh a| 50%=0.0535 90%=0.1283 95%=0.1500 99%=0.1957 max=0.2439
+segnale media/dev=0,05       passo 19618: |tanh a| 50%=0.0884 90%=0.1051 95%=0.1089 99%=0.1174 max=0.1324
+segnale media/dev=0,05       passo 39237: |tanh a| 50%=0.1714 90%=0.1937 95%=0.1997 99%=0.2110 max=0.2294
+segnale media/dev=0,05       passo 49046: |tanh a| 50%=0.1913 90%=0.2146 95%=0.2195 99%=0.2303 max=0.2471
+gradiente sempre concorde, passo 19618 a 1.78 tanh 0.9446
+gradiente sempre concorde, passo 49046 a 3.882 tanh 0.9992
+primo passo a cui tanh raggiunge t: {0.1: 1987, 0.3: 4100, 0.5: 6551, 0.9: 16273}

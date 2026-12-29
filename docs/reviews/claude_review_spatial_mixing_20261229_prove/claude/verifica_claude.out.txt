@@ -1,0 +1,30 @@
+pacchetto: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/src/wearusfm/__init__.py
+
+1) anello emg2pose, canali 16
+  a=-4.00 tanh=-0.9993  scarto dalla formula I+t(I-A)=0.0e+00  somma righe-1=0.0e+00  autovalori min/max=-0.9987/+1.0000  formula min/max=-0.9987/+1.0000  vicino/proprio=+744.9895
+  a=-0.55 tanh=-0.5005  scarto dalla formula I+t(I-A)=0.0e+00  somma righe-1=0.0e+00  autovalori min/max=-0.0010/+1.0000  formula min/max=-0.0010/+1.0000  vicino/proprio=+0.5010
+  a=+0.00 tanh=+0.0000  scarto dalla formula I+t(I-A)=0.0e+00  somma righe-1=0.0e+00  autovalori min/max=+1.0000/+1.0000  formula min/max=+1.0000/+1.0000  vicino/proprio=+0.0000
+  a=+0.31 tanh=+0.3004  scarto dalla formula I+t(I-A)=0.0e+00  somma righe-1=1.1e-16  autovalori min/max=+1.0000/+1.6009  formula min/max=+1.0000/+1.6009  vicino/proprio=-0.1155
+  a=+0.55 tanh=+0.5005  scarto dalla formula I+t(I-A)=0.0e+00  somma righe-1=0.0e+00  autovalori min/max=+1.0000/+2.0010  formula min/max=+1.0000/+2.0010  vicino/proprio=-0.1668
+  a=+4.00 tanh=+0.9993  scarto dalla formula I+t(I-A)=0.0e+00  somma righe-1=0.0e+00  autovalori min/max=+1.0000/+2.9987  formula min/max=+1.0000/+2.9987  vicino/proprio=-0.2499
+  rapporto vicino/proprio = -t/(2(1+t)) per vicino; la laplaciana x - media vorrebbe peso proprio 1, somma righe 0: con somma righe sempre 1 non e' raggiungibile
+
+2) griglia capgmyo, canali 128  vicini usati per canale (conteggio: quanti canali): {2: 4, 3: 40, 4: 84}  somma righe-1 max 4.4e-16
+   coppie di griglia con distanza 1: 464  con distanza 2: 120
+   Hyser, sottogriglia 4x4 monopolare a passo 1, 40 estrazioni: scarto massimo dall'identita' 0.501, numero di vicini usati [2, 3, 4]
+   Hyser, sottogriglia 4x4 monopolare a passo 2, 40 estrazioni: scarto massimo dall'identita' 0.000, numero di vicini usati [0]
+
+3) parita' a coefficiente zero, anello+griglia, completo e mascherato (z e local bit per bit): [True, True]  token visibili 599 su 1152
+   fuga con coefficienti [+0,7; -0,6]: campioni nascosti 8425, gradiente massimo su di essi 0.0e+00; campioni visibili 17175, gradiente massimo 5.8e-02
+   gradiente dei due coefficienti: ['+2.931e-01', '+4.460e-01']
+
+4) solo coppie sparse: uscita uguale all'ingresso True  gradiente presente e nullo [0.0, 0.0]
+
+5) ricetta: lr 0.0001, warmup 1962, passi 49046, decay_fraction 0.2, decay_start 39237, weight_decay 0.05
+   somma dei learning rate dopo    544 aggiornamenti: 0.00756   contrazione da weight decay exp(-wd*somma) 0.9996
+   somma dei learning rate dopo    576 aggiornamenti: 0.00847   contrazione da weight decay exp(-wd*somma) 0.9996
+   somma dei learning rate dopo   1962 aggiornamenti: 0.09815   contrazione da weight decay exp(-wd*somma) 0.9951
+   somma dei learning rate dopo   5000 aggiornamenti: 0.40195   contrazione da weight decay exp(-wd*somma) 0.9801
+   somma dei learning rate dopo  19618 aggiornamenti: 1.86375   contrazione da weight decay exp(-wd*somma) 0.9110
+   somma dei learning rate dopo  39237 aggiornamenti: 3.82565   contrazione da weight decay exp(-wd*somma) 0.8259
+   somma dei learning rate dopo  49046 aggiornamenti: 4.31615   contrazione da weight decay exp(-wd*somma) 0.8059

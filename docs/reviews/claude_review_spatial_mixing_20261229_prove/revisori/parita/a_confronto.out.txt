@@ -1,0 +1,34 @@
+/Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/src/wearusfm/__init__.py
+a_initial.json == initial_cpu.json byte per byte
+a_config.json == config_49046.json byte per byte
+7b791be5f299e1d116d712eb110f1ae2c1c0503add5ab098598a465b260b01e9  /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/a_config.json
+5b54c1352529e9f343bfa65edaa7e329740dff36df4e0a633dfe459d44e521ac  /Users/simonebenatti/wearusfm_local/review_spatial_20261229/parita/a_initial.json
+7b791be5f299e1d116d712eb110f1ae2c1c0503add5ab098598a465b260b01e9  results/infra/spatial_mixing_20261227/config_49046.json
+5b54c1352529e9f343bfa65edaa7e329740dff36df4e0a633dfe459d44e521ac  results/infra/spatial_mixing_20261227/initial_cpu.json
+{
+  "scope": "CPU synthetic, update 0",
+  "torch": "2.14.0",
+  "seed": 0,
+  "only_change": "model.spatial_mixing=True",
+  "c0_recipe_sha256": "82a050400f690565738b9e6a9391a6e17f3858ca30e94e7af2e548b5f164de17",
+  "candidate_recipe_sha256": "7b791be5f299e1d116d712eb110f1ae2c1c0503add5ab098598a465b260b01e9",
+  "primary_step": 49046,
+  "intermediate_step": 19618,
+  "decay_start": 39237,
+  "cpu_rng_equal": true,
+  "shared_z_sha256": {
+    "complete": "0c14ccaf35a6314e58c6c0a2f0e986e4c3b40ffc6ee18a5a2c660d577e51ea0d",
+    "masked": "f7b49aa3c9ade1e0f4c602835d8b1f97c9f00b1aa771b9d42e7b3b469e642795"
+  },
+  "shared_initial_sha256": "c432361037117c5c88587d7e4e384edfa2787526e5e50128d349a88ba227b72f",
+  "spatial_initial_sha256": "64a37568bb633f20f794dac63cfbe6c94b01d299217b5470f7d4fe37674ebce2",
+  "cohort_initial_sha256": "ba8a86579992a0eeb2a8072c67eef30b699465ad091671b50123c0073173fa2f",
+  "matches_leonardo_initial": false,
+  "parameters_with_projector": {
+    "C0": 28559133,
+    "SPATIAL": 28559135
+  },
+  "added_state_keys": [
+    "tokenizer.spatial_mixer.gain"
+  ]
+}

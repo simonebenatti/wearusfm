@@ -1,0 +1,48 @@
+/Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/src/wearusfm/__init__.py
+
+(1) risposta spaziale misurata sul modulo vero: matrice M da impulsi, autovalori sull'anello da 16
+  t=-0.5 H(0,1,4,8)= [1.     0.9619 0.5    0.    ] modo comune esatto 0.0
+  t=0.5 H(0,1,4,8)= [1.     1.0381 1.5    2.    ] modo comune esatto 0.0
+  t=0.999999 H(0,1,4,8)= [1.     1.0761 2.     3.    ] modo comune esatto 0.0
+
+(2) canali con vicini usabili per dataset (senza maschera, QC tutto valido) e passo degli anelli
+  emg2pose             canali  16 tipo anello   dim gruppi [16] vicini usati {np.int64(2): np.int64(16)} quota 0.2392
+  emg2qwerty           canali  32 tipo anello   dim gruppi [16] vicini usati {np.int64(2): np.int64(32)} quota 0.2444
+  grabmyo              canali  28 tipo anello   dim gruppi [6, 8] vicini usati {np.int64(2): np.int64(28)} quota 0.0543
+  capgmyo              canali 128 tipo griglia  dim gruppi [128] vicini usati {np.int64(2): np.int64(4), np.int64(3): np.int64(40), np.int64(4): np.int64(84)} quota 0.0029
+  csl_hdemg            canali 168 tipo griglia  dim gruppi [168] vicini usati {np.int64(2): np.int64(4), np.int64(3): np.int64(54), np.int64(4): np.int64(110)} quota 0.0223
+  ninapro_db2          canali  12 tipo anello   dim gruppi [4, 8] vicini usati {np.int64(0): np.int64(4), np.int64(2): np.int64(8)} quota 0.0399
+  ninapro_db5          canali  16 tipo anello   dim gruppi [8] vicini usati {np.int64(2): np.int64(16)} quota 0.0203
+  ninapro_db6          canali  16 tipo anello   dim gruppi [2, 6, 8] vicini usati {np.int64(0): np.int64(8), np.int64(2): np.int64(8)} quota 0.0329
+  ninapro_db8          canali  16 tipo anello   dim gruppi [8] vicini usati {np.int64(2): np.int64(16)} quota 0.0195
+  putemg               canali  24 tipo anello   dim gruppi [8] vicini usati {np.int64(2): np.int64(24)} quota 0.0392
+  camargo2021          canali  11 tipo sparso   dim gruppi [11] vicini usati {np.int64(0): np.int64(11)} quota 0.0344
+  ninapro_db10(s1)     canali  12 tipo anello   dim gruppi [4, 8] vicini usati {np.int64(2): np.int64(12)} quota 0.0931
+  ninapro_db10(s101)   canali  12 tipo sparso   dim gruppi [4, 8] vicini usati {np.int64(0): np.int64(12)} quota 0.0931
+  quota emg2pose+emg2qwerty 0.4835; griglie 0.0770; griglie senza capgmyo 0.0741
+
+(3) somma dei lr e gain con AdamW vero, gradiente coerente ma crescente (la testa di posa parte da zero)
+  passi 544: somma lr 0.00756 costante 0.00755 lineare 0.01209 quadratico 0.01490
+  passi 576: somma lr 0.00847 costante 0.00847 lineare 0.01354 quadratico 0.01671
+  passi 1962: somma lr 0.09815 costante 0.09791 lineare 0.14596 quadratico 0.17820
+  passi 49046: somma lr 4.31615 costante 3.88220
+  GPU-ore a 0,990 s x 4 GPU: 49046 -> 53.95; 29428 -> 32.37; 9809 -> 10.79; ore 49046 -> 13.49, 9809 -> 2.70
+
+(4) vicini visibili, semi diversi da quelli del revisore (1000..1399)
+  0/1/2 =  [ 5.9 40.1 53.9]  cambi 11.0
+
+(5) maschera contro ingresso completo: scarto relativo del latente (token visibili del tokenizer), C0 (t=0) e t=+-0,5, 16 canali correlati 0,7; il divario c'e' gia' in C0
+  t=+0.0: ||mascherato-completo||/||completo|| sui token visibili 0.190
+  t=-0.5: ||mascherato-completo||/||completo|| sui token visibili 0.232
+  t=+0.5: ||mascherato-completo||/||completo|| sui token visibili 0.215
+
+(6) leggibilita' del contrasto dopo GELU: 10x dati, canali diversi, controlli
+  corr 0.0 scala 0.3: GELU 3 canali 0.904; solo canale proprio 0.603; pre-GELU 3 canali 1.000  (12000 patch)
+  corr 0.0 scala 1.0: GELU 3 canali 0.823; solo canale proprio 0.549; pre-GELU 3 canali 1.000  (12000 patch)
+  corr 0.0 scala 3.0: GELU 3 canali 0.803; solo canale proprio 0.536; pre-GELU 3 canali 1.000  (12000 patch)
+  corr 0.7 scala 0.3: GELU 3 canali 0.866; solo canale proprio 0.173; pre-GELU 3 canali 1.000  (12000 patch)
+  corr 0.7 scala 1.0: GELU 3 canali 0.751; solo canale proprio 0.157; pre-GELU 3 canali 1.000  (12000 patch)
+  corr 0.7 scala 3.0: GELU 3 canali 0.711; solo canale proprio 0.154; pre-GELU 3 canali 1.000  (12000 patch)
+  corr 0.9 scala 0.3: GELU 3 canali 0.854; solo canale proprio 0.050; pre-GELU 3 canali 0.999  (12000 patch)
+  corr 0.9 scala 1.0: GELU 3 canali 0.729; solo canale proprio 0.045; pre-GELU 3 canali 0.999  (12000 patch)
+  corr 0.9 scala 3.0: GELU 3 canali 0.677; solo canale proprio 0.044; pre-GELU 3 canali 0.999  (12000 patch)

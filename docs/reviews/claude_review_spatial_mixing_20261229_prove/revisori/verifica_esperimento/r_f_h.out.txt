@@ -1,0 +1,43 @@
+== (h) batch (segnali, maschere, target, impronta sha256) per passo
+  C0 continuo == SPATIAL continuo: True | C0 continuo == C0 a tratti (2+2+2): True | batch diversi fra loro: 6 su 6
+  stream uguale C0/SPATIAL: True
+  data_signature uguale C0/SPATIAL: True
+  pose_stats_sha256 uguale C0/SPATIAL: True
+  generatore torch (dropout del muscolo) dopo 6 passi: C0==SPATIAL True | C0==C0 a tratti True
+  C0 continuo e a tratti: pesi uguali bit per bit True
+  configurazioni salvate: solo model.spatial_mixing dict_keys(['model']) {'spatial_mixing'}
+  metriche al passo 1 uguali (total, pose, log_rms): [True, True, True] | al passo 2: [False, True, False]
+== (d) gain e teacher
+  studente [-0.0011043419362977147, -0.0005824178224429488] teacher [-1.8217651813756675e-05, -4.588741830957588e-06] | buffer copiati uguali True
+== (f) riprese
+  ripresa SPATIAL da C0: ValueError: "ripresa con una ricetta diversa da quella del checkpoint in ['model']: alla ripresa cambiano solo ['max_steps', 'log_batch_origin', 'keep_calibration', 'prefetch', 'prefetch_audit']; per il resto un run nuovo o un ramo (branch_from)"
+  ripresa C0 da SPATIAL: ValueError: "ripresa con una ricetta diversa da quella del checkpoint in ['model']: alla ripresa cambiano solo ['max_steps', 'log_batch_origin', 'keep_calibration', 'prefetch', 'prefetch_audit']; per il resto un run nuovo o un ramo (branch_from)"
+  ripresa SPATIAL da SPATIAL (controllo): ACCETTATO
+  SPATIAL branch_from C0, braccio C0 contrastivo: ValueError: 'contrastive experiment starts fresh or resumes its own run; no warm-start/branch'
+  SPATIAL branch_from C0 (senza braccio contrastivo): ValueError: "ramo da /Users/simonebenatti/wearusfm_local/review_spatial_20261229/verifica_esperimento/copia_parita/tmp/f/C0n/checkpoint_step0000003.pt: configurazione diversa dall'origine in ['model']; cambiano solo schedule e max_steps"
+  C0 branch_from SPATIAL (senza braccio contrastivo): ValueError: "ramo da /Users/simonebenatti/wearusfm_local/review_spatial_20261229/verifica_esperimento/copia_parita/tmp/f/SPn/checkpoint_step0000003.pt: configurazione diversa dall'origine in ['model']; cambiano solo schedule e max_steps"
+  SPATIAL init_from C0 con la ricetta contrastiva: ValueError: 'contrastive experiment starts fresh or resumes its own run; no warm-start/branch'
+  SPATIAL init_from C0 (senza braccio contrastivo): RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tMissing key(s) in state_dict: "tokenizer.spatial_mixer.gain". '
+  C0 init_from SPATIAL (senza braccio contrastivo): RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tUnexpected key(s) in state_dict: "tokenizer.spatial_mixer.gain". '
+  _load_frozen_encoder SPATIAL da C0: ValueError: "freeze_encoder: configurazione del modello diversa da init_from in ['spatial_mixing']"
+  _load_frozen_encoder C0 da SPATIAL: ValueError: "freeze_encoder: configurazione del modello diversa da init_from in ['spatial_mixing']"
+  _load_frozen_encoder SPATIAL da SPATIAL (controllo): ACCETTATO
+== (g) caricatori
+  FF.load_model su SPATIAL: mixer True gain [-1.8217651813756675e-05, -4.588741830957588e-06]
+  FF.load_model su SPATIAL con la bandiera tolta dal config: RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tUnexpected key(s) in state_dict: "tokenizer.spatial_mixer.gain". '
+  FF.load_model su SPATIAL con il gain tolto dai pesi: RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tMissing key(s) in state_dict: "tokenizer.spatial_mixer.gain". '
+  FF.load_model con bandiera e gain tolti insieme: accettato, mixer None
+  FF.load_model sul checkpoint con proiettore contrastivo: RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tUnexpected key(s) in state_dict: "contrastive_head.layers.0.weight", "contrastive_head.layers.0.bias", "contrastive_head.layers.2.weight", "contrastive_head.layers.2.bias". '
+  FF.load_model sul checkpoint C0 con proiettore contrastivo: RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tUnexpected key(s) in state_dict: "contrastive_head.layers.0.weight", "contrastive_head.layers.0.bias", "contrastive_head.layers.2.weight", "contrastive_head.layers.2.bias". '
+  finetuning.build_classifier con proiettore contrastivo: RuntimeError: 'Error(s) in loading state_dict for WearUsFM:\n\tUnexpected key(s) in state_dict: "contrastive_head.layers.0.weight", "contrastive_head.layers.0.bias", "contrastive_head.layers.2.weight", "contrastive_head.layers.2.bias". '
+  finetuning.build_classifier su SPATIAL: gain {'frozen': [-1.8217651813756675e-05, -4.588741830957588e-06], 'finetune': [-1.8217651813756675e-05, -4.588741830957588e-06], 'scratch': [0.0, 0.0]} allenabile {'frozen': False, 'finetune': True, 'scratch': True}
+  random_encoder.initial_teacher su SPATIAL: mixer presente, gain iniziale [0.0, 0.0]
+  fm_features.extract_features: scarto relativo gain 0 -> 0,7 = 0.236
+  channel_readout pool: scarto relativo gain 0 -> 0,7 = 0.236
+  channel_readout local: scarto relativo gain 0 -> 0,7 = 0.281
+  finetuning.Classifier: scarto relativo gain 0 -> 0,7 = 0.213
+  channel_readout pool == extract_features: True
+== (b) lettori del layout DDP con numeri fissi
+  _check_production_layout C0 (270): ACCETTATO
+  _check_production_layout SPATIAL (271): ValueError: 'Incomplete production DDP inventory'
+codice 0

@@ -10334,6 +10334,42 @@ Pubblicazione per fast-forward su origin/main; nessun deploy, invio o mutazione 
   e 8 (0). Quelli dei primi due giri risultano trattati al giro successivo; quelli del terzo, tutti minori, li ho trattati
   prima del commit.
 
+### 2026-12-29 | Claude | Review indipendente del candidato SPATIAL di GPT (`46f85e29`): APPROVATO, con tre condizioni da chiudere prima del training; nessun difetto nel codice del modello | Ramo `claude/temponet-db8-20261109`
+
+- **Richiesta di Simone** (29/12): «Ti chiedo una review indipendente del nuovo candidato SPATIAL di WearUsFM, preparato da
+  GPT», in otto punti, con i limiti «Nessun lancio su Leonardo, nessuna modifica al ramo di GPT e nessuna interferenza con
+  DELTA o C0».
+- **Oggetto.** Ramo `origin/codex/spatial-mixing-20261227`, commit `46f85e29163379c28ca14527ae01037c5ff2f8d9`, base
+  `505a893ab550c30ed64b9d54cd64af8df9c0bd77`. Punta riletta alle 12:52: invariata.
+- **Verdetto.** APPROVATO il prototipo scientifico e il codice del modello. Nessun difetto trovato e nessuna modifica chiesta
+  al codice del modello. Le tre condizioni da chiudere prima del training stanno nella sezione 2. Il verdetto non approva un
+  pacchetto operativo, che non esiste ancora, e non autorizza lanci.
+- **Giudizio scientifico.** Un coefficiente per tipo di montaggio è un primo passo stretto: un esito positivo sarebbe
+  leggibile, un nullo chiuderebbe solo questo filtro. Il filtro non può diventare la differenza pura fra elettrodi: il
+  segnale comune passa sempre con guadagno 1 e il modo alternato al più con 3.
+- **Controlli**, tutti sul Mac e su CPU, con segnali sintetici, montaggi costruiti dal codice di ingest e risultati già
+  pubblicati nel repository.
+  - Suite mirata di GPT: 375 superati. Suite completa sul candidato: 4.352 superati su 4.353; il caso fallito controlla i
+    tempi di arresto di processi figli. Rilanciata da sola, quella funzione di test passa su candidato e base (3 casi su 3).
+  - Parità con C0 a coefficiente zero: al primo passo perdita e 270 gradienti condivisi su 270 uguali bit per bit; C0 ha la
+    stessa impronta sul codice di deploy `a18fe524`, sulla base e sul candidato.
+  - Fuga: gradiente esattamente zero sui campioni nascosti con coefficienti a +0,7 e a −0,7 (1.017.940 e 186.039 campioni).
+  - Geometria: vicini giusti su 26 varianti di montaggio dei 17 dataset; sottogriglie a passo 2 sempre spente (0,88% delle
+    finestre).
+  - DDP con un processo di soli canali sparsi: riesce con 2 processi sul Mac (gloo).
+  - 42 versioni alterate del codice contro i test di GPT: 30 scoperte, 12 no; 13 casi di test proposti ne scoprono 10.
+  - Sei revisori automatici e tre verificatori: 73 rilievi, 54 confermati, 19 confermati in parte, 0 confutati, 7 nuovi.
+  - Rilettura della review contro le prove prima del commit, in sola lettura. Primo giro: 566 affermazioni controllate, 41
+    rilievi di cui 6 bloccanti, tutti trattati. Secondo giro: 772 affermazioni controllate e 20 rilievi nuovi, di cui 1
+    bloccante (la regola di lettura dell'ablazione, riscritta), tutti trattati. Controllo finale sulle parti riscritte: 394
+    affermazioni controllate e 6 rilievi minori, nessuno bloccante, tutti trattati.
+- **Stato di C0 letto durante la review.** Alle 12:06 GPT ha pubblicato sul ramo `codex/contrastive-target-windows-20261118`
+  il pacchetto delle cinque continuazioni a 49.046 (`79077c9f`), in stato `REVIEW_REQUIRED`. L'ho letto per lo stato, non l'ho
+  rivisto: non è oggetto di questa review.
+- **Dove.** `docs/reviews/claude_review_spatial_mixing_20261229.md`; prove in
+  `docs/reviews/claude_review_spatial_mixing_20261229_prove/` (`LEGGIMI.md`).
+- Nessun job, nessuna lettura di Leonardo, nessuna modifica al ramo di GPT.
+
 ## 2) Problemi trovati
 
 ### 2026-10-28 | GPT | Correggere la lettura scientifica e2e525e/6aba4a7 prima della decisione su B
@@ -14903,3 +14939,53 @@ nuovo autorizzato da questo merge. Prove e limiti nel rapporto `integration_main
   dall'avviso, non prima di lunedì 21/12. Se la pulizia guarda l'ultimo accesso, dal 22/12 sono esposti 28,21
   dei 54,33 GiB dei checkpoint scelti e gli array fermi al 12/11. Il data mover (decisione 7) e la richiesta a CINECA
   (decisione 4) restano decisioni di Simone, aperte.
+
+### 2026-12-29 | Claude | SPATIAL (`46f85e29`): tre condizioni prima del training e punti per il pacchetto operativo, per GPT | Ramo `claude/temponet-db8-20261109`
+
+Review in `docs/reviews/claude_review_spatial_mixing_20261229.md`. Nessun punto chiede di cambiare il codice del modello.
+
+**Condizioni prima del training**
+
+1. **Criteri e regola degli esiti firmati prima.** Il documento lo prevede, ma non contiene ancora soglie, scelta del lettore,
+   bootstrap, regola degli esiti né uso del coefficiente. Proposta, sezione 7 della review:
+   - primario Δ = MAE macro di SPATIAL − MAE macro di C0 a 49.046, teacher EMA, testa nativa, ingresso completo, 15 utenti
+     del pannello P1;
+   - come in P4 di `b684ed12`, due giudizi separati: sul MAE (beneficio pratico stimato se Δ ≤ −0,30° con limite superiore
+     < 0) e sul movimento (non inferiore se il limite inferiore di G > −2%); esito favorevole solo con tutti e due;
+   - controllo dell'intervento: `tanh(a)` dei due coefficienti a fine training e ablazione con i coefficienti forzati a zero;
+     se il filtro non risulta in uso, il confronto si riporta come non valutabile per l'ipotesi e non come un nullo; un
+     beneficio conta a favore dell'ipotesi solo se togliere il filtro peggiora la posa;
+   - diagnostiche di livello da `b684ed12`; avvii, ampiezza e quiete da `docs/trajectory_pose_protocol_20261216.md`
+     (`e3fec1c1`). I due commit stanno sui rami della posa, non su `main` né nel ramo del candidato: vanno citati per commit.
+2. **C0 a 49.046.** Nel registro del 29/12 alle 10:49 (`b2ffbd70`) C0 è a 39.237. Alle 12:06 GPT ha pubblicato il pacchetto
+   delle cinque continuazioni (`79077c9f`), con il mandato di Simone registrato in `docs/decisioni.md` e in attesa di review
+   indipendente: per C0 9.809 aggiornamenti, 11,395 GPU-ore stimate e 22 richieste, avvio prima del 05/01/2027 alle 18:00.
+   L'ho letto senza rivederlo. Prima del training di SPATIAL serve che quel pacchetto abbia superato la sua review e un
+   calendario comune, con l'ultima data utile e la precedenza a C0: il conto scade il 07/01/2027. Il punto stesso serve prima
+   della lettura del confronto, non prima dell'invio di SPATIAL; se C0 non arriva in fondo il confronto non si legge.
+3. **Una misura prima della spesa.** In un collaudo di 544-576 passi il coefficiente resta dell'ordine di 0,01 per
+   costruzione: osservarlo non dice nulla. Al suo posto: gradiente dei due coefficienti sui checkpoint congelati di C0
+   (5.000, 19.618, 39.237), a coefficiente zero, per posa e ancore e per passo dell'anello, con media, deviazione e
+   autocorrelazione fra batch. Il rapporto fra media e deviazione dà l'ordine di grandezza della dose: con 0,05 `tanh(a)`
+   arriva a circa 0,19 a 49.046; con 0,01 a circa 0,04, dentro la banda del solo rumore (0,046 se il rumore è indipendente
+   fra i passi; fino a 0,197 con autocorrelazione 0,9, e allora ci resta dentro anche 0,05). La soglia va fissata prima di
+   guardare. In alternativa serve la decisione esplicita di Simone di lanciare senza questa misura.
+
+**Consigliati**
+
+- Registrare nel training `tanh(a)` dei due coefficienti e i loro gradienti prima del clip: oggi non sono registrati.
+  Modifica separata di `run.py`, verificando che le metriche dei modelli senza filtro restino identiche.
+- Aggiungere i 13 casi di `revisori/test/test_lacune_spatial.py` (cartella delle prove), a partire dall'ultima patch intera e
+  dallo spostamento delle righe dentro `encode()`.
+- Sul train, senza GPU: vicini disponibili sotto maschera, correlazione fra canali con la coppia 15-0 a parte, RMS del
+  contrasto, intestazioni `.hea` di GRABMyo. Se la coppia 15-0 si comporta in modo diverso dalle altre coppie contigue,
+  decidere prima del training se aprire l'anello per il filtro: sarebbe un candidato diverso, da verificare di nuovo.
+- Nel protocollo, come limiti dichiarati: famiglia stretta; un coefficiente per anelli da 22,5° a 90°; coefficiente delle
+  griglie senza gradiente dalla posa; sottogriglie a passo 2 spente; canali di emg2pose già differenziali; varco fra i canali
+  15 e 0 del bracciale Meta (fatto raccolto, non firmato); operatore diverso fra training mascherato e valutazione completa.
+- Nel pacchetto operativo: controllo con 271 tensori e confronto per nome; caricatore unico per C0 e SPATIAL a 49.046;
+  stessa disposizione dei dati di C0 (4 processi, 6 worker, segmento 1200, batch 32); impronta iniziale verificata su
+  Leonardo; DDP su 4 GPU con un processo di soli montaggi spenti.
+- Documento di GPT: i casi superati sul commit rivisto sono 375, non 372.
+
+**Non verificato da me:** GPU, DDP con NCCL, dati reali, pesi addestrati, stato di Leonardo, effetto sulla posa.

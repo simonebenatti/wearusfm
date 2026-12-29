@@ -1,0 +1,297 @@
+TOTALE: affermazioni controllate 566, rilievi 41, di cui bloccanti 6
+
+====================================================================================================
+rilettura:parita-test: affermazioni controllate 109, rilievi 6
+
+[1] riga 253 (minore)
+  TESTO: Tutto provato su CPU con segnali sintetici (`prove/revisori/parita/`).
+  PROBLEMA: Formulazione troppo forte: alcune voci della tabella vengono dalla sola lettura del codice o da git diff, non da una prova. Per i lettori sono provati fm_features, finetuning, random_encoder e channel_readout; pose_eval e il pannello della posa sono solo letti (come eval19618_extract, pose_slot_extract e consolidation_long_pose). La voce 'Dati e perdita' e' un confronto git diff. Inoltre la prova di C0 sui tre codici sta in verifica_esperimento, non in parita.
+  FONTE: prove/revisori/parita/RAPPORTO.md, sezione g ('Le prime quattro righe sono provate in f_h.out.txt; le altre sono lette dal codice'); prove/revisori/esiti_workflow_leggibili.txt, rilievo P-13 ('DALLA LETTURA DEL CODICE: il pannello della posa e pose_eval usano encode()') e 'NON VERIFICATO' dell'area parita; prove/revisori/parita/h_codice_c0.out.txt (git diff --stat)
+  CORREZIONE: Prove su CPU con segnali sintetici (`prove/revisori/parita/`), salvo dove indicato; per una parte dei lettori (pannello della posa, `pose_eval`, estrattori con bracci fissi) e per 'Dati e perdita' il controllo e' la lettura o il confronto del codice.
+
+[2] riga 261 (minore)
+  TESTO: Dal secondo passo le metriche divergono, come atteso
+  PROBLEMA: Al passo 2 divergono total e log_rms, mentre la perdita di posa e' ancora uguale. La prova si ferma a questo confronto fra tre metriche.
+  FONTE: prove/revisori/parita/f_h.out.txt: 'metriche al passo 1 uguali (total, pose, log_rms): [True, True, True] | al passo 2: [False, True, False]'; esiti_workflow_leggibili.txt, verifica di P-6 ('mentre pose e' ancora uguale')
+  CORREZIONE: Dal secondo passo perdita totale e log-RMS divergono, come atteso (la perdita di posa al passo 2 e' ancora uguale)
+
+[3] riga 264 (bloccante)
+  TESTO: DDP con un processo di soli canali sparsi | Riesce con 2 processi sul Mac (gloo): gradiente del coefficiente presente e uguale a zero.
+  PROBLEMA: Nella prova DDP con il solo processo 0 a canali sparsi il gradiente del coefficiente NON e' zero: dopo la riduzione vale [0,00436; -0,00996] al primo passo e [0,00580; -0,00985] al secondo, uguale sui due processi e uguale al processo singolo sullo stesso batch globale. Il gradiente zero e' stato misurato in altri due casi: un processo singolo con soli sparsi (autograd.grad) e DDP con TUTTI E DUE i processi a soli sparsi. La riga attribuisce al caso misto l'esito degli altri casi.
+  FONTE: prove/revisori/parita/e_ddp.out.txt, sezione 'DDP gloo, 2 processi, _ddp_wrap del trainer; processo 0 = soli sparsi, 2 passi' (righe 'processo 0' e 'processo 1'), sezione 'un processo: autograd.grad' e sezione 'DDP, tutti e due i processi con soli sparsi'; stessi casi in prove/revisori/parita/e_ddp.py
+  CORREZIONE: Riesce con 2 processi sul Mac (gloo): i due processi restano uguali bit per bit e il gradiente ridotto coincide con quello del processo singolo entro l'arrotondamento. Con soli canali sparsi (un processo singolo, oppure entrambi i processi DDP) il gradiente del coefficiente e' presente e uguale a zero. Il controllo negativo si interrompe come deve
+
+[4] riga 273 (minore)
+  TESTO: i batch restano appaiati a quelli di C0 solo con 4 processi, 6 worker,
+segmento 1200 e batch 32.
+  PROBLEMA: Presentato come fatto, ma nella fonte e' una DEDUZIONE dal codice: l'uguaglianza dei batch e' stata provata solo in piccolo, con un processo e senza worker.
+  FONTE: prove/revisori/esiti_workflow_leggibili.txt, rilievo P-5 ('DEDUZIONE: per avere gli stessi batch di C0 servono 4 processi, 6 worker, segmento 1200 e batch 32'), sua verifica ('Con 4 processi e 6 worker veri resta una deduzione') e 'NON VERIFICATO' dell'area parita
+  CORREZIONE: DEDUZIONE dal codice del generatore: i batch restano appaiati a quelli di C0 solo con 4 processi, 6 worker, segmento 1200 e batch 32 (provato solo in piccolo, con un processo).
+
+[5] riga 280 (minore)
+  TESTO: il coefficiente resta nel
+grafo grazie a `torch.where` (`spatial_mixing.py:37-40`) e riceve gradiente zero: DDP non si ferma. Provato con 2 processi sul
+Mac
+  PROBLEMA: Zero e' solo il contributo locale del processo con montaggi spenti. Dopo la riduzione DDP quel processo riceve il gradiente medio, che nella prova con 2 processi e' diverso da zero. Cosi' com'e' scritta, la frase contraddice l'uscita della prova che cita.
+  FONTE: prove/revisori/parita/e_ddp.out.txt: 'processo 0: ... grad gain per passo=[[0.004361607179025518, -0.009956054120696554], ...]'
+  CORREZIONE: il coefficiente resta nel grafo grazie a `torch.where` (`spatial_mixing.py:37-40`): il contributo locale di quel processo e' zero ma presente, e dopo la riduzione il processo riceve lo stesso gradiente degli altri. DDP non si ferma.
+
+[6] riga 292 (minore)
+  TESTO: è fallito perché la macchina era carica.
+  PROBLEMA: La causa e' data come fatto, ma nessuna uscita la misura: le prove mostrano solo il fallimento (escalation a SIGKILL invece dello stato 0) durante la suite in tre parti e il passaggio nel rilancio isolato su candidato e base.
+  FONTE: prove/suite/suite_completa_parte2.out.txt (assert (True and (-9, {98948, 98949}) == (0, set()))); prove/suite/rilancio_test_fallito.out.txt (3 passed su wt e su wt_base)
+  CORREZIONE: DEDUZIONE: e' fallito perche' la macchina era carica (le tre parti della suite giravano insieme).
+
+NON CONTROLLABILI: Non controllabile dalle uscite salvate: l'elenco dei file di test usato per la suite mirata (suite_mirata_gpt.out.txt riporta solo il totale 375, non il comando); la rilettura diretta delle righe di codice da parte di Claude e la rilettura dei lettori indipendenti (sezione 13) sono dichiarazioni di processo. Che le tre parti della suite girassero insieme e' dedotto dalle durate (709, 763 e 1317 s dentro la finestra 10:57:18-11:19:17). Tutte le altre cifre indicate nel compito tornano: 270/271, indice 0, 270 su 270, 7 tensori e 5,551e-17, 101 ricette, 218 gradienti, 375 e 153,20 s, 372, 1592+1242+1518=4352 piu' 1 fallito, 4338/4353/+15, 132 impronte su 6 configurazioni, 72 casi, 42/30/12 con 24 e 40 equivalenti, 13 casi e 10 su 12, 39 su 121 a quattro frequenze (durate 40-160 patch), 73 rilievi, 54/19/0, 7 nuovi.
+====================================================================================================
+rilettura:geometria-maschere: affermazioni controllate 119, rilievi 7
+
+[1] riga 180 (minore)
+  TESTO: riduce lo scarto fra ingresso mascherato e completo
+  solo dello 0,1-7,1% sui token dopo la GELU.
+  PROBLEMA: L'intervallo è misurato solo sull'anello di emg2pose con segnali sintetici, mentre il punto della bozza parla dei bordi delle griglie. Sui token dopo la GELU la griglia non è stata misurata. Manca anche il file di prova.
+  FONTE: prove/revisori/verifica_segnale/v1_indip.out.txt, sezione [C] («anello emg2pose»); esiti_workflow_leggibili.txt, RISCRITTURA di M-4: «solo dello 0,1-7,1% sui token dopo GELU dell'anello»
+  CORREZIONE: «... solo dello 0,1-7,1% sui token dopo la GELU, misurato su segnali sintetici per l'anello di emg2pose (prove/revisori/verifica_segnale/v1_indip.out.txt, [C])»
+
+[2] riga 186 (minore)
+  TESTO: Negli anelli la distanza è divisa per il passo minimo del gruppo: due elettrodi
+  adiacenti stanno sempre a distanza 1, a 22,5° come a 90°.
+  PROBLEMA: Il «sempre» vale solo per gli anelli uniformi e completi. Nella variante DB10 «elettrodo 8 mancante 7+4», che è fra le 26 varianti, i due elettrodi ai lati del varco sono adiacenti ma a due passi, e ciascuno ha un solo vicino usato.
+  FONTE: prove/revisori/geometria/01_copertura.out.txt, riga «ninapro_db10 | elettrodo 8 mancante 7+4 | ring8_proximal»: 2 canali con 1 vicino, 5 con 2
+  CORREZIONE: «negli anelli uniformi due elettrodi adiacenti stanno sempre a distanza 1, a 22,5° come a 90°»
+
+[3] riga 194 (minore)
+  TESTO: Le fonti raccolte oggi sostengono che indici contigui sono elettrodi contigui
+  PROBLEMA: Leggermente più forte della fonte. Il fact-check dice che è vero per la numerazione del dispositivo; per le colonne dei file, che sono quelle usate dal filtro, è una deduzione forte che nessuna fonte scrive in modo esplicito.
+  FONTE: prove/claude/factcheck_bracciale_meta.md, tabella «Esiti», riga (a), e «Che cosa ne segue», punto 1
+  CORREZIONE: «Le fonti raccolte oggi indicano che indici contigui sono elettrodi contigui sul dispositivo; per le colonne dei file è una deduzione, nessuna fonte lo scrive»
+
+[4] riga 222 (minore)
+  TESTO: un token dipende da 137 ms prima a 125 ms dopo la patch, con o senza filtro.
+  PROBLEMA: I due numeri sono la misura su un solo token (canale 1, patch 12, un solo batch a 1000 Hz con maschera attiva). Non sono il supporto generale del token. Per costruzione il supporto è simmetrico, 137,5 ms per lato. I 125 ms misurati a destra sono più corti del supporto nominale in quella prova con maschera (DEDUZIONE: per i campioni azzerati). Scritta come regola generale, la frase è imprecisa.
+  FONTE: prove/revisori/maschere/b2_controlli.out.txt (righe «gain 0.0» e «gain 0.7»: token canale 1, patch 12); src/wearusfm/model/frontend.py:186-194 (reach = context_s + lead_s, uguale sui due lati); esiti_workflow_leggibili.txt, verifica di M-2: «Il supporto di 137,5 ms per lato segue dal codice»
+  CORREZIONE: «per costruzione un token guarda fino a 137,5 ms oltre la patch per lato, con o senza filtro; nel token di prova, sotto maschera, la dipendenza misurata va da 137 ms prima a 125 ms dopo in tutti e due i casi»
+
+[5] riga 229 (minore)
+  TESTO: Nel training, sui token visibili di emg2pose i vicini disponibili sono 0, 1 o 2 nel 6,3%, 39,7% e 54,0% dei casi.
+  PROBLEMA: Queste quote sono calcolate con le maschere a blocchi SPENTE: a_vicini.py chiama generate_mask con il quinto argomento False, lo stesso posto in cui il loader passa row['rvq']=='on'. Tre righe dopo la bozza dice che per emg2pose le maschere a blocchi sono attive e dà 4,1-4,8% di token senza vicini. Quindi «nel training» non descrive la configurazione che la bozza stessa indica come attiva, e le due quote di «nessun vicino» (6,3% e 4,1-4,8%) sembrano in contraddizione. Lo stesso vale per il 31,0% dell'anello da 8 (NinaPro DB2, anch'esso in RVQ_ON).
+  FONTE: prove/revisori/maschere/a_vicini.py:13 (MK.generate_mask(lay,comp,P,P,False,SPEC,rng)); src/wearusfm/data/pretraining_loader.py:614 e 624; prove/revisori/geometria/05_maschera.out.txt (emg2pose rvq on, 4,1% e 4,8%)
+  CORREZIONE: «Con la specifica di maschera della ricetta e senza maschere a blocchi, sui token visibili di emg2pose i vicini disponibili sono 0, 1 o 2 nel 6,3%, 39,7% e 54,0% dei casi»; dichiarare che anche il 31,0% è senza maschere a blocchi
+
+[6] riga 232 (minore)
+  TESTO: Con le maschere a blocchi attive, come sono per emg2pose,
+  PROBLEMA: Detto come fatto, ma il campo rvq del manifest del training non è stato letto: lo stato «on» viene dalla lista RVQ_ON nel codice. La bozza stessa, alla riga 537, elenca il campo rvq del manifest fra le cose non lette.
+  FONTE: esiti_workflow_leggibili.txt, verifica di GEO-10 («lo stato degli slab viene da RVQ_ON, non dal manifest») e di GEO-11 («Il manifest del training resta non letto»); src/wearusfm/data/pretraining_manifest.py, RVQ_ON; bozza riga 537
+  CORREZIONE: «Con le maschere a blocchi attive, come risulta per emg2pose dalla lista RVQ_ON del codice (manifest del training non letto),»
+
+[7] riga 242 (minore)
+  TESTO: le
+  valutazioni leggono il teacher su ingresso completo.
+  PROBLEMA: Troppo generale: vale per la valutazione a 19.618 e per quella lunga. Lo script di estrazione pose_slot_extract.py legge lo studente, a ingresso completo.
+  FONTE: scripts/pose_slot_extract.py:311 (load_model(..., which="student")); esiti_workflow_leggibili.txt, M-7: «Le valutazioni a 19.618 e lunga usano il teacher (EMA) a ingresso completo, pose_slot_extract lo studente a ingresso completo»
+  CORREZIONE: «le valutazioni a 19.618 e lunga leggono il teacher su ingresso completo (pose_slot_extract.py legge lo studente, sempre su ingresso completo)»
+
+NON CONTROLLABILI: Il valore del campo rvq nel manifest del training: nessuna prova lo ha letto; il codice (RVQ_ON) lo dà «on» per emg2pose. Gli angoli e il QC dei file reali dei montaggi. Il testo letterale delle fonti web sul bracciale Meta: ho confrontato solo con il file di fact-check, che dichiara «raccolto, non firmato» come la bozza. Tutte le altre cifre elencate nella consegna corrispondono alle uscite salvate.
+====================================================================================================
+rilettura:criteri-diagnostica: affermazioni controllate 88, rilievi 5
+
+[1] riga 325 (minore)
+  TESTO: per SPATIAL va scritta e firmata di nuovo.
+  PROBLEMA: «Firmata di nuovo» lascia intendere che P4 sia già stata firmata. La fonte dice «da sottoporre a review e firma» e il verificatore la definisce «non ancora firmato».
+  FONTE: <cartella-temporanea>/decisioni_posemae.md, voce del 21/12, primo paragrafo; prove/revisori/esiti_workflow_leggibili.txt:868-871 (S-1)
+  CORREZIONE: «per SPATIAL va scritta una regola propria, da firmare.»
+
+[2] riga 337 (minore)
+  TESTO: | Danno | Δ ≥ +0,30° con limite inferiore > 0, **oppure** limite superiore di G < −2% |
+  PROBLEMA: In P4 il «danno pratico stimato» riguarda solo Δ; un limite superiore di G < −2% è un esito distinto, «peggioramento oltre la tolleranza». La bozza li fonde senza dirlo. Inoltre le categorie si sovrappongono: con |Δ| < 0,30° e intervallo da un lato di zero, ma limite superiore di G < −2%, valgono insieme «Danno» e «Piccolo, con direzione risolta», senza una precedenza dichiarata.
+  FONTE: <cartella-temporanea>/decisioni_posemae.md, voce del 21/12, sezione P4, punti 1 e 2
+  CORREZIONE: Separare «peggioramento del movimento oltre la tolleranza» da «danno» sul MAE, oppure dichiarare che la fusione è una modifica rispetto a P4 e fissare l'ordine di precedenza fra le righe.
+
+[3] riga 339 (bloccante)
+  TESTO: | Non distinguibile | tutti gli altri casi |
+  PROBLEMA: Con questa tabella un Δ ≤ −0,30° con limite superiore dell'intervallo < 0, ma con limite inferiore di G ≤ −2% e limite superiore ≥ −2%, finisce in «Non distinguibile», anche se il MAE è migliorato in modo risolto. In P4 quel caso è «beneficio pratico stimato» sul MAE con «non inferiorità non dimostrata»: Δ (punto 1) e G (punto 2) hanno giudizi separati, uniti solo per la promozione (punto 3). La tabella quindi non riprende fedelmente P4, come invece dice la riga 324.
+  FONTE: <cartella-temporanea>/decisioni_posemae.md, voce del 21/12, sezione P4, punti 1-3
+  CORREZIONE: Tenere separati i giudizi su Δ (beneficio, danno, piccolo con direzione, inconclusivo) e su G (non inferiore, peggioramento oltre la tolleranza, non inferiorità non dimostrata), con la promozione solo se beneficio e non inferiorità. In alternativa aggiungere la riga «Beneficio sul MAE, non inferiorità non dimostrata» e dichiarare lo scostamento da P4.
+
+[4] riga 373 (bloccante)
+  TESTO: nelle fonti lette non ho trovato le loro definizioni. Vanno scritte con file e commit prima dei risultati.
+  PROBLEMA: Le definizioni esistono già, fissate il 16/12 nel protocollo della linea 2. Avvii cinematici: righe 9-21 (quiete ≤2° su cinque campioni, d=2,5°, abbinamento ±10 patch, persi e falsi). Escursione e ampiezza: righe 23-28 (blocchi di 36 patch, escursione reale ≥10°). Quiete e fluttuazioni: riga 34 (blocchi di 10 patch, escursione vera ≤2°, RMS delle fluttuazioni centrate). Anche un documento presente nel checkout del candidato vi rimanda. Come premessa di «vanno scritte» la frase è quindi sbagliata.
+  FONTE: git show origin/codex/pose-mae-20261221:docs/trajectory_pose_protocol_20261216.md righe 9-34 (commit e3fec1c1); /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/docs/backbone_delta_20261217.md:31 («Riutilizzare le definizioni della linea 2 per errore ai minimi e massimi reali, escursione sincrona, abbinamento degli avvii cinematici, avvii stimati senza coppia e oscillazione in quiete»)
+  CORREZIONE: «Avvii, ampiezza e oscillazioni in quiete: le definizioni esistono già in `docs/trajectory_pose_protocol_20261216.md` (commit `e3fec1c1`, ramo `codex/pose-mae-20261221`), richiamate da `docs/backbone_delta_20261217.md`. Il protocollo di SPATIAL le deve citare con file e commit prima dei risultati.»
+
+[5] riga 429 (bloccante)
+  TESTO: dalla tabella, sotto 0,02-0,03 sulla posa in tutti e tre i checkpoint il coefficiente finale resterebbe dentro o poco sopra la banda del solo rumore.
+  PROBLEMA: La tabella non lo sostiene per 0,02-0,03. A 49.046 il 99° percentile del solo rumore è 0,046. Con rapporto 0,02 la mediana è 0,077 [0,047; 0,108], con 0,03 è 0,115 [0,086; 0,146]: circa 1,7 e 2,5 volte la banda, con il 5° percentile già sopra. Resta dentro la banda solo il rapporto 0,01 (mediana 0,038). Con autocorrelazione 0,5 (banda 0,079) resta dentro anche 0,02, ma non 0,03. La frase suggerisce la soglia per decidere la spesa.
+  FONTE: prove/claude/deriva_gain.out.txt, blocchi con autocorrelazione 0.0 e 0.5, righe media/dev 0.0, 0.01, 0.02, 0.03; tabella della bozza, righe 417-419
+  CORREZIONE: «dalla tabella, a 49.046 un rapporto di 0,01 resta dentro la banda del solo rumore (0,038 contro 0,046); 0,02 e 0,03 la superano (0,077 e 0,115) se il rumore è indipendente, mentre con autocorrelazione 0,5 (banda 0,079) resta dentro anche 0,02.»
+
+NON CONTROLLABILI: Non controllabili o solo in parte. (1) Che i checkpoint di C0 a 5.000 e 19.618 siano ancora conservati e leggibili: le fonti confermano i punti di riavvio e l'archivio del 39.237, non lo stato attuale del cluster. (2) L'identità fra il pannello di P1 e quello da usare per SPATIAL, che è una proposta. (3) Le affermazioni previsionali (che cosa direbbe un gradiente medio nullo, l'effetto del filtro sul rumore non correlato) sono deduzioni coerenti con la formula, non misure. (4) Le definizioni di avvii, ampiezza e quiete sono state lette nel ramo già presente in locale, senza fetch.
+
+Controllati senza rilievi: 16.647 finestre; 0,154; 2,12%; 0,02-0,07 e 0,04-0,09; 0,157 / 0,154 / 0,854; 0,42 con 0,15 per braccio; 7% di 4,16; 0,05 e 0,046; 6,44 e 11,62; 13,34 e 17,98; 0,29% e 1/15; +0,054 e +0,019; circa 32 e 54 GPU-ore; 544-576 passi, 0,008 e 0,017; tutte le dodici cifre della tabella; 0,079 e 0,197; 6,3 / 39,7 / 54,0%; 0,88% e 11,41%; run.py righe 312-313; ogni 500 passi. Letterale la citazione «osservare i due guadagni». Parametri del bootstrap uguali a P1-P2, richiamati da P4. Il conteggio di 88 affermazioni è fatto a mano sulle singole cifre, citazioni e riferimenti.
+====================================================================================================
+rilettura:verdetto-validita-posizione: affermazioni controllate 123, rilievi 12
+
+[1] riga 7 (minore)
+  TESTO: Punta del ramo riletta il 29/12 alle ORA_PUNTA: è ancora `46f85e29`.
+  PROBLEMA: Segnaposto non sostituito: l'ora della rilettura non c'è e la frase non è sostenuta da una prova. Il riferimento locale origin/codex/spatial-mixing-20261227 punta a 46f85e29, ma non dice quando è stato aggiornato.
+  FONTE: bozza riga 7; git rev-parse origin/codex/spatial-mixing-20261227 = 46f85e29163379c28ca14527ae01037c5ff2f8d9 (riferimento locale)
+  CORREZIONE: Rileggere la punta remota e scrivere l'ora vera prima della pubblicazione.
+
+[2] riga 14 (minore)
+  TESTO: Tutto il lavoro è stato fatto sul Mac, su CPU, con segnali sintetici e con i montaggi costruiti dal codice di ingest.
+  PROBLEMA: Alcune prove usano altro: le metriche del benchmark reale di C0 del 21/11 (clip, riga 130) e i risultati di posa già pubblicati nel repository (differenze di MAE fra bracci).
+  FONTE: prove/revisori/ordine/s8_gradnorm_c0.out.txt:1 (results/infra/contrastive_targets_20261118/benchmark_execution_20261121/C0/metrics.jsonl); prove/LEGGIMI.md, riga `revisori/scienza/` («da risultati già pubblicati nel repository»)
+  CORREZIONE: Aggiungere «e con metriche e risultati già pubblicati nel repository».
+
+[3] riga 25 (minore)
+  TESTO: il filtro può soltanto accentuare o smussare, in modo uguale in tutte le direzioni, il contrasto fra elettrodi vicini
+  PROBLEMA: Per t < -0,5 il modo alternato cambia segno (-0,80 a t = -0,9): in quella zona non è più uno smussamento. «Soltanto» è troppo forte rispetto all'intervallo dichiarato (-1, +1).
+  FONTE: prove/revisori/ordine/s6_famiglia.out.txt:12; prove/revisori/ordine/RAPPORTO.md, sezione c («Per t < -0,5 il modo alternato cambia segno [...]: non è più uno smussamento»); O-3 CONFERMATO
+  CORREZIONE: Aggiungere «(sotto t = -0,5 i modi più contrastati cambiano segno)» oppure togliere «soltanto».
+
+[4] riga 42 (bloccante)
+  TESTO: Qualche passaggio annulla o attenua il filtro? | No. L'effetto arriva fino ai latenti
+  PROBLEMA: Il «No» vale per «annulla», non per «attenua». Le misure citate alle righe 122-123 mostrano che la variazione relativa scende da 0,238 dopo la proiezione a 0,133 sommando l'identità e a 0,053 sui latenti. La risposta breve contraddice la sezione 2.
+  FONTE: prove/revisori/ordine/s3_attenuazione.out.txt:10 (token+id=0.1326, latenti z=0.0529); esiti_workflow_leggibili.txt, O-8 («Scende a 0,133 sommando l'identità di canale e a 0,053 sui latenti»); bozza righe 122-123
+  CORREZIONE: «Nessun passaggio lo annulla. Fino alla proiezione non si attenua; la variazione relativa scende poi sommando l'identità del canale (0,133) e nei latenti (0,053), all'inizializzazione».
+
+[5] riga 80 (minore)
+  TESTO: il solo rumore dell'ottimizzatore lo sposta fino a circa 0,05 (sezione 8)
+  PROBLEMA: Vale solo con rumore indipendente fra i passi e al 99° percentile (0,046-0,047; massimo simulato 0,07). Con autocorrelazione 0,5 e 0,9 il 99° percentile sale a 0,079 e 0,197, come dice la stessa sezione 8 (riga 424). La condizione manca.
+  FONTE: prove/claude/deriva_gain.out.txt:4,13,22; prove/revisori/ordine/s7_dinamica.out.txt:8,11,20; bozza riga 424
+  CORREZIONE: «fino a circa 0,05 (99° percentile, rumore indipendente fra i passi; fino a circa 0,20 se il rumore è molto correlato; sezione 8)».
+
+[6] riga 85 (minore)
+  TESTO: una differenza, se compare, ha una sola causa candidata
+  PROBLEMA: Contraddizione interna. Le sezioni 5 e 7 dicono che la differenza finale contiene anche la variabilità di traiettoria e di seme, e prevedono il caso «beneficio non attribuibile al filtro in uso».
+  FONTE: bozza righe 276-277, 356-357 e 364; prove/revisori/scienza/RAPPORTO.md, tabella «Che cosa concludere» («sospetto di sola divergenza della traiettoria»)
+  CORREZIONE: «una differenza, se compare, ha una sola modifica candidata, oltre alla variabilità della traiettoria con un solo seme».
+
+[7] riga 93 (minore)
+  TESTO: 14,16° scende a 6,44° correggendo a posteriori il livello per finestra
+  PROBLEMA: La correzione della fonte è per finestra E giunto. La stessa bozza lo dice correttamente alla riga 370.
+  FONTE: git show 0c2c6e58:results/infra/pose_mae_20261221/lettura_scientifica.md, riga 23 («Solo livello corretto per finestra e giunto, traiettoria invariata»)
+  CORREZIONE: «correggendo a posteriori il livello per finestra e giunto».
+
+[8] riga 104 (minore)
+  TESTO: il precedente log-quadratico era negativo
+  PROBLEMA: Più forte della fonte. L'esito registrato è «non migliora», con intervallo che comprende lo zero (+0,000726 [-0,001190; +0,002724]) e confronto contro il tokenizer lineare, non contro la GELU. Il verificatore lo definisce «precedente debole». La riga 91 della bozza è formulata bene, questa no.
+  FONTE: wt/docs/decisioni.md, voce «07/11/2026 — T100-LQ» (righe 7755-7758 circa); esiti_workflow_leggibili.txt, S-13 PARZIALE, RISCRITTURA
+  CORREZIONE: «il precedente log-quadratico non ha mostrato un miglioramento (contro il tokenizer lineare)».
+
+[9] riga 110 (minore)
+  TESTO: **Ordine misurato** con agganci sul modello vero (`prove/revisori/ordine/s1_ordine.out.txt`)
+  PROBLEMA: L'uscita citata registra solo i passaggi dalla maschera all'encoder locale. Il punto 1 (caricatore: montaggio virtuale, filtri, scalare, bersagli) e, nel punto 6, Perceiver e backbone non compaiono: vengono dalla lettura del codice.
+  FONTE: prove/revisori/ordine/s1_ordine.out.txt:2-53 (ogni traccia finisce a «local»); prove/revisori/ordine/RAPPORTO.md, sezione a («FATTO: codice + s1_ordine.out.txt»)
+  CORREZIONE: «Ordine letto nel codice e, dalla maschera all'encoder locale, misurato con agganci sul modello vero».
+
+[10] riga 113 (minore)
+  TESTO: bersagli delle ancore, sul segnale non filtrato (`src/wearusfm/training/jepa.py:220`)
+  PROBLEMA: «Non filtrato» è ambiguo e contraddice lo stesso punto 1: i bersagli si calcolano dopo passa-banda, notch e divisione per lo scalare. La riga citata è una docstring che dice «segnale pulito»; il calcolo sta nel caricatore.
+  FONTE: wt/src/wearusfm/training/jepa.py:220 («calcolati dal dataloader sul segnale pulito»); prove/revisori/ordine/RAPPORTO.md, sezione a, punti 3-5 (pretraining_loader.py:641)
+  CORREZIONE: «sul segnale già pre-elaborato, prima della maschera e del filtro spaziale (`src/wearusfm/data/pretraining_loader.py:641`; `training/jepa.py:220`)».
+
+[11] riga 131 (minore)
+  TESTO: DEDUZIONE: AdamW lo assorbe
+  PROBLEMA: La fonte dice «quasi del tutto»: il fattore di clip cambia da passo a passo (norma da 3,07 a 32,46), quindi l'assorbimento non è completo.
+  FONTE: esiti_workflow_leggibili.txt, O-9 («un fattore comune che Adam riassorbe quasi del tutto»); prove/revisori/ordine/s8_gradnorm_c0.out.txt:1
+  CORREZIONE: «DEDUZIONE: AdamW lo assorbe quasi del tutto».
+
+[12] riga 144 (minore)
+  TESTO: Con uno scarto di 1,5 volte, come quello documentato per Hyser, l'errore sarebbe circa 0,03-0,13 della varianza del contrasto.
+  PROBLEMA: L'intervallo vale solo per guadagni distribuiti uniformemente in logaritmo entro un fattore 1,5. Con due soli valori estremi a rapporto 1,5 l'errore è 0,094-0,428. La riscrittura del verificatore riporta anche questo limite, che nella bozza manca.
+  FONTE: prove/revisori/verifica_segnale/v3_guadagni.out.txt:3-4; esiti_workflow_leggibili.txt, O-1 PARZIALE, RISCRITTURA («fino a 0,43 nel caso di due soli valori estremi»)
+  CORREZIONE: «circa 0,03-0,13 della varianza del contrasto, fino a 0,43 se i guadagni prendono solo i due valori estremi».
+
+NON CONTROLLABILI: Le citazioni di Simone alle righe 9-12, «in otto punti» e «le tre che Simone nomina» (riga 96): il testo della richiesta non è fra le fonti indicate. L'ora di rilettura della punta del ramo (riga 7, segnaposto). Le dichiarazioni «non ho letto Leonardo» e «non ho lanciato nulla» (righe 14-15): coerenti con LEGGIMI.md, non dimostrabili dai file. I giudizi della colonna «Giudizio» e le valutazioni scientifiche non sono stati valutati. Il conteggio delle affermazioni è fatto a mano sulle righe 1-147.
+====================================================================================================
+rilettura:condizioni-coerenza-citazioni: affermazioni controllate 127, rilievi 11
+
+[1] riga 7 (bloccante)
+  TESTO: Punta del ramo riletta il 29/12 alle ORA_PUNTA: è ancora `46f85e29`.
+  PROBLEMA: Segnaposto non riempito: l'ora manca, quindi la frase non attesta alcuna rilettura. Il riferimento locale origin/codex/spatial-mixing-20261227 contiene 46f85e29, ma nessun file delle prove riporta l'ora di una rilettura remota.
+  FONTE: Bozza riga 7; nessuna occorrenza corrispondente nella cartella prove
+  CORREZIONE: Sostituire ORA_PUNTA con l'ora effettiva della rilettura (ls-remote) subito prima della pubblicazione, oppure togliere la frase.
+
+[2] riga 16 (minore)
+  TESTO: `docs/reviews/claude_review_spatial_mixing_20261229_prove/` (sotto: `prove/`)
+  PROBLEMA: Riservatezza: tre script delle prove contengono l'identificativo della sessione di lavoro locale (UUID) dentro un percorso temporaneo del Mac. Non è un identificativo di soggetto né una credenziale. Non ho trovato indirizzi email, altri nomi di persona, nome utente del cluster, percorsi /leonardo_, chiavi o certificati. Le stringhe esadecimali che ho guardato sono impronte SHA o commit.
+  FONTE: prove/revisori/test/run_spia.sh:7; prove/revisori/test/run_mut.sh:7; prove/revisori/verifica_struttura/ripeti.sh:4
+  CORREZIONE: Nei tre script sostituire il percorso temporaneo con un segnaposto, per esempio $TMP/pt_test.
+
+[3] riga 229 (minore)
+  TESTO: Nel training, sui token visibili di emg2pose i vicini disponibili sono 0, 1 o 2 nel 6,3%, 39,7% e 54,0% dei casi.
+  PROBLEMA: Contraddizione interna con le righe 232-233. Le quote 6,3/39,7/54,0 sono calcolate SENZA maschere a blocchi: a_vicini.py chiama generate_mask con rvq=False. Le righe 232-233 dicono che per emg2pose le maschere a blocchi sono attive e che allora i token senza vicini sono il 4,1-4,8%. Quindi 6,3% non è il valore atteso «nel training». Lo stesso vale per la riga 400, che dà 6,3/39,7/54,0% come atteso «con le maschere [...] veri».
+  FONTE: prove/revisori/maschere/a_vicini.py:13 (generate_mask(lay,comp,P,P,False,SPEC,rng)); prove/revisori/geometria/05_maschera.out.txt, righe emg2pose (rvq on, 0 vicini 4,1% e 4,8%)
+  CORREZIONE: Riga 229: «Con le maschere della ricetta ma senza quelle a blocchi, sui token visibili di emg2pose...». Riga 400: indicare che 6,3/39,7/54,0% vale senza maschere a blocchi e che con i blocchi attivi la quota con 0 vicini attesa è 4,1-4,8%.
+
+[4] riga 429 (minore)
+  TESTO: dalla tabella, sotto 0,02-0,03 sulla posa in tutti e tre i checkpoint il coefficiente finale resterebbe dentro o poco sopra la banda del solo rumore.
+  PROBLEMA: A 49.046 la banda del solo rumore indipendente (99° percentile) è 0,046. Il valore atteso è 0,077 con rapporto 0,02 e 0,115 con 0,03, cioè circa 1,7 e 2,5 volte la banda. Solo 0,01 (0,038) resta dentro. La frase regge soltanto con rumore autocorrelato (0,079 con 0,5; 0,197 con 0,9). Inoltre il rapporto 0,02 non compare nella tabella della bozza.
+  FONTE: prove/claude/deriva_gain.out.txt, blocco autocorrelazione 0.0: media/dev 0.01 → 0.038, 0.02 → 0.077, 0.03 → 0.115, |tanh| 99% 0.046; blocco 0.5: 99% 0.079
+  CORREZIONE: «dalla tabella, a 0,01 il coefficiente finale (0,038) resta dentro la banda del solo rumore indipendente (0,046); a 0,02-0,03 (0,077-0,115) la supera di 1,7-2,5 volte, ma resta dentro o vicino alla banda se il rumore è correlato fra passi (0,079 con autocorrelazione 0,5)».
+
+[5] riga 467 (minore)
+  TESTO: - gradiente coerente: il training ha senso e si sa in anticipo quale dose aspettarsi;
+- gradiente indistinguibile dal rumore: questa versione del filtro resterebbe spenta
+  PROBLEMA: Più forte di quanto la stessa bozza sostiene alle righe 425-427: la tabella tiene fisso il gradiente, che nel training vero cambia con il coefficiente e con gli altri pesi, ed è «una previsione dell'ordine di grandezza», valida al primo ordine su un C0 già addestrato. «Si sa in anticipo» e «resterebbe spenta» sono affermazioni certe.
+  FONTE: Bozza righe 425-427; prove/claude/deriva_gain.out.txt (cammini a rapporto media/deviazione costante)
+  CORREZIONE: «gradiente coerente: il training ha senso e si ha un ordine di grandezza del coefficiente atteso» e «gradiente indistinguibile dal rumore: è probabile che questa versione del filtro resti spenta».
+
+[6] riga 478 (minore)
+  TESTO: **Prima del training, perché dopo non si recuperano:**
+  PROBLEMA: La motivazione vale solo per il punto 1 (registrazione di coefficienti e gradienti, riga 439: «la traiettoria non si recupera dopo»). I test del punto 2 e le misure A del punto 3, che si fanno sui dati di train e senza GPU, si possono fare anche dopo. Vanno fatti prima per un altro motivo: possono cambiare la decisione.
+  FONTE: Bozza righe 396-404 (misure A senza GPU, sui dati di train) e righe 437-440 (solo la traiettoria dei coefficienti non si recupera)
+  CORREZIONE: «**Prima del training** (il punto 1 dopo non si recupera; i punti 2 e 3 servono a decidere):»
+
+[7] riga 500 (minore)
+  TESTO: Oggi i numeri fissi stanno in `ddp_layout.py:116,157`,
+    `backbone_delta_gate.py:32`, `backbone_delta_train.py:149` e `contrastive_extension_jobs.py:134`.
+  PROBLEMA: I riferimenti citati sono tutti esatti, ma l'elenco è presentato come completo e non lo è. Il numero fisso 272 compare anche in backbone_delta_gate.py:163 e in backbone_delta_jobs.py:43 e :72. Gli indici 266-269 sono in contrastive_long_evidence.py:113. Il 270 compare anche in tre script di scripts/diagnostics (contrastive_cn_restart_observe.py:46 e 133, contrastive_cn_restart_compare.py:27, contrastive_cn_restart_leg.py:27).
+  FONTE: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt: grep di 270 e 272 in src e scripts; prove/revisori/parita/RAPPORTO.md, sezione b, che elenca anche contrastive_long_evidence.py:113 e ddp_layout.py:124
+  CORREZIONE: «Oggi i numeri fissi stanno, fra gli altri, in `ddp_layout.py:116,157`, `backbone_delta_gate.py:32,163`, `backbone_delta_jobs.py:43,72`, `backbone_delta_train.py:149` e `contrastive_extension_jobs.py:134`.»
+
+[8] riga 503 (minore)
+  TESTO: Gli strumenti attuali accettano solo altri bracci o altre ricette (`eval19618_extract`, `pose_slot_extract`,
+    `consolidation_long_common`).
+  PROBLEMA: La frase riguarda un caricatore per C0 e SPATIAL. eval19618_extract accetta però il braccio C0 (ARMS = C0, CN, CR): per C0 a 49.046 l'ostacolo è la dose fissa di 19.618, non il braccio.
+  FONTE: /Users/simonebenatti/wearusfm_local/review_spatial_20261229/wt/scripts/release/eval19618_plan.py:11; prove/revisori/parita/RAPPORTO.md, tabella g («braccio non in Plan.ARMS, dose fissa 19.618»)
+  CORREZIONE: «Gli strumenti attuali accettano solo altri bracci, altre ricette o altre dosi (`eval19618_extract` accetta C0 ma solo a 19.618; ...)».
+
+[9] riga 520 (minore)
+  TESTO: è la variante che darebbe un nullo capace di chiudere la domanda.
+  PROBLEMA: Più forte della fonte: il revisore dice che un nullo di questa variante «sarebbe una prova molto più forte contro l'ipotesi» e «più informativo», non che chiuderebbe la domanda. La bozza stessa (righe 383-385) dice che un solo seme non stabilisce un effetto e che «non distinguibile» non dimostra l'equivalenza. Stessa formulazione alla riga 104 («la scelta per un nullo che chiuda la domanda»).
+  FONTE: prove/revisori/scienza/RAPPORTO.md, «Variante minima consigliata: (iii)»; prove/revisori/esiti_workflow_leggibili.txt, S-13 («il suo nullo sarebbe più informativo»)
+  CORREZIONE: Riga 520: «è la variante il cui nullo sarebbe molto più informativo sull'ipotesi generale». Riga 104: «la scelta per un nullo più informativo».
+
+[10] riga 524 (minore)
+  TESTO: guadagno piccolo (0,1-7,1% sui token dopo la GELU).
+  PROBLEMA: La cifra è esatta, ma è misurata solo sull'anello di emg2pose, non sulle griglie. La limitazione manca qui e alle righe 180-181, dove il numero serve a giudicare i pesi ai bordi delle griglie.
+  FONTE: prove/revisori/verifica_segnale/v1_indip.out.txt, sezione [C] («anello emg2pose»); prove/revisori/esiti_workflow_leggibili.txt:233 («sui token dopo GELU dell'anello»)
+  CORREZIONE: «guadagno piccolo (0,1-7,1% sui token dopo la GELU, misurato sull'anello di emg2pose)»; stessa precisazione alle righe 180-181.
+
+[11] riga 525 (minore)
+  TESTO: 6. **Tolleranza più larga sulla distanza** (oggi 1e-5)
+  PROBLEMA: Coerenza fra sezioni: tre voci della sezione 11 non compaiono nelle sezioni 1-8. Sono la tolleranza sulla distanza (punto 6), la sonda su C0 congelato (punto 7) e «un coefficiente per dataset» fra le sconsigliate (riga 531), assente dalla tabella delle alternative della sezione 1. I fatti sono corretti: tolleranza 1e-5 in spatial_mixing.py:30, nessuna coppia interessata nei 17 dataset.
+  FONTE: Bozza righe 96-106 e 149-209; prove/revisori/geometria/RAPPORTO.md sezione b; prove/revisori/esiti_workflow_leggibili.txt, S-4 e S-17
+  CORREZIONE: Nessuna correzione di fatto. Se la sezione 11 deve essere solo un riepilogo, segnare queste tre voci come nuove o rimandare al rilievo in esiti_workflow_leggibili.txt.
+
+NON CONTROLLABILI: Il totale di 127 è un conteggio manuale: circa 69 affermazioni nelle sezioni 9-12, 3 citazioni di Simone, il resto confronti fra sezioni sull'intero documento.
+
+Controlli superati:
+- La citazione del registro è letterale (b2ffbd70, docs/claude_GPT_shared righe 10280-10281; cambia solo l'a capo).
+- Tornano con le fonti: 9.809 passi, 2,7 ore, 10,8 GPU-ore, 0,990 s, 07/01/2027, 23 h 33, 13,5 ore, 54 GPU-ore, 372 e 375, 128 e 24.576, 0,1-7,1%, 1e-5, 0,88%.
+- I riferimenti a file e riga della sezione 10 sono esatti.
+- Le tre citazioni di Simone alle righe 9-13 sono letterali rispetto al testo dato nell'incarico; manca solo la punteggiatura finale.
+- Verdetto e risposte brevi sono coerenti con le sezioni 1-9. I rimandi fra sezioni sono corretti.
+- I conteggi 73/54/19/0/7 coincidono con esiti_workflow_leggibili.txt.
+
+Non controllabile dalle fonti date:
+- «in otto punti» (riga 9): il testo completo della richiesta non è fra le fonti.
+- La stima «meno di una GPU-ora» per la misura B (riga 464): è dichiarata come stima dell'autore, senza calcolo nelle prove.
+- L'ora della rilettura della punta del ramo (riga 7) e lo stato remoto del ramo: non ho fatto fetch.
+- Eventuali proroghe del conto: la bozza le dichiara già non verificate.
+- Le fonti esterne sul bracciale Meta: ho letto solo la sintesi in factcheck_bracciale_meta.md.
+- La riga 555 sulla rilettura da parte di lettori indipendenti: descrive il processo in corso.
+
+Limiti del controllo di riservatezza: gli indirizzi email, i percorsi del cluster e le chiavi sono stati cercati con grep su bozza e prove. I nomi di persona sono stati cercati solo con un elenco breve di nomi comuni, quindi non in modo esaustivo. Le impronte nei file hash_*, ri_zh*, ri_hm*, *_ricette* e rifatto_s5* le ho viste solo in parte.

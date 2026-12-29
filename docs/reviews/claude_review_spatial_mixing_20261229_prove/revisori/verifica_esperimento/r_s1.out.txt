@@ -1,0 +1,39 @@
+livelli macro tutte le finestre (gradi), ridge salvo testa nativa
+  C0 19618             15.221  dinamiche 17.250
+  CN 19618             15.295  dinamiche 17.353
+  CR 19618             15.241  dinamiche 17.222
+  T100-G 19618         15.167  dinamiche 17.196
+  30M 49046 ridge      14.313  dinamiche 16.033
+  30M 49046 nativa     14.159; T100-G ricalcolato identico: True
+A CN-C0 19618                                  dMAE +0.074 [-0.008;+0.145] semi 0.077 sd_ut 0.155 rel +0.48% mig 2/15 | G +0.27% [-0.14;+0.71]
+A CR-C0 19618                                  dMAE +0.020 [-0.022;+0.066] semi 0.044 sd_ut 0.091 rel +0.13% mig 8/15 | G +0.22% [+0.01;+0.45]
+A CN-CR 19618                                  dMAE +0.054 [-0.039;+0.140] semi 0.089 sd_ut 0.183 rel +0.35% mig 6/15 | G +0.05% [-0.31;+0.40]
+A C0-T100G storico 19618 (target cambiati)     dMAE +0.054 [-0.019;+0.143] semi 0.081 sd_ut 0.164 rel +0.36% mig 5/15 | G -0.43% [-0.68;-0.18]
+B T100L-T100G 19618 (attivazione)              dMAE +0.024 [-0.068;+0.107] semi 0.087 sd_ut 0.179 rel +0.16% mig 7/15 | G -0.53% [-0.86;-0.17]
+B T25L-T100L 19618 (finestra)                  dMAE +0.157 [+0.090;+0.227] semi 0.068 sd_ut 0.142 rel +1.04% mig 3/15 | G -1.02% [-1.26;-0.79]
+B 300M nat - 30M 19618                         dMAE +0.046 [-0.052;+0.139] semi 0.096 sd_ut 0.195 rel +0.30% mig 5/15 | G +0.03% [-0.21;+0.27]
+B 300M nat - 30M 49046                         dMAE -0.042 [-0.115;+0.047] semi 0.081 sd_ut 0.166 rel -0.29% mig 8/15 | G +1.11% [+0.75;+1.47]
+lettore 300M matched-nat 49046                 dMAE -0.021 [-0.064;+0.015] semi 0.039 sd_ut 0.079 rel -0.15% mig 9/15 | G -0.16% [-0.31;+0.05]
+C dose 30M 49046-19618 ridge                   dMAE -0.854 [-1.049;-0.661] semi 0.194 sd_ut 0.402 rel -5.63% mig 15/15 | G +6.32% [+5.85;+6.82]
+lettore nativa - ridge 30M 49046               dMAE -0.154 [-0.252;-0.061] semi 0.096 sd_ut 0.195 rel -1.08% mig 12/15 | G +0.93% [+0.55;+1.20]
+D FM nativa - TEMPONet grezza                  dMAE -1.622 [-1.930;-1.317] semi 0.307 sd_ut 0.631 rel -10.28% mig 15/15 | G +17.90% [+16.03;+19.70]
+D FM nativa - TEMPONet EMA                     dMAE -1.384 [-1.692;-1.081] semi 0.306 sd_ut 0.628 rel -8.91% mig 15/15 | G +11.17% [+9.73;+12.48]
+
+rumore fra bracci quasi uguali (gruppo A, 4 differenze non indipendenti): RMS dMAE 0.054 gradi, max |d| 0.074
+gruppi A+B: RMS 0.071, max 0.157
+utente con meno supporto: 120840 angoli = 0.29% degli angoli ma peso 1/15=6,67% nel macro
+  senza quell'utente A CN-C0 19618                                  +0.077 (con: +0.074, suo +0.020)
+  senza quell'utente A CR-C0 19618                                  +0.027 (con: +0.020, suo -0.084)
+  senza quell'utente A CN-CR 19618                                  +0.050 (con: +0.054, suo +0.104)
+  senza quell'utente A C0-T100G storico 19618 (target cambiati)     +0.019 (con: +0.054, suo +0.543)
+  senza quell'utente B T100L-T100G 19618 (attivazione)              +0.011 (con: +0.024, suo +0.202)
+  senza quell'utente B T25L-T100L 19618 (finestra)                  +0.148 (con: +0.157, suo +0.282)
+  senza quell'utente B 300M nat - 30M 19618                         +0.022 (con: +0.046, suo +0.384)
+  senza quell'utente B 300M nat - 30M 49046                         -0.048 (con: -0.042, suo +0.041)
+  senza quell'utente lettore 300M matched-nat 49046                 -0.023 (con: -0.021, suo -0.002)
+  senza quell'utente C dose 30M 49046-19618 ridge                   -0.908 (con: -0.854, suo -0.107)
+sd delle differenze per utente, coppie A+B: mediana 0.165, max 0.195 -> semi-IC95 utenti ~ 0.083 / 0.099
+soglie sul 14,1586: 0,30 gradi = 2.12%; 2% = 0.283 gradi
+  sd di training per braccio 0.05: sd della differenza 0.071; 2 sd = 0.141
+  sd di training per braccio 0.09: sd della differenza 0.127; 2 sd = 0.255
+  sd di training per braccio 0.15: sd della differenza 0.212; 2 sd = 0.424
