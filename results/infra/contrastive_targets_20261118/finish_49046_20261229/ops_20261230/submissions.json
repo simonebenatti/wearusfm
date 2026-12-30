@@ -1,0 +1,354 @@
+{
+  "candidate": "79077c9f1a49cde5be995b886c30a81e4c5b17fb",
+  "review": "5ddd8ef4b5fb79ce7af9146e1e39ee93dedb823c",
+  "confirmation": "1f0e5ad4223ef398ca80d36db7a45cd97194e359",
+  "deploy": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+  "storage_freeze": "9d4fad34384ac26a5314b38e815c24c880fc7fec",
+  "work": {
+    "project": 20147512,
+    "quota_kib": 1073741824,
+    "reservations_gib": {
+      "delta": 10,
+      "contrastive": 15,
+      "delta19": 0.75
+    },
+    "confirmed_bytes": {
+      "delta_bench": 941033608,
+      "delta_train_start": 1705850933,
+      "c0_474339": 1517038500
+    },
+    "allocated_kib": {
+      "delta_bench": 919052,
+      "delta_train_start": 1665940,
+      "c0_474339": 1481576
+    },
+    "net_min_gib": 40
+  },
+  "checks": {
+    "checkout": {
+      "time_cet": "Wed Dec 30 12:21:48 CET 2026",
+      "accounting": [
+        "474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0"
+      ],
+      "queue": [
+        "513183,DELTA-train-resume-20261217,PENDING,0:00,2026-12-30T12:21:49,(Priority)"
+      ],
+      "used_kib": 1007100348,
+      "net_gib": 41.68221959564835,
+      "partitions": [
+        "boost_usr_prod up 1-00:00:00 3115/128/0/3243",
+        "lrd_all_serial* up 4:00:00 2/0/0/2"
+      ],
+      "balance": "IscrB_WearUsFM      20260107    20270107       2000000             1372546       1372546            68.6        164383              19157",
+      "links_checked": [
+        "contrastive_common_diagnostics_20261118",
+        "contrastive_preflight_20261118_bf16",
+        "contrastive_preflight_20261118_mmap",
+        "contrastive_targets_20261118",
+        "finetune15_20261105",
+        "passo6/step1_downstream_0910",
+        "passo6/step1_random_20261014_r3",
+        "passo6/step2a_20261014",
+        "passo6/step2c_1410"
+      ],
+      "input_hashes": {
+        "manifest_v1_1_nested_1.json.gz": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+        "session_scales.json": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+        "window_seconds_59425316.json": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+        "pose_stats.json": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+        "audit.json": "eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3",
+        "calibration_report.json": "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532",
+        "summary.json": "7cdf45af1b0b1250445844f4fe2955a12640d95cbf10729fb80d91a06d5855cd"
+      },
+      "deploy_origin": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "deploy_leonardo": "5f59af6a9358c0263df1e44af6dfe02af674ffbd"
+    },
+    "C0-49046": {
+      "time_cet": "Wed Dec 30 12:23:40 CET 2026",
+      "accounting": [
+        "474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0",
+        "667705|CONTRAST-FIN-checkout-20261229|COMPLETED|0:0"
+      ],
+      "queue": [
+        "513183,DELTA-train-resume-20261217,PENDING,0:00,N/A,(Priority)"
+      ],
+      "used_kib": 1007318516,
+      "net_gib": 41.47415837738663,
+      "partitions": [
+        "boost_usr_prod up 1-00:00:00 3239/4/0/3243",
+        "lrd_all_serial* up 4:00:00 2/0/0/2"
+      ],
+      "balance": "IscrB_WearUsFM      20260107    20270107       2000000             1372546       1372546            68.6        164383              19157",
+      "links_checked": [
+        "contrastive_common_diagnostics_20261118",
+        "contrastive_preflight_20261118_bf16",
+        "contrastive_preflight_20261118_mmap",
+        "contrastive_targets_20261118",
+        "finetune15_20261105",
+        "passo6/step1_downstream_0910",
+        "passo6/step1_random_20261014_r3",
+        "passo6/step2a_20261014",
+        "passo6/step2c_1410"
+      ],
+      "input_hashes": {
+        "manifest_v1_1_nested_1.json.gz": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+        "session_scales.json": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+        "window_seconds_59425316.json": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+        "pose_stats.json": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+        "audit.json": "eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3",
+        "calibration_report.json": "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532",
+        "summary.json": "7cdf45af1b0b1250445844f4fe2955a12640d95cbf10729fb80d91a06d5855cd"
+      },
+      "deploy_origin": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "deploy_leonardo": "5f59af6a9358c0263df1e44af6dfe02af674ffbd"
+    },
+    "CN-39237": {
+      "time_cet": "Wed Dec 30 12:25:12 CET 2026",
+      "accounting": [
+        "21714|CONTRAST-LONG-CN-19618-20261203|COMPLETED|0:0",
+        "474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0",
+        "667705|CONTRAST-FIN-checkout-20261229|COMPLETED|0:0"
+      ],
+      "queue": [
+        "513183,DELTA-train-resume-20261217,PENDING,0:00,N/A,(Priority)",
+        "667737,CONTRAST-FIN-C0-49046-20261229,PENDING,0:00,N/A,(Priority)"
+      ],
+      "used_kib": 1007318764,
+      "net_gib": 41.47392186615616,
+      "partitions": [
+        "boost_usr_prod up 1-00:00:00 3232/11/0/3243",
+        "lrd_all_serial* up 4:00:00 2/0/0/2"
+      ],
+      "balance": "IscrB_WearUsFM      20260107    20270107       2000000             1372546       1372546            68.6        164383              19157",
+      "links_checked": [
+        "contrastive_common_diagnostics_20261118",
+        "contrastive_preflight_20261118_bf16",
+        "contrastive_preflight_20261118_mmap",
+        "contrastive_targets_20261118",
+        "finetune15_20261105",
+        "passo6/step1_downstream_0910",
+        "passo6/step1_random_20261014_r3",
+        "passo6/step2a_20261014",
+        "passo6/step2c_1410"
+      ],
+      "input_hashes": {
+        "manifest_v1_1_nested_1.json.gz": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+        "session_scales.json": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+        "window_seconds_59425316.json": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+        "pose_stats.json": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+        "audit.json": "eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3",
+        "calibration_report.json": "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532",
+        "summary.json": "7cdf45af1b0b1250445844f4fe2955a12640d95cbf10729fb80d91a06d5855cd"
+      },
+      "deploy_origin": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "deploy_leonardo": "5f59af6a9358c0263df1e44af6dfe02af674ffbd"
+    },
+    "CR-39237": {
+      "time_cet": "Wed Dec 30 12:25:41 CET 2026",
+      "accounting": [
+        "21716|CONTRAST-LONG-CR-19618-20261203|COMPLETED|0:0",
+        "474339|CONTRAST-REC-C0-39237-20261226|COMPLETED|0:0",
+        "667705|CONTRAST-FIN-checkout-20261229|COMPLETED|0:0"
+      ],
+      "queue": [
+        "513183,DELTA-train-resume-20261217,PENDING,0:00,N/A,(Priority)",
+        "667737,CONTRAST-FIN-C0-49046-20261229,PENDING,0:00,N/A,(Priority)",
+        "667772,CONTRAST-FIN-CN-39237-20261229,PENDING,0:00,N/A,(Priority)"
+      ],
+      "used_kib": 1007318832,
+      "net_gib": 41.473857016302645,
+      "partitions": [
+        "boost_usr_prod up 1-00:00:00 3232/11/0/3243",
+        "lrd_all_serial* up 4:00:00 2/0/0/2"
+      ],
+      "balance": "IscrB_WearUsFM      20260107    20270107       2000000             1372546       1372546            68.6        164383              19157",
+      "links_checked": [
+        "contrastive_common_diagnostics_20261118",
+        "contrastive_preflight_20261118_bf16",
+        "contrastive_preflight_20261118_mmap",
+        "contrastive_targets_20261118",
+        "finetune15_20261105",
+        "passo6/step1_downstream_0910",
+        "passo6/step1_random_20261014_r3",
+        "passo6/step2a_20261014",
+        "passo6/step2c_1410"
+      ],
+      "input_hashes": {
+        "manifest_v1_1_nested_1.json.gz": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+        "session_scales.json": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+        "window_seconds_59425316.json": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+        "pose_stats.json": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+        "audit.json": "eb7cbdf49ffdd00148647e82c5f51768edbd17b5ef515d960a1f6edec35754d3",
+        "calibration_report.json": "20cb900522b62b46f17d1b65cbbe1ef579a4cdd5e935a7ab31b7a309ed516532",
+        "summary.json": "7cdf45af1b0b1250445844f4fe2955a12640d95cbf10729fb80d91a06d5855cd"
+      },
+      "deploy_origin": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "deploy_leonardo": "5f59af6a9358c0263df1e44af6dfe02af674ffbd"
+    }
+  },
+  "checkout": [
+    "667705|CONTRAST-FIN-checkout-20261229|COMPLETED|0:0|00:00:26|2026-12-30T12:22:04|2026-12-30T12:22:30",
+    "checkout di campagna pronto: /leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-finish-20261229 @ 5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+    "5f59af6a9358c0263df1e44af6dfe02af674ffbd"
+  ],
+  "scheduler": [
+    "Wed Dec 30 12:26:08 CET 2026",
+    "513183,DELTA-train-resume-20261217,PENDING,0:00,N/A,(Priority),wearusfm:DELTA-train-resume-20261217",
+    "667737,CONTRAST-FIN-C0-49046-20261229,PENDING,0:00,N/A,(Priority),wearusfm:CONTRAST-FIN-C0-49046-20261229",
+    "667776,CONTRAST-FIN-CR-39237-20261229,PENDING,0:00,N/A,(Priority),wearusfm:CONTRAST-FIN-CR-39237-20261229",
+    "667772,CONTRAST-FIN-CN-39237-20261229,PENDING,0:00,N/A,(Priority),wearusfm:CONTRAST-FIN-CN-39237-20261229",
+    "513183|DELTA-train-resume-20261217|PENDING|0:0|00:00:00|2026-12-28T10:39:58|Unknown|Unknown|0|13:45:00",
+    "667705|CONTRAST-FIN-checkout-20261229|COMPLETED|0:0|00:00:26|2026-12-30T12:22:03|2026-12-30T12:22:04|2026-12-30T12:22:30|4|00:04:00",
+    "667737|CONTRAST-FIN-C0-49046-20261229|PENDING|0:0|00:00:00|2026-12-30T12:23:49|Unknown|Unknown|0|05:30:00",
+    "667772|CONTRAST-FIN-CN-39237-20261229|PENDING|0:0|00:00:00|2026-12-30T12:25:34|Unknown|Unknown|0|10:50:00",
+    "667776|CONTRAST-FIN-CR-39237-20261229|PENDING|0:0|00:00:00|2026-12-30T12:26:02|Unknown|Unknown|0|10:35:00",
+    "513183 N/A (Priority)",
+    "667737 N/A (Priority)",
+    "667772 N/A (Priority)",
+    "667776 N/A (Priority)",
+    "Wed Dec 30 12:26:18 CET 2026"
+  ],
+  "jobs": {
+    "checkout": {
+      "id": "CONTRAST-FIN-checkout-20261229",
+      "stato": "sottomesso",
+      "creato": "2026-12-30T12:22:00+01:00",
+      "job_slurm": 667705,
+      "gpu_ore_stimate": 0.0,
+      "campagna": "contrastive-finish-20261229",
+      "agente": "gpt",
+      "codice_sha": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "uscita": 0,
+      "script_stdin_sha256": "eaafc432b0047125e53fa8143db6a6366a7a160da74d6e8582c103a07e589fcc",
+      "sbatch_parameters": [
+        "--comment=wearusfm:CONTRAST-FIN-checkout-20261229",
+        "--no-requeue",
+        "--deadline=2027-01-03T23:30:00",
+        "--time=00:04:00",
+        "--cpus-per-task=4",
+        "--mem=2G"
+      ],
+      "submitted": "2026-12-30T12:22:03+01:00",
+      "local_state_sha256": "905451ac53354d047144591cbe27c2376f10739a754ad3d2be09009330a51e6d"
+    },
+    "C0-49046": {
+      "id": "CONTRAST-FIN-C0-49046-20261229",
+      "stato": "sottomesso",
+      "creato": "2026-12-30T12:23:47+01:00",
+      "job_slurm": 667737,
+      "gpu_ore_stimate": 22.0,
+      "campagna": "contrastive-finish-20261229",
+      "agente": "gpt",
+      "codice_sha": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "uscita": 0,
+      "script_stdin_sha256": null,
+      "sbatch_parameters": [
+        "--comment=wearusfm:CONTRAST-FIN-C0-49046-20261229",
+        "--no-requeue",
+        "--deadline=2027-01-05T23:30:00",
+        "--time=05:30:00",
+        "--cpus-per-task=32",
+        "--gres=gpu:4",
+        "--mem=240G"
+      ],
+      "submitted": "2026-12-30T12:23:49+01:00",
+      "local_state_sha256": "1aa12dcf5cbb569982dc5f9857f09ad77b8c7310befe4f1c1e60ebb1f0d37809",
+      "validation": {
+        "cell": "C0-49046",
+        "deployment_commit": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+        "parent_job": "474339",
+        "parent_receipt": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6",
+        "parent_checkpoint": "90d1237b8ddfbfd51eece3f3f281436eaf1f3bd2d94d6a9920741b1550127805",
+        "recovery_receipt": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6",
+        "lead": null,
+        "runner": {
+          "recipe_valid": true,
+          "release_valid": true,
+          "execution_started": false,
+          "source_sha256": "3227df877ac9028b27822985e0bc2d713ec4c0656377d07bf35cdfbcfff55151",
+          "config_sha256": "82a050400f690565738b9e6a9391a6e17f3858ca30e94e7af2e548b5f164de17"
+        }
+      }
+    },
+    "CN-39237": {
+      "id": "CONTRAST-FIN-CN-39237-20261229",
+      "stato": "sottomesso",
+      "creato": "2026-12-30T12:25:28+01:00",
+      "job_slurm": 667772,
+      "gpu_ore_stimate": 43.333333333333336,
+      "campagna": "contrastive-finish-20261229",
+      "agente": "gpt",
+      "codice_sha": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "uscita": 0,
+      "script_stdin_sha256": null,
+      "sbatch_parameters": [
+        "--comment=wearusfm:CONTRAST-FIN-CN-39237-20261229",
+        "--no-requeue",
+        "--deadline=2027-01-04T23:30:00",
+        "--time=10:50:00",
+        "--cpus-per-task=32",
+        "--gres=gpu:4",
+        "--mem=240G"
+      ],
+      "submitted": "2026-12-30T12:25:34+01:00",
+      "local_state_sha256": "ee205aedf57dc52276364fa1c6d048788f2384857d2940bc99a6e033454ef049",
+      "validation": {
+        "cell": "CN-39237",
+        "deployment_commit": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+        "parent_job": "21714",
+        "parent_receipt": "8bfa5bf9dffb8fde0cdb659eed6a49e99f711ac29d96634fae8811583542f29c",
+        "parent_checkpoint": "1a0223923920c49bf4f6bbd868ec432a18cb6eb73c7d35b652ff55b379ce05ba",
+        "recovery_receipt": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6",
+        "lead": null,
+        "runner": {
+          "recipe_valid": true,
+          "release_valid": true,
+          "execution_started": false,
+          "source_sha256": "3227df877ac9028b27822985e0bc2d713ec4c0656377d07bf35cdfbcfff55151",
+          "config_sha256": "e89644e507208407e6edf14ccf31eff693952797d6a1568ff51f16bd68db1a36"
+        }
+      }
+    },
+    "CR-39237": {
+      "id": "CONTRAST-FIN-CR-39237-20261229",
+      "stato": "sottomesso",
+      "creato": "2026-12-30T12:25:54+01:00",
+      "job_slurm": 667776,
+      "gpu_ore_stimate": 42.333333333333336,
+      "campagna": "contrastive-finish-20261229",
+      "agente": "gpt",
+      "codice_sha": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+      "uscita": 0,
+      "script_stdin_sha256": null,
+      "sbatch_parameters": [
+        "--comment=wearusfm:CONTRAST-FIN-CR-39237-20261229",
+        "--no-requeue",
+        "--deadline=2027-01-04T23:30:00",
+        "--time=10:35:00",
+        "--cpus-per-task=32",
+        "--gres=gpu:4",
+        "--mem=240G"
+      ],
+      "submitted": "2026-12-30T12:26:02+01:00",
+      "local_state_sha256": "af3efb406192ae140f2296c91a083bbe41a87c22bd2db94a85723e027b6fc983",
+      "validation": {
+        "cell": "CR-39237",
+        "deployment_commit": "5f59af6a9358c0263df1e44af6dfe02af674ffbd",
+        "parent_job": "21716",
+        "parent_receipt": "75fc86f17bb7f046a9f3e7c75564f890ef42f57d2960f01bd14a97822b625c20",
+        "parent_checkpoint": "742d049e574d7342e0652aa2ec269f81e8733e0c31049971b99061dfc0280b90",
+        "recovery_receipt": "8cf9618ff3eb364c9ce070ba65eda66814d91b7adb73e29ff038888eaef56ea6",
+        "lead": null,
+        "runner": {
+          "recipe_valid": true,
+          "release_valid": true,
+          "execution_started": false,
+          "source_sha256": "3227df877ac9028b27822985e0bc2d713ec4c0656377d07bf35cdfbcfff55151",
+          "config_sha256": "452a916a925166446ba03c224be75e111e03a46278aaedf3852176e52d845c02"
+        }
+      }
+    }
+  },
+  "requested_gpu_h_so_far": 107.66666666666669,
+  "unsubmitted_gpu_h": 43.333333333333314
+}
