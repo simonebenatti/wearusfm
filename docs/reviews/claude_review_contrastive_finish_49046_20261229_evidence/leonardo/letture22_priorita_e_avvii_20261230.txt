@@ -1,0 +1,30 @@
+ora: 30/12/2026 12:39:13 CET
+== componenti della priorita' (sprio)
+sprio: error: Invalid job id: 513183
+(colonne: job|priorita'|eta'|fairshare|dimensione|partizione|qos|tres)
+== pesi e parametri
+PriorityDecayHalfLife = 4-00:00:00
+PriorityCalcPeriod = 00:05:00
+PriorityFlags = SMALL_RELATIVE_TO_TIME,DEPTH_OBLIVIOUS,NO_FAIR_TREE,MAX_TRES
+PriorityMaxAge = 7-00:00:00
+PriorityType = priority/multifactor
+PriorityWeightAge = 20000
+PriorityWeightAssoc = 0
+PriorityWeightFairShare = 25000
+PriorityWeightJobSize = 10000000
+PriorityWeightPartition = 0
+PriorityWeightQOS = 300000
+PriorityWeightTRES = (null)
+SchedulerParameters = spec_cores_first,pack_serial_at_end,sched_min_interval=2000000,max_rpc_cnt=150,bf_continue,bf_interval=30,bf_yield_interval=2000000,bf_yield_sleep=500000,bf_max_job_part=2000,bf_max_job_user_part=20,bf_max_job_test=5000,bf_resolution=300,
+SchedulerType = sched/backfill
+== job in esecuzione nella partizione a 1 nodo con 4 GPU, per ora di partenza (conteggi e priorita')
+in esecuzione in tutto: 2376
+a 1 nodo con 4 GPU: 245
+-- partiti dal 30/12 alle 00:00: ora di partenza|priorita'|limite
+[elenco per job omesso in questa copia: sono job di altri utenti. Righe mostrate dallo script: 40 (le ultime 40 partenze), dalle 10:53:50 alle 12:38:57]
+[con priorita' sotto 150.000: 7; priorita' 137114, 137370, 137471, 147263, 148876, 148876, 148876; limiti 1-00:00:00, 1-00:00:00, 1-00:00:00, 1-00:00:00, 1-00:00:00, 6:00:00, 1-00:00:00]
+-- partiti il 29/12: quanti, priorita' minima e massima
+63 142515 272303
+== nodi della partizione (allocati/liberi/altri/totale)
+3231/12/0/3243
+fine: 30/12/2026 12:39:27 CET

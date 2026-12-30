@@ -1,0 +1,47 @@
+ora: 30/12/2026 12:37:56 CET
+== checkout di campagna
+HEAD: 5f59af6a9358c0263df1e44af6dfe02af674ffbd
+righe di git status (attese 0): 0
+permessi: dr-xr-xr-x radice, dr-xr-xr-x src, -r--r--r-- finish_49046.py
+occupazione: 217152 kB, 4375 file
+vincolo nel checkout: 708bfbbd4e7226c6db7fdcc516254b72d0b0c21fe343ce17abdcb7aff4b435e3
+ref di deploy: 5f59af6a9358c0263df1e44af6dfe02af674ffbd
+== checkout 667705 nella contabilita'
+667705|CONTRAST-FIN-checkout-20261229|COMPLETED|0:0|00:00:26|2026-12-30T12:22:04|2026-12-30T12:22:30|billing=4,cpu=4,gres/tmpfs=10737418240,mem=2G,node=1|lrd_all_serial|normal
+== i tre job come li vede SLURM
+-- 667737
+JobName=CONTRAST-FIN-C0-49046-20261229 Priority=139991 Account=iscrb_wearusfm QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=0 Restarts=0 TimeLimit=05:30:00 TimeMin=N/A SubmitTime=2026-12-30T12:23:49 EligibleTime
+=2026-12-30T12:23:49 StartTime=Unknown Deadline=2027-01-05T23:30:00 Partition=boost_usr_prod ReqNodeList=(null) ExcNodeList=(null) NumNodes=1-1 NumCPUs=32 NumTasks=1 CPUs/Task=32 ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=4 Min
+MemoryNode=240G Features=(null) Command=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-finish-20261229/scripts/slurm/finish_49046.sbatch WorkDir=/leonardo/home/userexternal/<utente> Comment=wearusfm:CONTRAST-FIN-C0-49046-
+20261229 StdErr=/leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/CONTRAST-FIN-C0-49046-20261229_667737.err StdOut=/leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/CONTRAST-FIN-C0-49046-20261229_667737.out TresPerN
+ode=gres/gpu:4
+-- 667772
+JobName=CONTRAST-FIN-CN-39237-20261229 Priority=139985 Account=iscrb_wearusfm QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=0 Restarts=0 TimeLimit=10:50:00 TimeMin=N/A SubmitTime=2026-12-30T12:25:34 EligibleTime
+=2026-12-30T12:25:34 StartTime=Unknown Deadline=2027-01-04T23:30:00 Partition=boost_usr_prod ReqNodeList=(null) ExcNodeList=(null) NumNodes=1-1 NumCPUs=32 NumTasks=1 CPUs/Task=32 ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=4 Min
+MemoryNode=240G Features=(null) Command=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-finish-20261229/scripts/slurm/finish_49046.sbatch WorkDir=/leonardo/home/userexternal/<utente> Comment=wearusfm:CONTRAST-FIN-CN-39237-
+20261229 StdErr=/leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/CONTRAST-FIN-CN-39237-20261229_667772.err StdOut=/leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/CONTRAST-FIN-CN-39237-20261229_667772.out TresPerN
+ode=gres/gpu:4
+-- 667776
+JobName=CONTRAST-FIN-CR-39237-20261229 Priority=139984 Account=iscrb_wearusfm QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=0 Restarts=0 TimeLimit=10:35:00 TimeMin=N/A SubmitTime=2026-12-30T12:26:02 EligibleTime
+=2026-12-30T12:26:02 StartTime=Unknown Deadline=2027-01-04T23:30:00 Partition=boost_usr_prod ReqNodeList=(null) ExcNodeList=(null) NumNodes=1-1 NumCPUs=32 NumTasks=1 CPUs/Task=32 ReqTRES=cpu=32,mem=240G,node=1,billing=32,gres/gpu=4 Min
+MemoryNode=240G Features=(null) Command=/leonardo_work/IscrB_WearUsFM/wearusfm_campaigns/contrastive-finish-20261229/scripts/slurm/finish_49046.sbatch WorkDir=/leonardo/home/userexternal/<utente> Comment=wearusfm:CONTRAST-FIN-CR-39237-
+20261229 StdErr=/leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/CONTRAST-FIN-CR-39237-20261229_667776.err StdOut=/leonardo_scratch/large/userexternal/<utente>/wearusfm_runs/CONTRAST-FIN-CR-39237-20261229_667776.out TresPerN
+ode=gres/gpu:4
+== stima di avvio dello scheduler
+513183|DELTA-train-resume-20261217|PENDING|N/A|Priority
+667737|CONTRAST-FIN-C0-49046-20261229|PENDING|N/A|Priority
+667772|CONTRAST-FIN-CN-39237-20261229|PENDING|N/A|Priority
+667776|CONTRAST-FIN-CR-39237-20261229|PENDING|N/A|Priority
+== job in attesa nella partizione boost_usr_prod: solo conteggi
+in attesa in tutto: 11436
+con priorita' maggiore di 145888: 501
+con priorita' maggiore di 139984: 2536
+con priorita' maggiore di 139978: 2537
+con priorita' maggiore di 139977: 2537
+in attesa con motivo Priority o Resources: 6899
+== quota di progetto su WORK (kB e file)
+                1007321416  1073741824       0       - 1207905       0       0       -
+== cartelle della campagna nuova su SCRATCH e archivio su WORK
+assente contrastive-finish-20261229
+assente contrastive-finish-20261229
+fine: 30/12/2026 12:38:11 CET
