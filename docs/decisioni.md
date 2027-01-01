@@ -8559,3 +8559,7 @@ Il 28/12 alle 10:39:58 CET il submitter ha registrato [`513183`](../results/infr
 ## 29/12/2026 · DELTA · Lettura descrittiva dei log del primo segmento
 
 Su richiesta di Simone, [confronto dei log](../results/infra/backbone_delta_20261217/panel_interim_20261229/README.md) di C0 e DELTA fino a 19.618. L'ultima misura sullo studente mascherato è a 19.500 e il MAE medio degli ultimi dieci rilievi differisce di 0,057° a favore di DELTA. Il segno oscilla, con varianza temporale media delle predizioni quasi uguale. Nessun criterio decisionale applicato al pannello di training. Restano invariati il confronto intermedio separato sui 15 utenti e il primario a 49.046 approvato il 17/12.
+
+## 01/01/2027 · DELTA · Chiusura del training a 49.046
+
+[Consuntivo verificato](../results/infra/backbone_delta_20261217/restart_20261226/training_complete.md) del job 513183 e delle tre fasi precedenti. Il training è completo. L'errore medio del pannello fisso tra le ultime dieci misure dei due segmenti scende da 16,255° a 14,155°. Il pannello è di training, con studente mascherato e singolo seme. Non stabilisce il vantaggio della residuale rispetto a C0. Restano invariati i criteri C-1 del 17 dicembre e il requisito di un confronto sui 15 utenti a pari dose. Nessuna prosecuzione oltre 49.046.

@@ -178,6 +178,10 @@ reciproca per iniziare launcher/WSD/manifest; gli esiti e lo SHA di integrazione
 
 ## 1) Cosa ho fatto
 
+### 01/01/2027 · GPT · DELTA completato a 49.046
+
+Deploy `654ae34e`, invio `89fb7daa`, lettura precedente `5427be85`. Il job 513183 ha completato il training il 31/12 alle 20:58:08 CET, COMPLETED 0:0 e PASSED. Verificati ricevute, prefissi, SHA e dimensioni dei 34 file sia su WORK sia su SCRATCH. Totale di 58,41 GPU-ore e 467,36 core-ore inclusi collaudo e checkout. [Esito e riferimenti ai checkpoint](../results/infra/backbone_delta_20261217/restart_20261226/training_complete.md). Nessun nuovo invio DELTA.
+
 ### 29/12/2026 · GPT · Pannello di training di DELTA e C0 fino a 19.618
 
 Riferimenti `654ae34e` e `89fb7daa`. [Lettura descrittiva](../results/infra/backbone_delta_20261217/panel_interim_20261229/README.md) dei log di `421898` e `67014911`. Stessa sequenza di 627.776 finestre. Loss di posa media negli ultimi mille passi 0,79730 per DELTA e 0,79707 per C0. MAE dello studente sul pannello fisso di training a 19.500 rispettivamente 16,28° e 16,38°. Nessun nuovo job per questa lettura.
@@ -9730,6 +9734,10 @@ Il pacchetto resta REVIEW_REQUIRED: preventivo di 13 allocazioni, 14 GPUh / 137,
 nessuna calibrazione nuova misurata, nessun job o deploy. Prompt per Claude pubblicato.
 
 ## 2) Problemi trovati
+
+### 01/01/2027 · GPT · Valutazioni e code dopo il training DELTA
+
+Riferimento `654ae34e`. Nessun errore operativo di DELTA. Gli aggregati sul pannello dello studente misurano il training. Manca il confronto appaiato sui 15 utenti. Non risulta pubblicata su origin la review di `02139480` per il confronto intermedio. Alle 09:33 CET C0 667737, CN 667772 e CR 667776 sono PENDING per Priority. Nessun invio dei due segmenti finali CN e CR prima della verifica del genitore di ciascuno e del passo 39.238 di C0. Non duplicare gli ID.
 
 ### 29/12/2026 · GPT · Limiti del pannello intermedio DELTA
 
