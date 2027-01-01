@@ -1,0 +1,55 @@
+{
+  "as_of_cet": "2027-01-01T09:45:23+01:00",
+  "scope": "Read-only checks before independent review. Repeat before actual submission.",
+  "candidate": "0213948061d55ebca1fbc83d3d624ada83b3fe0b",
+  "review_ref": "origin/claude/scaling-49046-ops-20261123",
+  "review_ref_head": "b2ffbd70cbac7bf6f851f88ed0868de8f4838dfe",
+  "review_file": "docs/reviews/claude_review_delta19_paired_20261229.md",
+  "review_status": "not_published",
+  "new_jobs": [],
+  "ledger_ids_available": 5,
+  "checkout_absent": true,
+  "output_absent": true,
+  "submitter_identical": true,
+  "prerequisites": [
+    "67014911|CONTRAST-LONG-C0-19618-20261203|COMPLETED|0:0",
+    "110271|CE19-C0-pose-20261216|COMPLETED|0:0",
+    "110549|CE19-C0-ridge-20261216|COMPLETED|0:0",
+    "421898|DELTA-train-start-20261217|COMPLETED|0:0"
+  ],
+  "verified_sha256": {
+    "contrastive_targets_long_20261203/C0/19618/phase_receipt.json": "e35c56eb7a41b1d6fea973fe6f733aede2dccb1a12e9c76b477fc7b2e88a5168",
+    "contrastive_targets_long_20261203/C0/19618/checkpoint.pt": "19d8ed21cd147fb2a116c6417e033b1a7399d189e34a8509d0a194409a99cd58",
+    "backbone_delta_20261217/train-start/phase_receipt.json": "e452cab7d99792a15e29e76676bc02d94476d36c117fc0659f6beba214da27b5",
+    "backbone_delta_20261217/train-start/checkpoint.pt": "3f85ff17e8a5c5444da24391a3e50c8ab59935f91dca9f389366e5335548830e",
+    "receipt.json": "6500b2af3ddd8fa46a9ef3366f1d10d983ba2992e478014418ae1621a1c446e0",
+    "benchmark.json": "3fe213b5c7e4e77d42b64d92a1eef2612e7ad4937ddfaa0074fe396bb70101e2",
+    "train_subset.npz": "75fee2c1c6bd89cd34e6540f6a36b161b7b54d4e6b7ac1d13ac40fd2592ffdbd",
+    "train_subset.npz.provenance.json": "c748ee2f34076fbd04461cf018886de412e95e7862e3d1884ea1e5a7ae99b74e",
+    "val.npz": "5bd067e1f03dea3a4975cdf1d49f90a8e2fa5c213bd57b4023d35a640d8c4ad4",
+    "val.npz.provenance.json": "981da1ef32d2367973b38a28ae051d68c8d133dd1b00cea2f7304f46ab93dc5a"
+  },
+  "verified_inputs_sha256": {
+    "manifest": "6d6d8167b882eb4079fcc566748028dc6de81692859f220a0246291c198574ec",
+    "scales": "76486d882b5deeca66f152c3541534e9f35efca35f944f6f8677b6478b877486",
+    "windows": "e660e324a28a339c038ed07dbaa7d4c358f78f613cd32226eea3f522119a48b0",
+    "pose_stats": "757f2aeebf688063747d50e55d983dd6b3c4cea268ce43d2bae06f3e99524a7e",
+    "csv": "0e7ad04a79a0f162385d22ec8d6f43af9b8360978ca11ef9d601bbf9594b09e6",
+    "splits": "a18e7565157d5dbba8870ffa67c2342ff90de479da480dccb456922b6f6f4ed7"
+  },
+  "split_source": "candidate:splits/v1/splits_v1.json",
+  "work_project": 20147512,
+  "work_quota_kib": 1073741824,
+  "work_used_kib": 811994160,
+  "scheduler": [
+    "667737,CONTRAST-FIN-C0-49046-20261229,PENDING,0:00,N/A,(Priority)",
+    "667772,CONTRAST-FIN-CN-39237-20261229,PENDING,0:00,N/A,(Priority)",
+    "667776,CONTRAST-FIN-CR-39237-20261229,PENDING,0:00,N/A,(Priority)"
+  ],
+  "remaining_checks": [
+    "signed review",
+    "fresh cluster and accounting checks",
+    "deployment and checkout",
+    "on-node input verification, replay and resource checks"
+  ]
+}
